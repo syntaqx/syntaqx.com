@@ -4,7 +4,7 @@ import { ArrowRight, Check } from "lucide-react";
 import { PageHeader } from "@/components/page-header";
 import { PostToc } from "@/components/post-toc";
 import { Pager, type Neighbor } from "@/components/pager";
-import type { LegalDoc } from "@/lib/legal";
+import { LEGAL_DOCS, type LegalDoc } from "@/lib/legal";
 
 export interface LegalSection {
   id: string;
@@ -21,14 +21,13 @@ export interface GlanceItem {
  * A legal document in the posts' reading layout, since there's no sidebar:
  * contents on the left, the reading column centered, details on the right.
  * Under the header, an "At a glance" summary of what it says, then numbered
- * sections, then the other document.
+ * sections, then the other documents.
  */
 export function LegalDocument({
   doc,
   intro,
   glance,
   sections,
-  other,
   prev,
   next,
 }: {
@@ -37,8 +36,6 @@ export function LegalDocument({
   /** Each line restates something the document says; an even count fills the grid. */
   glance: GlanceItem[];
   sections: LegalSection[];
-  /** The other legal document, for the details rail. */
-  other: LegalDoc;
   prev?: Neighbor;
   next?: Neighbor;
 }) {
@@ -109,13 +106,16 @@ export function LegalDocument({
           </dl>
           <nav aria-label="Also">
             <p className="inst mb-1 text-muted-foreground">also</p>
-            <Link
-              href={other.href}
-              className="flex items-baseline justify-between gap-4 border-t border-border py-2.5 text-sm text-foreground transition-colors hover:text-primary"
-            >
-              {other.title}
-              <ArrowRight aria-hidden className="size-3.5 shrink-0 text-muted-foreground" />
-            </Link>
+            {LEGAL_DOCS.filter((d) => d.href !== doc.href).map((other) => (
+              <Link
+                key={other.href}
+                href={other.href}
+                className="flex items-baseline justify-between gap-4 border-t border-border py-2.5 text-sm text-foreground transition-colors hover:text-primary"
+              >
+                {other.title}
+                <ArrowRight aria-hidden className="size-3.5 shrink-0 text-muted-foreground" />
+              </Link>
+            ))}
           </nav>
         </aside>
       </div>

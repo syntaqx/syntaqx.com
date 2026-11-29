@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { LegalDocument, type GlanceItem, type LegalSection } from "@/components/legal-document";
 import { pageMetadata } from "@/lib/metadata";
-import { PRIVACY, TERMS } from "@/lib/legal";
+import { ACCESSIBILITY, PRIVACY, TERMS } from "@/lib/legal";
 
 export const metadata = pageMetadata(
   PRIVACY.href,
@@ -164,8 +164,8 @@ export default function PrivacyPage() {
       intro="syntaqx.com is my personal site. I try to collect as little as possible. This page lists what I actually collect, why, and who else sees it."
       glance={glance}
       sections={sections}
-      other={TERMS}
       prev={{ href: TERMS.href, label: "Legal", title: TERMS.title }}
+      next={{ href: ACCESSIBILITY.href, label: "Legal", title: ACCESSIBILITY.title }}
     />
   );
 }

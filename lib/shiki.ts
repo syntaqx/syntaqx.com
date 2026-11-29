@@ -58,6 +58,9 @@ export const SHIKI_THEMES = { dark: "vitesse-dark", light: "vitesse-light" } as 
 export const shikiOptions = {
   themes: SHIKI_THEMES,
   defaultColor: false as const,
+  // Shiki makes every <pre> a tab stop, nameless, even when it fits.
+  // ScrollRegionsScript adds one (labeled) only to blocks that overflow.
+  tabindex: false as const,
   colorReplacements: {
     "vitesse-dark": bothCases(DARK),
     "vitesse-light": bothCases(LIGHT),

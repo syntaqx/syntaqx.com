@@ -81,6 +81,8 @@ export function Timestamp({
       <HoverCardTrigger asChild>
         <time
           dateTime={iso}
+          // Focusable so a keyboard opens the conversion card, as hover does.
+          // eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex
           tabIndex={0}
           className="cursor-help rounded-sm whitespace-nowrap text-foreground underline decoration-muted-foreground decoration-dotted underline-offset-4 outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
         >

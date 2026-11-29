@@ -482,7 +482,6 @@ function CreateSecret({ onOpen }: { onOpen: (link: SecretLink) => void }) {
               rows={7}
               spellCheck={false}
               autoComplete="off"
-              autoFocus
               className={codeArea}
             />
           )}
@@ -881,6 +880,7 @@ export default function SecretsPage() {
           <ToolCard icon={<Terminal />} title="From a script">
             <pre
               tabIndex={0}
+              role="region"
               aria-label="Create a secret with curl"
               className="overflow-x-auto rounded-md border bg-background px-3 py-2 font-mono text-xs text-foreground"
             >

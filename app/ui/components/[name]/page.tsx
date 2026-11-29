@@ -5,6 +5,7 @@ import { ExamplePreview } from "@/app/ui/_components/example-preview";
 import { examples } from "@/app/ui/components/_examples";
 import { DocsHeader } from "@/components/docs-header";
 import { DocsToc } from "@/components/docs-toc";
+import { ScrollRegionsScript } from "@/components/scroll-regions";
 import { pageMetadata, titleIn } from "@/lib/metadata";
 import { componentGroups, components } from "@/lib/ui";
 import registry from "@/registry.json";
@@ -101,6 +102,7 @@ export default async function ComponentPage({ params }: Props) {
           className="rail-scroll sticky top-[calc(var(--header-h)+1rem)] max-h-[calc(100vh-var(--header-h)-2rem)] overflow-y-auto"
         />
       </aside>
+      <ScrollRegionsScript />
     </article>
   );
 }

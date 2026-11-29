@@ -24,4 +24,12 @@ export const PRIVACY: LegalDoc = {
   updated: "November 2026",
 };
 
-export const LEGAL_DOCS = [TERMS, PRIVACY];
+export const ACCESSIBILITY: LegalDoc = {
+  href: "/legal/accessibility",
+  title: "Accessibility",
+  summary:
+    "The standard I build to, how it's checked, what doesn't work yet, and how to report a barrier.",
+  updated: "November 2026",
+};
+
+export const LEGAL_DOCS = [TERMS, PRIVACY, ACCESSIBILITY];

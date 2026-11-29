@@ -358,6 +358,7 @@ export function renderLlmsTxt(): string {
       bullet("Resume", url("/resume"), "experience and skills, also as a PDF at /resume.pdf"),
       bullet("Privacy policy", url("/legal/privacy")),
       bullet("Terms of service", url("/legal/terms")),
+      bullet("Accessibility statement", url("/legal/accessibility")),
       bullet("RSS feed", url("/feed.xml")),
       ...socials.map((s) => bullet(s.label, s.href)),
     ].join("\n")}`,
