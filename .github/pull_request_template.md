@@ -24,4 +24,5 @@ Migrations, flags, how to roll back.
 
 - [ ] One concern, small enough to review (aim for under ~400 changed lines)
 - [ ] CI is green before asking for review
+- [ ] UI changes: Accessibility check passed on the preview, and a keyboard pass done (see `ACCESSIBILITY.md`)
 - [ ] Docs updated if this changes behavior; an ADR only if it departs from the playbook

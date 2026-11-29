@@ -574,6 +574,18 @@ function SearchPalette({ onClose }: { onClose: () => void }) {
         )}
       </div>
 
+      {/* What changed after typing, for screen readers (WCAG 4.1.3): the
+          count below is hidden on phones and isn't announced anyway. */}
+      <p role="status" className="sr-only">
+        {error
+          ? "The search index didn't load."
+          : term && searched === term && !loading
+            ? shown.length
+              ? `${shown.length} ${shown.length === 1 ? "page" : "pages"}`
+              : `No results for ${term}`
+            : ""}
+      </p>
+
       <div className="hidden shrink-0 items-center gap-4 border-t border-border px-4 py-2.5 text-[10px] text-muted-foreground sm:flex">
         <Key keys={["↑", "↓"]} label="navigate" />
         <Key keys={["↵"]} label="open" />

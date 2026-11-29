@@ -77,7 +77,11 @@ function TabsContent({ className, ...props }: React.ComponentProps<typeof TabsPr
   return (
     <TabsPrimitive.Content
       data-slot="tabs-content"
-      className={cn("flex-1 text-sm outline-none", className)}
+      // The panel is a tab stop (Tab from the tab list lands here), so it shows focus.
+      className={cn(
+        "flex-1 text-sm outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50",
+        className,
+      )}
       {...props}
     />
   );

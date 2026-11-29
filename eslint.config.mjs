@@ -27,6 +27,16 @@ const eslintConfig = defineConfig([
       "better-tailwindcss/enforce-canonical-classes": ["error", { rootFontSize: 16 }],
     },
   },
+  // Next registers jsx-a11y but turns on only six of its rules, as warnings.
+  // The full recommended set, as errors (ACCESSIBILITY.md).
+  {
+    rules: {
+      ...require("eslint-plugin-jsx-a11y").flatConfigs.recommended.rules,
+      // A labeled region that scrolls sideways is a tab stop so a keyboard
+      // can scroll it (WCAG 2.1.1; axe's scrollable-region-focusable).
+      "jsx-a11y/no-noninteractive-tabindex": ["error", { roles: ["tabpanel", "region"] }],
+    },
+  },
   // Override default ignores of eslint-config-next.
   globalIgnores([
     // Default ignores of eslint-config-next:

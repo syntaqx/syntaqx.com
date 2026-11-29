@@ -18,6 +18,11 @@ otherwise assume an omission, and leave a marker at the sentence:
 `npm run gaps` lists them (`--stale 30`, `--json`). When a source turns up,
 cite it and delete the marker; when rechecked without luck, bump `checked`.
 
+UI changes meet [ACCESSIBILITY.md](ACCESSIBILITY.md): WCAG 2.2 AA, native
+elements first, visible focus, contrast in both themes, reduced motion. Do a
+keyboard pass on anything new, and if what works or what doesn't changes,
+update the statement there and at `app/legal/accessibility`.
+
 <!-- BEGIN:nextjs-agent-rules -->
 
 ## This is NOT the Next.js you know

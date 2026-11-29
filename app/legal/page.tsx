@@ -7,7 +7,7 @@ import { LEGAL_DOCS } from "@/lib/legal";
 export const metadata = pageMetadata(
   "/legal",
   "Legal",
-  "Legal information for syntaqx.com: the Terms of Service that govern using the site, and the Privacy policy covering how your data is handled.",
+  "Legal information for syntaqx.com: the Terms of Service for using the site, the Privacy policy for your data, and the Accessibility statement.",
 );
 
 export default function LegalPage() {
@@ -20,12 +20,13 @@ export default function LegalPage() {
         sceneLabel="A magnifying glass moving down a page of fine print, each line under it lighting up"
       >
         <p>
-          The terms and privacy policy for syntaqx.com. The short version: no accounts, no cookies,
-          no ad trackers, nothing sold, and everything is provided as is.
+          The terms, privacy policy and accessibility statement for syntaqx.com. The short version:
+          no accounts, no cookies, no ad trackers, nothing sold, everything provided as is, and all
+          of it built to work for everyone.
         </p>
       </PageHeader>
 
-      <div className="grid gap-4 md:grid-cols-2">
+      <div className="grid gap-4 md:grid-cols-3">
         {LEGAL_DOCS.map((doc) => (
           <Link
             key={doc.href}

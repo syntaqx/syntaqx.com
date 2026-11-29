@@ -57,6 +57,12 @@ npm run typecheck
 CI runs all three in parallel on every pull request; see [.github/workflows/ci.yml](.github/workflows/ci.yml).
 
 ```bash
+npm run a11y -- https://your-preview.vercel.app   # axe against a deployment
+```
+
+[.github/workflows/a11y.yml](.github/workflows/a11y.yml) runs it on every preview and production deployment. What the site commits to, and how to report a barrier, is in [ACCESSIBILITY.md](ACCESSIBILITY.md).
+
+```bash
 npm run links      # check every URL cited in content/docs, content/books and docs/adr
 ```
 

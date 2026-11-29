@@ -340,29 +340,33 @@ function Section({
       data-section={sectionKey(section)}
       className="border-b border-border"
     >
-      <Accordion.Header>
-        <Accordion.Trigger
-          // Transparent while closed, so opening doesn't fade the border in from white.
-          className={cn(
-            sectionRowClass,
-            "cursor-pointer border-b border-transparent data-[state=open]:border-border",
-            current ? "text-primary" : "text-muted-foreground data-[state=open]:text-foreground",
-          )}
-        >
-          <ChevronRight
-            size={14}
-            strokeWidth={2}
-            aria-hidden
-            className="shrink-0 transition-transform duration-200 group-data-[state=open]:rotate-90"
-          />
-          <span
-            className="flex-1"
-            title={sidebarLabel(section.name) === section.name ? undefined : section.name}
+      {/* Not an <h3>: the rail sits before the page's <h1>, so heading
+          navigation would start with a dozen section names. */}
+      <Accordion.Header asChild>
+        <div>
+          <Accordion.Trigger
+            // Transparent while closed, so opening doesn't fade the border in from white.
+            className={cn(
+              sectionRowClass,
+              "cursor-pointer border-b border-transparent data-[state=open]:border-border",
+              current ? "text-primary" : "text-muted-foreground data-[state=open]:text-foreground",
+            )}
           >
-            {sidebarLabel(section.name)}
-          </span>
-          <span className="text-muted-foreground tabular-nums">{section.items.length}</span>
-        </Accordion.Trigger>
+            <ChevronRight
+              size={14}
+              strokeWidth={2}
+              aria-hidden
+              className="shrink-0 transition-transform duration-200 group-data-[state=open]:rotate-90"
+            />
+            <span
+              className="flex-1"
+              title={sidebarLabel(section.name) === section.name ? undefined : section.name}
+            >
+              {sidebarLabel(section.name)}
+            </span>
+            <span className="text-muted-foreground tabular-nums">{section.items.length}</span>
+          </Accordion.Trigger>
+        </div>
       </Accordion.Header>
       <Accordion.Content className="acc-content overflow-hidden">
         <ul className="flex flex-col gap-0.5 px-2 pt-1.5 pb-2">

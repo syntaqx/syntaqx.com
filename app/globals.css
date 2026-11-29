@@ -424,9 +424,16 @@ body:has([data-full-bleed]) {
 [data-ready] .acc-content[data-state="closed"] {
   animation: acc-up 150ms ease-out;
 }
+/* Reduced motion: dialogs, menus and accordions appear without zooming,
+   sliding or fading. Near-zero rather than none, so animationend and
+   transitionend still fire for the code that waits on them. */
 @media (prefers-reduced-motion: reduce) {
-  .acc-content {
-    animation: none !important;
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }
 

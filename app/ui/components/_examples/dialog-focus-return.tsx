@@ -47,6 +47,8 @@ function FocusWatcher() {
 // page, so a keyboard user starts over from the top.
 function HandRolledDialog({ onClose }: { onClose: () => void }) {
   return (
+    // The anti-pattern this example exists to show.
+    // eslint-disable-next-line jsx-a11y/no-static-element-interactions
     <div
       className="fixed inset-0 z-100 flex items-center justify-center bg-background/70 p-4"
       onKeyDown={(e) => {
@@ -56,6 +58,7 @@ function HandRolledDialog({ onClose }: { onClose: () => void }) {
       <div className="w-full max-w-sm rounded-lg border bg-card p-6 shadow-lg">
         <div className="mb-3 flex items-center justify-between gap-3">
           <p className="text-base font-medium">Hand-rolled dialog</p>
+          {/* eslint-disable-next-line jsx-a11y/no-autofocus -- the anti-pattern, as above */}
           <Button variant="ghost" size="icon-sm" autoFocus aria-label="Close" onClick={onClose}>
             <X />
           </Button>

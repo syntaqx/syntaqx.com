@@ -93,6 +93,7 @@ export const footerNav: {
       { href: "/legal", label: "legal" },
       { href: "/legal/terms", label: "terms" },
       { href: "/legal/privacy", label: "privacy" },
+      { href: "/legal/accessibility", label: "accessibility" },
     ],
   },
 ];

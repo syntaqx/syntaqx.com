@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type KeyboardEvent } from "react";
+import { useId, useState, type KeyboardEvent } from "react";
 import { cn } from "@/lib/utils";
 import { Button } from "@/registry/syntaqx/ui/button";
 import { Kbd, KbdGroup } from "@/registry/syntaqx/ui/kbd";
@@ -16,6 +16,7 @@ export default function KbdShortcuts() {
   const [cursor, setCursor] = useState(0);
   const [selected, setSelected] = useState<number[]>([]);
   const [help, setHelp] = useState(false);
+  const id = useId();
 
   const toggle = (i: number) =>
     setSelected((s) => (s.includes(i) ? s.filter((x) => x !== i) : [...s, i]));
@@ -38,23 +39,33 @@ export default function KbdShortcuts() {
   };
 
   return (
-    <div
-      tabIndex={0}
-      role="group"
-      aria-label="Tasks. Press question mark for keyboard shortcuts."
-      onKeyDown={onKeyDown}
-      className="relative w-full max-w-md overflow-hidden rounded-lg border outline-none focus-visible:ring-3 focus-visible:ring-ring/40"
-    >
+    <div className="relative w-full max-w-md overflow-hidden rounded-lg border has-focus-visible:ring-3 has-focus-visible:ring-ring/40">
       <div className="flex items-center justify-between gap-3 border-b px-4 py-3 text-sm text-muted-foreground">
         <span>{selected.length} selected</span>
         <Button variant="outline" size="sm" tabIndex={-1} onClick={() => toggle(cursor)}>
           Select <Kbd>X</Kbd>
         </Button>
       </div>
-      <ul>
+      {/* A listbox, so a screen reader announces the row the cursor is on and
+          whether it's selected as J, K and X move it. */}
+      <ul
+        tabIndex={0}
+        role="listbox"
+        aria-multiselectable
+        aria-label="Tasks. Press question mark for keyboard shortcuts."
+        aria-activedescendant={`${id}-${cursor}`}
+        onKeyDown={onKeyDown}
+        className="outline-none"
+      >
         {ROWS.map((row, i) => (
+          // A click is the pointer path; keys go to the listbox, and options
+          // never take focus.
+          // eslint-disable-next-line jsx-a11y/click-events-have-key-events
           <li
             key={row}
+            id={`${id}-${i}`}
+            role="option"
+            aria-selected={selected.includes(i)}
             onClick={() => setCursor(i)}
             className={cn(
               "flex cursor-pointer items-center gap-3 border-l-2 px-4 py-3 text-sm",

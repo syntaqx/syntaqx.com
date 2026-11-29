@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { CodeBlock } from "@/app/ui/_components/code-block";
 import { DocsHeader } from "@/components/docs-header";
+import { ScrollRegionsScript } from "@/components/scroll-regions";
 import { SITE_URL } from "@/lib/constants";
 import { pageMetadata } from "@/lib/metadata";
 import { getRegistryItem } from "@/lib/registry";
@@ -106,6 +107,7 @@ export default function InstallationPage() {
           ))}
         </ul>
       </Section>
+      <ScrollRegionsScript />
     </article>
   );
 }

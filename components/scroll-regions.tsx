@@ -11,13 +11,14 @@ import { useEffect } from "react";
 export function ScrollRegionsScript() {
   useEffect(() => {
     const sync = () => {
-      document.querySelectorAll<HTMLElement>(".prose .table-scroll, .prose pre").forEach((el) => {
+      const regions = ".prose .table-scroll, .prose pre, .code-block";
+      document.querySelectorAll<HTMLElement>(regions).forEach((el) => {
         if (el.scrollWidth > el.clientWidth + 1) {
           el.tabIndex = 0;
           el.setAttribute("role", "region");
           el.setAttribute(
             "aria-label",
-            el.tagName === "PRE" ? "Code, scrolls sideways" : "Table, scrolls sideways",
+            el.matches(".table-scroll") ? "Table, scrolls sideways" : "Code, scrolls sideways",
           );
         } else if (el.hasAttribute("role")) {
           el.removeAttribute("tabindex");
