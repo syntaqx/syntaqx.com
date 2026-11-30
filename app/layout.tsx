@@ -7,6 +7,7 @@ import { SimpleIcon } from "@/components/simple-icon";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { SearchButton } from "@/components/search";
 import { Nav, MobileMenu } from "@/components/nav";
+import { ProseLinks } from "@/components/prose-links";
 import { TopProgressBar } from "@/components/top-progress-bar";
 import { Analytics } from "@/components/analytics";
 import { SpeedInsights } from "@vercel/speed-insights/next";
@@ -136,6 +137,7 @@ export default function RootLayout({
         <Suspense fallback={null}>
           <TopProgressBar />
         </Suspense>
+        <ProseLinks />
         <header
           data-pagefind-ignore
           className="sticky top-0 z-50 border-b border-border bg-background/90 backdrop-blur-md"
