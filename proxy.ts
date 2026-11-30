@@ -114,6 +114,17 @@ export async function proxy(request: NextRequest): Promise<Response> {
   const isMcpPath = pathname === "/mcp" || isMcpSubdomain;
   const isApiPath = pathname.startsWith("/api") || isApiSubdomain || isMcpPath;
 
+  // The api and mcp hosts serve no pages, so crawlers stay off them entirely.
+  // Answered before rate limiting so a crawler never spends quota on it.
+  if ((isApiSubdomain || isMcpSubdomain) && pathname === "/robots.txt") {
+    return new Response("User-agent: *\nDisallow: /\n", {
+      headers: {
+        "Content-Type": "text/plain; charset=utf-8",
+        "Cache-Control": "public, max-age=86400",
+      },
+    });
+  }
+
   // Handle CORS preflight for API routes
   if (request.method === "OPTIONS" && isApiPath) {
     return new Response(null, {

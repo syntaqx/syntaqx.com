@@ -187,6 +187,16 @@ describe("proxy: api subdomain", () => {
     expect(res.headers.get("x-middleware-rewrite")).toBe("http://api.syntaqx.com/api/hash");
     expect(res.headers.get("Request-Id")).toBeTruthy();
   });
+
+  it("serves a robots.txt disallowing everything on the api and mcp hosts", async () => {
+    for (const host of ["api.syntaqx.com", "mcp.syntaqx.com"]) {
+      const res = (await proxy(makeRequest(`http://${host}/robots.txt`, { host }))) as Response;
+      expect(res.status).toBe(200);
+      expect(res.headers.get("Content-Type")).toMatch(/^text\/plain/);
+      expect(await res.text()).toBe("User-agent: *\nDisallow: /\n");
+      expect(res.headers.get("x-middleware-rewrite")).toBeNull();
+    }
+  });
 });
 
 describe("proxy: mcp server", () => {

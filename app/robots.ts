@@ -6,6 +6,8 @@ export default function robots(): MetadataRoute.Robots {
     rules: {
       userAgent: "*",
       allow: "/",
+      // The API and MCP server answer here too; they're not pages.
+      disallow: ["/api/", "/mcp"],
     },
     sitemap: `${SITE_URL}/sitemap.xml`,
   };
