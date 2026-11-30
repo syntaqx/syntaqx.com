@@ -564,8 +564,56 @@ const stack: SceneFn = (s) => {
   };
 };
 
-/** Stroke glyphs on a 1 × 1.6 cell, [u, v] with v up: just what the stamp's verdicts need. */
+/** Stroke glyphs on a 1 × 1.6 cell, [u, v] with v up: just what the stamps need (LGTM, ?!, "AGILE"). */
 const GLYPHS: Record<string, [number, number][][]> = {
+  '"': [
+    [
+      [0.3, 1.6],
+      [0.3, 1.05],
+    ],
+    [
+      [0.7, 1.6],
+      [0.7, 1.05],
+    ],
+  ],
+  A: [
+    [
+      [0, 0],
+      [0, 1.6],
+      [1, 1.6],
+      [1, 0],
+    ],
+    [
+      [0, 0.8],
+      [1, 0.8],
+    ],
+  ],
+  I: [
+    [
+      [0.5, 0],
+      [0.5, 1.6],
+    ],
+    [
+      [0.2, 1.6],
+      [0.8, 1.6],
+    ],
+    [
+      [0.2, 0],
+      [0.8, 0],
+    ],
+  ],
+  E: [
+    [
+      [1, 1.6],
+      [0, 1.6],
+      [0, 0],
+      [1, 0],
+    ],
+    [
+      [0, 0.8],
+      [0.7, 0.8],
+    ],
+  ],
   L: [
     [
       [0, 1.6],
@@ -4572,8 +4620,111 @@ const billboard: SceneFn = (s) => {
   };
 };
 
+/**
+ * Product Is More Than a Backlog: the waterfall. Four steps, leadership
+ * towering over the rest, then product, design and engineering, each lower
+ * than the last. A teal channel runs across every step and pours down every
+ * riser, and the tickets ride it: across, over the edge, onto the next step,
+ * until they land in the shipped pool at the bottom. Nothing ever goes back
+ * up. Lettered on the floor in front of all of it, in green: "AGILE". The card
+ * in the corner agrees, with a sprint number and daily standups; its last
+ * line counts what flowed back upstream: zero.
+ */
+const FALLS = [
+  { name: "leadership", h: 7.6 },
+  { name: "product", h: 3.3 },
+  { name: "design", h: 2.0 },
+  { name: "engineering", h: 0.8 },
+];
+const waterfall: SceneFn = (s) => {
+  const T = 10;
+  const [w, y0, b] = [2.2, 1.8, 4.0];
+  // the channel the tickets ride: a strip down the middle of each step's top
+  const ch = { y: y0 + (b - 1.6) / 2, b: 1.6 };
+  const pool = { x: FALLS.length * w + 0.1, a: 1.4, h: 0.25 };
+  const nextH = (i: number) => (i + 1 < FALLS.length ? FALLS[i + 1].h : pool.h);
+  // where a ticket is, u in [0, 1) along the whole run: each step is a slide
+  // across its top, then a drop down its riser onto the next
+  const at = (u: number): V3 => {
+    const seg = Math.min(FALLS.length - 1, Math.floor(u * FALLS.length));
+    const k = u * FALLS.length - seg;
+    const top = FALLS[seg].h + 0.05;
+    const next = nextH(seg) + 0.05;
+    const y = ch.y + 0.45;
+    if (k < 0.7) return [seg * w + 0.2 + (w - 1.1) * ease(k / 0.7), y, top];
+    const f = (k - 0.7) / 0.3;
+    return [seg * w + w - 0.9 + 0.9 * f, y, top + (next - top) * f * f];
+  };
+  // four tickets on the run, staggered so one is always going over an edge
+  const tickets = [0, 0.25, 0.5, 0.75].map((off) => at((((s.t / T + off + 0.1) % 1) + 1) % 1));
+  const stream: V3[] = FALLS.flatMap((f, i): V3[] => [
+    [i * w + 0.1, ch.y + ch.b / 2, f.h + 0.06],
+    [(i + 1) * w, ch.y + ch.b / 2, f.h + 0.06],
+    [(i + 1) * w, ch.y + ch.b / 2, nextH(i) + 0.06],
+  ]);
+  const water: Part[] = FALLS.flatMap((f, i): Part[] => [
+    { kind: "box", box: box(i * w, ch.y, f.h, w, ch.b, 0.04), accent: true },
+    {
+      kind: "box",
+      box: box((i + 1) * w, ch.y, nextH(i), 0.06, ch.b, f.h - nextH(i)),
+      accent: true,
+    },
+  ]);
+  // "AGILE", lettered on the floor in front
+  const stamp = { text: '"AGILE"', x: 0.9, y: 9.3, size: 0.8 };
+  const green: Ink = { good: true, alpha: 0.85 };
+  const parts: Part[] = [
+    { kind: "plane", pts: quad(0, 0, 0, 10, 10), v: 0.09, grid: 10 },
+    ...floorText(stamp.text, stamp.x, stamp.y, 0.01, stamp.size, 0.35, green),
+    ...FALLS.map((f, i): Part => ({
+      kind: "box",
+      box: box(i * w, y0, 0, w, b, f.h),
+      slots: i === FALLS.length - 1,
+    })),
+    { kind: "box", box: box(pool.x, y0, 0, pool.a, b, pool.h), accent: true, soft: true },
+    ...water,
+    { kind: "cable", pts: stream, speed: 0.6, accent: true },
+    ...tickets
+      .sort((p, q) => p[0] + p[1] - (q[0] + q[1]))
+      .map((p): Part => ({ kind: "box", box: box(p[0], p[1], p[2], 0.9, 0.7, 0.1) })),
+    // each step's name off its back-right corner, up into the open space
+    // behind the next (lower) step, so no label lands on another step's face
+    ...FALLS.map((f, i): Part => ({
+      kind: "label",
+      at: [(i + 1) * w, y0, f.h],
+      text: f.name,
+      dx: 1.4,
+      dy: -1.2,
+      accent: i === 0,
+    })),
+    { kind: "label", at: [pool.x + pool.a, y0 + b, pool.h], text: "shipped", dx: 1.2, dy: 0.8 },
+    {
+      kind: "note",
+      fit: ["daily"],
+      lines: [
+        { text: "process", value: "agile", good: true },
+        { text: "sprint", value: "14" },
+        { text: "standups", value: "daily" },
+        { text: "back upstream", value: "0", warn: true, rule: true },
+      ],
+    },
+  ];
+  return {
+    parts,
+    ext: [
+      [0, 10, 0],
+      [10, 0, 0],
+      [10, 10, 0],
+      [0, 0, 0],
+      [0, y0, FALLS[0].h + 1.2],
+    ],
+    axes: ground(10),
+  };
+};
+
 export const scenes = {
   system,
+  waterfall,
   loop,
   weld,
   scaffold,
@@ -4641,6 +4792,7 @@ export const POST_SCENES = [
   "stack",
   "stamp",
   "sprawl",
+  "waterfall",
 ] as const satisfies readonly SceneName[];
 export type PostSceneName = (typeof POST_SCENES)[number];
 
