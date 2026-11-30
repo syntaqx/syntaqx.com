@@ -361,7 +361,7 @@ Design notes:
 
 **Implementation guides**
 
-- [CN: EDI 204 implementation guide, version 4010](https://www.cn.ca/-/media/files/customer-centre/customer-centre-documents/204-implementation-guide-4010.pdf), the half-hour 990, automatic acceptance, purpose codes 00, 01 and 04, and the G62 "Must Respond By" date in local time
+- [CN: EDI 204 implementation guide, version 4010](https://cnr-p-001.sitecorecontenthub.cloud/api/public/content/d1a40328a63243a2a9dd3abef68a1312?v=b9a82f60), the half-hour 990, automatic acceptance, purpose codes 00, 01 and 04, and the G62 "Must Respond By" date in local time
 - [Kroger: Harris Teeter 204 guidelines, version 4030](https://edi.kroger.com/EDIPortal/documents/Maps/ht/HT_204_X12_4030_Guidelines.pdf), purpose codes 00, 01 and 05
 - [C.H. Robinson: Truckload carrier X12 990 (version 4010)](https://www.chrobinson.com/en-US/-/media/ChRobinson/documents/carrier-specs-docs/truckload-carrier-specs/CHR990IB.pdf), the B1 segment, the codes it accepts and its reading of R and U
 - [XPO: 990 specification, X12 4010](https://www.xpo.com/cdn/files/s8/990_spec_x12_4010.pdf), the full B1-04 reservation action code list and the N9 and K1 segments

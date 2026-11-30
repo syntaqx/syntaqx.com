@@ -551,7 +551,7 @@ Design notes:
 
 **Published implementation guides**
 
-- [CN: EDI 204 Implementation Guide, version 4010](https://www.cn.ca/-/media/files/customer-centre/customer-centre-documents/204-implementation-guide-4010.pdf), compliance with the motor carrier industry guide, the 990 within half an hour, automatic acceptance, B2, B2A codes 00, 01 and 04, G62 qualifiers 64, 10, 38, 68 and 54 with time code LT, S5 CL and CU, the sample 204, SM functional group, and MFT, FTP and VAN connections
+- [CN: EDI 204 Implementation Guide, version 4010](https://cnr-p-001.sitecorecontenthub.cloud/api/public/content/d1a40328a63243a2a9dd3abef68a1312?v=b9a82f60), compliance with the motor carrier industry guide, the 990 within half an hour, automatic acceptance, B2, B2A codes 00, 01 and 04, G62 qualifiers 64, 10, 38, 68 and 54 with time code LT, S5 CL and CU, the sample 204, SM functional group, and MFT, FTP and VAN connections
 - [Kroger: Harris Teeter 204 Motor Carrier Load Tender, X12 4030](https://edi.kroger.com/EDIPortal/documents/Maps/ht/HT_204_X12_4030_Guidelines.pdf), version 4030, modified December 15, 2025, B2A codes 00, 01 and 05, stop G62 dates 10 and 68 without times, S5 CL and CU
 - [Kroger: Harris Teeter 214, X12 4010](https://edi.kroger.com/EDIPortal/documents/Maps/ht/HT_214_X12_4010_Guidelines.pdf), version 4010, AT7-01 CD Carrier Departed Delivery Location with NS
 - [C.H. Robinson: Truckload Carrier X12 990](https://www.chrobinson.com/en-US/-/media/ChRobinson/documents/carrier-specs-docs/truckload-carrier-specs/CHR990IB.pdf), version 4010, B1-02 as the load number from the 204's B2-04, B1-04 codes A, D, R and U, R treated as a decline and U as an accept

@@ -464,7 +464,7 @@ The mechanics (typed actors, append-only history, snapshots) are in [Audit Trail
 - [ServiceTitan: Franchise management software](https://www.servicetitan.com/franchise-management-software), franchisor reporting of sales, revenue and KPIs across locations
 - [Franchise Chatter: Mr. Rooter franchise review 2026](https://www.franchisechatter.com/2026/06/21/mr-rooter-franchise-review-2026-costs-fees-news-average-revenues-and-or-profits/), royalty and marketing fees from the 2026 disclosure document (third-party summary)
 - [1851 Franchise: Lawn Doctor franchise costs](https://1851franchise.com/lawn-doctor-franchise-costs-fees-profits-2721418), royalty and technology fee (third-party summary)
-- [Skimmer: Manage route assignments](https://thepooldeck.getskimmer.com/manage-a-route-73/manage-route-assignments-web-skimmer-help-center-276), permanent weekly pool stops with a service day and stop date
+- [Skimmer: Manage route assignments](https://support.getskimmer.com/en/articles/16949058-manage-route-assignments), permanent weekly pool stops with a service day and stop date
 - [Launch27: Frequencies overview](https://intercom.help/Launch27/en/articles/4259417-frequencies-overview), recurring cleaning bookings with a discount per frequency
 - [Swept: Cleaning company time tracking](https://sweptworks.com/cleaning-company-time-tracking-app), scheduled versus actual hours to find underbid sites
 - [Successware: Price book](https://www.successware.com/blog/2021/november/did-you-know-price-book/), the flat-rate price book as the center of the platform

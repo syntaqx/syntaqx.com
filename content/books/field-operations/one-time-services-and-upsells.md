@@ -279,7 +279,7 @@ Record shape and capture are in [Audit Trails](/docs/building-blocks/audit-trail
 - [Jobber: Create a one-off job](https://help.getjobber.com/en/articles/create-a-one-off-job/), one-off and recurring jobs as separate kinds and invoicing at the end
 - [Jobber: Optional line items on quotes](https://help.getjobber.com/en/articles/optional-line-items-on-quotes/), client-selected add-ons, recommended pre-selection, and selected items becoming job lines
 - [FieldRoutes: Adding a service type subscription](https://knowledgebase.fieldroutes.com/docs/adding-a-service-type-subscription.md), the One Time frequency, initial invoice timing and template, contract value and add-on services
-- [Skimmer: Create, edit or delete a work order](https://thepooldeck.getskimmer.com/create-and-schedule-work-orders-76/create-edit-or-delete-a-work-order-app-skimmer-help-center-270), unscheduled work orders that join the route once a technician and date are set
+- [Skimmer: Create, edit or delete a work order](https://support.getskimmer.com/en/articles/16949268-create-edit-or-delete-a-work-order-mobile), unscheduled work orders that join the route once a technician and date are set
 - [FarEye: API self-guide](https://developer.fareyeconnect.com/self-guide.html), value-added service codes for installation, assembly and haul-away with extended dwell time
 - [ServiceTitan: Apply membership discounts](https://help.servicetitan.com/docs/apply-membership-discounts), Member Discount and Potential Savings sections on invoices
 - [ServiceTitan: Basic memberships workflows](https://help.servicetitan.com/docs/basic-memberships-workflows), selling memberships and add-ons on invoices and estimates

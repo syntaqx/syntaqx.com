@@ -401,7 +401,7 @@ Design notes:
 - [GitHub: google/meridian](https://github.com/google/meridian), geo-level data and calibration
 - [Google Meridian: Set custom priors using past experiments](https://developers.google.com/meridian/docs/advanced-modeling/set-custom-priors-past-experiments), calibration and how MMMs and experiments differ
 - [GitHub: facebookexperimental/Robyn](https://github.com/facebookexperimental/Robyn), ridge regression, adstock and saturation
-- [GitHub: facebookincubator/GeoLift](https://github.com/facebookincubator/GeoLift), geo-level lift with synthetic control
+- [GitHub: facebookincubator/GeoLift-Legacy](https://github.com/facebookincubator/GeoLift-Legacy), geo-level lift with synthetic control
 
 **In practice**
 

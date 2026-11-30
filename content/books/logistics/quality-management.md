@@ -412,7 +412,7 @@ The mechanics (typed actors, append-only history, tamper evidence) are in [Audit
 - [Ford: Customer-Specific Requirements for PPAP (effective November 9, 2026)](https://www.iatfglobaloversight.org/wp/wp-content/uploads/2026/11/Ford-Specifics-for-PPAP_Nov-2026-SCCAF.pdf), the AIAG fourth edition's sections 2.2.1 to 2.2.18, submission levels 1, 3 and 5, and interim approval under a deviation
 - [Ford: Customer-Specific Requirements for IATF 16949 (effective November 9, 2026)](https://www.iatfglobaloversight.org/wp/wp-content/uploads/2026/11/Ford-IATF-CSR_Nov-2026-SCCAF.pdf), Global 8D, the 24-hour response and the 15-day 8D
 - [Volvo Group: IATF 16949 Customer-Specific Requirements (February 28, 2025)](https://www.iatfglobaloversight.org/wp/wp-content/uploads/2025/02/CSR-Volvo-V2-20250228-1.pdf), 8D as the mandatory method and its 24-hour, 48-hour, 10- and 20-working-day clocks
-- [Magna: Global Supplier Operational Requirements (revision 1.1, January 2024)](https://www.magna.com/docs/default-source/suppliers/2024-global-supply-chain-requirements/magna-global-supply-chain-requirements_1-1_jan24-01.pdf?sfvrsn=5ee1d80b_11), AIAG level 3 as the default PPAP submission and annual revalidation
+- [Magna: Global Supplier Operational Requirements (January 2024)](https://www.magna.com/docs/default-source/suppliers/2026-global-supply-chain-requirements/revised_magna-global-supply-chain-requirements_jan24-01.pdf?sfvrsn=9a54889a_31), AIAG level 3 as the default PPAP submission and annual revalidation
 
 **In practice**
 

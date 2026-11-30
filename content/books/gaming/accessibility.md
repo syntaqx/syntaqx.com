@@ -349,7 +349,7 @@ The XAGs are written to be tested, and most of their numbers can be checked by m
 
 - [Game Accessibility Guidelines: Full list](https://gameaccessibilityguidelines.com/full-list/), basic, intermediate and advanced guidelines across motor, cognitive, vision, hearing, speech and general
 - [ASA: Flashing images in advertising](https://www.asa.org.uk/news/flashing-images-in-advertising.html), Annex 1 of Ofcom's guidance note as the UK technical standard and the expectation of a Harding FPA test or equivalent
-- [HardingFPA for games](https://www.hardingfpa.com/hardingfpa-for-games/games-industry/), live analysis from console, PC or handheld over HDMI or captured files, at any point in development
+- [HardingFPA for games](https://www.hardingfpa.com/hardingfpa-for-games/), live analysis from console, PC or handheld over HDMI or captured files, at any point in development
 - [Laura Kate Dale: Why games don't have epilepsy safe mode settings](https://laurakbuzz.com/2020/08/28/the-important-reason-games-dont-have-epilepsy-safe-mode-settings-access-ability/), no game can be guaranteed safe; "effects intensity" wording
 - [Playdate: Reduce Flashing mode](https://help.play.date/accessibility/reduce-flashing/), the first-launch question and the system-wide setting games can read
 - [Xbox Wire: Xbox Adaptive Controller now available](https://news.xbox.com/en-us/2018/09/04/xbox-adaptive-controller-now-available/), September 4, 2018, $99.99, Copilot

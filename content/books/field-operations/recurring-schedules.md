@@ -238,6 +238,6 @@ Recurring schedules generate disputes long after the fact: "you only came three 
 - [Jobber: New schedule](https://help.getjobber.com/en/articles/new-schedule/), unscheduled visits in a sortable panel and on the map
 - [LawnPro: Multi-step programs](https://lawnprosoftware.com/features/multi-step-programs), program templates of ordered steps with days between them
 - [GorillaDesk: Recurring jobs](https://intercom.help/gorilladesk/en/articles/1089485-recurring-jobs), next job on completion and month exceptions
-- [Skimmer: Manage route assignments](https://thepooldeck.getskimmer.com/manage-a-route-73/manage-route-assignments-web-skimmer-help-center-276), permanent weekly pool routes versus one-time moves
+- [Skimmer: Manage route assignments](https://support.getskimmer.com/en/articles/16949058-manage-route-assignments), permanent weekly pool routes versus one-time moves
 - [Solea: Scheduling and dispatch](https://www.solea.ai/product/scheduling-dispatch), overnight auto-scheduling with a freeze window and a job pool for unplaced work
 - [ServiceNow: Field service holiday schedules](https://www.servicenow.com/docs/r/DBkKvgbNn2vmEpXdLk9O2w/6Gsx23mhIpgTjuMViPVB2w), location-based holiday calendars and shift conflict warnings

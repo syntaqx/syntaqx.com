@@ -242,7 +242,7 @@ A client crashes in three places, and each needs its own capture: native crashes
 - [Steam: Steam Client Update Released](https://store.steampowered.com/oldnews/195171), shared code across Steam Desktop, Steam Deck and Big Picture Mode (June 2023)
 - [Epic Games Store: The new Epic Games Launcher is finally here in Preview](https://store.epicgames.com/en-US/news/epic-games-launcher-preview), the October 14, 2026 preview, platforms, faster cold starts and cross-product parties and voice chat
 - [Gaming.net: Epic says it vibe coded its rebuilt launcher](https://www.gaming.net/epic-games-says-it-vibe-coded-its-rebuilt-launcher-now-in-preview/), secondary report of Epic's cold-start figures against Steam
-- [EA: The EA app](https://www.ea.com/en-gb/inside-ea/news/ea-app), EA's description of its client and background updates
+- [EA: The EA app](https://www.ea.com/news/ea-app), EA's description of its client and background updates
 - [Microsoft DevBlogs: React Native at Build 2020](https://devblogs.microsoft.com/react-native/2020-06-01-build2020recap/), the Xbox (Beta) app for PC on React Native for Windows (June 2020)
 - [Thurrott: Xbox app rebuilt in React Native](https://www.thurrott.com/?p=236311), secondary report quoting Microsoft on the move from Electron and memory use (June 2020)
 - [Ubisoft News: The next evolution of Ubisoft Connect is here](https://news.ubisoft.com/en-gb/article/45npDyJWSNathaIDK3gvLp/the-next-evolution-of-ubisoft-connect-is-here), the technological overhaul and one UI tech stack (June 2023)
