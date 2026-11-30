@@ -106,13 +106,28 @@ export function TopProgressBar() {
       start();
     }
 
+    // A link the client router doesn't handle (prose links are plain <a>)
+    // starts the bar, then the browser loads the next page in full. Coming
+    // back restores this page from the back/forward cache exactly as it was
+    // frozen, bar mid-trickle, and no route change will ever finish it.
+    function onPageShow(e: PageTransitionEvent) {
+      if (!e.persisted) return;
+      loading.current = false;
+      clearTimers();
+      setVisible(false);
+      setWidth(0);
+      route.current = window.location.pathname + window.location.search;
+    }
+
     route.current = window.location.pathname + window.location.search;
 
     document.addEventListener("click", onClick, true);
     window.addEventListener("popstate", onPopState);
+    window.addEventListener("pageshow", onPageShow);
     return () => {
       document.removeEventListener("click", onClick, true);
       window.removeEventListener("popstate", onPopState);
+      window.removeEventListener("pageshow", onPageShow);
       clearTimers();
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
