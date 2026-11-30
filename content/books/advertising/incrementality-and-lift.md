@@ -374,7 +374,7 @@ The mechanics (typed actors, append-only history) are in [Audit Trails](/docs/bu
 - [Google Ads Help: About Conversion Lift](https://support.google.com/google-ads/answer/12003020), user-based and geography-based studies, treatment and control groups, the metrics and limited availability
 - [Google: Meridian updates](https://business.google.com/us/accelerate/announcements/meridian-updates/), GeoX as a cross-platform geo-experiment solution available globally and automated calibration (undated page)
 - [Meta for Developers: Ad Study](https://developers.facebook.com/docs/marketing-api/reference/ad-study/), study types including LIFT and GEO_LIFT, cells and percentages, confidence level, observation period and the constraints once running
-- [Meta: GeoLift (GitHub)](https://github.com/facebookincubator/GeoLift), synthetic control geo experiments, power calculators, market selection, R and the MIT license
+- [Meta: GeoLift (GitHub, legacy repository)](https://github.com/facebookincubator/GeoLift-Legacy), synthetic control geo experiments, power calculators, market selection, R and the MIT license
 
 **Specifications**
 

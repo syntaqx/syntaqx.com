@@ -315,4 +315,4 @@ A patcher is a privileged path onto millions of machines, and its records answer
 - [Riot Games: Bug Blog: TFT Bugs and Patches](https://www.riotgames.com/en/news/bug-blog-tft-bugs-and-patches), full patches, server micropatches and cross-play testing after a mobile-only patch (July 2021)
 - [Riot Games: Riot Client background patching](https://www.riotgames.com/en/news/riot-client-background-patching-valorant), opt-in background patching (May 2023)
 - [Android Developers Blog: Reducing the size of app updates by 65 percent](https://android-developers.googleblog.com/2016/12/saving-data-reducing-the-size-of-app-updates-by-65-percent.html), File-by-File patching and its cost on device (December 2016)
-- [EA: The EA app](https://www.ea.com/en-gb/inside-ea/news/ea-app), background updates in a publisher launcher
+- [EA: The EA app](https://www.ea.com/news/ea-app), background updates in a publisher launcher
