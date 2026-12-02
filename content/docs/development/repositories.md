@@ -1,17 +1,19 @@
 +++
 title = "Repositories & Local Development"
 nav_title = "Repos & Local Dev"
-description = "One repository per product, trunk-based development with short branches, one command from clone to running, and formatters and linters CI enforces."
+description = "A monorepo by default, split only when complexity or isolation warrants it, trunk-based development, one command from clone to running, and CI-enforced linting."
 category = "Development"
 order = 122
 tags = ["process", "git", "monorepo", "local-development", "tooling"]
 +++
 
-A repository is where every engineer starts every day, so its friction is paid on every change. A setup that takes a day costs one day per new hire; a branch that lives for three weeks costs a merge nobody wants to do; a formatting argument in review costs a reviewer's attention that should have gone to the design. None of this is glamorous, and all of it compounds. The defaults here keep the daily loop short: one repository per product, one long-lived branch, one command to a running system, and machines arguing about style instead of people.
+A repository is where every engineer starts every day, so its friction is paid on every change. A setup that takes a day costs one day per new hire; a branch that lives for three weeks costs a merge nobody wants to do; a formatting argument in review costs a reviewer's attention that should have gone to the design. None of this is glamorous, and all of it compounds. The defaults here keep the daily loop short: one repository, one long-lived branch, one command to a running system, and machines arguing about style instead of people.
 
-## One Repository per Product
+## A Monorepo by Default
 
-My default is **one repository per product or team boundary**, holding every service, library, job and piece of infrastructure code that ships together. Not one repository per service, and not one repository for the whole company until there's a team whose job is making that work.
+My default is **one repository**: every service, library, job, frontend and piece of infrastructure code in one place, with one history. Not one repository per service, and not a new repository because a new project started.
+
+It's the repository half of the architecture default. A system starts as a [modular monolith](/docs/architecture/service-boundaries#start-with-a-modular-monolith), one deployable with real module boundaries, and a service is extracted only for a [concrete reason](/docs/architecture/service-boundaries#when-to-split). In the repository, a module is a directory, and an extracted service is a new directory and a new deployable, not a new repository. The boundary moves at runtime; the code stays where every caller can still see it and change it in the same pull request.
 
 The case for keeping things together:
 
@@ -20,7 +22,7 @@ The case for keeping things together:
 - **Refactoring is cheap.** Renaming a function across the codebase is a search and a PR, not a migration plan.
 - **One place to look.** Search, onboarding, CI configuration and conventions exist once. A new engineer clones one thing.
 
-Google's own account of its single repository ([Potvin and Levenberg, 2016](https://research.google/pubs/why-google-stores-billions-of-lines-of-code-in-a-single-repository/)) describes it as a "common source of truth" for tens of thousands of developers, and reviews the trade-offs alongside the advantages. The trade-offs are real, and they're the subject of the next section.
+Google's own account of its single repository ([Potvin and Levenberg, 2016](https://research.google/pubs/why-google-stores-billions-of-lines-of-code-in-a-single-repository/)) describes it as a "common source of truth" for tens of thousands of developers, and reviews the trade-offs alongside the advantages. The trade-offs are real, and they're what the tooling and the split rules below are for.
 
 ### What Makes One Repository Work
 
@@ -35,13 +37,15 @@ Start with the language's native workspaces and path filters in CI. Reach for Ba
 
 ### When to Split
 
-Separate repositories earn their cost when the boundary is real:
+A separate repository earns its cost when complexity or isolation warrants it, not before:
 
+- **Isolation from repository-wide changes.** One lockfile and one CI mean a framework upgrade, a toolchain bump or a sweeping refactor reaches everything at once. That's the point for code that moves together, and the wrong default for code that has to stay put: a legacy system frozen until it's retired, a component pinned to an older runtime, a prototype whose dependencies shouldn't land in everyone's lockfile.
+- **Complexity the tooling no longer absorbs.** When a part of the code shares little with the rest and keeping it in costs more build-graph work, CI time or ownership rules than the team can keep fast, even with affected-only builds and caching, moving it out is cheaper than the build system it would take to keep it.
 - **Different access.** Code that a contractor, a partner or the public can see (an open-source SDK, a client library) lives on its own, because repository permissions are coarse. The same goes for code under a stricter compliance scope, where the audit boundary is easier to defend as a repository.
 - **Different release rhythm and consumers.** A library published for outside consumers, versioned with [SemVer](/docs/development/dependencies#semantic-versioning) and released on its own schedule, is a product, not internal code.
 - **Different organizations.** Teams that never change code together, in different reporting lines, with nothing shared but an API, gain little from one history and pay for one CI.
 
-Splitting because the repository "feels big" is the wrong reason. Big is a tooling problem; split is a coordination problem, and coordination is the more expensive of the two.
+Splitting because the repository "feels big" is the wrong reason. Big is a tooling problem; split is a coordination problem, and coordination is the more expensive of the two. When code does move out, it leaves the way a service leaves the monolith: through a published interface (a versioned package or an API), never a copy that both sides keep editing.
 
 ## Layout
 

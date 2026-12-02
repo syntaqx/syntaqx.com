@@ -17,7 +17,7 @@ One deployable, many modules. Each module has:
 - **Its own tables.** Other modules don't join against them or write to them.
 - **No circular dependencies,** enforced in CI with a dependency linter. Boundaries enforced by good intentions erode one convenient import at a time.
 
-This gets most of what services promise (clear ownership, code you can reason about in isolation) without what they cost: network calls that fail, distributed transactions you can't have, partial outages, and contracts that need versioning. Because the boundaries are already real, extracting a module later is a deployment change, not a rewrite.
+This gets most of what services promise (clear ownership, code you can reason about in isolation) without what they cost: network calls that fail, distributed transactions you can't have, partial outages, and contracts that need versioning. Because the boundaries are already real, extracting a module later is a deployment change, not a rewrite, and the extracted service stays in the [same repository](/docs/development/repositories#a-monorepo-by-default).
 
 Starting with services gets the order backwards. Early on you don't know where the domain's seams are, and inside a monolith moving a boundary is a refactor, while between services it's a migration. Martin Fowler's [MonolithFirst](https://martinfowler.com/bliki/MonolithFirst.html) makes the same argument: almost every successful microservice system he saw started as a monolith that got too big.
 
