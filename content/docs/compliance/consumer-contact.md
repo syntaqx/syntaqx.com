@@ -57,7 +57,7 @@ For the system, that means a STOP is recorded against the purpose of the message
 
 ## Calling Hours and Do-Not-Call
 
-- **Calling hours.** Telephone solicitations only between **8 a.m. and 9 p.m.**, local time at the called party's location. Not the caller's time zone, and not UTC.
+- **Calling hours.** Telephone solicitations only between **8 a.m. and 9 p.m.**, local time at the called party's location (64.1200(c)(1)), and 64.1200(e) applies that to text messages to wireless numbers too. Not the caller's time zone, and not UTC. This is the FCC's rule, not a carrier one, and it covers solicitations: informational messages and messages to someone who invited them fall outside it.
 - **Do-not-call.** A residential subscriber's request not to receive telemarketing must be honored within ten business days and **for five years**. The National Do Not Call Registry applies to telephone solicitations unless an exemption fits, such as an established business relationship: a purchase or transaction within the prior **18 months**, or an inquiry within the prior **three months**.
 - **Artificial or prerecorded messages** must identify the business responsible at the start and give a callback number; telemarketing ones must also offer an automated, interactive voice or key-press opt-out.
 
