@@ -47,7 +47,7 @@ Commerce contacts fall into a short list, each with an owner elsewhere in the vo
 | **Product questions** | Fit, compatibility, use | Product content | [Product Information & Content](/books/commerce/product-information) |
 | **Account and privacy** | Sign-in, email change, deletion | Account recovery, the privacy request process | [Customers, Accounts & Privacy](/books/commerce/customers-and-accounts) |
 
-WISMO is often called the largest category, though I found no published benchmark with a stated method for its share of contacts; it is certainly the most avoidable, because every fact needed to answer it already exists in the carrier's events. <!-- source-gap: wismo-share | missing | WISMO's share of ecommerce support contacts | closes with: a helpdesk vendor's or research firm's published benchmark with its method | checked: 2026-11-22 -->
+WISMO is often called the largest category. eDesk's November 2026 benchmark, a 30-day snapshot of 4,935,858 support tickets from thousands of sellers on its helpdesk, puts order-status questions at 19.2% of tickets, second to post-sales support at 29.2% ([eDesk: State of Ecommerce Customer Support 2026](https://www.edesk.com/blog/state-of-ecommerce-customer-support-2026/)). WISMO is certainly the most avoidable, because every fact needed to answer it already exists in the carrier's events.
 
 ## WISMO and Self-Service
 
@@ -279,6 +279,7 @@ Design notes:
 - [Gladly: Pricing](https://www.gladly.ai/pricing/), lifelong customer memory and quote-based pricing
 - [Kustomer: Pricing](https://www.kustomer.com/pricing/), assessment-based pricing, pay-as-you-go voice and included AI features
 - [Shopify Help Center: Order status page](https://help.shopify.com/en/manual/fulfillment/setup/order-status-page), tracking, shipment status and guest verification
+- [eDesk: State of Ecommerce Customer Support 2026 (November 19, 2026)](https://www.edesk.com/blog/state-of-ecommerce-customer-support-2026/), order status at 19.2% of tickets in a 30-day snapshot of 4,935,858 tickets
 
 **Law and filings**
 
