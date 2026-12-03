@@ -144,6 +144,18 @@ A bug is behavior that's wrong: the system doesn't do what it should. [Tech debt
 - **A bug that keeps recurring is debt.** If the same area produces a third bug of the same kind, the escaped-defect review should say so, and the fix is a debt item with the bugs linked as its interest.
 - **Debt is not a bug because it's annoying.** "This module is hard to read" isn't a defect; filing it as one inflates the bug count and hides the real ones.
 
+## Bugs Versus Product Problems
+
+A bug is the product failing to do what it was built to do. Some reports describe a product doing exactly what it was built to do, and that's the problem: the design is wrong, not the code. Fixing those as bugs changes intended behavior through the back door, one ticket at a time, with nobody deciding the product should change. The signs:
+
+- **Expected disagrees with the spec, not the code.** The behavior matches what a test asserts or a doc describes, and the reporter still expected something else.
+- **Many reports, different words, no errors.** Customers keep describing the same confusion, and nothing in the logs is failing.
+- **The fix is a choice.** Two reasonable behaviors exist, and nothing written says which is right.
+- **Support has a standing workaround** it gives out every week.
+- **Fixing it moves the complaint.** The change makes this report go away and starts another.
+
+These leave triage as a product question, routed to the product owner with the evidence, not as a bug in the queue. The outcome is a decision: change the design (a [problem statement](/docs/product/problem-statements), then work), or keep it and close the report as intended behavior with the reason written down. An agent working bug tickets follows the same line mechanically: a fix that would change what an existing test asserts, or one with nothing to assert against, stops and goes to a person ([Autonomous Engineering](/docs/development/autonomous-engineering#bug-or-product-problem)).
+
 ## References
 
 **Reference**
