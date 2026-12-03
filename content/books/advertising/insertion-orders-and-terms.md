@@ -238,8 +238,8 @@ CREATE TABLE contract_terms (              -- a standard terms document version 
   discrepancy_tolerance_bp          INT NOT NULL,        -- 3.0: 1000
   discrepancy_uplift_bp             INT,                 -- 3.0: 1000, "plus a 10% upward adjustment"
   breach_cure_days                  SMALLINT,            -- 3.0: 10
-  ivt_remedy_givt_bp                INT,                 -- reported 2026 draft: 200
-  ivt_remedy_sivt_bp                INT,                 -- reported 2026 draft: 10
+  ivt_remedy_givt_bp                INT,                 -- Direct Buy 1.0: set in the order, no number
+  ivt_remedy_sivt_bp                INT,                 -- Direct Buy 1.0: set in the order, no number
   default_liability                 TEXT NOT NULL CHECK (default_liability IN ('sequential',
                                       'joint', 'agency', 'advertiser')),
   document_ref                      TEXT NOT NULL,       -- the document and its revision
@@ -309,7 +309,7 @@ ALTER TABLE insertion_orders VALIDATE CONSTRAINT insertion_orders_accepted_by_ch
 ALTER TABLE insertion_orders VALIDATE CONSTRAINT insertion_orders_third_party_ad_server_fk;
 ```
 
-The 3.0 terms as a row; a row for the 2026 framework waits for the final text, with the reported draft values held under a separate draft code if needed meanwhile:
+The 3.0 terms as a row. The 2026 framework has no complete set of defaults to copy into one: the Direct Buy Addendum defaults cancellation notice to 10 business days (guaranteed), 5 business days (non-guaranteed) and 30 days (flat fee), but the General Terms leave the payment term for the parties to fill in and the addendum sets the IVT threshold in the order, so its rows are written per agreement from the signed documents:
 
 ```sql
 INSERT INTO contract_terms (code, title, cancel_notice_day_basis,
@@ -329,7 +329,7 @@ Design notes:
 - **Contract lines and delivery lines are different rows.** An IO line is what was sold; a line item is what the ad server delivers. One IO line can be fulfilled by several line items (split by creative or targeting), a make-good adds a line item with no new IO line, and a cancellation changes the IO line's status while the line item stops through pacing. `insertion_order_lines.line_item_id` links them; billing reads the IO line's rate and the line item's delivery.
 - **Acceptance is recorded, including by impression.** `accepted_by = 'first_impression'` with the timestamp of the first impression is how the system shows when the terms bound the parties, and the ad server refuses to serve line items of IOs in `draft` or `sent`.
 - **Revisions need two approvals; notices don't.** A cancellation is unilateral (a notice with a computed effective time and amount owed), a termination for cause starts with a notice and a cure period, and everything else needs both sides' approval before delivery changes.
-- **The 2026 values are flagged until verified.** Rows for the new IAB framework carry the reported draft values in a separate version code so that, once the final text is read, a corrected row replaces them without touching 3.0 IOs.
+- **2026 framework rows come from the signed documents.** The General Terms v1.1 and Direct Buy Addendum v1.0 are forms with options to select (payment term, cancellation notice, IVT threshold), so each agreement under them gets its own row, under its own version code, with the options the parties chose, without touching 3.0 IOs.
 - **Liability is per IO and drives collections.** `insertion_orders.liability` defaults from the terms; under `sequential`, the receivable's debtor depends on clearance confirmation, which [Advertiser Payments & Credit](/books/advertising/advertiser-payments-and-credit) tracks.
 
 ## Auditing
