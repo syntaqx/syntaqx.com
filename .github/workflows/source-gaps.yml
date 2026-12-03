@@ -1,0 +1,81 @@
+name: Source gaps
+
+# Claims marked with a `source-gap` comment, listed monthly once their last
+# recheck is 90 days old. Stale gaps open (or update) one issue, and a run
+# with none closes it. Nothing here edits content or bumps `checked:` dates:
+# a gap is rechecked by someone who actually opens the sources. See AGENTS.md.
+
+on:
+  schedule:
+    - cron: "0 14 1 * *" # the 1st of each month, 14:00 UTC
+  workflow_dispatch:
+
+concurrency:
+  group: source-gaps
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+  issues: write
+
+env:
+  ISSUE_TITLE: Stale source gaps
+  STALE_DAYS: 90
+  LISTED: 100 # issue bodies cap at 65,536 characters
+
+jobs:
+  check:
+    name: List stale gaps
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+
+      - name: List gaps
+        id: list
+        run: |
+          node scripts/source-gaps.mjs --json --stale "$STALE_DAYS" > gaps.json
+          count=$(jq length gaps.json)
+          echo "count=$count" >> "$GITHUB_OUTPUT"
+          blob="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/blob/$GITHUB_SHA"
+          {
+            echo "$count source gaps were last checked $STALE_DAYS or more days ago, oldest first."
+            echo "Recheck by opening the sources: cite and delete the marker when one turns up, bump \`checked:\` only after a real recheck."
+            echo
+            jq -r --arg blob "$blob" --argjson n "$LISTED" '
+              sort_by(.checked)[:$n][]
+              | (.where | split(":")) as [$file, $line]
+              | "- [ ] `\(.id)` (\(.kind), checked \(.checked)), [\($file):\($line)](\($blob)/\($file)#L\($line))\n  \(.claim)\n  Closes with: \(.closesWith)"
+            ' gaps.json
+            if [ "$count" -gt "$LISTED" ]; then
+              echo
+              echo "And $((count - LISTED)) more: \`npm run gaps -- --stale $STALE_DAYS\`."
+            fi
+            echo
+            echo "From [this run]($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID)."
+          } > body.md
+          cat body.md >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Open or update the issue
+        if: steps.list.outputs.count != '0'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          number=$(gh issue list --state open --search "in:title \"$ISSUE_TITLE\"" --json number --jq '.[0].number')
+          if [ -n "$number" ]; then
+            gh issue edit "$number" --body-file body.md
+          else
+            gh issue create --title "$ISSUE_TITLE" --body-file body.md
+          fi
+
+      - name: Close the issue when none are stale
+        if: steps.list.outputs.count == '0'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          number=$(gh issue list --state open --search "in:title \"$ISSUE_TITLE\"" --json number --jq '.[0].number')
+          if [ -n "$number" ]; then
+            gh issue close "$number" --comment "No source gaps older than $STALE_DAYS days as of [this run]($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID)."
+          fi
