@@ -26,7 +26,7 @@ As of November 2026, from vendor product pages (each vendor's claims are its own
 | **Trimble** | TMW.Suite, TruckMate, Trimble TMS for Carriers | TMW.Suite, "our enterprise level TMS solution" for truckload carriers, brokers, 3PLs and private fleets; TruckMate for LTL, intermodal and "complex trucking companies"; "AI-powered dispatch and order management" in TMS for Carriers | TMS for Carriers tracks "driver and equipment compliance deadlines" | TruckMate runs "from order entry to settlement" |
 | **Trimble** | TMT Fleet Maintenance | Not applicable | Preventive maintenance, repairs and warranty recovery; "real-time engine diagnostics" connected to "shop work orders and parts inventory"; fault code tracking | Not applicable |
 
-McLeod Software, whose LoadMaster product is a long-standing carrier TMS, refused automated fetches of its site, so it appears here without its own description. <!-- source-gap: logistics-carrier-ops-mcleod | missing | McLeod LoadMaster's scope for asset carriers | closes with: McLeod's product pages or a public customer filing describing LoadMaster | checked: 2026-11-22 -->
+McLeod Software, whose LoadMaster product is a long-standing carrier TMS, refused automated fetches of its site, so it appears here without its own description. <!-- source-gap: logistics-carrier-ops-mcleod | missing | McLeod LoadMaster's scope for asset carriers | closes with: McLeod's product pages or a public customer filing describing LoadMaster | checked: 2026-12-03 -->
 
 Three patterns:
 

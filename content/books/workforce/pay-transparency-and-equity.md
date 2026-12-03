@@ -23,7 +23,7 @@ What pay equity and compensation vendors publish, and what ATS and HRIS vendors 
 | **Payscale** | Compensation data and software | "Analyze pay equity with auditable methodology" |
 | **Syndio** | Pay equity software | "the pay equity leader trusted by 350+ global enterprises," with "EU Pay Transparency Directive readiness built in: continuous pay gap reporting across jurisdictions" |
 
-<!-- source-gap: wf-pay-vendors | missing | public product documentation for Trusaic, Carta Total Compensation, Mercer and HCM suites' pay transparency features | closes with: public product or help pages describing range management and pay gap reporting | checked: 2026-11-22 -->
+<!-- source-gap: wf-pay-vendors | missing | public product documentation for Trusaic, Carta Total Compensation, Mercer and HCM suites' pay transparency features | closes with: public product or help pages describing range management and pay gap reporting | checked: 2026-12-03 -->
 
 The industry's split is between systems that hold the ranges (compensation planning and the job architecture in the HRIS), systems that publish them (the ATS and job boards), and systems that analyze outcomes (pay equity tools that read the HRIS's job, pay and demographic data). The data model below follows the same split.
 
@@ -53,7 +53,7 @@ The rules as of November 2026. Rows marked *secondary* rest on Brightmine's char
 | **Virginia** | Va. Code 40.1-28.7:12 (2026 Acts, cc. 996 and 1063) | No size threshold in the section | "the wage, salary, or wage or salary range" in "each public and internal posting for each job, promotion, transfer, or other employment opportunity" | Salary history ban, cause of action and civil penalty | In the published code; effective date not stated there |
 | **New York City** | *secondary* | Four or more employees | Range in any ad for a job, promotion or transfer | | Yes |
 
-<!-- source-gap: wf-pay-primaries | secondary | Hawaii, Illinois and New York City pay transparency rules, Connecticut's 2026 posting amendment, Maine's and Virginia's effective dates, and effective dates for California's 432.3 posting rule, Minnesota and New York State | closes with: each statute or agency page (ilga.gov certificate error, capitol.hawaii.gov and codelibrary.amlegal.com 403 on Nov 22, 2026) | checked: 2026-11-22 -->
+<!-- source-gap: wf-pay-primaries | secondary | Hawaii, Illinois and New York City pay transparency rules, Connecticut's 2026 posting amendment, Maine's and Virginia's effective dates, and effective dates for California's 432.3 posting rule, Minnesota and New York State | closes with: each statute or agency page (ilga.gov certificate error, capitol.hawaii.gov and codelibrary.amlegal.com 403 on Nov 22, 2026) | checked: 2026-12-03 -->
 
 Cities add their own (Brightmine lists Jersey City at five or more employees, Cleveland at 15 or more and Columbus from January 1, 2027, among others), and the chart counts 27 jurisdictions in all.
 
@@ -101,7 +101,7 @@ The EEO-1 requires "all private sector employers with 100 or more employees, and
 - **The proposal.** "Removal of Reporting Requirements" (91 FR 46332, published July 23, 2026) would rescind the EEO-1 through EEO-6 reports and the related recordkeeping and record preservation requirements in 29 CFR part 1602, which the EEOC calls "inconsistent with equal employment opportunity law and potentially unconstitutional." Comments closed August 24, 2026, after a public hearing noticed July 30.
 - **The status.** No final rule appears in the Federal Register's EEOC listing as of November 22, 2026 (the latest EEOC items are meeting notices and an ADEA waiver collection extension), and the proposal itself says the Commission will include other part 1602 revisions in "the final rule issued at the conclusion of this rulemaking." The reporting requirement remains in the regulations until a final rule removes it.
 
-<!-- source-gap: wf-pay-eeo1-final | status | whether the EEOC finalizes the rescission of EEO-1 reporting and part 1602 recordkeeping | closes with: a final rule in the Federal Register or a 2025 collection notice on eeoc.gov | checked: 2026-11-22 -->
+<!-- source-gap: wf-pay-eeo1-final | status | whether the EEOC finalizes the rescission of EEO-1 reporting and part 1602 recordkeeping | closes with: a final rule in the Federal Register or a 2025 collection notice on eeoc.gov | checked: 2026-12-03 -->
 
 A system should keep the EEO-1's data model even if the federal report goes: California's and Massachusetts' reports use its job categories and demographic categories, pay equity analyses use the same groupings, and an employer's own records of the snapshot it filed for 2024 stay within their retention period. What changes is that the federal filing becomes a `filings` row the calendar stops generating once the rule's effective date passes.
 
@@ -122,7 +122,7 @@ Directive (EU) 2023/970 binds employers through national law, and Member States 
 
 Transposition is uneven. The EUR-Lex national transposition page (updated weekly, with Member States solely responsible for its content) lists notified measures from 17 Member States (Austria, Belgium, Bulgaria, Czechia, Estonia, Finland, Greece, Italy, Latvia, Lithuania, Malta, Poland, Romania, Slovakia, Slovenia, Spain and Sweden) and none from ten (Croatia, Cyprus, Denmark, France, Germany, Hungary, Ireland, Luxembourg, the Netherlands and Portugal), as of November 2026. A notification shows that a state sent a measure, not that it transposed the whole directive. The Commission's monthly infringement packages of July 15, September 25 and November 19, 2026, which sent letters of formal notice for late transposition of other directives, list no case on Directive 2023/970, so I can't state the Commission's position on the delays.
 
-<!-- source-gap: wf-pay-eu-status | secondary | which Member States have fully transposed Directive 2023/970 and the European Commission's position on delays | closes with: the Commission's transposition scoreboard or infringement notices | checked: 2026-11-22 -->
+<!-- source-gap: wf-pay-eu-status | secondary | which Member States have fully transposed Directive 2023/970 and the European Commission's position on delays | closes with: the Commission's transposition scoreboard or infringement notices | checked: 2026-12-03 -->
 
 ## Pay Equity Analysis as a System
 

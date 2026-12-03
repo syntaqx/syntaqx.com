@@ -24,7 +24,7 @@ The public record of large account events, as of November 2026:
 | **Mt. Gox** (2014 to 2027) | Repayments in bitcoin and bitcoin cash since 2024; the trustee's October 16, 2026 notice moved the deadline from October 31, 2026 to October 31, 2027 ([Mt. Gox](/books/investing-and-digital-assets/exchange-security#mt-gox)) | [Mt. Gox trustee](https://www.mtgox.com/) notices |
 | **US exchanges and the 2023 SEC cases** | The SEC charged Bittrex in April 2023 with operating an unregistered exchange, broker and clearing agency, and Binance, its US affiliate BAM Trading and Changpeng Zhao in June 2023; on May 29, 2025 the SEC and the defendants filed a joint stipulation to dismiss the Binance case with prejudice | SEC press releases 2023-78 and 2023-101 |
 
-<!-- source-gap: ida-market-exits | missing | dates and mechanics of US and non-US crypto market exits (Bittrex's US wind-down, Binance.US dollar rails, Binance's exits from Canada and the Netherlands, Coinbase's exit from Japan) | closes with: the companies' own announcements or court notices, opened | checked: 2026-11-22 -->
+<!-- source-gap: ida-market-exits | missing | dates and mechanics of US and non-US crypto market exits (Bittrex's US wind-down, Binance.US dollar rails, Binance's exits from Canada and the Netherlands, Coinbase's exit from Japan) | closes with: the companies' own announcements or court notices, opened | checked: 2026-12-03 -->
 
 The exits of US and foreign crypto venues from markets in 2023 are not in this chapter's sources at all; I describe the mechanics without their dates. Three patterns run through what is sourced:
 

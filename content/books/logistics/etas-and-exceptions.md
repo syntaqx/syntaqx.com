@@ -26,7 +26,7 @@ As of November 2026, from developer documentation, product pages and published g
 | **Samsara** (route stops, beta webhooks) | `RouteStopEtaUpdated` with `eta` "if this stop is currently en-route" and `scheduledArrivalTime` | `ontimeWindowBeforeArrivalMs`, `ontimeWindowAfterArrivalMs` around the schedule | `RouteStopEarlyLateArrival` with `arrivalStatus` early or late and `deviationMinutes` | Stop arrival payloads carry the driver's HOS `clocks` |
 | **Trucker Tools** | ETA used for alerts | Not stated | "'running late' statuses and automated email alerts"; "Off Route Alerts"; "Out of Range" when a driver "is likely to miss a pickup" | Pings every five minutes |
 
-FourKites' ETA and exception APIs aren't publicly documented, so the volume describes only what its product pages state. <!-- source-gap: logistics-etas-and-exceptions-fourkites-eta | missing | FourKites ETA fields, confidence and exception types in its API | closes with: a public FourKites developer or help-center page | checked: 2026-11-22 -->
+FourKites' ETA and exception APIs aren't publicly documented, so the volume describes only what its product pages state. <!-- source-gap: logistics-etas-and-exceptions-fourkites-eta | missing | FourKites ETA fields, confidence and exception types in its API | closes with: a public FourKites developer or help-center page | checked: 2026-12-03 -->
 
 Four patterns:
 

@@ -99,7 +99,7 @@ A visibility network sits between the parties who want to see freight (shippers,
 3. **Updates come back.** project44 pushes to a webhook whose "actual webhook URL is defined by you," in a unified payload with `events`, `positions`, `states` and `exceptions`, events "in ascending order by the date the event occurred" and positions that "may be down-sampled."
 4. **The integrator maps them.** Each event type becomes a `shipment_events` row through the provider's entries in [Partner Code Maps](/books/logistics/transportation-edi#partner-code-maps), with source `api`, the provider's own event ID kept for deduplication, and both of the provider's clocks: when the event happened and when the provider received it, plus when this system received it (`dateTime` and `receivedDateTime` appear in project44's sample payload, which doesn't define them).
 
-FourKites' official API documentation could not be reached publicly for this chapter, and the material describing its callbacks is third-party, so this chapter doesn't describe them. <!-- source-gap: logistics-logistics-apis-fourkites | missing | FourKites API authentication, callback types and delivery behavior | closes with: a public FourKites developer or help-center page describing its API and callbacks | checked: 2026-11-22 -->
+FourKites' official API documentation could not be reached publicly for this chapter, and the material describing its callbacks is third-party, so this chapter doesn't describe them. <!-- source-gap: logistics-logistics-apis-fourkites | missing | FourKites API authentication, callback types and delivery behavior | closes with: a public FourKites developer or help-center page describing its API and callbacks | checked: 2026-12-03 -->
 
 Three rules for using a network:
 

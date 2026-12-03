@@ -109,7 +109,7 @@ The movements that changed counterparties, with dates from filings and the compa
 - **August 3, 2025: WiseTech completes its acquisition of e2open,** at an enterprise value of $2.1 billion.
 - **June 1, 2026: FedEx Freight separates from FedEx** as FDXF on the NYSE.
 
-DSV's acquisition of DB Schenker, the largest forwarding combination of the period, closed in 2025 according to the companies' announcements, which I have not opened for this chapter. <!-- source-gap: logistics-landscape-dsv-schenker | missing | DSV completed its acquisition of DB Schenker in 2025 | closes with: DSV's company announcement or annual report giving the completion date | checked: 2026-11-22 -->
+DSV's acquisition of DB Schenker, the largest forwarding combination of the period, closed in 2025 according to the companies' announcements, which I have not opened for this chapter. <!-- source-gap: logistics-landscape-dsv-schenker | missing | DSV completed its acquisition of DB Schenker in 2025 | closes with: DSV's company announcement or annual report giving the completion date | checked: 2026-12-03 -->
 
 For software that integrates with these companies, each movement is a migration event: a carrier that disappears takes its SCAC and open PROs with it; a vendor that is acquired changes its APIs, its contracts and eventually its product; a spin-off splits one party into two, with separate tax IDs, invoices and remit-to addresses from a date.
 

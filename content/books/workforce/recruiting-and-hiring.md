@@ -28,7 +28,7 @@ What ATS vendors publish about their objects, hiring hand-offs and candidate dat
 
 Greenhouse's Harvest documentation still says, as of November 2026, that "The Harvest v1/v2 API is deprecated and will be removed on August 31, 2026," pointing integrators to Harvest v3; I found no notice confirming the removal took place, and an integration built against v1 or v2 should be treated as retired.
 
-<!-- source-gap: wf-ats-greenhouse-v2-removal | status | whether Greenhouse removed Harvest v1/v2 on August 31, 2026 | closes with: a Greenhouse changelog or doc page after the date confirming removal | checked: 2026-11-22 -->
+<!-- source-gap: wf-ats-greenhouse-v2-removal | status | whether Greenhouse removed Harvest v1/v2 on August 31, 2026 | closes with: a Greenhouse changelog or doc page after the date confirming removal | checked: 2026-12-03 -->
 
 The pattern across vendors is consistent: a person (candidate) is separate from each attempt (application or opportunity), demographic self-identification is a separate object with separate permissions, and the hire is an explicit event that requires the offer and its approvals to be complete. The core model inherits all three.
 
@@ -83,7 +83,7 @@ Software that screens resumes, ranks candidates, scores video interviews or reco
 
 The Department's Notice of Proposed Amendments (50 Ill. Reg. 6794) adds a Subpart on AI notice to its procedural rules, takes written comments for 45 days after publication and set a public hearing for June 10, 2026. Law firm alerts report that the Department temporarily withdrew the proposal in June 2026 to coordinate with other state agencies; I couldn't open a Department page or Illinois Register notice stating the withdrawal or any re-proposal, The Department's own pages are consistent with that: as of November 22, 2026 its list of rules shows no AI subpart in Part 2520, and its legislative updates page lists no current comment period ([IDHR: Human Rights Rules and Regulations](https://dhr.illinois.gov/about-us/rules-and-regulations.html); [IDHR: Legislative Updates](https://dhr.illinois.gov/about-us/news-and-media/legislative-updates.html)). So the statute's notice duty stands without implementing rules as far as I can confirm in November 2026.
 
-<!-- source-gap: wf-ats-illinois-hb3773 | status | the status of IDHR's rules implementing the AI notice duty in Public Act 103-0804 (proposed in 50 Ill. Reg. 6794; a June 2026 withdrawal is reported only by law firms) | closes with: an IDHR page or Illinois Register notice of withdrawal, re-proposal or adoption (in a browser on 2026-11-22 the IDHR AI page was a 404, its rules list had no AI subpart, and the June 12, 2026 Register's contents listed no IDHR item) | checked: 2026-11-22 -->
+<!-- source-gap: wf-ats-illinois-hb3773 | status | the status of IDHR's rules implementing the AI notice duty in Public Act 103-0804 (proposed in 50 Ill. Reg. 6794; a June 2026 withdrawal is reported only by law firms) | closes with: an IDHR page or Illinois Register notice of withdrawal, re-proposal or adoption (in a browser on 2026-11-22 the IDHR AI page was a 404, its rules list had no AI subpart, and the June 12, 2026 Register's contents listed no IDHR item) | checked: 2026-12-03 -->
 
 ### Worked Numbers: An Impact Ratio
 

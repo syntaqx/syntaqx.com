@@ -26,7 +26,7 @@ Exchanges publish the rules a bidder has to live inside; bidders publish almost 
 | **Prebid Server** | Host configuration | `bidder_tmax = tmax - request_processing_time - bidder_network_latency_buffer_ms - bidder_response_duration_min_ms`; no callout if the result is below the response preparation time; PBS-Java's minimum bidder `tmax` defaults to 50 ms with at least 150 ms recommended | Not built in; hosts configure bidders per account |
 
 Two things are common to every exchange that publishes rules. Capacity is allocated per region and per endpoint, and a bidder that answers late or badly loses traffic automatically. The published numbers are rules, not scale: no exchange or DSP opened for this chapter publishes its total bid requests per second, and the Callout Quota System's own accuracy notes ("More than 15K QPS, the system generally adheres to within 10% of the QPS limit", and within 5% above 45,000) are the closest public hint of the operating range of a single endpoint.
-<!-- source-gap: adv-rtb-total-qps | missing | total bid requests per second handled by large exchanges or DSPs | closes with: a filing or engineering publication stating QPS or daily bid requests | checked: 2026-11-22 -->
+<!-- source-gap: adv-rtb-total-qps | missing | total bid requests per second handled by large exchanges or DSPs | closes with: a filing or engineering publication stating QPS or daily bid requests | checked: 2026-12-03 -->
 
 ## QPS, Quotas and Who Pays for a Callout
 

@@ -27,7 +27,7 @@ Visibility is sold by networks that aggregate carriers, by telematics vendors wh
 | **Samsara** | The vehicle gateway's GPS | Stats feed polled with a cursor; webhooks for `GeofenceEntry`, `GeofenceExit`, `RouteStopArrival` and `RouteStopDeparture` (all four beta) | Addresses with a circle or polygon geofence; route stops with states | Wait "a minimum of 5 seconds" when the feed has no next page |
 | **Trucker Tools** | Driver app, SMS or WhatsApp ("All that's required is the driver's phone number"), ELD integrations | Portal and integrations | Load tracking with alerts | "location pings every five minutes" |
 
-FourKites' API documentation isn't public, so its callback types are known only from third-party guides, which this volume doesn't rely on. <!-- source-gap: logistics-visibility-and-tracking-fourkites-api | missing | FourKites callback types and delivery mechanics | closes with: a public FourKites developer or help-center page describing callbacks | checked: 2026-11-22 -->
+FourKites' API documentation isn't public, so its callback types are known only from third-party guides, which this volume doesn't rely on. <!-- source-gap: logistics-visibility-and-tracking-fourkites-api | missing | FourKites callback types and delivery mechanics | closes with: a public FourKites developer or help-center page describing callbacks | checked: 2026-12-03 -->
 
 Four patterns:
 

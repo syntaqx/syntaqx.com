@@ -27,7 +27,7 @@ As of November 2026, from the platforms' help centers and filings:
 | **TikTok** | Automatic payment at the billing threshold or bill date, "whichever comes first"; weekly or monthly bill dates set by registration time and spend history | Manual payment | Credit line with monthly invoices; six months in good standing "including a positive payment history"; limit "determined on a case-by-case basis" |
 | **The Trade Desk** (DSP) | Not applicable: clients are agencies and advertisers on contract | Not applicable | Receivables recorded "at the amount of gross billings"; two holding companies each over 10% of gross billings in 2025; suppliers typically paid "in advance of collections" |
 
-Meta's help center pages are rendered by script and could not be opened for this chapter; the row comes from their titles and search summaries, and no figure from them is used. <!-- source-gap: adv-meta-billing-threshold | secondary | Meta's threshold billing, manual payments and monthly invoicing credit lines, and their amounts | closes with: an openable Meta Business Help Center or developer page stating the threshold and credit line rules | checked: 2026-11-22 -->
+Meta's help center pages are rendered by script and could not be opened for this chapter; the row comes from their titles and search summaries, and no figure from them is used. <!-- source-gap: adv-meta-billing-threshold | secondary | Meta's threshold billing, manual payments and monthly invoicing credit lines, and their amounts | closes with: an openable Meta Business Help Center or developer page stating the threshold and credit line rules | checked: 2026-12-03 -->
 
 Three patterns hold across the gardens:
 

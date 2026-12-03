@@ -184,7 +184,7 @@ My rules for hashing in an identity integration:
 | **Sync match** | Users with a stored sync pair | Users the sync was attempted on | Exchanges and DSPs ([How Programmatic Works](/books/advertising/how-programmatic-works#cookie-syncing-and-matching-identifiers)) |
 | **List match** | Uploaded records matched to platform users | Records uploaded | Ad platforms, onboarders ([First-Party Data & Audiences](/books/advertising/first-party-data-and-audiences)) |
 
-Vendors' published match rates are marketing figures with undisclosed denominators; I have not found a public, methodologically comparable benchmark across identifiers, and the volume cites none. <!-- source-gap: adv-id-match-rate-benchmark | missing | comparable public match rates by identifier and browser | closes with: an IAB Tech Lab, MRC or academic study publishing coverage and recognition rates with a stated denominator | checked: 2026-11-22 --> What a platform can do is compute its own, honestly:
+Vendors' published match rates are marketing figures with undisclosed denominators; I have not found a public, methodologically comparable benchmark across identifiers, and the volume cites none. <!-- source-gap: adv-id-match-rate-benchmark | missing | comparable public match rates by identifier and browser | closes with: an IAB Tech Lab, MRC or academic study publishing coverage and recognition rates with a stated denominator | checked: 2026-12-03 --> What a platform can do is compute its own, honestly:
 
 - **Name the ratio and the denominator.** Report coverage and recognition separately, per source, per browser family and channel, per day; never a single blended rate.
 - **Count by `mm` and `atype`.** An inference-matched ID inflates coverage without the confidence of an authenticated one.

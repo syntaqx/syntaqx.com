@@ -24,7 +24,7 @@ As of October 2026, the carriers and payment providers set the practical limits,
 | **Stripe** | Prohibited only in India and Thailand; restricted in Indonesia and Canada | Restricted: "sold in accordance with applicable law"; in the US only FDA-authorized products | Firearms, regulated parts and weapons like stun guns and pepper spray need approval; illegal weapons prohibited |
 | **Shopify** | Per the merchant's law and Shopify Payments' supported categories | Same | Same; unsupported categories must use a third-party processor |
 
-UPS's row comes from its 2024 Tariff/Terms and Conditions of Service ([UPS, effective December 26, 2023](https://www.ups.com/assets/resources/webcontent/en_US/terms-service-us.pdf)); the terms don't list the destination states UPS accepts alcohol to, and I couldn't read the 2026 edition. <!-- source-gap: ups-alcohol-program | missing | UPS's approved destination states for alcohol and any change in the 2026 terms | closes with: UPS's alcohol shipping pages or the 2026 Tariff/Terms PDF opened directly (ups.com returns Access Denied and assets.ups.com an empty body to fetchers) | checked: 2026-11-22 -->
+UPS's row comes from its 2024 Tariff/Terms and Conditions of Service ([UPS, effective December 26, 2023](https://www.ups.com/assets/resources/webcontent/en_US/terms-service-us.pdf)); the terms don't list the destination states UPS accepts alcohol to, and I couldn't read the 2026 edition. <!-- source-gap: ups-alcohol-program | missing | UPS's approved destination states for alcohol and any change in the 2026 terms | closes with: UPS's alcohol shipping pages or the 2026 Tariff/Terms PDF opened directly (ups.com returns Access Denied and assets.ups.com an empty body to fetchers) | checked: 2026-12-03 -->
 
 Three patterns:
 
