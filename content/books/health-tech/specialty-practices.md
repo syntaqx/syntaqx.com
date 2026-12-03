@@ -84,7 +84,7 @@ Medicare doesn't cap therapy, but it requires a **KX modifier** on claims above 
 
 ### Direct Access
 
-APTA's state summary says "all 50 states, the District of Columbia and the U.S. Virgin Islands, provide some form of direct access to physical therapist services," with provisions and limitations (time limits, visit limits, or a referral after a period) that differ by jurisdiction, in data it dates July 2025; the practice acts themselves weren't checked state by state for this chapter. Payers, Medicare included, may still require the physician's certification to pay. <!-- source-gap: pt-direct-access-states | secondary | every US jurisdiction allows some direct access to physical therapy, with conditions that vary (APTA summary, data as of July 2025; the per-state detail is behind an APTA login) | closes with: each state's physical therapy practice act, or a state-agency or FSBPT compilation readable without a login | checked: 2026-11-22 --> The intake flow records whether a referral exists and the payer's referral rule, and the scheduler knows when a self-referred patient needs a referral before the next visit.
+APTA's state summary says "all 50 states, the District of Columbia and the U.S. Virgin Islands, provide some form of direct access to physical therapist services," with provisions and limitations (time limits, visit limits, or a referral after a period) that differ by jurisdiction, in data it dates July 2025. FSBPT's Jurisdiction Licensure Reference Guide, open without a login and citing each practice act, sorts 53 jurisdictions by level of patient access: 20 "Unrestricted," 4 "Limited" (Alabama, Illinois, Mississippi, Texas), 28 with "Provisions" such as a visit or time limit, and Puerto Rico "None" (the table carries no as-of date). Payers, Medicare included, may still require the physician's certification to pay. The intake flow records whether a referral exists and the payer's referral rule, and the scheduler knows when a self-referred patient needs a referral before the next visit.
 
 ### Home Exercise and Engagement
 
@@ -266,6 +266,7 @@ Design notes:
 - [eCFR: 42 CFR 2.33](https://www.ecfr.gov/current/title-42/chapter-I/subchapter-A/part-2/subpart-C/section-2.33), single consent for treatment, payment and operations, and HIPAA redisclosure except proceedings against the patient
 - [Texas H.B. 3749 (2025), enrolled text](https://capitol.texas.gov/tlodocs/89R/billtext/html/HB03749F.htm), Jenifer's Law: Occupations Code chapter 172, the elective IV therapy definition, delegation to PAs, APRNs and RNs under adequate physician supervision, effective September 1, 2025 ([bill history](https://capitol.texas.gov/BillLookup/History.aspx?LegSess=89R&Bill=HB3749), signed June 20, 2025)
 - [APTA: Direct access by state](https://www.apta.org/advocacy/issues/direct-access-advocacy/direct-access-by-state), some form of direct access in all 50 states, DC and the US Virgin Islands, data as of July 2025
+- [FSBPT: Jurisdiction Licensure Reference Guide, Direct Access](https://www.fsbpt.org/LRG/Home/DirectAccess), level of patient access in 53 jurisdictions (20 unrestricted, 4 limited, 28 with provisions, Puerto Rico none) with practice act citations
 
 **Vendors**
 
