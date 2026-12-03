@@ -79,7 +79,7 @@ A search ad is assembled at serving time from parts the advertiser supplies (hea
 
 Because keywords match by meaning, the report that matters is the search terms report: the actual queries that triggered ads, with impressions, clicks, cost and conversions, and the keyword each matched. Advertisers mine it for new keywords and for negatives, and it is the main check on broad and automated matching. Commerce's Retail Media chapter makes the same point for marketplaces: "the keyword is the unit", and the daily per-search-term report is where most optimization happens ([Amazon Ads](/books/commerce/retail-media#amazon-ads)).
 
-For the platform the report is a large daily aggregate (one row per query, keyword and day, mostly rare queries), and it raises a privacy question: a rare query can identify a person. A platform should publish search term rows only above a volume threshold it documents, and keep the raw query log under the same retention as other request logs ([Pseudonymous Is Not Anonymous](/docs/telemetry/consent-and-privacy#pseudonymous-is-not-anonymous)). I didn't find a public statement of the threshold any platform uses. <!-- source-gap: adv-search-terms-threshold | missing | the volume threshold or rule a search platform uses to withhold rare search terms from advertiser reports | closes with: a Google Ads, Microsoft Advertising or Apple Ads help page stating the rule | checked: 2026-11-22 -->
+For the platform the report is a large daily aggregate (one row per query, keyword and day, mostly rare queries), and it raises a privacy question: a rare query can identify a person. A platform should publish search term rows only above a volume threshold it documents, and keep the raw query log under the same retention as other request logs ([Pseudonymous Is Not Anonymous](/docs/telemetry/consent-and-privacy#pseudonymous-is-not-anonymous)). Google Ads states the rule without the number: the report lists search terms "that a significant number of people have used", and "some search terms that don't have enough query activity are omitted" to uphold its data privacy standards.
 
 ## Performance Max, AI Max and the End of Dynamic Search Ads
 
@@ -244,6 +244,7 @@ Design notes:
 **In practice**
 
 - [Google Ads Help: About Smart Bidding](https://support.google.com/google-ads/answer/7065882?hl=en), search partners among the auction-time signals
+- [Google Ads Help: About the search terms report](https://support.google.com/google-ads/answer/2472708?hl=en), terms used by a significant number of people and the omission of low-activity terms for privacy
 - [Google Ads Help: About keyword matching options](https://support.google.com/google-ads/answer/7478529?hl=en), broad, phrase and exact match, duplicates, negative keywords and keyword prioritization
 - [Google Ads Help: About Ad Rank](https://support.google.com/google-ads/answer/1722122?hl=en), Ad Rank's factors, auction-time quality, thresholds, calculation per search and asset eligibility
 - [Google Ads Help: Actual cost-per-click](https://support.google.com/google-ads/answer/6297?hl=en), the price rule, the reserve price, rounding, the max CPC exceptions and the worked example

@@ -53,7 +53,7 @@ The cycle in the published series (monthly values from FRED's copies of the Cass
 | **2022 to 2025, the recession** | 211.1 down to a trough of 160.3 (November 2024) | From 1.278 (August 2022) to 0.932 (December 2025) | From 4.6 to about 3.0 to 3.3 | Imports and goods spending normalize; capacity added in the boom stays; spot below contract; carriers and brokers fail |
 | **2026, the tightening** | 181.4 (January) to 231.0 (October), a series record | Low of 0.886 (January), 1.056 (October) | 2.990 (January) to 4.010 (October) | Capacity leaves faster than demand recovers; DAT spot van at $3.05 in October, "highest since early 2022" |
 
-Three readings matter for a system designer. **The recession was long.** By the Cass shipments series, volumes fell for years; FreightWaves, reporting the October 2026 Cass release, called that month's "third straight y/y increase after 42 months of declines." <!-- source-gap: logistics-freight-markets-cass-42-months | secondary | Cass shipments fell year over year for 42 consecutive months before the 2026 recovery | closes with: the Cass Transportation Index Report PDF for October 2026 | checked: 2026-11-22 --> Contract rates built in 2022 bids were stale for three bid cycles. **Prices led volume out.** In 2026 the PPI and DAT rates turned up while Cass shipments were still near their lows; a market can tighten on supply alone. **Shocks are fast and recoveries slow.** The 2026 PPI rose 27% from January to October (my division of 230.994 by 181.359), faster than any annual bid can follow.
+Three readings matter for a system designer. **The recession was long.** By the Cass shipments series, volumes fell year over year for 42 straight months, February 2023 through July 2026, in Cass's historical data; August 2026 (+2.1%) was the first increase, and October's 5.9% the third. Contract rates built in 2022 bids were stale for three bid cycles. **Prices led volume out.** In 2026 the PPI and DAT rates turned up while Cass shipments were still near their lows; a market can tighten on supply alone. **Shocks are fast and recoveries slow.** The 2026 PPI rose 27% from January to October (my division of 230.994 by 181.359), faster than any annual bid can follow.
 
 ## Capacity
 
@@ -235,6 +235,8 @@ Design notes:
 **Indexes and data**
 
 - [Cass Information Systems: Cass Freight Index](https://www.cassinfo.com/freight-audit-payment/cass-transportation-indexes/cass-freight-index), what the shipments and expenditures indexes measure, mode mix, base month and adjustments
+- [Cass Information Systems: Cass Transportation Indexes historical data](https://www.cassinfo.com/hubfs/Cass%20Indexes%20Historical%20Data.xlsx), shipments year over year by month, negative from February 2023 through July 2026
+- [Cass Information Systems: Cass Transportation Index Report, October 2026](https://www.cassinfo.com/freight-audit-payment/cass-transportation-indexes/october-2026), shipments up 5.9% y/y in October
 - [FRED: Cass Freight Index, Shipments (FRGSHPUSM649NCIS)](https://fred.stlouisfed.org/series/FRGSHPUSM649NCIS), the monthly series, units and notes
 - [FRED: Cass Freight Index, Shipments, data](https://fred.stlouisfed.org/graph/fredgraph.csv?id=FRGSHPUSM649NCIS&cosd=2019-01-01), monthly values 2019 to October 2026
 - [FRED: Cass Freight Index, Expenditures, data](https://fred.stlouisfed.org/graph/fredgraph.csv?id=FRGEXPUSM649NCIS&cosd=2019-01-01), monthly values 2019 to October 2026

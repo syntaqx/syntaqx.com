@@ -42,7 +42,7 @@ A statistical record differs from an accounting entry in four ways:
 | **Dates** | Accounting date | Policy effective date and accounting date for premium; accident date for losses, so data can be organized by policy year and accident year |
 | **Purpose** | The books | Ratemaking: matching losses to the exposures and characteristics that produced them |
 
-<!-- source-gap: stat-plan-layouts | missing | a statistical plan's record layout, required fields, reporting deadlines and data quality tolerances (ISO, NISS or AAIS plan manual) | closes with: a plan manual or a state's statistical plan regulation opened (Verisk, AAIS, WCIRB and TDI statistical plan pages returned errors) | checked: 2026-11-22 --> The plan manuals with exact record layouts, deadlines and error tolerances are distributed to reporting companies, and I couldn't open one, so the table describes the contents a plan asks for, not a specific layout.
+The P&C plan manuals with exact record layouts are distributed to reporting companies, so the table describes the contents a plan asks for, not a specific layout. A workers' compensation plan published in full shows what the specifics look like: the Massachusetts Workers' Compensation Statistical Plan values each policy's premium and losses 18 months after the policy effective month, due at the bureau by month 20, then revalues losses every 12 months through a tenth report at month 126 (due at 128); its data file formats are those of the WCIO Data Specifications Manual; a delinquent report is fined $100 a month for six months and $200 a month after that; and a carrier group with more than 10 unit reports and more than 1% of its data missing, rejected or filtered is fined $500 per report, up to $50,000 a month ([WCRIBMA: Massachusetts Workers' Compensation Statistical Plan (PDF)](https://www.wcribma.org/mass/ToolsAndServices/UnderwritingToolsandForms/Manuals/StatPlan/MA_STATPLAN_20240701.pdf)).
 
 What a statistical plan asks of the system:
 
@@ -238,3 +238,4 @@ Design choices that matter:
 **Standards**
 
 - [NISS](https://www.niss-stat.org/), its five statistical plans and annual compliance reports processed
+- [WCRIBMA: Massachusetts Workers' Compensation Statistical Plan (PDF)](https://www.wcribma.org/mass/ToolsAndServices/UnderwritingToolsandForms/Manuals/StatPlan/MA_STATPLAN_20240701.pdf), unit report valuation at 18 months and due at 20, revaluations through the tenth report, WCIO file formats, timeliness fines and the 1% data exclusion threshold

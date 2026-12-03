@@ -44,7 +44,7 @@ A commercial line is a statement line (the NAIC's annual statement categories) a
 
 Professional, management and cyber liability sit beside these and are covered in their own chapters; surety bonds are not insurance in the same sense and have [Surety Bonds](/books/insurance/surety). A motor carrier's federal liability minimums, the filings that prove its auto coverage to FMCSA and the cargo coverage brokers ask for are the Logistics volume's [Bonds & Insurance Minimums](/books/logistics/financial-security-and-insurance).
 
-The size of each line, 2025 US direct premiums written from the NAIC's market share report: other liability (occurrence and claims-made, including most CGL, umbrella and professional) $139.5 billion, commercial auto $77.1 billion, workers' compensation $56.1 billion, against $1,109.8 billion for all P&C lines. Trade press reports a decade of commercial auto underwriting losses from a rating agency's segment report, which I couldn't open, so I give no combined ratio for the line here. <!-- source-gap: commercial-auto-results | secondary | commercial auto underwriting losses every year since 2015 and the 2025 combined ratio (AM Best) | closes with: the AM Best commercial auto segment report opened | checked: 2026-11-22 -->
+The size of each line, 2025 US direct premiums written from the NAIC's market share report: other liability (occurrence and claims-made, including most CGL, umbrella and professional) $139.5 billion, commercial auto $77.1 billion, workers' compensation $56.1 billion, against $1,109.8 billion for all P&C lines. AM Best's October 29, 2026 segment report says commercial auto results have been worse than any other commercial line over the past decade, "with losses each year": the line lost $2.2 billion on underwriting in 2025, a 55% improvement over 2024, with auto liability losing more than $4.6 billion and physical damage gaining $2.4 billion. The release gives no combined ratio for the line, so I give none here.
 
 ### BOP Versus Package
 
@@ -234,6 +234,10 @@ Design notes:
 **NAIC**
 
 - [NAIC: 2025 Property and Casualty Market Share Report (PDF)](https://content.naic.org/sites/default/files/research-actuarial-property-casualty-market-share.pdf), 2025 direct premiums written for other liability ($139.5 billion, Chubb first at 7.19%), commercial auto ($77.1 billion, Progressive first at 13.20%), workers' compensation ($56.1 billion, The Hartford and Travelers first and second) and all lines ($1,109.8 billion)
+
+**Rating agency**
+
+- [AM Best: US Commercial Auto Insurance Segment May Finally Be Seeing Light at End of Tunnel (October 29, 2026)](https://news.ambest.com/newscontent.aspx?refnum=278433), losses each year over the past decade, the $2.2 billion 2025 underwriting loss, and the liability and physical damage results
 
 **Filings**
 

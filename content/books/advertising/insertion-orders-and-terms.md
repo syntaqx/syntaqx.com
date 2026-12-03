@@ -196,15 +196,15 @@ Excluding payment, neither party is liable for delays "caused by conditions beyo
 
 The ANA, the 4A's and the IAB announced a joint task force in March 2023 to revise the terms, first written in May 2001 and updated in 2010 and 2018. The IAB published the result as a modular framework: General Terms (a "common legal baseline document for all types of digital advertising agreements"), a Direct Buy Addendum ("Standardized terms for direct digital media buys"), and Order-Specific Terms for IOs ("a set of clauses on an as needed basis for addressing direct buy deal-specific terms," such as cancellation, sponsorships, custom content and upfront deals). Final versions (General Terms v1.1, Direct Buy Addendum v1.0, Order-Specific Terms for IOs v1.0) have been "available for industry use" since May 20, 2026. The IAB describes the general terms as covering liability, force majeure, payment term options, confidentiality and intellectual property, and also data usage, measurement and fraud prevention, and says programmatic and platform terms come next, in 2026.
 
-The final documents sit behind an IAB account login, and I couldn't open them. The clause-level terms below are therefore secondhand: they come from one trade press report (PPC Land, February 15, 2026) of the public comment draft (open February 12 to March 31, 2026), not from the final text, and the final numbers may differ: <!-- source-gap: adv-iab-2026-terms-final-text | secondary | the clause-level terms of the IAB General Terms v1.1 and Direct Buy Addendum v1.0 (cancellation notice, IVT thresholds, default controlling measurement) | closes with: the final documents or an IAB public summary of their clauses | checked: 2026-11-22 -->
+The final Direct Buy Addendum (v1.0, May 2026) sets these clause-level terms, most of them defaults an order can change. Some differ from the public comment draft (open February 12 to March 31, 2026) as trade press reported it:
 
-- **Cancellation notice** of 10 business days for guaranteed deliverables, 5 business days for non-guaranteed (PMP and preferred deals among them) and 30 days for flat-fee or fixed placements, changeable by the order, with the buyer of a guaranteed line liable only for the business days between the cancellation's effective date and the start of delivery.
-- **Discrepancies:** the same 10% test, triggered when the gap "exceeds 10% over applicable invoice periods and the controlling measurement is lower"; where the order names no controlling measurement, the ad server or system that renders the ad bills.
-- **Invalid traffic:** sellers detect and filter IVT with commercially reasonable efforts, monitored weekly, IVT-driven impressions are non-billable, and remedies trigger above "greater than 2% for general invalid traffic or 0.1% for sophisticated invalid traffic."
-- **Measurement:** MRC standards are the default definitions, including viewable impressions.
-- **Scope:** the Direct Buy Addendum "applies specifically to non-programmatic direct relationships."
+- **Cancellation notice** before the scheduled start of delivery, chosen in the order from a list: by default 10 business days for guaranteed deliverables (2 or 5 also offered), 5 business days for non-guaranteed ones, Private Marketplace and Preferred Deals among them (2 or 10 also offered), and 30 days for flat-fee or fixed placements such as homepage takeovers (10 or 15 business days, or non-cancellable, also offered). The buyer of a guaranteed line stays liable only for the business days between the cancellation's effective date and the start of delivery.
+- **Discrepancies:** the same 10% test, triggered when the difference between the controlling measurement and another source "exceeds ten percent (10%) over the applicable invoice period and the Controlling Measurement is lower", followed by a good-faith reconciliation; where the order names no controlling measurement, the ad server or measurement system that renders the ad is the controlling measurement for reconciliation and billing.
+- **Invalid traffic:** sellers use commercially reasonable efforts to detect, filter and prevent GIVT and SIVT under the MRC's IVT guidelines, monitored weekly through each campaign and evaluated on the order as a whole. The threshold is set in the order; without one it is "the level commonly recognized under applicable MRC and IAB Tech Lab guidance." The final text has no fixed percentages, unlike the draft's reported 2% GIVT and 0.1% SIVT triggers.
+- **Measurement:** IAB and MRC standards are the default reference for measurement definitions, including impressions, viewable impressions and clicks, unless the parties agree otherwise in writing.
+- **Scope:** the Direct Buy Addendum covers traditional insertion-based direct buys and also "direct programmatic transactions" whose commercial terms the buyer and seller agree directly, not only non-programmatic relationships as the draft was reported to say.
 
-The engineering consequence is the same whichever terms an IO uses: the clocks and thresholds are parameters of a terms version, and an IO signed under 3.0 keeps 3.0's 14 calendar days while one signed under the Direct Buy Addendum (if the draft's numbers survived) counts business days. A system that hard-codes "14 days" or "10%" can't hold both.
+The engineering consequence is the same whichever terms an IO uses: the clocks and thresholds are parameters of a terms version, and an IO signed under 3.0 keeps 3.0's 14 calendar days while one signed under the Direct Buy Addendum counts business days. A system that hard-codes "14 days" or "10%" can't hold both.
 
 ## Programmatic and Platform Terms
 
@@ -238,8 +238,8 @@ CREATE TABLE contract_terms (              -- a standard terms document version 
   discrepancy_tolerance_bp          INT NOT NULL,        -- 3.0: 1000
   discrepancy_uplift_bp             INT,                 -- 3.0: 1000, "plus a 10% upward adjustment"
   breach_cure_days                  SMALLINT,            -- 3.0: 10
-  ivt_remedy_givt_bp                INT,                 -- reported 2026 draft: 200
-  ivt_remedy_sivt_bp                INT,                 -- reported 2026 draft: 10
+  ivt_remedy_givt_bp                INT,                 -- Direct Buy 1.0: set in the order, no number
+  ivt_remedy_sivt_bp                INT,                 -- Direct Buy 1.0: set in the order, no number
   default_liability                 TEXT NOT NULL CHECK (default_liability IN ('sequential',
                                       'joint', 'agency', 'advertiser')),
   document_ref                      TEXT NOT NULL,       -- the document and its revision
@@ -309,7 +309,7 @@ ALTER TABLE insertion_orders VALIDATE CONSTRAINT insertion_orders_accepted_by_ch
 ALTER TABLE insertion_orders VALIDATE CONSTRAINT insertion_orders_third_party_ad_server_fk;
 ```
 
-The 3.0 terms as a row; a row for the 2026 framework waits for the final text, with the reported draft values held under a separate draft code if needed meanwhile:
+The 3.0 terms as a row. The 2026 framework has no complete set of defaults to copy into one: the Direct Buy Addendum defaults cancellation notice to 10 business days (guaranteed), 5 business days (non-guaranteed) and 30 days (flat fee), but the General Terms leave the payment term for the parties to fill in and the addendum sets the IVT threshold in the order, so its rows are written per agreement from the signed documents:
 
 ```sql
 INSERT INTO contract_terms (code, title, cancel_notice_day_basis,
@@ -329,7 +329,7 @@ Design notes:
 - **Contract lines and delivery lines are different rows.** An IO line is what was sold; a line item is what the ad server delivers. One IO line can be fulfilled by several line items (split by creative or targeting), a make-good adds a line item with no new IO line, and a cancellation changes the IO line's status while the line item stops through pacing. `insertion_order_lines.line_item_id` links them; billing reads the IO line's rate and the line item's delivery.
 - **Acceptance is recorded, including by impression.** `accepted_by = 'first_impression'` with the timestamp of the first impression is how the system shows when the terms bound the parties, and the ad server refuses to serve line items of IOs in `draft` or `sent`.
 - **Revisions need two approvals; notices don't.** A cancellation is unilateral (a notice with a computed effective time and amount owed), a termination for cause starts with a notice and a cure period, and everything else needs both sides' approval before delivery changes.
-- **The 2026 values are flagged until verified.** Rows for the new IAB framework carry the reported draft values in a separate version code so that, once the final text is read, a corrected row replaces them without touching 3.0 IOs.
+- **2026 framework rows come from the signed documents.** The General Terms v1.1 and Direct Buy Addendum v1.0 are forms with options to select (payment term, cancellation notice, IVT threshold), so each agreement under them gets its own row, under its own version code, with the options the parties chose, without touching 3.0 IOs.
 - **Liability is per IO and drives collections.** `insertion_orders.liability` defaults from the terms; under `sequential`, the receivable's debtor depends on clearance confirmation, which [Advertiser Payments & Credit](/books/advertising/advertiser-payments-and-credit) tracks.
 
 ## Auditing
@@ -356,6 +356,7 @@ Design notes:
 
 - [IAB/4A's: Standard Terms and Conditions for Internet Advertising for Media Buys One Year or Less, version 3.0](https://www.iab.com/wp-content/uploads/2015/06/IAB_4As-tsandcs-FINAL.pdf), IO details, acceptance, revisions, cancellation and its worked example, custom material, short rates, termination for cause, reporting, make-goods, bonus impressions, invoices, payment, sequential liability, controlling measurement, discrepancies, third-party ad server malfunction, force majeure and conflicts
 - [IAB: Standard Advertising Services Terms and Conditions (May 20, 2026)](https://www.iab.com/guidelines/direct-buy-addendum-v1-0-final/), the final General Terms v1.1, Direct Buy Addendum v1.0 and Order-Specific Terms for IOs v1.0 and what each covers
+- [IAB: Direct Buy Addendum to the General Terms and Conditions for Digital Advertising Services, v1.0 (May 2026)](https://www.iab.com/wp-content/uploads/2026/05/IAB-Direct-Buy-Addendum-to-General-Terms-and-Conditions-v1.0-Final_May-2026.pdf), the final cancellation options and defaults, discrepancy test, default controlling measurement, IVT monitoring and threshold, measurement standards and scope
 
 **Reference**
 

@@ -109,7 +109,7 @@ The movements that changed counterparties, with dates from filings and the compa
 - **August 3, 2025: WiseTech completes its acquisition of e2open,** at an enterprise value of $2.1 billion.
 - **June 1, 2026: FedEx Freight separates from FedEx** as FDXF on the NYSE.
 
-DSV's acquisition of DB Schenker, the largest forwarding combination of the period, closed in 2025 according to the companies' announcements, which I have not opened for this chapter. <!-- source-gap: logistics-landscape-dsv-schenker | missing | DSV completed its acquisition of DB Schenker in 2025 | closes with: DSV's company announcement or annual report giving the completion date | checked: 2026-11-22 -->
+DSV's acquisition of DB Schenker, the largest forwarding combination of the period, closed on April 30, 2025, valued at about DKK 106.7 billion (about EUR 14.3 billion), with Schenker in DSV's consolidated statements from May 1, 2025.
 
 For software that integrates with these companies, each movement is a migration event: a carrier that disappears takes its SCAC and open PROs with it; a vendor that is acquired changes its APIs, its contracts and eventually its product; a spin-off splits one party into two, with separate tax IDs, invoices and remit-to addresses from a date.
 
@@ -273,6 +273,7 @@ Design notes:
 **Vendors and press**
 
 - [Samsara: Q4 fiscal 2026 results](https://www.samsara.com/company/news/press-releases/q4-fiscal-year-2026-results), quarterly revenue and ARR
+- [DSV: DSV completes acquisition of Schenker (April 30, 2025)](https://www.dsv.com/en/about-dsv/press/news/dsv-completes-acquisition-of-schenker-2628130), completion, value and consolidation from May 1, 2025
 - [WiseTech Global: Completes acquisition of e2open](https://www.wisetechglobal.com/news/wisetech-global-completes-strategic-acquisition-of-e2open/), date, price and enterprise value
 - [Modern Materials Handling: Körber Supply Chain Software completes acquisition of MercuryGate](https://www.mmh.com/article/koerber_supply_chain_software_completes_acquisition_of_tms_provider_mercurygate/software_tech), date, the Körber and KKR joint venture, and the Infios rebrand
 - [Trimble: Platform Science completes acquisition of Trimble's telematics units](https://news.trimble.com/2025-02-10-Platform-Science-Completes-Acquisition-of-Trimbles-Global-Transportation-Telematics-Business-Units), date, what was sold and what Trimble kept

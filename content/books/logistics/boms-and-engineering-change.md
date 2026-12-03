@@ -75,7 +75,7 @@ Effectivity says when a structure applies. The common kinds:
 - **Date effectivity:** a version valid from one date to another. It's the default in every ERP above, and Odoo's ECO applies "At Date" or "As soon as possible," when an authorized user applies the changes.
 - **Quantity effectivity:** a version valid for a quantity band, in Dynamics 365's constraints; useful when a large order is built differently from a small one.
 - **Site effectivity:** a version valid at one plant.
-- **Serial or lot effectivity:** a change that applies from a given unit or lot onward, used where each unit's configuration must be known (aircraft, vehicles, medical devices). Of the systems above, none documents serial effectivity on the pages cited; it is common practice in PLM for configured products, and where it is needed the effectivity has to be checked at the unit, not the date. <!-- source-gap: logistics-boms-serial-effectivity | missing | serial or unit effectivity as a vendor-documented BOM feature | closes with: a readable PLM or ERP help page describing serial or unit effectivity | checked: 2026-11-22 -->
+- **Serial or lot effectivity:** a change that applies from a given unit or lot onward, used where each unit's configuration must be known (aircraft, vehicles, medical devices). Oracle E-Business Suite documents it as model/unit effectivity, "also known as end item serial effectivity," for "highly configured or make-to-order or engineer-to-order" manufacturers: a change is cut in "at a specific deliverable end item," for one unit number or "a contiguous block of model/unit numbers," at "any level in the bill of material structure," and it "does not use date to control effectivity." Such items must be under serial control, and an item can't be both model/unit effective and date effective. Where it is needed, the effectivity has to be checked at the unit, not the date.
 
 Two decisions sit under every effectivity design:
 
@@ -272,6 +272,7 @@ The mechanics are in [Audit Trails](/docs/building-blocks/audit-trails#amend-don
 - [Odoo: Kits](https://www.odoo.com/documentation/18.0/applications/inventory_and_mrp/manufacturing/advanced_configuration/kit_shipping.html), kits sold as one line and delivered as components
 - [Frappe: ERPNext Bill of Materials](https://docs.frappe.io/erpnext/user/manual/en/bill-of-materials), multi-level BOMs, default and active BOMs, exploded items, scrap and process loss, and Secondary Items in v16
 - [Oracle: Overview of work definitions (Fusion Cloud Manufacturing 26C)](https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26c/faumf/overview-of-work-definitions.html), item structures by buildable level, primary and alternate work definitions
+- [Oracle: Model/Unit Effectivity (Project Manufacturing Implementation Guide, E-Business Suite 12.1)](https://docs.oracle.com/cd/E18727_01/doc.121/e13685/T635081T635356.htm), end item serial effectivity by unit number, serial control and no mixing with date effectivity
 - [Arena: Bill of materials](https://www.arenasolutions.com/resources/glossary/bill-of-materials/), the EBOM and MBOM definitions and BOM fields
 - [Arena: Engineering change order](https://www.arenasolutions.com/resources/glossary/engineering-change-order/), the ECO definition, affected items, supplier review and the change request steps
 

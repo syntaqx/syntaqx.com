@@ -27,9 +27,9 @@ As of November 2026, the published payout terms of networks, SSPs and managed pa
 | **Mediavine** (managed network) | "Net65 Terms"; payment date "the 5th of each month", issued on the first business day | Not on the page opened | Not on the page opened |
 | **Microsoft Monetize** (SSP) | A fixed period such as net 60 or net 90 "from the last day of the month", disbursed on the last day of each month | $50 for the month; below it, held until $50 accumulates | Invalid traffic adjustments quoted on the seller remittance statement; payment withheld if the seller has unpaid invoices for buying |
 | **PubMatic** (SSP) | Agreements with each publisher and buyer set payment terms "(typically ninety days or less)"; buyers invoiced at the end of each month | Not published | Not published |
-| **Raptive** (managed network) | Guarantees payment to creators "whether we ultimately get paid or not" | Not on the page opened | Not on the page opened |
+| **Raptive** (managed network) | "Net-45 schedule"; guarantees payment to creators "whether we ultimately get paid or not" | Not on the page opened | Not on the page opened |
 
-Raptive's help center returned an error to automated requests, so I could not confirm its net terms to creators or the terms its own partners pay it on, and no term from it is used here. <!-- source-gap: adv-raptive-payment-terms | missing | Raptive's net payment terms to creators and its partners' terms to Raptive | closes with: an openable Raptive help center or terms page stating both | checked: 2026-11-22 -->
+Raptive says it pays creators "on a net-45 schedule, every time," and that it pays "whether an advertiser pays us 60 days later, 90 days later, or 120 days later"; that post was last updated April 29, 2020, and Raptive's help center, where current terms would sit, returned an error to automated requests.
 
 Three patterns:
 
@@ -363,4 +363,4 @@ The mechanics are the playbook's [Audit Trails](/docs/building-blocks/audit-trai
 - [Mediavine: Payment FAQ](https://help.mediavine.com/mediavine-payment-faq), Net65 terms and the payment date
 - [Microsoft Monetize: Getting paid](https://learn.microsoft.com/en-us/xandr/finance/getting-paid-by-xandr), net terms from the last day of the month, the $50 minimum, month-end disbursement and withholding against unpaid buying invoices
 - [Microsoft Monetize: Understanding invalid traffic](https://learn.microsoft.com/en-us/xandr/monetize/understanding-invalid-traffic), seller adjustments on the remittance statement and calculation on the pre-adjustment revenue
-- [Raptive: We guarantee creator payments (April 29, 2020)](https://raptive.com/blog/adthrive-guarantees-publisher-payments/), payment to creators whether or not Raptive is paid
+- [Raptive: We guarantee creator payments (April 29, 2020)](https://raptive.com/blog/adthrive-guarantees-publisher-payments/), the net-45 schedule, advertisers paying 60 to 120 days later, and payment to creators whether or not Raptive is paid
