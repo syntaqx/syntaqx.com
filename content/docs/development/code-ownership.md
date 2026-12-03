@@ -32,7 +32,7 @@ GitHub reads `CODEOWNERS` from `.github/`, the repository root, or `docs/`, usin
 /.github/CODEOWNERS     @acme/platform @acme/eng-leads
 ```
 
-- **Require code owner review** in branch protection or a ruleset. A listing that isn't required is a suggestion.
+- **Require code owner review** in branch protection or a ruleset. A listing that isn't required is a suggestion. It also marks where a person must look: GitHub applies the rule to "any pull request that modifies content with a code owner" ([rulesets](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/available-rules-for-rulesets)), so with no blanket approval count on top, the owned paths are the ones that wait for a person. That's how [unattended changes](/docs/development/autonomous-engineering#implementing-it-on-github) stay out of the paths that matter.
 - **Own the file itself.** Whoever owns `CODEOWNERS` decides who owns everything else, so it gets a deliberately small owner list.
 - **Order matters.** The last matching pattern takes precedence, so broad defaults go first and specific paths after.
 

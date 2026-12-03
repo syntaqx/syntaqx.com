@@ -16,7 +16,7 @@ A range like `^4.2.0` means "whatever 4.x is newest today", so without a lockfil
 
 - **Always committed.** `package-lock.json`, `pnpm-lock.yaml`, `go.sum`, `poetry.lock`. The lockfile, not the manifest, is what ships.
 - **CI installs from the lockfile only** (`npm ci`, `pnpm install --frozen-lockfile`).
-- **Lockfile changes are reviewed** like code. A new transitive dependency in a PR that "only bumped one package" is exactly how unexpected code arrives.
+- **Lockfile changes are reviewed** like code, by the required checks at minimum and by a person whenever the lockfile gains a package nobody asked for. A new transitive dependency in a PR that "only bumped one package" is exactly how unexpected code arrives, and it's what a policy for unattended updates should flag.
 
 ## Semantic Versioning
 
@@ -37,7 +37,7 @@ Every reference to a dependency says how much it's allowed to move on its own, a
 
 In npm's ranges, `^7.1.0` accepts anything below 8.0.0 and `~7.1.0` anything below 7.2.0, with the caret tightening below 1.0.0 (`^0.2.3` stops before 0.3.0) because a 0.x minor is allowed to break ([node-semver](https://github.com/npm/node-semver#advanced-range-syntax)). Cargo reads a bare `"7.1.0"` as the same caret requirement ([The Cargo Book](https://doc.rust-lang.org/cargo/reference/specifying-dependencies.html)). Go has no ranges at all: `go.mod` names a minimum version and `go.sum` locks its contents.
 
-**The lockfile is the pin; the manifest is a policy.** Once a lockfile exists, the range in the manifest only says which updates a bot may propose, and what runs is whatever the lockfile recorded. That's when it's fine to chill: application dependencies take caret ranges, the lockfile holds exact versions, and Renovate or Dependabot move both in a reviewed pull request. Pinning exact versions in the manifest on top of a lockfile buys nothing but noisier upgrade PRs.
+**The lockfile is the pin; the manifest is a policy.** Once a lockfile exists, the range in the manifest only says which updates a bot may propose, and what runs is whatever the lockfile recorded. That's when it's fine to chill: application dependencies take caret ranges, the lockfile holds exact versions, and Renovate or Dependabot move both in a pull request that passes the same checks as any other. Pinning exact versions in the manifest on top of a lockfile buys nothing but noisier upgrade PRs.
 
 Libraries go the other way. A library pinned to exact versions forces its consumers to install duplicate copies or fight resolution conflicts, so a published package declares the widest range it actually supports and leaves pinning to the application.
 
@@ -52,10 +52,10 @@ The cost of an upgrade grows much faster than the distance you're behind. One ma
 
 - **Automate it.** [Renovate](https://docs.renovatebot.com/) or [Dependabot](https://docs.github.com/en/code-security/dependabot) opens upgrade PRs weekly, merged the same week.
 - **Group what moves together** (a framework and its plugins, React and its types), so each PR is one coherent change.
-- **Auto-merge green patch and minor updates.** A human skimming a lockfile diff catches almost nothing the [test suite](/docs/quality/testing) doesn't, and if the tests can't catch a bad patch release, that's a test gap to fix. Save reviewer attention for majors.
+- **Auto-merge green patch and minor updates.** A human skimming a lockfile diff catches almost nothing the [test suite](/docs/quality/testing) doesn't, and if the tests can't catch a bad patch release, that's a test gap to fix. Save reviewer attention for majors and for anything that adds a package. [Autonomous Engineering](/docs/development/autonomous-engineering#implementing-it-on-github) has the workflow.
 - **Majors one at a time,** with the changelog read, published codemods run, and the upgrade in its own PR.
 - **Security updates immediately,** outside the schedule. See [Vulnerability Management](/docs/security/vulnerability-management).
-- **A minimum release age** of a few days before adopting a new version. Compromised releases are usually caught and pulled within days, so letting one sit means someone else finds the malware first.
+- **A minimum release age** of a few days before adopting a new version. Compromised releases are usually caught and pulled within days, so letting one sit means someone else finds the malware first. Dependabot's `cooldown` and Renovate's `minimumReleaseAge` both do this; Renovate recommends 3 days for npm, where a package under 72 hours old can still be unpublished ([Renovate](https://docs.renovatebot.com/configuration-options/), [Dependabot](https://docs.github.com/en/code-security/dependabot/dependabot-version-updates/configuration-options-for-the-dependabot.yml-file)).
 - **Make deprecations loud.** Today's deprecation warning is next major's breaking change: surface warnings in CI and logs, then ratchet them into errors, fixing the existing ones and failing the build on new ones.
 
 Upkeep that isn't scheduled doesn't happen, so reserve a fixed share of every sprint for it and protect it when deadlines press (see [Tech Debt](/docs/development/tech-debt)). [Containers](/docs/delivery/containers) make it cheaper: with every deploy rebuilt from a pinned base image, a runtime upgrade is a one-line change and a normal deploy.
@@ -107,6 +107,8 @@ Prefer boring technology. Every new tool carries costs its demo doesn't show: un
 - [GitHub: Artifact Attestations](https://docs.github.com/en/actions/security-for-github-actions/using-artifact-attestations), provenance for build artifacts
 - [GitHub: Configuring Dependabot version updates](https://docs.github.com/en/code-security/dependabot/dependabot-version-updates/configuring-dependabot-version-updates), scheduled, grouped update pull requests
 - [Renovate: automerge](https://docs.renovatebot.com/configuration-options/#automerge), auto-merging patch and minor updates
+- [Renovate: Configuration options](https://docs.renovatebot.com/configuration-options/), `minimumReleaseAge`, the 3-day npm recommendation and npm's 72-hour unpublish window
+- [GitHub Docs: Dependabot configuration options](https://docs.github.com/en/code-security/dependabot/dependabot-version-updates/configuration-options-for-the-dependabot.yml-file), `cooldown` per semver level
 - [Node.js: Releases](https://nodejs.org/en/about/previous-releases), LTS and Current lines, and the release schedule
 - [endoflife.date: Node.js](https://endoflife.date/nodejs), support and end-of-life dates by version
 

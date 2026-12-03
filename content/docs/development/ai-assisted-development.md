@@ -14,9 +14,9 @@ Coding agents write a lot of code, fast, and most of it is plausible. Plausible 
 Ownership never moves to the agent. Every change has a person who owns it exactly as if they'd typed it: the engineer who merged it, or, when it merged on its own, whoever set the policy that let it. "The AI wrote it" is not an explanation in a postmortem. Owning a change doesn't mean reading every line of it; it means the depth of review matches the risk, and the risk is measured rather than guessed:
 
 - **Read the diff where it matters.** Anything on the one-way-door list (billing, auth, data deletion, migrations, public APIs) and any area where agent changes fail often gets a person's review like a teammate's: read it, question it, reject what you don't understand.
-- **Let low-risk changes merge on green, once the numbers say so.** A dependency patch, or a small fix with a test that failed before and passes after, can merge on an independent review by a different model in a different session and a green pipeline. That permission is earned per area, from the track record below.
+- **Let low-risk changes merge on green, once the numbers say so.** A dependency patch, or a small fix with a test that failed before and passes after, can merge on an independent review by a different model in a different session and a green pipeline. That permission is earned per area, from the track record below; [Autonomous Engineering](/docs/development/autonomous-engineering) covers the tiers, the policy and the net they stand on.
 - **Keep changes small enough to review.** An agent will happily produce a 3,000-line diff. Ask for the same work in steps instead. See [Commits, PRs & Code Review](/docs/development/commits-and-reviews).
-- **Decisions stay human.** Agents can draft a [design doc or ADR](/docs/development/design-docs) and lay out the tradeoffs; people choose. A change that alters what a customer sees waits for a person, with a [preview environment](/docs/operations/environments), before it merges.
+- **Decisions stay human.** Agents can draft a [design doc or ADR](/docs/development/design-docs) and lay out the tradeoffs; people choose. A change that alters what a customer sees needs a person twice: to approve the plan before it's built, and to turn it on, looking at a [preview environment](/docs/operations/environments). In between it can be built and merged dark, behind a flag that's off.
 
 ## Measure Agents Like Any Contributor
 
@@ -72,7 +72,7 @@ Models produce code that looks right and isn't. The usual suspects:
 An agent with your credentials can do anything you can, at machine speed, steered by any text it reads.
 
 - **No production secrets** in the agent's environment. Development credentials, scoped tokens, sandboxes.
-- **Confirm outward actions:** pushes to shared branches, deploys, messages, anything that spends money or deletes data. Read-only work can run freely.
+- **Confirm outward actions:** pushes to shared branches, deploys, messages, anything that spends money or deletes data. Read-only work can run freely. An agent at your terminal confirms with you; an agent running unattended in a pipeline has no one to ask, so its confirmation is the policy and the required checks, enforced by what its token can't do. See [Autonomous Engineering](/docs/development/autonomous-engineering#agents-that-ask-for-a-person).
 - **Never paste secrets into prompts.** Prompts are logged, cached and sometimes used for training. Rotate anything that slips.
 - **Treat what the agent reads as untrusted.** Web pages, issues and files can contain instructions aimed at the agent. See [AI Security](/docs/security/ai-security).
 
@@ -82,12 +82,7 @@ Independent work parallelizes well: several agents writing separate docs or modu
 
 ## Work Nobody Started
 
-Agents can take work off a queue with nobody prompting them: a bug filed by support, a ticket an alert opened, a Dependabot pull request whose breaking changes need fixing. That's an [on-call rotation](/docs/operations/on-call) that doesn't sleep, and it needs the same structure one does:
-
-- **An allowlist** of the ticket types an agent may take on its own, widened only by the track record above.
-- **An owner for every queue** it pulls from, so work nobody asked for always has someone responsible for it.
-- **A ticket for every run,** so what was asked, what shipped and whether it stuck land on the same ledger as everyone else's work. Work that starts in a chat session opens one too.
-- **Product decisions wait.** A ticket that turns out to change what a customer sees gets a written plan approved before the work starts, or a preview environment and a question before it merges.
+Agents can take work off a queue with nobody prompting them: a bug filed by support, a ticket an alert opened, a Dependabot pull request whose breaking changes need fixing. That's an [on-call rotation](/docs/operations/on-call) that doesn't sleep, and it needs the same structure one does: an allowlist of the ticket types an agent may take on its own, an owner for every queue it pulls from, and a ticket for every run, including work that starts in a chat session. [Autonomous Engineering](/docs/development/autonomous-engineering) covers how far that can go: the risk tiers, when the agent stops and asks for a person, and why what gets built stays a person's decision.
 
 ## Builders Outside Engineering
 
