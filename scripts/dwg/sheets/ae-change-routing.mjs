@@ -1,4 +1,4 @@
-// How an unattended change is routed: a person approves the plan, a
+// How an unattended change is routed: an attempt at a ticket, a
 // deterministic policy scores the change into a tier, every tier goes
 // through the same required checks and progressive rollout, and a failed
 // verdict rolls back on its own. Embedded in
@@ -23,8 +23,8 @@ export default function draw() {
   const main = (i, label, sub, o = {}) =>
     s.node(X(i), cy - mh / 2, cols[i], mh, label, { sub, ...o });
 
-  s.comment("Intent: a person approves what gets built");
-  const plan = s.node(X(0), 24, cols[0], th, "approved plan", { kind: "actor" });
+  s.comment("Any ticket can get an attempt");
+  const plan = s.node(X(0), 24, cols[0], th, "ticket", { kind: "store" });
 
   s.comment("The main row");
   const change = main(0, "change", ["agent or", "bot PR"]);
@@ -52,7 +52,6 @@ export default function draw() {
   const lg = s.legend(x, back.y2 + 30, [
     { kind: "hl", label: "the unattended path" },
     { kind: "alt", label: "the automatic exit" },
-    { kind: "actor", label: "a person" },
   ]);
   s.height = Math.ceil(lg.y + 22);
   return s.toString();

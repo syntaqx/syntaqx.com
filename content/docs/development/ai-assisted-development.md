@@ -11,7 +11,7 @@ Coding agents write a lot of code, fast, and most of it is plausible. Plausible 
 
 ## A Human Owns Every Change
 
-Ownership never moves to the agent. Every change has a person who owns it exactly as if they'd typed it: the engineer who merged it, or, when it merged on its own, whoever set the policy that let it. "The AI wrote it" is not an explanation in a postmortem. Owning a change doesn't mean reading every line of it; it means the depth of review matches the risk, and the risk is measured rather than guessed:
+Ownership never moves to the agent. Every change has a person who owns it exactly as if they'd typed it: the engineer who merged it, or, when it merged on its own, the owning team whose policy let it through. "The AI wrote it" is not an explanation in a postmortem, any more than "the intern wrote it" would be. Owning a change doesn't mean reading every line of it; it means the depth of review matches the risk, and the risk is measured rather than guessed:
 
 - **Read the diff where it matters.** Anything on the one-way-door list (billing, auth, data deletion, migrations, public APIs) and any area where agent changes fail often gets a person's review like a teammate's: read it, question it, reject what you don't understand.
 - **Let low-risk changes merge on green, once the numbers say so.** A dependency patch, or a small fix with a test that failed before and passes after, can merge on an independent review by a different model in a different session and a green pipeline. That permission is earned per area, from the track record below; [Autonomous Engineering](/docs/development/autonomous-engineering) covers the tiers, the policy and the net they stand on.

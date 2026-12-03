@@ -49,7 +49,7 @@ Teams can still keep their own lists without a central pile. Shape Up's version:
 
 ## Cheap Code Doesn't Make a Backlog Cheap
 
-Coding agents can type through a backlog faster than any team. That's the danger, not the fix. Code got cheaper to write; it didn't get cheaper to own. Every item an agent closes by building it is a feature someone maintains, secures, migrates and supports from then on, and the slow pace that used to filter out half-formed ideas is gone. Each item still has to trace back to a real [problem statement](/docs/product/problem-statements) before it's built, by anyone.
+Coding agents can type through a backlog faster than any team. That's the danger, not the fix. Code got cheaper to write; it didn't get cheaper to own. An attempt that never merges costs only compute; every item that merges is a feature someone maintains, secures, migrates and supports from then on, and the slow pace that used to filter out half-formed ideas is gone. Each item still has to trace back to a real [problem statement](/docs/product/problem-statements) before it ships, however it was built. [Autonomous Engineering](/docs/development/autonomous-engineering#attempts-are-cheap-merges-aren-t) covers where that decision sits when agents do the building.
 
 ## References
 
