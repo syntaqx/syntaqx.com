@@ -35,15 +35,15 @@ export default function draw() {
   s.connect(change, policy, { hl: true });
 
   s.comment("Tiers");
-  const tiers = TIERS.map((t, i) =>
-    s.node(X(2), t0 + i * tstep, cols[2], th, t, { hl: i === 0 }),
-  );
+  const tiers = TIERS.map((t, i) => s.node(X(2), t0 + i * tstep, cols[2], th, t, { hl: i === 0 }));
   const inX = (policy.x2 + tiers[0].x) / 2;
   const outX = (tiers[0].x2 + net.x) / 2;
   s.fanOut(policy, tiers, { via: inX, hl: 0 });
   s.fanIn(tiers, net, { via: outX, hl: [0] });
   s.connect(net, roll, { hl: true });
-  const ny = s.note(tiers[2], "an agent can raise its own tier, never lower it", { anchor: "center" });
+  const ny = s.note(tiers[2], "an agent can raise its own tier, never lower it", {
+    anchor: "center",
+  });
 
   s.comment("A failed verdict undoes itself");
   const back = s.node(roll.x, ny + 22, roll.w, th, "rolled back", { end: true, fill: 1 });
