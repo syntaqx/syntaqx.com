@@ -159,7 +159,7 @@ Two rules keep scope defensible. **Snapshot it:** the trace that set the scope i
 
 ## Mock Recalls
 
-A mock recall is a drill: pick a lot (an incoming ingredient or a finished lot), trace it forward and backward, identify every consignee and the quantity each received, account for the whole quantity produced, and time it. FDA's guidance suggests that a firm anticipating complex recalls consider "mock recalls, to verify the firm's recall readiness," and that it establish metrics for its recall plan and improve procedures or training "if it is not satisfied with the results of a mock or actual recall." Food safety certification schemes benchmarked by GFSI commonly require such a test at a set frequency; I haven't opened those scheme documents, so the frequency and pass criteria aren't stated here. <!-- source-gap: logistics-manufacturing-recalls-gfsi-mock | missing | GFSI-benchmarked schemes (SQF, BRCGS, FSSC 22000) require mock recall or traceability tests at a set frequency with stated time and reconciliation criteria | closes with: the scheme clause text from the SQF Code, BRCGS Food Safety Standard or FSSC 22000 requirements | checked: 2026-11-22 -->
+A mock recall is a drill: pick a lot (an incoming ingredient or a finished lot), trace it forward and backward, identify every consignee and the quantity each received, account for the whole quantity produced, and time it. FDA's guidance suggests that a firm anticipating complex recalls consider "mock recalls, to verify the firm's recall readiness," and that it establish metrics for its recall plan and improve procedures or training "if it is not satisfied with the results of a mock or actual recall." Food safety certification schemes benchmarked by GFSI commonly require such tests at a set frequency. SQF's Food Manufacturing code (edition 10) makes both mandatory: "The effectiveness of the product trace system is tested at least annually," on products from different shifts and on materials used across a range of products or shipped to a wide range of customers (2.6.2.1), and the withdrawal and recall system is "reviewed for accuracy and completeness, tested, and verified as effective at least annually," with the test covering "all components of the recall program" (2.6.3.2). The SQF clauses set the frequency but no time limit or reconciliation percentage.
 
 The measures worth recording on every drill:
 
@@ -588,3 +588,7 @@ The mechanics (typed actors, append-only history, tamper evidence) are in [Audit
 - [openFDA: Food enforcement reports](https://open.fda.gov/apis/food/enforcement/), the Recall Enterprise System source, weekly updates, coverage from 2004 and recall status
 - [openFDA: Food enforcement endpoint](https://api.fda.gov/food/enforcement.json?limit=1), the record fields, the November 11, 2026 update and the record count
 - [NHTSA: Recalls API by vehicle](https://api.nhtsa.gov/recalls/recallsByVehicle?make=acura&model=rdx&modelYear=2012), campaign number format and record fields
+
+**Certification schemes**
+
+- [SQFI: SQF Food Safety Code, Food Manufacturing, edition 10 checklist](https://www.sqfi.com/docs/sqfilibraries/code-documents/code-10/checklists/food-manufacturing-checklist-edition-10.xlsx?sfvrsn=47fd04ac_38), the mandatory product trace (2.6.2) and withdrawal and recall (2.6.3) clauses and their annual tests
