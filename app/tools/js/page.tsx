@@ -152,6 +152,9 @@ export default function JsToolPage() {
     }
     setRunning(true);
     setError(null);
+    // Let the spinner paint before the libraries block the main thread
+    // (obfuscation is synchronous and can take hundreds of milliseconds).
+    await new Promise((resolve) => requestAnimationFrame(() => setTimeout(resolve)));
     try {
       if (mode === "beautify") {
         const { prettier, babel, estree } = await loadPrettier();
