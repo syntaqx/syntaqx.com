@@ -19,34 +19,28 @@ updates:
     schedule:
       interval: "weekly"
     open-pull-requests-limit: 10
+    # Every minor and patch lands in one weekly PR, so one preview deploys
+    # instead of a burst. Majors stay apart for a person to read the
+    # changelog; next and react majors still move with their companions.
     groups:
-      # next and its config must move in lockstep.
+      npm:
+        patterns:
+          - "*"
+        update-types:
+          - "minor"
+          - "patch"
       next:
         patterns:
           - "next"
           - "@next/*"
           - "eslint-config-next"
-      # react runtime + its type packages together.
+        update-types:
+          - "major"
       react:
         patterns:
           - "react"
           - "react-dom"
           - "@types/react"
           - "@types/react-dom"
-      sentry:
-        patterns:
-          - "@sentry/*"
-      types:
-        patterns:
-          - "@types/*"
-      # Everything else: one PR for prod, one for dev (minor + patch).
-      production-dependencies:
-        dependency-type: "production"
         update-types:
-          - "minor"
-          - "patch"
-      development-dependencies:
-        dependency-type: "development"
-        update-types:
-          - "minor"
-          - "patch"
+          - "major"

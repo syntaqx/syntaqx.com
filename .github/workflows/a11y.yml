@@ -8,11 +8,32 @@ on:
 
 permissions:
   contents: read
+  pull-requests: read
 
 jobs:
+  # Dependabot previews are skipped: the merged update is checked on the
+  # production deployment, and a batch of them once spiked CDN requests.
+  # Vercel's deployment carries only the commit SHA, so ask which PR it is.
+  gate:
+    if: github.event.deployment_status.state == 'success'
+    runs-on: ubuntu-latest
+    outputs:
+      branch: ${{ steps.pr.outputs.branch }}
+    steps:
+      - id: pr
+        run: echo "branch=$(gh api "repos/$REPO/commits/$SHA/pulls" --jq '.[0].head.ref // ""')" >> "$GITHUB_OUTPUT"
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          SHA: ${{ github.event.deployment.sha }}
+
   axe:
     name: Accessibility (${{ matrix.shard }}/4)
-    if: github.event.deployment_status.state == 'success'
+    needs: gate
+    # A merge commit on main maps to its PR too, so only previews skip.
+    if: >-
+      github.event.deployment.environment == 'Production' ||
+      !startsWith(needs.gate.outputs.branch, 'dependabot/')
     runs-on: ubuntu-latest
     # axe is CPU-bound: four runners finish in about a third of one's time.
     strategy:

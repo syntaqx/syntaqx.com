@@ -1,5 +1,11 @@
 import { clsx, type ClassValue } from "clsx";
-import { twMerge } from "tailwind-merge";
+import { extendTailwindMerge } from "tailwind-merge";
+
+// tailwind-merge keeps the Tailwind v3 rule (a size drops an earlier
+// `leading-*`) by default until its next major; this opts into v4's.
+const twMerge = extendTailwindMerge({
+  override: { conflictingClassGroups: { "font-size": [] } },
+});
 
 /**
  * Join class names, letting later Tailwind classes win over earlier ones that
