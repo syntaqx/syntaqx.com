@@ -26,7 +26,7 @@ jobs:
     name: Mark and close stale items
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/stale@v11
+      - uses: actions/stale@v11.0.0
         with:
           stale-pr-label: stale
           stale-issue-label: stale

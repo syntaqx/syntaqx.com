@@ -39,7 +39,7 @@ jobs:
       (github.event.deployment_status.state == 'success' && github.event.deployment.environment == 'Production')
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
 
       # The newest manifest any run kept; none on the first run or once it expires.
       - name: Fetch the previous manifest
@@ -67,7 +67,7 @@ jobs:
 
       # A dry run leaves the previous manifest as the one to compare against.
       - if: ${{ !inputs.dry_run }}
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@v7.0.2
         with:
           name: ${{ env.MANIFEST }}
           path: manifest.json

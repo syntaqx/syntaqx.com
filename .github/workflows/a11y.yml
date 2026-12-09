@@ -48,6 +48,6 @@ jobs:
       # with its apt dependencies usually takes 15s and sometimes over 3 min.
       CHROME_PATH: /usr/bin/google-chrome
     steps:
-      - uses: actions/checkout@v7
-      - uses: ./.github/actions/setup
+      - uses: actions/checkout@v7.0.1
+      - uses: $/.github/actions/setup
       - run: npm run a11y -- "$TARGET" --shard ${{ matrix.shard }}/4
