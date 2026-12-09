@@ -93,7 +93,7 @@ describe("redis store", () => {
   });
 });
 
-// Runs against the compose.yml stack (and the matching services in CI).
+// Runs against the compose.yml stack, locally and in CI.
 const LOCAL = { url: "http://localhost:8079", token: "local_dev_token" };
 let redisUp = false;
 beforeAll(async () => {
