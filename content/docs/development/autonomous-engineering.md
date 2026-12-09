@@ -228,7 +228,7 @@ The job's `if` keeps it to Dependabot's pull requests in your repository, not a 
 - **Allow minor updates** with `steps.metadata.outputs.update-type != 'version-update:semver-major'`, so majors always wait for a person.
 - **Add the kill switch** to the step's `if`: `&& vars.AUTONOMY_ENABLED == 'true'`.
 - **Match your merge method:** `--squash` instead of `--merge` if that's what the repository uses.
-- **Pin the action your way:** GitHub's example pins a commit; a major tag with a workflow lockfile works too, per [Dependencies & Upgrades](/docs/development/dependencies#supply-chain).
+- **Pin the action your way:** GitHub's example pins a commit; a workflow lockfile makes that unnecessary, per [Dependencies & Upgrades](/docs/development/dependencies#supply-chain).
 
 The same page has an auto-approve example that runs `gh pr review --approve`. With the ruleset above it isn't needed: nothing requires an approval on these paths, and new organizations don't let workflows approve pull requests by default anyway. Approval was never the safety; the checks were.
 
