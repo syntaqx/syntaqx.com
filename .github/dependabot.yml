@@ -2,8 +2,8 @@ version: 2
 updates:
   - package-ecosystem: "github-actions"
     # Workflows, plus the local composite action (which Dependabot doesn't
-    # find from "/" alone). Actions are pinned to semver tags (major, like
-    # @v7); Dependabot bumps them.
+    # find from "/" alone). Actions use full versions (@v7.0.1) locked in
+    # .github/workflows/actions.lock; Dependabot bumps both in one PR.
     directories:
       - "/"
       - "/.github/actions/setup"

@@ -23,8 +23,15 @@ jobs:
     name: Lint
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7
-      - uses: ./.github/actions/setup
+      - uses: actions/checkout@v7.0.1
+      # Fails if .github/workflows/actions.lock is stale or incomplete.
+      - name: Verify actions lockfile
+        run: |
+          gh extension install github/gh-actions-lock --pin v0.5.1
+          gh actions-lock --verify
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - uses: $/.github/actions/setup
       - run: npm run lint
       - run: npm run format:check
 
@@ -32,8 +39,8 @@ jobs:
     name: Typecheck
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7
-      - uses: ./.github/actions/setup
+      - uses: actions/checkout@v7.0.1
+      - uses: $/.github/actions/setup
       - run: npm run typecheck
 
   test:
@@ -58,6 +65,6 @@ jobs:
           SRH_TOKEN: local_dev_token
           SRH_CONNECTION_STRING: redis://redis:6379
     steps:
-      - uses: actions/checkout@v7
-      - uses: ./.github/actions/setup
+      - uses: actions/checkout@v7.0.1
+      - uses: $/.github/actions/setup
       - run: npm test
