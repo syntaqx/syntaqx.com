@@ -14,6 +14,7 @@ The [state machine](/docs/money/payment-states) changes long after the API call 
 - **At least once.** If a delivery times out, I can't know whether the receiver processed it, so I send it again, and consumers dedupe by event ID. At most once would mean a dropped event is simply lost, and for "payment succeeded" that's an order that never ships.
 - **No ordering guarantee.** Retries and parallel delivery mean `payment.captured` can arrive before `payment.authorized`. Guaranteeing order would mean one event at a time per receiver, so one slow event blocks everything behind it. Consumers decide based on the object's state, not arrival order.
 - **Retries until acknowledged,** or until the retry schedule runs out.
+- **Only to public addresses.** A customer-supplied endpoint URL is a server-side request forgery risk: point it at `169.254.169.254` or an internal hostname and the delivery worker calls it from inside your network ([API Security](/docs/security/api-security#api7-2023-server-side-request-forgery)). Resolve the hostname and block private, loopback, link-local and metadata ranges at connect time on every delivery, connecting only to the address you checked, not just when the URL is registered: DNS can point somewhere new after validation, and OWASP warns that a second lookup between check and connection bypasses it ([OWASP: SSRF Prevention](https://cheatsheetseries.owasp.org/cheatsheets/Server_Side_Request_Forgery_Prevention_Cheat_Sheet.html)). Send deliveries through an egress proxy that enforces the same rules, so a bug in the check isn't a path into the network ([Zero Trust & Segmentation](/docs/security/zero-trust)).
 
 ## Payload
 
@@ -142,6 +143,7 @@ Thirty days covers a consumer that discovers a bug at month-end close and needs 
 **Reference**
 
 - [Node.js: crypto.timingSafeEqual](https://nodejs.org/api/crypto.html), constant-time comparison
+- [OWASP: Server-Side Request Forgery Prevention Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Server_Side_Request_Forgery_Prevention_Cheat_Sheet.html), webhooks as an SSRF case, blocked address ranges and DNS rebinding between check and connection
 
 **In practice**
 

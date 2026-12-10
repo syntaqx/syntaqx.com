@@ -91,7 +91,7 @@ My default: **enable the cloud's detector in every account on day one, route its
 
 ## Detections Worth a Page
 
-Most detections should create a ticket. These should wake someone up, because each is rare in a healthy environment and each is what an attacker does in the first hour:
+Most detections should create a ticket. These should wake someone up, because each is rare in a healthy environment and each is what an attacker does in the first hour (backup deletion and vault policy changes belong here too; see [Backups Against an Attacker](/docs/operations/disaster-recovery#backups-against-an-attacker)):
 
 | Detection | Why it pages |
 | --- | --- |
@@ -175,6 +175,18 @@ Places worth seeding: a fake cloud key in CI secrets and in a developer's dotfil
 
 Everything else gets a human, because automated containment on a weak signal takes production down for an attacker who was never there. And every automated action is logged and visible in the incident channel, so responders know what the robot already did.
 
+## Threat Intelligence You'll Actually Use
+
+Threat intelligence is only worth reading if it changes a detection, a test or a patch order. For most teams that means a few free sources, read by someone with the authority to act on them:
+
+- **CISA's advisories and the KEV catalog.** CISA publishes alerts, cybersecurity advisories and malware analysis reports, with email and RSS subscriptions ([CISA: Cybersecurity Advisories](https://www.cisa.gov/news-events/cybersecurity-advisories)). Advisories on active campaigns typically map the attacker's techniques to ATT&CK IDs, include or link indicators, and recommend testing your controls against those techniques ([CISA AA23-165A](https://www.cisa.gov/news-events/cybersecurity-advisories/aa23-165a) is an example), which is exactly the input a detection needs. The [Known Exploited Vulnerabilities catalog](https://www.cisa.gov/known-exploited-vulnerabilities-catalog) comes as CSV and JSON and has its own update subscription, so it can feed tooling directly.
+- **Your sector's ISAC.** Information Sharing and Analysis Centers collect and analyze threat information for a critical infrastructure sector and share it with members, often faster than government partners ([National Council of ISACs](https://www.nationalisacs.org/about-isacs)). The value is peers seeing the same campaign against companies like yours this week.
+- **Security bulletins from the vendors you run:** your cloud providers, identity provider, code host, CI, and the handful of SaaS tools with admin access to your data. An advisory about a product you actually use outranks any general feed. The list comes from your inventory, the same one [Vendor Security Reviews](/docs/security/vendor-security) keeps.
+
+Route what you read into two places. **Techniques** go to the purple team: pick the ATT&CK techniques from this quarter's relevant advisories, emulate them, and check that a detection fires ([Security Teams](/docs/security/security-teams#adversary-emulation-with-att-ck)). **Exploited vulnerabilities** go to patch priority: a KEV entry or an advisory about active exploitation moves the fix to the top tier ([Vulnerability Management](/docs/security/vulnerability-management#remediation-targets)). Indicator lists (IP addresses, hashes, domains) are the least durable part; load them into your detection tools for a sweep of past logs, and don't expect them to catch the next attack, since attackers change infrastructure cheaply.
+
+Paid feeds can come later, when someone has the time to turn them into detections. A feed nobody acts on is a subscription, not a capability.
+
 ## Checklist
 
 - **Every source mapped** to "what did they touch?" or "what left?": identity provider, product auth and privileged actions, cloud control plane, data access on sensitive stores, egress and DNS, code host and CI, endpoints, agent tool calls.
@@ -188,6 +200,7 @@ Everything else gets a human, because automated containment on a weak signal tak
 - **Suppressions with owners and expiry,** and a weekly review of pages that needed no action.
 - **Canary tokens** in CI secrets, the password manager, shared drives and the database.
 - **Automated containment** only for certain, reversible cases, logged where responders see it.
+- **Threat intelligence routed:** CISA advisories, KEV, your ISAC and your vendors' bulletins feed purple-team tests and patch priority.
 
 ## References
 
@@ -217,6 +230,10 @@ Everything else gets a human, because automated containment on a weak signal tak
 - [Panther: Detections](https://docs.panther.com/detections), detections in Python and YAML, tested and deployed from source
 - [Elastic: detection-rules](https://github.com/elastic/detection-rules), rules as code with unit tests
 - [Canarytokens: Guide](https://docs.canarytokens.org/guide/), free tripwire tokens including fake AWS keys
+- [CISA: Cybersecurity Advisories](https://www.cisa.gov/news-events/cybersecurity-advisories), alerts, advisories and analysis reports, with email and RSS subscriptions
+- [CISA: Known Exploited Vulnerabilities Catalog](https://www.cisa.gov/known-exploited-vulnerabilities-catalog), CSV and JSON downloads and an update subscription
+- [CISA AA23-165A: Understanding Ransomware Threat Actors: LockBit](https://www.cisa.gov/news-events/cybersecurity-advisories/aa23-165a), an advisory with ATT&CK technique tables and control validation guidance
+- [National Council of ISACs: About ISACs](https://www.nationalisacs.org/about-isacs), what ISACs are and how they share sector threat information
 
 **In practice**
 

@@ -34,8 +34,11 @@ Rules like "don't log PII" fail because nobody agrees what counts, so every fiel
 
 | Class | Examples | Handling |
 | ----- | -------- | -------- |
-| Secret | API keys, webhook secrets, card numbers | Vault or secrets manager only, never logged, never returned after creation |
-| Secret | Full bank account number | Vault only; Nacha requires stored account numbers be unreadable at volume ([ACH](/books/payments/ach#the-rules-you-inherit)) |
+| Secret | Your own credentials: database passwords, provider API keys, signing keys | A secrets manager only, never in code or config, never logged ([Secrets Management](/docs/security/secrets-management)) |
+| Secret | API keys you issue to customers | Stored only as a hash, shown once at creation, never logged ([below](#secrets)) |
+| Secret | Webhook signing secrets you issue | Encrypted at the field level rather than hashed, since you need the plaintext to sign each delivery; never logged ([Webhooks](/docs/api-design/webhooks#signatures)) |
+| Secret | Full card number | Never on your servers: tokenized by the processor or card vault ([above](#keep-pci-scope-small)) |
+| Secret | Full bank account number | Envelope-encrypted in its own column ([Encryption at Rest](/docs/security/encryption-at-rest)), never logged; Nacha requires stored account numbers be unreadable at volume ([ACH](/books/payments/ach#the-rules-you-inherit)) |
 | Sensitive | Name, email, address, bank account last 4 | Encrypted at rest, masked in logs and support tools |
 | Internal | IDs, statuses, amounts | Normal handling |
 
@@ -59,6 +62,18 @@ Logs are copied, shipped to vendors, kept for months and searched by many people
 
 Your own secrets (database passwords, provider keys) and what to do when one leaks are in [Secrets Management](/docs/security/secrets-management).
 
+## Finding Where It Lives
+
+Classification only covers the fields you know about. Sensitive data also lands where nobody designed it to go: a CSV export in a bucket, a support attachment, a debug table, an analytics copy. Discovery tools scan storage and report what they find:
+
+- **AWS:** Amazon Macie inventories S3 buckets and finds sensitive data in them with managed and custom data identifiers ([Macie](https://docs.aws.amazon.com/macie/latest/user/what-is-macie.html)).
+- **Google Cloud:** Sensitive Data Protection profiles data across BigQuery, Cloud SQL and Cloud Storage, and can inspect and de-identify it ([Sensitive Data Protection](https://docs.cloud.google.com/sensitive-data-protection/docs/sensitive-data-protection-overview)).
+- **Microsoft:** Purview Data Security Posture Management scans for sensitive data across Microsoft 365, Azure and Fabric ([Purview DSPM](https://learn.microsoft.com/en-us/purview/data-security-posture-management-learn-about)).
+
+Run discovery on a schedule, treat a finding in an unexpected place as a bug with an owner, and feed what it learns back into the classification.
+
+**Then keep less.** Minimization is a security control, not only a privacy rule: data you didn't collect or already deleted can't leak, can't be subpoenaed and doesn't need a notice. Collect only what a feature needs, give every store a retention period, and delete on schedule ([Data Retention & Deletion](/docs/building-blocks/data-retention); for GDPR's version of the principle, [Privacy by Design and by Default](/docs/compliance/gdpr#privacy-by-design-and-by-default)).
+
 ## Access
 
 - **Production access is [just-in-time](/docs/security/infrastructure-access#just-in-time-access-and-break-glass),** approved and time-boxed. Standing access means every engineer's laptop is a path to customer data.
@@ -74,6 +89,9 @@ Your own secrets (database passwords, provider keys) and what to do when one lea
 **Reference**
 
 - [Wikipedia: Luhn algorithm](https://en.wikipedia.org/wiki/Luhn_algorithm), detecting card numbers in logs
+- [AWS: What is Amazon Macie?](https://docs.aws.amazon.com/macie/latest/user/what-is-macie.html), sensitive data discovery in S3 with managed and custom data identifiers
+- [Google Cloud: Sensitive Data Protection overview](https://docs.cloud.google.com/sensitive-data-protection/docs/sensitive-data-protection-overview), discovery, inspection and de-identification across BigQuery, Cloud SQL and Cloud Storage
+- [Microsoft Learn: Purview Data Security Posture Management](https://learn.microsoft.com/en-us/purview/data-security-posture-management-learn-about), discovering and protecting sensitive data across Microsoft 365, Azure and Fabric
 
 **In practice**
 

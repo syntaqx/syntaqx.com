@@ -15,6 +15,7 @@ Someone owns security from day one, by name. In a small company that's the CTO o
 
 - The basics that stop most attacks: SSO and phishing-resistant MFA everywhere ([Infrastructure Access](/docs/security/infrastructure-access)), no long-lived keys ([Secrets Management](/docs/security/secrets-management)), patching through the normal deploy ([Vulnerability Management](/docs/security/vulnerability-management)), managed laptops ([Devices & Endpoints](/docs/security/devices)), and backups an attacker's credentials can't delete.
 - A way to receive reports and a plan for [incidents](/docs/security/breach-response).
+- A cyber insurance policy, with the claims hotline and the insurer's panel of breach counsel and forensics firms known before the first incident, because policies commonly cover panel vendors called through the hotline ([Cyber Insurance](/books/insurance/cyber-insurance)).
 - Answering customer security questionnaires honestly, which forces the rest into the open.
 
 "Everyone owns security" without a name means nobody does. The named owner doesn't do all the work; they make sure it gets done and say no when something would undo it.
@@ -24,8 +25,8 @@ Someone owns security from day one, by name. In a small company that's the CTO o
 | Stage | Adds | Typical owner |
 | ----- | ---- | ------------- |
 | **Startup** | The basics above, a [threat model](/docs/security/threat-modeling) for risky designs, scanning in CI, a disclosure channel | CTO or a named engineer |
-| **Scale-up, selling to enterprises** | [SOC 2](/docs/compliance/soc-2), written policies that match practice, [vendor reviews](/docs/security/vendor-security), centralized [logging and detection](/docs/security/detection), a yearly [pen test](/docs/security/security-testing), MDR, a risk register | First security engineer, then a security lead |
-| **Enterprise or regulated** | A security team with specialties (product, cloud, detection, GRC), [ISO 27001](/docs/compliance/soc-2#soc-2-and-iso-27001) or sector rules ([PCI DSS](/docs/compliance/pci-dss), [HIPAA](/docs/compliance/hipaa)), board reporting, purple and [red team](/docs/security/security-teams) exercises | A CISO |
+| **Scale-up, selling to enterprises** | [SOC 2](/docs/compliance/soc-2), written policies that match practice, [vendor reviews](/docs/security/vendor-security), centralized [logging and detection](/docs/security/detection), a yearly [pen test](/docs/security/security-testing), MDR (managed detection and response: an outside team watching your alerts around the clock), a risk register | First security engineer, then a security lead |
+| **Enterprise or regulated** | A security team with specialties (product, cloud, detection, GRC: governance, risk and compliance), [ISO 27001](/docs/compliance/soc-2#soc-2-and-iso-27001) or sector rules ([PCI DSS](/docs/compliance/pci-dss), [HIPAA](/docs/compliance/hipaa)), board reporting, purple and [red team](/docs/security/security-teams) exercises | A CISO |
 
 Each stage keeps everything from the one before. The common failure is skipping the startup row on the way to the scale-up row: a SOC 2 report earned on top of shared admin passwords.
 
@@ -39,6 +40,24 @@ Frameworks are useful for finding what you've forgotten and for describing your 
 - **ISO/IEC 27001 and SOC 2** are what customers ask for: an audited management system or an attestation over your controls. [SOC 2](/docs/compliance/soc-2) covers both and how they differ.
 
 My default: **CIS IG1 as the work list, CSF 2.0 as the reporting structure, SOC 2 or ISO 27001 when customers ask.** Write controls that describe what you already do and improve the practice, not the document.
+
+### Which Compliance Regime Applies When
+
+Most of these arrive because a customer, a market or a regulator asks, not because the program chose them. Knowing the trigger keeps you from starting one early or learning about one late:
+
+| Regime | Applies when | More |
+| ------ | ------------ | ---- |
+| **SOC 2** | Customers, usually US enterprises, ask for an independent attestation over your controls | [SOC 2](/docs/compliance/soc-2) |
+| **ISO/IEC 27001, 27701** | Customers, often outside the US, want a certified management system; 27701 adds privacy management on top | [SOC 2 and ISO 27001](/docs/compliance/soc-2#soc-2-and-iso-27001) |
+| **PCI DSS** | You store, process or transmit card data, or can affect the security of systems that do | [PCI DSS](/docs/compliance/pci-dss) |
+| **HIPAA, HITRUST** | HIPAA when you're a covered entity or a business associate handling protected health information; HITRUST when health care customers ask for it, in tiers from e1 (43 controls, one year) to r2 (two years) ([HITRUST](https://hitrustalliance.net/assessments-and-certifications)) | [HIPAA](/docs/compliance/hipaa), [Selling Software into Health Care](/books/health-tech/vendor-compliance-posture) |
+| **FedRAMP** | You sell a cloud service to US federal agencies. As of December 2026, FedRAMP 20x certifications are available for cloud-native services in classes A to C, and the program estimates it will stop accepting new Rev5 certifications around July 2027 ([FedRAMP 20x](https://www.fedramp.gov/20x/)) | [FedRAMP 20x and GovRAMP](/books/hosting-and-cloud/compliance-programs#fedramp-20x-and-govramp) |
+| **CMMC** | You hold, or bid on, US Department of Defense contracts that handle federal contract information or controlled unclassified information. The contract rule took effect November 10, 2025 ([Federal Register](https://www.federalregister.gov/documents/2025/09/10/2025-17359/defense-federal-acquisition-regulation-supplement-assessing-contractor-implementation-of)), starting Phase 1; each later phase starts a year after the one before, and Phase 2 adds third-party Level 2 assessments as a condition of award ([32 CFR 170.3](https://www.govinfo.gov/content/pkg/CFR-2025-title32-vol1/xml/CFR-2025-title32-vol1-sec170-3.xml)) | |
+| **NIS2** | You're a medium-sized or large entity in one of its 18 critical sectors in the EU, under each member state's national law; the transposition deadline was October 17, 2024 ([European Commission: NIS2](https://digital-strategy.ec.europa.eu/en/policies/nis2-directive)) | [Breach Response](/docs/security/breach-response#sector-and-product-clocks) |
+| **DORA** | You're an EU financial entity; it has applied since January 17, 2025 ([EIOPA: DORA](https://www.eiopa.europa.eu/digital-operational-resilience-act-dora_en)) | [Breach Response](/docs/security/breach-response#sector-and-product-clocks) |
+| **Cyber Resilience Act** | You sell software or hardware products with digital elements in the EU; reporting applies from September 11, 2026 and the main obligations from December 11, 2027 ([European Commission: CRA](https://digital-strategy.ec.europa.eu/en/policies/cyber-resilience-act)) | [Vulnerability Management](/docs/security/vulnerability-management#publishing-advisories-for-your-own-software) |
+
+Several can apply at once, and the controls overlap more than the paperwork suggests: one set of practices, mapped to each regime, beats a separate program per acronym.
 
 ## The First Security Hire
 
@@ -81,6 +100,16 @@ CISOs worry about being held personally responsible for what their company says 
 
 I'm not a lawyer; treat this as the shape of the obligation and get counsel for how it applies to you.
 
+## Customer Trust
+
+Once you sell to businesses, the program has a second audience: customers' security teams deciding whether to buy. [Vendor Security Reviews](/docs/security/vendor-security) is their side of the table; this is yours.
+
+- **A security page, then a trust center.** Start with a public page saying what you do (SSO, encryption, logging, testing, incident notice), your subprocessors and how to report a vulnerability. Grow it into a trust center that also holds your reports and policies, with an NDA click-through for what isn't public.
+- **`security.txt`** at `/.well-known/security.txt`, so researchers and customers find the right contact ([Vulnerability Management](/docs/security/vulnerability-management#receiving-reports)).
+- **The SOC 2 report under NDA.** It's written for customers and their auditors, not the public; the SOC 3 is the short public version ([SOC 2](/docs/compliance/soc-2#type-1-and-type-2)). Sharing it quickly, with a bridge letter between periods, ends most reviews before the questionnaire.
+- **Questionnaires from an answer library.** Keep one maintained set of answers, owned by security, reviewed at least yearly and whenever a control changes, and fill every questionnaire from it. A completed standard questionnaire (the CSA CAIQ, the Shared Assessments SIG) answers most custom ones; it's what I ask a vendor for when I'm the buyer ([Vendor Security Reviews](/docs/security/vendor-security#questionnaires-standard-or-short)).
+- **Don't overclaim.** Every "yes" is a statement a customer relies on and a regulator can read. "Encrypted at rest" with keys anyone in engineering can use, or "SOC 2 compliant" with the audit still running, is the gap that becomes a dispute or an enforcement action after an incident. Answer "partially" and explain; buyers trust a precise "no" more than a vague "yes."
+
 ## Metrics That Mean Something
 
 A good security metric changes a decision. Most dashboards count activity instead.
@@ -102,6 +131,17 @@ The right column isn't worthless; it just doesn't tell you whether you're safer.
 A **risk register** is a short list of the risks that matter, each with a likelihood and impact, an owner outside the security team where the risk lives, the planned treatment and a review date. Ten real risks reviewed quarterly beat two hundred generic ones nobody reads. The threat-model scoring in [Threat Modeling](/docs/security/threat-modeling) works here too.
 
 An **exception process** is how the program stays honest when a control can't be met: who asked, why, the compensating control, who accepted the risk (the business owner, not the security team), and an expiry date. [Vulnerability Management](/docs/security/vulnerability-management) has the pattern. Exceptions without expiry become the real policy.
+
+## Insider Risk
+
+CISA defines insider threat as "the threat that an insider will use their authorized access, intentionally or unintentionally, to do harm," and counts negligence and accidents alongside malice ([CISA: Defining Insider Threats](https://www.cisa.gov/topics/physical-security/insider-threat-mitigation/defining-insider-threats)). Most of the controls already exist elsewhere in this section; the program's job is to make sure they're pointed at trusted people too, not only outsiders.
+
+- **Background checks** for roles with production or customer-data access, where the law allows them and in the form it allows; rules on consent and what may be checked differ by country and state, so HR and counsel set them.
+- **Least privilege and separation of duties:** nobody approves their own access, deploys their own unreviewed change, or reads customer data without a recorded reason ([Support Access](/docs/security/support-access), [Infrastructure Access](/docs/security/infrastructure-access)).
+- **Watch legitimate users for unusual volume:** bulk exports, mass downloads, queries across many customers, access outside the person's usual systems. These are detections like any other ([Security Logging & Detection](/docs/security/detection)).
+- **Offboarding the same day,** with every session, key and grant revoked, not only the SSO account ([Infrastructure Access](/docs/security/infrastructure-access#joiners-movers-and-leavers)).
+
+Keep it proportionate and tell people it exists. Monitoring that employees learn about from an investigation damages the trust the rest of the program runs on.
 
 ## Champions and the Paved Road
 
@@ -133,6 +173,8 @@ The references here are the [NIST AI Risk Management Framework](https://www.nist
 - [NIST: Cybersecurity Framework](https://www.nist.gov/cyberframework), CSF 2.0 and its resources
 - [CIS Controls v8.1](https://www.cisecurity.org/controls/v8-1), the safeguards and what v8.1 changed, including the Govern function
 - [OWASP SAMM: The Model](https://owaspsamm.org/model/), the software assurance maturity model, its five business functions and 15 security practices
+- [Federal Register: DFARS Case 2019-D041](https://www.federalregister.gov/documents/2025/09/10/2025-17359/defense-federal-acquisition-regulation-supplement-assessing-contractor-implementation-of), the CMMC contract rule, effective November 10, 2025
+- [32 CFR 170.3 (GovInfo, 2025 edition)](https://www.govinfo.gov/content/pkg/CFR-2025-title32-vol1/xml/CFR-2025-title32-vol1-sec170-3.xml), CMMC's four implementation phases, each a year after the last
 
 **Reference**
 
@@ -140,6 +182,12 @@ The references here are the [NIST AI Risk Management Framework](https://www.nist
 - [CIS: Implementation Groups](https://www.cisecurity.org/controls/implementation-groups), IG1 as essential cyber hygiene, and IG2 and IG3
 - [SEC: Litigation Release No. 26423](https://www.sec.gov/enforcement-litigation/litigation-releases/lr-26423), dismissal of the action against SolarWinds and its CISO (November 20, 2025)
 - [CISA: Secure by Design](https://www.cisa.gov/securebydesign), secure defaults and executive ownership of security outcomes
+- [CISA: Defining Insider Threats](https://www.cisa.gov/topics/physical-security/insider-threat-mitigation/defining-insider-threats), the definition and the unintentional and intentional types
+- [FedRAMP 20x](https://www.fedramp.gov/20x/), the phases, the certification classes available and the estimated Rev5 closeout
+- [HITRUST: Assessments and certifications](https://hitrustalliance.net/assessments-and-certifications), the e1, i1 and r2 assessments
+- [European Commission: NIS2 Directive](https://digital-strategy.ec.europa.eu/en/policies/nis2-directive), medium and large entities in 18 critical sectors, transposition by October 17, 2024
+- [EIOPA: Digital Operational Resilience Act](https://www.eiopa.europa.eu/digital-operational-resilience-act-dora_en), DORA in application since January 17, 2025
+- [European Commission: Cyber Resilience Act](https://digital-strategy.ec.europa.eu/en/policies/cyber-resilience-act), products with digital elements, reporting from September 11, 2026 and main obligations from December 11, 2027
 - [NIST: AI Risk Management Framework](https://www.nist.gov/itl/ai-risk-management-framework), the AI RMF and its four functions
 - [NIST AI 600-1: Generative AI Profile](https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence), the AI RMF profile for generative AI (July 2024)
 - [Microsoft Learn: ISO/IEC 42001:2023 overview](https://learn.microsoft.com/en-us/compliance/regulatory/offering-iso-42001), what the AI management system standard specifies

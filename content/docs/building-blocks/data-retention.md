@@ -69,7 +69,8 @@ Financial records are [append-only](/docs/money/payment-states), and usually leg
 Backups are the place deleted data goes to hide.
 
 - **Backups have retention too,** short enough that erased data ages out in a known time (35 days, for example), so "is my data really gone?" has a date.
-- **Don't resurrect deleted data.** After a restore, replay the erasure log, or every restore quietly undoes a month of erasure requests.
+- **The security archive is the exception, and it's bounded.** Recovering from an attacker needs history older than the intrusion, kept in a locked vault nobody can edit ([Disaster Recovery](/docs/operations/disaster-recovery#backups-against-an-attacker)), so erased records stay in it until it expires. My default: monthly copies kept a year, restored only for recovery and never read for anything else, with that period stated in the privacy notice. That matches the UK ICO's guidance: backup data has to be put "beyond use" until it is replaced "in line with an established schedule," and people told what will happen to it ([ICO: Right to erasure](https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/individual-rights/individual-rights/right-to-erasure/)).
+- **Don't resurrect deleted data.** After a restore, replay the erasure log, or every restore quietly undoes a month of erasure requests. Keep that log (IDs and dates, not the erased data) outside the backups and for at least as long as the oldest backup.
 - **Crypto-shredding covers backups for free.** Once the key is gone, old copies are unreadable without touching the backups.
 - **Test restores.** A backup that has never been restored is a hope ([Disaster Recovery](/docs/operations/disaster-recovery)).
 
@@ -88,3 +89,4 @@ Backups are the place deleted data goes to hide.
 **Reference**
 
 - [IRS: How long should I keep records?](https://www.irs.gov/businesses/small-businesses-self-employed/how-long-should-i-keep-records), retention periods for tax and employment tax records
+- [ICO: Right to erasure](https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/individual-rights/individual-rights/right-to-erasure/), putting backup data "beyond use" until it is overwritten on an established schedule

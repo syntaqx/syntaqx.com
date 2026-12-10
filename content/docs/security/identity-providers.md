@@ -9,7 +9,7 @@ tags = ["security", "authentication", "identity", "sso", "keycloak", "better-aut
 
 [Authentication & Sessions](/docs/security/authentication) argues for buying sign-in instead of writing it. This chapter is about what to buy, or run, or install. The choice isn't one product against another so much as one shape against another: a hosted platform that keeps your users for you, an identity server you run yourself, or a library that lives inside your application and stores users in your database. Each shape moves a different set of problems off your plate and leaves a different set on it, and the products inside a shape differ less than the shapes do.
 
-Everything here is a snapshot as of October 2026. Products in this space merge, rename and reprice often; check the vendor's own pages before you sign anything.
+Everything here is a snapshot: prices and versions were last checked in December 2026. Products in this space merge, rename and reprice often; check the vendor's own pages before you sign anything.
 
 ## Three Shapes
 
