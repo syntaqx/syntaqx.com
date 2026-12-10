@@ -54,7 +54,7 @@ A well-run team already produces most of the evidence. The work is making it aut
 | **Logical access** | Access by role, removed promptly on departure, reviewed on a schedule | SSO everywhere, group grants, a recorded quarterly access review; [Infrastructure Access](/docs/security/infrastructure-access) |
 | **Incident response** | Incidents detected, tracked, communicated and learned from | Alerting, an incident channel and a written review; [Incident Response](/docs/operations/incident-response) |
 | **Vulnerability management** | Vulnerabilities fixed within defined windows | Scanning with SLAs by severity; [Vulnerability Management](/docs/security/vulnerability-management) |
-| **Vendor management** | Vendors assessed before use and yearly | A vendor inventory with their SOC reports and a named reviewer; [Build vs Buy](/docs/development/build-vs-buy#third-party-risk-proportionate-to-access) |
+| **Vendor management** | Vendors assessed before use, in proportion to their tier: critical vendors in full with ongoing monitoring, standard ones checked yearly, low-risk ones recorded ([Vendor Security Reviews](/docs/security/vendor-security#tier-by-access-not-by-vendor)) | A vendor inventory with their SOC reports and a named reviewer; [Build vs Buy](/docs/development/build-vs-buy#third-party-risk-proportionate-to-access) |
 | **Backups and recovery** | Backups run and restores are tested | Recorded restore tests; [Disaster Recovery](/docs/operations/disaster-recovery) |
 | **Monitoring** | Security events logged and looked at | Centralized logs, alerts with owners; [Observability](/docs/observability/overview) |
 | **Risk and policy** | Risks assessed, policies current and acknowledged | A yearly risk assessment and signed policies |

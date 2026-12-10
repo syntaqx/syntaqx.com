@@ -42,7 +42,7 @@ Where people still use passwords, a second factor stops most takeovers, but fact
 
 | Factor | Phished? | Notes |
 | ------ | -------- | ----- |
-| Passkey or security key (FIDO/WebAuthn) | No | The gold standard; required for administrators |
+| Passkey or security key (FIDO/WebAuthn) | No | The gold standard; administrators get hardware security keys, not synced passkeys ([Devices & Endpoints](/docs/security/devices#phishing-resistant-mfa)) |
 | Authenticator app code (TOTP) | Yes, by a relay page | Good baseline; codes are short-lived |
 | Push with number matching | Yes, but resists push bombing | Plain approve/deny push is weaker: users approve prompts to stop them |
 | SMS or voice code | Yes, plus SIM swap and SS7 | Last resort; NIST calls telephone delivery "restricted" |

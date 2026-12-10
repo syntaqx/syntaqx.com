@@ -16,7 +16,7 @@ Awareness training has a place: people who know what a reset scam sounds like re
 
 The structural fix is authentication that a fake page can't capture. CISA's guidance names FIDO/WebAuthn and PKI-based MFA as the phishing-resistant forms, calls them "the gold standard," and lists the attacks other factors fall to: relay phishing of codes, push bombing, SS7 interception and SIM swaps ([CISA: Implementing Phishing-Resistant MFA](https://www.cisa.gov/sites/default/files/publications/fact-sheet-implementing-phishing-resistant-mfa-508c.pdf)). A passkey is bound to your domain, so a perfect copy of your login page on another domain gets nothing. [Authentication](/docs/security/authentication#passkeys-first) covers how passkeys work and the factor ranking; for staff, the rule is simpler.
 
-My default: **passkeys or security keys for every staff account, required for administrators and anyone who can move money, reset other people's access, or reach production.** Then make the remaining phishing harmless: SSO in front of every tool so there's one credential to protect ([SSO & Federation](/docs/security/sso-and-federation)), and devices that are part of the identity so a stolen session from an unmanaged machine doesn't work ([Devices & Endpoints](/docs/security/devices), [Zero Trust & Segmentation](/docs/security/zero-trust)).
+My default: **passkeys for every staff account, and hardware security keys (not synced passkeys) for administrators and anyone who can move money, reset other people's access, or reach production** ([Devices & Endpoints](/docs/security/devices#phishing-resistant-mfa)). Then make the remaining phishing harmless: SSO in front of every tool so there's one credential to protect ([SSO & Federation](/docs/security/sso-and-federation)), and devices that are part of the identity so a stolen session from an unmanaged machine doesn't work ([Devices & Endpoints](/docs/security/devices), [Zero Trust & Segmentation](/docs/security/zero-trust)).
 
 Phishing simulations are fine for measuring how quickly people report, not for shaming who clicked. A program that punishes clicks teaches people to hide them, and an unreported click is the expensive one.
 
@@ -110,7 +110,7 @@ None of this is new. It's the same out-of-band verification that stopped wire fr
 
 ## Checklist
 
-- **Phishing-resistant MFA** (passkeys or security keys) for all staff, required for administrators, finance and anyone who can reset access.
+- **Phishing-resistant MFA:** passkeys for all staff; hardware security keys, not synced passkeys, for administrators, finance, production access and anyone who can reset access.
 - **No SMS or voice factors** for administrators; phone numbers removed as staff recovery options; carrier SIM locks on company and executive numbers.
 - **Number matching on** wherever push MFA remains.
 - **Help desk resets** never completed on an inbound call; callback to the number on file, ID verification, second approver for privileged accounts, and an alert on every factor change.

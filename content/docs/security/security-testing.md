@@ -106,7 +106,7 @@ A tabletop is a discussion-based rehearsal of an incident: the people who'd resp
 - **Hotwash** right after: what worked, what didn't, what nobody knew.
 - **Action items** with owners and dates, tracked like postmortem actions. A tabletop with no actions either found nothing or wasn't honest.
 
-My default: one tabletop a quarter, rotating scenarios and participants, with leadership in at least one a year. [CISA's Tabletop Exercise Packages](https://www.cisa.gov/resources-tools/services/cisa-tabletop-exercise-packages) are a free starting point: customizable scenarios, discussion questions, facilitator and participant roles, slide decks and an after-action report template, including ransomware and insider threat scenarios.
+My default: a tabletop at least once a year, and quarterly once there's a security team or a regulator expects it, rotating scenarios and participants, with leadership in at least one a year. [CISA's Tabletop Exercise Packages](https://www.cisa.gov/resources-tools/services/cisa-tabletop-exercise-packages) are a free starting point: customizable scenarios, discussion questions, facilitator and participant roles, slide decks and an after-action report template, including ransomware and insider threat scenarios.
 
 ### Scenarios Worth Running
 

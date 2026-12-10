@@ -83,7 +83,7 @@ No government body certifies HIPAA compliance. A vendor "HIPAA certified" passed
 
 ## The Pending Security Rule Update
 
-On January 6, 2025, HHS proposed a substantial revision of the Security Rule. It would remove the required and addressable distinction, and require encryption of PHI at rest and in transit, multi-factor authentication, a written asset inventory and network map, and procedures to restore critical systems within 72 hours. **As of October 2026 it remains a proposed rule**; check the Federal Register for a final one before treating its specifics as obligations. Most of what it proposes is what an honest risk analysis concludes anyway.
+On January 6, 2025, HHS proposed a substantial revision of the Security Rule. It would remove the required and addressable distinction, and require encryption of PHI at rest and in transit, multi-factor authentication, a written asset inventory and network map, and procedures to restore critical systems within 72 hours. **As of December 2026 it remains a proposed rule:** the Federal Register lists no final rule or withdrawal under its RIN (0945-AA22), so check there before treating its specifics as obligations. <!-- source-gap: hipaa-security-nprm | status | HIPAA Security Rule NPRM (RIN 0945-AA22) still proposed, not final or withdrawn | closes with: a final rule or withdrawal notice in the Federal Register | checked: 2026-12-10 --> Most of what it proposes is what an honest risk analysis concludes anyway.
 
 ## References
 

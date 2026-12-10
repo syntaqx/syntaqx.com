@@ -115,7 +115,7 @@ AI changes the edge in two ways.
 
 ## TLS at the Edge
 
-There are two TLS legs: visitor to edge, and edge to origin. Both are encrypted and both are verified.
+There are two TLS legs: visitor to edge, and edge to origin. Both are encrypted and both are verified. Protocol profiles, certificate automation and post-quantum key exchange are in [Cryptography & TLS](/docs/security/cryptography).
 
 - **Full (strict) to the origin.** Cloudflare's Full (strict) mode requires the origin certificate to be unexpired, issued by a public CA or Cloudflare's Origin CA, and matching the hostname ([Cloudflare: Full (strict)](https://developers.cloudflare.com/ssl/origin-configuration/ssl-modes/full-strict/)). Flexible mode, where the edge talks plain HTTP to your origin, gives visitors a padlock over a connection that isn't encrypted end to end; never use it.
 - **A minimum version of TLS 1.2.** NIST requires government TLS servers to support TLS 1.2 and to support TLS 1.3 by January 1, 2024 ([NIST SP 800-52 Rev. 2](https://csrc.nist.gov/pubs/sp/800/52/r2/final)). I set the edge minimum to 1.2 and leave 1.3 on.
@@ -140,7 +140,7 @@ Prepare it before you need it: know which hostnames and paths it should cover (t
 
 Per the vendors' own pages, as of December 2026:
 
-- **Cloudflare Free:** unmetered DDoS protection, a WAF with the Free Managed Ruleset, "simple bots" mitigation, Universal SSL ([Cloudflare plans](https://www.cloudflare.com/plans/network-cdn/)); 5 custom WAF rules and 1 rate limiting rule; no Log action.
+- **Cloudflare Free:** unmetered DDoS protection, a WAF with the Free Managed Ruleset, "simple bots" mitigation, Universal SSL ([Cloudflare plans](https://www.cloudflare.com/plans/)); 5 custom WAF rules and 1 rate limiting rule; no Log action.
 - **AWS:** Shield Standard at no additional charge. AWS WAF is billed per use: $5.00 a month per web ACL, $1.00 per rule and $0.60 per million requests through January 31, 2027, then $0.01 an hour per protected resource plus the request fee ([AWS WAF pricing](https://aws.amazon.com/waf/pricing/)).
 - **Google Cloud:** L3/4 protection on global external load balancers regardless of Cloud Armor tier; Adaptive Protection needs Cloud Armor Enterprise.
 - **Azure Front Door:** Standard supports only custom WAF rules; managed rule sets and bot protection need Premium.
@@ -193,7 +193,7 @@ For a small product, a free edge plan with an origin lock, the free managed rule
 - [PortSwigger: Web cache deception](https://portswigger.net/web-security/web-cache-deception), the attack and its mitigations
 - [Cloudflare: Cache Deception Armor](https://developers.cloudflare.com/cache/cache-security/cache-deception-armor/), matching URL extension to `Content-Type`
 - [Cloudflare: Under Attack mode](https://developers.cloudflare.com/fundamentals/reference/under-attack-mode/), the interstitial challenge as a last resort and its side effects
-- [Cloudflare: Network and CDN plans](https://www.cloudflare.com/plans/network-cdn/), what the Free and Pro plans include
+- [Cloudflare: Plans](https://www.cloudflare.com/plans/), what the Free and Pro plans include
 
 **In practice**
 

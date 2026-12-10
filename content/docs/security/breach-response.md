@@ -37,7 +37,7 @@ Everything you'll need in the first hour has to exist before it.
 - **Logs that reach back.** The retention and log archive in [Detection](/docs/security/detection); you can't scope what you didn't record.
 - **Break-glass access** that doesn't depend on the identity provider, tested ([Infrastructure Access](/docs/security/infrastructure-access#just-in-time-access-and-break-glass)). The identity provider is often what's compromised.
 - **Cyber insurance read before you need it:** what requires the insurer's consent, which vendors are on the panel, how quickly you must report ([Cyber Insurance](/books/insurance/cyber-insurance#incident-response-panels)).
-- **A tabletop each year** that runs this page against a realistic scenario ([Pen Tests, Bounties & Tabletops](/docs/security/security-testing)).
+- **A tabletop at least once a year, and quarterly once there's a security team or a regulator expects it,** that runs this page against a realistic scenario ([Pen Tests, Bounties & Tabletops](/docs/security/security-testing)).
 
 ## Roles
 
@@ -46,7 +46,7 @@ Security incidents add people to the [standard roles](/docs/operations/incident-
 | Role | Owns | Decides |
 | --- | --- | --- |
 | **Incident commander** | The response: tasks, timeline, cadence, who's in the room | Sequencing of technical work; when to escalate a decision |
-| **Security lead** (technical lead) | Investigation, evidence, containment and eradication plans | What's safe to touch; the containment plan put to the executive |
+| **Security lead** (the operations lead's role in [Incidents & Postmortems](/docs/operations/incident-response#roles)) | Investigation, evidence, containment and eradication plans | What's safe to touch; the containment plan put to the executive |
 | **Scribe** | The timeline: every observation, decision and action, in UTC | Nothing; writes it all down |
 | **Breach counsel** | Privilege, notification analysis, regulators, law enforcement contact, contracts | Whether and when a notice is required; what's written and to whom |
 | **Communications lead** | Customer, employee and public statements, drafted with counsel | Wording, within what counsel approves |
@@ -149,11 +149,15 @@ NIST's guidance for this step is to look for indicators of compromise and eviden
 
 ## Recover
 
-Bring systems back in stages, each one rebuilt, with new credentials, and watched more closely than usual: tighter alert thresholds, a human reviewing the identity and control-plane logs daily, and canary tokens in the places the attacker went ([Detection](/docs/security/detection#canary-tokens)). Restore data from backups taken before the attacker's first access, verified clean: attackers with admin access go after backups, so check that the backups weren't deleted, altered or had their retention shortened, and scan a restore in isolation before it goes back into production ([Disaster Recovery](/docs/operations/disaster-recovery#restores-are-what-matter)). Keep the heightened monitoring for weeks, not days; attackers who kept a path you missed come back when they think you've relaxed.
+Bring systems back in stages, each one rebuilt, with new credentials, and watched more closely than usual: tighter alert thresholds, a human reviewing the identity and control-plane logs daily, and canary tokens in the places the attacker went ([Detection](/docs/security/detection#canary-tokens)). Restore data from backups taken before the attacker's first access, verified clean: attackers with admin access go after backups, so check that the backups weren't deleted, altered or had their retention shortened, and scan a restore in isolation before it goes back into production ([Disaster Recovery](/docs/operations/disaster-recovery#restores-are-what-matter)). If the backups don't reach back before the attacker's first access, rebuild the systems from code and restore only the data you can verify ([Backups Against an Attacker](/docs/operations/disaster-recovery#backups-against-an-attacker)). Keep the heightened monitoring for weeks, not days; attackers who kept a path you missed come back when they think you've relaxed.
 
 ## Notification
 
-Counsel decides what's required. This table is for knowing which clocks might be running, so you can get counsel the facts in time:
+Counsel decides what's required. These tables are for knowing which clocks might be running, so you can get counsel the facts in time.
+
+### Data Breach Clocks
+
+Duties that follow personal or customer data, wherever the breach happened:
 
 | Regime | Who is told | When | Source |
 | --- | --- | --- | --- |
@@ -161,18 +165,34 @@ Counsel decides what's required. This table is for knowing which clocks might be
 | **GDPR** (controller) | The affected people | Without undue delay when the breach is likely to result in a high risk, unless the data was unintelligible (encrypted), the risk was neutralized, or individual notice is disproportionate (then a public notice) | [Art. 34](https://gdpr-info.eu/art-34-gdpr/) |
 | **GDPR** (processor) | The controller, your customer | "Without undue delay after becoming aware" | [Art. 33(2)](https://gdpr-info.eu/art-33-gdpr/) |
 | **HIPAA** | Affected individuals; HHS; prominent media if more than 500 residents of a state; a business associate tells the covered entity | Without unreasonable delay and no later than 60 calendar days after discovery (60 days is the outer limit, not a target); HHS at the same time if 500 or more, otherwise within 60 days after the end of the calendar year; a business associate tells the covered entity on the same 60-day outer limit | [45 CFR 164.404 to 164.410](https://www.law.cornell.edu/cfr/text/45/164.408) |
+| **FTC Safeguards Rule** (US financial institutions under the FTC and no other regulator, such as mortgage lenders and brokers, payday lenders, tax preparation firms and unregistered investment advisers) | The FTC, through the form on its website | As soon as possible and no later than 30 days after discovering a notification event: unauthorized acquisition of unencrypted customer information of at least 500 consumers | [16 CFR 314.4(j)](https://www.govinfo.gov/content/pkg/CFR-2025-title16-vol1/xml/CFR-2025-title16-vol1-sec314-4.xml) |
+| **SEC Regulation S-P** (broker-dealers including funding portals, investment companies, registered investment advisers, transfer agents) | Affected individuals; a service provider tells the institution | Individuals as soon as practicable and no later than 30 days after becoming aware of unauthorized access to or use of customer information, unless a reasonable investigation finds sensitive customer information isn't reasonably likely to be misused; service providers as soon as possible and no later than 72 hours after becoming aware of a breach | [SEC compliance guide](https://www.sec.gov/files/rules/final/2024/regulation-s-p-small-entity-compliance-guide.pdf) |
+| **US states** | Residents, and often the state attorney general | Varies by state | [NCSL](https://www.ncsl.org/technology-and-communication/security-breach-notification-laws) |
+| **Contracts** | Business customers | Whatever your DPAs, BAAs and MSAs say; often shorter than the law | Your contracts |
+
+### Sector and Product Clocks
+
+Duties that follow what kind of company you are or what you ship, often triggered by an incident whether or not personal data was involved:
+
+| Regime | Who is told | When | Source |
+| --- | --- | --- | --- |
 | **SEC** (US public companies) | Investors, on Form 8-K Item 1.05 | Materiality decided without unreasonable delay after discovery, then generally four business days after determining the incident is material; delay only if the Attorney General finds a substantial risk to national security or public safety | [SEC: 2023-139](https://www.sec.gov/newsroom/press-releases/2023-139) |
 | **Card data** (Visa) | Visa, and the acquirer | Within three calendar days of evidence that raises a reasonable suspicion (or confirms) a compromise; an incident report to Visa and the acquirer within three calendar days after that | [Visa WTDIC v10.0](https://usa.visa.com/dam/VCOM/download/merchants/cisp-what-to-do-if-compromised.pdf) |
+| **NYDFS Part 500** (banks, insurers and others licensed under New York's Banking, Insurance or Financial Services Law) | The superintendent, electronically | A cybersecurity incident at the entity, an affiliate or a third-party service provider: as promptly as possible and no later than 72 hours after determining it occurred. An extortion payment: notice within 24 hours of paying, and within 30 days a written explanation of why payment was necessary, the alternatives considered and the diligence done, including on OFAC rules | [23 NYCRR 500.17](https://www.dfs.ny.gov/cybersecurity/23-NYCRR-Part-500) |
 | **NIS2** (in-scope EU entities) | The national CSIRT or competent authority | Early warning within 24 hours of becoming aware of a significant incident, incident notification within 72 hours, an intermediate report if asked, final report no later than one month after the 72-hour notification | [Art. 23](https://eur-lex.europa.eu/eli/dir/2022/2555/oj) |
-| **US states** | Residents, and often the state attorney general | Varies by state | [NCSL](https://www.ncsl.org/technology-and-communication/security-breach-notification-laws) |
+| **DORA** (EU financial entities) | The competent financial authority | A major ICT-related incident: initial notification within 4 hours of classifying it as major and no later than 24 hours after detecting it; intermediate report within 72 hours of the initial notification; final report one month after the latest intermediate report | [Delegated Regulation (EU) 2025/301](https://eur-lex.europa.eu/eli/reg_del/2025/301/oj), [EBA](https://www.eba.europa.eu/activities/single-rulebook/regulatory-activities/operational-resilience/joint-technical-standards) |
+| **Cyber Resilience Act** (manufacturers of products with digital elements sold in the EU) | The coordinating CSIRT of the member state of main establishment, and ENISA, through the single reporting platform | An actively exploited vulnerability in the product, or a severe incident affecting its security: early warning within 24 hours of becoming aware, notification within 72 hours; final report no later than 14 days after a corrective measure is available (vulnerabilities) or within one month of the notification (incidents) | [European Commission: CRA reporting](https://digital-strategy.ec.europa.eu/en/policies/cra-reporting) |
 | **CIRCIA** (US critical infrastructure) | CISA | Not yet in effect (below) | [CISA](https://www.cisa.gov/topics/cyber-threats-and-advisories/information-sharing/cyber-incident-reporting-critical-infrastructure-act-2022-circia) |
-| **Contracts** | Business customers | Whatever your DPAs, BAAs and MSAs say; often shorter than the law | Your contracts |
 
 Notes on the rows:
 
 - **Card brands:** Visa's requirements are effective June 25, 2026 in version 10.0; Mastercard and the other brands have their own, and your acquirer agreement says how they reach you. Visa also requires preserving evidence and not altering compromised systems. More on the card side is in [PCI DSS](/docs/compliance/pci-dss).
 - **US states:** NCSL's summary says all 50 states, the District of Columbia, Guam, Puerto Rico and the Virgin Islands have breach notification laws, but its page is dated January 2022 and the deadlines, thresholds and attorney general requirements differ by state. I don't list them here; counsel works from the current statutes for the states where affected people live. <!-- source-gap: breach-response-state-laws | secondary | US state breach notification deadlines and thresholds by state | closes with: a current official compilation of state breach notification statutes (NCSL's page is dated 2022-01-17) | checked: 2026-12-10 -->
 - **CIRCIA:** the statute calls for covered entities to report covered cyber incidents to CISA within 72 hours and ransom payments within 24 hours, but CISA's page says these reports "will not be required until the CIRCIA final rule goes into effect," and as of December 10, 2026 the final rule hasn't been published; CISA cites funding lapses and held town halls in June 2026. Check the status before relying on either answer. <!-- source-gap: breach-response-circia | status | CIRCIA final rule and its effective date | closes with: the final rule in the Federal Register and its effective date | checked: 2026-12-10 -->
+- **Regulation S-P:** the amendments took effect August 2, 2024; larger entities had to comply by December 3, 2025 and smaller entities by June 3, 2026. If you're a vendor to a broker-dealer or adviser, the 72-hour service provider notice is the clock your contract will carry ([SEC: Regulation S-P compliance guide](https://www.sec.gov/files/rules/final/2024/regulation-s-p-small-entity-compliance-guide.pdf)).
+- **NYDFS:** the 72-hour clock runs from determining that a cybersecurity incident occurred, including one at a third-party service provider, so a vendor's breach can start it. The extortion payment notice applies to any payment made in connection with a cybersecurity event, which is the broader term.
+- **DORA:** it has applied since January 17, 2025, and reporting major ICT-related incidents to competent authorities is one of its core areas ([EIOPA: DORA](https://www.eiopa.europa.eu/digital-operational-resilience-act-dora_en)). The 4-hour clock starts when you classify the incident as major, which is why the classification step belongs in the first hour, not the first week.
+- **Cyber Resilience Act:** manufacturers must report from September 11, 2026; the Act's main obligations apply from December 11, 2027, and open-source software stewards report from that date ([European Commission: Cyber Resilience Act](https://digital-strategy.ec.europa.eu/en/policies/cyber-resilience-act), [CRA reporting](https://digital-strategy.ec.europa.eu/en/policies/cra-reporting)). The Act covers software as well as hardware, so a company that ships software into the EU can be a manufacturer; the advisory side is in [Vulnerability Management](/docs/security/vulnerability-management#publishing-advisories-for-your-own-software).
 - **Processors** (most B2B SaaS) usually owe the notice to their customers, who then owe it to regulators and people. Your customers' clocks start when you tell them, so your DPA notice period is the one to plan around ([GDPR](/docs/compliance/gdpr#breach-notification)).
 
 NIST also recommends notifying law enforcement and regulators "based on criteria in the incident response plan and management approval," through designated people. Voluntary sharing with your sector's ISAC helps others defend against the same attacker.
@@ -290,6 +310,11 @@ Copy this into the incident channel at declaration:
 - [ ] SEC 8-K Item 1.05 (4 business days after materiality)
 - [ ] Card brands and acquirer (Visa: 3 calendar days)
 - [ ] NIS2 early warning (24h) / notification (72h) / final report (1 month after notification)
+- [ ] FTC Safeguards Rule (500+ consumers: 30 days after discovery)
+- [ ] SEC Regulation S-P individuals (30 days); vendors to the institution (72h)
+- [ ] NYDFS superintendent (72h); any extortion payment (24h notice, 30-day explanation)
+- [ ] DORA initial notification (4h after classified major, 24h at most) / intermediate (72h) / final (1 month)
+- [ ] CRA early warning (24h) / notification (72h) / final report, via the single reporting platform
 - [ ] US states, per counsel
 - [ ] Customers under DPA / BAA / contract
 - [ ] Law enforcement (IC3, FBI field office, CISA); OFAC questions via counsel
@@ -327,12 +352,22 @@ Copy this into the incident channel at declaration:
 - [SEC: Cybersecurity Risk Management, Strategy, Governance and Incident Disclosure (2023-139)](https://www.sec.gov/newsroom/press-releases/2023-139), Form 8-K Item 1.05 four business days after a materiality determination, and the Attorney General delay
 - [SEC: Public Company Cybersecurity Disclosures fact sheet](https://www.sec.gov/files/33-11216-fact-sheet.pdf), materiality determined without unreasonable delay following discovery
 - [Visa: What To Do If Compromised, version 10.0](https://usa.visa.com/dam/VCOM/download/merchants/cisp-what-to-do-if-compromised.pdf), three-day notification, incident report, PFI investigations and evidence preservation, effective June 25, 2026
+- [16 CFR 314.4 (GovInfo, 2025 edition)](https://www.govinfo.gov/content/pkg/CFR-2025-title16-vol1/xml/CFR-2025-title16-vol1-sec314-4.xml), paragraph (j): FTC notice of a notification event involving 500 or more consumers within 30 days of discovery
+- [SEC: Regulation S-P Small Entity Compliance Guide](https://www.sec.gov/files/rules/final/2024/regulation-s-p-small-entity-compliance-guide.pdf), the 30-day customer notice, the 72-hour service provider notice and the compliance dates
+- [NYDFS: 23 NYCRR Part 500](https://www.dfs.ny.gov/cybersecurity/23-NYCRR-Part-500), section 500.17: the 72-hour incident notice and the 24-hour and 30-day extortion payment notices (as amended by the Second Amendment)
+- [EUR-Lex: Commission Delegated Regulation (EU) 2025/301](https://eur-lex.europa.eu/eli/reg_del/2025/301/oj), DORA's content and time limits for major ICT-related incident reports
+- [EUR-Lex: Cyber Resilience Act, Regulation (EU) 2024/2847](https://eur-lex.europa.eu/eli/reg/2024/2847/oj), manufacturers' reporting of actively exploited vulnerabilities and severe incidents
 
 **Reference**
 
 - [CISA AA20-245A: Technical Approaches to Uncovering and Remediating Malicious Activity](https://www.cisa.gov/news-events/cybersecurity-advisories/aa20-245a), common mistakes in incident handling, out-of-band communication, tipping off the adversary and scoped credential resets
 - [CISA: Cyber Incident Reporting for Critical Infrastructure Act (CIRCIA)](https://www.cisa.gov/topics/cyber-threats-and-advisories/information-sharing/cyber-incident-reporting-critical-infrastructure-act-2022-circia), the pending final rule, 72-hour and 24-hour reports
 - [OFAC: Updated Advisory on Potential Sanctions Risks for Facilitating Ransomware Payments](https://ofac.treasury.gov/media/912981/download), discouraging payment, strict liability and reporting as mitigation, September 21, 2021
+- [FTC: Safeguards Rule, What Your Business Needs to Know](https://www.ftc.gov/business-guidance/resources/ftc-safeguards-rule-what-your-business-needs-know), who the rule covers and the notification event, in effect since May 2024
+- [EBA: Joint Technical Standards on major incident reporting](https://www.eba.europa.eu/activities/single-rulebook/regulatory-activities/operational-resilience/joint-technical-standards), the 4-hour, 24-hour, 72-hour and one-month DORA reporting limits
+- [EIOPA: Digital Operational Resilience Act](https://www.eiopa.europa.eu/digital-operational-resilience-act-dora_en), DORA in application since January 17, 2025, including major incident reporting
+- [European Commission: CRA reporting obligations](https://digital-strategy.ec.europa.eu/en/policies/cra-reporting), the single reporting platform, the 24-hour, 72-hour and final report timings, and the September 11, 2026 start
+- [European Commission: Cyber Resilience Act](https://digital-strategy.ec.europa.eu/en/policies/cyber-resilience-act), scope, entry into force and the December 11, 2027 main obligations
 - [FBI: Internet Crime Complaint Center (IC3)](https://www.ic3.gov/), reporting cybercrime to the FBI
 - [NCSL: Security Breach Notification Laws](https://www.ncsl.org/technology-and-communication/security-breach-notification-laws), every US state has a law, summary dated January 2022
 - [MITRE ATT&CK: Account Manipulation (T1098)](https://attack.mitre.org/techniques/T1098/), persistence through added credentials, roles, email delegate permissions, SSH keys and devices

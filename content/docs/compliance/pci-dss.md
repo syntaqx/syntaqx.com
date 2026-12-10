@@ -12,7 +12,7 @@ For engineering it asks two questions. Which systems can see card data, or affec
 
 ## The Current Standard
 
-The current version is **PCI DSS v4.0.1**, published in June 2024 as a limited revision of v4.0 (March 2022) that fixed errors and clarified intent without adding or deleting requirements. v3.2.1 retired on March 31, 2024 and v4.0 on December 31, 2024, so as of October 2026 v4.0.1 is the only version you can be assessed against, and the Council hasn't announced a successor.
+The current version is **PCI DSS v4.0.1**, published in June 2024 as a limited revision of v4.0 (March 2022) that fixed errors and clarified intent without adding or deleting requirements. v3.2.1 retired on March 31, 2024 and v4.0 on December 31, 2024, so as of December 2026 v4.0.1 is the only version you can be assessed against. Work on its successor has started: the Council [took comments on v4.0.1](https://blog.pcisecuritystandards.org/request-for-comments-pci-data-security-standard-pci-dss-v4.0.1) from June 3 to July 20, 2026 to shape the next version, but hasn't published a draft or a date, so check the document library.
 
 What changed engineering work was v4.0's **future-dated requirements**, mandatory since **March 31, 2025**: multi-factor authentication for all non-console access into the cardholder data environment, not just remote (8.4.2); an inventory, authorization and integrity check for every script on a payment page, plus detection of unauthorized changes to the page and its headers (6.4.3, 11.6.1); automated audit log review (10.4.1.1); and a written **targeted risk analysis** for every requirement that lets you choose a frequency, naming the asset, the threat and why your frequency is enough (12.3.1).
 
@@ -169,6 +169,7 @@ The Council writes the standard and certifies assessors; it doesn't fine anyone.
 
 **Reference**
 
+- [PCI SSC Blog: Request for Comments on PCI DSS v4.0.1](https://blog.pcisecuritystandards.org/request-for-comments-pci-data-security-standard-pci-dss-v4.0.1), the June 3 to July 20, 2026 comment period that starts work on the next version
 - [PCI SSC Blog: Just Published: PCI DSS v4.0.1](https://blog.pcisecuritystandards.org/just-published-pci-dss-v4-0-1), a limited revision with no added or deleted requirements, and the March 31, 2025 date
 - [PCI SSC Blog: Important Updates for Merchants Validating to SAQ A](https://blog.pcisecuritystandards.org/important-updates-announced-for-merchants-validating-to-self-assessment-questionnaire-a), the January 2025 SAQ A revision
 - [PCI SSC: FAQ 1292](https://www.pcisecuritystandards.org/faqs/1292/), SAQ A eligibility: the entirety of all payment pages from a validated provider, and why redirects and iframes differ from direct post and JavaScript forms

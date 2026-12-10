@@ -64,7 +64,7 @@ The web Top 10 isn't the only one, and for some systems it isn't the right one.
 
 - **[API Security Top 10](https://api-security.owasp.org/editions/2023/en/0x11-t10) (2023):** for anything that's mostly an API, which is most backends now. Broken object level authorization leads it. Risk by risk, with fixes: [API Security](/docs/security/api-security).
 - **[Top 10 for LLM Applications](https://genai.owasp.org/llm-top-10/) (2025)** and the **[Top 10 for Agentic Applications](https://genai.owasp.org/top-10-for-agentic-applications-2026/)** (the 2026 edition, published December 2025): for anything that calls a model or lets one act. Both are in [AI & LLM Security](/docs/security/ai-security).
-- **[Mobile Top 10](https://owasp.org/www-project-mobile-top-10/) (2024):** for shipped mobile apps, where the client and its storage are in the attacker's hands.
+- **[Mobile Top 10](https://owasp.org/www-project-mobile-top-10/) (2024):** for shipped mobile apps, where the client and its storage are in the attacker's hands. The platform-side defaults (PKCE through the system browser, secure storage, App Attest and Play Integrity) are in [Mobile Apps](/docs/frontend/mobile-apps).
 
 ## ASVS: the Standard to Verify Against
 

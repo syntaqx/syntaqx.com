@@ -9,6 +9,8 @@ aliases = ["engineering/postmortems", "postmortems"]
 
 An incident is the worst time to invent a process. Left alone, every engineer's instinct to start debugging produces the classic failure: five people on the same graph, two of them changing production at once, nobody telling customers anything, and an hour later nobody can say who decided what. Incident response is the small amount of structure that prevents that, and the postmortem afterwards is how you get something back for the cost.
 
+> **If an attacker may be involved** (unexpected access, data leaving, a ransom note, compromised credentials), run it as a security incident: [Security Incidents & Breaches](/docs/security/breach-response). The structure here still holds, but preserving evidence comes before rolling back, the channel is need-to-know, and communications change.
+
 ## Declare Early
 
 The most expensive incidents are the ones nobody declared: an engineer pokes at a "blip" alone, and forty minutes later it's customer-visible, three teams are involved, and the response starts from zero with no timeline. Declaring is cheap: it opens a channel, pages a commander and starts a timeline, and if it's nothing you close it in five minutes.
@@ -25,6 +27,8 @@ Severity decides who gets woken up and how fast you communicate, so whoever is o
 | **SEV2** | A major feature degraded, a subset of customers fully blocked, or an [SLO](/docs/operations/slos) burning fast | Commander assigned; status page if customers can see it; updates hourly |
 | **SEV3** | Minor degradation with a workaround, or internal-only impact | Owning team handles it in business hours; tracked like an incident |
 
+For a security incident, the status-page clock in this table doesn't apply to public statements: those go through counsel ([Security Incidents & Breaches](/docs/security/breach-response)). Internal updates still run on the clock.
+
 When unsure, pick the higher one; downgrading is free. Anything touching money or personal data starts at SEV1 until proven otherwise: a double charge for ten customers matters more than its count suggests ([Payment States & Ledgers](/docs/money/payment-states)).
 
 ## Roles
@@ -34,7 +38,7 @@ The industry's structure descends from the [Incident Command System](https://tra
 | Role | Owns | Doesn't |
 | ---- | ---- | ------- |
 | **Incident commander (IC)** | The overall picture, decisions, assigning work, the timeline | Debug or change production |
-| **Operations lead** | Investigating and mitigating; the only one changing the system | Talk to customers or executives |
+| **Operations lead** (the security lead in a security incident) | Investigating and mitigating; the only one changing the system | Talk to customers or executives |
 | **Communications lead** | Status page, customer and internal updates, on a clock | Investigate |
 | **Subject matter experts** | Answers about their system, when asked | Freelance changes |
 
@@ -66,7 +70,7 @@ Silence reads as "they don't know" or "they don't care", and both cost more trus
 
 Escalation costs another team some time; not escalating costs customers the outage. Page the owners when the cause looks like their system, rather than debugging it for them. Escalate when there's no progress after a set time (30 minutes for a SEV1), when the blast radius grows or touches security, data or money, and when a decision is above the responders' authority, like taking a feature offline.
 
-A security incident runs on this structure with steps of its own: evidence to preserve, an attacker who may be watching, counsel, and notification clocks. Those are in [Security Incidents & Breaches](/docs/security/breach-response).
+A security incident runs on this structure with steps of its own: evidence to preserve, an attacker who may be watching, counsel, and notification clocks. Escalate into that playbook as soon as security looks involved: [Security Incidents & Breaches](/docs/security/breach-response).
 
 ## Closing
 
