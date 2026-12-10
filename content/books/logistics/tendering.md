@@ -26,7 +26,7 @@ As of November 2026, from published implementation guides, vendor documentation 
 | **SAP** (S/4HANA and TM tendering) | Freight requests for quotation or direct tendering of freight orders | A maximum response duration per tendering step; in direct tendering the system "generally awards a carrier if he or she does not reject the FO within a given time limit" | Four types: peer-to-peer with response required, peer-to-peer with no response required, broadcast with best offer, broadcast with first acceptable offer; multi-step tendering plans mix them; tendering can be set to stop when the freight order changes |
 | **J.B. Hunt** (Carrier 360 rules, buy side, published December 11, 2020) | App and API | Not stated | Truck ordered not used pays only if the load was dispatched (driver en route or arrived) or cancelled the same day as pickup and tendered more than 30 minutes before the pickup appointment |
 
-Oracle Transportation Management's online help, which documents its tender statuses and timers, is rendered by script and could not be read for this chapter. <!-- source-gap: logistics-tendering-otm | missing | OTM tender statuses, response-time calculation and retender properties | closes with: a readable copy of OTM's Tender Shipment and Secure Resources help topics | checked: 2026-11-22 -->
+Oracle Transportation Management's online help, which documents its tender statuses and timers, is rendered by script and could not be read for this chapter. <!-- source-gap: logistics-tendering-otm | missing | OTM tender statuses, response-time calculation and retender properties | closes with: a readable copy of OTM's Tender Shipment and Secure Resources help topics | checked: 2026-12-10 -->
 
 Four patterns:
 

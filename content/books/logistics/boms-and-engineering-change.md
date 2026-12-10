@@ -27,7 +27,7 @@ As of November 2026, from each product's documentation and filings:
 | **Arena (PTC)** | EBOM: "parts or assemblies that are designed by the engineering team"; MBOM: "a structured list of subassemblies that are needed to produce a shippable product" | Not on the glossary pages cited | An ECO "lists all affected parts and assemblies" and is reviewed by "internal product teams and their external supply chain partners" |
 | **PTC Windchill** | PLM that "manages all aspects of the product development lifecycle" | Not in the filing cited | Not in the filing cited |
 
-The PLM vendors' scale, from their filings: PTC's fiscal 2026 revenue was $2,733.4 million with ARR of $2.51 billion (and PTC agreed on October 4, 2026 to become a wholly owned subsidiary of Schneider Electric, pending as of November 2026); Dassault Systèmes's 2025 revenue was €6,239.6 million, with ENOVIA among the strongest contributors to Industrial Innovation software growth; Siemens's Digital Industries software business had €7.2 billion of fiscal 2026 revenue.
+The PLM vendors' scale, from their filings: PTC's fiscal 2026 revenue was $2,733.4 million with ARR of $2.51 billion (and PTC agreed on October 4, 2026 to become a wholly owned subsidiary of Schneider Electric, still pending as of December 10, 2026); Dassault Systèmes's 2025 revenue was €6,239.6 million, with ENOVIA among the strongest contributors to Industrial Innovation software growth; Siemens's Digital Industries software business had €7.2 billion of fiscal 2026 revenue.
 
 Four patterns:
 

@@ -24,7 +24,7 @@ What makes the product hard isn't the server; it's the fleet. A provider with th
 | **IBM Cloud** | Classic bare metal billed hourly or monthly; VPC bare metal billed in arrears from provision to cancellation | Classic fast-provisioned servers ready "30 - 40 minutes after provisioning"; VPC "in 10 minutes or less when resources are available" | SoftLayer's dedicated business inside a cloud, with two generations side by side |
 | **Oracle Cloud (OCI)** | Bare metal compute instances for "dedicated physical server access" and "strong isolation" | Serial console on bare metal instances launched in November 2017 or later | Bare metal as a first-class instance shape |
 | **AWS** | `.metal` instances since the i3.metal preview on November 28, 2017; Mac instances only as bare metal on Dedicated Hosts with a 24-hour minimum allocation | Launches like any instance; a Mac host runs "a scrubbing workflow" when stopped or terminated, and takes about 6 to 20 minutes to launch | The hypervisor removed, with the provider's card still in control of I/O |
-| **Equinix Metal** | Equinix stopped commercial sales in late 2024 and planned to shut the platform down by June 30, 2026 (as reported) | API-driven bare metal | Even a large operator exits bare metal when the margin isn't there |
+| **Equinix Metal** | Equinix stopped commercial sales in late 2024, and the platform [reached end of life on June 30, 2026](https://docs.equinix.com/releases/end-of-life/recently-completed-eol) | API-driven bare metal | Even a large operator exits bare metal when the margin isn't there |
 
 Four patterns run through the table. **The price is the hardware's age and the setup fee:** a used-server auction with no setup fee, a new server with one, and an hourly instance that pays for its own idle time are three ways to recover the same capital. **Out-of-band access is the differentiator:** OVHcloud and Latitude.sh expose the BMC, Hetzner attaches a KVM by hand, and the clouds hide the BMC entirely behind an API, a serial console and their own management card. **Provisioning time went from days to seconds by not racking anything:** every "60 seconds" or "120 seconds" claim is a machine already racked, cabled and powered, waiting in a pool, and the stated times are non-contractual. **The exit is part of the product:** Equinix Metal's shutdown is the case every bare-metal customer should plan for, and a returned server is wiped before it's resold.
 
@@ -279,5 +279,6 @@ Notes on the sketch:
 
 - [Backblaze: Drive Stats for 2025](https://www.backblaze.com/blog/backblaze-drive-stats-for-2025/), February 12, 2026, the 1.36% annualized failure rate and fleet size
 - [Latitude.sh: Equinix Metal sunset](https://www.latitude.sh/blog/equinix-metal-sunset-how-to-reduce-the-migration-burden), September 8, 2025, the June 30, 2026 shutdown
+- [Equinix: Recently completed end of life](https://docs.equinix.com/releases/end-of-life/recently-completed-eol), Equinix Metal announced November 7, 2024 and at end of life on June 30, 2026
 </content>
 </invoke>

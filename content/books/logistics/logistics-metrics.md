@@ -163,7 +163,7 @@ Warehouse metrics read the WMS tables ([Warehouse Management Systems](/books/log
 - **Which counts count.** Planned cycle counts measure accuracy; counts triggered by a short pick or a threshold are biased toward error and are reported separately. A wall-to-wall count is the reference.
 - **Dock-to-stock time:** per receipt, from the trailer's check-in to the last unit put away and available, in hours; `warehouse_receipts` carries `checked_in_at` and `closed_at`, and the definition says whether the clock starts at gate in, door assignment or first scan. A 3PL's contract usually sets it as an SLA in hours from arrival, which makes the definition a contract term ([SLAs From the Operator's Side](/books/logistics/contract-logistics#slas-from-the-operator-s-side)).
 
-I have no public benchmark for either to cite here: published warehouse benchmarks exist behind association memberships, and their figures aren't quoted. <!-- source-gap: logistics-metrics-warehouse-benchmarks | missing | industry benchmark values for inventory accuracy and dock-to-stock time | closes with: a publicly readable WERC DC Measures summary or a vendor's published benchmark with method | checked: 2026-11-22 -->
+I have no public benchmark for either to cite here: published warehouse benchmarks exist behind association memberships, and their figures aren't quoted. <!-- source-gap: logistics-metrics-warehouse-benchmarks | missing | industry benchmark values for inventory accuracy and dock-to-stock time | closes with: a publicly readable WERC DC Measures summary or a vendor's published benchmark with method | checked: 2026-12-10 -->
 
 ## OEE
 

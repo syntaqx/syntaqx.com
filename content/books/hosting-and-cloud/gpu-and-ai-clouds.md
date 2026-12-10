@@ -207,7 +207,7 @@ Advanced GPUs are export-controlled under the US Export Administration Regulatio
 | **H200 and MI325X to China and Macau** (91 FR 1684, effective 15 Jan 2026) | In force: case-by-case review instead of a presumption of denial, for chips with TPP below 21,000 and total DRAM bandwidth below 6,500 GB/s | Aggregate TPP shipped to China and Macau no more than 50% of the aggregate TPP shipped to US customers for US end use; consignee KYC against unauthorized remote access; every shipment reviewed by a qualified third-party lab; the applicant lists intended IaaS remote end users in the named countries of concern |
 | **UAE** (91 FR 43034, published 14 Jul 2026, effective 10 Jul 2026) | In force: UAE moved from Country Groups D:3 and D:4 to A:5 | License-free access to advanced computing items for the UAE Government and approved commercial entities |
 | **Remote access by Chinese firms in third countries** | Pending: a draft Commerce rule reported in August 2026; nothing in the Federal Register as of 27 October 2026 | None yet |
-| **Remote Access Security Act, H.R. 2683** | Pending: passed the House 369 to 22 on 12 January 2026; in Senate Banking as of October 2026 | None yet |
+| **Remote Access Security Act, H.R. 2683** | Pending: passed the House 369 to 22 on 12 January 2026; in Senate Banking as of December 2026 | None yet |
 | **IaaS customer identification rule** (RIN 0694-AJ35) | Withdrawn: proposed January 2024 (89 FR 5698), listed as withdrawn on 16 December 2025 in the Unified Agenda | None under that rule |
 
 The H200 rule writes remote access into a chip license's conditions: the exporter must know its consignee's customers well enough to prevent unauthorized remote use, and must name the IaaS end users it intends to serve in countries of concern. For a provider that means export compliance reaches into the account model: which accounts in which countries use which instance types, provable later. Sanctions screening, the broader export rules and know-your-customer for infrastructure are [Sanctions, Exports & Bulletproof Hosts](/books/hosting-and-cloud/sanctions-and-bulletproof-hosts#ai-chips-and-hosted-capacity)'.
@@ -448,6 +448,7 @@ Notes on the sketch:
 - [BIS: Revised license review policy for China](https://www.bis.gov/press-release/department-commerce-revises-license-review-policy-semiconductors-exported-china), the case-by-case policy and its conditions
 - [Federal Register: Enhanced Favorable Treatment for the United Arab Emirates (91 FR 43034)](https://www.federalregister.gov/api/v1/documents/2026-14132.json), the move to Country Group A:5 and its dates
 - [House Clerk: Roll call 13, 12 January 2026](https://clerk.house.gov/evs/2026/roll013.xml), H.R. 2683 passing the House
+- [govinfo: Bill status, H.R. 2683](https://www.govinfo.gov/bulkdata/BILLSTATUS/119/hr/BILLSTATUS-119hr2683.xml), referral to Senate Banking on 13 January 2026 and no Senate action since, as of December 2026
 - [Reginfo.gov: RIN 0694-AJ35](https://www.reginfo.gov/public/do/eAgendaViewRule?pubId=202510&RIN=0694-AJ35), the IaaS rule proposed in 2024 and withdrawn on 16 December 2025
 
 **In practice**

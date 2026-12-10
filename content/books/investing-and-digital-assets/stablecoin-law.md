@@ -90,7 +90,7 @@ The issuer-side rules as of November 5, 2026, from the Federal Register:
 | **Treasury** | Issuance, offer and sale under section 3 of the Act | 91 FR 53368, August 18, 2026, docket TREAS-DO-2026-0496 | Proposed; comments closed October 19, 2026 |
 | **FDIC** | Applications by subsidiaries of FDIC-supervised institutions; requirements for those issuers | 90 FR 59409, December 19, 2025; 91 FR 18534, April 10, 2026 | Proposed |
 | **NCUA** | Investments in and licensing of issuers; requirements for NCUA-supervised issuers | 91 FR 6531, February 12, 2026; 91 FR 28956, May 18, 2026 | Proposed |
-| **Federal Reserve** | Board responsibilities and application procedures for state member bank subsidiaries | 91 FR 61580 and 91 FR 61346, September 29, 2026 (dockets R-1899, R-1900) | Proposed; comments close November 30, 2026 |
+| **Federal Reserve** | Board responsibilities and application procedures for state member bank subsidiaries | 91 FR 61580 and 91 FR 61346, September 29, 2026 (dockets R-1899, R-1900) | Proposed; comments closed November 30, 2026 |
 | **FinCEN and OFAC** | AML/CFT and sanctions compliance programs for permitted issuers (new 31 CFR part 1033) | 91 FR 18582, April 10, 2026, docket FINCEN-2026-0100 | Proposed |
 | **FinCEN** | Customer identification program for permitted issuers | 91 FR 37234, June 22, 2026 | Proposed |
 | **OCC** | AML/CFT and sanctions risk management for permitted issuers it supervises | 91 FR 37840, June 24, 2026, docket OCC-2026-0463 | Proposed |

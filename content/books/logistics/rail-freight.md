@@ -112,7 +112,7 @@ Whether the second car's constructive placement counts against the customer depe
 
 ## The Union Pacific and Norfolk Southern Merger
 
-Union Pacific agreed to acquire Norfolk Southern on July 28, 2025, in a "stock-and-cash transaction": each Norfolk Southern share converts into one Union Pacific share and $88.82 in cash. The status, as of November 22, 2026:
+Union Pacific agreed to acquire Norfolk Southern on July 28, 2025, in a "stock-and-cash transaction": each Norfolk Southern share converts into one Union Pacific share and $88.82 in cash. The status, as of December 10, 2026:
 
 | Date | Step |
 | --- | --- |
@@ -125,6 +125,7 @@ Union Pacific agreed to acquire Norfolk Southern on July 28, 2025, in a "stock-a
 | August 18, 2026 | The STB removed the proceeding from abeyance and adopted a procedural schedule, "not a finding on the merits," and denied an expedited track for the applicants' proposals to divest control of the Terminal Railroad Association of St. Louis |
 | September 18, 2026 | Decision No. 37 denied motions for summary denial of the revised application, reaching "no conclusions on the merits" |
 | November 18, 2026 | Comments, protests and requests for conditions due; the same day the Board set November 27 for comments on the completeness of responsive applications, with replies due December 1 |
+| December 4, 2026 | The STB's Office of Environmental Analysis issued a Notice of Intent to prepare an Environmental Impact Statement; comments on its scope and the Safety Integration Plan due January 29, 2027, with 14 scoping meetings from January 4 to January 21, 2027 |
 | February 16, 2027 | Responses to comments due |
 | To be set | A public hearing, before final briefs, then a decision |
 
@@ -316,6 +317,7 @@ Design notes:
 - [Surface Transportation Board: press release No. 26-21 (August 18, 2026)](https://www.stb.gov/wp-content/uploads/PR-26-21.pdf), the UP-NS procedural schedule, the May 28, 2026 acceptance and abeyance, supplemental filings, comment and response dates, the hearing and the St. Louis terminal ruling
 - [Surface Transportation Board: Decision No. 37 in FD 36873 (September 18, 2026)](https://www.railwayage.com/wp-content/uploads/2026/09/53244.pdf), denial of the motions for summary denial, the revised application's filing date and Decision No. 21's acceptance
 - [Surface Transportation Board: UP-NS merger resources](https://www.stb.gov/?p=81275), the docket's filings and decisions from the December 19, 2025 application through the November 18, 2026 order on responsive applications
+- [Surface Transportation Board: press release No. 26-27 (December 4, 2026)](https://www.stb.gov/wp-content/uploads/PR-26-27.pdf), the Notice of Intent to prepare an EIS for the UP-NS merger, the January 29, 2027 comment deadline and the scoping meetings
 
 **Industry**
 

@@ -47,7 +47,7 @@ And the practices it had seen work: risk assessments per arrangement, due dilige
 
 ### The 2026 replacement proposal
 
-On September 15, 2026 the OCC, the Federal Reserve, the FDIC and the NCUA proposed new Third-Party Risk Management Guidance (91 FR 58536; dockets OCC-2026-0793, OP-1881 and NCUA-2026-1684), with comments due November 16, 2026. As proposed, it would:
+On September 15, 2026 the OCC, the Federal Reserve, the FDIC and the NCUA proposed new Third-Party Risk Management Guidance (91 FR 58536; dockets OCC-2026-0793, OP-1881 and NCUA-2026-1684), with comments due November 16, 2026, extended to December 16, 2026 ([91 FR 74279](https://www.federalregister.gov/documents/2026/11/18/2026-23416/proposed-third-party-risk-management-guidance-extension-of-comment-period)). As proposed, it would:
 
 - **Tier by risk, not by activity.** It distinguishes higher-risk and lower-risk relationships by the magnitude and likelihood of harm (a non-trivial legal violation, material financial harm, or significant operational disruption), and criticizes the 2023 guidance for heightened practices applied "without regard to the magnitude and likelihood" of risk.
 - **Reorganize the work** into risk identification and assessment, risk oversight (due diligence and selection, contract negotiation, ongoing monitoring, termination), residual risk acceptance, and governance.
@@ -175,6 +175,7 @@ Design notes:
 - [Federal Register: Request for Information on Bank-Fintech Arrangements (July 31, 2024)](https://www.federalregister.gov/documents/2024/07/31/2024-16838/request-for-information-on-bank-fintech-arrangements-involving-banking-products-and-services), the agencies' RFI and its later extension
 - [Federal Register: Proposed Third-Party Risk Management Guidance (91 FR 58536, September 15, 2026)](https://www.federalregister.gov/documents/full_text/html/2026/09/15/2026-18859.html), risk tiering, contract terms, subcontractors, shared assessments, community banks and the guidance it would rescind
 - [Federal Register: Proposed Third-Party Risk Management Guidance, document record](https://www.federalregister.gov/api/v1/documents/2026-18859.json), the agencies, dockets and November 16, 2026 comment date
+- [Federal Register: Proposed Third-Party Risk Management Guidance; Extension of Comment Period (91 FR 74279, November 18, 2026)](https://www.federalregister.gov/documents/2026/11/18/2026-23416/proposed-third-party-risk-management-guidance-extension-of-comment-period), the comment period extended from November 16 to December 16, 2026
 - [Federal Reserve: Enforcement action against Evolve Bancorp and Evolve Bank & Trust (June 14, 2024)](https://www.federalreserve.gov/newsevents/pressreleases/enforcement20240614a.htm), the deficiencies and requirements
 - [FDIC: Enforcement orders for December 2025](https://content.govdelivery.com/accounts/USFDIC/bulletins/406ad43), the termination of Thread Bank's consent order
 - [FDIC: Enforcement Decisions and Orders, December 2023 orders](https://orders.fdic.gov/s/press-release-orders?prDate=26&prMonth=1&prYear=2024), Choice Financial Group's December 18, 2023 consent order, docket FDIC-23-0086b

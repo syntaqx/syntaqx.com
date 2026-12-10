@@ -18,7 +18,7 @@ This chapter covers the conduit and caching safe harbors in the US and the EU, t
 | --- | --- | --- |
 | **Cloudflare** | CDN and reverse proxy; 1.1.1.1 resolver | Geoblocks pass-through sites in the ordering country (H2 2025: Belgium 6 orders and 94 domains, France 1 and 1,238, UK 7 and 457, Korea 1 and 1,002); in countries without blocking laws "may take steps to disable caching"; for 1.1.1.1 "pursued legal remedies before complying"; fined by Italy's AGCOM and appealing |
 | **Google, Cisco** | Public resolvers (8.8.8.8, OpenDNS) | Subject to French sports-rights orders in 2024; Cisco made OpenDNS unavailable in France from June 28, 2024 |
-| **Quad9** | Non-profit public resolver | Won in Germany in 2023; ordered to block in France in 2026, and says it will stop serving France on November 24, 2026 |
+| **Quad9** | Non-profit public resolver | Won in Germany in 2023; ordered to block in France in 2026, and stopped serving France on November 24, 2026 |
 | **Akamai** | CDN | Reports under the DSA as a caching and hosting intermediary; its 2024 report lists Member State orders, all information requests |
 | **Access ISPs** | Mere conduit | The traditional target: UK High Court orders, and the US proposals of 2025 and 2026 |
 
@@ -30,7 +30,7 @@ The pattern is that a CDN can comply narrowly, by country, because it decides pe
 - **2023:** Italy's anti-piracy law created Piracy Shield. In Germany, Sony won a blocking order against Quad9 on March 1, 2023, reversed on appeal later that year.
 - **May and June 2024:** French courts ordered public resolvers to block sports piracy domains; Cisco withdrew OpenDNS from France on June 28.
 - **2025:** FADPA was introduced on January 28; AGCOM ordered Cloudflare to block more than 15,000 domains and IPs in February; the Block BEARD discussion draft appeared in July.
-- **2026:** AGCOM's fine was notified on January 8; the Supreme Court decided *Cox v. Sony* on March 25; the Paris Court of Appeal upheld resolver blocking on March 27; the Lazio court upheld the Italian fine in a judgment published July 17; H.R. 10364 was introduced on September 14; a Paris court ordered Quad9 to block on October 21, and Quad9 plans to leave France on November 24.
+- **2026:** AGCOM's fine was notified on January 8; the Supreme Court decided *Cox v. Sony* on March 25; the Paris Court of Appeal upheld resolver blocking on March 27; the Lazio court upheld the Italian fine in a judgment published July 17; H.R. 10364 was introduced on September 14; a Paris court ordered Quad9 to block on October 21, and Quad9 left France on November 24.
 
 ## The Conduit and Caching Safe Harbors
 
@@ -56,7 +56,7 @@ The infrastructure consequence is twofold. A conduit or cache that receives noti
 | --- | --- | --- |
 | **Italy** | Piracy Shield, AGCOM's platform under the 2023 anti-piracy law: domains and IPs reported by rights holders must be blocked within 30 minutes | A February 2025 order to Cloudflare covered more than 15,000 domains and IPs. AGCOM fined Cloudflare €14,247,698.56 (1% of global turnover; the law allows 2%) by resolution 333/25/CONS, notified January 8, 2026, for not blocking on 1.1.1.1 and its network. The Lazio Regional Administrative Court dismissed Cloudflare's challenge in judgment 13201/2026, published July 17, 2026; Cloudflare announced an appeal to the Council of State, with no ruling reported |
 | **France** | Sport Code Article L. 333-10, sports-rights holders' dynamic blocking orders | Canal+ won two Paris Judicial Court orders in May 2024 (Premier League and Champions League, about 117 domains) requiring Google, Cloudflare and Cisco to block on their public resolvers; Cisco withdrew OpenDNS from France from June 28, 2024. The Paris Court of Appeal rejected the appeals in five orders of March 27, 2026: DNS blocking is "technically feasible and proportionate," the providers' "neutral and passive" role is irrelevant, circumvention "does not render the measures in question ineffective," and providers bear their own costs |
-| **France, Quad9** | The same article, on behalf of beIN Sports | On October 21, 2026 the Paris Judicial Court ordered Quad9 to implement a May 2026 order (now 58 domains) or pay €1,000 per day (beIN had asked for €580,000 per day). Quad9 says it will stop serving France on November 24, 2026; an appeal is pending |
+| **France, Quad9** | The same article, on behalf of beIN Sports | On October 21, 2026 the Paris Judicial Court ordered Quad9 to implement a May 2026 order (now 58 domains) or pay €1,000 per day (beIN had asked for €580,000 per day). Quad9 stopped serving users in France on [November 24, 2026](https://uptime.quad9.net/maintenance/1131466) and answers their queries with a refusal; an appeal is pending |
 | **Germany** | Court-ordered blocking as a last resort against intermediaries | Sony obtained an order against Quad9 from the Leipzig Regional Court on March 1, 2023; the Dresden Higher Regional Court (14 U 503/23) reversed later in 2023, holding a resolver plays no significant role in the infringement, and didn't admit a further appeal |
 | **United Kingdom** | High Court blocking injunctions | Cloudflare geoblocks UK sites under them: 7 orders covering 457 domains in H2 2025 |
 
@@ -192,6 +192,8 @@ Notes on the sketch:
 - [TorrentFreak: OpenDNS leaves France](https://torrentfreak.com/?p=253822), the May 2024 orders and the June 28, 2024 exit
 - [TorrentFreak: Paris Court of Appeal upholds DNS blocking](https://torrentfreak.com/?p=277758), the March 27, 2026 orders and their reasoning
 - [TorrentFreak: Quad9 will leave France](https://torrentfreak.com/dns-resolver-quad9-will-leave-france-after-court-orders-piracy-blocking-penalty/), the October 21, 2026 order, the penalty and the November 24 exit
+- [Quad9: No longer serving French users as of November 24, 2026](https://uptime.quad9.net/maintenance/1131466), the status notice for the exit
+- [TorrentFreak: Quad9 exits France](https://torrentfreak.com/quad9-exits-france-as-expired-piracy-order-lingers-at-google-and-isps/), November 24, 2026, queries from France answered with a refusal (press)
 - [Cloudflare: Transparency report H2 2025, abuse](https://cf-assets.www.cloudflare.com/slt3lc6tev37/7IBPOyNLRJfQ7joWrmsVh0/d3947a86eb4d76801076094a85cf7ff7/2H_2025_Cloudflare_s_Transparency_Report_Abuse-v2.pdf), blocking orders by country, disabling caching, and the resolver approach
 
 **United States bills**

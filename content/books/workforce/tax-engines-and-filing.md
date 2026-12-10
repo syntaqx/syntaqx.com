@@ -142,7 +142,7 @@ The shared quarterly wage format is ICESA, "published by the National Associatio
 | Pennsylvania | ICESA (.ICS) and CSV, by file upload or FTP | 500k upload limit, larger files by FTP; ICESA accepted for tax and wage data since January 1, 2020 (UC-2010, Rev. 11-25) |
 
 W-2 uploads follow EFW2 instead, with a state RS record: Ohio's tax year 2025 specification, for one, "follows the EFW2 layout required by the Social Security Administration (with certain modifications)." Which other states take ICESA, MMREF-1, CSV or their own layout is per-state data from each agency's specification.
-<!-- source-gap: wf-state-bulk-formats | missing | the bulk upload formats for SUI wage reports and withholding reconciliations in states other than California, Texas, Pennsylvania and Ohio | closes with: state employer e-file specifications for the other large payroll states (New York, Florida, Illinois) | checked: 2026-11-22 -->
+<!-- source-gap: wf-state-bulk-formats | missing | the bulk upload formats for SUI wage reports and withholding reconciliations in states other than California, Texas, Pennsylvania and Ohio | closes with: state employer e-file specifications for the other large payroll states (New York, Florida, Illinois) | checked: 2026-12-10 -->
 
 **Information returns (IRIS).** Forms 1099 move to the IRS's Information Returns Intake System, which replaces FIRE starting with tax year 2026 filings; [Contractors & 1099s](/books/workforce/contractors-and-1099s) covers it.
 

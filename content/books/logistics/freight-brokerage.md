@@ -107,9 +107,11 @@ The proposal that followed, Transparency in Property Broker Transactions (89 FR 
 - fold non-brokerage services into one compensation line: "the amount of compensation received by the broker for each service performed in connection with each shipment," with the date of payment and the payer, and add any penalties assessed on the shipment;
 - delete the definition of non-brokerage service from 371.2.
 
-It would not ban waivers or confidentiality clauses: FMCSA declined the petitioners' request, reasoning that parties may generally waive rights unless Congress bars it, and framed access as the broker's regulatory obligation instead. Comments closed January 21, 2025 and were reopened for 30 days on February 18, 2025. As of November 22, 2026 the Federal Register shows no final rule, so the 2024 text is a proposal and the three-year rule is the law. <!-- source-gap: logistics-freight-brokerage-transparency-status | status | the broker transparency rule (RIN 2126-AC63) remains a proposal with no final rule | closes with: a final rule in the Federal Register or a withdrawal notice | checked: 2026-11-22 -->
+It would not ban waivers or confidentiality clauses: FMCSA declined the petitioners' request, reasoning that parties may generally waive rights unless Congress bars it, and framed access as the broker's regulatory obligation instead. Comments closed January 21, 2025 and were reopened for 30 days on February 18, 2025.
 
-A system built for the current rule can meet the proposed one with little change if it computes the record rather than assembling it by hand: every field the rule names is already a column or a sum over `freight_charges`, and the date the carrier was paid is a payment record. My rule is to build the 48-hour export now. It's cheap when the data is lines, it turns a carrier's request into a routine job rather than a legal event, and the record request itself (who asked, when, what was sent, when) is a record a broker will want if the proposal becomes final or a court asks.
+On December 10, 2026 FMCSA published a supplemental proposal under the same RIN ([91 FR 81062](https://www.federalregister.gov/documents/2026/12/10/2026-25048/transparency-in-property-broker-transactions)). It keeps electronic records, now to be "preserved in a manner that prevents alteration, deletion, or overwriting," itemized compensation with "the date of payment from both the shipper to the broker and from the broker to the motor carrier," and the deletion of non-brokerage service, and it still proposes no waiver ban. It changes the 48 hours: FMCSA "instead proposes here a 5-business day disclosure period." It adds chain-of-custody fields (the USDOT numbers of the originating and any subsequent carriers, and the VINs and plates of the power units and trailers), disclosure of the originating carrier and equipment to the shipper "before the time agreed upon for pickup of the load," and a proposal to rescind the 2023 guidance under which "load boards are generally not considered brokers." Comments are due February 8, 2027. Until a final rule, both texts are proposals and the three-year rule is the law. <!-- source-gap: logistics-freight-brokerage-transparency-status | status | the broker transparency rule (RIN 2126-AC63) remains a proposal with no final rule; a supplemental proposal published December 10, 2026 with comments due February 8, 2027 | closes with: a final rule in the Federal Register or a withdrawal notice | checked: 2026-12-10 -->
+
+A system built for the current rule can meet the proposed one with little change if it computes the record rather than assembling it by hand: every field the rule names is already a column or a sum over `freight_charges`, and the date the carrier was paid is a payment record. My rule is to build the record export now, fast enough for the 48 hours first proposed. It's cheap when the data is lines, it turns a carrier's request into a routine job rather than a legal event, and the record request itself (who asked, when, what was sent, when) is a record a broker will want if the proposal becomes final or a court asks.
 
 ## Negligent Selection After *Montgomery*
 
@@ -205,7 +207,7 @@ CREATE TABLE broker_record_requests (      -- a party asking for its 371.3 recor
   requester_party_id  UUID NOT NULL REFERENCES parties (id),
   load_ids            UUID[] NOT NULL,
   received_at         TIMESTAMPTZ NOT NULL,
-  due_at              TIMESTAMPTZ NOT NULL,  -- policy today; 48 hours if the proposal is final
+  due_at              TIMESTAMPTZ NOT NULL,  -- policy today; 48 hours or 5 business days if a proposal is final
   fulfilled_at        TIMESTAMPTZ,
   document_id         UUID REFERENCES documents (id),  -- the export as sent
   status              TEXT NOT NULL CHECK (status IN ('open', 'fulfilled', 'refused',
@@ -341,7 +343,7 @@ The mechanics are in [Audit Trails](/docs/building-blocks/audit-trails).
 - **Version every confirmation change** and record how it was accepted, deemed acceptance included.
 - **Compute margin from lines,** and enforce the floor when the carrier is covered, with approvals for exceptions.
 - **Capture the carrier selection decision at the moment it's made,** with the policy version and the checks it read, and require a reason and an approver for every override.
-- **Build the 371.3 record as a query and its export as a routine job,** so a 48-hour clock, if it comes, is a configuration change.
+- **Build the 371.3 record as a query and its export as a routine job,** so a 48-hour or five-business-day clock, if one comes, is a configuration change.
 - **Track the transparency rule as a proposal** until the Federal Register says otherwise.
 
 ## References
@@ -360,7 +362,8 @@ The mechanics are in [Audit Trails](/docs/building-blocks/audit-trails).
 **Federal Register**
 
 - [Transparency in Property Broker Transactions, proposed rule (89 FR 91648, November 20, 2024)](https://www.govinfo.gov/content/pkg/FR-2024-11-20/html/2024-27115.htm), electronic records, 48-hour delivery, compensation per service, and no waiver ban
-- [Federal Register API: FMCSA broker transparency documents](https://www.federalregister.gov/api/v1/documents.json?conditions[term]=broker%20transparency&conditions[agencies][]=federal-motor-carrier-safety-administration&order=newest), the February 18, 2025 reopening and no final rule as of November 22, 2026
+- [Federal Register API: FMCSA broker transparency documents](https://www.federalregister.gov/api/v1/documents.json?conditions[term]=broker%20transparency&conditions[agencies][]=federal-motor-carrier-safety-administration&order=newest), the February 18, 2025 reopening and no final rule as of December 10, 2026
+- [Transparency in Property Broker Transactions, supplemental proposed rule (91 FR 81062, December 10, 2026)](https://www.federalregister.gov/documents/2026/12/10/2026-25048/transparency-in-property-broker-transactions), the five-business-day disclosure period, tamper-proof records, chain-of-custody fields, pre-pickup disclosure, the load board guidance rescission and the February 8, 2027 comment deadline
 - [Definitions of Broker and Bona Fide Agents, final guidance (June 16, 2023)](https://www.govinfo.gov/content/pkg/FR-2023-06-16/html/2023-13080.htm), dispatch services, handling money and publishing loads
 
 **Courts**

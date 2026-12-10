@@ -78,9 +78,11 @@ The court timeline behind that change, from the opinion and the Supreme Court do
 | 11 December 2025 | The Ninth Circuit affirms the contempt finding, holds that the 27% commission "had a prohibitive effect", but reverses the outright commission ban and remands, saying Apple should be able to charge a commission based on costs "genuinely and reasonably necessary" for coordinating external links, plus some compensation for its intellectual property |
 | 30 June 2026 | The Supreme Court grants Apple's petition, "limited to Question 1" (No. 25-1311) |
 | 13 August 2026 | Apple's application for a stay is denied |
-| 14 September 2026 | Apple files its merits brief; Epic's is due 13 November 2026 |
+| 14 September 2026 | Apple files its merits brief |
+| 2 November 2026 | The case is set for argument on 11 January 2027 |
+| 13 November 2026 | Epic files its brief |
 
-As of October 2026 the case is pending, so the US link-out commission is unsettled. Design for it to change: the commission on linked-out purchases is a rate with an effective date in your fee table, and your web store records which purchases came from an in-app link and when.
+As of December 2026 the case awaits argument, so the US link-out commission is unsettled. Design for it to change: the commission on linked-out purchases is a rate with an effective date in your fee table, and your web store records which purchases came from an in-app link and when.
 
 ### European Union
 
@@ -313,7 +315,7 @@ A store transaction is money, and the questions about it come from finance, the 
 **In practice**
 
 - [Ninth Circuit: Epic Games v. Apple, No. 25-2935](https://cdn.ca9.uscourts.gov/datastore/opinions/2025/12/11/25-2935.pdf), 11 December 2025, the 30% IAP commission, the 27% link-out commission, the contempt finding and the remand
-- [Supreme Court docket 25-1311, Apple v. Epic Games](https://www.supremecourt.gov/docket/docketfiles/html/public/25-1311.html), cert granted 30 June 2026 limited to Question 1, the stay denial and the briefing schedule
+- [Supreme Court docket 25-1311, Apple v. Epic Games](https://www.supremecourt.gov/docket/docketfiles/html/public/25-1311.html), cert granted 30 June 2026 limited to Question 1, the stay denial, the briefs and the 11 January 2027 argument date
 - [European Commission: Apple and Meta DMA decisions](https://digital-markets-act.ec.europa.eu/commission-finds-apple-and-meta-breach-digital-markets-act-2025-04-23_en), 23 April 2025, the €500 million fine for breaching the anti-steering obligation
 - [TechCrunch: Valve's new Steam revenue share tiers](https://techcrunch.com/?p=1753729), 3 December 2018, the 30%, 25% and 20% tiers (secondary)
 - [GameFromScratch: Epic Games Store web shops and $1M revenue share](https://gamefromscratch.com/epic-games-store-announce-web-shops-and-1m-revenue-share/), 1 May 2025, Epic's announcement quoted: 0% on the first $1 million per app per year, 88/12 above, webshops (secondary)

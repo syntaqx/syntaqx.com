@@ -72,9 +72,9 @@ The design rules from [Fair Lending, HMDA & 1071](/books/banking-and-lending/fai
 - **The file is the record.** Store the exact file uploaded, its hash, each submission attempt and the platform's edit report, and sign-off by the officer who certified it. A resubmission after an exam finding is a new submission with its reason.
 - **The count is reconciled before upload.** Originations, denials, withdrawals and purchases on the register are tied to the LOS's own counts for the year by action taken; a gap is either an exclusion with a reason (a business-purpose loan not covered, a preapproval) or a missing row.
 
-**Section 1071** data for 2028 is due by June 1, 2029, "in the format prescribed by the Bureau" with a Filing Instructions Guide containing the technical instructions (12 CFR 1002.109). As of November 2026 the CFPB's page lists a 2025 guide, written for the 2023 rule, and no guide for the revised rule's data points yet; a lender building now should build the record from [Section 1071](/books/banking-and-lending/fair-lending#section-1071) and treat the file format as a mapping to write when the guide is published.
+**Section 1071** data for 2028 is due by June 1, 2029, "in the format prescribed by the Bureau" with a Filing Instructions Guide containing the technical instructions (12 CFR 1002.109). As of December 2026 the CFPB's page lists a 2025 guide, written for the 2023 rule, and no guide for the revised rule's data points yet; a lender building now should build the record from [Section 1071](/books/banking-and-lending/fair-lending#section-1071) and treat the file format as a mapping to write when the guide is published.
 
-<!-- source-gap: 1071-fig-revised-rule | status | Filing Instructions Guide and platform for the May 2026 revised 1071 rule | closes with: a CFPB FIG for small business lending data under the revised rule | checked: 2026-11-22 -->
+<!-- source-gap: 1071-fig-revised-rule | status | Filing Instructions Guide and platform for the May 2026 revised 1071 rule | closes with: a CFPB FIG for small business lending data under the revised rule | checked: 2026-12-10 -->
 
 ## CTR and SAR E-Filing
 
@@ -278,7 +278,7 @@ Design notes:
 - [Federal Reserve: FR Y-9C](https://www.federalreserve.gov/apps/reportingforms/Report/Index/FR_Y-9C), holding companies of $3 billion or more, quarterly
 - [Federal Reserve Bank of St. Louis: 2026 report submission deadlines](https://www.stlouisfed.org/bank-supervision/financial-regulatory-reporting/submission-deadlines), FR Y-9C due February 17, May 11, August 10 and November 9, 2026
 - [FFIEC: HMDA Filing Instructions Guide for 2026](https://ffiec.cfpb.gov/documentation/fig/2026/overview), the pipe-delimited file, the HMDA Platform, the LEI and the four edit types
-- [CFPB: Small business lending filing instructions guide](https://www.consumerfinance.gov/data-research/small-business-lending/filing-instructions-guide/), the guides published so far
+- [CFPB: Small business lending filing instructions guide](https://www.consumerfinance.gov/data-research/small-business-lending/filing-instructions-guide/), the guides published so far, checked December 10, 2026: the 2025 guide is the latest
 - [FinCEN: Filing information](https://www.fincen.gov/resources/filing-information), electronic filing only through BSA E-Filing
 - [FinCEN: CTR XML user guide](https://bsaefiling.fincen.gov/docs/XMLUserGuide_FinCENCTR.pdf), batch size, schema testing, acknowledgments and the BSA ID
 - [FinCEN and the banking agencies: SAR FAQs (October 2025)](https://www.fincen.gov/system/files/2025-10/SAR-FAQs-October-2025.pdf), near-threshold transactions, post-SAR reviews, no documentation of no-file decisions, the CTR threshold

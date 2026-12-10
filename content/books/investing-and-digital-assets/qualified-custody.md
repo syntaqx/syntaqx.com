@@ -54,7 +54,7 @@ What the letter changed in practice: an adviser or fund could use a New York, So
 
 ## The October 2026 Proposal
 
-On October 6, 2026, the SEC published "Adviser and Regulated Fund Custody Rules; Crypto Custody Rules" (91 FR 63870, Release Nos. IA-7023 and IC-36353, File No. S7-2026-35), with comments due December 7, 2026. As of November 2026 it is a proposal, nothing in it binds, and Rule 206(4)-2 still applies. From the release's overview:
+On October 6, 2026, the SEC published "Adviser and Regulated Fund Custody Rules; Crypto Custody Rules" (91 FR 63870, Release Nos. IA-7023 and IC-36353, File No. S7-2026-35), with comments that closed December 7, 2026. As of December 10, 2026 it is a proposal, nothing in it binds, and Rule 206(4)-2 still applies. From the release's overview:
 
 - **Redesignation.** Rule 206(4)-2 would become Rule 223-1 (17 CFR 275.223-1), and new Investment Company Act rules would govern how regulated funds hold crypto securities, with amendments to Forms ADV, ADV-E and N-CEN.
 - **State trust companies as permitted custodians.** An adviser would need a reasonable basis to believe a state trust company is authorized by its state and "maintains and implements written policies and procedures" for safeguarding, would review its audited financial statements and internal control reports, and client crypto would be "segregated from the State trust company's proprietary assets."
