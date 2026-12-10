@@ -25,7 +25,7 @@ As of November 2026, from vendor documentation, product pages and results:
 | **Microsoft** | Dynamics 365 demand forecasting picks "a best fit among five time series forecasting methods to calculate a baseline forecast"; "Manual adjustments must be authorized before the forecasts can be used for planning"; a Demand planning app with "on-the-fly aggregation and disaggregation"; Planning Optimization for supply | Not broken out |
 | **o9 Solutions** | "a single, enterprise-wide IBP process and planning cadence"; "All planning functions operate on a single data foundation, eliminating the 'battle of the numbers'"; "Touchless planning" | Private |
 | **Oracle** | Plan types: a Demand Plan ("collaborative and statistical demand forecasting"), a Supply Plan, a Sales and Operations Plan ("for aggregate planning"), and a Demand and Supply Plan; S&OP cycles of product, demand, supply, financial and executive reviews | Not broken out |
-| **SAP** | Integrated Business Planning | SAP's IBP documentation renders by script and could not be read for this chapter <!-- source-gap: logistics-scp-sap-ibp | missing | SAP IBP's S&OP, demand and supply planning functions as documented | closes with: a readable SAP IBP help page or a SAP filing describing IBP | checked: 2026-11-22 --> |
+| **SAP** | Integrated Business Planning | SAP's IBP documentation renders by script and could not be read for this chapter <!-- source-gap: logistics-scp-sap-ibp | missing | SAP IBP's S&OP, demand and supply planning functions as documented | closes with: a readable SAP IBP help page or a SAP filing describing IBP | checked: 2026-12-10 --> |
 
 Four patterns:
 

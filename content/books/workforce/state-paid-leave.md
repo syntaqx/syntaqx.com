@@ -32,7 +32,7 @@ Contribution rules as of November 2026, from each program's own pages or statute
 | **Delaware** | Delaware Paid Leave | "Less than 1%" of wages | Not stated here | Employer may pass up to half to employees; coverage tiers by size |
 | **Minnesota** | Minnesota Paid Leave | 0.7% from January 1, 2026; small employers 75% of the rate | Social Security wage base | Employer at least 50% (small employers at least 25% of the full rate) |
 | **Maine** | Paid Family and Medical Leave | 1.0% combined | Social Security wage base | Employer may deduct up to 50%; under 15 employees remit only 50% |
-| **Maryland** | FAMLI | Contributions from January 1, 2027 | Not yet set | To be set by the Secretary |
+| **Maryland** | FAMLI | Contributions from January 1, 2027: 0.9% for 2027 | Social Security wage cap | Split equally (0.45% each); under 15 employees, no employer share |
 
 Rhode Island's row is from the Department of Labor and Training's 2026 UI and TDI quick reference, which gives one TDI/TCI line: 1.1% of the first $100,000, with no employer contribution. Massachusetts's row is from the Department of Family and Medical Leave's 2026 contribution page. Colorado's 2026 rate is from Senate Bill 25-144 (signed May 30, 2025, Chapter 293), which sets "the premium amount for the 2026 calendar year at 0.88% of wages per employee" and extends 0.9% through 2025. Maryland's dates are from House Bill 102 of 2025 (Chapter 363, approved May 6, 2025), which delays required contributions 18 months to January 1, 2027 and benefits to a date the Secretary of Labor sets between January 1, 2027 and January 3, 2028, per the Department of Legislative Services' fiscal note. Where a program's cap is the Social Security wage base, it's $184,500 for 2026 ([Social Security and Medicare](/books/workforce/fica-futa-and-suta#social-security-and-medicare)), the same table row the payroll engine already uses for OASDI.
 
@@ -60,7 +60,7 @@ The table is the reason this chapter's model reuses the shared `tax_rates` table
 
 **Maine.** Beginning January 1, 2025 the combined premium is 1.0% of wages up to the Social Security base, remitted quarterly. An employer with 15 or more employees may deduct up to 50% from wages and remits 100%; one with fewer than 15 may deduct up to 50% and remits only 50%. The department sets the rate each year by October 1, starting with 2028 (26 M.R.S. 850-F). Benefits began May 1, 2026.
 
-**Maryland.** House Bill 102 of 2025 moved required contributions to January 1, 2027 and benefits to a date the Secretary of Labor sets between January 1, 2027 and January 3, 2028; the Secretary sets the 2027 rate by May 1, 2026 and each later year's by November 1 from 2027, per the fiscal note. The law firm summary reports the benefit date as January 3, 2028.
+**Maryland.** House Bill 102 of 2025 moved required contributions to January 1, 2027 and benefits to a date the Secretary of Labor sets between January 1, 2027 and January 3, 2028; the Secretary sets the 2027 rate by May 1, 2026 and each later year's by November 1 from 2027, per the fiscal note. The Department of Labor's [contributions page](https://paidleave.maryland.gov/employers/make-contributions/) gives the 2027 rate as 0.9% of wages up to the Social Security wage cap, "split equally between employers and employees (0.45% each)," for "wages paid from January 1, 2027 through December 31, 2027"; employers with "fewer than 15 total employees" remit only the employee share, and the first payment, for January 1 to March 31, 2027 wages, "will be due April 30, 2027." The law firm summary reports the benefit date as January 3, 2028.
 
 ## Worked Numbers: Splits, Caps and Small Employers
 
@@ -261,6 +261,7 @@ A state program audit or a benefit appeal asks:
 - [RCW 50A.10.030: Premiums](https://app.leg.wa.gov/RCW/default.aspx?cite=50A.10.030), how the family and medical premiums are set, the employee deduction limits, the Social Security wage maximum and the small employer exemption
 - [Colorado Senate Bill 25-144](https://leg.colorado.gov/bills/sb25-144), signed May 30, 2025: the 0.88% premium for 2026 and 0.9% through 2025
 - [Maryland House Bill 102 (2025)](https://mgaleg.maryland.gov/mgawebsite/Legislation/Details/hb0102?ys=2025RS), enacted as Chapter 363 on May 6, 2025, and its [fiscal and policy note (PDF)](https://mgaleg.maryland.gov/2025RS/fnotes/bil_0002/hb0102.pdf), contributions from January 1, 2027 and benefits no later than January 3, 2028
+- [Maryland Department of Labor: FAMLI, make contributions](https://paidleave.maryland.gov/employers/make-contributions/), the 0.9% rate for 2027 split 0.45% each, the Social Security wage cap, the under-15 rule and the April 30, 2027 first due date
 - [29 CFR 825.701: Interaction with State laws](https://www.law.cornell.edu/cfr/text/29/825.701), concurrent counting under FMLA and state law
 
 **Agency guidance and forms**

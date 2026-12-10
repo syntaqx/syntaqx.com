@@ -75,7 +75,7 @@ A **release** is one installation of a chart in a namespace under a name, with a
 
 **CRDs** are the other trap. Files in `crds/` are installed before the rest of the chart, can't be templated, and are then "never reinstalled," "never installed on upgrade or rollback," and "never deleted." A chart that ships an operator and its CRDs can upgrade the operator to a version the cluster's CRDs don't describe. Every provider add-on built as a chart has to handle CRD upgrades some other way, usually a separate chart or a controller that applies them.
 
-**Helm 4** (November 12, 2025) kept the chart format and changed the machinery: server-side apply "is now supported," waiting uses kstatus, plugins were redesigned to support WebAssembly (post-renderers became plugins), charts are cached by content, the SDK logs through `slog`, archives build reproducibly, and the SDK supports multiple chart API versions ahead of an experimental v3 chart format. Helm 3 received bug fixes until July 8, 2026 and receives security fixes until November 11, 2026, with no feature backports. For a provider, that date is an inventory question: every add-on installer, CI image, console integration and GitOps controller that embeds the Helm 3 SDK needs a Helm 4 path, and as of October 2026 there are two weeks left.
+**Helm 4** (November 12, 2025) kept the chart format and changed the machinery: server-side apply "is now supported," waiting uses kstatus, plugins were redesigned to support WebAssembly (post-renderers became plugins), charts are cached by content, the SDK logs through `slog`, archives build reproducibly, and the SDK supports multiple chart API versions ahead of an experimental v3 chart format. Helm 3 received bug fixes until July 8, 2026 and security fixes until November 11, 2026, with no feature backports. For a provider, that date is an inventory question: every add-on installer, CI image, console integration and GitOps controller that embeds the Helm 3 SDK needs a Helm 4 path, and since November 11, 2026 Helm 3 gets no security fixes.
 
 ## Kustomize
 
@@ -151,7 +151,7 @@ Both automate what the playbook's [canary](/docs/delivery/deployment-strategies#
 
 | Choice | Model | Strengths | Failure modes | Licensing and ownership | Cost | Who uses it |
 | --- | --- | --- | --- | --- | --- | --- |
-| **Helm** | Go templates plus values, releases with history | The distribution format for third-party software; hooks, dependencies, rollback | Templates hide what is applied; hooks untracked by the release; CRDs never upgraded; Helm 3 security support ends November 11, 2026 | Apache 2.0; CNCF graduated | Free | Nearly every published add-on, including providers' own |
+| **Helm** | Go templates plus values, releases with history | The distribution format for third-party software; hooks, dependencies, rollback | Templates hide what is applied; hooks untracked by the release; CRDs never upgraded; Helm 3 security support ended November 11, 2026 | Apache 2.0; CNCF graduated | Free | Nearly every published add-on, including providers' own |
 | **Kustomize** | Base and overlays, no templates | Plain YAML, hash-suffixed config, built into kubectl | Verbose for many variants; the embedded kubectl copy can lag | Apache 2.0; Kubernetes SIG project | Free | Teams' own services, often over a rendered chart |
 | **Plain manifests** | Rendered YAML in Git or an OCI artifact | Exactly what is applied is what was reviewed | No parameterization; duplication across environments | n/a | Free | Rendered-manifest pipelines |
 | **Argo CD** | Hub controller with UI, Applications and AppProjects | UI and RBAC, sync waves, ApplicationSet fleets, the managed market (EKS, Akuity) | The hub holds credentials for every cluster; ApplicationSet and project scoping mistakes grant admin | Apache 2.0; CNCF graduated; Applatix and Intuit origin | Free; EKS from $0.03 per hour plus $0.0015 per Application-hour | Large fleets, teams that want a UI |
@@ -253,7 +253,7 @@ Notes on the sketch:
 
 - **Ship add-ons as Helm charts, but handle CRDs separately,** because Helm never upgrades or deletes them.
 - **Treat hooks as unmanaged objects,** with delete policies or TTLs, since a release doesn't track them.
-- **Move every Helm 3 consumer to Helm 4 now;** Helm 3 security fixes end November 11, 2026.
+- **Move every Helm 3 consumer to Helm 4 now;** Helm 3 security fixes ended November 11, 2026.
 - **Publish charts and rendered manifests to OCI by digest, with signatures as referrers,** and verify them where they are applied.
 - **Prefer pull over push,** so CI and central hubs don't hold credentials that can write to every cluster.
 - **Scope every controller,** with AppProjects or impersonated service accounts, and never let a tenant's project reach the controller's namespace.

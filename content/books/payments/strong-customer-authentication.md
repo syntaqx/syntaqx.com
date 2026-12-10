@@ -25,7 +25,7 @@ It applies to customer-initiated online payments in the European Economic Area, 
 
 Two factors from different categories means one stolen thing isn't enough: a phished password without the phone fails, and so does a stolen phone without the PIN. That's why SCA moves fraud economics: stolen card data alone stops being sufficient.
 
-PSD2's successor, PSD3 and the Payment Services Regulation (PSR), keeps SCA as a core duty. As of October 2026 it isn't adopted, let alone in force: politically agreed in November 2025, it is awaiting the Council's position and Parliament's final vote; where its adoption stands is in [Outside the US](/books/payments/payments-rulebook#outside-the-us), and what it changes for SCA is [below](#beyond-psd2).
+PSD2's successor, PSD3 and the Payment Services Regulation (PSR), keeps SCA as a core duty. As of December 2026 it isn't adopted, let alone in force: politically agreed in November 2025, with the Council's position adopted on October 29, 2026, it is awaiting Parliament's second-reading vote, scheduled for December 15, 2026; where its adoption stands is in [Outside the US](/books/payments/payments-rulebook#outside-the-us), and what it changes for SCA is [below](#beyond-psd2).
 
 ## How 3-D Secure Works
 
@@ -149,7 +149,7 @@ Elsewhere, 3-D Secure is optional ([above](#how-3-d-secure-works)), and an issue
 **Reference**
 
 - [EBA: Opinion on the deadline for the migration to SCA (EBA-Op-2019-11)](https://www.eba.europa.eu/sites/default/files/documents/10180/2622242/e8b3ec84-c1c6-4e9a-96ea-3575361dc230/Opinion%20on%20the%20deadline%20for%20the%20migration%20to%20SCA.pdf), the end of supervisory flexibility for e-commerce card payments on 31 December 2020
-- [European Parliament: Legislative Observatory, 2023/0210(COD)](https://oeil.europarl.europa.eu/oeil/en/procedure-file?reference=2023/0210(COD)), the PSR procedure: committee approval of the agreed text on 5 May 2026, awaiting the Council's position
+- [European Parliament: Legislative Observatory, 2023/0210(COD)](https://oeil.europarl.europa.eu/oeil/en/procedure-file?reference=2023/0210(COD)), the PSR procedure: committee approval of the agreed text on 5 May 2026, the Council's position published 5 November 2026, and the second-reading plenary vote forecast for 15 December 2026
 - [Stripe: Strong Customer Authentication guide](https://stripe.com/guides/strong-customer-authentication), the UK exemption thresholds and how recurring and merchant-initiated payments are treated
 - [Stripe: SCA readiness](https://docs.stripe.com/strong-customer-authentication), saving cards for off-session use and the mandate agreement
 - [Stripe: Authenticate with 3D Secure](https://docs.stripe.com/payments/3d-secure/authentication-flow), the `requires_action` flow, frictionless vs challenge, and the limits of the liability shift

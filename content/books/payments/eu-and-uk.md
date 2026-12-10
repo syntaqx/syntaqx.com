@@ -109,7 +109,7 @@ For a platform the first bullet is the one that matters. A provider whose mercha
 
 In the UK, the largest banks were required to build standard APIs under the CMA's Order, implemented through Open Banking Limited, which the CMA declared complete in January 2023; OBL is preparing to hand over to a successor entity. Open Banking Limited reported in September 2026 that UK open banking had passed one billion payments. The Data (Use and Access) Act 2025 gives the Treasury power to require providers to use prescribed interfaces, the legal footing for the next phase. **Variable recurring payments**, open banking's answer to direct debit, are covered in [Wallets & Local Payment Methods](/books/payments/wallets-and-local-methods#bank-push-and-bank-pull).
 
-PSD2's successors, the PSD3 directive and the EU Payment Services Regulation (not the UK regulator that shares its initials), were politically agreed in November 2025 and, as of October 2026, still await formal adoption; they change open banking, fraud liability and licensing. The [Payments Rulebook](/books/payments/payments-rulebook#outside-the-us) owns their status; build against PSD2 as it applies today and plan for the transition on the dates the final texts set.
+PSD2's successors, the PSD3 directive and the EU Payment Services Regulation (not the UK regulator that shares its initials), were politically agreed in November 2025 and, as of December 2026, still await formal adoption (the Council adopted its position in October 2026; Parliament's final vote is [scheduled for December 15, 2026](https://oeil.europarl.europa.eu/oeil/en/procedure-file?reference=2023/0210(COD))); they change open banking, fraud liability and licensing. The [Payments Rulebook](/books/payments/payments-rulebook#outside-the-us) owns their status; build against PSD2 as it applies today and plan for the transition on the dates the final texts set.
 
 ## Who Regulates You
 
@@ -264,3 +264,4 @@ European regulators and schemes expect records they can examine, and the FCA exp
 **In practice**
 
 - [GoCardless: SEPA Direct Debit timings](https://gocardless.com/guides/sepa/timings/), two weeks' notice, submission one interbank day before collection, return windows and B2B refund rights
+- [European Parliament: Legislative Observatory, 2023/0210(COD)](https://oeil.europarl.europa.eu/oeil/en/procedure-file?reference=2023/0210(COD)), the PSR procedure as of December 2026: the Council's position published November 5, 2026 and the second-reading plenary vote forecast for December 15, 2026

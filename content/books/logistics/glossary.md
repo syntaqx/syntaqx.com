@@ -184,7 +184,7 @@ Logistics borrows its words from trucking, railroads, shipping law, customs law,
 - **Payment diversion (freight):** fraud that redirects a carrier's payment by a forged remit-to change, bank change or notice of assignment while the freight itself moves normally ([Freight Fraud & Cargo Theft](/books/logistics/freight-fraud#the-schemes)).
 - **Pickup verification:** the recorded check, at the gate or by app, that the carrier, driver, tractor and trailer arriving for a load match what was sent ahead ([Freight Fraud & Cargo Theft](/books/logistics/freight-fraud#controls)).
 - **Rate confirmation:** the broker's load-level contract with a carrier, setting the rate, accessorials and terms on top of the broker-carrier agreement ([How Freight Brokerage Works](/books/logistics/freight-brokerage#the-rate-confirmation)).
-- **Transaction record (broker):** the record 49 CFR 371.3 requires a broker to keep for three years for each brokered load, open to every party to the transaction; a 2024 proposal would add electronic format and 48-hour delivery ([How Freight Brokerage Works](/books/logistics/freight-brokerage#the-broker-s-record-and-transparency)).
+- **Transaction record (broker):** the record 49 CFR 371.3 requires a broker to keep for three years for each brokered load, open to every party to the transaction; a 2024 proposal would add electronic format and 48-hour delivery, and a December 2026 supplemental proposal five business days instead ([How Freight Brokerage Works](/books/logistics/freight-brokerage#the-broker-s-record-and-transparency)).
 
 ## Carrier Regulation
 

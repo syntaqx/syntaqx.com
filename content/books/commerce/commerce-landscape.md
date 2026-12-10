@@ -54,7 +54,7 @@ Four patterns run through the table:
 Marketplaces are the other half of where online orders are taken:
 
 - **Amazon** runs both models at once: it sells from its own inventory (first party, $269.3 billion of online store sales in 2025) and lets third parties sell beside it ($172.2 billion of third-party seller services revenue, the commissions and fulfillment fees, not the sales themselves). Third-party sellers were 61% of paid units in the fourth quarter of 2025, and advertising, mostly sponsored listings, was another $68.6 billion. The details are in [Selling on Amazon](/books/commerce/selling-on-amazon).
-- **eBay** reported $79.6 billion of GMV and $11.1 billion of revenue for 2025, and on February 18, 2026 agreed to buy Depop from Etsy for about $1.2 billion in cash, expected to close in the second quarter of 2026.
+- **eBay** reported $79.6 billion of GMV and $11.1 billion of revenue for 2025, and on February 15, 2026 agreed to buy Depop from Etsy for about $1.2 billion in cash; it completed the purchase on July 30, 2026, paying $1.4 billion in cash "inclusive of a preliminary purchase price adjustment" ([eBay: Form 10-Q for the third quarter of 2026](https://www.sec.gov/Archives/edgar/data/0001065088/000106508826000212/ebay-20260930.htm)).
 - **Walmart Marketplace, Target Plus, Etsy and TikTok Shop** each take third-party sellers on different terms: Walmart with no monthly fee and referral fees by category, Etsy with listing, transaction and processing fees ([How the Money Splits](/books/commerce/commerce-business#how-the-money-splits)); TikTok Shop inside a video feed ([Social Commerce & Live Shopping](/books/user-generated-platforms/social-commerce-and-live-shopping)).
 - **Marketplace software.** Retailers that want a marketplace of their own buy one (Mirakl is one vendor) or build it; [Running Your Own Marketplace](/books/commerce/running-a-marketplace) covers both, and the User-Generated Platforms volume covers marketplaces of people and services ([Services Marketplaces](/books/user-generated-platforms/services-marketplaces)).
 
@@ -91,7 +91,7 @@ Two consequences shape the whole volume. Data is spread across apps whose export
 
 ## How Big It Is
 
-The US Census Bureau's quarterly report is the standard measure of US retail e-commerce. For the second quarter of 2026, released August 18, 2026, it estimated adjusted e-commerce sales at $340.2 billion, 17.1% of total retail sales, up 3.8% from the first quarter and 12.2% from the second quarter of 2025. The third-quarter figure is due November 19, 2026, and the Bureau's page notes that later revisions supersede the release. Census counts sales by retailers of goods ordered online, whatever the platform, so it measures the market, not any vendor's share.
+The US Census Bureau's quarterly report is the standard measure of US retail e-commerce. For the third quarter of 2026, released November 19, 2026, it estimated adjusted e-commerce sales at $347.3 billion, 17.9% of total retail sales, up 1.6% from the second quarter and 10.4% from the third quarter of 2025, and the Bureau's page notes that later revisions supersede the release. Census counts sales by retailers of goods ordered online, whatever the platform, so it measures the market, not any vendor's share.
 
 The company figures measure something else and don't add up to it: Shopify's $378.4 billion GMV and eBay's $79.6 billion are worldwide and include sales that are not retail in Census terms; Amazon reports revenue, not third-party sales volume. Treat each figure as that company's definition, the same caution [The Delivery Landscape](/books/commerce/delivery-landscape#take-rates-and-unit-economics) applies to delivery GOV.
 
@@ -107,7 +107,7 @@ Dated facts age fast; this is the landscape as of October 2026, from each compan
 | December 12, 2023 | CommerceHub renames itself Rithum, uniting ChannelAdvisor, Dsco and Cadeera | Marketplace listing and drop-ship networks consolidate |
 | October 17, 2024 | Permira completes its take-private of Squarespace | A public site-and-store builder goes private |
 | July 31, 2025 | BigCommerce renames itself Commerce.com | The platform repositions as a multi-brand company (BigCommerce, Feedonomics, Makeswift) |
-| February 18, 2026 | eBay agrees to buy Depop from Etsy for about $1.2 billion | Resale marketplaces consolidate |
+| February 15, 2026 | eBay agrees to buy Depop from Etsy for about $1.2 billion | Resale marketplaces consolidate |
 | 2026 | cyber_Folks reports completing a 100% acquisition of PrestaShop, jointly with Sylius and BitBag | Two open-source PHP platforms sit in one group |
 | May 12, 2026 | Adobe releases Commerce 2.4.9, supported to May 31, 2029 | The self-hosted Magento line keeps a three-year support cadence |
 | May 21, 2026 | Lightspeed reports selling Upserve to Skyview Equity | A POS vendor narrows its restaurant business |
@@ -172,7 +172,7 @@ Design notes:
 
 **Government data**
 
-- [US Census Bureau: Quarterly Retail E-Commerce Sales](https://www.census.gov/retail/ecommerce.html), second quarter 2026 estimate, share of total retail, growth and the next release date
+- [US Census Bureau: Quarterly Retail E-Commerce Sales](https://www.census.gov/retail/ecommerce.html), third quarter 2026 estimate (released November 19, 2026), share of total retail and growth
 
 **Filings**
 
@@ -185,6 +185,8 @@ Design notes:
 - [Block: Fourth quarter 2025 shareholder letter (Exhibit 99.1)](https://www.sec.gov/Archives/edgar/data/1512673/000119312526076557/d108590dex991.htm), Square gross payment volume
 - [Lightspeed: Fiscal 2026 fourth quarter results](https://www.sec.gov/Archives/edgar/data/0001823306/000182330626000024/earningsreleasefy26q4.htm), revenue and the Upserve sale
 - [Adobe: Form 10-K for fiscal 2018](https://www.sec.gov/Archives/edgar/data/796343/000079634319000019/adbe10kfy18.htm), the acquisition of Magento on June 18, 2018
+- [eBay: Form 10-Q for the third quarter of 2026](https://www.sec.gov/Archives/edgar/data/0001065088/000106508826000212/ebay-20260930.htm), the completed Depop acquisition on July 30, 2026 and its $1.4 billion price
+- [Etsy: Form 10-K for 2025](https://www.sec.gov/Archives/edgar/data/1370637/000137063726000019/etsy-20251231.htm), the February 15, 2026 Sale and Purchase Agreement for Depop at $1.2 billion in cash
 
 **Company releases**
 

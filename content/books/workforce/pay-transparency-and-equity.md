@@ -23,7 +23,7 @@ What pay equity and compensation vendors publish, and what ATS and HRIS vendors 
 | **Payscale** | Compensation data and software | "Analyze pay equity with auditable methodology" |
 | **Syndio** | Pay equity software | "the pay equity leader trusted by 350+ global enterprises," with "EU Pay Transparency Directive readiness built in: continuous pay gap reporting across jurisdictions" |
 
-<!-- source-gap: wf-pay-vendors | missing | public product documentation for Trusaic, Carta Total Compensation, Mercer and HCM suites' pay transparency features | closes with: public product or help pages describing range management and pay gap reporting | checked: 2026-11-22 -->
+<!-- source-gap: wf-pay-vendors | missing | public product documentation for Trusaic, Carta Total Compensation, Mercer and HCM suites' pay transparency features | closes with: public product or help pages describing range management and pay gap reporting; trusaic.com 403 on Dec 10, 2026 | checked: 2026-12-10 -->
 
 The industry's split is between systems that hold the ranges (compensation planning and the job architecture in the HRIS), systems that publish them (the ATS and job boards), and systems that analyze outcomes (pay equity tools that read the HRIS's job, pay and demographic data). The data model below follows the same split.
 
@@ -47,13 +47,13 @@ The rules as of November 2026. Rows marked *secondary* rest on Brightmine's char
 | **Washington** | RCW 49.58.110 | 15 or more employees | "The wage scale or salary range" and "a general description of all of the benefits and other compensation" | Range on request for an internal transfer or promotion; no penalty if a posting is corrected "within five business days" of written notice, for postings from July 27, 2025 through July 27, 2027 | January 1, 2023; amended 2025 |
 | **Delaware** | 19 Del. C. 709C (85 Del. Laws, c. 228) | Does not apply to employers with 25 or fewer employees | "the hourly or salary compensation range" and a general description of benefits and other compensation, for jobs located in Delaware and noninternational remote positions offered by a Delaware employer | | September 26, 2027 |
 | **Hawaii** | HRS 378-2.4, *secondary* | 50 or more employees | Hourly rate or salary range; internal promotions excluded | | Yes |
-| **Illinois** | 820 ILCS 112/10, *secondary* | 15 or more employees | Pay scale and benefits | Notify current employees of promotion opportunities | Yes |
+| **Illinois** | 820 ILCS 112/10 | 15 or more employees, counting those outside Illinois | "the posted position's wage or salary, or wage or salary range, and a general description of benefits" | Make "all opportunities for promotion" known to current employees "no later than 14 calendar days after making the posting" | Postings "made or republished after January 1, 2025" |
 | **Maine** | 26 M.R.S. 622-A (PL 2025, c. 771) | 10 or more employees | A statement that "lists the prospective range of pay the employer will offer to a successful applicant," or that pay is solely commission | | In the published code; effective date not stated there |
 | **Rhode Island** | R.I. Gen. Laws 28-6-22 | No size threshold in the section | No posting rule | The wage range to an applicant on request (and "prior to discussing compensation"), to an employee at hire, at a move to a new position and on request | January 1, 2023 |
 | **Virginia** | Va. Code 40.1-28.7:12 (2026 Acts, cc. 996 and 1063) | No size threshold in the section | "the wage, salary, or wage or salary range" in "each public and internal posting for each job, promotion, transfer, or other employment opportunity" | Salary history ban, cause of action and civil penalty | In the published code; effective date not stated there |
 | **New York City** | *secondary* | Four or more employees | Range in any ad for a job, promotion or transfer | | Yes |
 
-<!-- source-gap: wf-pay-primaries | secondary | Hawaii, Illinois and New York City pay transparency rules, Connecticut's 2026 posting amendment, Maine's and Virginia's effective dates, and effective dates for California's 432.3 posting rule, Minnesota and New York State | closes with: each statute or agency page (ilga.gov certificate error, capitol.hawaii.gov and codelibrary.amlegal.com 403 on Nov 22, 2026) | checked: 2026-11-22 -->
+<!-- source-gap: wf-pay-primaries | secondary | Hawaii and New York City pay transparency rules, Connecticut's 2026 posting amendment, Maine's and Virginia's effective dates, and effective dates for California's 432.3 posting rule, Minnesota and New York State | closes with: each statute or agency page (ilga.gov certificate error, capitol.hawaii.gov and codelibrary.amlegal.com 403 on Nov 22, 2026; Illinois closed from the IDOL FAQ on Dec 10, 2026) | checked: 2026-12-10 -->
 
 Cities add their own (Brightmine lists Jersey City at five or more employees, Cleveland at 15 or more and Columbus from January 1, 2027, among others), and the chart counts 27 jurisdictions in all.
 
@@ -95,13 +95,13 @@ The pay band is the technical core of California's report: each employee is coun
 
 ## EEO-1 Component 1
 
-The EEO-1 requires "all private sector employers with 100 or more employees, and federal contractors with 50 or more employees meeting certain criteria, to submit workforce demographic data" by job category, sex and race or ethnicity. As of November 2026:
+The EEO-1 requires "all private sector employers with 100 or more employees, and federal contractors with 50 or more employees meeting certain criteria, to submit workforce demographic data" by job category, sex and race or ethnicity. As of December 10, 2026:
 
 - **The last collection.** "The 2024 EEO-1 Component 1 Data Collection is CLOSED," and the EEOC says updates on a 2025 collection "will be posted to this page as they become available."
 - **The proposal.** "Removal of Reporting Requirements" (91 FR 46332, published July 23, 2026) would rescind the EEO-1 through EEO-6 reports and the related recordkeeping and record preservation requirements in 29 CFR part 1602, which the EEOC calls "inconsistent with equal employment opportunity law and potentially unconstitutional." Comments closed August 24, 2026, after a public hearing noticed July 30.
-- **The status.** No final rule appears in the Federal Register's EEOC listing as of November 22, 2026 (the latest EEOC items are meeting notices and an ADEA waiver collection extension), and the proposal itself says the Commission will include other part 1602 revisions in "the final rule issued at the conclusion of this rulemaking." The reporting requirement remains in the regulations until a final rule removes it.
+- **The status.** No final rule appears in the Federal Register's EEOC listing as of December 10, 2026 (the latest EEOC items are meeting notices, a federal sector EEO rule and an ADEA waiver collection extension), and the proposal itself says the Commission will include other part 1602 revisions in "the final rule issued at the conclusion of this rulemaking." The reporting requirement remains in the regulations until a final rule removes it.
 
-<!-- source-gap: wf-pay-eeo1-final | status | whether the EEOC finalizes the rescission of EEO-1 reporting and part 1602 recordkeeping | closes with: a final rule in the Federal Register or a 2025 collection notice on eeoc.gov | checked: 2026-11-22 -->
+<!-- source-gap: wf-pay-eeo1-final | status | whether the EEOC finalizes the rescission of EEO-1 reporting and part 1602 recordkeeping | closes with: a final rule in the Federal Register or a 2025 collection notice on eeoc.gov (eeoc.gov still said "The 2024 EEO-1 Component 1 Data Collection is CLOSED" with no 2025 collection on Dec 10, 2026) | checked: 2026-12-10 -->
 
 A system should keep the EEO-1's data model even if the federal report goes: California's and Massachusetts' reports use its job categories and demographic categories, pay equity analyses use the same groupings, and an employer's own records of the snapshot it filed for 2024 stay within their retention period. What changes is that the federal filing becomes a `filings` row the calendar stops generating once the rule's effective date passes.
 
@@ -122,7 +122,7 @@ Directive (EU) 2023/970 binds employers through national law, and Member States 
 
 Transposition is uneven. The EUR-Lex national transposition page (updated weekly, with Member States solely responsible for its content) lists notified measures from 17 Member States (Austria, Belgium, Bulgaria, Czechia, Estonia, Finland, Greece, Italy, Latvia, Lithuania, Malta, Poland, Romania, Slovakia, Slovenia, Spain and Sweden) and none from ten (Croatia, Cyprus, Denmark, France, Germany, Hungary, Ireland, Luxembourg, the Netherlands and Portugal), as of November 2026. A notification shows that a state sent a measure, not that it transposed the whole directive. The Commission's monthly infringement packages of July 15, September 25 and November 19, 2026, which sent letters of formal notice for late transposition of other directives, list no case on Directive 2023/970, so I can't state the Commission's position on the delays.
 
-<!-- source-gap: wf-pay-eu-status | secondary | which Member States have fully transposed Directive 2023/970 and the European Commission's position on delays | closes with: the Commission's transposition scoreboard or infringement notices | checked: 2026-11-22 -->
+<!-- source-gap: wf-pay-eu-status | secondary | which Member States have fully transposed Directive 2023/970 and the European Commission's position on delays | closes with: the Commission's transposition scoreboard or infringement notices (the EUR-Lex transposition page returned no content to a fetch on Dec 10, 2026, and no infringement package through November 2026 names the directive) | checked: 2026-12-10 -->
 
 ## Pay Equity Analysis as a System
 
@@ -288,6 +288,7 @@ Pay transparency is enforced by complaint, and pay data by filing. Keep:
 - [Maryland Labor and Employment 3-304.2](https://mgaleg.maryland.gov/mgawebsite/Laws/StatuteText?article=gle&section=3-304.2&enactments=false), wage range and benefits in postings and the wage history ban
 - [Massachusetts General Laws c. 149, s. 105F](https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXXI/Chapter149/Section105F), covered employers of 25 or more and the October 29, 2025 effective date
 - [Massachusetts: Chapter 141 of the Acts of 2024](https://malegislature.gov/Laws/SessionLaws/Acts/2024/Chapter141), sections 105E (data reports by February 1) and 105F (pay ranges, 25 employees, promotions, requests, the cure period and its effective date)
+- [Illinois Department of Labor: Equal Pay Act salary transparency FAQ](https://labor.illinois.gov/faqs/equal-pay-act-salary-transparency-faq.html), the 15-employee threshold counting employees outside Illinois, postings made or republished after January 1, 2025, the meaning of pay scale and benefits, and the 14-day promotion notice
 - [Minnesota Statutes 181.173](https://www.revisor.mn.gov/statutes/cite/181.173), the starting salary range and benefits for employers with 30 or more employees in Minnesota
 - [Nevada Revised Statutes 613.133](https://www.leg.state.nv.us/NRS/NRS-613.html), the range after an interview and the salary history ban
 - [New Jersey P.L.2024, c.91](https://pub.njleg.gov/bills/2024/PL24/91_.HTM), the posting rule for employers with 10 or more employees, promotion announcements and the effective date formula

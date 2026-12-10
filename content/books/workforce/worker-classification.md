@@ -63,13 +63,13 @@ Under the FLSA the question is whether the worker is economically dependent on t
 5. Whether the work is an integral part of the potential employer's business.
 6. Skill and initiative.
 
-The status as of November 10, 2026 has three layers:
+The status as of December 10, 2026 has three layers:
 
 - **Enforcement.** Field Assistance Bulletin 2025-1 (May 1, 2025) says "WHD will no longer apply the 2024 Rule's analysis" in investigations and will enforce under Fact Sheet 13 (July 2008) "as further informed by Opinion Letter FLSA2019-6."
 - **Private litigation.** "Until further action is taken, the 2024 Rule remains in effect for purposes of private litigation."
-- **The proposal.** On February 27, 2026 the Department published a proposed rule (91 FR 9932, RIN 1235-AA46, docket WHD-2026-0001) "proposing to rescind the analysis for determining employee or independent contractor status" in the 2024 rule and replace it with an analysis built on the January 2021 rule, extending it to the FMLA and the Migrant and Seasonal Agricultural Worker Protection Act (29 CFR parts 500, 795 and 825). Comments closed April 28, 2026. A Federal Register search for final rules on independent contractor status from the Wage and Hour Division since January 2024 returns only the 2024 rule, so as of November 10, 2026 no final rule has been published.
+- **The proposal.** On February 27, 2026 the Department published a proposed rule (91 FR 9932, RIN 1235-AA46, docket WHD-2026-0001) "proposing to rescind the analysis for determining employee or independent contractor status" in the 2024 rule and replace it with an analysis built on the January 2021 rule, extending it to the FMLA and the Migrant and Seasonal Agricultural Worker Protection Act (29 CFR parts 500, 795 and 825). Comments closed April 28, 2026. The [final rule](https://www.federalregister.gov/api/v1/documents/2026-23777.json) (91 FR 75646) was published November 23, 2026 and "is effective on January 22, 2027": it "rescinds the analysis for determining employee or independent contractor status under the Fair Labor Standards Act" and "replaces it with an analysis similar to what it published in a final rule promulgated in 2021," with the FMLA and MSPA regulations amended to use the same analysis. Until that date, the 2024 rule remains the regulation in private litigation.
 
-For a system, the federal FLSA test is therefore a dated rule with a context: which analysis applies depends on whether the question is a DOL investigation or a lawsuit, and it will change when a final rule takes effect. Assessments store the rule version they applied.
+For a system, the federal FLSA test is therefore a dated rule with a context: which analysis applies depends on whether the question is a DOL investigation or a lawsuit, and it changes on January 22, 2027 when the final rule takes effect. Assessments store the rule version they applied.
 
 ## ABC Tests
 
@@ -235,7 +235,8 @@ An IRS employment tax examination, a DOL investigation, a state audit or a lawsu
 - [29 CFR 795.110: Economic reality test](https://www.law.cornell.edu/cfr/text/29/795.110), the six factors and the totality-of-the-circumstances analysis
 - [Federal Register: Employee or Independent Contractor Classification Under the FLSA, 89 FR 1638 (January 10, 2024)](https://www.federalregister.gov/api/v1/documents/2024-00067.json), the 2024 final rule effective March 11, 2024
 - [Federal Register: Employee or Independent Contractor Status, 91 FR 9932 (proposed rule, February 27, 2026)](https://www.federalregister.gov/api/v1/documents/2026-03962.json), the proposal to rescind and replace the 2024 analysis, extend it to the FMLA and MSPA, and the April 28, 2026 comment deadline
-- [Federal Register API: Wage and Hour Division final rules on "independent contractor" since 2024](https://www.federalregister.gov/api/v1/documents.json?conditions[term]=%22independent+contractor%22&conditions[agencies][]=wage-and-hour-division&conditions[type][]=RULE&conditions[publication_date][gte]=2024-01-01), only the 2024 rule as of November 10, 2026
+- [Federal Register API: Wage and Hour Division final rules on "independent contractor" since 2024](https://www.federalregister.gov/api/v1/documents.json?conditions[term]=%22independent+contractor%22&conditions[agencies][]=wage-and-hour-division&conditions[type][]=RULE&conditions[publication_date][gte]=2024-01-01), the 2024 rule and the November 23, 2026 final rule, checked December 10, 2026
+- [Federal Register: Employee or Independent Contractor Status, 91 FR 75646 (final rule, November 23, 2026)](https://www.federalregister.gov/api/v1/documents/2026-23777.json), the January 22, 2027 effective date, rescission of the 2024 analysis and replacement with one similar to the 2021 rule, and the FMLA and MSPA amendments
 - [California Labor Code 2775](https://california.public.law/codes/ca_lab_code_section_2775), the ABC test
 - [California Labor Code 2776](https://california.public.law/codes/ca_lab_code_section_2776), the business-to-business exemption's 12 criteria
 - [California Labor Code 2778](https://california.public.law/codes/ca_lab_code_section_2778), the professional services exemption's criteria and listed services

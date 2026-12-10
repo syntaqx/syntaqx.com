@@ -47,7 +47,7 @@ Public data on freight fraud is thin and mostly from one source. Verisk CargoNet
 
 For the full year 2025 Verisk estimated losses of $725 million. Its figures cover reported incidents, are filtered by report date, and are revised as late reports arrive, so a quarter's numbers change after publication.
 
-What no public source counts: double-brokered loads, carrier identity takeovers, or payments diverted to fraudulent accounts. Brokers, vetting vendors and factors each see their own, and there is no published industry total. <!-- source-gap: logistics-freight-fraud-double-brokering-volume | missing | no public count or loss estimate for double brokering, carrier identity theft or freight payment diversion | closes with: a published FMCSA, TIA or vendor dataset with method and period | checked: 2026-11-22 -->
+What no public source counts: double-brokered loads, carrier identity takeovers, or payments diverted to fraudulent accounts. Brokers, vetting vendors and factors each see their own, and there is no published industry total. <!-- source-gap: logistics-freight-fraud-double-brokering-volume | missing | no public count or loss estimate for double brokering, carrier identity theft or freight payment diversion | closes with: a published FMCSA, TIA or vendor dataset with method and period | checked: 2026-12-10 -->
 
 ## The Schemes
 
