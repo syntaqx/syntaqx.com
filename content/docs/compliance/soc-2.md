@@ -42,6 +42,8 @@ Two terms shape scope:
 - **Subservice organizations,** like your cloud provider, processor and identity provider, run controls you rely on. Most reports *carve them out*: you state the dependency and review their SOC reports, which becomes one of your controls.
 - **Complementary user entity controls** are what customers must do for the system to be secure, like managing their users and protecting their API keys. Listing them limits your responsibility to what you control.
 
+Reading a vendor's report as the customer is covered in [Vendor Security Reviews](/docs/security/vendor-security).
+
 ## Engineering Is the Evidence
 
 A well-run team already produces most of the evidence. The work is making it automatic and keeping it.

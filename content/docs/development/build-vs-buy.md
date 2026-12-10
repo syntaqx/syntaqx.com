@@ -59,7 +59,7 @@ For a vendor that will hold customer or sensitive data, the review asks for docu
 - **A security questionnaire** where the report doesn't answer a question. Standard ones save both sides time: the Cloud Security Alliance's CAIQ is "a set of Yes/No questions a cloud consumer and cloud auditor may wish to ask", mapped to its Cloud Controls Matrix.
 - **The specifics that bite:** SSO and SCIM for your staff's access ([SSO & Federation](/docs/security/sso-and-federation)), data residency, encryption and key management, breach notification timelines, and how support staff access your data ([Support Access](/docs/security/support-access)).
 
-A vendor that won't share a SOC 2 report under NDA, or can't name its subprocessors, has answered the question.
+A vendor that won't share a SOC 2 report under NDA, or can't name its subprocessors, has answered the question. Reading the report, contract terms and OAuth grants in depth are in [Vendor Security Reviews](/docs/security/vendor-security).
 
 ## Plan the Exit Before Signing
 

@@ -74,7 +74,8 @@ An agent with your credentials can do anything you can, at machine speed, steere
 - **No production secrets** in the agent's environment. Development credentials, scoped tokens, sandboxes.
 - **Confirm outward actions:** pushes to shared branches, deploys, messages, anything that spends money or deletes data. Read-only work can run freely. An agent at your terminal confirms with you; an agent running unattended in a pipeline has no one to ask, so its confirmation is the policy and the required checks, enforced by what its token can't do. See [Autonomous Engineering](/docs/development/autonomous-engineering#agents-that-ask-for-a-person).
 - **Never paste secrets into prompts.** Prompts are logged, cached and sometimes used for training. Rotate anything that slips.
-- **Treat what the agent reads as untrusted.** Web pages, issues and files can contain instructions aimed at the agent. See [AI Security](/docs/security/ai-security).
+- **Treat what the agent reads as untrusted.** Web pages, issues and files can contain instructions aimed at the agent. See [AI Security](/docs/security/ai-security#coding-agents-on-developer-machines).
+- **Run it on a hardened machine.** Agents with shell access inherit the laptop's risks; see [Devices & Endpoints](/docs/security/devices).
 
 ## Parallel Agents, One Integrator
 

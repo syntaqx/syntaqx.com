@@ -18,7 +18,7 @@ This chapter is how people and pipelines reach infrastructure: cloud consoles an
 Every internal system authenticates against one workforce identity provider: the cloud consoles, the code host, CI, the observability stack, the admin panels, the feature flag service, the on-call tool, the internal wiki. No local accounts, no shared logins, no "the ops password" in a vault that six people use.
 
 - **One place to disable a person.** A leaver loses everything when the identity provider account is disabled. Each local account is a door left open for as long as it takes someone to remember it.
-- **Phishing-resistant MFA, everywhere.** Passkeys and hardware security keys, not SMS or one-time codes. The US federal zero trust strategy requires agencies to stop supporting methods "that fail to resist phishing, including protocols that register phone numbers for SMS or voice calls, supply one-time codes, or receive push notifications" for staff access ([OMB M-22-09](https://www.whitehouse.gov/wp-content/uploads/2022/01/M-22-09.pdf)), and AWS recommends "phishing-resistant MFA such as passkeys and security keys wherever possible" ([AWS: IAM security best practices](https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html)). Staff are the most valuable phishing targets you have; their second factor should be the strongest you can buy.
+- **Phishing-resistant MFA, everywhere.** Passkeys and hardware security keys, not SMS or one-time codes. The US federal zero trust strategy requires agencies to stop supporting methods "that fail to resist phishing, including protocols that register phone numbers for SMS or voice calls, supply one-time codes, or receive push notifications" for staff access ([OMB M-22-09](https://www.whitehouse.gov/wp-content/uploads/2022/01/M-22-09.pdf)), and AWS recommends "phishing-resistant MFA such as passkeys and security keys wherever possible" ([AWS: IAM security best practices](https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html)). Staff are the most valuable phishing targets you have; their second factor should be the strongest you can buy. Which factor for which role is in [Devices & Endpoints](/docs/security/devices#phishing-resistant-mfa), and the help-desk reset that undoes it in [Social Engineering](/docs/security/social-engineering).
 - **SSO tax is a security cost.** Many SaaS tools put SAML or OIDC behind an enterprise tier. Budget for it; a tool that holds production access and can't do SSO is a tool you can't offboard from reliably.
 - **Groups, not people,** in every grant. Access is assigned to a group the identity provider manages (`eng-payments`, `oncall-primary`), and people join and leave groups. A grant to an individual is an exception with an expiry date.
 
@@ -32,7 +32,7 @@ In practice:
 - **Log into applications, not networks.** M-22-09 puts it plainly: "Users should log into applications, rather than networks," and "every application should be treated as internet-accessible from a security perspective."
 - **An identity-aware proxy in front of internal web tools.** Google's Identity-Aware Proxy, Cloudflare Access, Tailscale, Pomerium and similar tools put SSO and policy in front of an app "without requiring a VPN" ([Google Cloud: IAP overview](https://docs.cloud.google.com/iap/docs/concepts-overview)). The internal tool itself still checks authorization; the proxy is a second gate, not the only one.
 
-My default is no VPN for staff access at all. Private networks still matter for workloads (a database with no public address, services talking inside a VPC); they stop being the thing that decides whether a *person* gets in. Where a network path is unavoidable (a legacy system, a vendor's appliance), an identity-aware tunnel that authenticates per connection beats a flat VPN.
+My default is no VPN for staff access at all. Private networks still matter for workloads (a database with no public address, services talking inside a VPC); they stop being the thing that decides whether a *person* gets in. Where a network path is unavoidable (a legacy system, a vendor's appliance), an identity-aware tunnel that authenticates per connection beats a flat VPN. Network segmentation and egress control are in [Zero Trust & Segmentation](/docs/security/zero-trust).
 
 ## The Device Is Part of the Identity
 
@@ -42,6 +42,8 @@ A valid password and MFA from an infected laptop is still an attacker. SP 800-20
 - **Personal devices get the low-risk tier:** email and chat, perhaps, but not the cloud console, not production, not customer data.
 - **Shorter sessions for higher risk.** A stolen session cookie is only as good as its lifetime. Production-grade sessions last hours, not weeks, and step up (re-authenticate with a security key) for sensitive actions. After its incident, CircleCI's own list included "reducing session trust, adding authentication factors, and performing more regular access rotations."
 
+Managing the devices themselves is covered in [Devices & Endpoints](/docs/security/devices).
+
 ## Cloud IAM: Roles, Not Users
 
 In the cloud, humans never get long-lived credentials of their own. AWS's first two best practices say it: "Require human users to use federation with an identity provider to access AWS using temporary credentials" and "Require workloads to use temporary credentials with IAM roles to access AWS" ([AWS: IAM security best practices](https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html)). Google and Azure say the same in their own terms.
@@ -49,7 +51,7 @@ In the cloud, humans never get long-lived credentials of their own. AWS's first 
 - **SSO into roles.** People sign in through the identity provider and assume a role for a session. On AWS that's IAM Identity Center with permission sets, whose session duration defaults to 1 hour and can be set up to 12, with AWS's advice not to set it "longer than is needed to perform the role" ([AWS: Set session duration](https://docs.aws.amazon.com/singlesignon/latest/userguide/howtosessionduration.html)). The CLI gets the same short-lived credentials through `aws configure sso`; nobody runs `aws configure` with an access key.
 - **Roles by job, not by person.** `read-only`, `developer`, `deployer`, `admin`, per environment, assigned to groups. Production gets a read-only role by default; anything that writes goes through the pipeline or a just-in-time grant.
 - **Least privilege, measured.** Start from managed policies if you must, then narrow them from what's actually used: AWS's IAM Access Analyzer generates policies from CloudTrail activity, and its last-accessed data shows permissions nobody has touched. A role that hasn't used a permission in 90 days doesn't need it.
-- **Separate accounts or projects per environment,** with organization-level guardrails (AWS service control policies, Google organization policies, Azure Policy) that no one inside the account can override: no disabling the audit log, no leaving the allowed regions, no public storage buckets.
+- **Separate accounts or projects per environment,** with organization-level guardrails (AWS service control policies, Google organization policies, Azure Policy) that no one inside the account can override: no disabling the audit log, no leaving the allowed regions, no public storage buckets. The account layout and the guardrails themselves are in [Cloud Account Hardening](/docs/security/cloud-hardening).
 - **The root account is sealed.** Hardware MFA, no access keys, credentials split and stored offline, an alert on every sign-in.
 
 ## No Long-Lived Keys, Anywhere
@@ -128,7 +130,7 @@ Access to the infrastructure and access to the data on it are different permissi
 
 Production secrets live in a secrets manager and are injected at runtime ([Environments & Configuration](/docs/operations/environments#secrets)). The corollary for people: no production credential is ever copied to a laptop. No `.env.production`, no database password in a shell history, no service account key in `~/Downloads`. When an engineer needs to act as a service, they use their own short-lived role with the permissions to do the task, so the action is attributed to them. Development credentials for local work are scoped to development resources and can't reach production even if they leak.
 
-Back it with scanning: secret scanning with push protection on every repository, and endpoint checks for credential files where your device management can run them.
+Back it with scanning: secret scanning with push protection on every repository, and endpoint checks for credential files where your device management can run them. The full lifecycle, scanning and what to do when one leaks are in [Secrets Management](/docs/security/secrets-management).
 
 ## Joiners, Movers and Leavers
 
@@ -143,7 +145,7 @@ Access is a lifecycle, and most of the risk is at the transitions.
 
 Every grant, session and privileged action is recorded where the people being recorded can't edit it: cloud audit logs (CloudTrail, Cloud Audit Logs, Azure Activity Log) shipped to a separate account, session transcripts, access-request history, identity provider sign-ins. [Audit Trails](/docs/building-blocks/audit-trails#make-it-tamper-evident) covers making the store tamper-evident.
 
-Then alert on what matters: root or break-glass sign-ins, access key creation, IAM policy changes, disabling of audit logging, sign-ins from unmanaged devices or new countries, a just-in-time grant used for something outside its stated scope. And sample: each month, read a handful of production sessions against their tickets. Logs nobody reads deter nobody.
+Then alert on what matters: root or break-glass sign-ins, access key creation, IAM policy changes, disabling of audit logging, sign-ins from unmanaged devices or new countries, a just-in-time grant used for something outside its stated scope. And sample: each month, read a handful of production sessions against their tickets. Logs nobody reads deter nobody. What else to log, and which signals deserve a page, are in [Security Logging & Detection](/docs/security/detection).
 
 ## Checklist
 

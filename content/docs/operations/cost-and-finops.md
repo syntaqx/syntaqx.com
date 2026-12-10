@@ -24,7 +24,7 @@ Cost problems are usually sudden: a deploy that turns on debug logging, a retry 
 
 - **Alert on anomalies daily.** Provider anomaly detection (for example [AWS Cost Anomaly Detection](https://aws.amazon.com/aws-cost-management/aws-cost-anomaly-detection/)) learns normal spend and flags departures.
 - **Budgets per team or service,** alerting well before the limit, routed to the owning team, not a finance inbox.
-- **Treat a large spike like an [incident](/docs/operations/incident-response):** an owner, a cause, a follow-up. A runaway loop that costs $5,000 overnight is an outage of a different kind.
+- **Treat a large spike like an [incident](/docs/operations/incident-response):** an owner, a cause, a follow-up. A runaway loop that costs $5,000 overnight is an outage of a different kind. So is a spike from stolen credentials mining cryptocurrency or calling AI models; check the regions and principals before assuming a bug ([Cloud Account Hardening](/docs/security/cloud-hardening)).
 
 ## The Levers That Actually Matter
 

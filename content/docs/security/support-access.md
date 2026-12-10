@@ -11,6 +11,8 @@ Every product grows a back door, and it's usually the support tool. A player say
 
 The big cloud providers show where the bar is. Google's Access Transparency logs record the resource, the action, the time and the reason whenever Google personnel access customer data, and "all access to Customer Data requires a valid justification"; Access Approval lets the customer authorize the request first ([Google Cloud: Access Transparency](https://docs.cloud.google.com/assured-workloads/access-transparency/docs/overview)). Microsoft's Customer Lockbox sends the customer's approvers an access request that expires after four days if nobody acts, and an approval grants access only for the duration stated in the request ([Customer Lockbox](https://learn.microsoft.com/en-us/azure/security/fundamentals/customer-lockbox-overview)). You don't need their machinery, but every product can have their properties: a reason, a time limit, a record and a customer who can find out.
 
+The people side, help desk resets and callers pretending to be staff, is in [Social Engineering](/docs/security/social-engineering).
+
 ## Delegation, Not Impersonation
 
 "Log in as this customer" comes in two designs, and RFC 8693 names them. With **impersonation**, A is given all of B's rights and "is indistinguishable from B in that context". With **delegation**, "principal A still has its own identity separate from B" and acts as B's agent ([RFC 8693: OAuth 2.0 Token Exchange](https://www.rfc-editor.org/rfc/rfc8693)). Build delegation. Impersonation turns every action support takes into an action the customer took, which is wrong in the audit trail, wrong in the customer's activity feed, and wrong in front of a judge.

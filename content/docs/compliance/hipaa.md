@@ -54,7 +54,7 @@ Its specifications are **required** or **addressable**, and addressable doesn't 
 
 "Discovery" is the first day the breach is known **or would have been known with reasonable diligence**. An unmonitored audit log doesn't stop the clock; it starts it on the day you would have noticed.
 
-The important word is *unsecured*. PHI encrypted in line with HHS guidance isn't, and losing it isn't a reportable breach. Encryption is the difference between a lost laptop being an incident and being a press release.
+The important word is *unsecured*. PHI encrypted in line with HHS guidance isn't, and losing it isn't a reportable breach. Encryption is the difference between a lost laptop being an incident and being a press release. The runbook around these clocks, and the other regimes that may run alongside them, is [Security Incidents & Breaches](/docs/security/breach-response).
 
 ## What It Means for a System
 

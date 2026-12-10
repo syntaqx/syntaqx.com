@@ -62,6 +62,8 @@ Each cost pushes you toward a practice you want anyway, which is the strongest a
 - **Health checks:** liveness to restart a stuck process, readiness to keep traffic away until it can serve, startup for slow boots. [Kubernetes Operations](/docs/operations/kubernetes) covers getting them right.
 - **Disposable processes:** fast startup, graceful shutdown on `SIGTERM`, no local state worth keeping. See [The Twelve-Factor App: Disposability](https://12factor.net/disposability).
 
+Pod-level hardening, admission policy and runtime detection are in [Host & Container Hardening](/docs/security/host-and-container-hardening).
+
 ## Trusting What You Run
 
 - **Scan images in CI** for known vulnerabilities, with a tool like [Trivy](https://trivy.dev/), and fail on fixable criticals. See [Vulnerability Management](/docs/security/vulnerability-management).
