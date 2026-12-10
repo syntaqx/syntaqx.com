@@ -66,6 +66,8 @@ Silence reads as "they don't know" or "they don't care", and both cost more trus
 
 Escalation costs another team some time; not escalating costs customers the outage. Page the owners when the cause looks like their system, rather than debugging it for them. Escalate when there's no progress after a set time (30 minutes for a SEV1), when the blast radius grows or touches security, data or money, and when a decision is above the responders' authority, like taking a feature offline.
 
+A security incident runs on this structure with steps of its own: evidence to preserve, an attacker who may be watching, counsel, and notification clocks. Those are in [Security Incidents & Breaches](/docs/security/breach-response).
+
 ## Closing
 
 An incident ends when impact ends, not when the fix is perfect. The IC posts a final update, lists mitigations still in place (a disabled feature, a blocked client) with owners so they don't become permanent by accident, and names a postmortem owner.

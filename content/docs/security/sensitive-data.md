@@ -57,6 +57,8 @@ Logs are copied, shipped to vendors, kept for months and searched by many people
 - **Prefer restricted keys** with only the permissions a caller needs: a key that can only create payments can't issue refunds to an attacker.
 - **Rotation without downtime:** a rolled API key stays valid for up to **7 days** because it may be deployed across many services and teams, and a rolled webhook secret for **24 hours** because it lives in one endpoint. Key design and rotation are covered in [API Authentication](/docs/api-design/authentication).
 
+Your own secrets (database passwords, provider keys) and what to do when one leaks are in [Secrets Management](/docs/security/secrets-management).
+
 ## Access
 
 - **Production access is [just-in-time](/docs/security/infrastructure-access#just-in-time-access-and-break-glass),** approved and time-boxed. Standing access means every engineer's laptop is a path to customer data.

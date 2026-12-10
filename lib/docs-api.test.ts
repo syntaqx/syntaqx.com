@@ -35,7 +35,7 @@ describe("GET /docs", () => {
   });
 
   it("filters by section and tag (comma means any of) and free text", async () => {
-    const money = (await (await list("?section=money,security")).json()) as Summary[];
+    const money = (await (await list("?section=money,security&limit=100")).json()) as Summary[];
     expect(money.length).toBeGreaterThan(0);
     expect(new Set(money.map((d) => d.section))).toEqual(new Set(["money", "security"]));
 

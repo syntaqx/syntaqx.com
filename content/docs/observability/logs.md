@@ -121,8 +121,8 @@ My tiers:
 
 | Tier | Holds | Retention |
 | ---- | ----- | --------- |
-| Hot, searchable | Everything at `INFO` and above | 14 to 30 days: long enough to investigate any incident and its postmortem |
-| Cheap or archived | Selected streams (security, access logs) | Months, per policy, queried rarely |
+| Hot, searchable | Everything at `INFO` and above | 14 to 30 days: long enough to investigate most operational incidents and write the postmortem |
+| Cheap or archived | Selected streams (security, access logs) | Months, per policy; security streams stay searchable longer and are archived beyond that, per [Security Logging & Detection](/docs/security/detection) |
 | Audit store | Audit events, separately | As long as the obligation requires ([Audit Trails](/docs/building-blocks/audit-trails)) |
 
 Retention is also a privacy obligation: personal data in logs lives exactly as long as the logs do, so the retention period is part of the privacy notice, not just the bill ([Data Retention & Deletion](/docs/building-blocks/data-retention)). The vendor side of log pricing is in the Hosting & Cloud book's [Observability Platforms](/books/hosting-and-cloud/observability-platforms).

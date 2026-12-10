@@ -101,7 +101,7 @@ The thing to model is what you'll need in a year, not today. A free tier that co
 - **How much the sign-in experience matters.** Hosted pages are themeable, not yours. If sign-in is part of the product, a library or components you control fit better.
 - **Tenancy.** For [multi-tenant](/docs/architecture/multi-tenancy) products, check how the option models a customer: organizations, realms, tenants. Retrofitting tenancy onto a flat user store is a migration.
 
-My defaults: a framework's own authentication, or Better Auth in TypeScript, for a product that's starting out and keeps users in its own database; WorkOS or Auth0 when enterprise SSO is on the roadmap and nobody wants to run identity; Keycloak or Zitadel when users must stay in our infrastructure and there's a team to own it.
+My defaults: a framework's own authentication, or Better Auth in TypeScript, for a product that's starting out and keeps users in its own database; WorkOS or Auth0 when enterprise SSO is on the roadmap and nobody wants to run identity; Keycloak or Zitadel when users must stay in your own infrastructure and there's a team to own it.
 
 ## Plan the Exit
 
@@ -114,7 +114,7 @@ Every identity choice is a migration later, and the expensive part is passwords,
 
 ## What You Still Own
 
-Whatever you pick, the list in [Authentication & Sessions](/docs/security/authentication) still applies: your application's own session, what counts as a sensitive action, recovery policy, audit events, and what happens when the provider is down. Buying moves the work; it doesn't remove it.
+Whatever you pick, the list in [Authentication & Sessions](/docs/security/authentication) still applies: your application's own session, what counts as a sensitive action, recovery policy, audit events, and what happens when the provider is down. Buying moves the work; it doesn't remove it. A hosted provider that holds your users is also a top-tier vendor, reviewed as one ([Vendor Security Reviews](/docs/security/vendor-security)).
 
 ## References
 

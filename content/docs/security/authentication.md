@@ -57,7 +57,7 @@ An account is only as strong as its weakest way in, and that's usually "forgot p
 - **No knowledge questions,** for the same reasons as hints.
 - **Email links that are single-use, short-lived and bound to the request,** sent only to an address the user has [verified](/docs/fundamentals/phones-and-emails#verifying-ownership), and that sign the user in to a limited state where the next step is setting a new credential, not browsing the account.
 - **Notify every existing channel** when a password, email, phone or factor changes, with a way to say "this wasn't me."
-- **Slow down risky recovery.** When recovery removes the last strong factor, hold the change for a waiting period with notifications, so the real owner can stop it. Support staff who can reset accounts are a recovery path too, and social engineers know it: give them the same verification steps, and log every reset.
+- **Slow down risky recovery.** When recovery removes the last strong factor, hold the change for a waiting period with notifications, so the real owner can stop it. Support staff who can reset accounts are a recovery path too, and social engineers know it: give them the same verification steps, and log every reset ([Social Engineering](/docs/security/social-engineering) covers why help-desk resets are where attackers aim).
 
 ## Sessions: The Default
 
@@ -104,7 +104,7 @@ Most password attacks aren't guesses; they're username and password pairs leaked
 
 - **Throttle per account and per source.** Count failures against the account, not just the IP, or an attacker spreads attempts across thousands of addresses; and limit by IP, network and device to slow broad sweeps ([Rate Limiting](/docs/requests/rate-limiting)). Hard lockouts let anyone lock a victim out, so prefer escalating delays and step-up challenges, and keep password reset available.
 - **Breached-password checks** at sign-in as well as at creation, forcing a reset when a match turns up.
-- **MFA,** which [OWASP](https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html) calls by far the best defense against password attacks. Bot detection and CAPTCHAs add friction for attackers, as defense in depth, not prevention.
+- **MFA,** which [OWASP](https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html) calls by far the best defense against password attacks. Bot detection and CAPTCHAs add friction for attackers, as defense in depth, not prevention; the edge side of that is in [Edge Protection & WAF](/docs/security/edge-protection).
 - **Don't confirm which accounts exist.** One message for every failure ("Invalid email or password"), one for every reset request ("If that address has an account, we've sent a link"), the same status codes, and the same timing: hash the submitted password even when the user doesn't exist, so a fast response doesn't give it away.
 
 ## Step-Up for Sensitive Actions

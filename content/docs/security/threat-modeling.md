@@ -105,7 +105,7 @@ A threat model that ends as a document has failed. It ends as work:
 
 ## Keep It Alive
 
-Revisit the model when the design changes, after a security incident (see [Incident Response](/docs/operations/incident-response)), and whenever an [AI system](/docs/security/ai-security) gains a new tool or data source. A stale model is worse than none, because people trust it: the risk was handled for a design that no longer exists.
+Revisit the model when the design changes, after a [security incident](/docs/security/breach-response), and whenever an [AI system](/docs/security/ai-security) gains a new tool or data source. A stale model is worse than none, because people trust it: the risk was handled for a design that no longer exists.
 
 ## References
 

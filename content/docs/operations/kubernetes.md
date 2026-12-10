@@ -78,7 +78,7 @@ RBAC follows [least privilege](/docs/security/authorization):
 - **Humans read; pipelines write.** Engineers get read access to their namespaces in production, and changes flow through Git and CI (below). Write access for humans is break-glass, time-limited and audited.
 - **No `cluster-admin` for applications**, and no wildcards in roles. Service accounts get the specific verbs on the specific resources they need, usually none.
 - **Disable service account token automounting** for pods that don't call the Kubernetes API, which is most of them. A token mounted into a compromised pod is a foothold into the cluster.
-- **Apply the restricted Pod Security Standard** to application namespaces: non-root, no privilege escalation, no host namespaces, dropped capabilities. The built-in Pod Security Admission enforces it per namespace.
+- **Apply the restricted Pod Security Standard** to application namespaces: non-root, no privilege escalation, no host namespaces, dropped capabilities. The built-in Pod Security Admission enforces it per namespace; the rollout and the pod spec it implies are in [Host & Container Hardening](/docs/security/host-and-container-hardening).
 
 ## Network Policies
 
@@ -86,7 +86,7 @@ By default, every pod can talk to every other pod in the cluster, in every names
 
 NetworkPolicies fix that, with two caveats: they only take effect if your network plugin implements them (most do, but check, because a policy without an implementing plugin silently does nothing), and they're allow-lists, so the first policy selecting a pod is what isolates it.
 
-The approach: a **default-deny** policy in every namespace for ingress (and egress, if you can manage it), then explicit allows for each real path. Remember DNS when you deny egress, or nothing resolves. Test policies the way you test firewall rules: try the connection that should fail and confirm it does.
+The approach: a **default-deny** policy in every namespace for ingress (and egress, if you can manage it), then explicit allows for each real path. Remember DNS when you deny egress, or nothing resolves. Test policies the way you test firewall rules: try the connection that should fail and confirm it does. Where this fits in the wider network design, egress allowlists included, is [Zero Trust & Segmentation](/docs/security/zero-trust).
 
 ## Secrets
 
@@ -95,7 +95,7 @@ A Kubernetes Secret is base64-encoded, which is an encoding, not encryption. By 
 - **Enable encryption at rest** for Secrets in etcd. Managed providers support this with a KMS key; turn it on.
 - **Don't commit Secret manifests to Git**, even in a private repo. Keep the values in a real secret manager (Vault, AWS Secrets Manager, GCP Secret Manager) and sync them in with the External Secrets Operator or the Secrets Store CSI driver. The manifest in Git references the secret; it never contains it.
 - **Restrict who can read Secrets** with RBAC, and remember that "create pods" implies "read secrets" in that namespace.
-- **Rotate** per [Environments & Configuration](/docs/operations/environments); an external store makes rotation one change instead of a redeploy of every manifest.
+- **Rotate** per [Environments & Configuration](/docs/operations/environments) and [Secrets Management](/docs/security/secrets-management); an external store makes rotation one change instead of a redeploy of every manifest.
 
 ## Image Policy
 

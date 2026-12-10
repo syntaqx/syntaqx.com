@@ -32,7 +32,7 @@ The common mistake is reaching for consent for everything. It's the most fragile
 - **A controller** decides why and how personal data is processed: a business, for its customer and employee data.
 - **A processor** processes it on a controller's behalf and instructions. An API platform storing its customers' end users' data is a processor for that data, and a controller for its own customers' account data.
 
-A controller may only use processors under a contract with the terms Article 28 requires: process only on documented instructions, keep it confidential and secure, use subprocessors only with authorization and on the same terms, help with requests and breaches, and delete or return data at the end. That's the **data processing agreement (DPA)**. Expect every business customer to ask you to sign theirs or offer yours, review the DPA of every [vendor](/docs/development/build-vs-buy) you add, and keep a published list of your **subprocessors**, updated before you add one.
+A controller may only use processors under a contract with the terms Article 28 requires: process only on documented instructions, keep it confidential and secure, use subprocessors only with authorization and on the same terms, help with requests and breaches, and delete or return data at the end. That's the **data processing agreement (DPA)**. Expect every business customer to ask you to sign theirs or offer yours, review the DPA of every [vendor](/docs/development/build-vs-buy) you add (as part of a [vendor security review](/docs/security/vendor-security)), and keep a published list of your **subprocessors**, updated before you add one.
 
 ## Data Subject Rights
 
@@ -66,7 +66,7 @@ The engineering lever is **data residency**: data that doesn't need to leave the
 
 A controller must notify its supervisory authority **without undue delay and, where feasible, within 72 hours** of becoming aware of a breach, unless it's unlikely to put people at risk. If the risk is high, the people must be told too, unless the data was unintelligible to the attacker, for example encrypted. A processor notifies its controller without undue delay.
 
-72 hours is short. It's achievable only if detection, triage and the notification decision are already part of [Incident Response](/docs/operations/incident-response), and if logs say *whose* data was affected. "We can't tell which users were exposed" means notifying all of them.
+72 hours is short. It's achievable only if detection, triage and the notification decision are already part of [Incident Response](/docs/operations/incident-response), and if logs say *whose* data was affected. "We can't tell which users were exposed" means notifying all of them. The rest of the breach runbook, and the other regimes' clocks, are in [Security Incidents & Breaches](/docs/security/breach-response).
 
 A **data protection officer** is mandatory for public authorities and for organizations whose core activities are large-scale monitoring of people or large-scale processing of special categories (health, biometrics) or criminal records. Where required, the DPO is independent, reports to the highest level of management, and is involved from the start. Health data carries further EU rules on top, the European Health Data Space among them ([The EU](/books/health-tech/eu-health-data)).
 

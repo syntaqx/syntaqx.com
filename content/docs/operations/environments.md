@@ -95,7 +95,7 @@ Config changes are deploys: reviewed, recorded, reversible. "I just tweaked a va
 
 ## Secrets
 
-A leaked secret is an incident even if nothing has happened yet, because you have to assume someone has it.
+A leaked secret is an incident even if nothing has happened yet, because you have to assume someone has it. These are the baseline rules for application config; the store, rotation, scanning and the leak runbook are in [Secrets Management](/docs/security/secrets-management).
 
 - **Never in the repository:** not in code, `.env` files, CI YAML or history. Push protection and [secret scanning](https://docs.github.com/en/code-security/secret-scanning/introduction/about-secret-scanning) run on every repository.
 - **In a secrets manager** (a KMS-backed store, Vault, or the platform's encrypted variables), injected at runtime, scoped per service and environment, and redacted whenever the config is printed. Prefixes make leaks recognizable ([Sensitive Data](/docs/security/sensitive-data)).
