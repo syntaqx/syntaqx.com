@@ -35,6 +35,7 @@ Frameworks are useful for finding what you've forgotten and for describing your 
 
 - **[NIST Cybersecurity Framework 2.0](https://www.nist.gov/cyberframework)** (February 2024) organizes everything into six functions: Govern, Identify, Protect, Detect, Respond and Recover. Govern is the addition in 2.0, on the grounds that "cybersecurity is a major source of enterprise risk" that leaders weigh alongside finance and reputation ([NIST: CSF 2.0 release](https://www.nist.gov/news-events/news/2024/02/nist-releases-version-20-landmark-cybersecurity-framework)). It's the best structure for a board conversation and says nothing about which control to do first.
 - **[CIS Controls v8.1](https://www.cisecurity.org/controls/v8-1)** is the practical starting list. Its Implementation Groups sort the safeguards by maturity, and IG1 is "essential cyber hygiene," the baseline CIS says every enterprise should start with ([CIS: Implementation Groups](https://www.cisecurity.org/controls/implementation-groups)). v8.1 added a Govern function to match CSF 2.0.
+- **[OWASP SAMM](https://owaspsamm.org/model/)** (version 2) is the maturity model for application security specifically: five business functions and 15 security practices for assessing how the organization builds software. It pairs with the application-level standards in [Web Application Security](/docs/security/web-app-security).
 - **ISO/IEC 27001 and SOC 2** are what customers ask for: an audited management system or an attestation over your controls. [SOC 2](/docs/compliance/soc-2) covers both and how they differ.
 
 My default: **CIS IG1 as the work list, CSF 2.0 as the reporting structure, SOC 2 or ISO 27001 when customers ask.** Write controls that describe what you already do and improve the practice, not the document.
@@ -131,6 +132,7 @@ The references here are the [NIST AI Risk Management Framework](https://www.nist
 - [SEC: Press Release 2023-139](https://www.sec.gov/newsroom/press-releases/2023-139), adoption of the cybersecurity disclosure rules (July 26, 2023)
 - [NIST: Cybersecurity Framework](https://www.nist.gov/cyberframework), CSF 2.0 and its resources
 - [CIS Controls v8.1](https://www.cisecurity.org/controls/v8-1), the safeguards and what v8.1 changed, including the Govern function
+- [OWASP SAMM: The Model](https://owaspsamm.org/model/), the software assurance maturity model, its five business functions and 15 security practices
 
 **Reference**
 

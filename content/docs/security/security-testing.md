@@ -33,7 +33,7 @@ My default: **white box. Give them the code.** A real attacker has months; your 
 
 ### Scoping
 
-A good scope names the targets, the roles to test as, the environment, what's off-limits and the dates, and says what you're worried about: "can tenant A read tenant B's invoices?" focuses a test far better than "test the app." Test against a production-like environment with production configuration; a staging stack with debug flags on produces findings you'll argue about. If you test production, agree rate limits and avoid destructive actions. Cloud providers publish testing policies; check that what's planned is allowed on their platform.
+A good scope names the targets, the roles to test as, the environment, what's off-limits and the dates, and says what you're worried about: "can tenant A read tenant B's invoices?" focuses a test far better than "test the app." Test against a production-like environment with production configuration; a staging stack with debug flags on produces findings you'll argue about. If you test production, agree rate limits and avoid destructive actions. Cloud providers publish testing policies; check that what's planned is allowed on their platform. For a web application or API, the [OWASP ASVS](https://asvs.owasp.org/) (5.0, May 2025) makes a good standard to test against: "verify ASVS L2, with source access" is a scope two vendors can quote the same way, and OWASP itself steers testers toward source-led rather than black-box testing ([Web Application Security](/docs/security/web-app-security)).
 
 ### Choosing a Vendor
 
@@ -173,6 +173,7 @@ Wire these into required checks as described in [CI Pipelines](/docs/delivery/ci
 - [NIST SP 800-84: Guide to Test, Training, and Exercise Programs for IT Plans and Capabilities](https://csrc.nist.gov/pubs/sp/800/84/final), designing, running and evaluating exercises (2006)
 - [CREST](https://www.crest-approved.org/), accreditation of security testing providers
 - [OWASP: Source Code Analysis Tools](https://community.owasp.org/Source_Code_Analysis_Tools), what SAST finds and its limits
+- [OWASP: Application Security Verification Standard](https://asvs.owasp.org/), ASVS 5.0.0, the requirements and levels to scope a test against
 - [ZAP](https://www.zaproxy.org/), an open-source web application scanner
 
 **In practice**
