@@ -253,7 +253,7 @@ Inside MongoDB I keep ObjectId for `_id`. It's generated anywhere, indexes well 
 
 Sometimes the ID is for a person to type or share: a short link, an invite code, a code read over the phone. A 36-character UUID is too long for that. [Nano ID](https://github.com/ai/nanoid) is the common answer: 21 URL-safe characters (`A-Za-z0-9_-`) carrying about 126 random bits, close to v4's 122.
 
-Treat these as a second, public column, not the key. Generate them randomly, put a unique constraint on them, and keep the v7 as the primary key that everything joins on. A shorter code than 21 characters is fine for things like invite codes, but fewer random bits make collisions and guessing more likely, so check for collisions on insert and rate-limit lookups.
+Treat these as a second, public column, not the key. Generate them randomly, put a unique constraint on them, and keep the v7 as the primary key that everything joins on. A shorter code than 21 characters is fine for things like invite codes, but fewer random bits make collisions and guessing more likely, so check for collisions on insert and rate-limit lookups. Running a short-link service around these codes (the domain, redirects, abuse and expiry) is [Short Links](/docs/building-blocks/short-links).
 
 ## Document Numbers
 
