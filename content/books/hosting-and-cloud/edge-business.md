@@ -448,7 +448,7 @@ Notes on the sketch:
 
 **Pricing**
 
-- [Cloudflare: Network and CDN plans](https://www.cloudflare.com/plans/network-cdn.md), plan prices and unmetered DDoS
+- [Cloudflare: Network and CDN plans](https://www.cloudflare.com/plans/), plan prices and unmetered DDoS
 - [AWS: CloudFront pricing](https://aws.amazon.com/cloudfront/pricing/), flat-rate plans, allowances and features
 - [AWS: CloudFront pay-as-you-go pricing](https://aws.amazon.com/cloudfront/pricing/pay-as-you-go/), regional and volume tiers, request prices, the free tier, Origin Shield, free AWS origin fetch and the Security Savings Bundle
 - [AWS: Introducing flat-rate pricing plans with no overages](https://aws.amazon.com/blogs/networking-and-content-delivery/introducing-flat-rate-pricing-plans-with-no-overages), 18 Nov 2025, alerts, reduced performance and attacks not counted

@@ -293,7 +293,7 @@ Notes on the sketch:
 - [15 U.S.C. 8403](https://www.law.cornell.edu/uscode/text/15/8403), ROSCA's disclosure, express informed consent and simple mechanism requirements
 - [15 U.S.C. 8404](https://www.law.cornell.edu/uscode/text/15/8404), violations treated as violations of an FTC rule
 - [Federal Register: Negative Option Rule (89 FR 90476, November 15, 2024)](https://www.govinfo.gov/content/pkg/FR-2024-11-15/html/2024-25534.htm), sections 425.3 to 425.6 and the removal of the save provision
-- [FTC: Amazon.com, Inc. (ROSCA), FTC v. case page](https://search.ftc.gov/legal-library/browse/cases-proceedings/2123050-amazoncom-inc-rosca-ftc-v), case number, court, complaint, amended complaint, the September 25, 2025 order and the September 14, 2026 redress order
+- [FTC: Amazon.com, Inc. (ROSCA), FTC v. case page](https://www.ftc.gov/legal-library/browse/cases-proceedings/2123050-amazoncom-inc-rosca-ftc-v), case number, court, complaint, amended complaint, the September 25, 2025 order and the September 14, 2026 redress order
 - [FTC: Amazon to pay $2.5 billion (September 25, 2025)](https://www.ftc.gov/news-events/news/press-releases/2025/09/ftc-secures-historic-25-billion-settlement-against-amazon), the penalty, redress, decline button, disclosures, cancellation terms and the vote
 - [FTC: Additional payments from the Amazon Prime settlement (September 2026)](https://www.ftc.gov/news-events/news/press-releases/2026/09/ftc-announces-additional-payments-consumers-stemming-ftcs-amazon-prime-settlement), widened eligibility, the $200 cap, payment methods and amounts paid
 - [FTC: Amazon refunds](https://www.ftc.gov/enforcement/refunds/amazon-refunds), the eligibility period and payment process
