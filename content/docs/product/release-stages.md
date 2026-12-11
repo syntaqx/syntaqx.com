@@ -1,6 +1,6 @@
 +++
 title = "Release Stages"
-description = "Internal, alpha, beta and GA as gates: who gets access, what each stage promises, what must be true before the next, and how to retire a feature."
+description = "Internal, alpha, beta and GA as gates: who gets access, what each promises, what must be true before the next, what planned means, and how to retire one."
 category = "Product"
 order = 115
 tags = ["product", "releases", "beta", "launch"]
@@ -19,11 +19,25 @@ A release stage is a promise to the people using it: how stable it is, whether i
 
 Internal use comes first because it's the cheapest feedback there is. GitLab's handbook puts it simply: "The best way to understand how GitLab works is to use it for as much of your job as possible", with dogfooding starting during validation and moving toward using the feature "exclusively" ([Dogfooding for R&D](https://handbook.gitlab.com/handbook/product/product-processes/dogfooding-for-r-d/)).
 
+## Planned Comes Before the Stages
+
+A catalog of products or apps may list things nobody has started building, so people can see what's coming. Mark those **Planned**. A planned entry is never installable or usable, has no flag and no cohort, and promises nothing beyond intent: no date, no scope, no commitment that it ships. It isn't a stage, because a stage is a promise about something people can use. Once work starts, it enters internal, and the stages above take over.
+
 ## Names Vary, Promises Don't
 
 GitHub says private and public preview. AWS treats anything "labeled "beta", "preview", "pre-release", or "experimental"" as a beta service, and states that "Service Level Agreements do not apply to Beta Services" ([AWS Service Terms](https://aws.amazon.com/service-terms/), section 2). Azure runs private, limited and public previews, all "excluded from the service-level agreements (SLAs)", with support plans that don't cover private or limited previews ([Azure support FAQ](https://azure.microsoft.com/en-us/support/faq/)).
 
 Pick one vocabulary, write down what each stage promises, and publish it where customers will find it. The names matter less than everyone meaning the same thing by them, inside the company and out.
+
+My default for an app marketplace or catalog is three labels, because someone browsing it needs to know whether they can use the thing today, not which gate it's between:
+
+| Catalog label | Release stages | What the visitor can do |
+| --- | --- | --- |
+| **Planned** | None yet | See that it's coming |
+| **In development** | Internal, alpha and beta | Use it only if invited or opted in, under that stage's promise |
+| **Available** | General availability | Install it, with the GA promise |
+
+The catalog label comes from the release stage (Planned when there's none yet), never set by hand, so the two can't disagree.
 
 ## Gates Between Stages
 
