@@ -73,10 +73,9 @@ Consistency beats cleverness: every repository in the organization looks the sam
   migrations/
   scripts/             bootstrap and seed scripts the Makefile calls
   docs/
-    adr/
 ```
 
-For Go, the layout follows the official [module layout guide](https://go.dev/doc/modules/layout): commands under `cmd/`, and a server's logic under `internal/`, which the compiler stops other modules from importing, so it can be refactored freely. Resist the urge to invent a `pkg/` or deep nesting the language doesn't ask for. Docs, ADRs and the agent instructions live in the repository, next to the code they describe; see [Documentation](/docs/development/documentation).
+For Go, the layout follows the official [module layout guide](https://go.dev/doc/modules/layout): commands under `cmd/`, and a server's logic under `internal/`, which the compiler stops other modules from importing, so it can be refactored freely. Resist the urge to invent a `pkg/` or deep nesting the language doesn't ask for. Docs and the agent instructions live in the repository, next to the code they describe; see [Documentation](/docs/development/documentation).
 
 ## Trunk-Based Development
 

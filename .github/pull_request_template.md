@@ -6,7 +6,7 @@ See https://www.syntaqx.com/docs/engineering/commits-and-reviews
 
 ## Why
 
-The problem, and a link to the issue, design doc or ADR (`docs/adr/`).
+The problem, and a link to the issue or design doc.
 
 ## What
 
@@ -25,4 +25,4 @@ Migrations, flags, how to roll back.
 - [ ] One concern, small enough to review (aim for under ~400 changed lines)
 - [ ] CI is green before asking for review
 - [ ] UI changes: Accessibility check passed on the preview, and a keyboard pass done (see `ACCESSIBILITY.md`)
-- [ ] Docs updated if this changes behavior; an ADR only if it departs from the playbook
+- [ ] Docs updated if this changes behavior, including why if it departs from the playbook

@@ -133,7 +133,7 @@ Architecture docs are explanation: how the system is shaped and why. They live i
 - **Levels, not one giant picture.** The [C4 model](https://c4model.com/) draws a system at increasing zoom (system context, containers, components, code). Most teams need the first two and should stop there: below that, the code is the diagram, and a hand-drawn component diagram is out of date by the next refactor.
 - **Date anything that will drift.** A diagram of a migration in progress says which state it shows.
 
-Design docs and ADRs sit next to these, and the rules for them (when to write one, what goes in it, why ADRs record departures) are in [Decisions & Design Docs](/docs/development/design-docs). Runbooks live with the service and link from its alerts; their shape is in [On-Call & Runbooks](/docs/operations/on-call#runbooks). Neither is repeated here.
+Design docs sit next to these, and the rules for them (when to write one, what goes in it, and why a formal ADR is rarely needed) are in [Decisions & Design Docs](/docs/development/design-docs). Runbooks live with the service and link from its alerts; their shape is in [On-Call & Runbooks](/docs/operations/on-call#runbooks). Neither is repeated here.
 
 ## Ownership and Freshness
 

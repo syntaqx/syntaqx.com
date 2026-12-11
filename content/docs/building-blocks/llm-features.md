@@ -97,7 +97,7 @@ pub fn parse_triage(c: &Completion, sentences: usize) -> Result<Triage, Invalid>
 
 ## Retrieval
 
-When the answer depends on your data (help articles, a customer's own documents, policy text), the model needs that data in its context. Retrieval-augmented generation finds the relevant pieces and puts them in the prompt.
+When the answer depends on your data (help articles, a customer's own documents, policy text), the model needs that data in its context. Retrieval-augmented generation finds the relevant pieces and puts them in the prompt. Chunking, embedding models, indexes and permission-aware retrieval are in [Retrieval & Embeddings](/docs/building-blocks/retrieval-and-embeddings).
 
 **First check whether you need retrieval at all.** Anthropic's guidance is that for a knowledge base "smaller than 200,000 tokens (about 500 pages of material)," you can include the whole thing in the prompt, and prompt caching (below) makes that affordable. A product's help center often fits. Retrieval adds an index, a pipeline and a new way to be wrong; skip it until the corpus outgrows the context.
 

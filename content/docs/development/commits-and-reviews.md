@@ -74,12 +74,12 @@ Tests added, manual steps, screenshots for UI.
 Migrations, flags, how to roll back.
 ```
 
-Link the [design doc](/docs/development/design-docs) for anything significant, and the ADR if the change departs from the playbook. The PR explains the change; the doc explains the decision.
+Link the [design doc](/docs/development/design-docs) for anything significant, and if the change departs from the playbook, say why in the PR and in the docs the next engineer will read. The PR explains the change; the doc explains the decision.
 
 ## Reviewing
 
 - **First response within one business day.** A PR waiting on review is work that can't ship, and its author has moved on and must page it back in. Most of the delay in review is waiting, not reviewing. One business day is the maximum [Google uses](https://google.github.io/eng-practices/review/reviewer/speed.html), for the first response, not final approval.
-- **Design first,** then correctness, tests and readability. If the approach is wrong, line comments are wasted effort. Style is the linter's job; a human arguing about formatting is a missing lint rule.
+- **Design first,** then correctness, tests and readability. If the approach is wrong, line comments are wasted effort. Style is the linter's job; a human arguing about formatting is a missing lint rule ([Code Style & Conventions](/docs/development/code-style)).
 - **Approve when it improves the codebase,** not when it's how you'd have written it. Holding out for perfection teaches authors to batch changes, which makes reviews worse. Approving with small comments the author will address is fine.
 - **Ask for a split** rather than reviewing a 2,000-line PR badly. A rubber-stamped big PR is worse than no review, because everyone believes it was reviewed.
 

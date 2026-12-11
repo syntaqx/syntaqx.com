@@ -52,7 +52,7 @@ Under [GDPR Article 17](https://gdpr-info.eu/art-17-gdpr/), a person can ask for
 
 - **One erasure pipeline,** not a checklist. A request fans out as an [event](/docs/architecture/events), every service holding personal data handles it and reports back, and the request isn't complete until all of them have. A checklist is followed perfectly once and then drifts.
 - **Know where personal data lives.** Every field has a [classification](/docs/security/sensitive-data), so finding personal data is a query, not an archaeology project.
-- **Erase from derived stores too:** search indexes, caches, [analytics warehouses](/docs/data/data-governance#retention-and-deletion-through-the-warehouse), [compacted topics](/docs/data/streaming#the-log) (a tombstone for the key), third-party processors. That's where erasure usually fails, because nobody thinks of a search index as a copy.
+- **Erase from derived stores too:** search indexes, caches, [analytics warehouses](/docs/data/data-governance#retention-and-deletion-through-the-warehouse), [compacted topics](/docs/data/streaming#the-log) (a tombstone for the key), third-party processors. That's where erasure usually fails, because nobody thinks of a search index as a copy. Embeddings count too: text can be recovered from them ([Retrieval & Embeddings](/docs/building-blocks/retrieval-and-embeddings)).
 - **Keep proof.** Record that the request was received and completed, without keeping the data that was erased.
 
 ## Erasure vs Append-Only Records

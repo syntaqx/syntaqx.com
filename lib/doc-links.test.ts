@@ -64,7 +64,7 @@ describe("renderReport()", () => {
       url: "https://b.example/blocked",
       status: "uncertain" as const,
       detail: "403",
-      citedBy: ["docs/adr/0001.md"],
+      citedBy: ["content/books/y.md"],
     },
     {
       url: "https://c.example/fine",

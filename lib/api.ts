@@ -236,7 +236,8 @@ export type ApiVersionResult =
 
 /**
  * Resolve the `Api-Version` request header. A missing header gets the oldest
- * supported version; an unknown or sunset version is rejected. Deprecated
+ * supported version; an unknown or sunset version is rejected. There's no
+ * `/v1` path fallback: every client of this API can set headers. Deprecated
  * versions still serve, with Deprecation (RFC 9745), Sunset (RFC 8594) and
  * Link rel="deprecation" headers.
  */

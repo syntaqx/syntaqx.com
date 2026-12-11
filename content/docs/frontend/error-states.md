@@ -30,6 +30,8 @@ Two rules that prevent common bugs: don't show "No results" while the request is
 
 ## Error Messages People Can Act On
 
+The wording itself (tone, labels, buttons) is in [Interface Writing](/docs/frontend/interface-writing).
+
 "Something went wrong" is the most common error message and the least useful: it doesn't say whether to retry, wait, fix something or give up. A good message answers what happened, in plain terms, and what to do now.
 
 - **Specific beats generic.** "We couldn't save your changes because the connection dropped. They're still here; try again" tells the person their work is safe and what to do. "Error 500" tells them nothing.

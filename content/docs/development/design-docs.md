@@ -1,6 +1,6 @@
 +++
 title = "Decisions & Design Docs"
-description = "How much process a decision deserves, a named decider and a date, disagree and commit, and design docs and ADRs that keep the reasoning findable later."
+description = "How much process a decision deserves, a named decider and a date, disagree and commit, design docs, and why good documentation beats a formal ADR."
 category = "Development"
 order = 121
 tags = ["process", "architecture", "adr", "documentation", "decisions", "leadership"]
@@ -82,32 +82,11 @@ What's undecided, and who decides it.
 
 Review it async first, since comments scale, leave a record and give quieter people a voice; meet only for disagreements comments can't settle. Name the approvers, usually the owners of the systems it touches, and give the review a deadline. When it ships, mark it implemented and note where reality diverged; a doc confidently wrong about the shipped system is worse than none.
 
-## ADRs Record Departures
+## Documentation First, ADRs Rarely
 
-An architecture decision record captures one decision in about a page, in the repository it affects (alongside the rest of its [documentation](/docs/development/documentation)), in [Michael Nygard's format](https://cognitect.com/blog/2011/11/15/documenting-architecture-decisions): context, decision, consequences. Where a design doc explores, an ADR concludes.
+Good [documentation](/docs/development/documentation) carries almost every decision: the README, the architecture doc, the design doc that settled it, the pull request that made the change, a comment at the code that looks wrong. An architecture decision record is the formal version, one decision per numbered page in [Michael Nygard's format](https://cognitect.com/blog/2011/11/15/documenting-architecture-decisions), and that formality rarely pays for itself: records pile up, restate the docs, and drift.
 
-A team with written standards doesn't need one for every choice. When the code does what the playbook says, the playbook is the explanation, and an ADR restating it is noise that buries the records that matter. An ADR earns its place when a system **departs** from the standard: integer keys for one warehouse, no deprecation window for an API nobody uses yet. Those are exactly the choices a new engineer will assume are mistakes and "fix". Teams without written standards are different: every decision departs from nothing, so ADRs are how the standard gets built, and repeated patterns get promoted into the playbook.
-
-```markdown
-# 0007. Integer keys for the reporting warehouse
-
-Status: Accepted (2026-03-14)
-
-## Context
-The playbook defaults to UUID v7 keys. The warehouse joins billions of
-rows on keys and is only ever written by one loader...
-
-## Decision
-Warehouse tables use BIGINT keys, mapped from source UUIDs at load time...
-
-## Consequences
-Join keys and indexes are half the size. Keys can't be generated
-outside the loader...
-```
-
-Link the standard it departs from, store it with the code (`docs/adr/`) and review it in the same pull request as the change. Don't rewrite history: a changed decision gets a new record that supersedes the old one, and a departure that keeps proving right becomes a playbook change. Write a revisit trigger into larger decisions ("if traffic exceeds X"), so they're reopened when the facts change, not when the people do.
-
-A codebase that mostly follows its playbook ends up with few ADRs, and each one is a real departure worth reading.
+My default is none. One earns its place only when the docs have no natural home for the decision (it cuts across many services or repositories), it's expensive to reverse, and someone would otherwise undo it. A choice the playbook already makes never needs one; the playbook is the explanation. When a record does qualify, keep it to a page, store it with the code, review it in the same pull request as the change, and supersede it rather than rewrite it.
 
 ## References
 
@@ -117,5 +96,4 @@ A codebase that mostly follows its playbook ends up with few ADRs, and each one 
 - [Amazon: 2016 Letter to Shareholders](https://www.aboutamazon.com/news/company-news/2016-letter-to-shareholders), deciding with about 70% of the information and "disagree and commit"
 - [Sociocracy 3.0: Consent Decision Making](https://patterns.sociocracy30.org/consent-decision-making.html), consent as "good enough for now, safe enough to try"
 - [Michael Nygard: Documenting Architecture Decisions](https://cognitect.com/blog/2011/11/15/documenting-architecture-decisions), the original ADR format
-- [ADR GitHub Organization](https://adr.github.io/), ADR templates and tooling
 - [Malte Ubl: Design Docs at Google](https://www.industrialempathy.com/posts/design-docs-at-google/), what goes in a design doc and when to skip one

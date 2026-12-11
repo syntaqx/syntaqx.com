@@ -151,6 +151,8 @@ The message log is append-only, like the consent ledger, and records outcomes ra
 
 ## Email: Authentication and Streams
 
+Sending itself (providers, bounces, suppression, templates, warming) is in [Transactional Email](/docs/building-blocks/transactional-email).
+
 Mailbox providers decide what reaches the inbox, and they now demand authentication. Gmail requires every sender to publish SPF or DKIM, and bulk senders (more than 5,000 messages a day to Gmail) to publish SPF, DKIM and DMARC with the From domain aligned, keep the spam rate below 0.30% (aiming under 0.10%), and support one-click unsubscribe on marketing mail.
 
 - **SPF** lists the servers allowed to send for a domain, **DKIM** signs each message, and **DMARC** (now RFC 9989) tells receivers what to do when neither aligns with the From domain. Start at `p=none` with reporting, then move to `quarantine` and `reject` once every legitimate sender is aligned. Protecting the domain itself (the rollout to `reject`, MTA-STS, parked domains) is in [DNS, Domains & Email](/docs/security/dns-and-email).

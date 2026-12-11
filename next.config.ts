@@ -6,7 +6,7 @@ import { SITE_URL } from "./lib/constants";
 // Content-Security-Policy, enforced. It lists exactly what the site loads,
 // found by running it report-only and loading every page type plus the
 // interactive tools; anything else is blocked and reported to Sentry.
-// See /docs/security/security-headers and docs/adr/0003.
+// See /docs/security/security-headers.
 const SENTRY_CSP_REPORT_URI =
   "https://o463483.ingest.us.sentry.io/api/4511368166572032/security/?sentry_key=83053c7854f5d2501223a9d596b331ff";
 // Like the Sentry SDK, reports come from real production only. Previews still
@@ -17,6 +17,9 @@ const reportsCsp = process.env.VERCEL_ENV === "production";
 export const contentSecurityPolicy = [
   "default-src 'self'",
   // Next.js bootstraps with inline scripts; dev also needs eval for HMR.
+  // The playbook's nonces would mean rendering every page per request and
+  // losing static rendering and CDN caching. The site renders no user input,
+  // so this is the trade for now; move to nonces if that ever changes.
   // Search (Pagefind) compiles WebAssembly, which needs 'wasm-unsafe-eval'.
   `script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'${process.env.NODE_ENV === "development" ? " 'unsafe-eval'" : ""} https://vercel.live`,
   "style-src 'self' 'unsafe-inline'",
