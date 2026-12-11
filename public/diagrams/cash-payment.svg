@@ -8,14 +8,15 @@
   <path class="ctr" d="M650,48L650,228"/>
   <!-- Parties -->
   <rect class="obj fill-1" x="48" y="23" width="130" height="28" rx="3"/>
-  <rect class="obj plate" x="45" y="20" width="130" height="28" rx="3"/>
+  <rect class="obj plate soft" x="45" y="20" width="130" height="28" rx="3"/>
   <text class="sl ink" x="110" y="37" text-anchor="middle">PAYER</text>
   <rect class="obj fill-1" x="228" y="23" width="130" height="28" rx="3"/>
-  <rect class="obj plate" x="225" y="20" width="130" height="28" rx="3"/>
+  <rect class="obj plate soft" x="225" y="20" width="130" height="28" rx="3"/>
   <text class="sl ink" x="290" y="37" text-anchor="middle">STORE REGISTER</text>
   <rect class="obj fill-1" x="408" y="23" width="130" height="28" rx="3"/>
-  <rect class="obj plate" x="405" y="20" width="130" height="28" rx="3"/>
+  <rect class="obj plate soft" x="405" y="20" width="130" height="28" rx="3"/>
   <text class="sl ink" x="470" y="37" text-anchor="middle">NETWORK</text>
+  <rect class="obj lip" x="585" y="23" width="130" height="28" rx="3"/>
   <rect class="obj fill-2" x="585" y="20" width="130" height="28" rx="3"/>
   <text class="sl ink" x="650" y="37" text-anchor="middle">PLATFORM</text>
   <!-- Messages, in seconds -->

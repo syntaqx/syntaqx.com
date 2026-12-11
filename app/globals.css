@@ -761,12 +761,14 @@ body:has([data-full-bleed]) {
   --fig-accent: var(--primary);
   --fig-accent-fill: color-mix(in oklab, var(--primary) 18%, var(--background));
   --fig-glow: color-mix(in oklab, var(--primary) 45%, transparent);
+  --fig-side: color-mix(in oklab, var(--foreground) 3%, var(--background));
 }
 .light .diagram {
   --fig-shade: color-mix(in oklab, var(--foreground) 4%, var(--background));
   --fig-shade-2: color-mix(in oklab, var(--foreground) 6%, var(--background));
   --fig-accent-fill: color-mix(in oklab, var(--primary) 14%, var(--background));
   --fig-glow: color-mix(in oklab, var(--primary) 30%, transparent);
+  --fig-side: color-mix(in oklab, var(--foreground) 14%, var(--background));
 }
 .prose figure.diagram {
   margin: 2.25em 0;
@@ -861,12 +863,25 @@ body:has([data-full-bleed]) {
   stroke-width: 1.2;
   stroke-linejoin: round;
 }
+/* Filled boxes draw with the softer line: the fill carries the shape. */
 .diagram .dwg .obj.fill-1 {
   fill: var(--fig-shade-2);
+  stroke: var(--fig-line);
   stroke-width: 1;
 }
 .diagram .dwg .obj.fill-2 {
   fill: var(--fig-shade);
+  stroke: var(--fig-line);
+  stroke-width: 1;
+}
+.diagram .dwg .obj.soft {
+  stroke: var(--fig-line);
+  stroke-width: 1;
+}
+/* A box's lip: its front face, one step darker than the top. */
+.diagram .dwg .obj.lip {
+  fill: var(--fig-side);
+  stroke: var(--fig-line);
   stroke-width: 1;
 }
 .diagram .dwg .obj.plate {
@@ -880,6 +895,9 @@ body:has([data-full-bleed]) {
 }
 .diagram .dwg .obj.hl.in {
   filter: none;
+}
+.diagram .dwg .obj.hl.lip {
+  fill: color-mix(in oklab, var(--primary) 30%, var(--background));
 }
 .diagram .dwg .dim:not(text) {
   fill: none;

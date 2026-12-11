@@ -7,53 +7,62 @@
   <rect class="phantom" x="440" y="40" width="300" height="208"/>
   <text class="lt" x="440" y="33">ON THE SERVER</text>
   <!-- Device -->
+  <rect class="obj lip" x="36" y="59" width="248" height="26" rx="3"/>
   <rect class="obj fill-2" x="36" y="56" width="248" height="26" rx="3"/>
   <text class="sl ink" x="160" y="72" text-anchor="middle">TAP COMPLETE, NO SIGNAL</text>
+  <rect class="obj lip" x="36" y="109" width="248" height="26" rx="3"/>
   <rect class="obj fill-2" x="36" y="106" width="248" height="26" rx="3"/>
   <text class="sl ink" x="160" y="122" text-anchor="middle">ONE WRITE: LOCAL ROW + OUTBOX</text>
+  <rect class="obj hl lip" x="36" y="159" width="248" height="26" rx="3"/>
   <rect class="obj hl" x="36" y="156" width="248" height="26" rx="3"/>
   <path class="obj hl" d="M45,156L45,182"/>
   <text class="sl ink" x="164.5" y="172" text-anchor="middle">OUTBOX: #41 #42 #43, IN ORDER</text>
   <rect class="slot" x="36" y="206" width="248" height="26" rx="3"/>
   <text class="sl" x="160" y="222" text-anchor="middle">SCREEN SHOWS: 3 WAITING TO SYNC</text>
-  <path class="flow" d="M160,82L160,106" marker-end="url(#fo-tao-ah)"/>
-  <circle class="dot" cx="160" cy="82" r="1.8"/>
-  <path class="flow" d="M160,132L160,156" marker-end="url(#fo-tao-ah)"/>
-  <circle class="dot" cx="160" cy="132" r="1.8"/>
-  <path class="flow" d="M160,182L160,206" marker-end="url(#fo-tao-ah)"/>
-  <circle class="dot" cx="160" cy="182" r="1.8"/>
+  <path class="flow" d="M160,85L160,106" marker-end="url(#fo-tao-ah)"/>
+  <circle class="dot" cx="160" cy="85" r="1.8"/>
+  <path class="flow" d="M160,135L160,156" marker-end="url(#fo-tao-ah)"/>
+  <circle class="dot" cx="160" cy="135" r="1.8"/>
+  <path class="flow" d="M160,185L160,206" marker-end="url(#fo-tao-ah)"/>
+  <circle class="dot" cx="160" cy="185" r="1.8"/>
   <!-- Server -->
+  <rect class="obj lip" x="456" y="59" width="268" height="26" rx="3"/>
   <rect class="obj fill-2" x="456" y="56" width="268" height="26" rx="3"/>
   <text class="sl ink" x="590" y="72" text-anchor="middle">SKIP IDS ALREADY APPLIED</text>
+  <rect class="obj lip" x="456" y="109" width="268" height="26" rx="3"/>
   <rect class="obj fill-2" x="456" y="106" width="268" height="26" rx="3"/>
   <text class="sl ink" x="590" y="122" text-anchor="middle">COMPARE BASE VERSION, CHECK RULES</text>
-  <path class="flow" d="M590,82L590,106" marker-end="url(#fo-tao-ah)"/>
-  <circle class="dot" cx="590" cy="82" r="1.8"/>
+  <path class="flow" d="M590,85L590,106" marker-end="url(#fo-tao-ah)"/>
+  <circle class="dot" cx="590" cy="85" r="1.8"/>
+  <rect class="obj hl lip" x="456" y="159" width="84" height="26" rx="3"/>
   <rect class="obj hl" x="456" y="156" width="84" height="26" rx="3"/>
   <text class="sl ink" x="498" y="172" text-anchor="middle">APPLIED</text>
+  <rect class="obj lip" x="548" y="159" width="84" height="26" rx="3"/>
   <rect class="obj fill-2" x="548" y="156" width="84" height="26" rx="3"/>
   <text class="sl ink" x="590" y="172" text-anchor="middle">APPENDED</text>
+  <rect class="obj lip" x="640" y="159" width="84" height="26" rx="3"/>
   <rect class="obj fill-1" x="640" y="156" width="84" height="26" rx="3"/>
   <text class="sl ink" x="682" y="172" text-anchor="middle">CONFLICT</text>
-  <path class="flow" d="M590,132L590,144"/>
-  <circle class="dot" cx="590" cy="132" r="1.8"/>
+  <path class="flow" d="M590,135L590,144"/>
+  <circle class="dot" cx="590" cy="135" r="1.8"/>
   <path class="flow" d="M590,144L590,156" marker-end="url(#fo-tao-ah)"/>
   <circle class="dot" cx="590" cy="144" r="1.8"/>
-  <path class="flow hl" d="M590,144L498,144L498,156" marker-end="url(#fo-tao-ah-hl)"/>
+  <path class="flow hl" d="M590,144L504,144Q498,144 498,150L498,156" marker-end="url(#fo-tao-ah-hl)"/>
   <circle class="dot hl" cx="590" cy="144" r="1.8"/>
-  <path class="flow" d="M590,144L682,144L682,156" marker-end="url(#fo-tao-ah)"/>
+  <path class="flow" d="M590,144L676,144Q682,144 682,150L682,156" marker-end="url(#fo-tao-ah)"/>
   <circle class="dot" cx="590" cy="144" r="1.8"/>
+  <rect class="obj lip" x="604" y="209" width="120" height="26" rx="3"/>
   <rect class="obj fill-1" x="604" y="206" width="120" height="26" rx="3"/>
-  <path class="obj" d="M613,206L613,232"/>
+  <path class="obj soft" d="M613,206L613,232"/>
   <text class="sl ink" x="668.5" y="222" text-anchor="middle">REVIEW QUEUE</text>
-  <path class="flow" d="M682,182L682,206" marker-end="url(#fo-tao-ah)"/>
-  <circle class="dot" cx="682" cy="182" r="1.8"/>
+  <path class="flow" d="M682,185L682,206" marker-end="url(#fo-tao-ah)"/>
+  <circle class="dot" cx="682" cy="185" r="1.8"/>
   <!-- Replay on reconnect -->
-  <path class="flow hl" d="M284,169L370,169L370,69L456,69" marker-end="url(#fo-tao-ah-hl)"/>
+  <path class="flow hl" d="M284,169L364,169Q370,169 370,163L370,75Q370,69 376,69L456,69" marker-end="url(#fo-tao-ah-hl)"/>
   <circle class="dot hl" cx="284" cy="169" r="1.8"/>
   <text class="sl hl ko" x="364" y="116.5" text-anchor="end">REPLAY</text><text class="sl hl ko" x="364" y="127.5" text-anchor="end">IN ORDER</text>
   <!-- Ack back to the device -->
-  <path class="flow" d="M498,182L498,266L160,266L160,232" marker-end="url(#fo-tao-ah)"/>
-  <circle class="dot" cx="498" cy="182" r="1.8"/>
+  <path class="flow" d="M498,185L498,260Q498,266 492,266L166,266Q160,266 160,260L160,232" marker-end="url(#fo-tao-ah)"/>
+  <circle class="dot" cx="498" cy="185" r="1.8"/>
   <text class="sl ko" x="329" y="278" text-anchor="middle">ACK: DROP FROM OUTBOX, REFRESH</text>
 </svg>

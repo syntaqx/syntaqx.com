@@ -4,10 +4,13 @@
   <!-- tuesday 10-12: Bob is nearby -->
   <rect class="phantom" x="20" y="40" width="345" height="150"/>
   <text class="lt hl" x="20" y="33">TUESDAY 10-12: BOB IS NEARBY</text>
+  <rect class="obj lip" x="36" y="69" width="76" height="26" rx="3"/>
   <rect class="obj fill-2" x="36" y="66" width="76" height="26" rx="3"/>
   <text class="sl ink" x="74" y="82" text-anchor="middle">PREV STOP</text>
+  <rect class="obj lip" x="273" y="69" width="76" height="26" rx="3"/>
   <rect class="obj fill-2" x="273" y="66" width="76" height="26" rx="3"/>
   <text class="sl ink" x="311" y="82" text-anchor="middle">NEXT STOP</text>
+  <rect class="obj hl lip" x="167.5" y="137" width="50" height="26" rx="3"/>
   <rect class="obj hl" x="167.5" y="134" width="50" height="26" rx="3"/>
   <text class="sl ink" x="192.5" y="150" text-anchor="middle">NEW</text>
   <!-- The leg it replaces -->
@@ -16,9 +19,9 @@
   <text class="tc" x="192.5" y="73" text-anchor="middle">6 min, 2.5 mi</text>
   <text class="sl" x="192.5" y="93" text-anchor="middle">(REPLACED)</text>
   <!-- The two legs that replace it -->
-  <path class="flow hl" d="M74,92L74,147L167.5,147" marker-end="url(#fo-bam-ah-hl)"/>
-  <circle class="dot hl" cx="74" cy="92" r="1.8"/>
-  <path class="flow hl" d="M217.5,147L311,147L311,92" marker-end="url(#fo-bam-ah-hl)"/>
+  <path class="flow hl" d="M74,95L74,141Q74,147 80,147L167.5,147" marker-end="url(#fo-bam-ah-hl)"/>
+  <circle class="dot hl" cx="74" cy="95" r="1.8"/>
+  <path class="flow hl" d="M217.5,147L305,147Q311,147 311,141L311,95" marker-end="url(#fo-bam-ah-hl)"/>
   <circle class="dot hl" cx="217.5" cy="147" r="1.8"/>
   <text class="tc hl" x="120.75" y="163" text-anchor="middle">4 min, 1.5 mi</text>
   <text class="tc hl" x="264.25" y="163" text-anchor="middle">5 min, 2.0 mi</text>
@@ -32,10 +35,13 @@
   <!-- thursday 8-10: across town -->
   <rect class="phantom" x="395" y="40" width="345" height="150"/>
   <text class="lt" x="395" y="33">THURSDAY 8-10: ACROSS TOWN</text>
+  <rect class="obj lip" x="411" y="69" width="76" height="26" rx="3"/>
   <rect class="obj fill-2" x="411" y="66" width="76" height="26" rx="3"/>
   <text class="sl ink" x="449" y="82" text-anchor="middle">HOME</text>
+  <rect class="obj lip" x="648" y="69" width="76" height="26" rx="3"/>
   <rect class="obj fill-2" x="648" y="66" width="76" height="26" rx="3"/>
   <text class="sl ink" x="686" y="82" text-anchor="middle">FIRST STOP</text>
+  <rect class="obj lip" x="542.5" y="137" width="50" height="26" rx="3"/>
   <rect class="obj fill-1" x="542.5" y="134" width="50" height="26" rx="3"/>
   <text class="sl ink" x="567.5" y="150" text-anchor="middle">NEW</text>
   <!-- The leg it replaces -->
@@ -44,9 +50,9 @@
   <text class="tc" x="567.5" y="73" text-anchor="middle">12 min, 7 mi</text>
   <text class="sl" x="567.5" y="93" text-anchor="middle">(REPLACED)</text>
   <!-- The two legs that replace it -->
-  <path class="flow" d="M449,92L449,147L542.5,147" marker-end="url(#fo-bam-ah)"/>
-  <circle class="dot" cx="449" cy="92" r="1.8"/>
-  <path class="flow" d="M592.5,147L686,147L686,92" marker-end="url(#fo-bam-ah)"/>
+  <path class="flow" d="M449,95L449,141Q449,147 455,147L542.5,147" marker-end="url(#fo-bam-ah)"/>
+  <circle class="dot" cx="449" cy="95" r="1.8"/>
+  <path class="flow" d="M592.5,147L680,147Q686,147 686,141L686,95" marker-end="url(#fo-bam-ah)"/>
   <circle class="dot" cx="592.5" cy="147" r="1.8"/>
   <text class="tc" x="495.75" y="163" text-anchor="middle">36 min, 23 mi</text>
   <text class="tc" x="639.25" y="163" text-anchor="middle">36 min, 23 mi</text>

@@ -4,16 +4,22 @@
   <!-- Job events -->
   <text class="th" x="20" y="24">JOB EVENT</text>
   <path class="tbl" d="M20,32L740,32"/>
+  <rect class="obj lip" x="20" y="47" width="106.67" height="26" rx="3"/>
   <rect class="obj fill-2" x="20" y="44" width="106.67" height="26" rx="3"/>
   <text class="sl ink" x="73.33" y="60" text-anchor="middle">BOOKED</text>
+  <rect class="obj lip" x="142.67" y="47" width="106.67" height="26" rx="3"/>
   <rect class="obj fill-2" x="142.67" y="44" width="106.67" height="26" rx="3"/>
   <text class="sl ink" x="196" y="60" text-anchor="middle">DAY BEFORE</text>
+  <rect class="obj hl lip" x="265.33" y="47" width="106.67" height="26" rx="3"/>
   <rect class="obj hl" x="265.33" y="44" width="106.67" height="26" rx="3"/>
   <text class="sl ink" x="318.67" y="60" text-anchor="middle">TECH EN ROUTE</text>
+  <rect class="obj lip" x="388" y="47" width="106.67" height="26" rx="3"/>
   <rect class="obj fill-2" x="388" y="44" width="106.67" height="26" rx="3"/>
   <text class="sl ink" x="441.33" y="60" text-anchor="middle">VISIT COMPLETE</text>
+  <rect class="obj lip" x="510.67" y="47" width="106.67" height="26" rx="3"/>
   <rect class="obj fill-2" x="510.67" y="44" width="106.67" height="26" rx="3"/>
   <text class="sl ink" x="564" y="60" text-anchor="middle">INVOICED</text>
+  <rect class="obj lip" x="633.33" y="47" width="106.67" height="26" rx="3"/>
   <rect class="obj fill-2" x="633.33" y="44" width="106.67" height="26" rx="3"/>
   <text class="sl ink" x="686.67" y="60" text-anchor="middle">DAYS LATER</text>
   <path class="flow" d="M126.67,57L142.67,57" marker-end="url(#fo-ccl-ah)"/>
@@ -27,30 +33,36 @@
   <path class="flow" d="M617.33,57L633.33,57" marker-end="url(#fo-ccl-ah)"/>
   <circle class="dot" cx="617.33" cy="57" r="1.8"/>
   <!-- The message each event sends -->
+  <rect class="obj lip" x="20" y="109" width="106.67" height="26" rx="3"/>
   <rect class="obj fill-2" x="20" y="106" width="106.67" height="26" rx="3"/>
   <text class="sl ink" x="73.33" y="122" text-anchor="middle">CONFIRMATION</text>
+  <rect class="obj lip" x="142.67" y="109" width="106.67" height="26" rx="3"/>
   <rect class="obj fill-2" x="142.67" y="106" width="106.67" height="26" rx="3"/>
   <text class="sl ink" x="196" y="122" text-anchor="middle">REMINDER</text>
+  <rect class="obj hl lip" x="265.33" y="109" width="106.67" height="26" rx="3"/>
   <rect class="obj hl" x="265.33" y="106" width="106.67" height="26" rx="3"/>
   <text class="sl ink" x="318.67" y="122" text-anchor="middle">ON MY WAY + ETA</text>
+  <rect class="obj lip" x="388" y="109" width="106.67" height="26" rx="3"/>
   <rect class="obj fill-2" x="388" y="106" width="106.67" height="26" rx="3"/>
   <text class="sl ink" x="441.33" y="122" text-anchor="middle">SERVICE REPORT</text>
+  <rect class="obj lip" x="510.67" y="109" width="106.67" height="26" rx="3"/>
   <rect class="obj fill-2" x="510.67" y="106" width="106.67" height="26" rx="3"/>
   <text class="sl ink" x="564" y="122" text-anchor="middle">INVOICE, RECEIPT</text>
+  <rect class="obj lip" x="633.33" y="109" width="106.67" height="26" rx="3"/>
   <rect class="obj fill-2" x="633.33" y="106" width="106.67" height="26" rx="3"/>
   <text class="sl ink" x="686.67" y="122" text-anchor="middle">REVIEW REQUEST</text>
-  <path class="flow" d="M73.33,70L73.33,106" marker-end="url(#fo-ccl-ah)"/>
-  <circle class="dot" cx="73.33" cy="70" r="1.8"/>
-  <path class="flow" d="M196,70L196,106" marker-end="url(#fo-ccl-ah)"/>
-  <circle class="dot" cx="196" cy="70" r="1.8"/>
-  <path class="flow hl" d="M318.67,70L318.67,106" marker-end="url(#fo-ccl-ah-hl)"/>
-  <circle class="dot hl" cx="318.67" cy="70" r="1.8"/>
-  <path class="flow" d="M441.33,70L441.33,106" marker-end="url(#fo-ccl-ah)"/>
-  <circle class="dot" cx="441.33" cy="70" r="1.8"/>
-  <path class="flow" d="M564,70L564,106" marker-end="url(#fo-ccl-ah)"/>
-  <circle class="dot" cx="564" cy="70" r="1.8"/>
-  <path class="flow" d="M686.67,70L686.67,106" marker-end="url(#fo-ccl-ah)"/>
-  <circle class="dot" cx="686.67" cy="70" r="1.8"/>
+  <path class="flow" d="M73.33,73L73.33,106" marker-end="url(#fo-ccl-ah)"/>
+  <circle class="dot" cx="73.33" cy="73" r="1.8"/>
+  <path class="flow" d="M196,73L196,106" marker-end="url(#fo-ccl-ah)"/>
+  <circle class="dot" cx="196" cy="73" r="1.8"/>
+  <path class="flow hl" d="M318.67,73L318.67,106" marker-end="url(#fo-ccl-ah-hl)"/>
+  <circle class="dot hl" cx="318.67" cy="73" r="1.8"/>
+  <path class="flow" d="M441.33,73L441.33,106" marker-end="url(#fo-ccl-ah)"/>
+  <circle class="dot" cx="441.33" cy="73" r="1.8"/>
+  <path class="flow" d="M564,73L564,106" marker-end="url(#fo-ccl-ah)"/>
+  <circle class="dot" cx="564" cy="73" r="1.8"/>
+  <path class="flow" d="M686.67,73L686.67,106" marker-end="url(#fo-ccl-ah)"/>
+  <circle class="dot" cx="686.67" cy="73" r="1.8"/>
   <text class="tc" x="73.33" y="148" text-anchor="middle">SMS and email</text>
   <text class="tc" x="196" y="148" text-anchor="middle">SMS, email, voice</text>
   <text class="tc hl" x="318.67" y="148" text-anchor="middle">SMS, live link</text>
@@ -60,6 +72,7 @@
   <!-- Consent class -->
   <text class="th" x="20" y="182">CONSENT CLASS</text>
   <path class="tbl" d="M20,190L740,190"/>
+  <rect class="obj lip" x="20" y="203" width="597.33" height="24" rx="3"/>
   <rect class="obj fill-1" x="20" y="200" width="597.33" height="24" rx="3"/>
   <text class="sl ink" x="318.67" y="215" text-anchor="middle">INFORMATIONAL: EXPRESS CONSENT, NO PROMOTION INSIDE</text>
   <rect class="slot" x="633.33" y="200" width="106.67" height="24" rx="3"/>

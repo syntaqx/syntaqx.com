@@ -8,14 +8,19 @@
   <text class="sl" x="538" y="40" text-anchor="middle">ON A ROUTE</text>
   <text class="sl" x="696" y="40" text-anchor="middle">HISTORY</text>
   <!-- The path an occurrence should take -->
+  <rect class="obj lip" x="20" y="55" width="88" height="26" rx="3"/>
   <rect class="obj fill-2" x="20" y="52" width="88" height="26" rx="3"/>
   <text class="sl ink" x="64" y="68" text-anchor="middle">RECURRENCE</text>
+  <rect class="obj lip" x="178" y="55" width="88" height="26" rx="6"/>
   <rect class="obj fill-1" x="178" y="52" width="88" height="26" rx="6"/>
   <text class="sl ink" x="222" y="68" text-anchor="middle">UPCOMING</text>
+  <rect class="obj lip" x="336" y="55" width="88" height="26" rx="6"/>
   <rect class="obj fill-1" x="336" y="52" width="88" height="26" rx="6"/>
   <text class="sl ink" x="380" y="68" text-anchor="middle">OPEN</text>
+  <rect class="obj hl lip" x="494" y="55" width="88" height="26" rx="6"/>
   <rect class="obj hl" x="494" y="52" width="88" height="26" rx="6"/>
   <text class="sl ink" x="538" y="68" text-anchor="middle">BOOKED</text>
+  <rect class="obj lip" x="652" y="55" width="88" height="26" rx="6"/>
   <rect class="obj fill-2" x="652" y="52" width="88" height="26" rx="6"/>
   <rect class="obj" x="655" y="55" width="82" height="20" rx="4"/>
   <text class="sl ink" x="696" y="68" text-anchor="middle">COMPLETED</text>
@@ -34,24 +39,26 @@
   <!-- Visit fails: back to the backlog for a make-up -->
   <rect class="slot" x="508" y="118" width="156" height="26" rx="3"/>
   <text class="tc" x="586" y="134" text-anchor="middle">not_completed, cancelled</text>
-  <path class="flow alt" d="M538,78L538,118" marker-end="url(#fo-rsp-ah)"/>
-  <circle class="dot" cx="538" cy="78" r="1.8"/>
-  <path class="flow alt" d="M508,131L404.64,131L404.64,78" marker-end="url(#fo-rsp-ah)"/>
+  <path class="flow alt" d="M538,81L538,118" marker-end="url(#fo-rsp-ah)"/>
+  <circle class="dot" cx="538" cy="81" r="1.8"/>
+  <path class="flow alt" d="M508,131L410.64,131Q404.64,131 404.64,125L404.64,81" marker-end="url(#fo-rsp-ah)"/>
   <circle class="dot" cx="508" cy="131" r="1.8"/>
   <text class="sl ko" x="456.32" y="126" text-anchor="middle">MAKE-UP</text>
   <!-- Occurrence exits -->
+  <rect class="obj lip" x="162" y="181" width="120" height="38" rx="6"/>
   <rect class="obj fill-1" x="162" y="178" width="120" height="38" rx="6"/>
   <rect class="obj" x="165" y="181" width="114" height="32" rx="4"/>
   <text class="sl ink" x="222" y="194.5" text-anchor="middle">SKIPPED</text>
   <text class="vs" x="222" y="206.5" text-anchor="middle">CUSTOMER ASKED</text>
+  <rect class="obj lip" x="320" y="181" width="120" height="38" rx="6"/>
   <rect class="obj fill-1" x="320" y="178" width="120" height="38" rx="6"/>
   <rect class="obj" x="323" y="181" width="114" height="32" rx="4"/>
   <text class="sl ink" x="380" y="194.5" text-anchor="middle">MISSED</text>
   <text class="vs" x="380" y="206.5" text-anchor="middle">WINDOW PASSED</text>
-  <path class="flow alt" d="M355.36,78L355.36,135L222,135L222,178" marker-end="url(#fo-rsp-ah)"/>
-  <circle class="dot" cx="355.36" cy="78" r="1.8"/>
-  <path class="flow alt" d="M380,78L380,178" marker-end="url(#fo-rsp-ah)"/>
-  <circle class="dot" cx="380" cy="78" r="1.8"/>
+  <path class="flow alt" d="M355.36,81L355.36,129Q355.36,135 349.36,135L228,135Q222,135 222,141L222,178" marker-end="url(#fo-rsp-ah)"/>
+  <circle class="dot" cx="355.36" cy="81" r="1.8"/>
+  <path class="flow alt" d="M380,81L380,178" marker-end="url(#fo-rsp-ah)"/>
+  <circle class="dot" cx="380" cy="81" r="1.8"/>
   <!-- Legend and the identity rule -->
   <path class="flow hl" d="M20,246L42,246" marker-end="url(#fo-rsp-ah-hl)"/>
   <circle class="dot hl" cx="20" cy="246" r="1.8"/>
@@ -59,6 +66,7 @@
   <path class="flow alt" d="M226.2,246L248.2,246" marker-end="url(#fo-rsp-ah)"/>
   <circle class="dot" cx="226.2" cy="246" r="1.8"/>
   <text class="sl" x="256.2" y="249">EXIT OR MAKE-UP</text>
+  <rect class="obj lip" x="382.2" y="244" width="22" height="10" rx="3"/>
   <rect class="obj fill-2" x="382.2" y="241" width="22" height="10" rx="3"/>
   <rect class="obj" x="385.2" y="244" width="16" height="4" rx="1.5"/>
   <text class="sl" x="412.2" y="249">FINAL STATE</text>

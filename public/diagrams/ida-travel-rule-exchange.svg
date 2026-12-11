@@ -7,12 +7,13 @@
   <path class="ctr" d="M620,48L620,330"/>
   <!-- Parties -->
   <rect class="obj fill-1" x="58" y="23" width="170" height="28" rx="3"/>
-  <rect class="obj plate" x="55" y="20" width="170" height="28" rx="3"/>
+  <rect class="obj plate soft" x="55" y="20" width="170" height="28" rx="3"/>
   <text class="sl ink" x="140" y="37" text-anchor="middle">THE CHAIN</text>
+  <rect class="obj lip" x="295" y="23" width="170" height="28" rx="3"/>
   <rect class="obj fill-2" x="295" y="20" width="170" height="28" rx="3"/>
   <text class="sl ink" x="380" y="37" text-anchor="middle">ORIGINATING EXCHANGE</text>
   <rect class="obj fill-1" x="538" y="23" width="170" height="28" rx="3"/>
-  <rect class="obj plate" x="535" y="20" width="170" height="28" rx="3"/>
+  <rect class="obj plate soft" x="535" y="20" width="170" height="28" rx="3"/>
   <text class="sl ink" x="620" y="37" text-anchor="middle">BENEFICIARY EXCHANGE</text>
   <!-- 1. Who is the counterparty -->
   <path class="flow" d="M380,78L620,78" marker-end="url(#itr-ah)"/>

@@ -8,14 +8,19 @@
   <text class="sl" x="526" y="32" text-anchor="middle">CHECK-IN OR DWELL</text>
   <text class="sl" x="672" y="32" text-anchor="middle">PROOF CAPTURED</text>
   <!-- The day -->
+  <rect class="obj lip" x="30" y="47" width="116" height="30" rx="6"/>
   <rect class="obj fill-2" x="30" y="44" width="116" height="30" rx="6"/>
   <text class="sl ink" x="88" y="62" text-anchor="middle">SCHEDULED</text>
+  <rect class="obj lip" x="176" y="47" width="116" height="30" rx="6"/>
   <rect class="obj fill-2" x="176" y="44" width="116" height="30" rx="6"/>
   <text class="sl ink" x="234" y="62" text-anchor="middle">DISPATCHED</text>
+  <rect class="obj lip" x="322" y="47" width="116" height="30" rx="6"/>
   <rect class="obj fill-2" x="322" y="44" width="116" height="30" rx="6"/>
   <text class="sl ink" x="380" y="62" text-anchor="middle">EN ROUTE</text>
+  <rect class="obj lip" x="468" y="47" width="116" height="30" rx="6"/>
   <rect class="obj fill-2" x="468" y="44" width="116" height="30" rx="6"/>
   <text class="sl ink" x="526" y="62" text-anchor="middle">ON SITE</text>
+  <rect class="obj hl lip" x="614" y="47" width="116" height="30" rx="6"/>
   <rect class="obj hl" x="614" y="44" width="116" height="30" rx="6"/>
   <rect class="obj hl in" x="617" y="47" width="110" height="24" rx="4"/>
   <text class="sl ink" x="672" y="62" text-anchor="middle">COMPLETED</text>
@@ -28,26 +33,29 @@
   <path class="flow hl" d="M584,59L614,59" marker-end="url(#fo-dv-ah-hl)"/>
   <circle class="dot hl" cx="584" cy="59" r="1.8"/>
   <!-- Ends without the work -->
+  <rect class="obj lip" x="305" y="137" width="150" height="30" rx="6"/>
   <rect class="obj fill-1" x="305" y="134" width="150" height="30" rx="6"/>
   <rect class="obj" x="308" y="137" width="144" height="24" rx="4"/>
   <text class="sl ink" x="380" y="152" text-anchor="middle">NOT COMPLETED</text>
-  <path class="flow alt" d="M234,74L234,104L380,104"/>
-  <circle class="dot" cx="234" cy="74" r="1.8"/>
-  <path class="flow alt" d="M526,74L526,104L380,104"/>
-  <circle class="dot" cx="526" cy="74" r="1.8"/>
-  <path class="flow alt" d="M380,74L380,134" marker-end="url(#fo-dv-ah)"/>
-  <circle class="dot" cx="380" cy="74" r="1.8"/>
+  <path class="flow alt" d="M234,77L234,98Q234,104 240,104L380,104"/>
+  <circle class="dot" cx="234" cy="77" r="1.8"/>
+  <path class="flow alt" d="M526,77L526,98Q526,104 520,104L380,104"/>
+  <circle class="dot" cx="526" cy="77" r="1.8"/>
+  <path class="flow alt" d="M380,77L380,134" marker-end="url(#fo-dv-ah)"/>
+  <circle class="dot" cx="380" cy="77" r="1.8"/>
+  <rect class="obj lip" x="570" y="137" width="160" height="30" rx="3"/>
   <rect class="obj fill-1" x="570" y="134" width="160" height="30" rx="3"/>
-  <path class="obj" d="M579,134L579,164"/>
+  <path class="obj soft" d="M579,134L579,164"/>
   <text class="sl ink" x="654.5" y="152" text-anchor="middle">WORK ORDER TO POOL</text>
   <path class="flow alt" d="M455,149L570,149" marker-end="url(#fo-dv-ah)"/>
   <circle class="dot" cx="455" cy="149" r="1.8"/>
   <text class="sl" x="305" y="182">REASON: NOT HOME, NO ACCESS, WEATHER, UNSAFE</text>
   <!-- Cancelled -->
+  <rect class="obj lip" x="30" y="137" width="116" height="30" rx="6"/>
   <rect class="obj fill-1" x="30" y="134" width="116" height="30" rx="6"/>
   <rect class="obj" x="33" y="137" width="110" height="24" rx="4"/>
   <text class="sl ink" x="88" y="152" text-anchor="middle">CANCELLED</text>
-  <path class="flow alt" d="M88,74L88,134" marker-end="url(#fo-dv-ah)"/>
-  <circle class="dot" cx="88" cy="74" r="1.8"/>
+  <path class="flow alt" d="M88,77L88,134" marker-end="url(#fo-dv-ah)"/>
+  <circle class="dot" cx="88" cy="77" r="1.8"/>
   <text class="sl" x="30" y="214">RUNNING LATE IS A FLAG ON THE VISIT, NOT A STATE: AN ETA PAST THE WINDOW END SENDS A NOTICE</text>
 </svg>

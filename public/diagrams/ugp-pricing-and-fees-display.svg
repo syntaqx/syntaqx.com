@@ -3,14 +3,19 @@
   <!-- Class: mandatory -->
   <rect class="phantom" x="20" y="40" width="165" height="186"/>
   <text class="lt hl" x="20" y="33">MANDATORY</text>
+  <rect class="obj hl lip" x="32" y="55" width="141" height="26" rx="3"/>
   <rect class="obj hl" x="32" y="52" width="141" height="26" rx="3"/>
   <text class="sl ink" x="102.5" y="68" text-anchor="middle">RENTAL</text>
+  <rect class="obj hl lip" x="32" y="89" width="141" height="26" rx="3"/>
   <rect class="obj hl" x="32" y="86" width="141" height="26" rx="3"/>
   <text class="sl ink" x="102.5" y="102" text-anchor="middle">CLEANING OR PREP</text>
+  <rect class="obj hl lip" x="32" y="123" width="141" height="26" rx="3"/>
   <rect class="obj hl" x="32" y="120" width="141" height="26" rx="3"/>
   <text class="sl ink" x="102.5" y="136" text-anchor="middle">PLATFORM SERVICE FEE</text>
+  <rect class="obj hl lip" x="32" y="157" width="141" height="26" rx="3"/>
   <rect class="obj hl" x="32" y="154" width="141" height="26" rx="3"/>
   <text class="sl ink" x="102.5" y="170" text-anchor="middle">REQUIRED PROTECTION</text>
+  <rect class="obj hl lip" x="32" y="191" width="141" height="26" rx="3"/>
   <rect class="obj hl" x="32" y="188" width="141" height="26" rx="3"/>
   <text class="sl ink" x="102.5" y="204" text-anchor="middle">SCREENING FEE</text>
   <text class="sl hl" x="102.5" y="244" text-anchor="middle">IN THE TOTAL SHOWN AT</text>
@@ -19,10 +24,13 @@
   <!-- Class: optional -->
   <rect class="phantom" x="205" y="40" width="165" height="186"/>
   <text class="lt" x="205" y="33">OPTIONAL</text>
+  <rect class="obj lip" x="217" y="55" width="141" height="26" rx="3"/>
   <rect class="obj fill-2" x="217" y="52" width="141" height="26" rx="3"/>
   <text class="sl ink" x="287.5" y="68" text-anchor="middle">ADD-ONS</text>
+  <rect class="obj lip" x="217" y="89" width="141" height="26" rx="3"/>
   <rect class="obj fill-2" x="217" y="86" width="141" height="26" rx="3"/>
   <text class="sl ink" x="287.5" y="102" text-anchor="middle">PROTECTION UPGRADES</text>
+  <rect class="obj lip" x="217" y="123" width="141" height="38" rx="3"/>
   <rect class="obj fill-2" x="217" y="120" width="141" height="38" rx="3"/>
   <text class="sl ink" x="287.5" y="136.25" text-anchor="middle">DEPOSIT WAIVER,</text>
   <text class="sl ink" x="287.5" y="147.75" text-anchor="middle">WHERE OPTIONAL</text>
@@ -32,6 +40,7 @@
   <!-- Class: government -->
   <rect class="phantom" x="390" y="40" width="165" height="186"/>
   <text class="lt" x="390" y="33">GOVERNMENT</text>
+  <rect class="obj lip" x="402" y="55" width="141" height="26" rx="3"/>
   <rect class="obj fill-2" x="402" y="52" width="141" height="26" rx="3"/>
   <text class="sl ink" x="472.5" y="68" text-anchor="middle">TAXES</text>
   <text class="sl" x="472.5" y="244" text-anchor="middle">MAY STAY OUT OF THE</text>
@@ -40,10 +49,13 @@
   <!-- Class: contingent -->
   <rect class="phantom" x="575" y="40" width="165" height="186"/>
   <text class="lt" x="575" y="33">CONTINGENT</text>
+  <rect class="obj lip" x="587" y="55" width="141" height="26" rx="3"/>
   <rect class="obj fill-2" x="587" y="52" width="141" height="26" rx="3"/>
   <text class="sl ink" x="657.5" y="68" text-anchor="middle">USAGE</text>
+  <rect class="obj lip" x="587" y="89" width="141" height="26" rx="3"/>
   <rect class="obj fill-2" x="587" y="86" width="141" height="26" rx="3"/>
   <text class="sl ink" x="657.5" y="102" text-anchor="middle">LATE RETURN</text>
+  <rect class="obj lip" x="587" y="123" width="141" height="26" rx="3"/>
   <rect class="obj fill-2" x="587" y="120" width="141" height="26" rx="3"/>
   <text class="sl ink" x="657.5" y="136" text-anchor="middle">DAMAGE</text>
   <text class="sl" x="657.5" y="244" text-anchor="middle">OUT OF THE PRICE; THE</text>

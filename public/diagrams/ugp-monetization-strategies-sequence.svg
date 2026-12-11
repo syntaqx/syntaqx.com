@@ -12,15 +12,20 @@
   <text class="vs" x="20" y="189">BOOKINGS</text>
   <path class="tbl" d="M20,276L740,276"/>
   <!-- One sequence per lane -->
+  <rect class="obj lip" x="150" y="55" width="105.2" height="36" rx="3"/>
   <rect class="obj fill-2" x="150" y="52" width="105.2" height="36" rx="3"/>
   <text class="sl ink" x="202.6" y="73" text-anchor="middle">UNMONETIZED</text>
   <text class="sl" x="323.8" y="40" text-anchor="middle">FOUNDATION</text>
+  <rect class="obj lip" x="271.2" y="55" width="105.2" height="36" rx="3"/>
   <rect class="obj fill-2" x="271.2" y="52" width="105.2" height="36" rx="3"/>
   <text class="sl ink" x="323.8" y="73" text-anchor="middle">ADVERTISING</text>
+  <rect class="obj lip" x="392.4" y="55" width="105.2" height="36" rx="3"/>
   <rect class="obj fill-2" x="392.4" y="52" width="105.2" height="36" rx="3"/>
   <text class="sl ink" x="445" y="73" text-anchor="middle">PREMIUM TIER</text>
+  <rect class="obj lip" x="513.6" y="55" width="105.2" height="36" rx="3"/>
   <rect class="obj fill-2" x="513.6" y="52" width="105.2" height="36" rx="3"/>
   <text class="sl ink" x="566.2" y="73" text-anchor="middle">CREATOR MONEY</text>
+  <rect class="obj lip" x="634.8" y="55" width="105.2" height="36" rx="3"/>
   <rect class="obj fill-2" x="634.8" y="52" width="105.2" height="36" rx="3"/>
   <text class="sl ink" x="687.4" y="67.25" text-anchor="middle">COMMERCE,</text>
   <text class="sl ink" x="687.4" y="78.75" text-anchor="middle">LICENSING</text>
@@ -45,12 +50,16 @@
   <text class="sl" x="687.4" y="115.5" text-anchor="middle">CORPUS IS WORTH</text>
   <text class="sl" x="687.4" y="127" text-anchor="middle">BUYING</text>
   <text class="sl" x="202.6" y="168" text-anchor="middle">FOUNDATION</text>
+  <rect class="obj lip" x="150" y="183" width="105.2" height="36" rx="3"/>
   <rect class="obj fill-2" x="150" y="180" width="105.2" height="36" rx="3"/>
   <text class="sl ink" x="202.6" y="201" text-anchor="middle">TAKE RATE</text>
+  <rect class="obj lip" x="271.2" y="183" width="105.2" height="36" rx="3"/>
   <rect class="obj fill-2" x="271.2" y="180" width="105.2" height="36" rx="3"/>
   <text class="sl ink" x="323.8" y="201" text-anchor="middle">PROTECTION</text>
+  <rect class="obj lip" x="392.4" y="183" width="105.2" height="36" rx="3"/>
   <rect class="obj fill-2" x="392.4" y="180" width="105.2" height="36" rx="3"/>
   <text class="sl ink" x="445" y="201" text-anchor="middle">SELLER ADS</text>
+  <rect class="obj lip" x="513.6" y="183" width="105.2" height="36" rx="3"/>
   <rect class="obj fill-2" x="513.6" y="180" width="105.2" height="36" rx="3"/>
   <text class="sl ink" x="566.2" y="201" text-anchor="middle">SELLER PLANS</text>
   <rect class="slot" x="634.8" y="180" width="105.2" height="36" rx="3"/>
@@ -78,6 +87,7 @@
   <text class="sl" x="687.4" y="243.5" text-anchor="middle">OF PAYOUT TIMING,</text>
   <text class="sl" x="687.4" y="255" text-anchor="middle">NEVER A REASON</text>
   <!-- Legend -->
+  <rect class="obj lip" x="20" y="298" width="22" height="10" rx="3"/>
   <rect class="obj fill-2" x="20" y="295" width="22" height="10" rx="3"/>
   <text class="sl" x="50" y="303">MODEL ADDED, IN ORDER</text>
   <rect class="slot" x="213.4" y="295" width="22" height="10" rx="3"/>

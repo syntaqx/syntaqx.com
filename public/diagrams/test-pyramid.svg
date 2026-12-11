@@ -25,6 +25,7 @@
   <text class="tc hl" x="600" y="157">the function and input</text>
   <path class="tbl" d="M488,176L740,176"/>
   <!-- Foundation and contracts -->
+  <rect class="obj lip" x="124" y="179" width="316" height="26" rx="3"/>
   <rect class="obj fill-1" x="124" y="176" width="316" height="26" rx="3"/>
   <text class="sl ink" x="282" y="192" text-anchor="middle">STATIC: TYPES, LINTING, FORMATTING</text>
   <rect class="slot" x="124" y="216" width="316" height="26" rx="3"/>

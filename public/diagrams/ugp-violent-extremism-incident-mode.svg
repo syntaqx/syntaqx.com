@@ -3,26 +3,32 @@
   <defs><marker id="ugp-vi-ah" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="6" markerHeight="6" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path class="ah ink" d="M0,1.6L10,5L0,8.4Z"/></marker></defs>
   <!-- What starts an incident -->
   <rect class="obj fill-1" x="23" y="27" width="220" height="54" rx="3"/>
-  <rect class="obj plate" x="20" y="24" width="220" height="54" rx="3"/>
+  <rect class="obj plate soft" x="20" y="24" width="220" height="54" rx="3"/>
   <text class="sl ink" x="130" y="43" text-anchor="middle">EXTERNAL ACTIVATION</text>
   <text class="vs" x="130" y="55" text-anchor="middle">INDUSTRY CONSORTIUM OR</text>
   <text class="vs" x="130" y="66" text-anchor="middle">GOVERNMENT CRISIS PROTOCOL</text>
   <rect class="obj fill-1" x="267" y="27" width="220" height="54" rx="3"/>
-  <rect class="obj plate" x="264" y="24" width="220" height="54" rx="3"/>
+  <rect class="obj plate soft" x="264" y="24" width="220" height="54" rx="3"/>
   <text class="sl ink" x="374" y="43" text-anchor="middle">INTERNAL SIGNALS</text>
   <text class="vs" x="374" y="55" text-anchor="middle">A SPIKE IN REPORTS</text>
   <text class="vs" x="374" y="66" text-anchor="middle">OF ONE VIDEO</text>
   <!-- The incident mode -->
+  <rect class="obj lip" x="20" y="153" width="104" height="30" rx="3"/>
   <rect class="obj fill-2" x="20" y="150" width="104" height="30" rx="3"/>
   <text class="sl ink" x="72" y="168" text-anchor="middle">DECLARE</text>
+  <rect class="obj lip" x="143.2" y="153" width="104" height="30" rx="3"/>
   <rect class="obj fill-2" x="143.2" y="150" width="104" height="30" rx="3"/>
   <text class="sl ink" x="195.2" y="168" text-anchor="middle">LOAD HASHES</text>
+  <rect class="obj hl lip" x="266.4" y="153" width="104" height="30" rx="3"/>
   <rect class="obj hl" x="266.4" y="150" width="104" height="30" rx="3"/>
   <text class="sl ink" x="318.4" y="168" text-anchor="middle">TIGHTEN BANDS</text>
+  <rect class="obj lip" x="389.6" y="153" width="104" height="30" rx="3"/>
   <rect class="obj fill-2" x="389.6" y="150" width="104" height="30" rx="3"/>
   <text class="sl ink" x="441.6" y="168" text-anchor="middle">LIVE QUEUE</text>
+  <rect class="obj lip" x="512.8" y="153" width="104" height="30" rx="3"/>
   <rect class="obj fill-2" x="512.8" y="150" width="104" height="30" rx="3"/>
   <text class="sl ink" x="564.8" y="168" text-anchor="middle">SUPPRESS</text>
+  <rect class="obj lip" x="636" y="153" width="104" height="30" rx="3"/>
   <rect class="obj fill-2" x="636" y="150" width="104" height="30" rx="3"/>
   <rect class="obj" x="639" y="153" width="98" height="24" rx="1.5"/>
   <text class="sl ink" x="688" y="168" text-anchor="middle">CLOSE</text>

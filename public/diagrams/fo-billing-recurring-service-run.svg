@@ -3,12 +3,16 @@
   <defs><marker id="fo-brs-ah" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="6" markerHeight="6" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path class="ah ink" d="M0,1.6L10,5L0,8.4Z"/></marker><marker id="fo-brs-ah-hl" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="6" markerHeight="6" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path class="ah hl" d="M0,1.6L10,5L0,8.4Z"/></marker></defs>
   <!-- What comes due -->
   <text class="lt" x="20" y="28">WHAT COMES DUE</text>
+  <rect class="obj lip" x="20" y="43" width="150" height="28" rx="3"/>
   <rect class="obj fill-2" x="20" y="40" width="150" height="28" rx="3"/>
   <text class="sl ink" x="95" y="57" text-anchor="middle">BILLING PLAN</text>
+  <rect class="obj lip" x="210" y="43" width="150" height="28" rx="3"/>
   <rect class="obj fill-2" x="210" y="40" width="150" height="28" rx="3"/>
   <text class="sl ink" x="285" y="57" text-anchor="middle">PERIOD COMES DUE</text>
+  <rect class="obj lip" x="400" y="43" width="150" height="28" rx="3"/>
   <rect class="obj fill-2" x="400" y="40" width="150" height="28" rx="3"/>
   <text class="sl ink" x="475" y="57" text-anchor="middle">DRAFT INVOICE</text>
+  <rect class="obj lip" x="590" y="43" width="150" height="28" rx="3"/>
   <rect class="obj fill-2" x="590" y="40" width="150" height="28" rx="3"/>
   <text class="sl ink" x="665" y="57" text-anchor="middle">TAX QUOTE</text>
   <path class="flow hl" d="M170,54L210,54" marker-end="url(#fo-brs-ah-hl)"/>
@@ -19,16 +23,20 @@
   <circle class="dot hl" cx="550" cy="54" r="1.8"/>
   <!-- Down to the collection row -->
   <!-- What gets collected -->
+  <rect class="obj hl lip" x="20" y="115" width="150" height="28" rx="3"/>
   <rect class="obj hl" x="20" y="112" width="150" height="28" rx="3"/>
   <text class="sl ink" x="95" y="129" text-anchor="middle">FINALIZE</text>
+  <rect class="obj lip" x="210" y="115" width="150" height="28" rx="3"/>
   <rect class="obj fill-2" x="210" y="112" width="150" height="28" rx="3"/>
   <text class="sl ink" x="285" y="129" text-anchor="middle">AUTOPAY CHARGE</text>
+  <rect class="obj lip" x="400" y="115" width="150" height="28" rx="3"/>
   <rect class="obj fill-2" x="400" y="112" width="150" height="28" rx="3"/>
   <text class="sl ink" x="475" y="129" text-anchor="middle">APPLY PAYMENT</text>
+  <rect class="obj lip" x="590" y="115" width="150" height="28" rx="3"/>
   <rect class="obj fill-2" x="590" y="112" width="150" height="28" rx="3"/>
   <text class="sl ink" x="665" y="129" text-anchor="middle">ACCOUNTING SYNC</text>
-  <path class="flow hl" d="M665,68L665,90L95,90L95,112" marker-end="url(#fo-brs-ah-hl)"/>
-  <circle class="dot hl" cx="665" cy="68" r="1.8"/>
+  <path class="flow hl" d="M665,71L665,84Q665,90 659,90L101,90Q95,90 95,96L95,112" marker-end="url(#fo-brs-ah-hl)"/>
+  <circle class="dot hl" cx="665" cy="71" r="1.8"/>
   <path class="flow hl" d="M170,126L210,126" marker-end="url(#fo-brs-ah-hl)"/>
   <circle class="dot hl" cx="170" cy="126" r="1.8"/>
   <path class="flow hl" d="M360,126L400,126" marker-end="url(#fo-brs-ah-hl)"/>
@@ -41,7 +49,7 @@
   <!-- No payment method on file -->
   <rect class="slot" x="210" y="182" width="150" height="28" rx="3"/>
   <text class="sl" x="285" y="199" text-anchor="middle">SEND PAYMENT LINK</text>
-  <path class="flow alt" d="M285,140L285,182" marker-end="url(#fo-brs-ah)"/>
-  <circle class="dot" cx="285" cy="140" r="1.8"/>
-  <text class="sl ko" x="291" y="164">NO METHOD ON FILE</text>
+  <path class="flow alt" d="M285,143L285,182" marker-end="url(#fo-brs-ah)"/>
+  <circle class="dot" cx="285" cy="143" r="1.8"/>
+  <text class="sl ko" x="291" y="165.5">NO METHOD ON FILE</text>
 </svg>

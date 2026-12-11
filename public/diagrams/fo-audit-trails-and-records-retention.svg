@@ -66,6 +66,7 @@
   <rect class="slot" x="220" y="332" width="420" height="10"/>
   <text class="tc" x="648" y="340.2">5 years</text>
   <!-- Footnotes -->
+  <rect class="obj lip" x="20" y="371" width="22" height="10" rx="3"/>
   <rect class="obj fill-2" x="20" y="368" width="22" height="10" rx="3"/>
   <text class="sl" x="50" y="376">MINIMUM RETENTION</text>
   <rect class="slot" x="199.2" y="368" width="22" height="10" rx="3"/>

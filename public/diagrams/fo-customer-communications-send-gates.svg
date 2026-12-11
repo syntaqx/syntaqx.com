@@ -3,16 +3,22 @@
   <defs><marker id="fo-ccs-ah" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="6" markerHeight="6" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path class="ah ink" d="M0,1.6L10,5L0,8.4Z"/></marker><marker id="fo-ccs-ah-hl" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="6" markerHeight="6" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path class="ah hl" d="M0,1.6L10,5L0,8.4Z"/></marker></defs>
   <!-- Checked at send time, in this order -->
   <text class="lt" x="20" y="28">CHECKED AT SEND TIME, IN THIS ORDER</text>
+  <rect class="obj lip" x="20" y="45" width="104" height="28" rx="3"/>
   <rect class="obj fill-2" x="20" y="42" width="104" height="28" rx="3"/>
   <text class="sl ink" x="72" y="59" text-anchor="middle">MESSAGE DUE</text>
+  <rect class="obj lip" x="143.2" y="45" width="104" height="28" rx="3"/>
   <rect class="obj fill-2" x="143.2" y="42" width="104" height="28" rx="3"/>
   <text class="sl ink" x="195.2" y="59" text-anchor="middle">JOB UNCHANGED?</text>
+  <rect class="obj lip" x="266.4" y="45" width="104" height="28" rx="3"/>
   <rect class="obj fill-2" x="266.4" y="42" width="104" height="28" rx="3"/>
   <text class="sl ink" x="318.4" y="59" text-anchor="middle">CONSENT OK?</text>
+  <rect class="obj lip" x="389.6" y="45" width="104" height="28" rx="3"/>
   <rect class="obj fill-2" x="389.6" y="42" width="104" height="28" rx="3"/>
   <text class="sl ink" x="441.6" y="59" text-anchor="middle">SEND WINDOW?</text>
+  <rect class="obj lip" x="512.8" y="45" width="104" height="28" rx="3"/>
   <rect class="obj fill-2" x="512.8" y="42" width="104" height="28" rx="3"/>
   <text class="sl ink" x="564.8" y="59" text-anchor="middle">RENDER, LINK</text>
+  <rect class="obj hl lip" x="636" y="45" width="104" height="28" rx="3"/>
   <rect class="obj hl" x="636" y="42" width="104" height="28" rx="3"/>
   <text class="sl ink" x="688" y="59" text-anchor="middle">HAND OFF</text>
   <path class="flow hl" d="M124,56L143.2,56" marker-end="url(#fo-ccs-ah-hl)"/>
@@ -28,28 +34,28 @@
   <!-- Exits -->
   <rect class="slot" x="143.2" y="104" width="104" height="28" rx="3"/>
   <text class="sl" x="195.2" y="121" text-anchor="middle">DROP: STALE</text>
-  <path class="flow alt" d="M195.2,70L195.2,104" marker-end="url(#fo-ccs-ah)"/>
-  <circle class="dot" cx="195.2" cy="70" r="1.8"/>
+  <path class="flow alt" d="M195.2,73L195.2,104" marker-end="url(#fo-ccs-ah)"/>
+  <circle class="dot" cx="195.2" cy="73" r="1.8"/>
   <text class="sl" x="195.2" y="148" text-anchor="middle">CANCELLED, MOVED</text>
   <rect class="slot" x="266.4" y="104" width="104" height="28" rx="3"/>
   <text class="sl" x="318.4" y="121" text-anchor="middle">SUPPRESS</text>
-  <path class="flow alt" d="M318.4,70L318.4,104" marker-end="url(#fo-ccs-ah)"/>
-  <circle class="dot" cx="318.4" cy="70" r="1.8"/>
+  <path class="flow alt" d="M318.4,73L318.4,104" marker-end="url(#fo-ccs-ah)"/>
+  <circle class="dot" cx="318.4" cy="73" r="1.8"/>
   <text class="sl" x="318.4" y="148" text-anchor="middle">STOP, NO OPT-IN</text>
   <rect class="slot" x="389.6" y="104" width="104" height="28" rx="3"/>
   <text class="sl" x="441.6" y="121" text-anchor="middle">DEFER</text>
-  <path class="flow alt" d="M441.6,70L441.6,104" marker-end="url(#fo-ccs-ah)"/>
-  <circle class="dot" cx="441.6" cy="70" r="1.8"/>
+  <path class="flow alt" d="M441.6,73L441.6,104" marker-end="url(#fo-ccs-ah)"/>
+  <circle class="dot" cx="441.6" cy="73" r="1.8"/>
   <text class="sl" x="441.6" y="148" text-anchor="middle">QUIET HOURS</text>
   <rect class="slot" x="512.8" y="104" width="104" height="28" rx="3"/>
   <text class="sl" x="564.8" y="121" text-anchor="middle">FALLBACK TEXT</text>
-  <path class="flow alt" d="M564.8,70L564.8,104" marker-end="url(#fo-ccs-ah)"/>
-  <circle class="dot" cx="564.8" cy="70" r="1.8"/>
+  <path class="flow alt" d="M564.8,73L564.8,104" marker-end="url(#fo-ccs-ah)"/>
+  <circle class="dot" cx="564.8" cy="73" r="1.8"/>
   <text class="sl" x="564.8" y="148" text-anchor="middle">MISSING LOCALE</text>
   <rect class="slot" x="636" y="104" width="104" height="28" rx="3"/>
   <text class="sl" x="688" y="121" text-anchor="middle">RETRY OR STOP</text>
-  <path class="flow alt" d="M688,70L688,104" marker-end="url(#fo-ccs-ah)"/>
-  <circle class="dot" cx="688" cy="70" r="1.8"/>
+  <path class="flow alt" d="M688,73L688,104" marker-end="url(#fo-ccs-ah)"/>
+  <circle class="dot" cx="688" cy="73" r="1.8"/>
   <text class="sl" x="688" y="148" text-anchor="middle">PROVIDER ERROR</text>
   <text class="sl" x="740" y="178" text-anchor="end">EVERY OUTCOME, SENT OR NOT, IS WRITTEN TO THE MESSAGE LOG</text>
 </svg>

@@ -11,18 +11,22 @@
   <text class="lt" x="20" y="178">COGNITION</text>
   <text class="vs" x="20" y="191">THEORETICAL KNOWLEDGE</text>
   <!-- The four kinds -->
+  <rect class="obj lip" x="200" y="53" width="262" height="76" rx="3"/>
   <rect class="obj fill-2" x="200" y="50" width="262" height="76" rx="3"/>
   <text class="sl ink" x="331" y="80" text-anchor="middle">TUTORIALS</text>
   <text class="vs" x="331" y="92" text-anchor="middle">A LESSON WITH A RESULT</text>
   <text class="vs" x="331" y="103" text-anchor="middle">THE LEARNER IS SURE TO REACH</text>
+  <rect class="obj lip" x="478" y="53" width="262" height="76" rx="3"/>
   <rect class="obj fill-2" x="478" y="50" width="262" height="76" rx="3"/>
   <text class="sl ink" x="609" y="80" text-anchor="middle">HOW-TO GUIDES</text>
   <text class="vs" x="609" y="92" text-anchor="middle">STEPS TO A GOAL THE</text>
   <text class="vs" x="609" y="103" text-anchor="middle">READER ALREADY HAS</text>
+  <rect class="obj lip" x="200" y="145" width="262" height="76" rx="3"/>
   <rect class="obj fill-2" x="200" y="142" width="262" height="76" rx="3"/>
   <text class="sl ink" x="331" y="172" text-anchor="middle">EXPLANATION</text>
   <text class="vs" x="331" y="184" text-anchor="middle">WHY IT WORKS THIS WAY:</text>
   <text class="vs" x="331" y="195" text-anchor="middle">CONTEXT, HISTORY, TRADEOFFS</text>
+  <rect class="obj lip" x="478" y="145" width="262" height="76" rx="3"/>
   <rect class="obj fill-2" x="478" y="142" width="262" height="76" rx="3"/>
   <text class="sl ink" x="609" y="172" text-anchor="middle">REFERENCE</text>
   <text class="vs" x="609" y="184" text-anchor="middle">THE MACHINERY, DESCRIBED:</text>

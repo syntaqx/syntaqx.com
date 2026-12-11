@@ -4,30 +4,36 @@
   <!-- The funnel: each step removes resources -->
   <rect class="slot" x="41" y="20" width="560" height="24" rx="3"/>
   <text class="sl" x="321" y="35" text-anchor="middle">EVERY RESOURCE IN THE TENANT</text>
+  <rect class="obj lip" x="71" y="63" width="500" height="24" rx="3"/>
   <rect class="obj fill-2" x="71" y="60" width="500" height="24" rx="3"/>
   <text class="sl ink" x="321" y="75" text-anchor="middle">TERRITORY: A POLYGON COVERS THE ADDRESS</text>
+  <rect class="obj lip" x="101" y="103" width="440" height="24" rx="3"/>
   <rect class="obj fill-2" x="101" y="100" width="440" height="24" rx="3"/>
   <text class="sl ink" x="321" y="115" text-anchor="middle">MEMBERSHIP: ASSIGNED THERE ON THAT DATE</text>
+  <rect class="obj lip" x="131" y="143" width="380" height="24" rx="3"/>
   <rect class="obj fill-2" x="131" y="140" width="380" height="24" rx="3"/>
   <text class="sl ink" x="321" y="155" text-anchor="middle">AVAILABILITY: SHIFT, HOURS, ABSENCES</text>
+  <rect class="obj lip" x="161" y="183" width="320" height="24" rx="3"/>
   <rect class="obj fill-2" x="161" y="180" width="320" height="24" rx="3"/>
   <text class="sl ink" x="321" y="195" text-anchor="middle">ELIGIBILITY: SKILLS, LEVEL, LICENSE</text>
+  <rect class="obj lip" x="191" y="223" width="260" height="24" rx="3"/>
   <rect class="obj fill-2" x="191" y="220" width="260" height="24" rx="3"/>
   <text class="sl ink" x="321" y="235" text-anchor="middle">CAPACITY: ROOM LEFT IN THE SLOT</text>
+  <rect class="obj hl lip" x="221" y="263" width="200" height="24" rx="3"/>
   <rect class="obj hl" x="221" y="260" width="200" height="24" rx="3"/>
   <text class="sl ink" x="321" y="275" text-anchor="middle">CANDIDATES, GRADED</text>
   <path class="flow" d="M321,44L321,60" marker-end="url(#fo-tcf-ah)"/>
   <circle class="dot" cx="321" cy="44" r="1.8"/>
-  <path class="flow" d="M321,84L321,100" marker-end="url(#fo-tcf-ah)"/>
-  <circle class="dot" cx="321" cy="84" r="1.8"/>
-  <path class="flow" d="M321,124L321,140" marker-end="url(#fo-tcf-ah)"/>
-  <circle class="dot" cx="321" cy="124" r="1.8"/>
-  <path class="flow" d="M321,164L321,180" marker-end="url(#fo-tcf-ah)"/>
-  <circle class="dot" cx="321" cy="164" r="1.8"/>
-  <path class="flow" d="M321,204L321,220" marker-end="url(#fo-tcf-ah)"/>
-  <circle class="dot" cx="321" cy="204" r="1.8"/>
-  <path class="flow hl" d="M321,244L321,260" marker-end="url(#fo-tcf-ah-hl)"/>
-  <circle class="dot hl" cx="321" cy="244" r="1.8"/>
+  <path class="flow" d="M321,87L321,100" marker-end="url(#fo-tcf-ah)"/>
+  <circle class="dot" cx="321" cy="87" r="1.8"/>
+  <path class="flow" d="M321,127L321,140" marker-end="url(#fo-tcf-ah)"/>
+  <circle class="dot" cx="321" cy="127" r="1.8"/>
+  <path class="flow" d="M321,167L321,180" marker-end="url(#fo-tcf-ah)"/>
+  <circle class="dot" cx="321" cy="167" r="1.8"/>
+  <path class="flow" d="M321,207L321,220" marker-end="url(#fo-tcf-ah)"/>
+  <circle class="dot" cx="321" cy="207" r="1.8"/>
+  <path class="flow hl" d="M321,247L321,260" marker-end="url(#fo-tcf-ah-hl)"/>
+  <circle class="dot hl" cx="321" cy="247" r="1.8"/>
   <!-- Hard and soft -->
   <path class="flow" d="M611,60H617V244H611"/>
   <text class="sl" x="629" y="149.5">HARD RULES:</text>
