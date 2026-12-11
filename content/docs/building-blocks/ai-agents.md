@@ -1,6 +1,6 @@
 +++
 title = "AI Agents in the Product"
-description = "Agents that act for customers and operators: narrow tools, typed results, decisions in code, identity checks, handoff, evals, auditing and the law."
+description = "Agents that act for customers and operators: checked actions, typed results, decisions in code, identity checks, handoff, evals, auditing and the law."
 category = "Building Blocks"
 order = 471
 tags = ["architecture", "ai", "agents", "llm", "audit"]
@@ -13,9 +13,22 @@ The shape every serious implementation converges on: **the model holds the conve
 
 ## Tools, Not Database Access
 
-Give the agent the same API your own customer-facing UI uses, then narrow it further. Not a SQL connection, not an admin token, not "the internal API, it's easier." The customer UI's API already scopes every request to one account and enforces the business rules; the agent inherits all of it for free.
+Give the agent the same API your own customer-facing UI uses. Not a SQL connection, not an admin token, not "the internal API, it's easier." The customer UI's API already scopes every request to one account and enforces the business rules; the agent inherits all of it for free.
 
-A SaaS billing support agent might get four tools:
+My default: **a small set of general tools with simple interfaces, as long as every action behind them is checked at the boundary.** Two are often enough: one that discovers the actions this caller may take, with their input schemas, and one that calls an action by name.
+
+```json
+[
+  { "name": "find_actions", "input": { "query": "string" } },
+  { "name": "call_action", "input": { "action": "string", "input": "object" } }
+]
+```
+
+The boundary lives in the actions, not in the tool count. Each call is checked against the caller's permissions and the token's scopes, and a write that needs approval waits for it, exactly as when the UI makes the call. A general tool gives the agent nothing those checks don't already allow, and doesn't become a ceiling on what a better model can do. Anthropic's guidance on agent harnesses says the same: "Give Claude general tools with simple interfaces," "Avoid overlapping, single-purpose tools," and keep "narrow tools that enforce a boundary or that testing shows are useful" ([Unhobbling agent harnesses](https://claude.dev/blog/unhobbling-agent-harnesses/)).
+
+Keep a narrow tool where the tool itself is the boundary: a lookup that can only read, for an agent that must never write, or an action exposed through a channel with no per-action checks behind it. Keep one too where your evals show it does better. What to avoid is a drawer of overlapping single-purpose tools (`get_invoice`, `get_invoices_for_month`, `search_invoices`) that differ only in shape and leave the model guessing which to use.
+
+Whichever shape the tools take, the actions behind them follow the same rules. A SaaS billing support agent might be able to find four:
 
 ```json
 [
@@ -28,16 +41,16 @@ A SaaS billing support agent might get four tools:
 
 Notice what's missing:
 
-- **No account ID.** The account comes from the authenticated session, not from the model. A tool that accepts `account_id` lets a confused or manipulated model act on someone else's account, which is the [object-level authorization](/docs/security/authorization#where-checks-belong) bug in a new costume.
+- **No account ID.** The account comes from the authenticated session, not from the model. An action that accepts `account_id` lets a confused or manipulated model act on someone else's account, which is the [object-level authorization](/docs/security/authorization#where-checks-belong) bug in a new costume.
 - **No free-form amounts or dates.** The agent picks a plan from the catalog; it can't invent a price, a discount or a refund amount.
-- **No refund tool at all.** Refunds go to a person through `hand_off`. You add the tool later, with a cap, once evals and audit records show the agent handles the simpler actions well.
+- **No refund action at all.** Refunds go to a person through `hand_off`. You add the action later, with a cap, once evals and audit records show the agent handles the simpler actions well.
 - **Choices come from the system.** A home-services booking agent gets `list_slots`, which returns only slots the availability engine already accepts, and `request_booking` takes a `slot_id` from that list. The model chooses among valid options instead of composing one.
 
-My rule: **every tool is reviewed like a new endpoint,** because it changes what the agent can do to customers.
+My rule: **every action the agent can reach is reviewed like a new endpoint,** because it changes what the agent can do to customers.
 
 ## Typed Results
 
-Each tool returns a typed result the model must relay, not prose it can paraphrase into something else. Distinguish the outcomes the customer needs to hear differently:
+Each action returns a typed result the model must relay, not prose it can paraphrase into something else. Distinguish the outcomes the customer needs to hear differently:
 
 ```go tab="Go"
 // One of Booked, SlotTaken, Denied or Failed; the unexported method seals the set.
@@ -100,6 +113,16 @@ The model decides what to propose. Deterministic code decides what happens. Ever
 - **One policy function.** The tool handler calls the same policy layer every other caller goes through, with the agent as the actor: `can(actor, action, resource)`. That's the [Authorization](/docs/security/authorization) chapter's rule, and it means a policy change applies to the UI, the API and the agent at once.
 - **Reversible actions can be automatic; irreversible ones get a person.** A moderation agent can hide a reported chat message pending review or apply a short mute, because both undo cleanly. A permanent ban, a forfeited balance or a cancelled contract goes to a human queue with the agent's reasoning attached.
 - **Policies, not prompts.** "Offer to pause before cancelling" is a step in the cancellation flow your code enforces, not a sentence in the system prompt you hope survives the next model upgrade.
+
+## Instructions and Limits
+
+With the rules in code, the prompt is left to say what the job is. Write it for the model you run now, not the one the harness was first built for; structure that helped an older model can hold a newer one back ([Unhobbling agent harnesses](https://claude.dev/blog/unhobbling-agent-harnesses/)).
+
+- **Goals, reasons and what done looks like,** not a fixed sequence of steps. Prescribe an order only where the order or completeness matters, and for each rule you keep, say when it applies and why.
+- **The effort setting controls how hard it works,** not IMPORTANT, MUST or CRITICAL in capitals. Boosters are an uncalibrated way to ask for more effort; if answers look shallow, raise effort before adding instructions. Don't script the model's reasoning or require it to write its reasoning out; current models think before they act without being told to.
+- **One completion check against clear criteria,** on the finished work, with specific failures sent back and a limit on retries. A reviewer on every step, or a standing "double-check everything" instruction, adds cost without adding accuracy.
+- **Show the real limits.** Tell the agent the time and tokens it actually has and whether to finish quickly or use what's available. A budget too small for the task makes it cut corners; hard limits stay, as backstops.
+- **Delegate when it's worth it, not by rule.** Say when a sub-agent helps and let the agent split work by the context each part needs. A mandatory handoff to a fixed specialist mostly repeats work.
 
 ## Identity Before Account Actions
 
@@ -201,7 +224,8 @@ This is not legal advice, and the rules change quickly. [Consumer Contact](/docs
 
 ## Checklist
 
-- **Expose tools, not data:** the customer-facing API, narrowed, scoped by the session, returning only valid choices.
+- **Expose actions, not data:** a few general tools over the customer-facing API, every action checked at the boundary, scoped by the session, returning only valid choices; narrow tools only where the tool is the boundary or evals favor it.
+- **Instruct with goals, not scripts:** the goal, the reasons and what done looks like; the effort setting instead of emphasis; real limits shown; one completion check.
 - **Return typed results** that distinguish done, denied, taken and failed, and confirm from the result.
 - **Decide in code:** per-action permissions off by default, caps, one policy layer, humans for irreversible actions.
 - **Verify identity in proportion to the action,** through a channel the account owns, and keep secrets out of the conversation.
@@ -232,4 +256,5 @@ This is not legal advice, and the rules change quickly. [Consumer Contact](/docs
 
 **In practice**
 
+- [Anthropic: Unhobbling agent harnesses](https://claude.dev/blog/unhobbling-agent-harnesses/), Lance Martin (2026): general tools, completion checks, goals over steps, effort over boosters, real limits and optional delegation
 - [Manatt: AI Gone Wild: Airline Has to Honor a Refund Policy Its Chatbot Fabricated](https://manatt.com/insights/newsletters/advertising-law/ai-gone-wild-airline-has-to-honor-a-refund-policy), a tribunal holding a business to its chatbot's statements

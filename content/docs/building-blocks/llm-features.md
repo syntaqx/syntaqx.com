@@ -134,6 +134,7 @@ A prompt edit, a model upgrade, a new retrieval setting: each changes behavior, 
 The prompt is part of the program. It lives in the repository next to the code that calls it, reviewed like code, with a version ID that travels with every call.
 
 - **Every result records its versions:** model, prompt version, retrieval index version. When a summary is wrong, you need to know which combination produced it, and when quality drops on Tuesday, which release did it.
+- **Write for the model you run.** State the goal, why it matters and what a good result looks like, instead of a script of steps. Ask for more care with the effort setting, not IMPORTANT or MUST in capitals, and don't demand the reasoning written out or a "double-check your answer" pass: validation and evals are the check. Instructions written for an older model can hold a newer one back, so prune them when the model changes and let the evals confirm it ([Unhobbling agent harnesses](https://claude.dev/blog/unhobbling-agent-harnesses/)).
 - **Templates are data, instructions are code.** User content goes in clearly delimited data sections, never concatenated into instructions; how much that protects you is in [AI & LLM Security](/docs/security/ai-security#prompt-injection-is-unsolved).
 - **Roll out like code.** A new prompt version ships behind a flag to a slice of traffic, with evals passed and online metrics compared before it becomes the default.
 - **Results that persist get an audit trail.** A classification that routed a ticket, an extracted amount that pre-filled a payment: record the model and prompt version and who confirmed it, as [Audit Trails](/docs/building-blocks/audit-trails#automated-and-ai-decisions) describes for automated decisions.
@@ -156,7 +157,7 @@ Token costs scale with traffic, prompt size and output length, and a feature tha
 - **Put stable content first and cache it.** Instructions, examples and shared reference material at the start, the per-request content at the end. Anthropic prices cache reads at "0.1 times the base input tokens price" for most models, with cache writes at 1.25 times for the default five-minute lifetime and 2 times for one hour, and requires "100 percent identical prompt segments" up to the cache marker. OpenAI caches automatically ("prompt caching is enabled by default for supported OpenAI models") for prompts of at least 1,024 tokens on current models and tells you to "put stable developer instructions and shared reference material first." A timestamp at the top of the system prompt defeats both.
 - **Batch what isn't interactive.** Backfills, nightly re-classification and eval runs go through batch APIs: Anthropic's Message Batches cut costs "by 50 percent," with most batches finishing in under an hour and results available once every request completes or after 24 hours, whichever comes first.
 - **Budget per tenant and per user.** Token budgets and rate limits per tenant and per user bound what a heavy user or an abusive one can spend ([Rate Limiting](/docs/requests/rate-limiting)). A budget that's exhausted degrades the feature for that tenant, not the whole product.
-- **Cap output.** Set `max_tokens` from what the feature needs. A summary that should be three sentences doesn't need a 4,000-token ceiling, and a runaway generation is both slow and billed.
+- **Keep `max_tokens` high, as a backstop.** A tight limit doesn't make answers shorter; it cuts them off mid-thought, and a truncated answer is an invalid one (above). Models that think before answering spend output tokens on that too. Govern length through the instructions ("three sentences, for an agent who will read the thread anyway") and the effort setting where the provider has one, and enforce it in validation, as `ParseTriage` does. The high ceiling still stops a runaway generation, and per-tenant budgets bound the spend. Size it down only where a hard cap on output is itself the requirement.
 
 ## When the Model Isn't There
 
@@ -197,7 +198,7 @@ For the expensive-mistake rows of the table at the top, the model drafts and a p
 - **Evals per feature in CI:** code-graded first, calibrated LLM judges second, every reported failure added.
 - **Version prompts as code** and record model, prompt and index versions on every result.
 - **Stream what people read, background what code reads,** with a deadline on every call.
-- **Account tokens per feature and tenant,** cache stable prefixes, batch what isn't interactive, budget per tenant.
+- **Account tokens per feature and tenant,** cache stable prefixes, batch what isn't interactive, budget per tenant, and keep `max_tokens` high as a backstop while instructions and effort govern length.
 - **A fallback model and a degraded mode** for every feature, designed before launch.
 - **Know each endpoint's retention terms,** minimize what's sent, and list the provider as a processor.
 - **Real human review** with evidence beside every draft, and the decision recorded.
@@ -220,5 +221,6 @@ For the expensive-mistake rows of the table at the top, the model drafts and a p
 **In practice**
 
 - [Anthropic: Introducing Contextual Retrieval](https://www.anthropic.com/engineering/contextual-retrieval), whole-corpus prompting under 200,000 tokens, contextual chunks, hybrid retrieval, reranking and top-20 retrieval
+- [Anthropic: Unhobbling agent harnesses](https://claude.dev/blog/unhobbling-agent-harnesses/), Lance Martin (2026): goals over scripted steps, effort over boosters, and removing structure newer models don't need
 - [Liu et al.: Lost in the Middle: How Language Models Use Long Contexts](https://arxiv.org/abs/2307.03172), position effects in long contexts
 - [Zheng et al.: Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena](https://arxiv.org/abs/2306.05685), agreement with human preferences and judge biases
