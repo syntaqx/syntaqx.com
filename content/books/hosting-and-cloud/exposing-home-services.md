@@ -339,7 +339,7 @@ The dates belong in the inventory next to `restore_tested`: a service whose last
 - [Cloudflare Docs: Origin parameters](https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/configure-tunnels/cloudflared-parameters/origin-parameters/), `httpHostHeader` and `originServerName`
 - [Cloudflare Docs: Add a self-hosted public application](https://developers.cloudflare.com/cloudflare-one/access-controls/applications/http-apps/self-hosted-public-app/), deny by default, policies and identity providers
 - [Cloudflare Docs: One-time PIN login](https://developers.cloudflare.com/cloudflare-one/integrations/identity-providers/one-time-pin/), PIN expiry and policy-gated email
-- [Cloudflare: SASE and Zero Trust plans](https://www.cloudflare.com/plans/sase-zero-trust.md), the 50-user free plan and $7 per user pay-as-you-go, as of October 2026
+- [Cloudflare: SASE and Zero Trust plans](https://www.cloudflare.com/plans/), the 50-user free plan and $7 per user pay-as-you-go, as of October 2026
 - [Cloudflare: Updated terms of service](https://blog.cloudflare.com/updated-tos/), May 16, 2023, section 2.8, the HTML construct dropped, the move to CDN terms and Stream, Images and R2
 - [Cloudflare: Service-Specific Terms, Application Services](https://www.cloudflare.com/service-specific-terms-application-services/), updated September 28, 2026, the CDN video and large-file restriction
 
