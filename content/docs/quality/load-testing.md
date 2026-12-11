@@ -83,6 +83,8 @@ Load tests spend real money and other people's capacity, so I plan them like any
 
 ## Capacity Planning
 
+Forecasting, headroom and quotas are in [Capacity Planning](/docs/operations/capacity-planning); this section is what load tests feed into it.
+
 - **Find the bottleneck, then the next one.** Load tests end at the first thing that saturates: connection pools, a lock, a downstream rate limit. Fix it and test again.
 - **Know your headroom:** current peak versus the breakpoint. Revisit it as traffic grows, not after an outage.
 - **Account for the limits you don't control,** like provider quotas and third-party rate limits. Take them from the provider's documentation and build them into your mocks, rather than load testing someone else's API. Your capacity is the smallest of them.

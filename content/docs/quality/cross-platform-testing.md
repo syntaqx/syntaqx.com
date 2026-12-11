@@ -86,6 +86,19 @@ Publish the tiers where support and sales can see them, and decide what the prod
 - **Keep the data fresh.** Queries like `> 0.5%` and `last 2 versions` are resolved against a usage database that ships in a dependency. Update it with [`update-browserslist-db`](https://github.com/browserslist/update-db) on the same schedule as other dependencies (a Dependabot group works), or the build targets last year's browsers.
 - **Mirror the tiers.** Full and functional tiers belong in the query; best effort doesn't, since nobody promised it a polyfill. The test matrix and the build list then describe the same browsers.
 
+## Publishing a Support Policy
+
+The matrix is what I test; the support policy is what I promise. Users, support and sales read it, so it lives on a public page in plain language, written so it doesn't need an edit every time a browser ships.
+
+- **A rule, not a version list.** "Safari 17 and later" goes stale on its own. A rolling rule stays current: "browsers that support Baseline widely available features," where [Baseline](https://web.dev/baseline) calls a feature newly available once it works in every core browser (Chrome, Edge, Firefox and Safari, desktop and mobile) and widely available when "30 months have passed since the newly interoperable date." Browserslist queries work too: `last 2 versions, not dead` (dead meaning no official support or updates for 24 months), a time window such as `last 2 years`, or `baseline widely available` itself, so the published sentence and the [build target](#browserslist-in-practice) can be the same rule.
+- **Tiers, each with a bug promise.** _Fully supported_: everything works, and bugs are fixed at normal priority. _Works with a degraded experience_: core journeys work, some features fall back or are missing; anything that blocks a journey is fixed, cosmetic issues may not be. _Unsupported_: it may work, with no promise; a report is closed with a link to the policy unless it reproduces in a supported browser. Back each tier with a [test tier](#tiers-of-support) (full behind fully supported, functional and best effort behind degraded), so nothing is promised that isn't tested.
+- **Mobile OS floors.** Native apps state the minimum iOS and Android versions and the app's support window, set from store requirements and your own usage ([Minimum OS Versions](/docs/frontend/mobile-apps#minimum-os-versions)). On iOS, Safari ships with the OS, so the OS floor is the mobile web floor too.
+- **Enterprise customers and pinned browsers.** Managed fleets pin versions or run extended releases such as Firefox ESR. Ask during sales, write any exception into the contract with an end date, and treat it as a contractual commitment (full tier regardless of share). One customer's exception shouldn't silently widen the policy for everyone.
+- **Tell users, don't block them.** Detect missing features rather than parsing user-agent strings, and show a dismissible notice that links the policy and says what won't work. Block only when the core journey can't function, and then name a browser that works. Never a blank screen.
+- **Revisit on a schedule.** Review the rule with the quarterly matrix review, from the same analytics: the share of sessions and revenue outside it, and how many reports come from unsupported browsers. Announce any tightening with a date, as in [dropping a browser](#versions-and-dropping-a-browser).
+
+My default: Baseline widely available as the published rule, three tiers on one public page, and a non-blocking notice for everything below it.
+
 ## Real Devices, Emulators and Device Clouds
 
 - **Emulation in the browser** (Playwright's [device descriptors](https://playwright.dev/docs/emulation): viewport, user agent, touch, pixel ratio) is a desktop engine pretending. It's right for layout and responsive checks on every pull request and wrong for anything about the real device: performance, memory, keyboard behavior, safe areas, OS dialogs.
@@ -171,7 +184,8 @@ Run the visual and functional suites in a pseudo-locale as well as the default o
 - [BrowserStack Local](https://www.browserstack.com/docs/automate/selenium/local-testing-introduction), reaching internal and private environments from the cloud
 - [Playwright: Parallelism](https://playwright.dev/docs/test-parallel), workers and sharding a suite across machines
 - [Baseline](https://web.dev/baseline), newly and widely available features across the core browsers
-- [Browserslist](https://github.com/browserslist/browserslist), the shared browser list, its `defaults` query and `--coverage`
+- [web-features: Baseline](https://github.com/web-platform-dx/web-features/blob/main/docs/baseline.md), how the newly and widely available statuses and the core browser set are computed
+- [Browserslist](https://github.com/browserslist/browserslist), the shared browser list, its `defaults`, `not dead`, time-based and `baseline widely available` queries, and `--coverage`
 - [update-browserslist-db](https://github.com/browserslist/update-db), refreshing the browser usage data queries resolve against
 - [Chrome: A faster release cycle](https://developer.chrome.com/blog/faster-release-cycle), the move to a four-week stable cycle
 - [MDN: forced-colors](https://developer.mozilla.org/en-US/docs/Web/CSS/@media/forced-colors), detecting forced color palettes such as Windows High Contrast mode

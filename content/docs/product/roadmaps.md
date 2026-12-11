@@ -12,6 +12,8 @@ The fix is structural: commit to problems instead of features, and give engineer
 
 ## Commit to Problems, Not Features
 
+The roadmap carries out a strategy; writing that strategy and planning the year are in [Engineering Strategy & Planning](/docs/leadership/engineering-strategy).
+
 A roadmap is a statement of intent, and its job is alignment: everyone knows which problems the team is working on now, which come next, and which are on the horizon. A dated list of features does that badly, because it commits to solutions before anyone has [learned enough](/docs/product/discovery) to pick them, and it turns every change of plan into a missed promise.
 
 - **Rows are problems.** Each one points at a [problem statement](/docs/product/problem-statements): who has it, what better looks like, and how much it's worth. Which problem goes in "now" is a [prioritization](/docs/product/prioritization) call, made on cost of delay and an outcome metric.

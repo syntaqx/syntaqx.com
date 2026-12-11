@@ -74,7 +74,7 @@ Use `TEXT` with a `CHECK` constraint, with lowercase snake_case values that matc
 status TEXT NOT NULL CHECK (status IN ('pending', 'authorized', 'captured', 'settled', 'failed', 'voided'))
 ```
 
-Native `ENUM` types look tidier but are harder to change: values can be added but not easily removed or renamed, and changes interact awkwardly with transactions and migrations. A `CHECK` constraint is replaced like any other. A lookup table is the right choice when values carry their own data (a display name, an ordering) or change without a deploy.
+Native `ENUM` types look tidier but are harder to change ([Schema Design](/docs/database/schema-design) compares the options): values can be added and renamed but not removed or reordered, and changes interact awkwardly with transactions and migrations. A `CHECK` constraint is replaced like any other. A lookup table is the right choice when values carry their own data (a display name, an ordering) or change without a deploy.
 
 ## Constraints and Indexes Have Predictable Names
 

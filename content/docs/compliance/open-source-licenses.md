@@ -165,6 +165,8 @@ A CLA that assigns copyright or grants broad relicensing rights is what lets a c
 
 ## Publishing Your Own Code
 
+The license is one decision among several; releasing and maintaining a project is in [Publishing Open Source](/docs/development/publishing-open-source).
+
 A repository without a license isn't open source. As choosealicense.com puts it, without one "the work is under exclusive copyright by default" and "nobody else can copy, distribute, or modify your work". Publishing code means choosing:
 
 - **Apache-2.0** is my default for libraries and tools a company publishes: permissive, with the explicit patent grant and termination.
