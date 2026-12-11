@@ -208,7 +208,7 @@ An email is a message that sits in an inbox for years, gets forwarded, gets scan
 - **A `GET` never consumes anything.** Mail scanners fetch links before delivery, link previews fetch them in chat, and prefetchers fetch them in browsers. A magic link that signs in, confirms, unsubscribes or downloads on `GET` is spent by a robot before the person clicks. The link opens a page; a button on that page `POST`s. The same rule, for chat unfurlers, is in [Private Content](/docs/frontend/link-previews#private-content), and RFC 8058's one-click unsubscribe is a POST for the same reason ([RFC 8058](https://www.rfc-editor.org/rfc/rfc8058)).
 - **Bind sensitive links to the person.** A sign-in link opened on a different device than the one that requested it is worth a confirmation step; a forwarded invitation should require the invitee to sign in as the invited address.
 - **Don't put what the lock screen shouldn't show in the subject.** Subjects and preview text appear on notifications. "Your sign-in code" is fine; the code in the subject is a choice with tradeoffs (convenient, visible to anyone holding the phone).
-- **Teach one domain.** Every link in transactional mail points at your own domain or a subdomain of it. Phishing training tells people to check the domain; mail that sends them through a third-party tracking domain teaches them not to.
+- **Teach one domain.** Every link in transactional mail points at your own domain or a subdomain of it. Phishing training tells people to check the domain; mail that sends them through a third-party tracking domain teaches them not to. Short links follow the same rule ([Short Links](/docs/building-blocks/short-links)).
 
 ## BIMI, Optionally
 

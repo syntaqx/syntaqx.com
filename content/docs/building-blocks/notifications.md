@@ -132,6 +132,7 @@ Templates are versioned per tenant, purpose, channel and locale, and each messag
 
 - **Locale comes from the recipient,** with a defined fallback chain, and dates, times, numbers and currency go through `Intl`-style formatting, never string concatenation ([Internationalization](/docs/frontend/internationalization)).
 - **Count SMS segments at render time.** A text in GSM-7 fits 160 characters in one segment (153 per segment once split); one character outside that set, an emoji or many accented letters, switches the whole message to UCS-2 at 70 (67 when split). A 150-character reminder becomes three billable segments because a translator typed a curly quote. Show template authors the count, and warn on the switch.
+- **Links in texts use your own short domain,** never a shared public shortener: CTIA expects a shortener dedicated to the sender ([Your Own Domain, Never a Shared Shortener](/docs/building-blocks/short-links#your-own-domain-never-a-shared-shortener)).
 - **Required wording is validated, not remembered.** A marketing text without opt-out instructions, or a marketing email without an unsubscribe link and postal address, fails template validation and can't be published.
 
 ## Providers and Their Errors
