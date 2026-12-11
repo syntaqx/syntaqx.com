@@ -31,8 +31,13 @@ jobs:
     name: Accessibility (${{ matrix.shard }}/4)
     needs: gate
     # A merge commit on main maps to its PR too, so only previews skip.
+    # Each change is checked once: a PR on its preview, and production only
+    # for what had no preview check (Dependabot merges and direct pushes).
+    # Checking production after every merge too doubled the crawl.
     if: >-
-      github.event.deployment.environment == 'Production' ||
+      github.event.deployment.environment == 'Production' &&
+      (needs.gate.outputs.branch == '' || startsWith(needs.gate.outputs.branch, 'dependabot/')) ||
+      github.event.deployment.environment != 'Production' &&
       !startsWith(needs.gate.outputs.branch, 'dependabot/')
     runs-on: ubuntu-latest
     # axe is CPU-bound: four runners finish in about a third of one's time.
