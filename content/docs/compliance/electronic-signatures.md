@@ -60,6 +60,8 @@ For contracts that carry real money or legal weight, I use an e-signature provid
 - **Dropbox Sign** gives each signer a `signature_id` that you exchange for a `sign_url` at the moment they're ready; URLs are "only valid for 60 minutes" and "expire as soon as they're accessed," a repeat request for a signer who already signed returns `409`, and the iFrame only loads on the API app's registered domain ([Dropbox Sign: Embedded signing walkthrough](https://developers.hellosign.com/docs/embedded-signing/walkthrough/)).
 - **Adobe Acrobat Sign** lists embedding a signing UI, receiving status updates in real time, retrieving signed agreements and downloading audit trails among its API's core uses ([Acrobat Sign developer guide](https://developer.adobe.com/acrobat-sign/docs/overview/developer_guide/)).
 
+A platform whose customers have their own customers sign (a quote, a service agreement, a waiver) offers both: its own ceremony by default, because most of those documents are everyday sales paperwork and a signer shouldn't need a third-party account, and a connector to a provider for the customer who wants a sealed document or already pays for one. The evidence below is the same either way, so the choice is the customer's, per document type, and never changes what a dispute can produce.
+
 The browser redirect can be lost or forged, so confirm completion from the provider's API or a verified [webhook](/docs/api-design/webhooks), then download the signed document and the certificate into your own storage straight away. When you leave a vendor, your agreements must not leave with it.
 
 ## What the Evidence Holds
