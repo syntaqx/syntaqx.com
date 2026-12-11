@@ -117,7 +117,7 @@ Check **terminated-merchant lists** too. Mastercard's MATCH list records merchan
 
 Onboarding is a moment; risk is continuous. A merchant who was fine in March can change what they sell in June, be taken over, or start funneling someone else's payments.
 
-- **Screen continuously.** Sanctions and PEP lists change; re-screen people and entities when lists update, not only at sign-up.
+- **Screen continuously.** Sanctions and PEP lists change; re-screen people and entities when lists update, not only at sign-up ([Screening Customers and Payees](/docs/compliance/sanctions-and-export-controls#screening-customers-and-payees)).
 - **Watch for drift.** Sudden volume spikes, a jump in average ticket size, a new country mix, rising dispute or refund rates: each is a reason for review, and any of them can move a merchant back to `restricted`.
 - **Re-verify on material change.** A new owner, a new bank account for payouts, a new business name. A changed payout account re-verifies before the next payout, with the controls in [Vendor Payouts](/books/payments/vendor-payouts#stopping-the-changed-bank-account).
 - **Expire documents.** An ID that expires is a requirement that comes due again.
