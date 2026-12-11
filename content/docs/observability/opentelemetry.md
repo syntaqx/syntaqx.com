@@ -125,7 +125,7 @@ The same Operator manages Collectors through an `OpenTelemetryCollector` resourc
 
 [OpenTelemetry eBPF Instrumentation](https://opentelemetry.io/docs/zero-code/obi/) (OBI) watches processes from the kernel and produces spans and RED metrics (rate, errors, duration) without touching the application, in any language. Grafana Labs donated its Beyla project to OpenTelemetry in 2025 to start it. It understands protocols on the wire rather than code: HTTP and HTTP/2, gRPC, Kafka, NATS, MQTT, PostgreSQL, MySQL, MSSQL and Redis on both sides, and several more as a client only. It needs Linux 5.8 or later with BTF (or a RHEL-family 4.18 kernel with the backports), and either root or a set of capabilities including `CAP_BPF`, `CAP_PERFMON` and `CAP_SYS_PTRACE`.
 
-As of October 2026 the project says "OBI is currently in Development" and is still on 0.x versions, with breaking changes possible between minor releases. I use it for what has no agent (a Go or Rust service nobody can change this quarter, a third-party binary) and to see the whole cluster's traffic on day one; its docs themselves send you to "language agents or manual instrumentation when you need custom spans." The privilege it needs is a security decision, made like any other privileged DaemonSet ([Kubernetes](/docs/operations/kubernetes)).
+On 30 October 2026 the project shipped [v1.0.0](https://github.com/open-telemetry/opentelemetry-ebpf-instrumentation/releases/tag/v1.0.0), "the project's first stable release": breaking changes to its configuration, CLI flags and stable telemetry now need a new major version, though "telemetry and attributes not marked `stable` can still change" and the Collector receiver stays on a separate v0 release line. I use it for what has no agent (a Go or Rust service nobody can change this quarter, a third-party binary) and to see the whole cluster's traffic on day one; its docs themselves send you to "language agents or manual instrumentation when you need custom spans." The privilege it needs is a security decision, made like any other privileged DaemonSet ([Kubernetes](/docs/operations/kubernetes)).
 
 ### When an Agent Isn't Enough
 
@@ -250,7 +250,7 @@ tracer_provider:
             endpoint: ${OTEL_EXPORTER_OTLP_ENDPOINT:-http://localhost:4318}/v1/traces
 ```
 
-Its [data model](https://opentelemetry.io/docs/specs/otel/configuration/data-model/) is Stable, and the docs say "the declarative configuration schema is stable," with anything still experimental carrying a `/development` suffix; but "support for declarative configuration in various implementations is still experimental," and Java is the one SDK the page lists. When the file is set, the SDK ignores the other `OTEL_*` variables except those substituted into the file with `${...}`. My default as of October 2026: environment variables everywhere, and the file only where an SDK supports it and the variables can't express what I need.
+Its [data model](https://opentelemetry.io/docs/specs/otel/configuration/data-model/) is Stable, and the docs say "the declarative configuration schema is stable," with anything still experimental carrying a `/development` suffix; but "support for declarative configuration in various implementations is still experimental," and Java is the one SDK the page lists. When the file is set, the SDK ignores the other `OTEL_*` variables except those substituted into the file with `${...}`. My default as of December 2026: environment variables everywhere, and the file only where an SDK supports it and the variables can't express what I need.
 
 ## Failing Open
 
@@ -356,22 +356,22 @@ The last field's low bit says whether the caller sampled the trace, which is how
 
 My rules: no personal data, secrets or authorization decisions in baggage, ever; strip inbound `baggage` (and decide deliberately whether to trust inbound `traceparent`) at the edge from the internet; don't propagate either to third parties; and copy the few values worth searching onto spans explicitly.
 
-## Signal Status in October 2026
+## Signal Status in December 2026
 
-The [specification status](https://opentelemetry.io/docs/specs/status/) and the [per-language status](https://opentelemetry.io/status/) pages, as read on 28 October 2026:
+The [specification status](https://opentelemetry.io/docs/specs/status/) and the [per-language status](https://opentelemetry.io/status/) pages, as read on 10 December 2026:
 
 | Signal | Specification | Languages |
 | ------ | ------------- | --------- |
 | Traces | API, SDK and protocol stable | Stable in most languages; Rust beta, Kotlin in development |
 | Metrics | API and protocol stable, SDK mixed | Stable in C++, .NET, Go, Java, JavaScript, PHP, Python and Rust; in development elsewhere |
-| Logs | Bridge API, SDK and protocol stable | Stable in C++, .NET, Java, PHP and Rust; Go a release candidate; JavaScript, Python, Ruby and others in development |
+| Logs | Bridge API, SDK and protocol stable | Stable in C++, .NET, Go, Java, PHP and Rust; JavaScript, Python, Ruby and others in development |
 | Profiles | Protocol in development | Java only, in development |
 
 Profiles entered public alpha in 2026, and OpenTelemetry's announcement says "the signal should not be used for critical production workloads" ([Errors & Profiling](/docs/observability/errors-and-profiling)). The practical reading: traces are safe everywhere, metrics nearly everywhere, and logs depend on the language, which is one more reason to keep your existing logging library and add the OpenTelemetry bridge ([Logs](/docs/observability/logs#the-opentelemetry-logs-model-and-bridges)) rather than rewrite logging around a development-status API.
 
 ## GenAI Calls
 
-LLM calls are outbound calls with unusual cost and latency, and they deserve the same instrumentation as a payment processor call. OpenTelemetry's GenAI conventions cover them, but in October 2026 they are in flux: they "have moved to the OpenTelemetry GenAI semantic conventions repository" ([semantic-conventions-genai](https://github.com/open-telemetry/semantic-conventions-genai)), and the client inference spans are "Development."
+LLM calls are outbound calls with unusual cost and latency, and they deserve the same instrumentation as a payment processor call. OpenTelemetry's GenAI conventions cover them, but in December 2026 they are in flux: they "have moved to the OpenTelemetry GenAI semantic conventions repository" ([semantic-conventions-genai](https://github.com/open-telemetry/semantic-conventions-genai)), and the client inference spans are "Development."
 
 The attributes that matter, as that repository defines them:
 

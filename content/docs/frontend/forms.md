@@ -43,7 +43,7 @@ The form maps each key onto its field and shows the message there, exactly as fo
 
 An error message has one job: get the person to a valid submission. "Invalid input" fails it; "Enter a date in the format 31/12/2026" does it.
 
-- **Say what's wrong and how to fix it,** in the person's terms, not the system's. "The card number is too short: it should be 16 digits", not "Validation failed: pan.length".
+- **Say what's wrong and how to fix it,** in the person's terms, not the system's. "The end date is before the start date: choose a date after March 3", not "Validation failed: date_range.invalid".
 - **Don't blame.** "Enter your postcode" beats "You didn't enter a postcode".
 - **Be specific to the field and the rule** that failed. One generic message per field hides which of three rules was broken.
 

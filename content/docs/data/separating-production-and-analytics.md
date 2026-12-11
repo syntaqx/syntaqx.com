@@ -23,7 +23,7 @@ This chapter is about the line between them: why it exists, what crosses it, and
 | Schema designed for | The application's invariants | The questions people ask |
 | Who changes it | Product engineers, every sprint | Data engineers, on a slower cadence |
 
-The two shapes pull storage engines in opposite directions. Row stores with B-tree indexes make the left column fast; columnar stores with compression and vectorized scans make the right column fast ([Real-Time Analytical Databases](/docs/data/analytical-databases) explains why). No setting turns one into the other. [Keep Analytics Off Production](/docs/data/separating-production-and-analytics) gives the short version of what goes wrong when they share a database; the rest of this chapter is the longer one.
+The two shapes pull storage engines in opposite directions. Row stores with B-tree indexes make the left column fast; columnar stores with compression and vectorized scans make the right column fast ([Real-Time Analytical Databases](/docs/data/analytical-databases) explains why). No setting turns one into the other. The rest of this chapter is what goes wrong when they share a database, and how to keep them apart.
 
 ## Nobody Queries the Primary
 

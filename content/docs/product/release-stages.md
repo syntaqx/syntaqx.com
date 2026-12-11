@@ -1,6 +1,6 @@
 +++
 title = "Release Stages"
-description = "Internal, alpha, beta and general availability as gates: who gets access at each stage, what each one promises, and what must be true before the next."
+description = "Internal, alpha, beta and GA as gates: who gets access, what each stage promises, what must be true before the next, and how to retire a feature."
 category = "Product"
 order = 115
 tags = ["product", "releases", "beta", "launch"]
@@ -45,9 +45,26 @@ A beta with no path to GA becomes the permanent state: customers depend on it in
 
 Early users are the best source of problems you'll get, and still a poor source of solutions ([Customers Name Problems, Not Solutions](/docs/product/problem-statements#customers-name-problems-not-solutions)). Ask alpha users whether it solves the problem at all. Ask beta users where it breaks, what's confusing, and what they still do some other way. By GA, the questions belong to [product analytics](/docs/telemetry/product-analytics): who uses it, how often, and whether the outcome the problem statement promised actually moved.
 
+## Retiring a Feature
+
+GA isn't the last stage. Every feature costs something to keep (support, security patches, a branch in every test plan), and the ones that stopped earning their place should leave on purpose, with the same care as a launch.
+
+- **Start from usage evidence.** [Product analytics](/docs/telemetry/product-analytics) says who still uses it, how often and for what; count accounts, not just events, because a feature few people touch can be central to one large customer. Add the support tickets it generates and what it costs to keep running.
+- **Write the decision down:** what's going, why, the evidence, what users should do instead, who decided, and the dates ([Decisions & Design Docs](/docs/development/design-docs)). Support and sales will be asked about it for months.
+- **Announce with dates.** A deprecation date, a removal date, and where to go instead, told to the people who actually use it (an in-product notice targeted from the usage data, email, the changelog), not only posted somewhere. For APIs, the announcement also goes on the wire with the `Deprecation` and `Sunset` headers, with at least 30 days between them ([Versioning & Deprecation](/docs/api-design/versioning#deprecation-headers)).
+- **Help people move.** A replacement, an export of their data, or a migration tool, and direct contact with the heaviest users. Nothing is deprecated until its replacement exists, if there's meant to be one.
+- **Brown out APIs before removal.** A brownout is a scheduled, announced window in which the old path fails on purpose, so integrations nobody has looked at in a year break while the change is still reversible. GitHub's sunset of query-parameter authentication ran a 24-hour brownout in June 2021 and a 48-hour one in August, during which it "will intermittently respond with client errors," before removing it in September ([GitHub: Brownout notice](https://github.blog/changelog/2021-06-08-brownout-notice-api-authentication-via-query-parameters-and-the-oauth-applications-api-for-24-hours/)). Installed mobile apps need their own order of operations ([Retiring Old App Versions and APIs](/docs/quality/cross-platform-testing#retiring-old-app-versions-and-apis)).
+- **Remove the code and the flag.** Turn the feature off with its flag first and watch errors and support for a cycle; then delete the code, the flag and the tests ([Feature Flags: Cleanup](/docs/delivery/feature-flags#cleanup)), and delete or migrate the data it stored under your [retention rules](/docs/building-blocks/data-retention). A feature that's hidden but still deployed keeps every cost except the users.
+
 ## References
+
+**Reference**
 
 - [Exploring early access releases with feature preview](https://docs.github.com/en/get-started/using-github/exploring-early-access-releases-with-feature-preview), GitHub Docs: release phases
 - [AWS Service Terms](https://aws.amazon.com/service-terms/), Amazon Web Services: section 2, Betas and Previews
 - [Azure support FAQ](https://azure.microsoft.com/en-us/support/faq/), Microsoft: preview types and SLAs
 - [Dogfooding for R&D](https://handbook.gitlab.com/handbook/product/product-processes/dogfooding-for-r-d/), GitLab Handbook
+
+**In practice**
+
+- [Brownout notice: API authentication via query parameters and the OAuth Applications API](https://github.blog/changelog/2021-06-08-brownout-notice-api-authentication-via-query-parameters-and-the-oauth-applications-api-for-24-hours/), GitHub Changelog (2021): scheduled brownouts before removal

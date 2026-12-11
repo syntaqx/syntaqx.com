@@ -42,7 +42,7 @@ The agent-to-gateway page gives the reasoning: "agent configurations stay small 
 
 ## An Agent Configuration
 
-A DaemonSet agent that receives OTLP from pods, collects host and kubelet metrics and container logs, adds Kubernetes metadata, and forwards everything to the gateway. Component stability is from each component's README as of October 2026:
+A DaemonSet agent that receives OTLP from pods, collects host and kubelet metrics and container logs, adds Kubernetes metadata, and forwards everything to the gateway. Component stability is from each component's README as of December 2026:
 
 ```yaml
 receivers:
@@ -147,11 +147,11 @@ processors:
     error_mode: ignore
     trace_conditions:
       - span.attributes["http.route"] == "/healthz"
-  transform/scrub:              # beta: OTTL statements
+  transform/scrub:              # stable: OTTL statements
     error_mode: ignore
     trace_statements:
       - replace_pattern(span.attributes["url.query"], "token=[^&]*", "token=***")
-  redaction:                    # beta for traces: drop values that look like card numbers
+  redaction:                    # beta for traces, alpha for logs: drop values that look like card numbers
     allow_all_keys: true
     blocked_values:
       - "4[0-9]{12}(?:[0-9]{3})?"
@@ -180,7 +180,7 @@ service:
       exporters: [otlphttp/backend]
     logs:
       receivers: [otlp]
-      processors: [memory_limiter, transform/scrub, batch]
+      processors: [memory_limiter, transform/scrub, redaction, batch]
       exporters: [otlphttp/backend]
 ```
 
@@ -190,7 +190,7 @@ Four processors change or drop data, and they suit different jobs:
 
 - **`filter`** drops whole spans, metrics, data points or log records that match an OTTL condition. The `trace_conditions`, `metric_conditions` and `log_conditions` keys are the current form; the older `traces.span` style is deprecated. Health checks, readiness probes and noisy debug logs from one library are the usual targets.
 - **`transform`** "modifies telemetry based on configuration using the OpenTelemetry Transformation Language (OTTL)": set, rename, delete or pattern-replace any field. Its README warns about unsound transformations, identity conflicts and orphaned telemetry: "understand your data before using the Transform Processor." The older `attributes` processor (delete, hash, insert) "has been superseded by the transform processor."
-- **`redaction`** "deletes span, log, and metric datapoint attributes that don't match a list of allowed attributes," and its `allowed_keys` list "is designed to fail closed." It can also mask values matching `blocked_values` patterns. An allow-list is the stronger control for regulated data; a block-list catches what slipped through.
+- **`redaction`** "deletes span, log, and metric datapoint attributes that don't match a list of allowed attributes," and its `allowed_keys` list "is designed to fail closed." It can also mask values matching `blocked_values` patterns. It is beta for traces and alpha for logs and metrics, and for logs its README describes body handling only for map bodies, so a plain-string body that might carry a card number needs a `transform` statement too. An allow-list is the stronger control for regulated data; a block-list catches what slipped through.
 - **`tail_sampling`** keeps or drops whole traces ([below](#tail-sampling-needs-two-layers)).
 
 The Collector is the last place to catch sensitive data before it leaves your network, not the first: redaction belongs at the logger and in the instrumentation ([Logs](/docs/observability/logs#what-not-to-log), [Sensitive Data](/docs/security/sensitive-data)), and the gateway's rules are the backstop that holds when a new attribute shows up.
@@ -297,7 +297,7 @@ And from how it fails: an OTLP receiver must never be reachable from the interne
 
 ## Managing a Fleet with OpAMP
 
-Hundreds of agents with hand-deployed configs drift. [OpAMP](https://opentelemetry.io/docs/specs/opamp/) (Open Agent Management Protocol) "is a network protocol for remote management of large fleets" of telemetry agents: they report status and health, receive configuration from a server and take package updates. The specification is Beta, with some features in Development. On the Collector side, the [OpAMP supervisor](https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/main/cmd/opampsupervisor) "runs a Collector instance using configuration provided from an OpAMP server" and the OpAMP extension reports to it; both are alpha in October 2026.
+Hundreds of agents with hand-deployed configs drift. [OpAMP](https://opentelemetry.io/docs/specs/opamp/) (Open Agent Management Protocol) "is a network protocol for remote management of large fleets" of telemetry agents: they report status and health, receive configuration from a server and take package updates. The specification is Beta, with some features in Development. On the Collector side, the [OpAMP supervisor](https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/main/cmd/opampsupervisor) "runs a Collector instance using configuration provided from an OpAMP server" and the OpAMP extension reports to it; both are alpha in December 2026.
 
 My default until those mature: Collector configuration in Git, rolled out by the same pipeline as everything else ([Infrastructure as Code](/docs/delivery/infrastructure-as-code)), with the Operator on Kubernetes. OpAMP, or a vendor's fleet manager built on it, earns its place when the fleet spans many environments that a single deploy pipeline can't reach, such as customer-hosted agents.
 

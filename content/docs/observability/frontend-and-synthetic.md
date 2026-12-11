@@ -72,7 +72,7 @@ Vitals are one small beacon per page view, and most sites can keep all of them. 
 
 ### Mobile
 
-Native apps have no Web Vitals. The equivalents are app start time (cold and warm), frozen frames and slow rendering, hangs and "application not responding" events, crash-free sessions, and network request latency measured on the device. Crash reporting and symbolication are in [Errors & Profiling](/docs/observability/errors-and-profiling#readable-stack-traces-source-maps-and-symbols). OpenTelemetry's status table, as of October 2026, lists Swift traces as Stable with metrics and logs in Development, and Kotlin as Development for all three, so most mobile RUM still comes from vendor SDKs or the platforms' own consoles.
+Native apps have no Web Vitals. The equivalents are app start time (cold and warm), frozen frames and slow rendering, hangs and "application not responding" events, crash-free sessions, and network request latency measured on the device. Crash reporting and symbolication are in [Errors & Profiling](/docs/observability/errors-and-profiling#readable-stack-traces-source-maps-and-symbols). OpenTelemetry's status table, as of December 2026, lists Swift traces as Stable with metrics and logs in Development, and Kotlin as Development for all three, so most mobile RUM still comes from vendor SDKs or the platforms' own consoles.
 
 ## Traces That Start on the Client
 

@@ -33,7 +33,7 @@ Column-level lineage is what makes the rest of this chapter possible: it tells y
 
 ## Classifying Personal Data
 
-You can't protect what you haven't labeled. Every column that reaches the warehouse gets a classification, and the classification drives masking, access and retention automatically.
+You can't protect what you haven't labeled. Every column that reaches the warehouse gets a classification, and the classification drives masking, access and retention automatically. How to pseudonymize or anonymize a classified column is in [De-identification & Anonymization](/docs/data/de-identification).
 
 My classes, coarse on purpose:
 
@@ -44,6 +44,8 @@ My classes, coarse on purpose:
 | Personal | Name, email, phone, address, IP address, device ID | Masked by default; unmasked for an approved purpose |
 | Sensitive | Health, precise location history, government IDs, children's data, payroll | Excluded from the warehouse where possible; otherwise restricted role, logged reads |
 | Prohibited | Card numbers, CVV, passwords, secrets | Never loaded ([Sensitive Data](/docs/security/sensitive-data)) |
+
+These are finer than the three application classes in [Sensitive Data](/docs/security/sensitive-data#classify-every-field), and map onto them: Public and Internal are its Internal; Personal and Sensitive both fall under its Sensitive, split here because warehouse access rules differ between them; Prohibited is its Secret, which never reaches the warehouse.
 
 Warehouses help with discovery. Snowflake's classification assigns each column a semantic category ("the type of personal attribute") and a privacy category of `IDENTIFIER`, `QUASI_IDENTIFIER` or `SENSITIVE`, stored as system tags, and can classify a database automatically ([Snowflake: Sensitive data classification](https://docs.snowflake.com/en/user-guide/classify-intro)). Quasi-identifiers deserve the attention: a postcode, a birth date and a gender are each harmless and together often identify a person.
 
@@ -80,7 +82,7 @@ Retention schedules and erasure ([Data Retention](/docs/building-blocks/data-ret
 - **Pseudonymize at ingestion.** Keep identifying fields in as few tables as possible (one `dim_customers`, one identity table) and use IDs everywhere else, so an erasure is a delete in a few places and facts can stay.
 - **Erasure runs as a pipeline.** The request arrives as an event, a purge model deletes or scrubs the subject's rows in raw and every table the lineage graph says contains their identifying columns, and the run reports completion per table. Type 2 dimensions and snapshots are included: history is a copy.
 - **Rebuilds must not resurrect.** If raw is the source for rebuilds, the purge has to reach raw, or the next full refresh brings the data back. Keep an erasure log of subject IDs and filter against it in staging, the warehouse version of replaying erasures after a backup restore.
-- **Know your platform's undelete windows.** Deleted data stays recoverable for a while, by design. BigQuery's time travel "covers the past seven days by default" (configurable from two to seven), and afterwards deleted data is "retained for an additional seven days" in fail-safe ([BigQuery: Time travel](https://docs.cloud.google.com/bigquery/docs/time-travel)). Delta Lake never deletes data files automatically; `VACUUM` removes them, by default once they've been deleted for seven days ([Delta Lake: Table batch reads and writes](https://docs.delta.io/latest/delta-batch.html)). Your completion date is the purge plus these windows, and it has to fit inside the deadline.
+- **Know your platform's undelete windows.** Deleted data stays recoverable for a while, by design. BigQuery's time travel "covers the past seven days by default" (configurable from two to seven), and afterwards deleted data is "retained for an additional seven days" in fail-safe ([BigQuery: Time travel](https://docs.cloud.google.com/bigquery/docs/time-travel)). Delta Lake never deletes data files automatically; `VACUUM` removes them, by default once they've been deleted for seven days ([Delta Lake: Table batch reads and writes](https://docs.delta.io/latest/delta-batch.html)). Snowflake's Time Travel is 1 day by default but can be set up to 90 days on Enterprise Edition ([Snowflake: Time Travel](https://docs.snowflake.com/en/user-guide/data-time-travel)), followed by a non-configurable 7-day Fail-safe ([Snowflake: Fail-safe](https://docs.snowflake.com/en/user-guide/data-failsafe)); a table set to 90 days keeps deleted rows recoverable for 97, far past a one-month response, so tables holding personal data get a short retention setting ([Cloud Warehouses](/docs/data/cloud-warehouses#storage-recovery-windows-and-clones)). Your completion date is the purge plus these windows, and it has to fit inside the deadline.
 
 ![Plan view of one erasure request on a timeline in days. A purge phase P1 of 2 days (illustrative) covers source, raw, staging, marts and snapshots, followed by BigQuery's time travel window T1 of 7 days and its fail-safe T2 of 7 days, hatched. The highlighted total E1 = P1 + T1 + T2 = 16 days marks when no warehouse copy is recoverable, inside the GDPR response deadline M1 of one month, drawn as 30 days. A table defines P1, T1, T2, E1 and M1, and notes say that Delta Lake keeps deleted files until VACUUM and that backups, exports, streams and vendors have their own clocks.](/diagrams/dp-data-governance-erasure.svg "A delete in the warehouse isn't gone until the platform's recovery windows pass. Purge time plus time travel plus fail-safe has to fit inside the response deadline, with room for everything outside the warehouse.")
 
@@ -117,6 +119,8 @@ Warehouse cost is governance because it has the same failure shape: nobody owns 
 - [Snowflake: Sensitive data classification](https://docs.snowflake.com/en/user-guide/classify-intro), semantic and privacy categories as system tags, and automatic classification
 - [Snowflake: Dynamic Data Masking](https://docs.snowflake.com/en/user-guide/security-column-ddm-intro), masking policies applied at query time
 - [Snowflake: Resource monitors](https://docs.snowflake.com/en/user-guide/resource-monitors), credit quotas and notify or suspend actions for warehouses
+- [Snowflake: Time Travel](https://docs.snowflake.com/en/user-guide/data-time-travel), 1-day default retention, up to 90 days on Enterprise Edition
+- [Snowflake: Fail-safe](https://docs.snowflake.com/en/user-guide/data-failsafe), a non-configurable 7 days after Time Travel ends
 - [BigQuery: Data masking](https://docs.cloud.google.com/bigquery/docs/column-data-masking-intro), policy tags, SHA-256, nullify and default masking rules on top of column-level access control
 - [BigQuery: Row-level security](https://docs.cloud.google.com/bigquery/docs/row-level-security-intro), row access policies with grantee lists and filter expressions
 - [BigQuery: Time travel](https://docs.cloud.google.com/bigquery/docs/time-travel), a two-to-seven-day time travel window and a seven-day fail-safe

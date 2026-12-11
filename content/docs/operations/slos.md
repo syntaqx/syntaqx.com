@@ -39,7 +39,7 @@ Measure what users feel, as close to them as you can (the load balancer or the c
 ## Setting Targets
 
 - **Start from today's performance,** then tighten as you earn it. An SLO you miss every month is ignored; one you beat by miles is wasted budget.
-- **Each extra nine is a different kind of system.** 99.9% allows 43 minutes a month: a human can be paged and roll back. 99.99% allows 4, which only works if failover and rollback are automatic. Each nine costs roughly ten times the last.
+- **Each extra nine is a different kind of system.** 99.9% allows 43 minutes a month: a human can be paged and roll back. 99.99% allows 4, which only works if failover and rollback are automatic. My rule of thumb is that each nine costs roughly ten times the last.
 - **Critical paths get stricter targets.** Authorizing a payment and rendering a settings page don't deserve the same objective.
 - **Rolling 30-day windows,** reviewed quarterly.
 

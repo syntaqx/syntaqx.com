@@ -181,7 +181,7 @@ The trade is depth for coverage. One DaemonSet profiles every workload on a node
 
 ### The OpenTelemetry Profiles Signal
 
-OpenTelemetry announced profiling as a fourth signal in March 2024, and on 26 March 2026 the Profiles signal "officially entered public Alpha," with the eBPF agent running as a Collector receiver and pprof data that "can be round-trip converted to/from OTLP Profiles with no loss of information." As of October 2026 the specification is marked Alpha, the OTLP profiles protocol is still labeled Development, and the project says the signal "should not be used for critical production workloads."
+OpenTelemetry announced profiling as a fourth signal in March 2024, and on 26 March 2026 the Profiles signal "officially entered public Alpha," with the eBPF agent running as a Collector receiver and pprof data that "can be round-trip converted to/from OTLP Profiles with no loss of information." As of December 2026 the specification is marked Alpha, the OTLP profiles protocol is still labeled Development, and the project says the signal "should not be used for critical production workloads."
 
 The design point worth knowing now: a profile sample "MAY include a `Link` (span ID and trace ID)," which ties a flame graph to the exact [trace](/docs/observability/tracing) whose CPU it measured, the same bridge [exemplars](/docs/observability/metrics#exemplars) build for metrics. Until the signal is stable, I collect pprof with a profiler that can later export OTLP, and run the Collector receiver in non-critical environments to learn it.
 

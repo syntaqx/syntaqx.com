@@ -50,7 +50,7 @@ Two consequences follow:
 - **Brotli** ships a static dictionary of 122,784 bytes in the format itself, and each dictionary word has 121 transformed forms, so even a small text response finds matches before it has any history. Its sliding window runs from 1 KiB to 16 MiB (minus 16 bytes in each case). The highest qualities cost the most CPU to compress, which makes them right for anything compressed once and served many times.
 - **Zstandard** is tuned for speed. [RFC 9659](https://www.rfc-editor.org/rfc/rfc9659) (September 2024) requires HTTP decoders to support a window of up to 8 MB and forbids encoders from needing more, because browsers cap decoder memory and larger frames would fail to decode.
 - **Measured trade-off.** In Cloudflare's Q3 2024 production test at zstd's default level 3, average compression ratios were 2.56:1 for gzip, 2.86:1 for zstd and 3.08:1 for Brotli, and zstd compressed in an average 0.848 ms against Brotli's 1.544 ms. Brotli still produced the smaller output; zstd's advantage is CPU per request.
-- **Support for `zstd`, as of October 2026,** per caniuse: Chrome and Edge from 123, Firefox from 126, Opera from 109; Safari 26 is marked as partial support, and Samsung Internet doesn't support it. Clients that don't advertise it get Brotli or gzip, so offering it costs nothing.
+- **Support for `zstd`, as of December 2026,** per caniuse: Chrome and Edge from 123, Firefox from 126, Opera from 109, Safari on iOS from 26.3; desktop Safari is marked as partial support, and Samsung Internet doesn't support it. Clients that don't advertise it get Brotli or gzip, so offering it costs nothing.
 
 My default: precompressed Brotli at quality 11 for static assets, zstd or Brotli at a moderate level for dynamic responses, gzip for every client that advertises nothing better.
 
@@ -103,7 +103,7 @@ Vary: accept-encoding, available-dictionary
 - **`Available-Dictionary`** carries the SHA-256 hash of the single best-matching dictionary the client holds.
 - **`dcb` and `dcz`** are dictionary-compressed Brotli and Zstandard. A `dcb` body starts with a 36-byte header (a 4-byte magic number and the 32-byte hash); a `dcz` body starts with a 40-byte header built as a zstd skippable frame. The server must only use the dictionary named by that hash.
 - **Rules:** HTTPS only; the dictionary and the response must be same-origin, or readable through CORS; cacheable responses carry `Vary: accept-encoding, available-dictionary`; and clients treat stored dictionaries like cookies, clearing them together, because a dictionary's hash could otherwise be a tracking identifier. `Link: <...>; rel="compression-dictionary"` lets a page point the browser at a dictionary to fetch ahead of time.
-- **Support:** Chrome shipped it in Chrome 130, and Chromium browsers including Edge follow. MDN marks it experimental and not Baseline as of October 2026, so it's an enhancement on top of Brotli and zstd, never a requirement. Google reports a 23% average reduction in Search's HTML payload against plain Brotli.
+- **Support:** Chrome shipped it in Chrome 130, and Chromium browsers including Edge follow. MDN marks it "Limited availability" (not Baseline) as of December 2026, so it's an enhancement on top of Brotli and zstd, never a requirement. Google reports a 23% average reduction in Search's HTML payload against plain Brotli.
 
 Dictionaries are worth it for large, frequently updated bundles fetched by repeat visitors, and for HTML that shares a template. A build can produce the delta files ahead of time, which keeps the per-request cost at zero.
 
@@ -182,9 +182,9 @@ JSON compresses well, and API responses are dynamic, so they take the moderate-l
 - [MDN: Compression in HTTP](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Compression), not recompressing compressed formats, `Vary: Accept-Encoding`, end-to-end versus hop-by-hop
 - [MDN: Accept-Encoding](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Accept-Encoding), the browser's header, q-value example, identity, skipping compression under load and the 80% CPU guidance
 - [MDN: Content-Encoding](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Content-Encoding), the codings including `dcb` and `dcz`, compressed media growing
-- [MDN: Compression Dictionary Transport](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Compression_dictionary_transport), experimental status, delta and common-strings dictionaries, building `dcb` and `dcz` files
+- [MDN: Compression Dictionary Transport](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Compression_dictionary_transport), limited-availability status, delta and common-strings dictionaries, building `dcb` and `dcz` files
 - [MDN: PerformanceResourceTiming.encodedBodySize](https://developer.mozilla.org/en-US/docs/Web/API/PerformanceResourceTiming/encodedBodySize), encoded versus decoded body size in the field
-- [caniuse: zstd](https://caniuse.com/zstd), `zstd` content-encoding support by browser as of October 2026
+- [caniuse: zstd](https://caniuse.com/zstd), `zstd` content-encoding support by browser as of December 2026
 - [Chrome DevTools: Network features reference](https://developer.chrome.com/docs/devtools/network/reference), transferred versus uncompressed size in the Size column
 - [Node.js: zlib](https://nodejs.org/api/zlib.html), zstd default level 3, `.flush()` and its cost, caching compression results, `maxOutputLength` default, errors after a `200` has started
 - [nginx: ngx_http_gzip_module](https://nginx.org/en/docs/http/ngx_http_gzip_module.html), levels 1 to 9, default level 1, `gzip_min_length` 20 from `Content-Length`

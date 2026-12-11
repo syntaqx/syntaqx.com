@@ -77,7 +77,7 @@ Two ways to get logs into the pipeline, and when I use each:
 | **Bridge to OTLP** | The logging library's OpenTelemetry appender sends records to the SDK | The language's logs SDK is stable and you want resource and trace fields filled in for you |
 | **stdout to the Collector** | The application writes JSON to stdout; the Collector's `filelog` receiver parses it | Any language, including where the logs SDK isn't stable yet; also catches output that bypasses the logger |
 
-Language maturity decides it as much as preference: in October 2026 the logs SDK is stable in C++, .NET, Java, PHP and Rust, a release candidate in Go, and in development in JavaScript, Python and Ruby ([Signal Status](/docs/observability/opentelemetry#signal-status-in-october-2026)). Pick one path per service; sending the same lines both ways doubles the bill and the search results.
+Language maturity decides it as much as preference: in December 2026 the logs SDK is stable in C++, .NET, Go, Java, PHP and Rust, and in development in JavaScript, Python and Ruby ([Signal Status](/docs/observability/opentelemetry#signal-status-in-december-2026)). Pick one path per service; sending the same lines both ways doubles the bill and the search results.
 
 ## What Not to Log
 

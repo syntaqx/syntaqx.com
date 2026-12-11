@@ -14,7 +14,7 @@ A script says *what to do*: create this bucket, then attach this policy. A decla
 
 ## Terraform and OpenTofu
 
-Terraform is the most widely used declarative tool, and [OpenTofu](https://opentofu.org/) is its open-source fork. In August 2023 HashiCorp moved Terraform from the Mozilla Public License to the Business Source License, which isn't open source; the community forked the last MPL version as OpenTofu, [announced by the Linux Foundation](https://www.linuxfoundation.org/press/announcing-opentofu) in September 2023, with its first stable release, 1.6.0, in January 2024. OpenTofu remains [MPL-2.0](https://github.com/opentofu/opentofu) and describes itself as a drop-in replacement. The choice is about licensing and governance, not features; what follows applies to both.
+Terraform is the most widely used declarative tool, and [OpenTofu](https://opentofu.org/) is its open-source fork. In August 2023 HashiCorp moved Terraform from the Mozilla Public License to the Business Source License, which isn't open source; the community forked the last MPL version as OpenTofu, [announced by the Linux Foundation](https://www.linuxfoundation.org/press/announcing-opentofu) in September 2023, with its first stable release, 1.6.0, in January 2024. OpenTofu remains [MPL-2.0](https://github.com/opentofu/opentofu), describes itself as a drop-in replacement, and was [accepted into the CNCF](https://www.cncf.io/projects/opentofu/) as a Sandbox project on April 23, 2025. The choice is about licensing and governance, not features; what follows applies to both.
 
 ## State: Remote, Locked, Never Edited by Hand
 
@@ -23,7 +23,7 @@ The tool records what it created in a **state** file, which maps your definition
 - **Keep it remote,** in a backend shared by everyone and by CI ([remote state](https://developer.hashicorp.com/terraform/language/state/remote)). State on a laptop means the next person to apply works from a different picture of reality.
 - **Lock it.** Two applies at once can corrupt state. Supported backends [lock automatically](https://developer.hashicorp.com/terraform/language/state/locking) on every operation that could write it. `force-unlock` exists for a lock left behind by a crash, and the docs warn to be very careful with it: unlocking while someone else holds the lock means two writers.
 - **Never edit it by hand.** Moving a resource, importing one, or forgetting one are all commands. A hand-edited state file is a lie the next plan will act on.
-- **Treat it as secret.** State stores attribute values in plain text, [including secrets](https://developer.hashicorp.com/terraform/language/manage-sensitive-data); marking a variable `sensitive` hides it from output but still writes it to state. Encrypt state at rest, restrict who can read it, and prefer ephemeral values and write-only arguments so secrets never land in state at all.
+- **Treat it as secret.** State stores attribute values in plain text, [including secrets](https://developer.hashicorp.com/terraform/language/manage-sensitive-data); marking a variable `sensitive` hides it from output but still writes it to state. Encrypt state at rest, restrict who can read it, and prefer ephemeral values and write-only arguments so secrets never land in state at all. OpenTofu can do the encryption itself: [state and plan encryption](https://opentofu.org/docs/language/state/encryption/), added in [1.7.0](https://opentofu.org/blog/opentofu-1-7-0/) in April 2024, encrypts with AES-GCM under a key from a passphrase (PBKDF2) or a KMS (AWS, GCP, Azure, OpenBao and others), whatever backend stores the file. It doesn't protect state from whoever runs `tofu`, so access control still matters.
 
 ## Plan in CI, Apply from CI
 
@@ -33,6 +33,8 @@ The workflow that makes infrastructure reviewable is the same one used for code 
 2. CI runs `plan` and posts the result on the pull request.
 3. A reviewer reads **the plan, not just the diff**. A one-line change to a name can plan as "destroy and recreate the database"; only the plan shows it.
 4. After merge, CI applies exactly that plan.
+
+That's my default. Regulated or production-critical stacks (PCI scope, IAM, networking) add an environment approval gate before apply: CI still runs it, and a named approver releases it after reading the plan.
 
 **Nobody applies from a laptop.** A local apply bypasses review, uses whatever tool and provider versions that machine has, and leaves no record where everyone looks. Tools like [Atlantis](https://www.runatlantis.io/) run this loop from pull-request comments. Either way, the credentials that can change production belong to CI, not to people.
 
@@ -71,7 +73,10 @@ Data isn't infrastructure. The state backend and the CI identity that runs every
 - [Terraform: State locking](https://developer.hashicorp.com/terraform/language/state/locking), automatic locking and the force-unlock warning
 - [Terraform: Sensitive data in state](https://developer.hashicorp.com/terraform/language/manage-sensitive-data), why state holds secrets in plain text, and ephemeral values
 - [Terraform: plan command](https://developer.hashicorp.com/terraform/cli/commands/plan), `-detailed-exitcode` for drift detection
-- [OpenTofu](https://opentofu.org/), the open-source, drop-in Terraform fork under the Linux Foundation
+- [OpenTofu](https://opentofu.org/), the open-source, drop-in Terraform fork
+- [CNCF: OpenTofu](https://www.cncf.io/projects/opentofu/), accepted at the Sandbox maturity level on April 23, 2025
+- [OpenTofu: State and plan encryption](https://opentofu.org/docs/language/state/encryption/), AES-GCM, key providers, and what it doesn't protect against
+- [OpenTofu 1.7.0 release](https://opentofu.org/blog/opentofu-1-7-0/), April 30, 2024, introducing state encryption
 - [OpenTofu on GitHub](https://github.com/opentofu/opentofu), licensed MPL-2.0
 - [Open Policy Agent](https://www.openpolicyagent.org/), policy as code evaluated against plans
 

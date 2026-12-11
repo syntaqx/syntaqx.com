@@ -178,11 +178,13 @@ A **holdout** keeps a small share of users on the old experience across many lau
 | --- | --- |
 | Statsig | Sequential testing with mSPRT, holdouts, switchback tests for marketplaces, CUPED |
 | GrowthBook | Deterministic fnv32a hashing with sticky bucketing, Bayesian and frequentist engines, sequential testing, CUPED, SRM checks; data "remains securely stored in your data warehouse" |
-| Eppo | A "warehouse-native analysis engine" that "processes experiment data within your data warehouse," CUPED and CUPED++ |
+| Eppo (Eppo by Datadog since Datadog acquired it in May 2025) | A "warehouse-native analysis engine" that "processes experiment data within your data warehouse," CUPED and CUPED++ |
 | Optimizely | Stats Engine: sequential testing with false discovery rate control |
 | LaunchDarkly | Experiments attached to feature flags, "frequentist confidence intervals or Bayesian credible intervals," metrics from a warehouse such as Snowflake |
 
 Games often use their backend's built-in experiments; PlayFab's are an example ([Live Operations](/books/gaming/live-operations#experiments)).
+
+Ownership in this market moves. OpenAI announced in September 2025 that it was acquiring Statsig, which it said would keep operating independently and serving its customers ([OpenAI: Statsig acquisition](https://openai.com/index/vijaye-raji-to-become-cto-of-applications-with-acquisition-of-statsig/)), and Datadog bought Eppo in May 2025 and runs it as "Eppo by Datadog" ([Datadog: Datadog acquires Eppo](https://www.datadoghq.com/blog/datadog-acquires-eppo/)). Before committing, I check a vendor's current owner and roadmap, and keep metric definitions in the warehouse so the analysis can move.
 
 Buy or build, the same split as product analytics applies. Assignment belongs in the flag system the product already uses. Analysis belongs where the metric definitions live, which for most companies past the first year is the warehouse ([One Definition per Metric](/docs/data/data-pipelines#one-definition-per-metric)), so an experiment's "revenue" is finance's revenue. The warehouse-native tools exist for exactly that reason.
 
@@ -245,3 +247,5 @@ My rules:
 
 - [Optimizely: The story behind our Stats Engine](https://www.optimizely.com/insights/blog/statistics-for-the-internet-age-the-story-behind-optimizelys-new-stats-engine/), peeking simulations, sequential testing and false discovery rate control
 - [FTC: Bringing Dark Patterns to Light (staff report, September 2022)](https://www.ftc.gov/reports/bringing-dark-patterns-light), design experimentation as a signal of dark patterns
+- [OpenAI: Vijaye Raji to become CTO of Applications with acquisition of Statsig](https://openai.com/index/vijaye-raji-to-become-cto-of-applications-with-acquisition-of-statsig/), September 2, 2025, Statsig to keep operating and serving customers
+- [Datadog: Datadog acquires Eppo](https://www.datadoghq.com/blog/datadog-acquires-eppo/), May 2025, Eppo continuing as "Eppo by Datadog"

@@ -67,7 +67,7 @@ Pod-level hardening, admission policy and runtime detection are in [Host & Conta
 ## Trusting What You Run
 
 - **Scan images in CI** for known vulnerabilities, with a tool like [Trivy](https://trivy.dev/), and fail on fixable criticals. See [Vulnerability Management](/docs/security/vulnerability-management).
-- **Generate provenance:** a signed record of what source, builder and dependencies produced the image. [SLSA](https://slsa.dev/spec/v1.0/levels) Build L2 means a hosted build platform signs it.
+- **Generate provenance:** a signed record of what source, builder and dependencies produced the image. [SLSA](https://slsa.dev/spec/v1.2/build-track-basics) Build L2 means a hosted build platform signs it.
 - **Sign images** with [Sigstore cosign](https://docs.sigstore.dev/cosign/signing/signing_with_containers/), keyless from CI, and verify before deploy. An unsigned image doesn't run, so an attacker with write access to your registry still can't get theirs into production.
 
 ## Serverless Is the Same Idea
@@ -78,7 +78,7 @@ Serverless platforms take immutability to its conclusion: there's no server for 
 
 **Specifications**
 
-- [SLSA: Security levels](https://slsa.dev/spec/v1.0/levels), build provenance from L1 to L3
+- [SLSA v1.2: Build track basics](https://slsa.dev/spec/v1.2/build-track-basics), build provenance from L1 to L3
 
 **Reference**
 

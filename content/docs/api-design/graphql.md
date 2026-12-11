@@ -27,7 +27,7 @@ On outputs it runs the other way: nullable to Non-Null is safe for clients, the 
 
 ### Global Object IDs
 
-Give every entity a client might refetch an `id: ID!` that's unique across the whole schema, not just its type, and a `node(id: ID!)` field that fetches any of them. This Global Object Identification convention is what lets a normalized client cache store each object once and update it everywhere it appears. The ID is opaque to clients; encoding the type in it (base64 of `Order:1234`, or a type prefix like `ord_...`) lets the `node` resolver route without a lookup ([Identifier Conventions](/docs/fundamentals/identifier-conventions)).
+Give every entity a client might refetch an `id: ID!` that's unique across the whole schema, not just its type, and a `node(id: ID!)` field that fetches any of them. This Global Object Identification convention is what lets a normalized client cache store each object once and update it everywhere it appears. The ID is opaque to clients; encoding the type in it (base64 of `Order:1234`, or a type prefix like `ord_...`) lets the `node` resolver route without a lookup. A prefix is an option, not my default: the examples in these docs use bare UUIDs, and [Identifier Conventions](/docs/fundamentals/identifier-conventions#prefixed-public-ids) covers adding one with TypeID at the API boundary when you want it.
 
 ### Lists Are Connections
 
@@ -135,7 +135,7 @@ HTTP caching mostly doesn't apply, GraphQL's biggest operational cost compared t
 
 ## Federation, Carefully
 
-Federation splits one graph across teams: each owns a subgraph, and a router composes them into a supergraph that clients query as one API. Apollo Federation is the most widely used implementation; the GraphQL Foundation's Composite Schemas spec is standardizing it, still at an early stage. It solves a real problem, a single server ten teams commit to, and brings real costs:
+Federation splits one graph across teams: each owns a subgraph, and a router composes them into a supergraph that clients query as one API. Apollo Federation is the most widely used implementation; the GraphQL Foundation's Composite Schemas spec is standardizing it, still at Stage 0 (Preliminary), the proposal stage before Draft. It solves a real problem, a single server ten teams commit to, and brings real costs:
 
 - **A router in every request**, which plans queries across subgraphs and becomes critical infrastructure to run, upgrade and observe.
 - **Distributed N+1.** A query spanning three subgraphs makes sequential network hops, and entity resolution across subgraphs needs the same batching discipline as DataLoader, now over the network.
@@ -152,7 +152,7 @@ Subscriptions push results when a source event fires, the right tool for genuine
 
 **Specifications**
 
-- [GraphQL Specification (October 2021)](https://spec.graphql.org/October2021/), nullability, Non-Null propagation, `@deprecated`, subscriptions
+- [GraphQL Specification (September 2026)](https://spec.graphql.org/September2026/), nullability, Non-Null propagation, `@deprecated`, subscriptions
 - [Relay: GraphQL Cursor Connections Specification](https://relay.dev/graphql/connections.htm), connections, edges, `pageInfo` and opaque cursors
 - [GraphQL Composite Schemas Specification](https://github.com/graphql/composite-schemas-spec), the Foundation's in-progress standard for composing subgraphs
 

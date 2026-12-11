@@ -22,7 +22,7 @@ A range like `^4.2.0` means "whatever 4.x is newest today", so without a lockfil
 
 [SemVer](https://semver.org/) is a library author's promise about `MAJOR.MINOR.PATCH`: a breaking change bumps major, new backward-compatible functionality bumps minor, a backward-compatible fix bumps patch. Commit types map straight onto it (`fix`, `feat`, and `!` for breaking; see [Commits, PRs & Code Review](/docs/development/commits-and-reviews)). Public HTTP APIs version by date instead, per [Versioning & Deprecation](/docs/api-design/versioning).
 
-The promise is what makes automation safe: patch and minor updates flow through with tests as the gate, majors get a human. It's only a promise, though; plenty of "minor" releases break things, which is why the tests gate everything, not the version number.
+The promise is what makes automation safe: patch and minor updates flow through with tests as the gate, majors get a human. The one exception: where an area has earned it, a second model can review the fixes for a major's breaking changes in non-critical code ([Autonomous Engineering](/docs/development/autonomous-engineering#tiers)). It's only a promise, though; plenty of "minor" releases break things, which is why the tests gate everything, not the version number.
 
 ## How Tightly to Pin
 
@@ -87,7 +87,7 @@ Prefer boring technology. Every new tool carries costs its demo doesn't show: un
 - **Verify and review the lockfile.** Run `gh actions-lock --verify` in CI so a stale lock fails the pull request, and put the lockfile under code-owner review: "A changed `commit` is the code your workflows will run" ([GitHub Docs: Enforcing workflow lockfiles](https://docs.github.com/en/actions/how-tos/administer/enforce-workflow-lockfiles)). The lock doesn't cover reusable workflows called with `jobs.<job_id>.uses`, which still take a full commit SHA, and locking doesn't make an action safe, so keep third-party actions few and allowed by name.
 - **Without a lockfile, reference actions by major tag.** On another forge, or in a repository not onboarded yet, I write `actions/checkout@v7`, the reference GitHub recommends to action users: authors are told to "move the major version tag (for example, `v1`) to point to the Git ref of the current release," and users to "specify a major version when using your action, and only direct them to a more specific version if they encounter issues" ([GitHub Docs: Using release management for actions](https://docs.github.com/en/actions/how-tos/create-and-publish-actions/manage-custom-actions#using-release-management-for-actions)). A major tag picks up the publisher's fixes without a pull request for every patch. I tighten to a full version (`@v7.0.1`) for an action from a small or unfamiliar publisher, and to a full commit SHA with the version in a comment for a job holding deploy or publish credentials, with the same bots keeping it current.
 - **Least-privilege CI tokens.** Set `permissions:` on every workflow, read-only by default.
-- **Provenance for what you publish.** Build on hosted CI and attach signed provenance ([`npm publish --provenance`](https://docs.npmjs.com/generating-provenance-statements), [artifact attestations](https://docs.github.com/en/actions/security-for-github-actions/using-artifact-attestations)), aiming for [SLSA](https://slsa.dev/spec/v1.0/levels) Build L2 or higher, so consumers can verify a package came from your workflow and not a stolen laptop token.
+- **Provenance for what you publish.** Build on hosted CI and attach signed provenance ([`npm publish --provenance`](https://docs.npmjs.com/generating-provenance-statements), [artifact attestations](https://docs.github.com/en/actions/security-for-github-actions/using-artifact-attestations)), aiming for [SLSA](https://slsa.dev/spec/v1.2/build-track-basics) Build L2 or higher, so consumers can verify a package came from your workflow and not a stolen laptop token.
 - **Scan continuously,** with alerts triaged like any other bug.
 
 ## References
@@ -95,11 +95,11 @@ Prefer boring technology. Every new tool carries costs its demo doesn't show: un
 **Specifications**
 
 - [SemVer 2.0.0](https://semver.org/), version numbers and what they promise
-- [SLSA: Security Levels](https://slsa.dev/spec/v1.0/levels), Build L2 and signed provenance
+- [SLSA v1.2: Build track basics](https://slsa.dev/spec/v1.2/build-track-basics), Build L2 and signed provenance
 
 **Reference**
 
-- [npm: package-lock.json](https://docs.npmjs.com/cli/v10/configuring-npm/package-lock-json), committed lockfiles
+- [npm: package-lock.json](https://docs.npmjs.com/cli/v11/configuring-npm/package-lock-json), committed lockfiles
 - [npm: Generating Provenance Statements](https://docs.npmjs.com/generating-provenance-statements), `npm publish --provenance`
 - [node-semver: Advanced range syntax](https://github.com/npm/node-semver#advanced-range-syntax), what caret and tilde ranges accept, and the tighter caret below 1.0.0
 - [The Cargo Book: Specifying dependencies](https://doc.rust-lang.org/cargo/reference/specifying-dependencies.html), caret requirements as the default, `"1.2.3"` equivalent to `"^1.2.3"`

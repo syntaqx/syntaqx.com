@@ -12,7 +12,7 @@ Continuous integration is a promise that anything on `main` works. Continuous de
 
 ## Fast
 
-- **Under 10 minutes** from push to green, tracked like any [delivery metric](/docs/leadership/measuring-engineering). Past that, people open the next change, stack work on an unverified base, and batch changes to avoid paying the wait twice, which is exactly what CI exists to prevent.
+- **Under 10 minutes** from push to green is my target, tracked like any [delivery metric](/docs/leadership/measuring-engineering). Past that, people open the next change, stack work on an unverified base, and batch changes to avoid paying the wait twice, which is exactly what CI exists to prevent.
 - **Parallel jobs.** Lint, typecheck and test don't depend on each other, so the pipeline takes as long as the slowest, not the sum. Test runners split files across workers too, as long as tests share no state.
 - **Fail fast.** Cheap checks first, and a new push cancels the run for the old one.
 
@@ -50,7 +50,7 @@ The automated layer from [Pen Tests, Bounties & Tabletops](/docs/security/securi
 
 Continuous delivery is a real achievement, but the manual step quietly rebuilds what CI removed. Picture a weekly release: thirty pull requests from eight people go out Thursday afternoon, and error rates climb. Which one did it? The authors have moved on, and rolling back means rolling back all thirty, including the fix a customer was waiting for, so the team debugs forward under pressure. None of that happens when each change went out alone, minutes after merging, with its author still watching.
 
-One change per deploy means one place to look and a revert that undoes exactly one thing. Rollback is routine, so it gets used. There are no release trains or code freezes, and nothing can hide on `main` when `main` is production. The intuition that shipping more often breaks more is backwards: [DORA's research](https://dora.dev/guides/dora-metrics-four-keys/) found teams that deploy more frequently, with shorter lead times, also have lower change failure rates and recover faster.
+One change per deploy means one place to look and a revert that undoes exactly one thing. Rollback is routine, so it gets used. There are no release trains or code freezes, and nothing can hide on `main` when `main` is production. The intuition that shipping more often breaks more is backwards: DORA's research "has repeatedly demonstrated that speed and stability are not tradeoffs," the metrics "are correlated for most teams," and "top performers do well across all five" ([DORA metrics guide](https://dora.dev/guides/dora-metrics/)), deployment frequency and lead time alongside change fail rate, deployment rework rate and failed deployment recovery time ([Measuring Engineering](/docs/leadership/measuring-engineering#dora-the-delivery-system)).
 
 ## Deploy Is Not Release
 
@@ -81,4 +81,4 @@ Some releases genuinely need a human gate: app store submissions ([Mobile Releas
 - [Martin Fowler: Continuous Integration](https://martinfowler.com/articles/continuousIntegration.html), integrate often, keep the build fast and green
 - [Martin Fowler: Continuous Delivery](https://martinfowler.com/bliki/ContinuousDelivery.html), the distinction between delivery and deployment
 - [Jez Humble: Continuous Delivery](https://continuousdelivery.com/), principles and the case for small batches
-- [DORA: Four keys](https://dora.dev/guides/dora-metrics-four-keys/), deployment frequency, lead time, change failure rate and time to restore
+- [DORA: Software delivery performance metrics](https://dora.dev/guides/dora-metrics/), the five delivery metrics, failed deployment recovery time among them, and speed and stability as correlated rather than tradeoffs

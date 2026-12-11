@@ -12,12 +12,12 @@ So the rule for everything below: **measure outcomes at the team or service leve
 
 ## Delivery Stability: DORA
 
-DORA's research splits software delivery performance into throughput and instability ([Measuring Engineering](/docs/leadership/measuring-engineering) covers the full set). Two of its five metrics are quality metrics in all but name:
+DORA's research splits software delivery performance into throughput and instability ([Measuring Engineering](/docs/leadership/measuring-engineering) covers the full set). The two instability metrics are quality metrics in all but name:
 
 - **Change fail rate:** the ratio of deployments that require immediate intervention after they ship (a rollback, a hotfix, a flag turned off). It's the most direct measure of how much broken work gets past everything before production.
-- **Failed deployment recovery time:** how long it takes to recover from a deployment that fails and needs immediate intervention. It replaced MTTR in DORA's model.
+- **Deployment rework rate:** the share of deployments that are unplanned and happen because of a production incident.
 
-DORA also tracks **deployment rework rate**, the share of deployments that are unplanned and happen because of a production incident. Read the three together, and next to the throughput metrics: a change fail rate that drops because the team stopped deploying isn't an improvement. DORA's own guidance says the metrics apply per application or service, and the goal is a team improving over time, not teams competing.
+A third belongs next to them even though DORA files it under throughput: **failed deployment recovery time**, how long it takes to recover from a deployment that fails and needs immediate intervention. It replaced MTTR in DORA's model. Read the three together, and next to lead time and deployment frequency: a change fail rate that drops because the team stopped deploying isn't an improvement. DORA's own guidance says the metrics apply per application or service, and the goal is a team improving over time, not teams competing.
 
 ## What to Measure
 
@@ -41,7 +41,7 @@ Some metrics are easy to collect, look rigorous, and push behavior the wrong way
 
 If coverage tells you what ran, mutation testing tells you whether the tests would catch a bug there. A tool makes small changes to the code (flips a `<` to `<=`, deletes a call, replaces a return value), runs the tests against each changed version, and records whether any test failed. A mutant that makes a test fail is **killed**; one where every test still passes **survived**, and points at an assertion that's missing. The **mutation score** is the percentage of mutants detected.
 
-- **Tools:** [Stryker](https://stryker-mutator.io/) for JavaScript and TypeScript, C# and Scala; [PIT](https://pitest.org/) for the JVM.
+- **Tools:** [Stryker](https://stryker-mutator.io/) for JavaScript and TypeScript, C# and Scala; [PIT](https://pitest.org/) for the JVM; [Gremlins](https://gremlins.dev/latest/) for Go (still 0.x, so flags can change between minor releases); [cargo-mutants](https://mutants.rs/) for Rust.
 - **Run it on the code that matters.** Mutation testing is expensive, because it runs the suite once per mutant. Run it on critical-tier code (see [risk-based testing](/docs/quality/strategy#risk-based-testing)), nightly, or on changed files only: StrykerJS has an incremental mode that reruns only what changed.
 - **Read the survivors, don't chase the score.** A surviving mutant is a concrete question: should a test have failed here? Some survivors are equivalent mutants that change nothing observable. A mutation score as a target is Goodhart's law again, one level up.
 
@@ -88,6 +88,8 @@ Internal metrics are proxies. These measure what users actually experienced:
 **Reference**
 
 - [Stryker: Mutant states and metrics](https://stryker-mutator.io/docs/mutation-testing-elements/mutant-states-and-metrics/), killed, survived and the mutation score
+- [Gremlins](https://gremlins.dev/latest/), mutation testing for Go
+- [cargo-mutants](https://mutants.rs/), mutation testing for Rust
 - [StrykerJS: Incremental mode](https://stryker-mutator.io/docs/stryker-js/incremental/), mutation testing only changed code
 - [PIT](https://pitest.org/), mutation testing for the JVM, and why line coverage doesn't show fault detection
 - [Firebase Crashlytics: Crash-free metrics](https://firebase.google.com/docs/crashlytics/crash-free-metrics), crash-free users and sessions defined

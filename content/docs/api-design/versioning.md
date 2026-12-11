@@ -60,7 +60,7 @@ When a client genuinely can't set request headers, the version goes in the first
 GET /v1/resources
 ```
 
-It's a fallback, for all the reasons above. The syntaqx API skips it entirely: endpoints live at the root of `api.syntaqx.com` and the version is only ever the header, since every client it has can send one. That departure is [ADR 0001](https://github.com/syntaqx/syntaqx.com/blob/main/docs/adr/0001-header-only-api-versioning.md).
+It's a fallback, for all the reasons above. When every client an API has can send a header, it can skip path versions entirely: endpoints live at the root and the version is only ever the header.
 
 ## Breaking and Non-Breaking Changes
 
@@ -118,7 +118,7 @@ HTTP/1.1 200 OK
 Api-Version: 2026-10-01
 Deprecation: @1798761600
 Sunset: Mon, 01 Feb 2027 00:00:00 GMT
-Link: <https://www.syntaqx.com/docs/api-design/versioning>; rel="deprecation"
+Link: <https://example.com/docs/migrations/2026-10-01>; rel="deprecation"
 ```
 
 The two date formats differ for historical reasons: `Deprecation` is a newer Structured Field date, `Sunset` predates them and uses the classic HTTP-date.
@@ -132,7 +132,7 @@ HTTP/1.1 410 Gone
 Content-Type: application/json
 
 {
-  "message": "This endpoint was removed on 2027-02-01. See https://www.syntaqx.com/docs/api-design/versioning."
+  "message": "This endpoint was removed on 2027-02-01. See https://example.com/docs/migrations/2026-10-01."
 }
 ```
 

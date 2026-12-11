@@ -12,7 +12,7 @@ This page is the industry-independent part. Industry volumes cover their own twi
 
 ## How Search Works
 
-Google describes three stages, and not every page makes it through all of them ([How Search works](https://developers.google.com/search/docs/fundamentals/how-search-works)):
+Google describes three stages (crawling, indexing and serving), and not every page makes it through all of them ([How Search works](https://developers.google.com/search/docs/fundamentals/how-search-works)). Google places rendering inside the crawl ("During the crawl, Google renders the page"); I list it as its own step because it fails in its own ways:
 
 1. **Crawling.** A crawler discovers URLs (from links, sitemaps and earlier crawls) and downloads them. Googlebot fetches the first 2 MB of a supported file type and the first 64 MB of a PDF, as of October 2026; anything past the cutoff isn't seen ([Googlebot](https://developers.google.com/search/docs/crawling-indexing/googlebot)). Most of its requests use the smartphone crawler, so the mobile page is the one that counts.
 2. **Rendering.** Pages that return `200` go into a render queue, where a headless, evergreen Chromium runs the JavaScript ([JavaScript SEO basics](https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics)). Other crawlers may not run JavaScript at all.

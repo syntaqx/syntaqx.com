@@ -9,7 +9,7 @@ aliases = ["consumer-contact"]
 
 Most products eventually reach out to people: a bank texts a fraud alert, a clinic calls with an appointment reminder, a marketplace emails a promotion, a game studio texts a login code, a home-service company has an AI call lapsed customers. In the US, each of those falls under a different mix of federal statute, FCC rules, state law, carrier rules and mailbox-provider policy, and the penalties are set per message. The Telephone Consumer Protection Act gives consumers a private right of action for $500 per violation, and a court can triple it for willful or knowing violations. Multiply by a reminder campaign and it's clear why TCPA suits are filed as class actions. A store's marketing texts and the cases pending over them are the Commerce volume's [The Courts, as of October 2026](/books/commerce/email-sms-and-lifecycle#the-courts-as-of-october-2026), and the disclosure laws for a store's support bot are its [Disclosure Laws](/books/commerce/customer-service#disclosure-laws).
 
-The rules look scattered, but they share one shape: **consent for a purpose, revocable any time, honored quickly, with records that prove it.** [Notifications & Consent](/docs/building-blocks/notifications) is the system that enforces them; this chapter is what it enforces. It isn't legal advice: which rules reach which messages depends on facts that are a question for counsel, and this area changes often (the revocation rules below changed in September 2026).
+The rules look scattered, but they share one shape: **consent for a purpose, revocable any time, honored quickly, with records that prove it.** [Notifications & Consent](/docs/building-blocks/notifications) is the system that enforces them; this chapter is what it enforces. I'm not a lawyer, and it isn't legal advice: which rules reach which messages depends on facts that are a question for counsel, and this area changes often (the revocation rules below changed in September 2026).
 
 ## Which Rules Apply
 
@@ -39,7 +39,7 @@ The split is about content, not intent. A reminder that ends with a coupon is an
 
 ## Revoking Consent
 
-Revocation is where the rules have moved most, and where older guides disagree, so here's the sequence as of October 2026:
+Revocation is where the rules have moved most, and where older guides disagree, so here's the sequence as of December 2026:
 
 1. **The 2024 TCPA Consent Order** adopted 64.1200(a)(10), effective April 11, 2025: consent can be revoked by any reasonable method, honored within a reasonable time not exceeding **ten business days**. Replies of "stop", "quit", "end", "revoke", "opt out", "cancel" or "unsubscribe" count, and one confirmation text, with no marketing in it, is presumed fine if sent within five minutes.
 2. **The "revoke all" provision** in that rule (a revocation in response to one kind of message stops all of a caller's robocalls and robotexts) was waived by the FCC's Consumer and Governmental Affairs Bureau, first to April 11, 2026 and then, in DA 26-12 (January 6, 2026), to **January 31, 2027**.
@@ -51,7 +51,7 @@ Under the amended rule, from November 25, 2026:
 - **Marketing revocations aren't.** A revocation in response to a marketing message revokes consent to all future marketing calls and texts from that caller.
 - **Callers may designate an exclusive revocation method:** an automated voice or key-press opt-out on a call, a reply text using one of the standard words, and/or a website or phone number for opt-outs. The method must be disclosed clearly and conspicuously on each call or text (for texts, including one of the standard words is enough). A caller that designates one need not process requests made other ways; a caller that doesn't must still accept any reasonable means.
 - **Ten business days and the five-minute confirmation text are unchanged.**
-- **Still open:** the order's further notice asks whether to require a one-step revoke-all method, shorten the honoring period, and require two-way texting. Expect more change.
+- **Still open:** the order's further notice asks whether to require a one-step revoke-all method, shorten the honoring period, and require two-way texting. Comments closed November 25, 2026 and reply comments are due December 28, 2026. Expect more change.
 
 For the system, that means a STOP is recorded against the purpose of the message it answered, a reply to a marketing message revokes all marketing, and offering a "stop everything" option is cheap insurance against the rule the FCC is still considering. The [phone payments](/books/payments/phone-payments) and [field operations](/books/field-operations/customer-communications) books give examples in their industries.
 
@@ -141,6 +141,7 @@ What counts as valid consent, and the records to prove it, come from the GDPR; s
 - [McLaughlin Chiropractic Associates v. McKesson Corp. (2025)](https://www.law.cornell.edu/supremecourt/text/23-1226), the Hobbs Act doesn't bind district courts to the FCC's interpretation of the TCPA
 - [FCC 26-67: Report and Order and Further Notice of Proposed Rulemaking (PDF)](https://docs.fcc.gov/public/attachments/FCC-26-67A1.pdf), scoped revocation for informational messages, designated revocation methods, and the history of the revoke-all waivers
 - [Federal Register: Enhancing the Ability of Consumers To Control the Robocalls](https://www.federalregister.gov/documents/2026/10/26/2026-21821/enhancing-the-ability-of-consumers-to-control-the-robocalls), FCC 26-67's publication on October 26, 2026 and November 25, 2026 effective date
+- [Federal Register: Modernizing the Ability of Consumers To Control Robocalls](https://www.federalregister.gov/documents/2026/10/26/2026-21820/modernizing-the-ability-of-consumers-to-control-robocalls), the further notice: comments due November 25, 2026, reply comments December 28, 2026
 - [FCC 24-17: Declaratory Ruling on AI-generated voices (PDF)](https://docs.fcc.gov/public/attachments/FCC-24-17A1.pdf), AI voices as "artificial" voices under the TCPA
 - [Fla. Stat. 501.616](http://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0500-0599/0501/Sections/0501.616.html), Florida's 8 a.m. to 8 p.m. window and three calls in 24 hours
 - [18 U.S.C. 2511](https://www.law.cornell.edu/uscode/text/18/2511), the federal one-party consent rule for recording

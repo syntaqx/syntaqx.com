@@ -15,7 +15,7 @@ The body of a list response is a bare array, with [no envelope](/docs/requests/j
 
 ```http
 HTTP/1.1 200 OK
-Link: <https://api.syntaqx.com/payments?cursor=eyJpZCI6IjEyMyJ9&limit=25>; rel="next"
+Link: <https://api.example.com/payments?cursor=eyJpZCI6IjEyMyJ9&limit=25>; rel="next"
 ```
 
 Clients follow the URL in `rel="next"` as-is and never build page URLs themselves, so the server can change the scheme without breaking anyone.
@@ -64,7 +64,7 @@ GET /plans?page=2&per_page=25
 
 ```http
 HTTP/1.1 200 OK
-Link: <https://api.syntaqx.com/plans?page=1&per_page=25>; rel="prev", <https://api.syntaqx.com/plans?page=3&per_page=25>; rel="next", <https://api.syntaqx.com/plans?page=7&per_page=25>; rel="last"
+Link: <https://api.example.com/plans?page=1&per_page=25>; rel="prev", <https://api.example.com/plans?page=3&per_page=25>; rel="next", <https://api.example.com/plans?page=7&per_page=25>; rel="last"
 ```
 
 If the list can grow without bound, or a client will walk all of it, use a cursor.

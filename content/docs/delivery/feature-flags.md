@@ -67,7 +67,7 @@ Tests prove the code does what you expected; only production proves your expecta
 
 1. **Internal:** employees and test accounts.
 2. **[Canary](https://sre.google/workbook/canarying-releases/):** 1% of traffic, or a few low-risk customers, watched against the [SLOs](/docs/operations/slos).
-3. **Ramp:** 5%, 25%, 50%, 100%, with a pause at each step long enough to see real traffic.
+3. **Ramp:** for example 5%, 25%, 50%, 100%, with a pause at each step long enough to see real traffic.
 4. **Done:** the flag is removed and the old path deleted.
 
 - **Bucket by a stable key** (`targetingKey`: the account or merchant ID), so each customer gets a consistent experience instead of flipping on every request.

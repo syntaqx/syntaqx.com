@@ -125,6 +125,22 @@ Expansion hands the client a lever on how much work the server does, so it gets 
 
 Always embedding makes every response pay for every relationship. JSON:API-style side-loading needs an envelope, which [JSON Field Conventions](/docs/requests/json-conventions) rules out. Clients that need to choose every field are asking for [GraphQL](/docs/api-design/graphql), not an ever-growing `expand`. Stripe popularized `expand`, and its long use there is good evidence it holds up.
 
+## Selecting Fields
+
+Expansion adds; field selection trims. A `fields` parameter returns only the named fields, which helps when a resource is large and a client (a mobile list view, a sync job) needs three of its forty fields:
+
+```http
+GET /orders?fields=id,status,amount,currency
+```
+
+- **`id` always comes back,** whether or not it's named, so the client can still address what it got.
+- **No `fields` means the full default representation.** Selection is opt-in, and adding it to an endpoint is non-breaking.
+- **It composes with `expand`,** using the same dot paths (`fields=id,customer.email` with `expand[]=customer`).
+- **Unknown fields are a `422`,** like an unknown expansion, so a typo doesn't silently return less than the client thinks.
+- **Caches key on it.** Each distinct `fields` value is a different response, so a client that builds the list in random order fragments the cache; document a canonical order or sort it server-side.
+
+Google's [AIP-157](https://google.aip.dev/157) treats partial responses as optional and prefers a few named views (`BASIC` and `FULL`) over arbitrary field masks, with the rule that a field is never removed from a view. JSON:API's sparse fieldsets do the same per type (`fields[articles]=title,body`). My default is to add neither until a client measurably needs one, and then a small set of named views if the need is "list" versus "detail"; `fields` is for when clients genuinely differ. Past that, it's the GraphQL case again.
+
 ## References
 
 **Specifications**
@@ -138,6 +154,8 @@ Always embedding makes every response pay for every relationship. JSON:API-style
 **In practice**
 
 - [Google AIP-124: Resource association](https://google.aip.dev/124), modeling many-to-many relationships
+- [Google AIP-157: Partial responses](https://google.aip.dev/157), views and field masks, and never removing a field from a view
+- [JSON:API: Sparse fieldsets](https://jsonapi.org/format/#fetching-sparse-fieldsets), `fields[TYPE]` selection per resource type
 - [Google AIP-122: Resource names](https://google.aip.dev/122), when a resource has a parent and when it stands alone
 - [Stripe: Expanding Responses](https://docs.stripe.com/api/expanding_objects), the `expand[]` parameter, dot paths for nested expansion, and a depth limit
 - [JSON:API: Inclusion of Related Resources](https://jsonapi.org/format/#fetching-includes), the side-loading alternative

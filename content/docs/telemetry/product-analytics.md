@@ -114,6 +114,15 @@ There are two architectures, and most companies end up with some of both.
 
 My default: **the warehouse is the source of truth for every metric that leaves the product team** (anything in a board deck, a finance report, a payout or a partner statement), because only there can events be joined to orders, subscriptions, refunds and support tickets and reconciled to the ledger. A vendor tool is worth it for self-serve exploration when it saves real time, with two conditions: events go to the warehouse too (from your own collection, or the vendor's export), and money never comes from a client event. Autocapture is useful for discovery and dangerous as a source of truth: a renamed button silently ends a metric.
 
+## Session Replay and Heatmaps
+
+Funnels say *where* people drop off; a replay shows *why*. Session replay records the page's DOM changes and input events and plays them back as a video-like reconstruction; heatmaps aggregate clicks, taps and scroll depth across many sessions on one screen. They're good for a few things: watching the sessions behind a funnel step that leaks, reproducing a bug a user reported, seeing rage clicks on something that looks clickable and isn't. They don't replace metrics, and nobody should be watching replays at random to "find insights."
+
+- **Mask by default, unmask by exception.** Replay is the most sensitive telemetry a product collects, because it captures whatever was on the screen. Defaults differ: Sentry's replay SDK masks all text, masks input values and blocks media, "on the client, before it is sent to the server" ([Sentry: Session Replay privacy](https://docs.sentry.io/platforms/javascript/session-replay/privacy/)); PostHog's web SDK masks inputs but says "General text is not masked by default" ([PostHog: Session replay privacy controls](https://posthog.com/docs/session-replay/privacy)). Whatever the tool, I turn on full text masking, unmask specific static regions after review, and never record payment fields, messages or health data. [Collect Less](/docs/telemetry/consent-and-privacy#collect-less) has the rest of the rules.
+- **Consent first.** A replay SDK is an analytics tool like any other: where consent is required, it doesn't load until the person has agreed, and withdrawal stops it ([Consent Before Collection](/docs/telemetry/consent-and-privacy#consent-before-collection)). Tell people in the privacy notice that sessions may be recorded.
+- **Sample.** Recording every session costs money and multiplies what you hold. Sentry separates a session sample rate ("Complete sessions from the start, error or not") from an on-error rate that keeps the last 60 seconds in memory and uploads them only when an error occurs ([Sentry: Session Replay](https://docs.sentry.io/platforms/javascript/session-replay/)). My default is a small session sample, error-triggered replays at full rate, and a short retention window for recordings.
+- **Restrict access.** Replays are personal data; viewing them is a permission, logged, not something everyone with an analytics login gets.
+
 ## Metric Definitions as Code
 
 The way out of "my retention doesn't match yours" is the one in [One Definition per Metric](/docs/data/data-pipelines#one-definition-per-metric): each metric is defined once, in version control, with a unit, numerator, denominator, inclusion rules, a clock and an owner, and every chart reads that definition. The dbt Semantic Layer is one way to do it: MetricFlow lets you "define metrics using YAML abstractions," so downstream tools query a metric instead of reimplementing its SQL.
@@ -184,6 +193,9 @@ Both segments improved; the total fell by a third, because traffic moved to the 
 - [Amplitude Docs: Stickiness](https://amplitude.com/docs/analytics/charts/stickiness/stickiness-identify-features), the stickiness chart as frequency of events over a period
 - [PostHog Docs: Stickiness](https://posthog.com/docs/product-analytics/stickiness), stickiness as how many times users perform an event in a period
 - [PostHog Docs: Data warehouse](https://posthog.com/docs/data-warehouse), querying external sources alongside product events in SQL
+- [Sentry Docs: Session Replay](https://docs.sentry.io/platforms/javascript/session-replay/), session and on-error sample rates and the 60-second error buffer
+- [Sentry Docs: Session Replay privacy](https://docs.sentry.io/platforms/javascript/session-replay/privacy/), text and input masking and media blocking by default, applied in the browser
+- [PostHog Docs: Session replay privacy controls](https://posthog.com/docs/session-replay/privacy), inputs masked by default, text masking opt-in on the web, and mobile defaults
 - [dbt Docs: About MetricFlow](https://docs.getdbt.com/docs/build/about-metricflow), metrics defined once in YAML for the dbt Semantic Layer
 
 **In practice**

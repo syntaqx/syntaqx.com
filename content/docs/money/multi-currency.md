@@ -88,7 +88,7 @@ Disputes behave the same way, with one difference: you don't choose when they ha
 Dynamic currency conversion (DCC) is the offer at a foreign terminal or checkout to "pay in your home currency". The merchant's provider converts at a rate it chooses plus a markup, often sharing it with the merchant, and the customer has seconds to choose with no easy way to compare against their own bank. That's why it's regulated:
 
 - **Card networks require an active choice.** DCC can't be applied by default; the customer must be shown both prices, the rate and the markup, and choose ([Visa Acceptance's DCC guide](https://developer.visaacceptance.com/docs/vas/en-us/dcc/developer/all/rest/dcc-merchant.html) describes the choice, disclosure and receipt requirements).
-- **The EU requires the markup in plain numbers.** Conversion charges must be expressed as a percentage markup over the latest ECB reference rate and disclosed before the payment starts, along with the option to pay in the merchant's currency ([Regulation (EU) 2019/518, Article 3a](https://www.legislation.gov.uk/eur/2019/518/article/1)).
+- **The EU requires the markup in plain numbers.** Conversion charges must be expressed as a percentage markup over the latest ECB reference rate and disclosed before the payment starts, and whoever offers conversion at the point of sale must also tell the payer they can pay in the merchant's currency ([Regulation (EU) 2021/1230, Article 4](https://eur-lex.europa.eu/eli/reg/2021/1230/oj/eng), which carries over the rule Regulation (EU) 2019/518 introduced).
 
 If you offer it, make the cheaper option easy to pick and the markup impossible to miss. Revenue that depends on customers not understanding a choice turns into complaints, disputes and regulatory attention.
 
@@ -105,7 +105,7 @@ Finance needs one number for "revenue this month". Produce it in a **functional 
 **Specifications**
 
 - [SIX: ISO 4217 currency code lists](https://www.six-group.com/en/products-services/financial-information/data-standards.html), currency codes and their minor-unit exponents
-- [Regulation (EU) 2019/518, Article 1 (inserting Article 3a)](https://www.legislation.gov.uk/eur/2019/518/article/1), disclosure of currency conversion markups over ECB reference rates
+- [Regulation (EU) 2021/1230, Article 4](https://eur-lex.europa.eu/eli/reg/2021/1230/oj/eng), disclosure of currency conversion markups over ECB reference rates, codifying the rule from Regulation (EU) 2019/518
 
 **Reference**
 

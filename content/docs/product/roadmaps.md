@@ -14,7 +14,7 @@ The fix is structural: commit to problems instead of features, and give engineer
 
 A roadmap is a statement of intent, and its job is alignment: everyone knows which problems the team is working on now, which come next, and which are on the horizon. A dated list of features does that badly, because it commits to solutions before anyone has [learned enough](/docs/product/discovery) to pick them, and it turns every change of plan into a missed promise.
 
-- **Rows are problems.** Each one points at a [problem statement](/docs/product/problem-statements): who has it, what better looks like, and how much it's worth.
+- **Rows are problems.** Each one points at a [problem statement](/docs/product/problem-statements): who has it, what better looks like, and how much it's worth. Which problem goes in "now" is a [prioritization](/docs/product/prioritization) call, made on cost of delay and an outcome metric.
 - **Now, next, later.** Detail drops off with distance. "Now" is shaped and committed. "Later" is a direction, and it's allowed to change.
 - **Appetite, not estimate.** Shape Up's framing is the useful one: decide how much time a problem deserves, then shape a solution to fit it, "fixed time, variable scope" ([Set Boundaries](https://basecamp.com/shapeup/1.2-chapter-03)). A date is the boundary, and the scope is what moves.
 - **Dates only where something real needs them.** A contract, a regulation, a conference, a partner launch. Those go on the roadmap as dates, and everything else doesn't.
@@ -53,6 +53,8 @@ The share covers work engineering starts. The work product starts needs room as 
 A budget nobody can see gets cut first. Put the engineering share on the roadmap as its own lane, and report what it bought each cycle in the same terms as everything else: the upgrade that's done, the build that's faster, the incident class that stopped recurring. "Engineering time" that can't show results will get taken back, and should.
 
 ## References
+
+**Reference**
 
 - [Engineering Wants to Rewrite!](https://www.svpg.com/engineering-wants-to-rewrite/), Marty Cagan, SVPG (2007)
 - [Eliminating Toil](https://sre.google/sre-book/eliminating-toil/), Site Reliability Engineering (Google)

@@ -83,7 +83,7 @@ A flaky test is a failing test. The damage isn't the one false alarm; it's what 
 
 - **Quarantine within a day.** Move it out of the required suite, and open a ticket with an owner. A day is long enough to look, and short enough that nobody learns to ignore red.
 - **Fix or delete within a week.** A quarantined test protects nothing, so it can't live there indefinitely. If nobody fixes it, delete it and write down the gap it leaves.
-- **Never retry in CI to hide it.** Automatic retries turn a flaky test into a slow, silent one, and hide the race condition behind it.
+- **Never retry in CI to hide it.** Automatic retries turn a flaky test into a slow, silent one, and hide the race condition behind it. The one exception is infrastructure you don't control, such as a [device cloud](/docs/quality/cross-platform-testing) dropping a session: a single retry is fine there if it's recorded and counted against the device or provider, never silently against the test.
 
 ## In CI
 

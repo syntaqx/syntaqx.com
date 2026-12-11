@@ -70,7 +70,7 @@ rules:
 ```
 
 ```yaml
-# .github/workflows/api.yml
+# .github/workflows/api.yml (major tags: without a workflow lockfile)
 name: api
 on: [pull_request]
 permissions:

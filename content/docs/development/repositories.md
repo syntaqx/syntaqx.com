@@ -225,7 +225,7 @@ indent_style = tab
 ```
 
 ```yaml
-# .github/workflows/lint.yml
+# .github/workflows/lint.yml (major tags: without a workflow lockfile)
 name: lint
 on: [pull_request]
 permissions:

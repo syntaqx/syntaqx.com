@@ -54,7 +54,7 @@ Identifiers from another system end in `_xid`: `google_place_xid`, `stripe_charg
 | `_xid` | External ID, usually `TEXT` | `stripe_charge_xid` |
 | `_at` | `TIMESTAMPTZ`, stored in UTC | `created_at`, `deleted_at` |
 | `_on` | `DATE`, no time component | `published_on` |
-| `is_`, `has_`, `can_`, `do_` | `BOOLEAN NOT NULL` with a default | `is_active`, `can_export` |
+| `is_`, `has_`, `can_` | `BOOLEAN NOT NULL` with a default | `is_active`, `can_export` |
 | `amount`, `_amount` | `BIGINT` minor units, paired with a `currency` column | `fee_amount`, `fee_currency` |
 | `_during` | A range (`DATERANGE` or `TSTZRANGE`), closed-open, for effective dating; see [Effective Dating & History](/docs/database/temporal-data) | `valid_during`, `recorded_during` |
 

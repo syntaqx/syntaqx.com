@@ -9,7 +9,7 @@ tags = ["data", "warehouse", "lakehouse", "iceberg", "parquet"]
 
 Once analytics has its own side of the line ([Separating Production from Analytics](/docs/data/separating-production-and-analytics)), the next question is what that side is made of. The answer has changed three times in twenty years, and most companies still carry a layer from each era: a Hive metastore nobody wants to touch, a cloud warehouse where the analysts live, and a bucket of Parquet files someone calls the lake.
 
-[Warehouse or Lakehouse](/docs/data/warehouses-and-lakes) gives my short default: start with a managed warehouse, move toward open table formats for a concrete reason. This chapter is the long version: where each design came from, what it actually guarantees, and how I choose.
+My short default: start with a managed warehouse, and move toward open table formats for a concrete reason. This chapter is the long version: where each design came from, what it actually guarantees, and how I choose.
 
 ## The Hadoop Era
 
@@ -134,7 +134,7 @@ What I avoid: standing up a self-managed Hadoop cluster for new work, a lake wit
 - One table format per company, chosen for its engines; Iceberg unless the platform decides otherwise.
 - Parquet by default, compacted into large files on a schedule.
 - Partitioning hidden behind transforms, so layout can change without rewriting queries.
-- Compute budgets, per-team warehouses or resource groups, and alerts on query cost.
+- Compute budgets, warehouses or resource groups per workload (tagged by team), and alerts on query cost.
 - Deletes and erasure tested end to end, including old snapshots, tombstones and time travel windows.
 
 ## References

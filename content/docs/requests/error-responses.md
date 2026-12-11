@@ -43,12 +43,13 @@ There's no `success` boolean in the body and no `200 OK` wrapping an error. Ever
 
 | Code | Meaning | When |
 | ---- | ------- | ---- |
-| `400` | Bad Request | The request is malformed: invalid JSON, a missing required header, an unknown `Api-Version` |
+| `400` | Bad Request | The request is malformed: invalid JSON, a missing required header, an unknown `Api-Version`, an [idempotency key](/docs/requests/idempotency) reused with a different request |
 | `401` | Unauthorized | No credentials, or they're invalid or expired |
 | `402` | Payment Required | A valid payment request that was declined |
 | `403` | Forbidden | Authenticated, but not allowed to do this |
 | `404` | Not Found | The resource doesn't exist, or the caller isn't allowed to know it exists |
 | `405` | Method Not Allowed | The resource doesn't support the method; `Allow` lists the ones it does |
+| `406` | Not Acceptable | `Accept` asks for a format the resource can't produce |
 | `409` | Conflict | The request conflicts with current state: an [idempotency key](/docs/requests/idempotency) still in flight, canceling an operation that already finished |
 | `410` | Gone | Retired after its [sunset](/docs/api-design/versioning) |
 | `412` | Precondition Failed | An `If-Match` didn't match; someone else changed it ([Caching](/docs/requests/caching)) |

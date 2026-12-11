@@ -17,6 +17,17 @@ Every alert from [Observability](/docs/observability/overview) and every fast [S
 - **Follow the sun when you can.** Nights are the exception, not the job.
 - **On-call is the shift's main work.** Feature work is a bonus; the rest goes to toil and alert hygiene.
 
+## On-Call for Small Teams
+
+[Team Structure](/docs/leadership/team-structure) sizes a team at five to nine people, and the team that ships a service carries its pager. A 24/7 rotation at one site takes about eight. Most teams can't have both, so I pick from these, in order:
+
+- **Page at night only for what can't wait.** Most services don't need a 3am response. Page around the clock only for the SLOs whose burn hurts customers within hours; everything else becomes a ticket worked in business hours, with best-effort response outside them. The SRE Workbook's own examples route a failing backup to a ticket during work hours and put lower priorities on "the next business day" ([Google SRE Workbook: On-Call](https://sre.google/workbook/on-call/)).
+- **Share one out-of-hours rotation across teams.** Two or three small teams that each keep their business-hours pager can pool nights and weekends. It works only if every service has a runbook that someone from another team can follow, and escalation reaches the owning team when the runbook runs out.
+- **Follow the sun when the company spans time zones.** Two sites each covering their own daytime remove night shifts entirely; the SRE Book puts a reasonable minimum at six engineers per site.
+- **Buy coverage for the first response.** A vendor, an MSP or a NOC can acknowledge, triage and run runbook steps, and escalate to the team. It doesn't own the service, so it only works for well-documented alerts.
+
+Whichever you pick, pay for it. Out-of-hours on-call is work: Google offers "time-off-in-lieu or straight cash compensation, capped at some proportion of overall salary," and the cap also limits how much on-call any one person takes ([Google SRE Book: Being On-Call](https://sre.google/sre-book/being-on-call/)).
+
 ## Paging and Escalation
 
 Severity levels, incident roles and how an incident is run live in [Incidents & Postmortems](/docs/operations/incident-response); on-call is how the right person gets there.
@@ -80,6 +91,6 @@ Toil is manual, repetitive, automatable work that grows with the system and leav
 
 **In practice**
 
-- [Google SRE Book: Being On-Call](https://sre.google/sre-book/being-on-call/), rotation size and load
-- [Google SRE Workbook: On-Call](https://sre.google/workbook/on-call/), handoffs and sustainable rotations
+- [Google SRE Book: Being On-Call](https://sre.google/sre-book/being-on-call/), rotation size and load, and compensation
+- [Google SRE Workbook: On-Call](https://sre.google/workbook/on-call/), handoffs, sustainable rotations, and tickets for what can wait
 - [Google SRE Book: Eliminating Toil](https://sre.google/sre-book/eliminating-toil/), the 50% toil cap

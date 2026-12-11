@@ -42,7 +42,7 @@ Cache-Control: private, no-cache
 
 Prefer `ETag` to `Last-Modified` as the validator. `Last-Modified` has one-second resolution, so two writes in the same second look identical, and clocks across servers disagree. A version number or a hash has neither problem.
 
-The syntaqx API does this on every deterministic `GET`. [`/healthz`](/docs/api) and [`/openapi`](/docs/api) return an `ETag` hashed from the body, a `timestamp` for a given `t` is `immutable`, and generated values like `/uuid` are `no-store`.
+Apply it to every deterministic `GET`: an `ETag` hashed from the body where the response can change, `immutable` where a given input always produces the same response, and `no-store` on generated values like a fresh UUID.
 
 ## Revalidation: 304 Not Modified
 
@@ -60,9 +60,9 @@ ETag: "a3f1c9"
 
 Make revalidation the path of least resistance for clients that poll. A `304` costs the server a lookup and a comparison, not a serialized body, so it shouldn't cost the client [rate-limit](/docs/requests/rate-limiting) quota either; otherwise the polite client pays the same as the one that downloads everything every time. [GitHub](https://docs.github.com/en/rest/using-the-rest-api/best-practices-for-using-the-rest-api) works this way: an authorized conditional request that returns `304` doesn't count against its primary rate limit.
 
-The syntaqx API does too. Its rate limiter counts each request in the proxy, before the response exists, so the endpoint gives the request back when it answers `304`: one extra Redis command per revalidation.
+When the rate limiter counts each request in a proxy or middleware, before the response exists, the endpoint gives the request back when it answers `304`: one extra store command per revalidation.
 
-One trap: some platforms answer conditional requests at their edge. Vercel compares `If-None-Match` with your `ETag` itself and strips the header before your code runs, so the handler never sees a revalidation and can't refund it. It worked locally and silently did nothing in production. If your code needs to know, forward the header under a name the platform leaves alone, from a layer that still sees it, as this site's proxy does.
+One trap: some platforms answer conditional requests at their edge. Vercel compares `If-None-Match` with your `ETag` itself and strips the header before your code runs, so the handler never sees a revalidation and can't refund it. The refund works locally and silently does nothing in production. If your code needs to know, forward the header under a name the platform leaves alone, from a layer that still sees it.
 
 ## Optimistic Concurrency: If-Match
 

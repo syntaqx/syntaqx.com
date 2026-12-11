@@ -20,7 +20,7 @@ A useful one fits on a page and answers:
 | **Who has the problem?** | A specific group, by what they do, not "the users". If several groups touch the same thing, all of them, because a solution defined by one usually breaks the assumptions of the rest |
 | **What are they trying to get done?** | The job, in their words, and where else they're doing it today (a spreadsheet, a second tool, a support ticket) |
 | **Why does it matter?** | What it costs them now: time, money, errors, a deal that stalls |
-| **How will we know it's better?** | An observable outcome: a task that takes minutes instead of an afternoon, a support category that shrinks, a workaround that stops being used |
+| **How will anyone know it's better?** | An observable outcome: a task that takes minutes instead of an afternoon, a support category that shrinks, a workaround that stops being used |
 | **What's out?** | The non-goals. Shape Up's third property of shaped work: "shaped work indicates what not to do" |
 | **How much is it worth?** | An appetite, not an estimate. "An appetite is completely different from an estimate" ([Set Boundaries](https://basecamp.com/shapeup/1.2-chapter-03)): it's how much time the problem deserves, and the solution is shaped to fit it |
 
@@ -79,6 +79,8 @@ Most requests get some version of no, and how it's said decides whether the cust
 - **Close the loop when it ships.** When a problem someone reported gets solved, even differently than they asked, tell them. It's the cheapest way to get the next report.
 
 ## References
+
+**Reference**
 
 - [Principles of Shaping](https://basecamp.com/shapeup/1.1-chapter-02), Shape Up (Basecamp): rough, solved and bounded work
 - [Set Boundaries](https://basecamp.com/shapeup/1.2-chapter-03), Shape Up: appetite versus estimate

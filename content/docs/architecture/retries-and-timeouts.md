@@ -62,6 +62,7 @@ Retries multiply. A request that passes through three layers, each retrying thre
 
 - **Retry at one layer.** Usually the outermost caller that knows whether the operation is idempotent. Inner layers fail fast and report the error up.
 - **Cap retries as a ratio.** A client retries only while retries are under, say, 10% of its recent requests, often implemented as a token bucket that refills with successful calls. Ordinary blips are absorbed; when a dependency is truly down, the client stops piling on.
+
 ## Circuit Breakers
 
 A retry budget limits how hard one client pushes; a [circuit breaker](https://martinfowler.com/bliki/CircuitBreaker.html) stops calling a dependency that's clearly down. It wraps the call and counts failures. Past a threshold it **opens**, and calls fail immediately without touching the network. After a cooldown it goes **half-open** and lets a trial call through: success closes it, failure opens it again.

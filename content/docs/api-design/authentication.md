@@ -45,7 +45,7 @@ The API never needs to read a key back, only to recognize it. So store a hash an
 
 - **Plain SHA-256 is right here,** unlike for passwords. Slow hashes like bcrypt exist because passwords are guessable; a random 32-byte key isn't, so a fast hash is just as safe without adding latency to every request.
 - **Look up by prefix, compare in constant time.** Store a short non-secret identifier with the hash so lookups are indexed, then compare hashes with a constant-time function so response timing doesn't leak how much of a guess was right.
-- **Show the last four characters** in dashboards, so people can tell keys apart without ever seeing one again.
+- **Show the prefix plus the last four characters** in dashboards (`sk_live_...9c3e`), saved at creation, so people can tell keys apart and see their type without ever seeing one again.
 
 ## OAuth 2.0 for Delegated Access
 

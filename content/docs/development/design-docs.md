@@ -107,7 +107,7 @@ outside the loader...
 
 Link the standard it departs from, store it with the code (`docs/adr/`) and review it in the same pull request as the change. Don't rewrite history: a changed decision gets a new record that supersedes the old one, and a departure that keeps proving right becomes a playbook change. Write a revisit trigger into larger decisions ("if traffic exceeds X"), so they're reopened when the facts change, not when the people do.
 
-[syntaqx.com's ADRs](https://github.com/syntaqx/syntaqx.com/tree/main/docs/adr) number four, because the site mostly follows this playbook. Each is a departure, like header-only API versioning or a Content-Security-Policy that still allows inline scripts.
+A codebase that mostly follows its playbook ends up with few ADRs, and each one is a real departure worth reading.
 
 ## References
 

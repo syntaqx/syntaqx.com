@@ -104,7 +104,7 @@ type Price struct {
 }
 
 // Rate returns the amount in minor units. The sum stays exact in
-// minor units times Per and is rounded half up once, at the end.
+// minor units times Per and is rounded half-even once, at the end.
 func Rate(p Price, qty int64) (int64, error) {
 	var exact int64
 	switch p.Mode {
@@ -133,7 +133,11 @@ func Rate(p Price, qty int64) (int64, error) {
 	default:
 		return 0, errors.New("unknown price mode " + p.Mode)
 	}
-	return (exact + p.Per/2) / p.Per, nil
+	q, r := exact/p.Per, exact%p.Per
+	if 2*r > p.Per || (2*r == p.Per && q%2 == 1) {
+		q++ // half-even: an exact half goes to the even neighbor
+	}
+	return q, nil
 }
 ```
 
@@ -157,7 +161,7 @@ pub struct Price {
 }
 
 /// The amount in minor units. The sum stays exact in minor units times
-/// `per` and is rounded half up once, at the end.
+/// `per` and is rounded half-even once, at the end.
 pub fn rate(p: &Price, qty: i64) -> i64 {
     let mut exact = 0;
     match p.mode {
@@ -182,7 +186,13 @@ pub fn rate(p: &Price, qty: i64) -> i64 {
             }
         }
     }
-    (exact + p.per / 2) / p.per
+    let (q, r) = (exact / p.per, exact % p.per);
+    // half-even: an exact half goes to the even neighbor
+    if 2 * r > p.per || (2 * r == p.per && q % 2 == 1) {
+        q + 1
+    } else {
+        q
+    }
 }
 ```
 

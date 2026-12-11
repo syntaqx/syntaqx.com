@@ -48,7 +48,7 @@ Request-Id: 019a0b6e-4c2d-7f31-9b8e-2d5a6c7e8f90
 - Named without an `X-` prefix, which the IETF [deprecated](https://datatracker.ietf.org/doc/html/rfc6648) for new headers; it's also the name Stripe uses.
 - Returned on **every** response, successes and [errors](/docs/requests/error-responses) alike, and written on every log line and span for that request.
 - Clients should log it with their own errors. A ticket with the ID goes straight to the right log lines; "it failed around 3pm" starts a search.
-- **Independent of sampling.** Traces are sampled ([Tracing & Sampling](/docs/observability/tracing#head-or-tail-sampling)); the request ID and its log lines are not, so a support ticket can always be followed through logs even when its trace wasn't kept.
+- **Independent of trace sampling.** Traces are sampled ([Tracing & Sampling](/docs/observability/tracing#head-or-tail-sampling)); the request ID and its log lines don't follow that decision, so a support ticket can always be followed through logs even when its trace wasn't kept. The only log lines dropped are rate-limited repeats of noisy ones, never audit events and never errors below a sane rate ([Logs](/docs/observability/logs#sampling-and-rate-limiting-noisy-logs)).
 
 The request ID is not the trace ID. The trace ID belongs to the tracing system, is generated or continued by whichever service starts the trace, and can arrive from a caller; the request ID is yours, issued once at your edge, and safe to show a customer. Every log line and span carries both.
 
