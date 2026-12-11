@@ -169,8 +169,8 @@ The license is one decision among several; releasing and maintaining a project i
 
 A repository without a license isn't open source. As choosealicense.com puts it, without one "the work is under exclusive copyright by default" and "nobody else can copy, distribute, or modify your work". Publishing code means choosing:
 
-- **Apache-2.0** is my default for libraries and tools a company publishes: permissive, with the explicit patent grant and termination.
-- **MIT** for small libraries where brevity matters and patents don't.
+- **MIT** is my default for personal projects: short, permissive and easy to read.
+- **Apache-2.0 or MIT** for libraries and tools a company publishes, set once as the organization's default. Apache-2.0 adds the explicit patent grant and termination; MIT is shorter. What large publishers choose is in [Publishing Open Source: What Large Organizations Do](/docs/development/publishing-open-source#what-large-organizations-do).
 - **MPL-2.0** when you want changes to your files shared back but don't want to restrict how others combine them.
 - **AGPL-3.0** for a server product where you want hosted forks to share their changes; know that many companies' policies deny it, which limits adoption.
 - **Source-available** only as a deliberate business decision, with the understanding that it isn't open source and that some users and distributions will treat it accordingly.
