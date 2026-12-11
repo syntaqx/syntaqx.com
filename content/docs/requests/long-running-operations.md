@@ -84,6 +84,8 @@ Polling is the fallback. Clients that have a [webhook](/docs/api-design/webhooks
 POST /operations/019a0b70-1e2f-7a3b-8c4d-5e6f7a8b9c0d/cancel
 ```
 
+The bare verb is the documented exception to the [noun rule for actions](/docs/api-design/naming-conventions#actions). A cancellation isn't a record worth its own ID: the operation's state and history already carry it, and `cancel` on an operation is the convention Google's long-running operations service uses (`POST /v1/{name=operations/**}:cancel`), so clients that know one operation API recognize it.
+
 - Cancellation is a request, not a guarantee. The response is `202` and the operation moves to `canceled` once the worker stops.
 - Canceling a finished operation returns `409` with the current state.
 - Work that has side effects (charges, emails) documents what's undone and what isn't.
@@ -111,4 +113,5 @@ If the work reliably finishes in a second or two, keep it synchronous. An async 
 **In practice**
 
 - [Google AIP-151: Long-running operations](https://google.aip.dev/151), the operation resource and its retention
+- [Google APIs: operations.proto](https://github.com/googleapis/googleapis/blob/master/google/longrunning/operations.proto), `CancelOperation` as a best-effort `:cancel` on the operation
 - [Microsoft: Azure REST API Guidelines](https://github.com/microsoft/api-guidelines/blob/vNext/azure/Guidelines.md), long-running operations and jobs

@@ -85,7 +85,7 @@ Brian Marick's agile testing matrix, later refined into four quadrants by Lisa C
 | | Supports the team | Critiques the product |
 | --- | --- | --- |
 | **Business facing** | Q2: examples and acceptance tests for stories, functional tests, prototypes | Q3: [exploratory testing](/docs/quality/exploratory-testing), usability, user acceptance, betas |
-| **Technology facing** | Q1: [unit, integration and contract tests](/docs/quality/testing#test-types) | Q4: [load and performance](/docs/quality/load-testing), [security](/docs/security/vulnerability-management), [accessibility](/docs/frontend/accessibility#testing), other "-ilities" |
+| **Technology facing** | Q1: [unit, integration and contract tests](/docs/quality/testing#test-types) | Q4: [load and performance](/docs/quality/load-testing), security ([scanning](/docs/security/vulnerability-management) and [pen tests](/docs/security/security-testing)), [accessibility](/docs/frontend/accessibility#testing), other "-ilities" |
 
 The left column is mostly automated and runs on every change. The right column needs judgment and usually a running system. A suite that's all Q1 is fast and green while users struggle; a team that's all Q3 finds bugs but can't change code safely.
 

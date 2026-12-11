@@ -100,7 +100,7 @@ My default: emulation on every pull request, simulators and emulators for the mo
 - **Parallel sessions are the budget.** Clouds typically sell concurrency: how many sessions run at once. A suite that takes an hour on one session takes ten minutes on six, so size the plan to the release run you need, not to the number of devices in the catalog. Playwright already [runs test files in parallel across workers and shards a suite across machines](https://playwright.dev/docs/test-parallel); the cloud plan has to keep up with that.
 - **Reaching staging.** Device clouds can't see your internal network by default. A tunnel such as [BrowserStack Local](https://www.browserstack.com/docs/automate/selenium/local-testing-introduction) lets "remote browsers and devices from the BrowserStack cloud" reach "websites hosted on your internal networks," so a preview environment doesn't have to be public to be tested.
 - **Treat the devices as shared.** Real devices are reused between customers. Use test accounts and synthetic data ([Test Data & Environments](/docs/quality/test-data)), never production credentials or real customer data.
-- **Expect more flake.** Real devices on someone else's network add timeouts and device-side failures that local runs don't have. Retry once, record which device failed, and quarantine a device that keeps failing rather than the test.
+- **Expect more flake.** Real devices on someone else's network add timeouts and device-side failures that local runs don't have. Retry once for infrastructure failures (the one exception to [no retries in CI](/docs/quality/testing#flaky-tests)), record which device failed, and quarantine a device that keeps failing rather than the test.
 
 ## Responsive Layouts and Touch
 

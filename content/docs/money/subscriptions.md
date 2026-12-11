@@ -98,6 +98,20 @@ Proration has sharp edges worth deciding once:
 - **Don't credit what wasn't paid.** A change while the current period is `failed` can credit time the customer never paid for. Settle or void it first, or skip proration.
 - **Credits are ledger entries,** a balance owed to the customer and applied to the next charge or refunded ([Payments Are Applied, Not Assigned](/docs/money/payment-states#payments-are-applied-not-assigned)).
 
+## Discounts and Coupons
+
+A discount is money too, and it gets the same discipline as a price: integer minor units, versioned terms, and a record of what was given to whom.
+
+- **A discount is a line, not an edited price.** Apply it as a negative line (or a discount amount on the line it reduces) against the unchanged price version, so the invoice shows what the plan costs and what was taken off, and revenue reports can tell list price from concessions. Stripe's own comparison of its alternatives is that negative invoice items "provide more detailed information as to what discount was created, when, and why."
+- **Duration is part of the terms.** Stripe's coupons apply `once` (the first invoice), `repeating` for a number of months, or `forever`. Store the duration and the redemption date on the subscription, and let the renewal job decide whether this period is still discounted; an expired discount is a price change the customer should hear about before the charge, like any other.
+- **Expiry of the code isn't expiry of the discount.** In Stripe, a coupon's `redeem_by` stops new redemptions, but a customer who already redeemed a `forever` coupon keeps it. Decide which one each campaign means and store both dates.
+- **Order matters when discounts stack.** 20% off then $5 off is a different total from $5 off then 20% off, as Stripe's docs point out. Fix one order (percentages before fixed amounts, say) and record the order applied on the invoice.
+- **Proration uses the discounted price.** A plan change mid-period credits what the customer actually paid for the unused time and charges the discounted rate for the rest. Stripe computes prorations after existing discounts and doesn't let a discount apply again to the proration lines.
+- **Tax comes after the seller's discount.** A seller's own discount generally reduces the taxable price, so the tax quote runs on the discounted lines; a discount someone else reimburses can be taxed differently by state. California's guidance, for one, leaves a retailer's own coupons out of taxable sales and counts a manufacturer's coupon reimbursement in them ([CDTFA Publication 113](https://cdtfa.ca.gov/formspubs/pub113); [Taxability Varies by Place](/docs/money/sales-tax#taxability-varies-by-place)). A discount on the whole invoice is allocated to its lines first, so each line's tax and any later refund use the right base.
+- **Codes are a liability on the internet.** A public code gets shared; limit redemptions, restrict to first-time customers or a named customer where the offer means it, and count redemptions in the same transaction that applies one.
+
+Stacking rules, allocation to lines, abuse and the law on "free" offers are the Commerce volume's [Promotions, Discounts & Gift Cards](/books/commerce/promotions-and-gift-cards).
+
 ## Dunning
 
 A renewal that fails turns into **dunning**: retrying, telling the customer, and deciding what happens to their access meanwhile. The shape is the same in every industry:
@@ -130,7 +144,7 @@ This isn't legal advice: counsel decides which rules apply to which customers. T
 
 **Federal, United States.** The Restore Online Shoppers' Confidence Act, [15 U.S.C. 8403](https://www.law.cornell.edu/uscode/text/15/8403), applies to negative option sales online. It requires clear and conspicuous disclosure of the material terms before billing information is collected, the consumer's express informed consent before the charge, and simple mechanisms to stop recurring charges.
 
-The FTC's 2024 "click-to-cancel" amendments to its Negative Option Rule never took effect: the Eighth Circuit vacated them on July 8, 2025, days before they were due to apply on July 14, on procedural grounds. The FTC started again with an advance notice of proposed rulemaking announced on March 11, 2026, published in the Federal Register on March 13, with comments due April 13, 2026. It asks whether to revive pieces of the vacated rule, among them consent record retention and a simple cancellation mechanism. As of October 2026 I can find no proposed rule. ROSCA applies in the meantime, and so do the state laws.
+The FTC's 2024 "click-to-cancel" amendments to its Negative Option Rule never took effect: the Eighth Circuit vacated them on July 8, 2025, days before they were due to apply on July 14, on procedural grounds. The FTC started again with an advance notice of proposed rulemaking announced on March 11, 2026, published in the Federal Register on March 13, with comments due April 13, 2026. It asks whether to revive pieces of the vacated rule, among them consent record retention and a simple cancellation mechanism. As of December 2026 the Federal Register shows no proposed rule after that advance notice, so the outcome is still pending. <!-- source-gap: ftc-negative-option-nprm | status | FTC has published no proposed negative option rule after the March 2026 ANPRM | closes with: an NPRM or final rule in the Federal Register | checked: 2026-12-10 --> ROSCA applies in the meantime, and so do the state laws.
 
 **State automatic renewal laws.** States add their own rules on top, and California's ([Bus. & Prof. Code 17600 to 17606](https://california.public.law/codes/business_and_professions_code_section_17602)) is the strictest well-known one, so it's the reasonable worst case to design to. As amended by AB 2863, for contracts entered into, amended or extended from July 1, 2025, section 17602 requires:
 
@@ -201,6 +215,7 @@ Digital subscriptions sold inside an iOS or Android app usually go through the s
 
 - [15 U.S.C. 8403](https://www.law.cornell.edu/uscode/text/15/8403), ROSCA's disclosure, express informed consent and simple cancellation requirements for online negative option sales
 - [Cal. Bus. & Prof. Code 17602](https://california.public.law/codes/business_and_professions_code_section_17602), California's consent, consent records, online cancellation, save offers, price-change notice, annual reminder and trial and renewal notice windows
+- [CDTFA Publication 113: Coupons, Discounts, and Rebates](https://cdtfa.ca.gov/formspubs/pub113), California's split between retailer coupons and reimbursed manufacturer coupons
 - [Cal. Bus. & Prof. Code 17603](https://california.public.law/codes/business_and_professions_code_section_17603), goods sent without affirmative consent are an unconditional gift
 - [Kilpatrick: California automatic renewal law amendments](https://ktslaw.com/en/insights/alert/2024/10/california-latest-automatic-renewal-law-amendments-take-effect-in-july-2025), AB 2863's requirements and its July 1, 2025 effective date
 - [Greenberg Traurig: Eighth Circuit vacates FTC's click-to-cancel rule](https://www.gtlaw.com/en/insights/2025/7/eighth-circuit-vacates-ftcs-click-to-cancel-rule), the July 8, 2025 vacatur and the July 14, 2025 date the rule would have taken effect
@@ -212,5 +227,6 @@ Digital subscriptions sold inside an iOS or Android app usually go through the s
 - [Stripe: How subscriptions work](https://docs.stripe.com/billing/subscriptions/overview), subscription statuses, the 23-hour window for a first payment, and past-due outcomes
 - [Stripe: Set the subscription billing renewal date](https://docs.stripe.com/billing/subscriptions/billing-cycle), billing cycle anchors, month-end clamping and UTC anchors
 - [Stripe: Prorations](https://docs.stripe.com/billing/subscriptions/prorations), proration on plan changes, per-second granularity, previews at a fixed proration date, and credits for unpaid time
+- [Stripe: Coupons and promotion codes](https://docs.stripe.com/billing/subscriptions/coupons), coupon durations, `redeem_by` versus an already-redeemed discount, stacking order, discounts and prorations, and negative invoice items
 - [Apple: Auto-renewable subscriptions](https://developer.apple.com/app-store/subscriptions/), store-managed renewal and cancellation, billing retry, grace periods, and upgrade and downgrade timing
 - [Android Developers: Subscription lifecycle](https://developer.android.com/google/play/billing/lifecycle/subscriptions), Google Play subscription states, grace period, account hold and real-time developer notifications

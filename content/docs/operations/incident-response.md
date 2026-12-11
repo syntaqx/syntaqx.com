@@ -78,7 +78,7 @@ An incident ends when impact ends, not when the fix is perfect. The IC posts a f
 
 ## The Postmortem
 
-Write one for any customer-visible outage or degradation past the SLO, any incorrect money movement, any security or data exposure, and any near miss that would have been one of those with worse luck: all of the lesson, none of the impact.
+Write one for any customer-visible outage or degradation past the SLO, any single incident that burns more than 20% of a service's error budget ([SLOs](/docs/operations/slos#error-budget-policy)), any incorrect money movement, any security or data exposure, and any near miss that would have been one of those with worse luck: all of the lesson, none of the impact.
 
 Draft within two business days, while people still remember *why* they did what they did; hindsight rewrites the reasons within a week. Share widely by default: an incident is a design assumption that turned out false, and other teams' systems probably make the same one.
 

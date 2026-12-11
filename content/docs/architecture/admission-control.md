@@ -38,7 +38,7 @@ There are two ways to let people through, and they behave differently under a sp
 
 **A token bucket** admits at a steady rate: each admission takes a token, tokens refill at the admission rate, and the bucket's size allows a small burst. Anyone who doesn't get a token retries later. It's simple, stateless per user and fine when contention is mild, but it's a lottery decided by who retries at the right moment, which favors scripts and gives humans no idea how long they'll wait.
 
-**A queue** gives each arrival a position and admits from the front as room frees up. The AWS Virtual Waiting Room solution is a public reference design: a visitor "requests a number in line," the browser "polls regularly for updates" showing the number currently being served, and when their number comes up they exchange the number and a device ID for a session token. Admission advances a single serving counter, so admitting the next 100 people is one increment. (As of October 2026 AWS marks that solution deprecated, but the design is the clearest public write-up of the pattern.)
+**A queue** gives each arrival a position and admits from the front as room frees up. The AWS Virtual Waiting Room solution is a public reference design: a visitor "requests a number in line," the browser "polls regularly for updates" showing the number currently being served, and when their number comes up they exchange the number and a device ID for a session token. Admission advances a single serving counter, so admitting the next 100 people is one increment. (AWS has deprecated that solution and archived its repository on November 4, 2025, so it gets no updates, but the design is the clearest public write-up of the pattern.)
 
 My default is the queue whenever people will wait more than a few seconds, and the bucket behind it as the inlet: the queue decides order, the bucket decides how fast the front moves.
 
@@ -139,5 +139,5 @@ An outage is a launch you didn't plan. When the system comes back, every client 
 **In practice**
 
 - [AWS Compute Blog: Introducing AWS Virtual Waiting Room](https://aws.amazon.com/blogs/compute/introducing-aws-virtual-waiting-room/), numbers in line, polling a serving counter, exchanging a number and device ID for a session token, and an authorizer requiring a time-limited token
-- [AWS Solutions: Virtual Waiting Room on AWS (GitHub)](https://github.com/aws-solutions/virtual-waiting-room-on-aws), the solution's source and its deprecation notice
+- [AWS Solutions: Virtual Waiting Room on AWS (GitHub)](https://github.com/aws-solutions/virtual-waiting-room-on-aws), the solution's source, its deprecation notice and the archive date
 - [Square Enix: Ongoing Congestion Situation and Compensation](https://na.finalfantasyxiv.com/lodestone/news/detail/1c59de837cc84285ad1cdb4c9a9cad782363f25b), login caps on every World, error 2002 past 17,000 queued players and the 30-minute idle logout (Naoki Yoshida, December 2021)

@@ -55,7 +55,7 @@ Logs are copied, shipped to vendors, kept for months and searched by many people
 
 ## Secrets
 
-- **Show API keys once, store only a hash.** After creation, only a prefix is displayed (`sk_live_4f2a...`). If the database leaks, the keys don't, for the same reason passwords are hashed.
+- **Show API keys once, store only a hash.** After creation, only the prefix plus the last four characters is displayed (`sk_live_...9c3e`). If the database leaks, the keys don't, for the same reason passwords are hashed.
 - **Prefix keys by type and environment:** `sk_live_`, `sk_test_`, `rk_live_` for restricted keys, `whsec_` for webhook secrets, as Stripe does. A leaked key is recognizable in a log or a paste, live can't be mistaken for test, and scanners like [GitHub's](https://docs.github.com/en/code-security/secret-scanning/introduction/about-secret-scanning) detect a fixed format reliably.
 - **Prefer restricted keys** with only the permissions a caller needs: a key that can only create payments can't issue refunds to an attacker.
 - **Rotation without downtime:** a rolled API key stays valid for up to **7 days** because it may be deployed across many services and teams, and a rolled webhook secret for **24 hours** because it lives in one endpoint. Key design and rotation are covered in [API Authentication](/docs/api-design/authentication).

@@ -18,6 +18,8 @@ The [FinOps Foundation](https://www.finops.org/framework/capabilities/unit-econo
 
 Unowned spend never goes down: when everything is "infrastructure", every team assumes the cost is someone else's. Tag every resource with its owning team and service, enforced at creation by policy as code ([Infrastructure as Code](/docs/delivery/infrastructure-as-code)), and show each team its own costs on a dashboard they actually see. Teams don't need a chargeback model to change behavior; they need the number next to their name. Untagged spend is a metric to drive down, because that's where the waste hides.
 
+Attribution across vendors starts with a common format. [FOCUS](https://focus.finops.org/), the FinOps Open Cost and Usage Specification, is "an open specification that normalizes billing datasets across AI, cloud, SaaS, data center, and other technology vendors"; [version 1.5](https://focus.finops.org/focus-specification/) is current, and AWS, Microsoft, Google Cloud, Oracle Cloud, Snowflake and others publish FOCUS exports, each at the version it supports. My default: build cost reporting on a provider's FOCUS export where one exists, so adding a vendor is a new data source, not new mapping code.
+
 ## Budgets and Anomaly Alerts
 
 Cost problems are usually sudden: a deploy that turns on debug logging, a retry loop against a paid API, a forgotten test environment. A monthly bill finds them thirty days late.
@@ -59,6 +61,7 @@ The [FinOps Foundation framework](https://www.finops.org/framework/phases/) desc
 - [AWS Well-Architected: Cost Optimization Pillar](https://docs.aws.amazon.com/wellarchitected/latest/cost-optimization-pillar/welcome.html), designing for cost as a pillar alongside reliability and performance
 - [AWS Cost Anomaly Detection](https://aws.amazon.com/aws-cost-management/aws-cost-anomaly-detection/), alerting on unusual spend
 - [AWS Savings Plans](https://aws.amazon.com/savingsplans/), committed-use discounts of up to 72% against on-demand
+- [FOCUS](https://focus.finops.org/), the FinOps Open Cost and Usage Specification, its current version and the providers that export it
 - [Vercel: Hobby plan](https://vercel.com/docs/plans/hobby), included usage, what happens when it's exceeded, and the non-commercial restriction
 
 **In practice**

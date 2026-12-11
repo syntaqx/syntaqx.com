@@ -90,7 +90,7 @@ Trusting a third-party API more than user input because it's a "partner". A part
 
 - Validate third-party responses against a schema, with the same rigor as user input.
 - Verify signatures on everything inbound: [webhooks](/docs/api-design/webhooks) are rejected unless the HMAC and timestamp check out.
-- Time out and fail closed on third-party calls. See [Retries & Timeouts](/docs/architecture/retries-and-timeouts).
+- Time out every third-party call ([Retries & Timeouts](/docs/architecture/retries-and-timeouts)), and decide per call what a failure means: fail closed for authorization and for high-value or irreversible actions, degrade with fallback rules for low-value, reversible ones. [Risk Scoring](/docs/building-blocks/risk-scoring#when-the-scorer-is-down) sets out that split by risk, and [Admission Control](/docs/architecture/admission-control#protecting-what-s-downstream) covers slowing intake when a dependency degrades.
 - Model output is third-party data too. See [AI & LLM Security](/docs/security/ai-security).
 
 ## Where to Start

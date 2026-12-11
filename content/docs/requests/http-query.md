@@ -29,7 +29,7 @@ Field names, operator suffixes and `sort` are exactly the filtering parameters, 
 ```http
 HTTP/1.1 200 OK
 Content-Type: application/json
-Link: <https://api.syntaqx.com/payments/queries/0194a7f3-2b11-7e80-9c3d-4e8f1a2b5c70?cursor=eyJpZCI6IjEyMyJ9>; rel="next"
+Link: <https://api.example.com/payments/queries/0194a7f3-2b11-7e80-9c3d-4e8f1a2b5c70?cursor=eyJpZCI6IjEyMyJ9>; rel="next"
 
 [
   { "id": "01932c6c-7616-7590-a8db-cb4b0e4d1c8a", "status": "captured", "amount": 25000, "currency": "USD" }
@@ -122,46 +122,20 @@ Pagination links on `QUERY` responses point at the stored query, so following `r
 
 `QUERY` responses are cacheable, and the cache key **includes the body**. Caches may normalize it (key order, whitespace, content encoding) for the key only.
 
-In practice: assume no shared cache understands `QUERY` yet. Send `Cache-Control` on `QUERY` responses as you would for the equivalent `GET`, and rely on the stored-query `GET` URL for CDN caching.
+In practice: assume no shared cache understands `QUERY` yet. Send `Cache-Control` on `QUERY` responses as you would for the equivalent `GET`, and rely on the stored-query `GET` URL for CDN caching. A pure computation (hashing the body, say) is the exception: the same input always gives the same answer, so it needs no stored query and its native responses can be `public` and `immutable`; requests that arrive through the `POST` override still get `private, no-store`.
 
 ## Limitations
 
 The method is standardized. Support isn't. Each of these has a workaround, and that's why the fallback exists.
 
-| Layer | Limitation | What we do |
+| Layer | Limitation | Workaround |
 | ----- | ---------- | ---------- |
 | Browsers | `fetch()` can send `QUERY`, but it isn't [CORS-safelisted](https://fetch.spec.whatwg.org/#cors-safelisted-method), so every cross-origin call needs a preflight. HTML forms can't send it at all. | List `QUERY` in `Access-Control-Allow-Methods` and cache preflights with `Access-Control-Max-Age` |
 | Frameworks | Many routers only dispatch the classic methods. Next.js route handlers, for example, only export `GET`, `HEAD`, `OPTIONS`, `POST`, `PUT`, `DELETE` and `PATCH`, and a native `QUERY` to a route handler is rejected (Next.js 16 answers with an empty `400`). | Route `QUERY` at the server or proxy layer where possible, and the `POST` override always works |
 | CDNs, WAFs, load balancers | Some reject unknown methods outright, and most don't cache `QUERY` with a body-aware key yet | Allow `QUERY` explicitly in edge rules, and cache through stored-query `GET` URLs |
-| Runtimes | Older HTTP parsers reject the method. Node.js parses it in current releases (`http.METHODS` includes `QUERY` in Node 24). | Check the runtime before relying on native support |
+| Runtimes | Older HTTP parsers reject the method. Node.js parses it in current releases (`http.METHODS` includes `QUERY` in Node 24 and later). | Check the runtime before relying on native support |
 | API descriptions | [OpenAPI 3.2](https://spec.openapis.org/oas/v3.2.0.html) has a `query` operation. 3.1 and older tooling doesn't. | Describe `QUERY` in 3.2 where tooling supports it, and document the `POST` override alongside it |
 | Logging and observability | Tools that log method + URL see the same URL for every query | Log a hash of the normalized body with the [request ID](/docs/observability/overview#request-ids), never the body itself |
-
-## Live Example
-
-The syntaqx API's [`/hash`](/docs/api) endpoint supports all of this. Hashing has no side effects and always gives the same answer, and its input is exactly the kind of data that shouldn't end up in a URL.
-
-```bash
-# Native QUERY
-curl -X QUERY https://api.syntaqx.com/hash \
-  -H "Content-Type: application/json" \
-  -d '{"input": "hello world"}'
-
-# The POST fallback
-curl -X POST https://api.syntaqx.com/hash \
-  -H "Content-Type: application/json" \
-  -H "X-HTTP-Method-Override: QUERY" \
-  -d '{"input": "hello world"}'
-```
-
-How it's built:
-
-- **QUERY is served in the proxy layer,** because Next.js route handlers answer a native `QUERY` with an empty `400`. The proxy recognizes both doors, applies the checks above (`Content-Type`, the 64 KB limit, override rules), and calls the read-only handler directly.
-- **Native responses are cacheable for a year** (`public, max-age=31536000, immutable`), since a digest never changes for the same input. Overridden requests return `private, no-store`.
-- **No stored query,** because a digest is already the complete, permanent answer.
-- **The OpenAPI document describes it natively,** as a `query` operation in [OpenAPI 3.2](https://spec.openapis.org/oas/v3.2.0.html), next to the `POST` with its override header. Plain `POST /hash` still works for existing clients.
-
-`QUERY /docs` takes the [playbook list's](/docs/requests/filtering-and-sorting) filters as a JSON body (`{"section": ["payments"], "sort": "title"}`) and returns the same results as the equivalent `GET`. Its `Link` header points the next page at that `GET` URL, so paging past the first response is a plain request every cache understands.
 
 ## References
 

@@ -20,7 +20,7 @@ The layers I use:
 
 - **Raw:** exactly what the source sent, append-only, never edited. The audit trail and the rebuild source.
 - **Staging:** one model per source table, cleaned up: renamed columns, cast types, deduplicated, nothing joined.
-- **Marts:** business entities and facts (`customers`, `orders`, `daily_revenue`) built from staging, the only layer dashboards and analysts query.
+- **Marts:** facts and dimensions (`fct_orders`, `dim_customers`) built from staging, the only layer dashboards and analysts query. Rollups like daily revenue are metrics computed from them ([One Definition per Metric](#one-definition-per-metric)); their shape is in [Modeling Analytical Data](/docs/data/data-modeling).
 
 The exception to "keep raw" is sensitive fields you shouldn't hold at all, which are dropped or tokenized before loading (see Privacy below).
 
@@ -78,16 +78,37 @@ Data is wrong in quieter ways than services are down. Nobody gets an error page;
 - **Tests block publication.** When a model's tests fail, consumers keep the last good version rather than getting the broken one. Wrong data published confidently is worse than stale data clearly labeled.
 - **Lineage**, so when a source breaks you know every model and dashboard it affects, and when a number looks wrong you can trace where it came from.
 
-## Orchestration
+## Orchestration and Backfills
 
-An orchestrator runs the steps in order, retries failures, backfills ranges and shows what ran when. Apache Airflow is the long-established choice, pipelines as DAGs of tasks in Python; Dagster models pipelines around the data assets they produce; warehouse-native scheduling covers simpler setups. Whatever you choose, tasks are idempotent and parameterized by interval, the orchestrator holds no business logic, and retries, alerting and ownership are set per pipeline rather than left to defaults.
+An orchestrator runs the steps in order, retries failures, backfills ranges and shows what ran when. Whatever you choose, tasks are idempotent and parameterized by interval, the orchestrator holds no business logic, and retries, alerting and ownership are set per pipeline rather than left to defaults.
+
+**Scheduling and dependencies.** Three shapes cover most teams:
+
+- **Apache Airflow** is the long-established choice, pipelines as DAGs of tasks in Python. Its assets are "a logical grouping of data," and a producer task's asset update can schedule the downstream DAGs that consume it, instead of each DAG guessing when its input is ready from the clock ([Airflow: Assets](https://airflow.apache.org/docs/apache-airflow/stable/authoring-and-scheduling/assets.html)).
+- **Dagster** models pipelines around the data assets they produce, with partitions built in, so which days of a table are built is something the tool tracks ([Dagster: Backfilling data](https://dagster.io/docs/guides/build/partitions-and-backfills/backfilling-data)).
+- **Warehouse-native scheduling** covers simpler setups. Snowflake task graphs run tasks "in parallel or in series" from a root task's schedule ([Snowflake: Introduction to tasks](https://docs.snowflake.com/en/user-guide/tasks-intro)); BigQuery scheduled queries "automate recurring GoogleSQL workloads," each on its own schedule ([BigQuery: Scheduling queries](https://docs.cloud.google.com/bigquery/docs/scheduling-queries)). Once one query depends on another, I'd move the order into dbt or an orchestrator rather than chain schedules by time.
+
+My default: dbt owns the order of the models, since it already knows the graph, and the orchestrator owns everything around it: ingestion, the dbt run, exports and alerts.
+
+**Freshness has a threshold, an alert and an owner.** The SLO in [Quality and Freshness](#quality-and-freshness) needs a check that fires. dbt's freshness config sets `warn_after` and `error_after` per source table, reading a `loaded_at_field` or the warehouse's metadata ([dbt: freshness](https://docs.getdbt.com/reference/resource-properties/freshness)). I set the error threshold at the SLO, route it to the owning team, and also alert when a scheduled run didn't happen at all: a scheduler that stopped scheduling fails nothing.
+
+**Backfills run by partition.** A backfill is the same job over a past range, one partition at a time, each run replacing its partition. The tools support it directly. Airflow creates runs for a date range from the CLI, the REST API or the UI, rerunning only missing runs, missing and failed ones, or all of them, and a backfill's `max_active_runs` is "the primary lever" for keeping it from crowding out scheduled work ([Airflow: Backfill](https://airflow.apache.org/docs/apache-airflow/stable/core-concepts/backfill.html)). Dagster launches one run per partition by default, or a single run over the whole range when the asset's `backfill_policy` is `single_run`, which suits engines like Snowflake or Spark that parallelize on their own ([Dagster: Backfilling data](https://dagster.io/docs/guides/build/partitions-and-backfills/backfilling-data)). BigQuery scheduled queries can be run manually over a date range of historical data.
+
+**The incremental strategy decides what a rerun does.** dbt supports `append`, `merge`, `delete+insert`, `insert_overwrite` and `microbatch`, with support varying by adapter ([dbt: Incremental strategy](https://docs.getdbt.com/docs/build/incremental-strategy)):
+
+- **`append`** only adds rows, so rerunning a range duplicates it. I keep it away from anything a backfill might touch.
+- **`merge`** upserts on a `unique_key`, so a rerun updates rows instead of duplicating them, as long as the key really is unique.
+- **`insert_overwrite`** replaces "entire partitions with new data" and overwrites "only the affected partitions, not the whole table," on BigQuery, Spark, Databricks, Snowflake, Athena and ClickHouse: the partition replacement above, as one config.
+- **`microbatch`** (dbt 1.9 and later) splits the model into batches by an `event_time` column, with a `batch_size` of hour, day, month or year, and treats each batch as "independent and idempotent." `dbt run --event-time-start ... --event-time-end ...` backfills a range, `dbt retry` reruns only the failed batches, and `lookback` (default 1) reprocesses recent batches for late-arriving rows ([dbt: Microbatch](https://docs.getdbt.com/docs/build/incremental-microbatch)). It's my default for large event-time facts.
+
+**Reprocess or patch.** When the logic was wrong, reprocess: fix the model and backfill the affected partitions, so corrected history comes from the same code as tomorrow's data. When the source sent bad data, correct it at the source or with a correction record in raw, then reprocess downstream. A hand-written `UPDATE` on a mart is undone by the next rebuild, so a correction that has no source goes in a reviewed correction table (a dbt seed, a staging override) that the models read. The exception is closed periods that paid someone: they stay frozen, and corrections post as adjustments ([Versions, Stamps and Frozen Periods](#versions-stamps-and-frozen-periods)).
 
 ## Privacy and Retention
 
 Analytics copies data, and every copy is in scope for your [privacy obligations](/docs/compliance/gdpr). The warehouse often ends up holding the most complete, least protected copy of customer data in the company.
 
 - **Minimize at ingestion.** Don't load fields analytics doesn't need. Hash or tokenize identifiers that are only needed for joins. Card data never enters the warehouse in any form; see [Sensitive Data](/docs/security/sensitive-data).
-- **Classify columns** as personal or sensitive, and use the warehouse's column-level access controls and masking so most analysts see aggregates or masked values.
+- **Classify columns** ([Data Governance & Access](/docs/data/data-governance#classifying-personal-data) has the classes), and use the warehouse's column-level access controls and masking so most analysts see aggregates or masked values.
 - **Erasure has to reach the warehouse,** including raw tables, snapshots and exports ([Data Retention](/docs/building-blocks/data-retention)).
 - **Raw data has retention too,** the tension with "keep everything for rebuilds." Keep raw history as long as you can justify, partitioned by time so expiring it is cheap, and document the window.
 
@@ -141,6 +162,14 @@ For a worked set of metric definitions with formulas, see [Operating Metrics](/b
 - [dbt: Incremental models](https://docs.getdbt.com/docs/build/incremental-models), processing only new data on each run
 - [Apache Airflow: DAGs](https://airflow.apache.org/docs/apache-airflow/stable/core-concepts/dags.html), pipelines as dependency graphs of tasks
 - [Dagster](https://dagster.io/docs), orchestration around data assets
+- [Apache Airflow: Assets](https://airflow.apache.org/docs/apache-airflow/stable/authoring-and-scheduling/assets.html), asset updates scheduling downstream DAGs
+- [Apache Airflow: Backfill](https://airflow.apache.org/docs/apache-airflow/stable/core-concepts/backfill.html), date-range backfills, reprocess options and `max_active_runs`
+- [Dagster: Backfilling data](https://dagster.io/docs/guides/build/partitions-and-backfills/backfilling-data), one run per partition or a single run over a range
+- [Snowflake: Introduction to tasks](https://docs.snowflake.com/en/user-guide/tasks-intro), scheduled tasks and task graphs
+- [BigQuery: Scheduling queries](https://docs.cloud.google.com/bigquery/docs/scheduling-queries), recurring queries and manual runs over a historical date range
+- [dbt: Incremental strategy](https://docs.getdbt.com/docs/build/incremental-strategy), `append`, `merge`, `delete+insert`, `insert_overwrite` and `microbatch`, and adapter support
+- [dbt: Microbatch](https://docs.getdbt.com/docs/build/incremental-microbatch), `event_time` batches, targeted backfills, `dbt retry` and `lookback`
+- [dbt: freshness](https://docs.getdbt.com/reference/resource-properties/freshness), `warn_after`, `error_after` and `loaded_at_field`
 
 **In practice**
 

@@ -11,7 +11,7 @@ Kubernetes is a good platform with sharp defaults. Most of the outages I've seen
 
 ## When Not to Run It
 
-Kubernetes is an operating system for a fleet: scheduling, self-healing, service discovery and a uniform deploy API, paid for with a control plane to upgrade every few months, a networking and security model to learn, and at least one person who understands it deeply. That's worth it for many services, long-running workloads, specific hardware or network needs, or a platform team that runs it as a product for everyone else. It isn't for a handful of stateless web services, where [a managed container platform or serverless functions](/docs/delivery/where-to-run) give the same immutable deploys with none of the cluster. If you adopt it, use a managed control plane (EKS, GKE, AKS); running your own etcd is rarely where your advantage is. Either way, it's one place to run good [container images](/docs/delivery/containers), not a substitute for them.
+Kubernetes is an operating system for a fleet: scheduling, self-healing, service discovery and a uniform deploy API, paid for with a control plane to upgrade at least once a year, a networking and security model to learn, and at least one person who understands it deeply. That's worth it for many services, long-running workloads, specific hardware or network needs, or a platform team that runs it as a product for everyone else. It isn't for a handful of stateless web services, where [a managed container platform or serverless functions](/docs/delivery/where-to-run) give the same immutable deploys with none of the cluster. If you adopt it, use a managed control plane (EKS, GKE, AKS); running your own etcd is rarely where your advantage is. Either way, it's one place to run good [container images](/docs/delivery/containers), not a substitute for them.
 
 ## Requests and Limits
 
@@ -35,7 +35,7 @@ Kubernetes has three probes, and each failure does something different:
 The mistakes are almost always in liveness:
 
 - **Checking dependencies in a liveness probe.** The database has a slow minute, every pod fails liveness and restarts at once, and the restart storm reconnects to an already struggling database: a slow dependency became a full outage. Liveness checks only the process itself (is the event loop responding, is a worker deadlocked). The Kubernetes docs say liveness probes should indicate unrecoverable application failure, and that getting them wrong leads to cascading failures.
-- **One endpoint for liveness and readiness.** Readiness can reasonably include "my critical dependency is reachable" (stop sending me traffic); liveness shouldn't (don't kill me for it). [What Readiness Should Check](/docs/observability/frontend-and-synthetic#what-readiness-should-check) draws the line.
+- **One endpoint for liveness and readiness.** Readiness answers "should I get traffic right now?" (still starting, shutting down, overloaded); liveness answers "should I be restarted?". Neither checks a dependency every pod shares: when the database fails, every pod fails readiness together and the Service is left with no endpoints. [What Readiness Should Check](/docs/observability/frontend-and-synthetic#what-readiness-should-check) draws the line.
 - **Aggressive timing on a slow starter.** A 10-second liveness budget on an app that takes 40 seconds to boot restarts it forever. Use a startup probe, not a bigger `initialDelaySeconds`.
 - **No readiness probe.** The pod gets traffic before it has loaded config or opened connections, and every deploy produces a burst of errors.
 
@@ -88,6 +88,12 @@ NetworkPolicies fix that, with two caveats: they only take effect if your networ
 
 The approach: a **default-deny** policy in every namespace for ingress (and egress, if you can manage it), then explicit allows for each real path. Remember DNS when you deny egress, or nothing resolves. Test policies the way you test firewall rules: try the connection that should fail and confirm it does. Where this fits in the wider network design, egress allowlists included, is [Zero Trust & Segmentation](/docs/security/zero-trust).
 
+## Ingress and the Gateway API
+
+The community Ingress NGINX controller (`kubernetes/ingress-nginx`) is retired. Kubernetes SIG Network and the Security Response Committee [announced in November 2025](https://kubernetes.io/blog/2025/11/11/ingress-nginx-retirement/) that its maintenance would halt in March 2026, after which "there will be no further releases, no bugfixes, and no updates to resolve any security vulnerabilities." Existing deployments keep running, which is the danger: nothing breaks to tell you. Check every cluster with `kubectl get pods --all-namespaces --selector app.kubernetes.io/name=ingress-nginx`.
+
+The recommended replacement is the [Gateway API](https://gateway-api.sigs.k8s.io/), whose GatewayClass, Gateway and HTTPRoute resources have been generally available since [v1.0 in October 2023](https://kubernetes.io/blog/2023/10/31/gateway-api-ga/). It splits what Ingress put in one resource: the platform team owns the Gateway (listeners, certificates, which namespaces may attach routes), and each service team owns its HTTPRoutes. Header matching and weighted traffic splitting are in the spec rather than in controller-specific annotations, and the annotations are why the project says "none of the available alternatives are direct drop-in replacements" ([Kubernetes Steering and Security Response Committees](https://kubernetes.io/blog/2026/01/29/ingress-nginx-statement/)): every rewrite, timeout and auth rule they carried has to be translated. [ingress2gateway](https://github.com/kubernetes-sigs/ingress2gateway) converts Ingress resources as a starting point. My default: Gateway API on every new cluster, and on an Ingress NGINX cluster, migrate to it rather than to another Ingress controller.
+
 ## Secrets
 
 A Kubernetes Secret is base64-encoded, which is an encoding, not encryption. By default, Secrets are stored unencrypted in etcd, and anyone who can create a pod in a namespace can mount and read every Secret in it. So:
@@ -139,6 +145,11 @@ The [cost](/docs/operations/cost-and-finops) waste is almost always the gap betw
 - [Kubernetes: Release cycle](https://kubernetes.io/releases/release/), roughly three releases per year
 - [Kubernetes: Version skew policy](https://kubernetes.io/releases/version-skew-policy/), control plane first, no skipped minors, kubelet up to three minors behind
 - [External Secrets Operator](https://external-secrets.io/latest/), syncing secrets from an external manager
+- [Kubernetes: Ingress NGINX Retirement](https://kubernetes.io/blog/2025/11/11/ingress-nginx-retirement/), maintenance halted in March 2026, no further security fixes, and the move to Gateway API
+- [Kubernetes: Ingress NGINX statement from the Steering and Security Response Committees](https://kubernetes.io/blog/2026/01/29/ingress-nginx-statement/), no drop-in replacement and the risk of staying
+- [Kubernetes: Gateway API v1.0 GA release](https://kubernetes.io/blog/2023/10/31/gateway-api-ga/), Gateway, GatewayClass and HTTPRoute graduated to v1
+- [Gateway API](https://gateway-api.sigs.k8s.io/), the Ingress successor and its role-oriented resources
+- [ingress2gateway](https://github.com/kubernetes-sigs/ingress2gateway), converting Ingress resources to Gateway API
 
 **In practice**
 

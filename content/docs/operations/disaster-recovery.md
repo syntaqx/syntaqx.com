@@ -65,7 +65,7 @@ Four broad strategies trade rising cost for falling recovery time. The names are
 | **Warm standby** | A scaled-down, fully working copy | Minutes: scale up |
 | **Multi-site active/active** | Full production, serving traffic | Near zero for infrastructure loss |
 
-Choose from the RTO and RPO, not from ambition. Most systems need backup and restore done properly. Even active/active needs backups: a data corruption replicates to every region, and the recovery point is always before it was discovered.
+Choose from the RTO and RPO, not from ambition. Most systems need backup and restore done properly; when one genuinely needs a second live region, [Multi-Region & Active-Active](/docs/architecture/multi-region) covers the data and routing work it takes. Even active/active needs backups: a data corruption replicates to every region, and the recovery point is always before it was discovered.
 
 ## Rebuild From Code
 

@@ -57,7 +57,7 @@ An entry that's wrong is worse than none, so the catalog file lives next to the 
 Someone new should go from clone to running in minutes, without asking anyone.
 
 1. **What it is,** in two sentences, and who owns it.
-2. **Run it locally, in one command,** with every dependency it needs (`docker compose up`, `npm run dev`). If it takes a wiki page, it's a bug; see [Repositories](/docs/development/repositories).
+2. **Run it locally, in one command,** with every dependency it needs (`make setup`, then `make dev`). If it takes a wiki page, it's a bug; see [Repositories](/docs/development/repositories).
 3. **Test it,** in one command.
 4. **How it deploys,** and how to roll back.
 5. **Where the rest lives:** ADRs, design docs, runbook, dashboards.
@@ -69,8 +69,8 @@ Anything longer than a screen belongs in linked docs, not the README.
 Shared libraries are where ownership quietly disappears: everyone uses them, so nobody owns them.
 
 - **Shared code still has one owning team.** Other teams contribute through pull requests that the owner reviews.
-- **Prefer copying over premature sharing.** Two services with similar code can diverge freely; a shared library couples their release schedules. Share once the third copy appears and the abstraction is obvious.
-- **A shared library is a product.** It has versions, a changelog and a deprecation policy, like any API. See [Versioning & Deprecation](/docs/api-design/versioning).
+- **Across repositories, prefer copying over premature sharing.** Two services in different repositories with similar code can diverge freely; a published library couples their release schedules. Share once the third copy appears and the abstraction is obvious. Inside a [monorepo](/docs/development/repositories#a-monorepo-by-default), shared code lives in one place at one version, and the owner reviews changes to it like any other code.
+- **A library published to other repositories is a product.** It has versions, a changelog and a deprecation policy, like any API. See [Versioning & Deprecation](/docs/api-design/versioning).
 
 ## Changing Owners
 

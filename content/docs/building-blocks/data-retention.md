@@ -33,7 +33,7 @@ Every table and every log stream has a documented retention period and an automa
 | Soft-deleted user content | 30 days | An undo window, then gone |
 | Financial records | Per legal requirement, often years | Tax, audit and anti-money-laundering rules |
 
-The exact numbers come from legal and compliance, by jurisdiction. The engineering rule is that none is "forever by default", and each is short enough to explain to a customer why you still have their data.
+Security logs (identity, control plane, data access) are not request logs: they follow the longer default in [Security Logging & Detection](/docs/security/detection#retention-longer-than-dwell-time), a year searchable and 18 months in a locked archive. The exact numbers come from legal and compliance, by jurisdiction. The engineering rule is that none is "forever by default", and each is short enough to explain to a customer why you still have their data.
 
 ## Retention Schedules by Record Type
 
@@ -52,7 +52,7 @@ Under [GDPR Article 17](https://gdpr-info.eu/art-17-gdpr/), a person can ask for
 
 - **One erasure pipeline,** not a checklist. A request fans out as an [event](/docs/architecture/events), every service holding personal data handles it and reports back, and the request isn't complete until all of them have. A checklist is followed perfectly once and then drifts.
 - **Know where personal data lives.** Every field has a [classification](/docs/security/sensitive-data), so finding personal data is a query, not an archaeology project.
-- **Erase from derived stores too:** search indexes, caches, [analytics warehouses](/docs/data/data-pipelines), third-party processors. That's where erasure usually fails, because nobody thinks of a search index as a copy.
+- **Erase from derived stores too:** search indexes, caches, [analytics warehouses](/docs/data/data-governance#retention-and-deletion-through-the-warehouse), [compacted topics](/docs/data/streaming#the-log) (a tombstone for the key), third-party processors. That's where erasure usually fails, because nobody thinks of a search index as a copy.
 - **Keep proof.** Record that the request was received and completed, without keeping the data that was erased.
 
 ## Erasure vs Append-Only Records
@@ -61,7 +61,7 @@ Financial records are [append-only](/docs/money/payment-states), and usually leg
 
 - **Keep personal data out of ledger rows.** A ledger entry references `customer_id`, never a name or email. Then there's nothing personal in the rows you can't delete.
 - **Pseudonymize on erasure.** The customer record is scrubbed (name, email and address removed or replaced), and the ID stays, so the ledger still balances and the books still reconcile.
-- **Crypto-shredding** for personal data that has to be stored alongside retained records: encrypt each person's sensitive fields with a per-person key, and delete the key on erasure. The ciphertext that remains, in the database and every copy of it, is unreadable.
+- **Crypto-shredding** for personal data that has to be stored alongside retained records: encrypt each person's sensitive fields with a per-person key, and delete the key on erasure. The ciphertext that remains, in the database and every copy of it, is unreadable ([Encryption at Rest](/docs/security/encryption-at-rest#crypto-shredding) covers key scope and destruction).
 - **Legal holds override retention.** Data under a hold isn't purged or erased until the hold is released, and the hold itself is recorded. A purge job that ignores holds can destroy evidence, which is its own legal problem.
 
 ## Backups
@@ -71,7 +71,7 @@ Backups are the place deleted data goes to hide.
 - **Backups have retention too,** short enough that erased data ages out in a known time (35 days, for example), so "is my data really gone?" has a date.
 - **The security archive is the exception, and it's bounded.** Recovering from an attacker needs history older than the intrusion, kept in a locked vault nobody can edit ([Disaster Recovery](/docs/operations/disaster-recovery#backups-against-an-attacker)), so erased records stay in it until it expires. My default: monthly copies kept a year, restored only for recovery and never read for anything else, with that period stated in the privacy notice. That matches the UK ICO's guidance: backup data has to be put "beyond use" until it is replaced "in line with an established schedule," and people told what will happen to it ([ICO: Right to erasure](https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/individual-rights/individual-rights/right-to-erasure/)).
 - **Don't resurrect deleted data.** After a restore, replay the erasure log, or every restore quietly undoes a month of erasure requests. Keep that log (IDs and dates, not the erased data) outside the backups and for at least as long as the oldest backup.
-- **Crypto-shredding covers backups for free.** Once the key is gone, old copies are unreadable without touching the backups.
+- **Crypto-shredding covers encrypted backups without touching them,** once every copy of the key is destroyed, including any in an HSM backup or escrow. Plaintext copies (exports, logs, search indexes) still have to be deleted the ordinary way ([Encryption at Rest](/docs/security/encryption-at-rest#crypto-shredding)).
 - **Test restores.** A backup that has never been restored is a hope ([Disaster Recovery](/docs/operations/disaster-recovery)).
 
 ## References

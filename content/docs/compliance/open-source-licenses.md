@@ -100,7 +100,7 @@ License compliance has the same shape as vulnerability management: an inventory 
 - **Check pull requests.** A license problem is cheapest the moment a dependency is added. GitHub's dependency review action fails a pull request that introduces a dependency whose license isn't on an allow list of "SPDX-compliant identifier(s)":
 
 ```yaml
-# .github/workflows/dependency-review.yml
+# .github/workflows/dependency-review.yml (major tags: without a workflow lockfile)
 name: Dependency review
 on: pull_request
 permissions:

@@ -51,14 +51,14 @@ BREAKING CHANGE: `amount` is now an integer, see /docs/money/amounts.
 
 ## Pull Requests
 
-- **Small.** Aim for under about 400 changed lines. Past that, reviewers stop reading and start skimming, and approval becomes a formality. Big changes ship as a stack of small PRs on [a short-lived branch](/docs/development/repositories#trunk-based-development), or land dark behind a [feature flag](/docs/delivery/feature-flags) so each step is reviewable and deployable on its own.
+- **Small.** My limit is about 400 changed lines. Past that, reviewers stop reading and start skimming, and approval becomes a formality. Big changes ship as a stack of small PRs on [a short-lived branch](/docs/development/repositories#trunk-based-development), or land dark behind a [feature flag](/docs/delivery/feature-flags) so each step is reviewable and deployable on its own.
 - **One concern per PR.** A refactor and a behavior change in one diff means nobody can tell which lines change behavior, so neither gets a real review. Land the refactor first, then the change on top of it.
 - **Squash merge.** One PR becomes one commit on `main`, with the PR title as its message, so `git bisect` lands on a change reviewed as a unit rather than a "fix typo" halfway through someone's branch. Small PRs make the lost intermediate commits cheap.
 - **Green before review.** A reviewer's attention is the scarcest thing in the process; spending it on something [CI](/docs/delivery/ci-pipelines) would have flagged wastes it twice.
 
 ### Description Template
 
-The [PR template](https://docs.github.com/en/communities/using-templates-to-encourage-useful-issues-and-pull-requests/creating-a-pull-request-template-for-your-repository) asks four questions, because a reviewer who knows why the change exists and how it was checked reviews twice as fast:
+The [PR template](https://docs.github.com/en/communities/using-templates-to-encourage-useful-issues-and-pull-requests/creating-a-pull-request-template-for-your-repository) asks four questions, because a reviewer who knows why the change exists and how it was checked reviews it much faster:
 
 ```markdown
 ## Why

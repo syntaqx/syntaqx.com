@@ -150,7 +150,7 @@ My default for what to accept:
 
 Two strings that differ only in letter case may or may not be the same mailbox, and the standards are clear about who decides. RFC 5321: "The local-part of a mailbox MUST BE treated as case sensitive," and "the local-part MUST be interpreted and assigned semantics only by the host specified in the domain part of the address." It also says "exploiting the case sensitivity of mailbox local-parts impedes interoperability and is discouraged," and in practice mail providers treat case as insignificant. Domains are case-insensitive under DNS.
 
-So I keep two values. **The address as entered** is what I send to, byte for byte, because only the receiving host gets to interpret it. **The comparison key** is what I use for uniqueness and lookup: the domain converted to its ASCII form and lowercased, and the local part normalized to NFC and lowercased. Lowercasing the local part is a deliberate decision against the letter of RFC 5321, chosen because two accounts for `Ana@example.com` and `ana@example.com` are far more likely to be one confused person than two people. Write the policy down, as OWASP asks: "Document the comparison policy and apply it consistently across registration, login, password reset, recovery, and account linking."
+So I keep two values. **The address as entered** is what I send to, byte for byte, because only the receiving host gets to interpret it. **The comparison key** is what I use for uniqueness and lookup: the domain converted to its ASCII form and lowercased, and the local part normalized to NFC and case-folded, then normalized again, as in [Case-Insensitive Matching](/docs/fundamentals/text-and-unicode#case-insensitive-matching). For an ASCII-only address, folding is the same as lowercasing; it differs only for non-ASCII local parts, where lowercasing misses matches such as "ß" and "ss". Folding the local part is a deliberate decision against the letter of RFC 5321, chosen because two accounts for `Ana@example.com` and `ana@example.com` are far more likely to be one confused person than two people. Write the policy down, as OWASP asks: "Document the comparison policy and apply it consistently across registration, login, password reset, recovery, and account linking."
 
 Dots and plus tags are where I stop normalizing:
 
@@ -167,13 +167,14 @@ import (
 	"strings"
 
 	"golang.org/x/net/idna"
+	"golang.org/x/text/cases"
 	"golang.org/x/text/unicode/norm"
 )
 
 var ErrInvalidEmail = errors.New("not an email address")
 
-// EmailKey is the comparison key: NFC local part and A-label domain,
-// both lowercased. Dots and plus tags are kept.
+// EmailKey is the comparison key: the local part NFC-normalized and
+// case-folded, the domain as a lowercase A-label. Dots and plus tags are kept.
 func EmailKey(entered string) (string, error) {
 	s := strings.TrimSpace(entered)
 	at := strings.LastIndexByte(s, '@')
@@ -184,8 +185,8 @@ func EmailKey(entered string) (string, error) {
 	if err != nil {
 		return "", ErrInvalidEmail
 	}
-	local := norm.NFC.String(s[:at])
-	return strings.ToLower(local) + "@" + strings.ToLower(domain), nil
+	local := norm.NFC.String(cases.Fold().String(norm.NFC.String(s[:at])))
+	return local + "@" + strings.ToLower(domain), nil
 }
 ```
 
@@ -194,8 +195,8 @@ use unicode_normalization::UnicodeNormalization;
 
 pub struct InvalidEmail;
 
-/// The comparison key: NFC local part and A-label domain, both lowercased.
-/// Dots and plus tags are kept.
+/// The comparison key: the local part NFC-normalized and case-folded,
+/// the domain as a lowercase A-label. Dots and plus tags are kept.
 pub fn email_key(entered: &str) -> Result<String, InvalidEmail> {
     let s = entered.trim();
     let at = s.rfind('@').ok_or(InvalidEmail)?;
@@ -205,7 +206,8 @@ pub fn email_key(entered: &str) -> Result<String, InvalidEmail> {
     }
     let domain = idna::domain_to_ascii(domain).map_err(|_| InvalidEmail)?;
     let local: String = local.nfc().collect();
-    Ok(format!("{}@{}", local.to_lowercase(), domain.to_lowercase()))
+    let local: String = caseless::default_case_fold_str(&local).nfc().collect();
+    Ok(format!("{}@{}", local, domain.to_lowercase()))
 }
 ```
 
@@ -272,7 +274,7 @@ Phone numbers and email addresses identify people directly, so they are personal
 - **Validate on entry, never on read;** treat line type as a dated observation from a live lookup.
 - **Verify phones with short-lived codes,** and harden the endpoint against SMS pumping with country allowlists and rate limits.
 - **Accept email broadly:** trimmed, one `@`, an IDNA-valid domain, at most 254 characters; no home-made regex, no MX gate.
-- **Send to the address as entered; compare on a key** with a lowercased A-label domain and an NFC, lowercased local part; keep dots and plus tags.
+- **Send to the address as entered; compare on a key** with a lowercased A-label domain and an NFC, case-folded local part; keep dots and plus tags.
 - **Strip dots or plus tags only into a separate abuse key,** per provider, for risk scoring.
 - **Accept internationalized addresses** once your sending provider supports `SMTPUTF8`.
 - **Verify before the value means anything,** confirm changes on both old and new addresses, and make uniqueness apply only to verified values.

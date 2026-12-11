@@ -17,6 +17,7 @@ Pick boring, well-supported tools that match the language of the code under test
 | Unit and integration, JS/TS | [Vitest](https://vitest.dev/) | [Jest](https://jestjs.io/) | Vitest shares the Vite config, so there's no second build setup to keep in sync |
 | Unit and integration, Python | [pytest](https://docs.pytest.org/) | | Fixtures and parametrization cover what other runners need plugins for |
 | Unit and integration, Go | `go test` | | The standard library is enough; table-driven tests are the idiom |
+| Unit and integration, Rust | `cargo test` | [cargo-nextest](https://nexte.st/) | Nextest runs each test in its own process, which isolates tests and speeds up large suites |
 | API tests | The same runner, with an HTTP client | | API tests are integration tests; keep them in code, in the repository, not in a separate GUI tool |
 | Web end to end | [Playwright](https://playwright.dev/) | [Cypress](https://docs.cypress.io/) | Playwright drives Chromium, Firefox and WebKit from one API and runs tests in parallel out of the box |
 | Web, legacy or grid-based | [Selenium](https://www.selenium.dev/) / [WebDriver](https://www.w3.org/TR/webdriver2/) | | The vendor-neutral standard; choose it when you need real branded browsers on a grid |
@@ -73,7 +74,7 @@ My default: plain helpers and fixtures until a component repeats across many tes
 
 ## Property-Based Tests
 
-A property-based test states a rule that holds for every input ("allocating an amount across N splits always sums to the original") and lets the framework generate hundreds of inputs to try to break it. When one fails, the framework shrinks it to the smallest counterexample ([fast-check](https://fast-check.dev/docs/introduction/what-is-property-based-testing/) for JS/TS, [Hypothesis](https://hypothesis.readthedocs.io/) for Python).
+A property-based test states a rule that holds for every input ("allocating an amount across N splits always sums to the original") and lets the framework generate hundreds of inputs to try to break it. When one fails, the framework shrinks it to the smallest counterexample ([fast-check](https://fast-check.dev/docs/introduction/what-is-property-based-testing/) for JS/TS, [Hypothesis](https://hypothesis.readthedocs.io/) for Python, [rapid](https://pkg.go.dev/pgregory.net/rapid) for Go, [proptest](https://docs.rs/proptest) for Rust). Go's standard library has [`testing/quick`](https://pkg.go.dev/testing/quick), but it's frozen and doesn't shrink, so I reach for rapid.
 
 They earn their place on pure logic with clear invariants: parsers and serializers (decode of encode is the identity), money allocation, sorting and deduplication, state machines (no sequence of events reaches an invalid state). They're a poor fit for UI and for code whose rule is hard to state without reimplementing it. Fix the seed in CI, or log it, per [deterministic fixtures](/docs/quality/testing#deterministic-fixtures), so a failure can be replayed.
 
@@ -134,6 +135,10 @@ Automate checks you'll run many times with a known right answer. Don't automate:
 - [Jest: Snapshot testing](https://jestjs.io/docs/snapshot-testing), treating snapshots as code
 - [fast-check: What is property-based testing](https://fast-check.dev/docs/introduction/what-is-property-based-testing/), properties and shrinking
 - [Hypothesis](https://hypothesis.readthedocs.io/), property-based testing for Python
+- [rapid](https://pkg.go.dev/pgregory.net/rapid), property-based testing for Go with automatic minimization
+- [proptest](https://docs.rs/proptest), property-based testing for Rust
+- [Go: testing/quick](https://pkg.go.dev/testing/quick), the standard library's frozen property-testing package
+- [cargo-nextest](https://nexte.st/), a Rust test runner with per-test process isolation
 - [Serenity/JS: Screenplay pattern](https://serenity-js.org/handbook/design/screenplay-pattern/), actors, abilities, interactions, tasks and questions
 - [W3C WebDriver](https://www.w3.org/TR/webdriver2/), the browser automation protocol behind Selenium and Appium
 - [Maestro](https://docs.maestro.dev/), mobile UI flows in YAML

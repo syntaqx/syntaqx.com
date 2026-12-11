@@ -86,7 +86,7 @@ The most common performance bug in application code isn't a slow query; it's a f
 Every Postgres connection is a backend process with its own memory, and a server handles a few hundred well, not tens of thousands. Serverless functions are the worst case: each concurrent invocation wants its own connection, a spike multiplies them, and suspended instances can hold connections nobody is using ([Vercel: connection pooling with functions](https://vercel.com/kb/guide/connection-pooling-with-functions)).
 
 - **Put a pooler between the app and the database.** PgBouncer (or your provider's built-in pooler) multiplexes many client connections onto a few server ones.
-- **Know what transaction pooling breaks.** In transaction mode, a client only holds a server connection for one transaction, so anything that assumes a session breaks: session-level `SET`, `LISTEN`, session advisory locks, and SQL-level `PREPARE`. Protocol-level prepared statements work only when `max_prepared_statements` is set ([PgBouncer features](https://www.pgbouncer.org/features.html)). Use `SET LOCAL` and transaction-level advisory locks instead.
+- **Know what transaction pooling breaks.** In transaction mode, a client only holds a server connection for one transaction, so anything that assumes a session breaks: session-level `SET`, `LISTEN`, session advisory locks, and SQL-level `PREPARE`. Protocol-level prepared statements work while `max_prepared_statements` is non-zero, which current PgBouncer makes the default (200); a provider's pooler may set it to 0 ([PgBouncer features](https://www.pgbouncer.org/features.html), [configuration](https://www.pgbouncer.org/config.html#max_prepared_statements)). Use `SET LOCAL` and transaction-level advisory locks instead.
 - **Size pools for the database, not the app.** A pool of 20 per instance across 50 instances is 1,000 connections.
 
 ## Timeouts
@@ -98,6 +98,7 @@ A query with no time limit can hold locks and a connection forever, and one runa
 | `statement_timeout` | A single query running longer than its budget |
 | `lock_timeout` | A statement waiting too long for a lock, such as a migration queued behind a long transaction ([Zero-Downtime Migrations](/docs/database/zero-downtime-migrations)) |
 | `idle_in_transaction_session_timeout` | A session that opened a transaction and wandered off, holding locks and blocking vacuum |
+| `transaction_timeout` | A whole transaction, busy or idle, running past its budget (added in [Postgres 17](https://www.postgresql.org/docs/release/17.0/)) |
 
 Set them per role or session, not globally: the Postgres docs advise against the global setting because it also hits maintenance and migrations that legitimately run long. A web role with a 5-second `statement_timeout` and a reporting role with a longer one is a reasonable shape, matched to the request budgets in [Retries & Timeouts](/docs/architecture/retries-and-timeouts).
 
@@ -109,7 +110,7 @@ Replicas add read capacity at the cost of consistency: data reaches a standby af
 - **Send replicas the reads that tolerate lag:** reports, search, dashboards.
 - **Watch replication lag** as a metric, and expect long replica queries to be cancelled when they conflict with changes replayed from the primary.
 
-Replicas are a scaling step for read-heavy load you've measured, not a first response to a slow query; an index is cheaper.
+Replicas are a scaling step for read-heavy load you've measured, not a first response to a slow query; an index is cheaper. Vacuum, bloat, partitioning and major-version upgrades are in [Postgres Operations](/docs/database/postgres-operations), and replicas in another region in [Multi-Region & Active-Active](/docs/architecture/multi-region).
 
 ## References
 

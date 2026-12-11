@@ -366,7 +366,7 @@ Design notes:
 - **Margin comes from one view.** Contribution, gross margin, GMROI, LTV and payback all read `order_margin` from [Business Models & Unit Economics](/books/commerce/business-models#how-to-build-it), so a cost correction reaches every one of them; nothing recomputes cost of goods its own way.
 - **Partner figures sit beside ours.** A marketplace ODR or a retailer's OTIF is a `metric_values` row with `source = 'partner_reported'` and the partner's definition text in `metric_definitions.source_definition`, next to the computed estimate under the same key.
 - **Maturity is in the definition.** Return rate and contribution by order month carry `maturity_days`; a dashboard shows immature periods as provisional and a frozen report waits for them or says it didn't.
-- **Keep it off production.** These queries run on a replica or the warehouse, from the same tables by change data capture ([Keep Analytics Off Production](/docs/data/separating-production-and-analytics)).
+- **Keep it off production.** These queries run on a replica or the warehouse, from the same tables by change data capture ([Separating Production from Analytics](/docs/data/separating-production-and-analytics)).
 
 ## Auditing
 

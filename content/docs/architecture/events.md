@@ -109,6 +109,20 @@ It's the same breaking-change discipline as [Versioning & Deprecation](/docs/api
 - **Alert on dead letters, then replay deliberately** once the bug is fixed. A dead-letter queue nobody watches is just a slower way to lose data.
 - **Watch consumer lag.** How far behind a consumer is matters more than how fast it is: a consumer an hour behind means customers see hour-old state. Lag belongs on the dashboard next to the [SLOs](/docs/operations/slos).
 
+## Event Sourcing and CQRS: When Not To
+
+Publishing events is not the same as storing state as events. **Event sourcing** makes the event log the source of truth: Fowler's definition is to "capture all changes to an application state as a sequence of events," and current state is whatever replaying them produces. **CQRS** (Command Query Responsibility Segregation) splits the model that handles writes from the models that serve reads, often read models built from those events.
+
+They earn their cost where the history is the product:
+
+- **Audit-heavy domains,** where every change needs its intent and its actor, and "what happened" matters more than "what is": a [ledger](/docs/money/payment-states#append-only-records), consent, agreements.
+- **Temporal queries,** "what did the system believe on March 1," asked often enough that rebuilding past state is a feature, not a forensic exercise ([Temporal Data](/docs/database/temporal-data) covers lighter ways to answer it).
+- **Read shapes that genuinely diverge** from the write model, at volumes where one schema can't serve both.
+
+The costs are permanent. Every event schema ever written has to stay readable, because replay reads all of them; replaying events that once triggered emails or charges needs gateways that know a replay from the real thing; and a bug fix changes what a replay produces. Fowler's own verdict on CQRS is that "for most systems CQRS adds risky complexity" and that it belongs on "specific portions of a system," not the whole.
+
+My default is a state table, the [transactional outbox](#the-transactional-outbox) for what other services need to hear, and an [audit trail](/docs/building-blocks/audit-trails#capturing-it) written in the same transaction for proof of who did what. That gets most of the history at a fraction of the commitment, and one bounded part of the system can move to event sourcing later if its history turns out to be the product.
+
 ## References
 
 **Specifications**
@@ -123,3 +137,5 @@ It's the same breaking-change discipline as [Versioning & Deprecation](/docs/api
 - [Enterprise Integration Patterns: Dead Letter Channel](https://www.enterpriseintegrationpatterns.com/patterns/messaging/DeadLetterChannel.html), where messages go when processing keeps failing
 - [Martin Fowler: What do you mean by "Event-Driven"?](https://martinfowler.com/articles/201701-event-driven.html), commands vs events and event-carried state
 - [Apache Kafka Documentation](https://kafka.apache.org/documentation/), partition keys and per-partition ordering
+- [Martin Fowler: Event Sourcing](https://martinfowler.com/eaaDev/EventSourcing.html), the event log as source of truth, rebuilds, temporal queries and the replay hazards with external systems
+- [Martin Fowler: CQRS](https://martinfowler.com/bliki/CQRS.html), separate read and write models, and why to be cautious about them

@@ -53,6 +53,11 @@ Coding agents can type through a backlog faster than any team. That's the danger
 
 ## References
 
+**Reference**
+
 - [Bets, Not Backlogs](https://basecamp.com/shapeup/2.1-chapter-07), Shape Up (Basecamp)
 - [Little's Law as Viewed on Its 50th Anniversary](https://projectproduction.org/journal/reprint-littles-law-as-viewed-on-its-50th-anniversary/), John D. C. Little, Operations Research 59(3), 2011 (reprint)
+
+**In practice**
+
 - [actions/stale](https://github.com/actions/stale), GitHub

@@ -37,7 +37,7 @@ CREATE TABLE connections (
 );
 ```
 
-- **Status is first-class.** `active`, `needs_reconnect` (the grant stopped working; a person must re-authorize), `revoked` (they disconnected it, on our side or theirs) and `disabled` (we paused it: a billing hold, an abuse case). Every sync job checks it first, and the product shows it.
+- **Status is first-class.** `active`, `needs_reconnect` (the grant stopped working; a person must re-authorize), `revoked` (the customer disconnected it, in your product or the provider's) and `disabled` (paused by you: a billing hold, an abuse case). Every sync job checks it first, and the product shows it.
 - **The unique key is their account, not the user who clicked Connect.** The person who authorized it may leave the company; the connection belongs to the tenant. Record who installed it in the [audit trail](/docs/building-blocks/audit-trails), not as an owner the connection dies with.
 - **Cursors and sync state live in their own table,** one row per connection and resource type (`contacts`, `invoices`), so a broken invoice sync doesn't reset the contact cursor.
 
@@ -195,7 +195,7 @@ All three feed the same queue and the same apply step. An event from a webhook, 
 
 Every provider limits you, usually per connection, sometimes per app across all your customers. HubSpot, for example, limits public OAuth apps so that "each HubSpot account that installs your app is limited to 110 requests every 10 seconds." Hitting that during a backfill means the customer's interactive request ("sync this deal now") fails behind your own batch job.
 
-- **Read the headers you get.** Providers report remaining quota in their own headers (HubSpot's `X-HubSpot-RateLimit-Remaining`, among others), and some adopt the IETF `RateLimit` and `RateLimit-Policy` fields, still a draft (`draft-ietf-httpapi-ratelimit-headers-11`, May 2026). Parse what each provider sends into one internal shape: remaining, window reset, and which partition it applies to. [Rate Limiting](/docs/requests/rate-limiting#headers) has the header semantics.
+- **Read the headers you get.** Providers report remaining quota in their own headers (HubSpot's `X-HubSpot-RateLimit-Remaining`, among others), and some adopt the IETF `RateLimit` and `RateLimit-Policy` fields, still an Internet-Draft. Parse what each provider sends into one internal shape: remaining, window reset, and which partition it applies to. [Rate Limiting](/docs/requests/rate-limiting#headers) has the header semantics.
 - **Honor `Retry-After` on a 429.** RFC 6585 says a 429 response "MAY include a Retry-After header indicating how long to wait," and RFC 9110 lets the value be either an HTTP date or a number of seconds. Parse both. Wait at least that long, for that connection only.
 - **Budget per connection on your side.** A token bucket per connection (and one per app, where the provider limits the app too), sized just under their published limit, that every caller takes from before calling. Your workers then slow down before the provider says no, instead of discovering the limit with a burst of 429s.
 - **Prioritize.** Interactive requests first, webhook-triggered fetches second, scheduled polls third, backfills and full resyncs last. A backfill that can use the whole budget should yield the moment anything else needs it.

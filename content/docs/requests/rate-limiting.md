@@ -35,19 +35,19 @@ Clients shouldn't have to discover the limit by hitting it. Every response says 
 | Header | Description |
 |--------|-------------|
 | `RateLimit-Policy` | The quota policy: `q` requests per `w` seconds |
-| `RateLimit` | Remaining quota `r` and seconds `t` until the window resets |
+| `RateLimit` | Available quota `a` and the effective window `w` in seconds |
 | `X-RateLimit-Limit` | Maximum requests allowed in the current window (legacy) |
 | `X-RateLimit-Remaining` | Requests remaining in the current window (legacy) |
 | `X-RateLimit-Reset` | UTC epoch seconds when the window resets (legacy) |
 | `Retry-After` | Seconds until retry is allowed (only on `429` responses) |
 
-`RateLimit-Policy` and `RateLimit` come from the [IETF RateLimit header fields draft](https://datatracker.ietf.org/doc/draft-ietf-httpapi-ratelimit-headers/). It's still a draft, but it's the only attempt at a standard, and its structured fields can describe several policies at once, which the `X-` headers can't. The `X-RateLimit-*` trio carries the same state for clients that already parse it, since that's what most APIs have shipped for a decade.
+`RateLimit-Policy` and `RateLimit` come from the [IETF RateLimit header fields draft](https://datatracker.ietf.org/doc/draft-ietf-httpapi-ratelimit-headers/). It's still a draft, and its parameters have changed between revisions (the current one, draft 12 from November 20, 2026, uses available quota `a` and window `w` where earlier revisions had `r` and `t`), but it's the only attempt at a standard, and its structured fields can describe several policies at once, which the `X-` headers can't. The draft has no reset timestamp: `w` is the time within which the client can use no more than `a`, and on a `429` `Retry-After` takes precedence. The `X-RateLimit-*` trio carries the same state for clients that already parse it, since that's what most APIs have shipped for a decade.
 
 ### Example Headers
 
 ```
 RateLimit-Policy: "hourly";q=5000;w=3600
-RateLimit: "hourly";r=4999;t=3600
+RateLimit: "hourly";a=4999;w=3600
 X-RateLimit-Limit: 5000
 X-RateLimit-Remaining: 4999
 X-RateLimit-Reset: 1792692000
@@ -101,7 +101,18 @@ Start with a fixed window. The boundary burst (a whole budget spent at the end o
 
 The rate limiter must never be the reason the API is down. If Redis errors or doesn't answer within a second, fall back to an in-memory count per instance: limits get looser for a while, but requests keep flowing. Failing closed would turn a cache outage into a full outage, to protect against abuse that probably isn't happening at that moment. (An [idempotency](/docs/requests/idempotency) store makes the opposite call, because there a looser check means a duplicate write.)
 
+The exception is a limit that guards guessing rather than capacity: login, password reset and OTP verification. A per-instance fallback multiplies the guess budget by the number of instances, so those limits fail closed (refuse with a `503` and `Retry-After` while the store is down) unless an edge rule already caps them independently of your store. See [Auth Endpoints](#auth-endpoints).
+
 Remember clients already over the limit in memory too. A blocked client keeps sending requests, and checking Redis for each one spends the store's capacity, and on a metered plan money, on traffic you've already refused.
+
+## Auth Endpoints
+
+Login, signup, password reset and OTP verification get their own limits, much tighter than the API's, because the cost of a request there is a guess at a credential, not load.
+
+- **Key on the account as well as the IP.** Credential stuffing comes from thousands of addresses at once, so a per-IP limit alone never trips; a per-account limit (attempts against one email or username) does. Keep the per-IP limit too, for one address spraying many accounts.
+- **Count failures, not requests.** A successful login shouldn't spend the budget; repeated failures against one account should, and the window should outlast an attacker's patience (minutes, not seconds).
+- **Answer the same way either way.** A limited login returns the same `429` whether or not the account exists, or the limiter becomes an account-enumeration oracle.
+- **Put a coarse rule at the edge too.** It costs the origin nothing and keeps working when your store doesn't. [Edge Protection](/docs/security/edge-protection) covers the edge side; [API Security](/docs/security/api-security) covers the rest of authentication abuse.
 
 ## References
 

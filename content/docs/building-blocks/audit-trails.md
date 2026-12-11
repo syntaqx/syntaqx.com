@@ -175,7 +175,7 @@ An audit trail the business can edit is evidence of nothing. OWASP calls for tam
 
 Who *looked* matters as much as who changed: a departing salesperson exporting the customer list, a support agent browsing a celebrity's account, a contractor reading payroll. At minimum, log every export and bulk download, every view of sensitive fields, every impersonation, every permission change and every authentication event ([Authentication](/docs/security/authentication#audit-every-auth-event)). OWASP's list of events worth logging includes data import and export, access to sensitive data and user administration.
 
-At the database, PostgreSQL's [pgAudit](https://github.com/pgaudit/pgaudit) logs statements by class (`READ`, `WRITE`, `ROLE`, `DDL` and others) or per table, which catches the read nobody routed through the application. Access logs are large; keep them on a shorter schedule than business records unless a rule says otherwise.
+At the database, PostgreSQL's [pgAudit](https://github.com/pgaudit/pgaudit) logs statements by class (`READ`, `WRITE`, `ROLE`, `DDL` and others) or per table, which catches the read nobody routed through the application. Access logs are large; keep them on a shorter schedule than business records unless a rule says otherwise, but not shorter than the security log default in [Security Logging & Detection](/docs/security/detection#retention-longer-than-dwell-time) (a year searchable, 18 months archived) for data-access logs on sensitive stores.
 
 ## Privacy Erasure and the Audit Store
 

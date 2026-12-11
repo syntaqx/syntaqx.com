@@ -10,7 +10,7 @@ The GDPR rests on the idea that information about a person belongs, in a meaning
 
 For engineering it comes down to four ideas. You need a **reason** for every piece of personal data you process. You must be able to **find** a person's data and act on it when they ask. You must **protect** it in proportion to the risk. And you must be able to **show your work**. Most of the cost is the second idea, because it requires knowing where data lives, and most systems don't.
 
-This describes how the regulation shapes system design. It isn't legal advice; how it applies depends on what you process, why and where, which is a question for counsel.
+I'm not a lawyer, and this describes how the regulation shapes system design. It isn't legal advice; how it applies depends on what you process, why and where, which is a question for counsel.
 
 ## Lawful Bases
 
@@ -57,7 +57,7 @@ Two documents make the thinking visible:
 
 Personal data may leave the European Economic Area only to a country the Commission has found adequate, or with appropriate safeguards. For the US, two mechanisms are in use:
 
-- **The EU-US Data Privacy Framework (DPF),** the third attempt after Safe Harbor and Privacy Shield were struck down by the Court of Justice. US companies self-certify, and transfers to them are covered by the Commission's 2023 adequacy decision. In September 2025 the General Court dismissed a challenge to it (*Latombe v Commission*); an appeal is pending. It's valid as of 2026, but with two predecessors invalidated, a prudent design doesn't rest on it alone.
+- **The EU-US Data Privacy Framework (DPF),** the third attempt after Safe Harbor and Privacy Shield were struck down by the Court of Justice. US companies self-certify, and transfers to them are covered by the Commission's 2023 adequacy decision. In September 2025 the General Court dismissed a challenge to it (*Latombe v Commission*); the challenger appealed to the Court of Justice on October 31, 2025 (Case C-703/25 P), and as of December 2026 I found no judgment, so the appeal is pending. <!-- source-gap: latombe-appeal-status | status | the Court of Justice appeal in Case C-703/25 P is undecided as of December 2026 | closes with: a CJEU judgment, Advocate General opinion or case-file entry on curia.europa.eu | checked: 2026-12-10 --> It's valid as of 2026, but with two predecessors invalidated, a prudent design doesn't rest on it alone.
 - **Standard Contractual Clauses (SCCs),** model contract terms plus a transfer impact assessment of the destination's laws. They survive if the DPF falls, which is why most DPAs include them anyway.
 
 The engineering lever is **data residency**: data that doesn't need to leave the EU, stored and processed in an EU region, makes most transfer questions disappear. Know where each vendor processes data, including support tools and the observability stack.
@@ -85,6 +85,8 @@ A **data protection officer** is mandatory for public authorities and for organi
 
 California's Consumer Privacy Act, amended by the California Privacy Rights Act, is the most significant US state law. It applies to for-profit businesses past thresholds of revenue or volume of Californians' data, and gives consumers rights to know, delete and correct their information, to opt out of its sale or sharing, and to limit use of sensitive data, enforced by a dedicated agency. It's built on notice and opt-out rather than lawful bases, but the engineering is nearly identical: a system that can find, export and delete a person's data and honor an opt-out flag everywhere satisfies most of both. More states have followed, so build the capability once rather than per jurisdiction.
 
+California's privacy agency has also added duties beyond rights requests. Regulations on cybersecurity audits, risk assessments and automated decisionmaking technology (ADMT), approved on September 22, 2025, took effect on January 1, 2026: risk assessments are required from that date, with an attestation and a summary due to the agency by April 1, 2028; businesses using ADMT for significant decisions must comply from January 1, 2027; and cybersecurity audit certifications are due April 1, 2028, 2029 or 2030 for businesses making over $100 million, $50 million to $100 million, or under $50 million. [US State Privacy Laws](/docs/compliance/us-state-privacy) covers the other states and these rules in more depth.
+
 ## References
 
 **Specifications**
@@ -106,7 +108,10 @@ California's Consumer Privacy Act, amended by the California Privacy Rights Act,
 - [GDPR-Info: Article 35, Data protection impact assessment](https://gdpr-info.eu/art-35-gdpr/), when a DPIA is required
 - [GDPR-Info: Article 37, Designation of the data protection officer](https://gdpr-info.eu/art-37-gdpr/), when a DPO is mandatory
 - [CJEU: Press release No 106/25, General Court dismisses action against the EU-US framework (PDF)](https://curia.europa.eu/jcms/upload/docs/application/pdf/2025-09/cp250106en.pdf), the September 2025 Latombe judgment
+- [EUR-Lex: Case C-703/25 P, appeal brought on 31 October 2025 by Philippe Latombe](https://eur-lex.europa.eu/eli/C/2025/6610/oj/eng), the appeal against the General Court's judgment in T-553/23
 - [California Attorney General: California Consumer Privacy Act](https://oag.ca.gov/privacy/ccpa), CCPA rights as amended by the CPRA
+- [California Privacy Protection Agency: CCPA updates, cybersecurity audits, risk assessments, ADMT and insurance regulations](https://cppa.ca.gov/regulations/ccpa_updates.html), approved by the Office of Administrative Law on September 22, 2025, effective January 1, 2026
+- [California Privacy Protection Agency: California finalizes regulations to strengthen consumers' privacy (September 23, 2025)](https://cppa.ca.gov/announcements/2025/20250923.html), the risk assessment, ADMT and cybersecurity audit compliance dates and revenue tiers
 
 **In practice**
 

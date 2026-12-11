@@ -65,7 +65,7 @@ Notes on the edges of the table:
 - **Near-lossless** is a middle path for graphics: cwebp's `-near_lossless` adjusts pixel values slightly to make them more predictable, then codes them losslessly, so edges stay sharp and the file shrinks. Its default of 100 means no preprocessing; lower values trade more change for fewer bytes.
 - **Detect the class, don't ask for it.** Few colors and hard edges suggest a screenshot; an alpha channel that's fully opaque isn't transparency and can be dropped. Record the detected class with the output so a later re-encode makes the same choice.
 - **HDR is a pipeline, not a format.** The PNG Third Edition (a W3C Recommendation since 24 June 2025) and AVIF both signal HDR transfer functions and mastering metadata, but every step that touches the pixels has to carry the color space through; a resize in 8-bit sRGB in the middle clips the highlights the format was chosen to keep.
-- **JPEG XL, as of October 2026,** is newly broad but not universal: caniuse shows support from Chrome 155 and Firefox 158 (both behind a flag in earlier versions), partial support in Safari from 17, and Edge as not supported, for global support of about 60%. MDN lists Edge 155 and still advises an AVIF, WebP or JPEG alternative in a `<picture>` element. It's the strongest format on paper (lossy and lossless, HDR, progressive decoding, lossless JPEG recompression; ISO/IEC 18181), and the one where a fallback is mandatory.
+- **JPEG XL, as of December 2026,** is newly broad but not universal: caniuse shows support from Chrome 155 and Firefox 158 (both behind a flag in earlier versions), partial support in Safari from 17, and Edge as not supported, for global usage of 62.53% with full support and 15.2% more with partial support. MDN lists Edge 155 and still advises an AVIF, WebP or JPEG alternative in a `<picture>` element. It's the strongest format on paper (lossy and lossless, HDR, progressive decoding, lossless JPEG recompression; ISO/IEC 18181), and the one where a fallback is mandatory.
 
 Serving more than one format per image is content negotiation, by `<picture>` markup or by the `Accept` header with `Vary: Accept` on the response ([Vary](/docs/requests/caching#vary)). The page-level rules (explicit dimensions, responsive sizes) are in [Web Performance](/docs/frontend/web-performance#images).
 
@@ -113,7 +113,7 @@ The vendor patterns for eager versus on-demand variants are in [Variants: Eager 
 - Decide per content class whether loss is acceptable; screenshots, text and line art get a lossless or near-lossless path.
 - Keep the original privately, derive every output from it, and encode each output exactly once after all pixel operations.
 - Default to AVIF or WebP for photographs with JPEG as the fallback, video instead of GIF, and SVG only from trusted or sanitized sources.
-- Serve newer formats (JPEG XL as of October 2026) only with a negotiated fallback, and `Vary` on whatever chose the format.
+- Serve newer formats (JPEG XL as of December 2026) only with a negotiated fallback, and `Vary` on whatever chose the format.
 - Set quality per encoder against a perceptual target, never by copying a number between encoders.
 - Pick the target by eye on a representative test set; use SSIMULACRA 2, VMAF or SSIM to hold it and catch regressions.
 - Use constant quality with a bitrate cap for video, and per-title ladders where watch time pays for them.
@@ -136,7 +136,7 @@ The vendor patterns for eager versus on-demand variants are in [Variants: Eager 
 - [Google: cwebp](https://developers.google.com/speed/webp/docs/cwebp), `-q` default 75, `-near_lossless` default 100, `-m` 0 to 6 default 4, `-metadata` default `none`
 - [MDN: Image file type and format guide](https://developer.mozilla.org/en-US/docs/Web/Media/Guides/Formats/Image_types), format capabilities, lossy WebP as 8-bit 4:2:0, JPEG's 8 bits and no alpha, recommendations by content class, JPEG XL browser versions and the fallback advice
 - [MDN: Digital video concepts](https://developer.mozilla.org/en-US/docs/Web/Media/Guides/Formats/Video_concepts), Y'UV and YCbCr, JPEG converting to Y'UV, chroma subsampling 4:4:4, 4:2:2 and 4:2:0
-- [Can I use: JPEG XL image format](https://caniuse.com/jpegxl), Chrome 155, Firefox 158, Safari partial from 17, Edge not supported, global share (October 2026)
+- [Can I use: JPEG XL image format](https://caniuse.com/jpegxl), Chrome 155, Firefox 158, Safari partial from 17, Edge not supported, global share (December 2026)
 - [libjxl](https://github.com/libjxl/libjxl), default lossless recompression of JPEG input, `--distance` in just-noticeable-difference units with 0 lossless and 0.5 to 3.0 useful
 - [FFmpeg: Codecs documentation](https://ffmpeg.org/ffmpeg-codecs.html), libaom CRF 0 to 63 and constrained quality with a bitrate target, SVT-AV1 presets 0 to 13
 - [AWS Elemental MediaConvert: Recommended encoding settings for video quality](https://docs.aws.amazon.com/mediaconvert/latest/ug/video-quality.html), I, IDR, P and B frames, GOP size of 1 to 2 seconds, segment length as a multiple of the GOP

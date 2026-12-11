@@ -117,7 +117,7 @@ After the last attempt the event is marked failed, the account owner is notified
 
 1. **Verify the signature** before anything else, including parsing.
 2. **Acknowledge fast.** Store the event and return `200`, then process it from a queue. If processing happens inside the request and takes longer than the timeout, the sender retries, and now you're processing it twice, concurrently.
-3. **Dedupe by `Webhook-Id`.** A unique constraint on processed event IDs, written in the same transaction as the side effect, is the simplest correct version. See [Idempotency](/docs/requests/idempotency).
+3. **Dedupe by `Webhook-Id`.** A unique constraint on processed event IDs, written in the same transaction as the side effect, is the simplest correct version. Keep processed IDs at least as long as events can be replayed (30 days, below), or a redelivered old event looks new. See [Idempotency](/docs/requests/idempotency).
 4. **Don't trust order.** Fetch the current object when the transition matters.
 5. **Subscribe only to the event types you handle.** Every extra subscription is load and noise for nothing.
 6. **Don't rely on webhooks alone.** Endpoints get misconfigured and secrets expire. A [periodic job that lists recent objects](/docs/building-blocks/integrations#sync-strategies) catches anything a missed webhook would have told you.

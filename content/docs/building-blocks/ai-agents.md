@@ -162,7 +162,7 @@ When a customer says "your bot cancelled my subscription," "the AI did it" has t
   "tool_call": { "name": "request_plan_change", "input": { "plan_id": "team_annual", "effective": "period_end" }, "result": "changed" },
   "policy_checks": [ { "rule": "plan_change_enabled", "is_passed": true }, { "rule": "downgrade_requires_staff", "is_passed": true } ],
   "approved_by_id": null,
-  "subject": { "type": "subscription", "id": "01932c6c-7616-7590-a8db-cb4b0e4d1c8a" },
+  "entity": { "type": "subscription", "id": "01932c6c-7616-7590-a8db-cb4b0e4d1c8a" },
   "occurred_at": "2026-10-26T15:42:10Z"
 }
 ```
@@ -197,7 +197,7 @@ This is not legal advice, and the rules change quickly. [Consumer Contact](/docs
 
 - **AI voice on outbound calls is an artificial voice.** In February 2024 the FCC ruled that AI-generated voices are "artificial" under the Telephone Consumer Protection Act, so AI outbound calls need the called party's prior express consent, which for telemarketing means prior express written consent, plus identification and, for telemarketing, an opt-out. Check consent in code before the call is placed.
 - **Recording consent is state law.** Federal law permits recording with the consent of one party, but states including California, Florida and Washington require every party's consent. Announce recording on every call, everywhere, and you don't need a state table to get it right.
-- **AI disclosure is spreading.** The EU AI Act's Article 50 requires systems that interact with people to tell them they're dealing with an AI; under Article 113, its transparency obligations apply from 2 August 2026. The Digital Omnibus amendments (Regulation (EU) 2026/1744) kept that date, and gave generative systems already on the market until 2 December 2026 to mark their synthetic output. Several US states have their own disclosure rules. The single behavior that satisfies them all: the agent says it's AI at the start, answers honestly when asked, and you log that it did.
+- **AI disclosure is spreading.** The EU AI Act's Article 50 requires systems that interact with people to tell them they're dealing with an AI; under Article 113, its transparency obligations apply from 2 August 2026. The Digital Omnibus amendments (Regulation (EU) 2026/1744) kept that date, and gave generative systems already on the market a four-month grace period to mark their synthetic output, which ended on 2 December 2026. The same regulation moved the high-risk obligations for Annex III systems to 2 December 2027 ([EUR-Lex: Regulation (EU) 2026/1744](https://eur-lex.europa.eu/eli/reg/2026/1744/oj)); [EU AI Act](/docs/compliance/eu-ai-act) has the rest. Several US states have their own disclosure rules. The single behavior that satisfies them all: the agent says it's AI at the start, answers honestly when asked, and you log that it did.
 
 ## Checklist
 
@@ -218,6 +218,7 @@ This is not legal advice, and the rules change quickly. [Consumer Contact](/docs
 
 - [EU AI Act: Article 50](https://artificialintelligenceact.eu/article/50/), informing people they are interacting with an AI system
 - [EU AI Act: Article 113](https://artificialintelligenceact.eu/article/113/), the 2 August 2026 application date
+- [Regulation (EU) 2026/1744](https://eur-lex.europa.eu/eli/reg/2026/1744/oj), the Digital Omnibus on AI: a four-month marking grace period for systems already on the market and Annex III high-risk obligations from 2 December 2027
 - [47 CFR 64.1200](https://www.law.cornell.edu/cfr/text/47/64.1200), prior express written consent for telemarketing calls with an artificial or prerecorded voice
 - [18 U.S.C. 2511](https://www.law.cornell.edu/uscode/text/18/2511), the federal one-party consent rule for intercepting communications
 

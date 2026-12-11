@@ -231,7 +231,7 @@ Authorization availability is measured per processor and for the platform, becau
 
 ## Building the Pipeline
 
-Metrics that set reserves, fees and commissions need a pipeline that is complete, replayable and kept off the production database ([Keep Analytics Off Production](/docs/data/separating-production-and-analytics)). The core data model in [How Card Payments Work](/books/payments/card-payments) already has the events these metrics are built from; the pipeline adds facts at the right grain. The one that matters most is one row per attempt, not per payment, because every acceptance metric is a ratio of attempts:
+Metrics that set reserves, fees and commissions need a pipeline that is complete, replayable and kept off the production database ([Separating Production from Analytics](/docs/data/separating-production-and-analytics)). The core data model in [How Card Payments Work](/books/payments/card-payments) already has the events these metrics are built from; the pipeline adds facts at the right grain. The one that matters most is one row per attempt, not per payment, because every acceptance metric is a ratio of attempts:
 
 ```sql
 -- One row per authorization attempt, with what each acceptance metric needs

@@ -106,7 +106,7 @@ Warehouse tables follow the same [Database Naming Conventions](/docs/database/na
 - **A prefix that says the layer and the kind:** `stg_`, `int_`, and in marts `fct_` for facts and `dim_` for dimensions. dbt's guide names marts by plain entity (`customers`, `orders`) and warns that department-named marts like `finance_orders` are an anti-pattern. I keep `fct_` and `dim_` where the marts are a star, because the prefix tells the reader whether to sum the table or join to it, and I agree about departments: two departments, one `orders`.
 - **The grain is in the name** where it isn't obvious: `fct_order_lines`, `fct_player_days`, `fct_account_months`.
 - **Surrogate keys end in `_key`,** business keys in `_id`, so nobody joins a type 2 dimension on the wrong one.
-- **Metrics are not tables.** A mart named `revenue_per_day` is a metric with a time grain baked in; dbt's guide says the same. Rollups belong in the semantic layer.
+- **Metrics are not tables.** A mart named `revenue_per_day` is a metric with a time grain baked in; dbt's guide says the same: grouping entities along a date spine is "moving past marts into _metrics_" ([dbt: Marts](https://docs.getdbt.com/best-practices/how-we-structure/4-marts)). Rollups belong in the semantic layer.
 
 ## Data Vault, Briefly
 
@@ -132,6 +132,15 @@ metrics:
 
 The semantic layer earns its place when more than one tool reads the same metric: a BI tool, a spreadsheet export, an in-product usage dashboard, a notebook. With one dashboard tool and five metrics, a mart per metric with its definition beside it is enough. Either way, the semantic layer reads from facts and dimensions, which is why dbt asks for normalized marts underneath it: the layer does the joins, so it needs the keys.
 
+## Dashboards and BI
+
+Most dashboard sprawl is the conformed-dimension failure again: a dashboard with its own SQL, built for one meeting and quoted for a year. The model only earns trust if what people look at is built on it.
+
+- **Certified and exploratory, labeled.** Certified dashboards answer recurring questions (the board metrics, a team's weekly review): built on marts or the semantic layer, owned, reviewed when they change, and marked as such. Everything else is exploratory: anyone can build it, and it says it's unreviewed. Tools carry the label. Power BI and Fabric endorse items as Promoted, by anyone with write permission, or Certified, only by reviewers an administrator names; Power BI dashboards themselves can't be endorsed, only the reports and semantic models behind them ([Microsoft: Endorsement overview](https://learn.microsoft.com/en-us/fabric/governance/endorsement-overview)). Metabase admins verify questions, models, metrics and dashboards; changing a verified question's query removes the check mark, while a dashboard's verification survives edits and doesn't cover its questions ([Metabase: Content verification](https://www.metabase.com/docs/latest/exploration-and-organization/content-verification)).
+- **Metrics are defined once, below the dashboard.** A certified dashboard reads each metric from the [semantic layer](#semantic-layers) or its documented model, never from a calculated field of its own. BI tools have modeling layers of their own: LookML lets analysts "write SQL expressions once, in one place" ([Looker: What is LookML?](https://docs.cloud.google.com/looker/docs/what-is-lookml)), and Superset's datasets offer "unified metric definitions" ([Apache Superset](https://superset.apache.org/)). That's enough while one tool reads the metric; once a second tool, an export or a notebook reads it too, the definition moves down into the shared layer.
+- **Every dashboard has an owner and an end.** Ownership works as it does for tables ([Data Governance & Access](/docs/data/data-governance#ownership-comes-first)). Dashboards are in the lineage graph, so a model change shows which certified dashboards it breaks. Unused ones get a deprecation notice to the owner and are archived on a schedule, and a certified dashboard being replaced links to its successor before it goes.
+- **Tool choice, briefly.** Looker, Metabase, Apache Superset and Power BI all work well over a good model. I choose by who builds the dashboards (analysts writing SQL or business users clicking), whether the semantic layer lives in the BI tool or below it, and what the company already licenses. The model underneath matters more than the tool.
+
 ## Testing Models
 
 Tests are how a model keeps its promises after the person who wrote it moves on. [Data Pipelines](/docs/data/data-pipelines#transformations-are-code) lists the baseline; for modeling, the tests that matter most are about grain and keys:
@@ -153,6 +162,7 @@ Tests are how a model keeps its promises after the person who wrote it moves on.
 - Do staging, intermediate and marts follow their jobs (no joins in staging, intermediate hidden from consumers)?
 - Do names follow the database conventions, with the layer, kind and grain readable from the name?
 - Do metrics live in one semantic layer or one documented model each, with owners?
+- Do certified dashboards read metrics from that layer, with owners, and are unused dashboards retired?
 
 ## References
 
@@ -169,6 +179,10 @@ Tests are how a model keeps its promises after the person who wrote it moves on.
 - [dbt: Data tests](https://docs.getdbt.com/docs/build/data-tests), generic and singular tests that return failing rows
 - [dbt: About MetricFlow](https://docs.getdbt.com/docs/build/about-metricflow), semantic models, entities, dimensions and metrics in YAML, Apache 2.0
 - [Cube: Introduction](https://docs.cube.dev/docs/introduction), cubes with measures and dimensions, SQL, REST and GraphQL APIs, pre-aggregations and access control
+- [Microsoft: Endorsement overview](https://learn.microsoft.com/en-us/fabric/governance/endorsement-overview), Promoted, Certified and Master data badges in Fabric and Power BI, and who can certify
+- [Metabase: Content verification](https://www.metabase.com/docs/latest/exploration-and-organization/content-verification), verified questions, models, metrics and dashboards on Pro and Enterprise plans
+- [Looker: What is LookML?](https://docs.cloud.google.com/looker/docs/what-is-lookml), semantic data models with SQL expressions written once
+- [Apache Superset](https://superset.apache.org/), open-source exploration and visualization with datasets and unified metric definitions
 - [BigQuery: Use nested and repeated fields](https://docs.cloud.google.com/bigquery/docs/best-practices-performance-nested), denormalizing with nested fields, and star schemas already optimized for analytics
 - [Databricks: Data Vault](https://www.databricks.com/glossary/data-vault), hubs, links and satellites
 

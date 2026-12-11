@@ -57,7 +57,7 @@ Most real systems use more than one, which is fine if each boundary has one styl
 **Specifications**
 
 - [RFC 9110: HTTP Semantics](https://datatracker.ietf.org/doc/html/rfc9110), the methods, status codes and caching semantics REST builds on
-- [GraphQL Specification (October 2021)](https://spec.graphql.org/October2021/), responses with `data` and `errors`
+- [GraphQL Specification (September 2026)](https://spec.graphql.org/September2026/), responses with `data` and `errors`
 - [Protocol Buffers: Encoding](https://protobuf.dev/programming-guides/encoding/), field numbers on the wire
 - [gRPC over HTTP/2](https://github.com/grpc/grpc/blob/master/doc/PROTOCOL-HTTP2.md), how calls, metadata and status map onto HTTP/2
 
