@@ -3,18 +3,23 @@
   <defs><marker id="fo-cpa-ah" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="6" markerHeight="6" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path class="ah ink" d="M0,1.6L10,5L0,8.4Z"/></marker></defs>
   <!-- Pipeline -->
   <text class="sl" x="82" y="28" text-anchor="middle">INPUT</text>
+  <rect class="obj lip" x="20" y="43" width="124" height="28" rx="3"/>
   <rect class="obj fill-2" x="20" y="40" width="124" height="28" rx="3"/>
   <text class="sl ink" x="82" y="57" text-anchor="middle">ADDRESS AS TYPED</text>
   <text class="sl" x="231" y="28" text-anchor="middle">POSTAL FORM</text>
+  <rect class="obj lip" x="169" y="43" width="124" height="28" rx="3"/>
   <rect class="obj fill-2" x="169" y="40" width="124" height="28" rx="3"/>
   <text class="sl ink" x="231" y="57" text-anchor="middle">STANDARDIZE</text>
   <text class="sl" x="380" y="28" text-anchor="middle">DELIVERABLE?</text>
+  <rect class="obj lip" x="318" y="43" width="124" height="28" rx="3"/>
   <rect class="obj fill-2" x="318" y="40" width="124" height="28" rx="3"/>
   <text class="sl ink" x="380" y="57" text-anchor="middle">VALIDATE</text>
   <text class="sl" x="529" y="28" text-anchor="middle">WHERE</text>
+  <rect class="obj lip" x="467" y="43" width="124" height="28" rx="3"/>
   <rect class="obj fill-2" x="467" y="40" width="124" height="28" rx="3"/>
   <text class="sl ink" x="529" y="57" text-anchor="middle">GEOCODE</text>
   <text class="sl" x="678" y="28" text-anchor="middle">WHICH PROPERTY</text>
+  <rect class="obj hl lip" x="616" y="43" width="124" height="28" rx="3"/>
   <rect class="obj hl" x="616" y="40" width="124" height="28" rx="3"/>
   <text class="sl ink" x="678" y="57" text-anchor="middle">PROPERTY KEY</text>
   <path class="flow" d="M144,54L169,54" marker-end="url(#fo-cpa-ah)"/>

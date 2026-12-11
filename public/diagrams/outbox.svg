@@ -4,28 +4,34 @@
   <!-- One transaction, one commit -->
   <rect class="phantom" x="149.33" y="80" width="250" height="84"/>
   <text class="lt" x="149.33" y="73">ONE TRANSACTION, ONE COMMIT</text>
+  <rect class="obj lip" x="161.33" y="95" width="226" height="26" rx="3"/>
   <rect class="obj fill-2" x="161.33" y="92" width="226" height="26" rx="3"/>
-  <path class="obj" d="M170.33,92L170.33,118"/>
+  <path class="obj soft" d="M170.33,92L170.33,118"/>
   <text class="tc" x="177.33" y="108">payments</text>
   <text class="tc" x="377.33" y="108" text-anchor="end">status = captured</text>
+  <rect class="obj hl lip" x="161.33" y="129" width="226" height="26" rx="3"/>
   <rect class="obj hl" x="161.33" y="126" width="226" height="26" rx="3"/>
   <path class="obj hl" d="M170.33,126L170.33,152"/>
   <text class="tc" x="177.33" y="142">outbox_events</text>
   <text class="tc" x="377.33" y="142" text-anchor="end">payment.captured</text>
   <!-- The service writes both rows -->
+  <rect class="obj lip" x="20" y="111" width="80" height="28" rx="3"/>
   <rect class="obj fill-2" x="20" y="108" width="80" height="28" rx="3"/>
   <text class="sl ink" x="60" y="125" text-anchor="middle">SERVICE</text>
-  <path class="flow" d="M100,122L122,122L122,105L161.33,105" marker-end="url(#ob-ah)"/>
+  <path class="flow" d="M100,122L116,122Q122,122 122,116L122,111Q122,105 128,105L161.33,105" marker-end="url(#ob-ah)"/>
   <circle class="dot" cx="100" cy="122" r="1.8"/>
-  <path class="flow" d="M100,122L122,122L122,139L161.33,139" marker-end="url(#ob-ah)"/>
+  <path class="flow" d="M100,122L116,122Q122,122 122,128L122,133Q122,139 128,139L161.33,139" marker-end="url(#ob-ah)"/>
   <circle class="dot" cx="100" cy="122" r="1.8"/>
   <!-- The event's way out -->
+  <rect class="obj lip" x="448.67" y="124" width="112" height="36" rx="3"/>
   <rect class="obj fill-2" x="448.67" y="121" width="112" height="36" rx="3"/>
   <text class="sl ink" x="504.67" y="136.5" text-anchor="middle">RELAY</text>
   <text class="vs" x="504.67" y="148.5" text-anchor="middle">READS IN ORDER</text>
   <text class="sl" x="504.67" y="113" text-anchor="middle">POLLING OR CDC</text>
+  <rect class="obj lip" x="610" y="124" width="130" height="36" rx="3"/>
   <rect class="obj fill-2" x="610" y="121" width="130" height="36" rx="3"/>
   <text class="sl ink" x="675" y="142" text-anchor="middle">BROKER</text>
+  <rect class="obj lip" x="610" y="25" width="130" height="36" rx="3"/>
   <rect class="obj fill-2" x="610" y="22" width="130" height="36" rx="3"/>
   <text class="sl ink" x="675" y="37.5" text-anchor="middle">CONSUMERS</text>
   <text class="vs" x="675" y="49.5" text-anchor="middle">DEDUPE BY EVENT ID</text>
@@ -34,11 +40,11 @@
   <path class="flow hl" d="M560.67,139L610,139" marker-end="url(#ob-ah-hl)"/>
   <circle class="dot hl" cx="560.67" cy="139" r="1.8"/>
   <text class="sl hl ko" x="585.33" y="134" text-anchor="middle">PUBLISH</text>
-  <path class="flow hl" d="M675,121L675,58" marker-end="url(#ob-ah-hl)"/>
+  <path class="flow hl" d="M675,121L675,61" marker-end="url(#ob-ah-hl)"/>
   <circle class="dot hl" cx="675" cy="121" r="1.8"/>
-  <text class="sl hl ko" x="669" y="92.5" text-anchor="end">AT LEAST ONCE</text>
+  <text class="sl hl ko" x="669" y="94" text-anchor="end">AT LEAST ONCE</text>
   <!-- Mark published, and where duplicates come from -->
-  <path class="flow alt" d="M504.67,157L504.67,188L327.33,188L327.33,152" marker-end="url(#ob-ah)"/>
-  <circle class="dot" cx="504.67" cy="157" r="1.8"/>
+  <path class="flow alt" d="M504.67,160L504.67,182Q504.67,188 498.67,188L333.33,188Q327.33,188 327.33,182L327.33,155" marker-end="url(#ob-ah)"/>
+  <circle class="dot" cx="504.67" cy="160" r="1.8"/>
   <text class="sl ko" x="416" y="200" text-anchor="middle">MARK PUBLISHED AFTER THE BROKER'S ACK;</text><text class="sl ko" x="416" y="211" text-anchor="middle">A CRASH BEFORE MARKING PUBLISHES IT TWICE</text>
 </svg>

@@ -5,15 +5,20 @@
   <text class="sl" x="74" y="79" text-anchor="middle">DONE</text>
   <rect class="slot" x="128" y="62" width="88" height="28" rx="3"/>
   <text class="sl" x="172" y="79" text-anchor="middle">DONE</text>
+  <rect class="obj lip" x="226" y="65" width="88" height="28" rx="3"/>
   <rect class="obj fill-1" x="226" y="62" width="88" height="28" rx="3"/>
   <text class="sl ink" x="270" y="79" text-anchor="middle">ON SITE</text>
+  <rect class="obj lip" x="324" y="65" width="88" height="28" rx="3"/>
   <rect class="obj fill-1" x="324" y="62" width="88" height="28" rx="3"/>
   <text class="sl ink" x="368" y="79" text-anchor="middle">NEXT, TOLD</text>
+  <rect class="obj lip" x="448" y="65" width="88" height="28" rx="3"/>
   <rect class="obj fill-2" x="448" y="62" width="88" height="28" rx="3"/>
   <text class="sl ink" x="492" y="79" text-anchor="middle">MOVABLE</text>
+  <rect class="obj lip" x="546" y="65" width="88" height="28" rx="3"/>
   <rect class="obj fill-2" x="546" y="62" width="88" height="28" rx="3"/>
   <rect class="obj" x="549" y="65" width="82" height="22" rx="1.5"/>
   <text class="sl ink" x="590" y="79" text-anchor="middle">PINNED</text>
+  <rect class="obj lip" x="644" y="65" width="88" height="28" rx="3"/>
   <rect class="obj fill-2" x="644" y="62" width="88" height="28" rx="3"/>
   <text class="sl ink" x="688" y="79" text-anchor="middle">MOVABLE</text>
   <!-- Frozen region -->

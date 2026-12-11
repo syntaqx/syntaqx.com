@@ -129,6 +129,8 @@ export function sheet({ prefix, width, height = 0, inset = 10, radius = 10, fram
     ],
   ];
 
+  // Each solid box's lip band, so a wire ending on a box's bottom edge lands below the lip.
+  const lips = [];
   const s = {
     prefix,
     width,
@@ -460,6 +462,8 @@ export function sheet({ prefix, width, height = 0, inset = 10, radius = 10, fram
       const block = lines.length * lh + subs.length * 11;
       if (h == null) h = Math.max(28, Math.ceil(block + 16));
       const sh = kind === "actor" ? 3 : 0; // the actor's offset shadow
+      // Solid boxes stand on a lip, their thickness seen from the front.
+      const lip = ["process", "state", "store", "decision"].includes(kind) ? 3 : 0;
       if (x < 20 - 0.01 || x + w + sh > s.width - 20 + 0.01)
         throw new Error(
           `node "${label}" (x ${f(x)} to ${f(x + w + sh)}${sh ? ", shadow included" : ""}) crosses the 20 margin of a ${s.width} sheet`,
@@ -467,13 +471,21 @@ export function sheet({ prefix, width, height = 0, inset = 10, radius = 10, fram
       const fc = `fill-${fill ?? (kind === "actor" ? 1 : 2)}`;
       const box = hl ? "obj hl" : kind === "ghost" ? "slot" : `obj ${fc}`;
       if (kind === "decision") {
-        s.path(
-          `M${f(x + w / 2)},${f(y)}L${f(x + w)},${f(y + h / 2)}L${f(x + w / 2)},${f(y + h)}L${f(x)},${f(y + h / 2)}Z`,
-          box,
-        );
+        const diamond = (dy, cls) =>
+          s.path(
+            `M${f(x + w / 2)},${f(y + dy)}L${f(x + w)},${f(y + h / 2 + dy)}L${f(x + w / 2)},${f(y + h + dy)}L${f(x)},${f(y + h / 2 + dy)}Z`,
+            cls,
+          );
+        diamond(lip, hl ? "obj hl lip" : "obj lip");
+        diamond(0, box);
+        lips.push({ x0: x + w / 2 - 1, x1: x + w / 2 + 1, top: y + h, bot: y + h + lip });
       } else {
         if (kind === "actor") s.rect(x + 3, y + 3, w, h, hl ? "obj hl" : "obj fill-1", { rx: 3 });
-        s.rect(x, y, w, h, kind === "actor" && !hl ? "obj plate" : box, {
+        if (lip) {
+          s.rect(x, y + lip, w, h, hl ? "obj hl lip" : "obj lip", { rx: kind === "state" ? 6 : 3 });
+          lips.push({ x0: x, x1: x + w, top: y + h, bot: y + h + lip });
+        }
+        s.rect(x, y, w, h, kind === "actor" && !hl ? "obj plate soft" : box, {
           rx: kind === "state" ? 6 : 3,
         });
         // A ghost's inner outline is dashed too: a solid one inside a dashed box reads as broken.
@@ -481,7 +493,7 @@ export function sheet({ prefix, width, height = 0, inset = 10, radius = 10, fram
           s.rect(x + 3, y + 3, w - 6, h - 6, hl ? "obj hl in" : kind === "ghost" ? "slot" : "obj", {
             rx: kind === "state" ? 4 : 1.5,
           });
-        if (kind === "store") s.line(x + 9, y, x + 9, y + h, hl ? "obj hl" : "obj");
+        if (kind === "store") s.line(x + 9, y, x + 9, y + h, hl ? "obj hl" : "obj soft");
       }
       const dx = kind === "store" ? 4.5 : 0;
       const ty = y + h / 2 - block / 2 + lh / 2 + 3;
@@ -499,7 +511,7 @@ export function sheet({ prefix, width, height = 0, inset = 10, radius = 10, fram
       subs.forEach((l, j) =>
         s.add(text(x + w / 2 + dx, ty + lines.length * lh + 0.5 + j * 11, l, "vs", "middle")),
       );
-      return nodeOf(x, y, w, h, sh);
+      return nodeOf(x, y, w, h, sh, lip);
     },
 
     /**
@@ -560,7 +572,20 @@ export function sheet({ prefix, width, height = 0, inset = 10, radius = 10, fram
         rotate = false,
       } = {},
     ) {
-      const d = points.map(([x, y], i) => `${i ? "L" : "M"}${f(x)},${f(y)}`).join("");
+      // An end placed on a box's bottom edge, on a vertical segment, moves to the lip's.
+      const snap = (pt, nb) => {
+        const L = lips.find(
+          (b) => pt[0] > b.x0 && pt[0] < b.x1 && pt[1] > b.top - 0.01 && pt[1] < b.bot - 0.01,
+        );
+        return L && Math.abs(nb[0] - pt[0]) < 0.5 && nb[1] > pt[1] ? [pt[0], L.bot] : pt;
+      };
+      if (points.length > 1)
+        points = [
+          snap(points[0], points[1]),
+          ...points.slice(1, -1),
+          snap(points.at(-1), points.at(-2)),
+        ];
+      const d = roundedPath(points, 6);
       const m = hl ? ahHl : ah;
       s.path(d, cls ?? `flow${hl ? " hl" : ""}${alt ? " alt" : ""}`, {
         "marker-end": arrow === "none" ? null : m,
@@ -1318,6 +1343,26 @@ export function sheet({ prefix, width, height = 0, inset = 10, radius = 10, fram
 }
 
 const len = ([[x1, y1], [x2, y2]]) => Math.hypot(x2 - x1, y2 - y1);
+
+/** A polyline through `pts` with each bend rounded to radius `r` (less on short segments). */
+function roundedPath(pts, r) {
+  let d = `M${f(pts[0][0])},${f(pts[0][1])}`;
+  for (let i = 1; i < pts.length - 1; i++) {
+    const [p, c, n] = [pts[i - 1], pts[i], pts[i + 1]];
+    const a = len([p, c]),
+      b = len([c, n]);
+    const k = Math.min(r, a / 2, b / 2);
+    if (k < 0.5) {
+      d += `L${f(c[0])},${f(c[1])}`;
+      continue;
+    }
+    const s0 = [c[0] + ((p[0] - c[0]) * k) / a, c[1] + ((p[1] - c[1]) * k) / a];
+    const s1 = [c[0] + ((n[0] - c[0]) * k) / b, c[1] + ((n[1] - c[1]) * k) / b];
+    d += `L${f(s0[0])},${f(s0[1])}Q${f(c[0])},${f(c[1])} ${f(s1[0])},${f(s1[1])}`;
+  }
+  const z = pts[pts.length - 1];
+  return d + `L${f(z[0])},${f(z[1])}`;
+}
 const subLines = (sub) => (sub == null ? [] : String(sub).split("\n"));
 
 const NODE_OPTS = new Set(["label", "kind", "end", "hl", "fill", "code", "sub", "cls"]);
@@ -1327,15 +1372,25 @@ const NODE_OPTS = new Set(["label", "kind", "end", "hl", "fill", "code", "sub", 
  * right and bottom ports land on the shadow's edge (where it covers that
  * point of the side), so arrows stop at the silhouette, not inside it.
  */
-function nodeOf(x, y, w, h, sh = 0) {
+function nodeOf(x, y, w, h, sh = 0, lip = 0) {
   const port = (side, t = 0.5) =>
     ({
       l: [x, y + h * t],
       r: [x + w + (h * t >= sh ? sh : 0), y + h * t],
       t: [x + w * t, y],
-      b: [x + w * t, y + h + (w * t >= sh ? sh : 0)],
+      b: [x + w * t, y + h + Math.max(lip, w * t >= sh ? sh : 0)],
     })[side];
-  return { x, y, w, h, cx: x + w / 2, cy: y + h / 2, x2: x + w + sh, y2: y + h + sh, port };
+  return {
+    x,
+    y,
+    w,
+    h,
+    cx: x + w / 2,
+    cy: y + h / 2,
+    x2: x + w + sh,
+    y2: y + h + Math.max(sh, lip),
+    port,
+  };
 }
 
 /**

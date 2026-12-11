@@ -9,11 +9,14 @@
   <text class="vs" x="20" y="168">THE RECEIVER</text>
   <path class="tbl" d="M20,222L740,222"/>
   <!-- Sending -->
+  <rect class="obj lip" x="150" y="63" width="128" height="28" rx="3"/>
   <rect class="obj fill-2" x="150" y="60" width="128" height="28" rx="3"/>
   <text class="sl ink" x="214" y="77" text-anchor="middle">WRITE + OUTBOX ROW</text>
   <text class="sl" x="214" y="104" text-anchor="middle">ONE TRANSACTION</text>
+  <rect class="obj lip" x="304" y="63" width="128" height="28" rx="3"/>
   <rect class="obj fill-2" x="304" y="60" width="128" height="28" rx="3"/>
   <text class="sl ink" x="368" y="77" text-anchor="middle">RELAY</text>
+  <rect class="obj lip" x="458" y="63" width="128" height="28" rx="3"/>
   <rect class="obj fill-2" x="458" y="60" width="128" height="28" rx="3"/>
   <text class="sl ink" x="522" y="77" text-anchor="middle">SIGN, POST</text>
   <rect class="slot" x="612" y="60" width="128" height="28" rx="3"/>
@@ -25,19 +28,23 @@
   <circle class="dot hl" cx="432" cy="74" r="1.8"/>
   <path class="flow alt" d="M586,74L612,74" marker-end="url(#fo-paw-ah)"/>
   <circle class="dot" cx="586" cy="74" r="1.8"/>
-  <path class="flow alt" d="M676,60L676,44L522,44L522,60" marker-end="url(#fo-paw-ah)"/>
+  <path class="flow alt" d="M676,60L676,50Q676,44 670,44L528,44Q522,44 522,50L522,60" marker-end="url(#fo-paw-ah)"/>
   <circle class="dot" cx="676" cy="60" r="1.8"/>
   <text class="sl ko" x="599" y="39" text-anchor="middle">NON-2XX: TRY AGAIN</text>
   <!-- Receiving -->
+  <rect class="obj lip" x="150" y="163" width="128" height="28" rx="3"/>
   <rect class="obj fill-2" x="150" y="160" width="128" height="28" rx="3"/>
   <text class="sl ink" x="214" y="177" text-anchor="middle">VERIFY SIGNATURE</text>
   <text class="sl" x="214" y="204" text-anchor="middle">REJECT STALE TIMESTAMPS</text>
+  <rect class="obj lip" x="304" y="163" width="128" height="28" rx="3"/>
   <rect class="obj fill-2" x="304" y="160" width="128" height="28" rx="3"/>
   <text class="sl ink" x="368" y="177" text-anchor="middle">DEDUPE EVENT ID</text>
   <text class="sl" x="368" y="204" text-anchor="middle">DUPLICATES ARE NORMAL</text>
+  <rect class="obj lip" x="458" y="163" width="128" height="28" rx="3"/>
   <rect class="obj fill-2" x="458" y="160" width="128" height="28" rx="3"/>
   <text class="sl ink" x="522" y="177" text-anchor="middle">RETURN 2XX</text>
   <text class="sl" x="522" y="204" text-anchor="middle">BEFORE REAL WORK</text>
+  <rect class="obj lip" x="612" y="163" width="128" height="28" rx="3"/>
   <rect class="obj fill-2" x="612" y="160" width="128" height="28" rx="3"/>
   <text class="sl ink" x="676" y="177" text-anchor="middle">PROCESS FROM QUEUE</text>
   <text class="sl" x="676" y="204" text-anchor="middle">ORDER NOT GUARANTEED</text>
@@ -48,6 +55,6 @@
   <path class="flow" d="M586,174L612,174" marker-end="url(#fo-paw-ah)"/>
   <circle class="dot" cx="586" cy="174" r="1.8"/>
   <!-- Delivery -->
-  <path class="flow hl" d="M522,88L522,124L214,124L214,160" marker-end="url(#fo-paw-ah-hl)"/>
-  <circle class="dot hl" cx="522" cy="88" r="1.8"/>
+  <path class="flow hl" d="M522,91L522,118Q522,124 516,124L220,124Q214,124 214,130L214,160" marker-end="url(#fo-paw-ah-hl)"/>
+  <circle class="dot hl" cx="522" cy="91" r="1.8"/>
 </svg>

@@ -4,40 +4,47 @@
   <!-- attended: someone must be home -->
   <rect class="phantom" x="20" y="34" width="345" height="222"/>
   <text class="lt" x="20" y="27">ATTENDED: SOMEONE MUST BE HOME</text>
+  <rect class="obj lip" x="48" y="141" width="50" height="20" rx="3"/>
   <rect class="obj fill-1" x="48" y="138" width="50" height="20" rx="3"/>
   <rect class="obj" x="51" y="141" width="44" height="14" rx="1.5"/>
   <text class="sl ink" x="73" y="151" text-anchor="middle">DEPOT</text>
+  <rect class="obj lip" x="106" y="91" width="24" height="20" rx="3"/>
   <rect class="obj fill-2" x="106" y="88" width="24" height="20" rx="3"/>
   <text class="tc" x="118" y="101" text-anchor="middle">A</text>
   <text class="tc" x="118" y="83" text-anchor="middle">8-10</text>
+  <rect class="obj lip" x="196" y="71" width="24" height="20" rx="3"/>
   <rect class="obj fill-2" x="196" y="68" width="24" height="20" rx="3"/>
   <text class="tc" x="208" y="81" text-anchor="middle">B</text>
   <text class="tc" x="208" y="63" text-anchor="middle">10-12</text>
+  <rect class="obj lip" x="286" y="91" width="24" height="20" rx="3"/>
   <rect class="obj fill-2" x="286" y="88" width="24" height="20" rx="3"/>
   <text class="tc" x="298" y="101" text-anchor="middle">C</text>
   <text class="tc" x="298" y="83" text-anchor="middle">8-10</text>
+  <rect class="obj lip" x="286" y="191" width="24" height="20" rx="3"/>
   <rect class="obj fill-2" x="286" y="188" width="24" height="20" rx="3"/>
   <text class="tc" x="298" y="201" text-anchor="middle">D</text>
   <text class="tc" x="316" y="201">10-12</text>
+  <rect class="obj lip" x="196" y="211" width="24" height="20" rx="3"/>
   <rect class="obj fill-2" x="196" y="208" width="24" height="20" rx="3"/>
   <text class="tc" x="208" y="221" text-anchor="middle">E</text>
   <text class="tc" x="226" y="221">8-10</text>
+  <rect class="obj lip" x="106" y="191" width="24" height="20" rx="3"/>
   <rect class="obj fill-2" x="106" y="188" width="24" height="20" rx="3"/>
   <text class="tc" x="118" y="201" text-anchor="middle">F</text>
   <text class="tc" x="118" y="183" text-anchor="middle">10-12</text>
-  <path class="flow" d="M73,138L73,98L106,98" marker-end="url(#fo-lmd-att-ah)"/>
+  <path class="flow" d="M73,138L73,104Q73,98 79,98L106,98" marker-end="url(#fo-lmd-att-ah)"/>
   <circle class="dot" cx="73" cy="138" r="1.8"/>
   <path class="flow" d="M130,98L286,98" marker-end="url(#fo-lmd-att-ah)"/>
   <circle class="dot" cx="130" cy="98" r="1.8"/>
-  <path class="flow" d="M298,108L298,148L208,148L208,208" marker-end="url(#fo-lmd-att-ah)"/>
-  <circle class="dot" cx="298" cy="108" r="1.8"/>
-  <path class="flow" d="M196,218L168,218L168,78L196,78" marker-end="url(#fo-lmd-att-ah)"/>
+  <path class="flow" d="M298,111L298,142Q298,148 292,148L214,148Q208,148 208,154L208,208" marker-end="url(#fo-lmd-att-ah)"/>
+  <circle class="dot" cx="298" cy="111" r="1.8"/>
+  <path class="flow" d="M196,218L174,218Q168,218 168,212L168,84Q168,78 174,78L196,78" marker-end="url(#fo-lmd-att-ah)"/>
   <circle class="dot" cx="196" cy="218" r="1.8"/>
-  <path class="flow" d="M220,78L248,78L248,198L286,198" marker-end="url(#fo-lmd-att-ah)"/>
+  <path class="flow" d="M220,78L242,78Q248,78 248,84L248,192Q248,198 254,198L286,198" marker-end="url(#fo-lmd-att-ah)"/>
   <circle class="dot" cx="220" cy="78" r="1.8"/>
-  <path class="flow" d="M298,208L298,243L118,243L118,208" marker-end="url(#fo-lmd-att-ah)"/>
-  <circle class="dot" cx="298" cy="208" r="1.8"/>
-  <path class="flow" d="M106,198L73,198L73,158" marker-end="url(#fo-lmd-att-ah)"/>
+  <path class="flow" d="M298,211L298,237Q298,243 292,243L124,243Q118,243 118,237L118,211" marker-end="url(#fo-lmd-att-ah)"/>
+  <circle class="dot" cx="298" cy="211" r="1.8"/>
+  <path class="flow" d="M106,198L79,198Q73,198 73,192L73,161" marker-end="url(#fo-lmd-att-ah)"/>
   <circle class="dot" cx="106" cy="198" r="1.8"/>
   <text class="th" x="20" y="278">ORDER</text>
   <text class="tc" x="76" y="278">A C E, then B D F</text>
@@ -48,34 +55,41 @@
   <!-- unattended: nobody needs to be home -->
   <rect class="phantom" x="395" y="34" width="345" height="222"/>
   <text class="lt hl" x="395" y="27">UNATTENDED: NOBODY NEEDS TO BE HOME</text>
+  <rect class="obj lip" x="423" y="141" width="50" height="20" rx="3"/>
   <rect class="obj fill-1" x="423" y="138" width="50" height="20" rx="3"/>
   <rect class="obj" x="426" y="141" width="44" height="14" rx="1.5"/>
   <text class="sl ink" x="448" y="151" text-anchor="middle">DEPOT</text>
+  <rect class="obj lip" x="481" y="91" width="24" height="20" rx="3"/>
   <rect class="obj fill-2" x="481" y="88" width="24" height="20" rx="3"/>
   <text class="tc" x="493" y="101" text-anchor="middle">A</text>
+  <rect class="obj lip" x="571" y="71" width="24" height="20" rx="3"/>
   <rect class="obj fill-2" x="571" y="68" width="24" height="20" rx="3"/>
   <text class="tc" x="583" y="81" text-anchor="middle">B</text>
+  <rect class="obj lip" x="661" y="91" width="24" height="20" rx="3"/>
   <rect class="obj fill-2" x="661" y="88" width="24" height="20" rx="3"/>
   <text class="tc" x="673" y="101" text-anchor="middle">C</text>
+  <rect class="obj lip" x="661" y="191" width="24" height="20" rx="3"/>
   <rect class="obj fill-2" x="661" y="188" width="24" height="20" rx="3"/>
   <text class="tc" x="673" y="201" text-anchor="middle">D</text>
+  <rect class="obj lip" x="571" y="211" width="24" height="20" rx="3"/>
   <rect class="obj fill-2" x="571" y="208" width="24" height="20" rx="3"/>
   <text class="tc" x="583" y="221" text-anchor="middle">E</text>
+  <rect class="obj lip" x="481" y="191" width="24" height="20" rx="3"/>
   <rect class="obj fill-2" x="481" y="188" width="24" height="20" rx="3"/>
   <text class="tc" x="493" y="201" text-anchor="middle">F</text>
-  <path class="flow hl" d="M448,138L448,98L481,98" marker-end="url(#fo-lmd-att-ah-hl)"/>
+  <path class="flow hl" d="M448,138L448,104Q448,98 454,98L481,98" marker-end="url(#fo-lmd-att-ah-hl)"/>
   <circle class="dot hl" cx="448" cy="138" r="1.8"/>
-  <path class="flow hl" d="M505,98L583,98L583,88" marker-end="url(#fo-lmd-att-ah-hl)"/>
+  <path class="flow hl" d="M505,98L579.5,98Q583,98 583,94.5L583,91" marker-end="url(#fo-lmd-att-ah-hl)"/>
   <circle class="dot hl" cx="505" cy="98" r="1.8"/>
-  <path class="flow hl" d="M595,78L673,78L673,88" marker-end="url(#fo-lmd-att-ah-hl)"/>
+  <path class="flow hl" d="M595,78L668,78Q673,78 673,83L673,88" marker-end="url(#fo-lmd-att-ah-hl)"/>
   <circle class="dot hl" cx="595" cy="78" r="1.8"/>
-  <path class="flow hl" d="M673,108L673,188" marker-end="url(#fo-lmd-att-ah-hl)"/>
-  <circle class="dot hl" cx="673" cy="108" r="1.8"/>
-  <path class="flow hl" d="M673,208L673,218L595,218" marker-end="url(#fo-lmd-att-ah-hl)"/>
-  <circle class="dot hl" cx="673" cy="208" r="1.8"/>
-  <path class="flow hl" d="M571,218L493,218L493,208" marker-end="url(#fo-lmd-att-ah-hl)"/>
+  <path class="flow hl" d="M673,111L673,188" marker-end="url(#fo-lmd-att-ah-hl)"/>
+  <circle class="dot hl" cx="673" cy="111" r="1.8"/>
+  <path class="flow hl" d="M673,211L673,214.5Q673,218 669.5,218L595,218" marker-end="url(#fo-lmd-att-ah-hl)"/>
+  <circle class="dot hl" cx="673" cy="211" r="1.8"/>
+  <path class="flow hl" d="M571,218L496.5,218Q493,218 493,214.5L493,211" marker-end="url(#fo-lmd-att-ah-hl)"/>
   <circle class="dot hl" cx="571" cy="218" r="1.8"/>
-  <path class="flow hl" d="M481,198L448,198L448,158" marker-end="url(#fo-lmd-att-ah-hl)"/>
+  <path class="flow hl" d="M481,198L454,198Q448,198 448,192L448,161" marker-end="url(#fo-lmd-att-ah-hl)"/>
   <circle class="dot hl" cx="481" cy="198" r="1.8"/>
   <text class="th" x="395" y="278">ORDER</text>
   <text class="tc" x="451" y="278">A B C D E F</text>

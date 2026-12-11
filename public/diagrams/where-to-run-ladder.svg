@@ -3,12 +3,15 @@
   <defs><marker id="wtr-ah" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="6" markerHeight="6" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path class="ah ink" d="M0,1.6L10,5L0,8.4Z"/></marker></defs>
   <!-- Rungs -->
   <text class="sl" x="125" y="28" text-anchor="middle">START HERE</text>
+  <rect class="obj hl lip" x="20" y="43" width="210" height="30" rx="3"/>
   <rect class="obj hl" x="20" y="40" width="210" height="30" rx="3"/>
   <text class="sl ink" x="125" y="58" text-anchor="middle">PLATFORM</text>
   <text class="sl" x="380" y="28" text-anchor="middle">NEXT</text>
+  <rect class="obj lip" x="275" y="43" width="210" height="30" rx="3"/>
   <rect class="obj fill-2" x="275" y="40" width="210" height="30" rx="3"/>
   <text class="sl ink" x="380" y="58" text-anchor="middle">MANAGED CONTAINERS</text>
   <text class="sl" x="635" y="28" text-anchor="middle">WITH A PLATFORM TEAM</text>
+  <rect class="obj lip" x="530" y="43" width="210" height="30" rx="3"/>
   <rect class="obj fill-2" x="530" y="40" width="210" height="30" rx="3"/>
   <text class="sl ink" x="635" y="58" text-anchor="middle">KUBERNETES</text>
   <path class="flow" d="M230,55L275,55" marker-end="url(#wtr-ah)"/>

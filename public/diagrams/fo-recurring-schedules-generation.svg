@@ -6,26 +6,31 @@
   <text class="th" x="500" y="26">WHAT GOES WRONG</text>
   <path class="tbl" d="M20,34L740,34"/>
   <!-- Models -->
+  <rect class="obj hl lip" x="20" y="47" width="170" height="26" rx="3"/>
   <rect class="obj hl" x="20" y="44" width="170" height="26" rx="3"/>
   <text class="sl ink" x="105" y="60" text-anchor="middle">ROLLING WINDOW</text>
   <text class="tc hl" x="236" y="60">N days ahead, real work</text>
   <text class="tc" x="500" y="60">horizon hides capacity</text>
   <path class="tbl" d="M236,76L740,76"/>
+  <rect class="obj lip" x="20" y="85" width="170" height="26" rx="3"/>
   <rect class="obj fill-2" x="20" y="82" width="170" height="26" rx="3"/>
   <text class="sl ink" x="105" y="98" text-anchor="middle">DUE PLACEHOLDER</text>
   <text class="tc" x="236" y="98">due event, booked later</text>
   <text class="tc" x="500" y="98">unbooked work piles up</text>
   <path class="tbl" d="M236,114L740,114"/>
+  <rect class="obj lip" x="20" y="123" width="170" height="26" rx="3"/>
   <rect class="obj fill-2" x="20" y="120" width="170" height="26" rx="3"/>
   <text class="sl ink" x="105" y="136" text-anchor="middle">ON COMPLETION</text>
   <text class="tc" x="236" y="136">after the last visit</text>
   <text class="tc" x="500" y="136">one miss stalls the chain</text>
   <path class="tbl" d="M236,152L740,152"/>
+  <rect class="obj lip" x="20" y="161" width="170" height="26" rx="3"/>
   <rect class="obj fill-2" x="20" y="158" width="170" height="26" rx="3"/>
   <text class="sl ink" x="105" y="174" text-anchor="middle">PER ASSET</text>
   <text class="tc" x="236" y="174">each asset, own rule</text>
   <text class="tc" x="500" y="174">work orders multiply</text>
   <path class="tbl" d="M236,190L740,190"/>
+  <rect class="obj lip" x="20" y="199" width="170" height="26" rx="3"/>
   <rect class="obj fill-2" x="20" y="196" width="170" height="26" rx="3"/>
   <text class="sl ink" x="105" y="212" text-anchor="middle">ALLOWANCE</text>
   <text class="tc" x="236" y="212">on request, counted</text>

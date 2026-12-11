@@ -6,17 +6,22 @@
   <text class="th" x="440" y="26">SELLS AT</text>
   <text class="th" x="640" y="26">KEEPS</text>
   <path class="tbl" d="M20,34L740,34"/>
+  <rect class="obj lip" x="20" y="47" width="110" height="26" rx="3"/>
   <rect class="obj fill-2" x="20" y="44" width="110" height="26" rx="3"/>
   <text class="sl ink" x="75" y="60" text-anchor="middle">PROVIDER</text>
+  <rect class="obj lip" x="50" y="87" width="110" height="26" rx="3"/>
   <rect class="obj fill-2" x="50" y="84" width="110" height="26" rx="3"/>
   <text class="sl ink" x="105" y="100" text-anchor="middle">ISO</text>
   <path class="flow" d="M32,70V97H50"/>
+  <rect class="obj lip" x="80" y="127" width="110" height="26" rx="3"/>
   <rect class="obj fill-2" x="80" y="124" width="110" height="26" rx="3"/>
   <text class="sl ink" x="135" y="140" text-anchor="middle">SUB-ISO</text>
   <path class="flow" d="M62,110V137H80"/>
+  <rect class="obj lip" x="110" y="167" width="110" height="26" rx="3"/>
   <rect class="obj fill-2" x="110" y="164" width="110" height="26" rx="3"/>
   <text class="sl ink" x="165" y="180" text-anchor="middle">AGENT</text>
   <path class="flow" d="M92,150V177H110"/>
+  <rect class="obj lip" x="140" y="207" width="110" height="26" rx="3"/>
   <rect class="obj fill-2" x="140" y="204" width="110" height="26" rx="3"/>
   <text class="sl ink" x="195" y="220" text-anchor="middle">MERCHANT</text>
   <path class="flow" d="M122,190V217H140"/>

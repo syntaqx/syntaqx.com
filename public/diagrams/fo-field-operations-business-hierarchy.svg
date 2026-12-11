@@ -5,17 +5,22 @@
   <text class="th" x="430" y="26">WHAT LIVES HERE</text>
   <text class="th" x="610" y="26">WHO WORKS IT</text>
   <path class="tbl" d="M20,34L740,34"/>
+  <rect class="obj lip" x="20" y="47" width="160" height="26" rx="3"/>
   <rect class="obj fill-2" x="20" y="44" width="160" height="26" rx="3"/>
   <text class="sl ink" x="100" y="60" text-anchor="middle">COMPANY OR BRAND</text>
+  <rect class="obj lip" x="70" y="87" width="160" height="26" rx="3"/>
   <rect class="obj fill-2" x="70" y="84" width="160" height="26" rx="3"/>
   <text class="sl ink" x="150" y="100" text-anchor="middle">REGION</text>
   <path class="flow" d="M40,70V97H70"/>
+  <rect class="obj hl lip" x="120" y="127" width="160" height="26" rx="3"/>
   <rect class="obj hl" x="120" y="124" width="160" height="26" rx="3"/>
   <text class="sl ink" x="200" y="140" text-anchor="middle">BRANCH</text>
   <path class="flow hl" d="M90,110V137H120"/>
+  <rect class="obj lip" x="170" y="167" width="160" height="26" rx="3"/>
   <rect class="obj fill-2" x="170" y="164" width="160" height="26" rx="3"/>
   <text class="sl ink" x="250" y="180" text-anchor="middle">TERRITORY OR ROUTE</text>
   <path class="flow" d="M140,150V177H170"/>
+  <rect class="obj lip" x="220" y="207" width="160" height="26" rx="3"/>
   <rect class="obj fill-2" x="220" y="204" width="160" height="26" rx="3"/>
   <text class="sl ink" x="300" y="220" text-anchor="middle">TECHNICIAN, VAN</text>
   <path class="flow" d="M190,190V217H220"/>

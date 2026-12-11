@@ -5,22 +5,30 @@
   <rect class="slot" x="152.6" y="24" width="190" height="30" rx="3"/>
   <text class="sl" x="247.6" y="42" text-anchor="middle">REQUEST: WORK ORDER OR LEAD</text>
   <!-- States -->
+  <rect class="obj lip" x="40" y="27" width="92" height="30" rx="6"/>
   <rect class="obj fill-1" x="40" y="24" width="92" height="30" rx="6"/>
   <text class="tc" x="86" y="42" text-anchor="middle">held</text>
+  <rect class="obj lip" x="161.6" y="113" width="92" height="30" rx="6"/>
   <rect class="obj fill-2" x="161.6" y="110" width="92" height="30" rx="6"/>
   <text class="tc" x="207.6" y="128" text-anchor="middle">scheduled</text>
+  <rect class="obj lip" x="283.2" y="113" width="92" height="30" rx="6"/>
   <rect class="obj fill-2" x="283.2" y="110" width="92" height="30" rx="6"/>
   <text class="tc" x="329.2" y="128" text-anchor="middle">dispatched</text>
+  <rect class="obj lip" x="404.8" y="113" width="92" height="30" rx="6"/>
   <rect class="obj fill-2" x="404.8" y="110" width="92" height="30" rx="6"/>
   <text class="tc" x="450.8" y="128" text-anchor="middle">en_route</text>
+  <rect class="obj lip" x="526.4" y="113" width="92" height="30" rx="6"/>
   <rect class="obj fill-2" x="526.4" y="110" width="92" height="30" rx="6"/>
   <text class="tc" x="572.4" y="128" text-anchor="middle">on_site</text>
+  <rect class="obj hl lip" x="648" y="113" width="92" height="30" rx="6"/>
   <rect class="obj hl" x="648" y="110" width="92" height="30" rx="6"/>
   <rect class="obj hl in" x="651" y="113" width="86" height="24" rx="4"/>
   <text class="tc" x="694" y="128" text-anchor="middle">completed</text>
+  <rect class="obj lip" x="161.6" y="199" width="92" height="30" rx="6"/>
   <rect class="obj fill-1" x="161.6" y="196" width="92" height="30" rx="6"/>
   <rect class="obj" x="164.6" y="199" width="86" height="24" rx="4"/>
   <text class="tc" x="207.6" y="214" text-anchor="middle">cancelled</text>
+  <rect class="obj lip" x="526.4" y="199" width="92" height="30" rx="6"/>
   <rect class="obj fill-1" x="526.4" y="196" width="92" height="30" rx="6"/>
   <rect class="obj" x="529.4" y="199" width="86" height="24" rx="4"/>
   <text class="tc" x="572.4" y="214" text-anchor="middle">not_completed</text>
@@ -28,9 +36,9 @@
   <path class="flow" d="M226,54L226,110" marker-end="url(#fo-ba-ah)"/>
   <circle class="dot" cx="226" cy="54" r="1.8"/>
   <text class="sl ko" x="232" y="79.5">OFFICE BOOKS</text><text class="sl ko" x="232" y="90.5">A SLOT</text>
-  <path class="flow hl" d="M86,54L86,125L161.6,125" marker-end="url(#fo-ba-ah-hl)"/>
-  <circle class="dot hl" cx="86" cy="54" r="1.8"/>
-  <text class="sl hl ko" x="92" y="87">CUSTOMER</text><text class="sl hl ko" x="92" y="98">CONFIRMS</text>
+  <path class="flow hl" d="M86,57L86,119Q86,125 92,125L161.6,125" marker-end="url(#fo-ba-ah-hl)"/>
+  <circle class="dot hl" cx="86" cy="57" r="1.8"/>
+  <text class="sl hl ko" x="92" y="88.5">CUSTOMER</text><text class="sl hl ko" x="92" y="99.5">CONFIRMS</text>
   <!-- The visit's path -->
   <path class="flow hl" d="M253.6,125L283.2,125" marker-end="url(#fo-ba-ah-hl)"/>
   <circle class="dot hl" cx="253.6" cy="125" r="1.8"/>
@@ -41,14 +49,14 @@
   <path class="flow hl" d="M618.4,125L648,125" marker-end="url(#fo-ba-ah-hl)"/>
   <circle class="dot hl" cx="618.4" cy="125" r="1.8"/>
   <!-- Exits -->
-  <path class="flow alt" d="M40,39L24,39L24,211L161.6,211" marker-end="url(#fo-ba-ah)"/>
+  <path class="flow alt" d="M40,39L30,39Q24,39 24,45L24,205Q24,211 30,211L161.6,211" marker-end="url(#fo-ba-ah)"/>
   <circle class="dot" cx="40" cy="39" r="1.8"/>
-  <path class="flow alt" d="M207.6,140L207.6,196" marker-end="url(#fo-ba-ah)"/>
-  <circle class="dot" cx="207.6" cy="140" r="1.8"/>
-  <text class="sl ko" x="213.6" y="171">CALLED OFF</text>
-  <path class="flow alt" d="M572.4,140L572.4,196" marker-end="url(#fo-ba-ah)"/>
-  <circle class="dot" cx="572.4" cy="140" r="1.8"/>
-  <text class="sl ko" x="578.4" y="171">CAN'T BE DONE</text>
+  <path class="flow alt" d="M207.6,143L207.6,196" marker-end="url(#fo-ba-ah)"/>
+  <circle class="dot" cx="207.6" cy="143" r="1.8"/>
+  <text class="sl ko" x="213.6" y="172.5">CALLED OFF</text>
+  <path class="flow alt" d="M572.4,143L572.4,196" marker-end="url(#fo-ba-ah)"/>
+  <circle class="dot" cx="572.4" cy="143" r="1.8"/>
+  <text class="sl ko" x="578.4" y="172.5">CAN'T BE DONE</text>
   <text class="sl" x="207.6" y="244" text-anchor="middle">REASON, BY WHOM (AN EXPIRED HOLD TOO)</text>
   <text class="sl" x="572.4" y="244" text-anchor="middle">REASON: NOT HOME, NO ACCESS, WEATHER</text>
   <!-- Legend -->
@@ -58,6 +66,7 @@
   <path class="flow alt" d="M182.6,278L204.6,278" marker-end="url(#fo-ba-ah)"/>
   <circle class="dot" cx="182.6" cy="278" r="1.8"/>
   <text class="sl" x="212.6" y="281">ENDS IT</text>
+  <rect class="obj lip" x="282.4" y="276" width="22" height="10" rx="3"/>
   <rect class="obj fill-2" x="282.4" y="273" width="22" height="10" rx="3"/>
   <rect class="obj" x="285.4" y="276" width="16" height="4" rx="1.5"/>
   <text class="sl" x="312.4" y="281">TERMINAL STATE</text>

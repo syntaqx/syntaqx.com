@@ -3,22 +3,28 @@
   <defs><marker id="pm-sc-ah" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="6" markerHeight="6" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path class="ah ink" d="M0,1.6L10,5L0,8.4Z"/></marker><marker id="pm-sc-ah-hl" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="6" markerHeight="6" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path class="ah hl" d="M0,1.6L10,5L0,8.4Z"/></marker></defs>
   <!-- Pipeline -->
   <text class="sl" x="70" y="32" text-anchor="middle">PAYER</text>
+  <rect class="obj lip" x="20" y="47" width="100" height="36" rx="3"/>
   <rect class="obj fill-2" x="20" y="44" width="100" height="36" rx="3"/>
   <text class="sl ink" x="70" y="65" text-anchor="middle">WALLET</text>
   <text class="sl" x="194" y="32" text-anchor="middle">BLOCKCHAIN</text>
+  <rect class="obj lip" x="144" y="47" width="100" height="36" rx="3"/>
   <rect class="obj fill-2" x="144" y="44" width="100" height="36" rx="3"/>
   <text class="sl ink" x="194" y="65" text-anchor="middle">TRANSFER</text>
   <text class="sl" x="318" y="32" text-anchor="middle">PROVIDER</text>
+  <rect class="obj hl lip" x="268" y="47" width="100" height="36" rx="3"/>
   <rect class="obj hl" x="268" y="44" width="100" height="36" rx="3"/>
   <text class="sl ink" x="318" y="59.25" text-anchor="middle">DEPOSIT</text>
   <text class="sl ink" x="318" y="70.75" text-anchor="middle">ADDRESS</text>
   <text class="sl" x="442" y="32" text-anchor="middle">RAMP OR ISSUER</text>
+  <rect class="obj lip" x="392" y="47" width="100" height="36" rx="3"/>
   <rect class="obj fill-2" x="392" y="44" width="100" height="36" rx="3"/>
   <text class="sl ink" x="442" y="65" text-anchor="middle">OFF-RAMP</text>
   <text class="sl" x="566" y="32" text-anchor="middle">PROVIDER</text>
+  <rect class="obj lip" x="516" y="47" width="100" height="36" rx="3"/>
   <rect class="obj fill-2" x="516" y="44" width="100" height="36" rx="3"/>
   <text class="sl ink" x="566" y="65" text-anchor="middle">SETTLEMENT</text>
   <text class="sl" x="690" y="32" text-anchor="middle">MERCHANT</text>
+  <rect class="obj lip" x="640" y="47" width="100" height="36" rx="3"/>
   <rect class="obj fill-2" x="640" y="44" width="100" height="36" rx="3"/>
   <text class="sl ink" x="690" y="59.25" text-anchor="middle">BANK</text>
   <text class="sl ink" x="690" y="70.75" text-anchor="middle">ACCOUNT</text>

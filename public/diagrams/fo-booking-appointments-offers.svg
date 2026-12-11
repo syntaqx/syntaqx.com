@@ -5,51 +5,70 @@
   <text class="lt" x="20" y="33">A. OPEN CALENDAR</text>
   <text class="tc" x="34" y="64">Pick a time</text>
   <text class="sl" x="34" y="78">ANY TECHNICIAN, ANY OPEN TIME</text>
+  <rect class="obj lip" x="34" y="301" width="317" height="28" rx="3"/>
   <rect class="obj fill-1" x="34" y="298" width="317" height="28" rx="3"/>
   <text class="sl ink" x="192.5" y="315" text-anchor="middle">CONTINUE</text>
   <text class="tc" x="62" y="102" text-anchor="middle">Mon 2</text>
+  <rect class="obj lip" x="34" y="113" width="56" height="26" rx="3"/>
   <rect class="obj fill-2" x="34" y="110" width="56" height="26" rx="3"/>
   <text class="tc" x="62" y="126" text-anchor="middle">8-10</text>
+  <rect class="obj lip" x="34" y="145" width="56" height="26" rx="3"/>
   <rect class="obj fill-2" x="34" y="142" width="56" height="26" rx="3"/>
   <text class="tc" x="62" y="158" text-anchor="middle">10-12</text>
+  <rect class="obj lip" x="34" y="177" width="56" height="26" rx="3"/>
   <rect class="obj fill-2" x="34" y="174" width="56" height="26" rx="3"/>
   <text class="tc" x="62" y="190" text-anchor="middle">12-2</text>
+  <rect class="obj lip" x="34" y="209" width="56" height="26" rx="3"/>
   <rect class="obj fill-2" x="34" y="206" width="56" height="26" rx="3"/>
   <text class="tc" x="62" y="222" text-anchor="middle">2-4</text>
   <text class="tc" x="127.25" y="102" text-anchor="middle">Tue 3</text>
+  <rect class="obj lip" x="99.25" y="113" width="56" height="26" rx="3"/>
   <rect class="obj fill-2" x="99.25" y="110" width="56" height="26" rx="3"/>
   <text class="tc" x="127.25" y="126" text-anchor="middle">8-10</text>
   <rect class="slot" x="99.25" y="142" width="56" height="26" rx="3"/>
   <text class="sl" x="127.25" y="158" text-anchor="middle">FULL</text>
+  <rect class="obj lip" x="99.25" y="177" width="56" height="26" rx="3"/>
   <rect class="obj fill-2" x="99.25" y="174" width="56" height="26" rx="3"/>
   <text class="tc" x="127.25" y="190" text-anchor="middle">12-2</text>
+  <rect class="obj lip" x="99.25" y="209" width="56" height="26" rx="3"/>
   <rect class="obj fill-2" x="99.25" y="206" width="56" height="26" rx="3"/>
   <text class="tc" x="127.25" y="222" text-anchor="middle">2-4</text>
   <text class="tc" x="192.5" y="102" text-anchor="middle">Wed 4</text>
+  <rect class="obj lip" x="164.5" y="113" width="56" height="26" rx="3"/>
   <rect class="obj fill-2" x="164.5" y="110" width="56" height="26" rx="3"/>
   <text class="tc" x="192.5" y="126" text-anchor="middle">8-10</text>
+  <rect class="obj lip" x="164.5" y="145" width="56" height="26" rx="3"/>
   <rect class="obj fill-2" x="164.5" y="142" width="56" height="26" rx="3"/>
   <text class="tc" x="192.5" y="158" text-anchor="middle">10-12</text>
+  <rect class="obj lip" x="164.5" y="177" width="56" height="26" rx="3"/>
   <rect class="obj fill-2" x="164.5" y="174" width="56" height="26" rx="3"/>
   <text class="tc" x="192.5" y="190" text-anchor="middle">12-2</text>
+  <rect class="obj lip" x="164.5" y="209" width="56" height="26" rx="3"/>
   <rect class="obj fill-2" x="164.5" y="206" width="56" height="26" rx="3"/>
   <text class="tc" x="192.5" y="222" text-anchor="middle">2-4</text>
   <text class="tc" x="257.75" y="102" text-anchor="middle">Thu 5</text>
+  <rect class="obj lip" x="229.75" y="113" width="56" height="26" rx="3"/>
   <rect class="obj fill-2" x="229.75" y="110" width="56" height="26" rx="3"/>
   <text class="tc" x="257.75" y="126" text-anchor="middle">8-10</text>
+  <rect class="obj lip" x="229.75" y="145" width="56" height="26" rx="3"/>
   <rect class="obj fill-2" x="229.75" y="142" width="56" height="26" rx="3"/>
   <text class="tc" x="257.75" y="158" text-anchor="middle">10-12</text>
+  <rect class="obj lip" x="229.75" y="177" width="56" height="26" rx="3"/>
   <rect class="obj fill-2" x="229.75" y="174" width="56" height="26" rx="3"/>
   <text class="tc" x="257.75" y="190" text-anchor="middle">12-2</text>
   <rect class="slot" x="229.75" y="206" width="56" height="26" rx="3"/>
   <text class="sl" x="257.75" y="222" text-anchor="middle">FULL</text>
   <text class="tc" x="323" y="102" text-anchor="middle">Fri 6</text>
+  <rect class="obj lip" x="295" y="113" width="56" height="26" rx="3"/>
   <rect class="obj fill-2" x="295" y="110" width="56" height="26" rx="3"/>
   <text class="tc" x="323" y="126" text-anchor="middle">8-10</text>
+  <rect class="obj lip" x="295" y="145" width="56" height="26" rx="3"/>
   <rect class="obj fill-2" x="295" y="142" width="56" height="26" rx="3"/>
   <text class="tc" x="323" y="158" text-anchor="middle">10-12</text>
+  <rect class="obj lip" x="295" y="177" width="56" height="26" rx="3"/>
   <rect class="obj fill-2" x="295" y="174" width="56" height="26" rx="3"/>
   <text class="tc" x="323" y="190" text-anchor="middle">12-2</text>
+  <rect class="obj lip" x="295" y="209" width="56" height="26" rx="3"/>
   <rect class="obj fill-2" x="295" y="206" width="56" height="26" rx="3"/>
   <text class="tc" x="323" y="222" text-anchor="middle">2-4</text>
   <text class="sl" x="34" y="254">18 OPEN WINDOWS, ALL EQUAL</text>
@@ -58,21 +77,25 @@
   <text class="lt hl" x="395" y="33">B. ROUTE-AWARE</text>
   <text class="tc" x="409" y="64">Recommended times</text>
   <text class="sl" x="409" y="78">WHERE A TECHNICIAN IS ALREADY NEARBY</text>
+  <rect class="obj lip" x="409" y="301" width="317" height="28" rx="3"/>
   <rect class="obj fill-1" x="409" y="298" width="317" height="28" rx="3"/>
   <text class="sl ink" x="567.5" y="315" text-anchor="middle">CONTINUE</text>
   <rect class="obj hl" x="409" y="92" width="317" height="48"/>
   <text class="tc" x="421" y="111">Tue Nov 3, 10-12</text>
   <text class="sl" x="421" y="128">ON YOUR STREET THAT MORNING</text>
+  <rect class="obj hl lip" x="604" y="103" width="112" height="16" rx="6"/>
   <rect class="obj hl" x="604" y="100" width="112" height="16" rx="6"/>
   <text class="tc" x="660" y="111" text-anchor="middle">technician nearby</text>
   <rect class="obj fill-2" x="409" y="148" width="317" height="48"/>
   <text class="tc" x="421" y="167">Wed Nov 4, 8-10</text>
   <text class="sl" x="421" y="184">TWO STREETS OVER THAT MORNING</text>
+  <rect class="obj lip" x="604" y="159" width="112" height="16" rx="6"/>
   <rect class="obj fill-1" x="604" y="156" width="112" height="16" rx="6"/>
   <text class="tc" x="660" y="167" text-anchor="middle">technician nearby</text>
   <rect class="obj fill-2" x="409" y="204" width="317" height="48"/>
   <text class="tc" x="421" y="223">Thu Nov 5, 8-12</text>
   <text class="sl" x="421" y="240">A WIDER WINDOW, SO THE ROUTE CAN FIT YOU</text>
+  <rect class="obj lip" x="656" y="215" width="60" height="16" rx="6"/>
   <rect class="obj fill-1" x="656" y="212" width="60" height="16" rx="6"/>
   <text class="tc" x="686" y="223" text-anchor="middle">$15 off</text>
   <text class="tc hl" x="409" y="274">See more times</text>

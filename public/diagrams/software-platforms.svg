@@ -7,38 +7,46 @@
   <text class="lt" x="20" y="183.5">ORGANIZATION</text>
   <text class="lt" x="20" y="243.5">MERCHANT</text>
   <!-- Provider -->
+  <rect class="obj lip" x="261" y="37" width="280" height="38" rx="3"/>
   <rect class="obj fill-1" x="261" y="34" width="280" height="38" rx="3"/>
   <text class="sl ink" x="401" y="50.5" text-anchor="middle">PAYMENT PROVIDER</text>
   <text class="vs" x="401" y="62.5" text-anchor="middle">UNDERWRITES, SETTLES, HOLDS THE RISK</text>
   <!-- Tenant tree -->
+  <rect class="obj lip" x="345" y="109" width="112" height="28" rx="3"/>
   <rect class="obj fill-2" x="345" y="106" width="112" height="28" rx="3"/>
   <text class="sl ink" x="401" y="123" text-anchor="middle">PLATFORM</text>
+  <rect class="obj lip" x="215" y="169" width="112" height="28" rx="3"/>
   <rect class="obj fill-2" x="215" y="166" width="112" height="28" rx="3"/>
   <text class="sl ink" x="271" y="183" text-anchor="middle">ORGANIZATION</text>
   <path class="flow" d="M401,134V150"/>
   <path class="flow" d="M401,150H271V166"/>
+  <rect class="obj lip" x="150" y="229" width="112" height="28" rx="3"/>
   <rect class="obj fill-2" x="150" y="226" width="112" height="28" rx="3"/>
   <text class="sl ink" x="206" y="243" text-anchor="middle">MERCHANT</text>
   <path class="flow" d="M271,194V210"/>
   <path class="flow" d="M271,210H206V226"/>
+  <rect class="obj lip" x="280" y="229" width="112" height="28" rx="3"/>
   <rect class="obj fill-2" x="280" y="226" width="112" height="28" rx="3"/>
   <text class="sl ink" x="336" y="243" text-anchor="middle">MERCHANT</text>
   <path class="flow" d="M271,210H336V226"/>
+  <rect class="obj lip" x="475" y="169" width="112" height="28" rx="3"/>
   <rect class="obj fill-2" x="475" y="166" width="112" height="28" rx="3"/>
   <text class="sl ink" x="531" y="183" text-anchor="middle">ORGANIZATION</text>
   <path class="flow" d="M401,150H531V166"/>
+  <rect class="obj lip" x="410" y="229" width="112" height="28" rx="3"/>
   <rect class="obj fill-2" x="410" y="226" width="112" height="28" rx="3"/>
   <text class="sl ink" x="466" y="243" text-anchor="middle">MERCHANT</text>
   <path class="flow" d="M531,194V210"/>
   <path class="flow" d="M531,210H466V226"/>
+  <rect class="obj lip" x="540" y="229" width="112" height="28" rx="3"/>
   <rect class="obj fill-2" x="540" y="226" width="112" height="28" rx="3"/>
   <text class="sl ink" x="596" y="243" text-anchor="middle">MERCHANT</text>
   <path class="flow" d="M531,210H596V226"/>
-  <path class="flow" d="M401,72L401,106" marker-end="url(#sp-ah)"/>
-  <circle class="dot" cx="401" cy="72" r="1.8"/>
-  <text class="sl ko" x="407" y="92">FEES OR REVENUE SHARE</text>
+  <path class="flow" d="M401,75L401,106" marker-end="url(#sp-ah)"/>
+  <circle class="dot" cx="401" cy="75" r="1.8"/>
+  <text class="sl ko" x="407" y="93.5">FEES OR REVENUE SHARE</text>
   <!-- Money skips the middle -->
-  <path class="flow hl" d="M261,53L130,53L130,240L150,240" marker-end="url(#sp-ah-hl)"/>
+  <path class="flow hl" d="M261,53L136,53Q130,53 130,59L130,234Q130,240 136,240L150,240" marker-end="url(#sp-ah-hl)"/>
   <circle class="dot hl" cx="261" cy="53" r="1.8"/>
   <!-- Config down, reporting up -->
   <path class="flow" d="M692,106L692,254" marker-end="url(#sp-ah)"/>

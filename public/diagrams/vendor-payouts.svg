@@ -29,17 +29,23 @@
   <text class="tc" x="484" y="192.5">immediately</text>
   <text class="tc" x="596" y="192.5">no return path</text>
   <text class="th" x="214" y="41.7">METHOD</text>
+  <rect class="obj hl lip" x="214" y="61" width="130" height="22" rx="3"/>
   <rect class="obj hl" x="214" y="58" width="130" height="22" rx="3"/>
   <text class="sl ink" x="279" y="72" text-anchor="middle">ACH CREDIT</text>
+  <rect class="obj lip" x="214" y="91" width="130" height="22" rx="3"/>
   <rect class="obj fill-2" x="214" y="88" width="130" height="22" rx="3"/>
   <text class="sl ink" x="279" y="102" text-anchor="middle">VIRTUAL CARD</text>
+  <rect class="obj lip" x="214" y="121" width="130" height="22" rx="3"/>
   <rect class="obj fill-2" x="214" y="118" width="130" height="22" rx="3"/>
   <text class="sl ink" x="279" y="132" text-anchor="middle">CHECK</text>
+  <rect class="obj lip" x="214" y="151" width="130" height="22" rx="3"/>
   <rect class="obj fill-2" x="214" y="148" width="130" height="22" rx="3"/>
   <text class="sl ink" x="279" y="162" text-anchor="middle">WIRE</text>
+  <rect class="obj lip" x="214" y="181" width="130" height="22" rx="3"/>
   <rect class="obj fill-2" x="214" y="178" width="130" height="22" rx="3"/>
   <text class="sl ink" x="279" y="192" text-anchor="middle">INSTANT PAYMENT</text>
   <!-- One payable -->
+  <rect class="obj lip" x="20" y="117" width="110" height="30" rx="3"/>
   <rect class="obj fill-2" x="20" y="114" width="110" height="30" rx="3"/>
   <text class="sl ink" x="75" y="132" text-anchor="middle">PAYABLE</text>
   <text class="sl" x="20" y="160">APPROVED, FUNDED</text>

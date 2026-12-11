@@ -7,64 +7,75 @@
   <text class="th" x="480" y="24">IF IT FAILS</text>
   <path class="tbl" d="M20,32L740,32"/>
   <!-- Request -->
+  <rect class="obj lip" x="230" y="47" width="200" height="26" rx="3"/>
   <rect class="obj fill-1" x="230" y="44" width="200" height="26" rx="3"/>
   <text class="sl ink" x="330" y="60" text-anchor="middle">CALL, TEXT, EMAIL, AI CALL</text>
   <!-- Checks and exits -->
+  <rect class="obj lip" x="230" y="91" width="200" height="26" rx="3"/>
   <rect class="obj fill-2" x="230" y="88" width="200" height="26" rx="3"/>
   <text class="sl ink" x="330" y="104" text-anchor="middle">CONSENT ON FILE?</text>
-  <path class="flow hl" d="M330,70L330,88" marker-end="url(#fo-cpg-ah-hl)"/>
-  <circle class="dot hl" cx="330" cy="70" r="1.8"/>
+  <path class="flow hl" d="M330,73L330,88" marker-end="url(#fo-cpg-ah-hl)"/>
+  <circle class="dot hl" cx="330" cy="73" r="1.8"/>
   <text class="sl" x="20" y="104">CHANNEL AND PURPOSE</text>
+  <rect class="obj lip" x="480" y="91" width="190" height="26" rx="3"/>
   <rect class="obj fill-1" x="480" y="88" width="190" height="26" rx="3"/>
   <rect class="obj" x="483" y="91" width="184" height="20" rx="1.5"/>
   <text class="sl ink" x="575" y="104" text-anchor="middle">BLOCK: NO CONSENT</text>
   <path class="flow alt" d="M430,101L480,101" marker-end="url(#fo-cpg-ah)"/>
   <circle class="dot" cx="430" cy="101" r="1.8"/>
+  <rect class="obj lip" x="230" y="135" width="200" height="26" rx="3"/>
   <rect class="obj fill-2" x="230" y="132" width="200" height="26" rx="3"/>
   <text class="sl ink" x="330" y="148" text-anchor="middle">NOT REVOKED OR LISTED?</text>
-  <path class="flow hl" d="M330,114L330,132" marker-end="url(#fo-cpg-ah-hl)"/>
-  <circle class="dot hl" cx="330" cy="114" r="1.8"/>
+  <path class="flow hl" d="M330,117L330,132" marker-end="url(#fo-cpg-ah-hl)"/>
+  <circle class="dot hl" cx="330" cy="117" r="1.8"/>
   <text class="sl" x="20" y="148">INTERNAL AND NATIONAL DNC</text>
+  <rect class="obj lip" x="480" y="135" width="190" height="26" rx="3"/>
   <rect class="obj fill-1" x="480" y="132" width="190" height="26" rx="3"/>
   <rect class="obj" x="483" y="135" width="184" height="20" rx="1.5"/>
   <text class="sl ink" x="575" y="148" text-anchor="middle">BLOCK: OPTED OUT</text>
   <path class="flow alt" d="M430,145L480,145" marker-end="url(#fo-cpg-ah)"/>
   <circle class="dot" cx="430" cy="145" r="1.8"/>
+  <rect class="obj lip" x="230" y="179" width="200" height="26" rx="3"/>
   <rect class="obj fill-2" x="230" y="176" width="200" height="26" rx="3"/>
   <text class="sl ink" x="330" y="192" text-anchor="middle">INSIDE CALLING WINDOW?</text>
-  <path class="flow hl" d="M330,158L330,176" marker-end="url(#fo-cpg-ah-hl)"/>
-  <circle class="dot hl" cx="330" cy="158" r="1.8"/>
+  <path class="flow hl" d="M330,161L330,176" marker-end="url(#fo-cpg-ah-hl)"/>
+  <circle class="dot hl" cx="330" cy="161" r="1.8"/>
   <text class="sl" x="20" y="192">RECIPIENT'S LOCAL TIME</text>
   <rect class="slot" x="480" y="176" width="190" height="26" rx="3"/>
   <text class="sl" x="575" y="192" text-anchor="middle">DEFER TO WINDOW OPEN</text>
   <path class="flow alt" d="M430,189L480,189" marker-end="url(#fo-cpg-ah)"/>
   <circle class="dot" cx="430" cy="189" r="1.8"/>
+  <rect class="obj lip" x="230" y="223" width="200" height="26" rx="3"/>
   <rect class="obj fill-2" x="230" y="220" width="200" height="26" rx="3"/>
   <text class="sl ink" x="330" y="236" text-anchor="middle">UNDER FREQUENCY CAP?</text>
-  <path class="flow hl" d="M330,202L330,220" marker-end="url(#fo-cpg-ah-hl)"/>
-  <circle class="dot hl" cx="330" cy="202" r="1.8"/>
+  <path class="flow hl" d="M330,205L330,220" marker-end="url(#fo-cpg-ah-hl)"/>
+  <circle class="dot hl" cx="330" cy="205" r="1.8"/>
   <text class="sl" x="20" y="236">PER 24 HOURS, PER WEEK</text>
   <rect class="slot" x="480" y="220" width="190" height="26" rx="3"/>
   <text class="sl" x="575" y="236" text-anchor="middle">DEFER TO NEXT SLOT</text>
   <path class="flow alt" d="M430,233L480,233" marker-end="url(#fo-cpg-ah)"/>
   <circle class="dot" cx="430" cy="233" r="1.8"/>
+  <rect class="obj lip" x="230" y="267" width="200" height="26" rx="3"/>
   <rect class="obj fill-2" x="230" y="264" width="200" height="26" rx="3"/>
   <text class="sl ink" x="330" y="280" text-anchor="middle">DISCLOSURE IN PLACE?</text>
-  <path class="flow hl" d="M330,246L330,264" marker-end="url(#fo-cpg-ah-hl)"/>
-  <circle class="dot hl" cx="330" cy="246" r="1.8"/>
+  <path class="flow hl" d="M330,249L330,264" marker-end="url(#fo-cpg-ah-hl)"/>
+  <circle class="dot hl" cx="330" cy="249" r="1.8"/>
   <text class="sl" x="20" y="280">AI VOICE, RECORDING</text>
+  <rect class="obj lip" x="480" y="267" width="190" height="26" rx="3"/>
   <rect class="obj fill-1" x="480" y="264" width="190" height="26" rx="3"/>
   <rect class="obj" x="483" y="267" width="184" height="20" rx="1.5"/>
   <text class="sl ink" x="575" y="280" text-anchor="middle">HOLD: FIX THE TEMPLATE</text>
   <path class="flow alt" d="M430,277L480,277" marker-end="url(#fo-cpg-ah)"/>
   <circle class="dot" cx="430" cy="277" r="1.8"/>
   <!-- Send and the audit log -->
+  <rect class="obj hl lip" x="230" y="317" width="200" height="28" rx="3"/>
   <rect class="obj hl" x="230" y="314" width="200" height="28" rx="3"/>
   <text class="sl ink" x="330" y="331" text-anchor="middle">SEND</text>
-  <path class="flow hl" d="M330,290L330,314" marker-end="url(#fo-cpg-ah-hl)"/>
-  <circle class="dot hl" cx="330" cy="290" r="1.8"/>
+  <path class="flow hl" d="M330,293L330,314" marker-end="url(#fo-cpg-ah-hl)"/>
+  <circle class="dot hl" cx="330" cy="293" r="1.8"/>
+  <rect class="obj lip" x="480" y="317" width="190" height="28" rx="3"/>
   <rect class="obj fill-1" x="480" y="314" width="190" height="28" rx="3"/>
-  <path class="obj" d="M489,314L489,342"/>
+  <path class="obj soft" d="M489,314L489,342"/>
   <text class="sl ink" x="579.5" y="331" text-anchor="middle">AUDIT LOG</text>
   <path class="flow" d="M430,328L480,328" marker-end="url(#fo-cpg-ah)"/>
   <circle class="dot" cx="430" cy="328" r="1.8"/>
@@ -78,7 +89,7 @@
   <circle class="dot" cx="670" cy="233" r="1.8"/>
   <path class="flow alt" d="M670,277L710,277"/>
   <circle class="dot" cx="670" cy="277" r="1.8"/>
-  <path class="flow alt" d="M710,101L710,328L670,328" marker-end="url(#fo-cpg-ah)"/>
+  <path class="flow alt" d="M710,101L710,322Q710,328 704,328L670,328" marker-end="url(#fo-cpg-ah)"/>
   <circle class="dot" cx="710" cy="101" r="1.8"/>
   <!-- Footer -->
   <text class="sl" x="575" y="364" text-anchor="middle">EVERY DECISION, BLOCKS INCLUDED,</text>
@@ -89,6 +100,7 @@
   <path class="flow alt" d="M116.4,361L138.4,361" marker-end="url(#fo-cpg-ah)"/>
   <circle class="dot" cx="116.4" cy="361" r="1.8"/>
   <text class="sl" x="146.4" y="364">FAILS</text>
+  <rect class="obj lip" x="205.4" y="359" width="22" height="10" rx="3"/>
   <rect class="obj fill-2" x="205.4" y="356" width="22" height="10" rx="3"/>
   <rect class="obj" x="208.4" y="359" width="16" height="4" rx="1.5"/>
   <text class="sl" x="235.4" y="364">STOPS IT</text>

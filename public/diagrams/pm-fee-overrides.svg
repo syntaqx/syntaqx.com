@@ -6,17 +6,22 @@
   <text class="th" x="480" y="26">ACH FEE</text>
   <text class="th" x="620" y="26">CHARGEBACK FEE</text>
   <path class="tbl" d="M20,34L740,34"/>
+  <rect class="obj lip" x="20" y="47" width="150" height="26" rx="3"/>
   <rect class="obj fill-2" x="20" y="44" width="150" height="26" rx="3"/>
   <text class="sl ink" x="95" y="60" text-anchor="middle">PLATFORM</text>
+  <rect class="obj lip" x="60" y="87" width="150" height="26" rx="3"/>
   <rect class="obj fill-2" x="60" y="84" width="150" height="26" rx="3"/>
   <text class="sl ink" x="135" y="100" text-anchor="middle">ORGANIZATION</text>
   <path class="flow" d="M36,70V97H60"/>
+  <rect class="obj lip" x="100" y="127" width="150" height="26" rx="3"/>
   <rect class="obj fill-2" x="100" y="124" width="150" height="26" rx="3"/>
   <text class="sl ink" x="175" y="140" text-anchor="middle">SUB-ORGANIZATION</text>
   <path class="flow" d="M76,110V137H100"/>
+  <rect class="obj hl lip" x="140" y="167" width="150" height="26" rx="3"/>
   <rect class="obj hl" x="140" y="164" width="150" height="26" rx="3"/>
   <text class="sl ink" x="215" y="180" text-anchor="middle">MERCHANT A</text>
   <path class="flow hl" d="M116,150V177H140"/>
+  <rect class="obj lip" x="140" y="207" width="150" height="26" rx="3"/>
   <rect class="obj fill-2" x="140" y="204" width="150" height="26" rx="3"/>
   <text class="sl ink" x="215" y="220" text-anchor="middle">MERCHANT B</text>
   <path class="flow" d="M116,150V217H140"/>

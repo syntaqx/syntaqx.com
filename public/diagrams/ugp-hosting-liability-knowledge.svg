@@ -5,6 +5,7 @@
   <text class="th" x="214" y="30">REGIME: WHAT COUNTS AS KNOWLEDGE</text>
   <text class="th" x="490" y="30">WHAT KNOWLEDGE OBLIGES</text>
   <!-- The knowledge event -->
+  <rect class="obj hl lip" x="20" y="142" width="150" height="100" rx="3"/>
   <rect class="obj hl" x="20" y="139" width="150" height="100" rx="3"/>
   <text class="sl ink" x="95" y="164.5" text-anchor="middle">KNOWLEDGE</text>
   <text class="vs" x="95" y="176.5" text-anchor="middle">TIMESTAMPED AT THE</text>
@@ -16,36 +17,46 @@
   <rect class="slot" x="214" y="44" width="236" height="40" rx="3"/>
   <text class="sl" x="332" y="61.5" text-anchor="middle">PUBLISHER IMMUNITY, US</text>
   <text class="vs" x="332" y="73.5" text-anchor="middle">NOTICE CHANGES NOTHING</text>
+  <rect class="obj lip" x="214" y="97" width="236" height="40" rx="3"/>
   <rect class="obj fill-2" x="214" y="94" width="236" height="40" rx="3"/>
   <text class="sl ink" x="332" y="111.5" text-anchor="middle">COPYRIGHT SAFE HARBOR, US</text>
   <text class="vs" x="332" y="123.5" text-anchor="middle">VALID NOTICE OR RED-FLAG AWARENESS</text>
+  <rect class="obj lip" x="214" y="147" width="236" height="40" rx="3"/>
   <rect class="obj fill-2" x="214" y="144" width="236" height="40" rx="3"/>
   <text class="sl ink" x="332" y="161.5" text-anchor="middle">HOSTING EXEMPTION, EU</text>
   <text class="vs" x="332" y="173.5" text-anchor="middle">A NOTICE A DILIGENT HOST CAN JUDGE</text>
+  <rect class="obj lip" x="214" y="197" width="236" height="40" rx="3"/>
   <rect class="obj fill-2" x="214" y="194" width="236" height="40" rx="3"/>
   <text class="sl ink" x="332" y="211.5" text-anchor="middle">CHILD-SAFETY REPORTING, US</text>
   <text class="vs" x="332" y="223.5" text-anchor="middle">ACTUAL KNOWLEDGE, APPARENT VIOLATION</text>
+  <rect class="obj lip" x="214" y="247" width="236" height="40" rx="3"/>
   <rect class="obj fill-2" x="214" y="244" width="236" height="40" rx="3"/>
   <text class="sl ink" x="332" y="261.5" text-anchor="middle">INTIMATE IMAGE REMOVAL, US</text>
   <text class="vs" x="332" y="273.5" text-anchor="middle">A VALID REMOVAL REQUEST</text>
+  <rect class="obj lip" x="214" y="297" width="236" height="40" rx="3"/>
   <rect class="obj fill-2" x="214" y="294" width="236" height="40" rx="3"/>
   <text class="sl ink" x="332" y="311.5" text-anchor="middle">TERRORIST CONTENT, EU</text>
   <text class="vs" x="332" y="323.5" text-anchor="middle">A REMOVAL ORDER FROM AN AUTHORITY</text>
   <rect class="slot" x="490" y="44" width="250" height="40" rx="3"/>
   <text class="sl" x="615" y="61.5" text-anchor="middle">NOTHING UNDER IT</text>
   <text class="vs" x="615" y="73.5" text-anchor="middle">DUTIES COME FROM ITS EXCEPTIONS</text>
+  <rect class="obj lip" x="490" y="97" width="250" height="40" rx="3"/>
   <rect class="obj fill-2" x="490" y="94" width="250" height="40" rx="3"/>
   <text class="sl ink" x="615" y="111.5" text-anchor="middle">REMOVE OR DISABLE</text>
   <text class="vs" x="615" y="123.5" text-anchor="middle">EXPEDITIOUSLY, NO FIXED HOURS</text>
+  <rect class="obj lip" x="490" y="147" width="250" height="40" rx="3"/>
   <rect class="obj fill-2" x="490" y="144" width="250" height="40" rx="3"/>
   <text class="sl ink" x="615" y="161.5" text-anchor="middle">REMOVE OR DISABLE</text>
   <text class="vs" x="615" y="173.5" text-anchor="middle">EXPEDITIOUSLY</text>
+  <rect class="obj lip" x="490" y="197" width="250" height="40" rx="3"/>
   <rect class="obj fill-2" x="490" y="194" width="250" height="40" rx="3"/>
   <text class="sl ink" x="615" y="211.5" text-anchor="middle">REPORT, THEN PRESERVE</text>
   <text class="vs" x="615" y="223.5" text-anchor="middle">AS SOON AS REASONABLY POSSIBLE</text>
+  <rect class="obj lip" x="490" y="247" width="250" height="40" rx="3"/>
   <rect class="obj fill-2" x="490" y="244" width="250" height="40" rx="3"/>
   <text class="sl ink" x="615" y="261.5" text-anchor="middle">REMOVE, SWEEP IDENTICAL COPIES</text>
   <text class="vs" x="615" y="273.5" text-anchor="middle">WITHIN 48 HOURS</text>
+  <rect class="obj lip" x="490" y="297" width="250" height="40" rx="3"/>
   <rect class="obj fill-2" x="490" y="294" width="250" height="40" rx="3"/>
   <text class="sl ink" x="615" y="311.5" text-anchor="middle">REMOVE IN ALL MEMBER STATES</text>
   <text class="vs" x="615" y="323.5" text-anchor="middle">WITHIN ONE HOUR</text>

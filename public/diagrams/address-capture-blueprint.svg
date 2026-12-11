@@ -160,12 +160,12 @@
   <circle class="dot" cx="170" cy="307" r="1.8"/>
   <path class="flow" d="M360,338L400,338" marker-end="url(#acb-ah)"/>
   <circle class="dot" cx="360" cy="338" r="1.8"/>
-  <path class="flow alt" d="M360,428L388,428L388,621L576,621L576,543L590,543" marker-end="url(#acb-ah)"/>
+  <path class="flow alt" d="M360,428L382,428Q388,428 388,434L388,615Q388,621 394,621L570,621Q576,621 576,615L576,549Q576,543 582,543L590,543" marker-end="url(#acb-ah)"/>
   <circle class="dot" cx="360" cy="428" r="1.8"/>
   <text class="sl ko" x="482" y="633" text-anchor="middle">NO MATCH</text>
   <path class="flow alt" d="M590,513L550,513" marker-end="url(#acb-ah)"/>
   <circle class="dot" cx="590" cy="513" r="1.8"/>
-  <path class="flow" d="M475,263L475,245L95,245L95,263" marker-end="url(#acb-ah)"/>
+  <path class="flow" d="M475,263L475,251Q475,245 469,245L101,245Q95,245 95,251L95,263" marker-end="url(#acb-ah)"/>
   <circle class="dot" cx="475" cy="263" r="1.8"/>
   <text class="sl ko" x="285" y="240" text-anchor="middle">SAVE TO THE ADDRESS BOOK</text>
 </svg>

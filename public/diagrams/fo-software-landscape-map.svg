@@ -5,26 +5,35 @@
   <rect class="phantom" x="20" y="34" width="720" height="52"/>
   <text class="lt hl" x="20" y="27">SYSTEMS OF RECORD</text>
   <text class="vs" x="740" y="27" text-anchor="end">OWN THE CUSTOMER, AGREEMENT, SCHEDULE AND LEDGER</text>
+  <rect class="obj lip" x="32" y="49" width="129.6" height="28" rx="3"/>
   <rect class="obj fill-2" x="32" y="46" width="129.6" height="28" rx="3"/>
   <text class="sl ink" x="96.8" y="63" text-anchor="middle">SMB HORIZONTAL</text>
+  <rect class="obj lip" x="173.6" y="49" width="129.6" height="28" rx="3"/>
   <rect class="obj fill-2" x="173.6" y="46" width="129.6" height="28" rx="3"/>
   <text class="sl ink" x="238.4" y="63" text-anchor="middle">TRADE SUITES</text>
+  <rect class="obj lip" x="315.2" y="49" width="129.6" height="28" rx="3"/>
   <rect class="obj fill-2" x="315.2" y="46" width="129.6" height="28" rx="3"/>
   <text class="sl ink" x="380" y="63" text-anchor="middle">PROPERTY CARE</text>
+  <rect class="obj lip" x="456.8" y="49" width="129.6" height="28" rx="3"/>
   <rect class="obj fill-2" x="456.8" y="46" width="129.6" height="28" rx="3"/>
   <text class="sl ink" x="521.6" y="63" text-anchor="middle">ENTERPRISE</text>
+  <rect class="obj lip" x="598.4" y="49" width="129.6" height="28" rx="3"/>
   <rect class="obj fill-2" x="598.4" y="46" width="129.6" height="28" rx="3"/>
   <text class="sl ink" x="663.2" y="63" text-anchor="middle">AI-NATIVE</text>
   <!-- specialists -->
   <rect class="phantom" x="20" y="138" width="720" height="52"/>
   <text class="lt" x="20" y="131">SPECIALISTS</text>
   <text class="vs" x="740" y="131" text-anchor="end">ONE JOB DONE DEEPER</text>
+  <rect class="obj lip" x="32" y="153" width="165" height="28" rx="3"/>
   <rect class="obj fill-2" x="32" y="150" width="165" height="28" rx="3"/>
   <text class="sl ink" x="114.5" y="167" text-anchor="middle">SCHEDULING ENGINES</text>
+  <rect class="obj lip" x="209" y="153" width="165" height="28" rx="3"/>
   <rect class="obj fill-2" x="209" y="150" width="165" height="28" rx="3"/>
   <text class="sl ink" x="291.5" y="167" text-anchor="middle">DELIVERY DISPATCH</text>
+  <rect class="obj lip" x="386" y="153" width="165" height="28" rx="3"/>
   <rect class="obj fill-2" x="386" y="150" width="165" height="28" rx="3"/>
   <text class="sl ink" x="468.5" y="167" text-anchor="middle">D2D FIELD SALES</text>
+  <rect class="obj lip" x="563" y="153" width="165" height="28" rx="3"/>
   <rect class="obj fill-2" x="563" y="150" width="165" height="28" rx="3"/>
   <text class="sl ink" x="645.5" y="167" text-anchor="middle">AI FRONT OFFICE</text>
   <!-- ecosystem -->

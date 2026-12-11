@@ -3,14 +3,19 @@
   <defs><marker id="fo-pos-ah" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="6" markerHeight="6" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path class="ah ink" d="M0,1.6L10,5L0,8.4Z"/></marker><marker id="fo-pos-ah-hl" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="6" markerHeight="6" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path class="ah hl" d="M0,1.6L10,5L0,8.4Z"/></marker></defs>
   <!-- Captured on site -->
   <text class="th" x="20" y="26">CAPTURED ON SITE</text>
+  <rect class="obj lip" x="20" y="45" width="134" height="24" rx="3"/>
   <rect class="obj fill-2" x="20" y="42" width="134" height="24" rx="3"/>
   <text class="sl ink" x="87" y="57" text-anchor="middle">PHOTOS</text>
+  <rect class="obj lip" x="20" y="75" width="134" height="24" rx="3"/>
   <rect class="obj fill-2" x="20" y="72" width="134" height="24" rx="3"/>
   <text class="sl ink" x="87" y="87" text-anchor="middle">SIGNATURE, NAME</text>
+  <rect class="obj lip" x="20" y="105" width="134" height="24" rx="3"/>
   <rect class="obj fill-2" x="20" y="102" width="134" height="24" rx="3"/>
   <text class="sl ink" x="87" y="117" text-anchor="middle">NOTES, ANSWERS</text>
+  <rect class="obj lip" x="20" y="135" width="134" height="24" rx="3"/>
   <rect class="obj fill-2" x="20" y="132" width="134" height="24" rx="3"/>
   <text class="sl ink" x="87" y="147" text-anchor="middle">SCANS, READINGS</text>
+  <rect class="obj lip" x="20" y="165" width="134" height="24" rx="3"/>
   <rect class="obj fill-2" x="20" y="162" width="134" height="24" rx="3"/>
   <text class="sl ink" x="87" y="177" text-anchor="middle">PRODUCTS APPLIED</text>
   <path class="flow" d="M154,54L172,54"/>
@@ -25,12 +30,15 @@
   <circle class="dot" cx="154" cy="174" r="1.8"/>
   <path class="flow" d="M172,54L172,174"/>
   <!-- Gate, record, report -->
+  <rect class="obj lip" x="194" y="97" width="146" height="40" rx="3"/>
   <rect class="obj fill-2" x="194" y="94" width="146" height="40" rx="3"/>
   <text class="sl ink" x="267" y="111.5" text-anchor="middle">COMPLETION GATE</text>
   <text class="vs" x="267" y="123.5" text-anchor="middle">REQUIRED PER TASK</text>
+  <rect class="obj hl lip" x="396" y="97" width="166" height="40" rx="3"/>
   <rect class="obj hl" x="396" y="94" width="166" height="40" rx="3"/>
   <text class="sl ink" x="479" y="111.5" text-anchor="middle">SEALED VISIT RECORD</text>
   <text class="vs" x="479" y="123.5" text-anchor="middle">HASH, TIMES, PLACE</text>
+  <rect class="obj lip" x="604" y="97" width="136" height="40" rx="3"/>
   <rect class="obj fill-2" x="604" y="94" width="136" height="40" rx="3"/>
   <text class="sl ink" x="672" y="111.5" text-anchor="middle">SERVICE REPORT</text>
   <text class="vs" x="672" y="123.5" text-anchor="middle">EMAIL, PORTAL</text>
@@ -42,18 +50,19 @@
   <path class="flow hl" d="M562,114L604,114" marker-end="url(#fo-pos-ah-hl)"/>
   <circle class="dot hl" cx="562" cy="114" r="1.8"/>
   <!-- Not completed, amendment -->
+  <rect class="obj lip" x="194" y="213" width="146" height="40" rx="3"/>
   <rect class="obj fill-1" x="194" y="210" width="146" height="40" rx="3"/>
   <text class="sl ink" x="267" y="227.5" text-anchor="middle">NOT COMPLETED</text>
   <text class="vs" x="267" y="239.5" text-anchor="middle">REASON, PHOTO</text>
-  <path class="flow" d="M267,134L267,210" marker-end="url(#fo-pos-ah)"/>
-  <circle class="dot" cx="267" cy="134" r="1.8"/>
-  <text class="sl ko" x="273" y="175">NOT DONE</text>
-  <path class="flow" d="M340,230L437.5,230L437.5,134" marker-end="url(#fo-pos-ah)"/>
+  <path class="flow" d="M267,137L267,210" marker-end="url(#fo-pos-ah)"/>
+  <circle class="dot" cx="267" cy="137" r="1.8"/>
+  <text class="sl ko" x="273" y="176.5">NOT DONE</text>
+  <path class="flow" d="M340,230L431.5,230Q437.5,230 437.5,224L437.5,137" marker-end="url(#fo-pos-ah)"/>
   <circle class="dot" cx="340" cy="230" r="1.8"/>
   <rect class="slot" x="604" y="210" width="136" height="40" rx="3"/>
   <text class="sl" x="672" y="227.5" text-anchor="middle">AMENDMENT</text>
   <text class="vs" x="672" y="239.5" text-anchor="middle">NEW VERSION, WHY</text>
-  <path class="flow alt" d="M520.5,134L520.5,172L672,172L672,210" marker-end="url(#fo-pos-ah)"/>
-  <circle class="dot" cx="520.5" cy="134" r="1.8"/>
-  <text class="sl ko" x="596.25" y="167" text-anchor="middle">EDIT AFTER CLOSE</text>
+  <path class="flow alt" d="M520.5,137L520.5,167.5Q520.5,173.5 526.5,173.5L666,173.5Q672,173.5 672,179.5L672,210" marker-end="url(#fo-pos-ah)"/>
+  <circle class="dot" cx="520.5" cy="137" r="1.8"/>
+  <text class="sl ko" x="596.25" y="168.5" text-anchor="middle">EDIT AFTER CLOSE</text>
 </svg>

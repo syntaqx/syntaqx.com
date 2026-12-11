@@ -4,16 +4,22 @@
   <!-- Stages -->
   <text class="th" x="20" y="26">STAGE</text>
   <path class="tbl" d="M20,32L740,32"/>
+  <rect class="obj lip" x="20" y="47" width="105" height="28" rx="3"/>
   <rect class="obj fill-2" x="20" y="44" width="105" height="28" rx="3"/>
   <text class="sl ink" x="72.5" y="61" text-anchor="middle">KNOCK</text>
+  <rect class="obj lip" x="143" y="47" width="105" height="28" rx="3"/>
   <rect class="obj fill-2" x="143" y="44" width="105" height="28" rx="3"/>
   <text class="sl ink" x="195.5" y="61" text-anchor="middle">SIGN</text>
+  <rect class="obj hl lip" x="266" y="47" width="105" height="28" rx="3"/>
   <rect class="obj hl" x="266" y="44" width="105" height="28" rx="3"/>
   <text class="sl ink" x="318.5" y="61" text-anchor="middle">WINDOW</text>
+  <rect class="obj lip" x="389" y="47" width="105" height="28" rx="3"/>
   <rect class="obj fill-2" x="389" y="44" width="105" height="28" rx="3"/>
   <text class="sl ink" x="441.5" y="61" text-anchor="middle">TERM</text>
+  <rect class="obj lip" x="512" y="47" width="105" height="28" rx="3"/>
   <rect class="obj fill-2" x="512" y="44" width="105" height="28" rx="3"/>
   <text class="sl ink" x="564.5" y="61" text-anchor="middle">CONTACT</text>
+  <rect class="obj lip" x="635" y="47" width="105" height="28" rx="3"/>
   <rect class="obj fill-2" x="635" y="44" width="105" height="28" rx="3"/>
   <text class="sl ink" x="687.5" y="61" text-anchor="middle">COLLECTIONS</text>
   <path class="flow" d="M125,58L143,58" marker-end="url(#fo-cpl-ah)"/>
@@ -54,6 +60,7 @@
   <text class="tc" x="687.5" y="152" text-anchor="middle">if a third</text>
   <text class="tc" x="687.5" y="166" text-anchor="middle">party collects</text>
   <!-- Cancellation -->
+  <rect class="obj lip" x="258.5" y="207" width="120" height="26" rx="3"/>
   <rect class="obj fill-1" x="258.5" y="204" width="120" height="26" rx="3"/>
   <rect class="obj" x="261.5" y="207" width="114" height="20" rx="1.5"/>
   <text class="sl ink" x="318.5" y="220" text-anchor="middle">CANCELLED</text>
