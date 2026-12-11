@@ -119,7 +119,7 @@ Constraints still apply: `CHECK (jsonb_typeof(settings) = 'object')` keeps a sca
 - **Uniqueness.** `UNIQUE (tenant_id, email)` blocks a user who deleted their account from signing up again, because the soft-deleted row still holds the email. Enforce uniqueness only over live rows with a partial unique index, which "enforces uniqueness among the rows that satisfy the index predicate, without constraining those that do not" ([Partial indexes](https://www.postgresql.org/docs/current/indexes-partial.html)). A foreign key can't point at that index, since referenced columns must be a unique or primary key constraint "or be the columns of a non-partial unique index" ([CREATE TABLE](https://www.postgresql.org/docs/current/sql-createtable.html)), so foreign keys reference `id`, never the natural key.
 
 ```sql
-CREATE UNIQUE INDEX customers_tenant_id_email_key
+CREATE UNIQUE INDEX CONCURRENTLY customers_tenant_id_email_key
   ON customers (tenant_id, email)
   WHERE deleted_at IS NULL;
 ```
