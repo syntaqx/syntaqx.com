@@ -15,6 +15,7 @@ A language choice outlives almost every other technical decision. Services get r
 - **Rust where the work demands it:** hot paths where performance is the product, memory safety without a garbage collector, embedded targets, and engines (parsers, codecs, a query or rendering core) that other code links against.
 - **TypeScript for the browser and the frontend,** with React and Next.js.
 - **SQL, against Postgres,** for data. SQL is a language the whole company shares whether or not anyone lists it ([Postgres Operations](/docs/database/postgres-operations)).
+- **Redis beside Postgres** for what doesn't belong in it: caches, [rate limits](/docs/requests/rate-limiting), locks, queues for short-lived work and other state that can be rebuilt. It's never the system of record ([Application Caching](/docs/architecture/application-caching)). A managed service or the Valkey fork both count; [Open-Source Licenses](/docs/compliance/open-source-licenses#relicensing-is-a-property-of-versions) covers the license history behind that choice.
 
 Mobile is the stated exception: native UI per platform, for the reasons in [Mobile Apps](/docs/frontend/mobile-apps). That's the whole list. A new service starts in Go unless it lands in one of Rust's cases, and a new language needs the case below.
 
