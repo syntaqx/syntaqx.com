@@ -13,6 +13,9 @@ import { classify, extractLinks, renderReport } from "../lib/doc-links.ts";
 const ROOTS = ["content/docs", "content/books"];
 const TIMEOUT_MS = 15_000;
 const CONCURRENCY = 8;
+// DNS and servers on a CI runner fail transiently: a link is reported dead
+// only if it's still dead on a second check after this pause.
+const RECHECK_DELAY_MS = 60_000;
 const USER_AGENT =
   "Mozilla/5.0 (compatible; syntaqx-link-check/1.0; +https://github.com/syntaqx/syntaqx.com)";
 
@@ -77,6 +80,16 @@ async function main() {
       }
     }),
   );
+
+  const dead = results.filter((r) => r.status === "dead");
+  if (dead.length) {
+    await new Promise((resolve) => setTimeout(resolve, RECHECK_DELAY_MS));
+    for (const r of dead) {
+      const outcome = await check(r.url);
+      r.status = classify(outcome);
+      r.detail = outcome.detail;
+    }
+  }
 
   process.stdout.write(renderReport(results));
   if (deadReportPath) await writeFile(deadReportPath, renderReport(results, { deadOnly: true }));

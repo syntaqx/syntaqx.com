@@ -49,6 +49,7 @@ describe("classify()", () => {
     expect(classify({ errorCode: "TIMEOUT" })).toBe("uncertain");
     expect(classify({ errorCode: "ECONNRESET" })).toBe("uncertain");
     expect(classify({ errorCode: "ECONNREFUSED" })).toBe("uncertain");
+    expect(classify({ errorCode: "EAI_AGAIN" })).toBe("uncertain");
   });
 });
 

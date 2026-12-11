@@ -40,13 +40,26 @@ async function pages() {
 const list = (await pages()).filter((_, i) => i % shards === shard - 1);
 // CHROME_PATH runs it with an installed Chrome instead of Playwright's own.
 const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH || undefined });
+// Named in the user agent so the crawl reads as ours in Vercel's logs and
+// alerts, not as an unknown headless bot.
+const userAgent = `${await browser.newPage().then(async (p) => {
+  const ua = await p.evaluate(() => navigator.userAgent);
+  await p.close();
+  return ua;
+})} syntaqx-a11y`;
 const failures = [];
 for (const run of RUNS) {
   const context = await browser.newContext({
     viewport: { width: run.width, height: 900 },
     colorScheme: run.schemes[0],
+    userAgent,
   });
   await context.route(/ingest\.(us\.)?sentry\.io/, (r) => r.abort());
+  // Next.js prefetches the route data of every link in view; axe needs none
+  // of it, and on a page full of chapter links it multiplies the requests.
+  await context.route("**/*", (r) =>
+    r.request().headers()["next-router-prefetch"] ? r.abort() : r.continue(),
+  );
   let i = 0;
   const worker = async () => {
     while (i < list.length) {
