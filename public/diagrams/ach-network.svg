@@ -45,19 +45,34 @@
   <text class="vs" x="683" y="82" text-anchor="middle">CREDITED</text>
   <text class="vs" x="683" y="93" text-anchor="middle">OR DEBITED</text>
   <path class="ctr" d="M227,112L227,334"/>
+  <path class="ctr" d="M341,112L341,334"/>
+  <path class="ctr" d="M455,112L455,334"/>
+  <path class="ctr" d="M569,112L569,334"/>
   <path class="ctr" d="M683,112L683,334"/>
   <!-- Entries out, returns back -->
   <path class="flow hl" d="M227,148L683,148" marker-end="url(#achn-ah-hl)"/>
   <circle class="dot hl" cx="227" cy="148" r="1.8"/>
-  <text class="sl hl ko" x="455" y="143" text-anchor="middle">ENTRIES, IN FILES, THROUGH EVERY PARTY</text>
+  <rect class="lbg" x="324.2" y="134" width="261.6" height="13"/><text class="sl hl ko" x="455" y="143" text-anchor="middle">ENTRIES, IN FILES, THROUGH EVERY PARTY</text>
+  <circle class="dot hl" cx="341" cy="148" r="2.2"/>
+  <circle class="dot hl" cx="455" cy="148" r="2.2"/>
+  <circle class="dot hl" cx="569" cy="148" r="2.2"/>
   <path class="flow alt" d="M683,174L227,174" marker-end="url(#achn-ah)"/>
   <circle class="dot" cx="683" cy="174" r="1.8"/>
-  <text class="sl ko" x="455" y="186" text-anchor="middle">RETURNS AND NOTIFICATIONS OF CHANGE, THE SAME WAY BACK</text>
+  <rect class="lbg" x="267.3" y="177" width="375.4" height="13"/><text class="sl ko" x="455" y="186" text-anchor="middle">RETURNS AND NOTIFICATIONS OF CHANGE, THE SAME WAY BACK</text>
+  <circle class="dot" cx="341" cy="174" r="2.2"/>
+  <circle class="dot" cx="455" cy="174" r="2.2"/>
+  <circle class="dot" cx="569" cy="174" r="2.2"/>
   <!-- Which way the money goes -->
   <path class="flow" d="M227,248L683,248" marker-end="url(#achn-ah)"/>
   <circle class="dot" cx="227" cy="248" r="1.8"/>
-  <text class="sl ko" x="455" y="243" text-anchor="middle">MONEY MOVES WITH THE ENTRY</text>
+  <rect class="lbg" x="360.1" y="234" width="189.8" height="13"/><text class="sl ko" x="455" y="243" text-anchor="middle">MONEY MOVES WITH THE ENTRY</text>
+  <circle class="dot" cx="341" cy="248" r="2.2"/>
+  <circle class="dot" cx="455" cy="248" r="2.2"/>
+  <circle class="dot" cx="569" cy="248" r="2.2"/>
   <path class="flow" d="M683,310L227,310" marker-end="url(#achn-ah)"/>
   <circle class="dot" cx="683" cy="310" r="1.8"/>
-  <text class="sl ko" x="455" y="305" text-anchor="middle">MONEY MOVES AGAINST IT</text>
+  <rect class="lbg" x="373.8" y="296" width="162.4" height="13"/><text class="sl ko" x="455" y="305" text-anchor="middle">MONEY MOVES AGAINST IT</text>
+  <circle class="dot" cx="341" cy="310" r="2.2"/>
+  <circle class="dot" cx="455" cy="310" r="2.2"/>
+  <circle class="dot" cx="569" cy="310" r="2.2"/>
 </svg>

@@ -44,21 +44,32 @@
   <text class="sl ink" x="683" y="53" text-anchor="middle">ISSUER</text>
   <text class="vs" x="683" y="82" text-anchor="middle">APPROVES,</text>
   <text class="vs" x="683" y="93" text-anchor="middle">THEN PAYS</text>
+  <path class="ctr" d="M227,112L227,364"/>
   <path class="ctr" d="M341,112L341,364"/>
+  <path class="ctr" d="M455,112L455,364"/>
+  <path class="ctr" d="M569,112L569,364"/>
   <path class="ctr" d="M683,112L683,364"/>
   <!-- 1. Authorization -->
   <path class="flow" d="M341,148L683,148" marker-end="url(#cf-ah)"/>
   <circle class="dot" cx="341" cy="148" r="1.8"/>
-  <text class="sl ko" x="512" y="143" text-anchor="middle">REQUEST: IS THIS CARD GOOD FOR THIS AMOUNT?</text>
+  <rect class="lbg" x="364.3" y="134" width="295.4" height="13"/><text class="sl ko" x="512" y="143" text-anchor="middle">REQUEST: IS THIS CARD GOOD FOR THIS AMOUNT?</text>
+  <circle class="dot" cx="455" cy="148" r="2.2"/>
+  <circle class="dot" cx="569" cy="148" r="2.2"/>
   <path class="flow" d="M683,174L341,174" marker-end="url(#cf-ah)"/>
   <circle class="dot" cx="683" cy="174" r="1.8"/>
-  <text class="sl ko" x="512" y="186" text-anchor="middle">APPROVED WITH AN AUTH CODE, OR A DECLINE CODE;</text><text class="sl ko" x="512" y="197" text-anchor="middle">NOTHING HAS MOVED YET</text>
+  <rect class="lbg" x="356.7" y="177" width="310.6" height="24"/><text class="sl ko" x="512" y="186" text-anchor="middle">APPROVED WITH AN AUTH CODE, OR A DECLINE CODE;</text><text class="sl ko" x="512" y="197" text-anchor="middle">NOTHING HAS MOVED YET</text>
+  <circle class="dot" cx="455" cy="174" r="2.2"/>
+  <circle class="dot" cx="569" cy="174" r="2.2"/>
   <!-- 2. Capture and clearing -->
   <path class="flow" d="M341,264L683,264" marker-end="url(#cf-ah)"/>
   <circle class="dot" cx="341" cy="264" r="1.8"/>
-  <text class="sl ko" x="512" y="248" text-anchor="middle">THE FINAL AMOUNT, IN A CLEARING FILE</text><text class="sl ko" x="512" y="259" text-anchor="middle">THE NETWORK MATCHES TO THE AUTHORIZATION</text>
+  <rect class="lbg" x="368.2" y="239" width="287.6" height="24"/><text class="sl ko" x="512" y="248" text-anchor="middle">THE FINAL AMOUNT, IN A CLEARING FILE</text><text class="sl ko" x="512" y="259" text-anchor="middle">THE NETWORK MATCHES TO THE AUTHORIZATION</text>
+  <circle class="dot" cx="455" cy="264" r="2.2"/>
+  <circle class="dot" cx="569" cy="264" r="2.2"/>
   <!-- 3. Settlement and funding -->
   <path class="flow hl" d="M683,338L341,338" marker-end="url(#cf-ah-hl)"/>
   <circle class="dot hl" cx="683" cy="338" r="1.8"/>
-  <text class="sl hl ko" x="512" y="322" text-anchor="middle">MONEY MOVES LAST, THE OTHER WAY,</text><text class="sl hl ko" x="512" y="333" text-anchor="middle">LESS INTERCHANGE AND FEES</text>
+  <rect class="lbg" x="400.7" y="313" width="222.6" height="24"/><text class="sl hl ko" x="512" y="322" text-anchor="middle">MONEY MOVES LAST, THE OTHER WAY,</text><text class="sl hl ko" x="512" y="333" text-anchor="middle">LESS INTERCHANGE AND FEES</text>
+  <circle class="dot hl" cx="455" cy="338" r="2.2"/>
+  <circle class="dot hl" cx="569" cy="338" r="2.2"/>
 </svg>

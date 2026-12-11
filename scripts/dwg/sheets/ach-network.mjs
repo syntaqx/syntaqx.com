@@ -2,7 +2,7 @@
 // in lanes: entries one way and returns back (the accent is the entry),
 // then which way the money goes for a credit and a debit. Operator names
 // stay in the alt text. Embedded in content/books/payments/ach.md.
-import { sheet } from "../kit.mjs";
+import { el, sheet } from "../kit.mjs";
 
 const PARTIES = [
   ["Originator", "has the\nauthorization"],
@@ -43,8 +43,13 @@ export default function draw() {
     role.split("\n").forEach((l, j) => s.text(n.cx, n.y + n.h + 18 + j * 11, l, "vs", "middle"));
   });
 
-  // Lifelines at the two ends of every message only.
-  for (const cx of [ORIG, RECV]) s.line(cx, P.y + P.h, cx, D.y + D.h, "ctr");
+  // A lifeline for every party; labels sit on a paper backing that breaks
+  // them, and a dot marks each party a message passes through.
+  PARTIES.forEach((_, i) => s.line(CX(i), P.y + P.h, CX(i), D.y + D.h, "ctr"));
+  const hops = (y, hl = false) =>
+    [1, 2, 3].forEach((i) =>
+      s.add(el("circle", { class: hl ? "dot hl" : "dot", cx: CX(i), cy: y, r: 2.2 })),
+    );
 
   s.comment("Entries out, returns back");
   s.wire(
@@ -52,8 +57,9 @@ export default function draw() {
       [ORIG, E.y + 36],
       [RECV, E.y + 36],
     ],
-    { start: "dot", hl: true, label: "entries, in files, through every party" },
+    { start: "dot", hl: true, labelBg: true, label: "entries, in files, through every party" },
   );
+  hops(E.y + 36, true);
   s.wire(
     [
       [RECV, E.y + 62],
@@ -63,9 +69,11 @@ export default function draw() {
       start: "dot",
       alt: true,
       side: "below",
+      labelBg: true,
       label: "returns and notifications of change, the same way back",
     },
   );
+  hops(E.y + 62);
 
   s.comment("Which way the money goes");
   s.wire(
@@ -73,15 +81,17 @@ export default function draw() {
       [ORIG, C.y + 38],
       [RECV, C.y + 38],
     ],
-    { start: "dot", label: "money moves with the entry" },
+    { start: "dot", labelBg: true, label: "money moves with the entry" },
   );
+  hops(C.y + 38);
   s.wire(
     [
       [RECV, D.y + 38],
       [ORIG, D.y + 38],
     ],
-    { start: "dot", label: "money moves against it" },
+    { start: "dot", labelBg: true, label: "money moves against it" },
   );
+  hops(D.y + 38);
 
   s.height = Math.ceil(D.y + D.h + 20);
   return s.toString();

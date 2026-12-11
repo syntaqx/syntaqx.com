@@ -948,6 +948,9 @@ body:has([data-full-bleed]) {
 .diagram .dwg .dot.hl {
   fill: var(--fig-accent);
 }
+.diagram .dwg .lbg {
+  fill: var(--fig-paper);
+}
 /* A callout's label sits in a pill at the end of its leader. */
 .diagram .dwg .pill {
   fill: var(--fig-paper);
