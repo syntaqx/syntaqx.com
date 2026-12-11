@@ -62,6 +62,8 @@ For contracts that carry real money or legal weight, I use an e-signature provid
 
 A platform whose customers have their own customers sign (a quote, a service agreement, a waiver) offers both: its own ceremony by default, because most of those documents are everyday sales paperwork and a signer shouldn't need a third-party account, and a connector to a provider for the customer who wants a sealed document or already pays for one. The evidence below is the same either way, so the choice is the customer's, per document type, and never changes what a dispute can produce.
 
+If signing isn't something you offer your own users, pay for a provider rather than building one. A ceremony you can defend takes intent, consent, a sealed document, an audit trail, retention and identity checks, and keeping all of that current as the law and courts move. A provider spreads that cost over every customer it has; built for one internal workflow, it's a liability with no return. Build your own only when signing is part of what you sell, and even then keep the provider connector for the customers who ask for one.
+
 The browser redirect can be lost or forged, so confirm completion from the provider's API or a verified [webhook](/docs/api-design/webhooks), then download the signed document and the certificate into your own storage straight away. When you leave a vendor, your agreements must not leave with it.
 
 ## What the Evidence Holds
