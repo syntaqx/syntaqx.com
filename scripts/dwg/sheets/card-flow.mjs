@@ -1,7 +1,7 @@
 // The four card parties and the network between them, with the three
 // message phases as lanes: authorization, clearing, settlement. A standard
 // multi-party flow. Embedded in content/books/payments/card-payments.md.
-import { sheet } from "../kit.mjs";
+import { el, sheet } from "../kit.mjs";
 
 const PARTIES = [
   ["cardholder", "presents\nthe card"],
@@ -41,9 +41,13 @@ export default function draw() {
     role.split("\n").forEach((l, j) => s.text(n.cx, n.y + n.h + 18 + j * 11, l, "vs", "middle"));
   });
 
-  // Lifelines for the two ends of every message; the acquirer and network
-  // sit on the path between them, so their lines would only cut the labels.
-  for (const cx of [MER, ISS]) s.line(cx, P.y + P.h, cx, S.y + S.h, "ctr");
+  // A lifeline for every party; labels sit on a paper backing that breaks
+  // them, and a dot marks the acquirer and network each message passes through.
+  PARTIES.forEach((_, i) => s.line(CX(i), P.y + P.h, CX(i), S.y + S.h, "ctr"));
+  const hops = (y, hl = false) =>
+    [2, 3].forEach((i) =>
+      s.add(el("circle", { class: hl ? "dot hl" : "dot", cx: CX(i), cy: y, r: 2.2 })),
+    );
 
   s.comment("1. Authorization");
   s.wire(
@@ -51,8 +55,9 @@ export default function draw() {
       [MER, A.y + 36],
       [ISS, A.y + 36],
     ],
-    { start: "dot", label: "request: is this card good for this amount?" },
+    { start: "dot", labelBg: true, label: "request: is this card good for this amount?" },
   );
+  hops(A.y + 36);
   s.wire(
     [
       [ISS, A.y + 62],
@@ -61,9 +66,11 @@ export default function draw() {
     {
       start: "dot",
       side: "below",
+      labelBg: true,
       label: "approved with an auth code, or a decline code;\nnothing has moved yet",
     },
   );
+  hops(A.y + 62);
 
   s.comment("2. Capture and clearing");
   s.wire(
@@ -73,9 +80,11 @@ export default function draw() {
     ],
     {
       start: "dot",
+      labelBg: true,
       label: "the final amount, in a clearing file\nthe network matches to the authorization",
     },
   );
+  hops(C.y + 48);
 
   s.comment("3. Settlement and funding");
   s.wire(
@@ -86,9 +95,11 @@ export default function draw() {
     {
       start: "dot",
       hl: true,
+      labelBg: true,
       label: "money moves last, the other way,\nless interchange and fees",
     },
   );
+  hops(S.y + 48, true);
 
   s.height = Math.ceil(S.y + S.h + 20);
   return s.toString();

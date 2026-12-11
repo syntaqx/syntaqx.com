@@ -570,6 +570,7 @@ export function sheet({ prefix, width, height = 0, inset = 10, radius = 10, fram
         cls,
         labelCls,
         rotate = false,
+        labelBg = false,
       } = {},
     ) {
       // An end placed on a box's bottom edge, on a vertical segment, moves to the lip's.
@@ -612,6 +613,7 @@ export function sheet({ prefix, width, height = 0, inset = 10, radius = 10, fram
             hl,
             labelCls,
             rotate,
+            labelBg,
           }),
         );
       }
@@ -1421,7 +1423,7 @@ function fanGeom(p, ends, side, via) {
 function edgeLabel(
   [[x1, y1], [x2, y2]],
   label,
-  { side, shift = 0, off = 0, hl, labelCls, rotate },
+  { side, shift = 0, off = 0, hl, labelCls, rotate, labelBg },
 ) {
   const lines = String(label).split("\n");
   const cls = labelCls ? `${labelCls}${hl ? " hl" : ""} ko` : hl ? "sl hl ko" : "sl ko";
@@ -1442,7 +1444,17 @@ function edgeLabel(
     const mx = (x1 + x2) / 2 + (shift * Math.abs(x2 - x1)) / 2;
     const below = side === "below";
     const y0 = below ? y1 + 12 + off : y1 - 5 - off - (lines.length - 1) * LH;
-    return lines.map((l, i) => text(mx, y0 + i * LH, l, cls, "middle")).join("");
+    // A paper backing breaks the lines (lifelines, rules) the label sits over.
+    const bg = labelBg
+      ? el("rect", {
+          class: "lbg",
+          x: mx - Math.max(...lines.map((l) => widthOf(l, cls))) / 2 - 4,
+          y: y0 - 9,
+          width: Math.max(...lines.map((l) => widthOf(l, cls))) + 8,
+          height: (lines.length - 1) * LH + 13,
+        })
+      : "";
+    return bg + lines.map((l, i) => text(mx, y0 + i * LH, l, cls, "middle")).join("");
   }
   const my = (y1 + y2) / 2 + (shift * Math.abs(y2 - y1)) / 2;
   const left = side === "left";
