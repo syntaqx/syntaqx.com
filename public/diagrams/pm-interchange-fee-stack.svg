@@ -50,9 +50,10 @@
   <text class="dt hl" x="380" y="363" text-anchor="middle">F1</text>
   <rect class="nb" x="389.5" y="353" width="13" height="13"/>
   <text class="nbt" x="396" y="362.7" text-anchor="middle">3</text>
+  <rect class="pill" x="456.6" y="379" width="98.6" height="16" rx="8"/>
   <circle class="dot" cx="428.6" cy="418" r="1.6"/>
   <path class="leader" d="M428.6,418L446.6,387H456.6"/>
-  <text class="sl ink" x="460.6" y="390">NETWORK FEES</text>
+  <text class="sl ink" x="462.6" y="390.5">NETWORK FEES</text>
   <rect class="nb" x="550.7" y="381" width="13" height="13"/>
   <text class="nbt" x="557.2" y="390.7" text-anchor="middle">2</text>
   <path class="ext" d="M92,438L92,459"/>

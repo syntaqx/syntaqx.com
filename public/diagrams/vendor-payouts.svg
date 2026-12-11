@@ -29,28 +29,35 @@
   <text class="tc" x="484" y="192.5">immediately</text>
   <text class="tc" x="596" y="192.5">no return path</text>
   <text class="th" x="214" y="41.7">METHOD</text>
-  <rect class="obj hl" x="214" y="58" width="130" height="22"/>
+  <rect class="obj hl" x="214" y="58" width="130" height="22" rx="3"/>
   <text class="sl ink" x="279" y="72" text-anchor="middle">ACH CREDIT</text>
-  <rect class="obj fill-2" x="214" y="88" width="130" height="22"/>
+  <rect class="obj fill-2" x="214" y="88" width="130" height="22" rx="3"/>
   <text class="sl ink" x="279" y="102" text-anchor="middle">VIRTUAL CARD</text>
-  <rect class="obj fill-2" x="214" y="118" width="130" height="22"/>
+  <rect class="obj fill-2" x="214" y="118" width="130" height="22" rx="3"/>
   <text class="sl ink" x="279" y="132" text-anchor="middle">CHECK</text>
-  <rect class="obj fill-2" x="214" y="148" width="130" height="22"/>
+  <rect class="obj fill-2" x="214" y="148" width="130" height="22" rx="3"/>
   <text class="sl ink" x="279" y="162" text-anchor="middle">WIRE</text>
-  <rect class="obj fill-2" x="214" y="178" width="130" height="22"/>
+  <rect class="obj fill-2" x="214" y="178" width="130" height="22" rx="3"/>
   <text class="sl ink" x="279" y="192" text-anchor="middle">INSTANT PAYMENT</text>
   <!-- One payable -->
-  <rect class="obj fill-2" x="20" y="114" width="110" height="30"/>
+  <rect class="obj fill-2" x="20" y="114" width="110" height="30" rx="3"/>
   <text class="sl ink" x="75" y="132" text-anchor="middle">PAYABLE</text>
   <text class="sl" x="20" y="160">APPROVED, FUNDED</text>
   <text class="lt" x="20" y="102">ONE PAYABLE</text>
   <!-- Fan out; the trunk stays ink, the default's branch takes the accent -->
   <path class="flow" d="M130,129L192,129"/>
+  <circle class="dot" cx="130" cy="129" r="1.8"/>
   <path class="flow" d="M192,69L192,189"/>
+  <circle class="dot" cx="192" cy="69" r="1.8"/>
   <path class="flow hl" d="M192,69L214,69" marker-end="url(#vp-ah-hl)"/>
+  <circle class="dot hl" cx="192" cy="69" r="1.8"/>
   <path class="flow" d="M192,99L214,99" marker-end="url(#vp-ah)"/>
+  <circle class="dot" cx="192" cy="99" r="1.8"/>
   <path class="flow" d="M192,129L214,129" marker-end="url(#vp-ah)"/>
+  <circle class="dot" cx="192" cy="129" r="1.8"/>
   <path class="flow" d="M192,159L214,159" marker-end="url(#vp-ah)"/>
+  <circle class="dot" cx="192" cy="159" r="1.8"/>
   <path class="flow" d="M192,189L214,189" marker-end="url(#vp-ah)"/>
+  <circle class="dot" cx="192" cy="189" r="1.8"/>
   <text class="sl hl" x="740" y="226" text-anchor="end">ACH CREDIT IS THE DEFAULT: CHEAP, UNIVERSAL, CARRIES REMITTANCE DATA</text>
 </svg>

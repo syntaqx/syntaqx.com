@@ -5,48 +5,50 @@
   <rect class="phantom" x="20" y="34" width="720" height="52"/>
   <text class="lt hl" x="20" y="27">SYSTEMS OF RECORD</text>
   <text class="vs" x="740" y="27" text-anchor="end">OWN THE CUSTOMER, AGREEMENT, SCHEDULE AND LEDGER</text>
-  <rect class="obj fill-2" x="32" y="46" width="129.6" height="28"/>
+  <rect class="obj fill-2" x="32" y="46" width="129.6" height="28" rx="3"/>
   <text class="sl ink" x="96.8" y="63" text-anchor="middle">SMB HORIZONTAL</text>
-  <rect class="obj fill-2" x="173.6" y="46" width="129.6" height="28"/>
+  <rect class="obj fill-2" x="173.6" y="46" width="129.6" height="28" rx="3"/>
   <text class="sl ink" x="238.4" y="63" text-anchor="middle">TRADE SUITES</text>
-  <rect class="obj fill-2" x="315.2" y="46" width="129.6" height="28"/>
+  <rect class="obj fill-2" x="315.2" y="46" width="129.6" height="28" rx="3"/>
   <text class="sl ink" x="380" y="63" text-anchor="middle">PROPERTY CARE</text>
-  <rect class="obj fill-2" x="456.8" y="46" width="129.6" height="28"/>
+  <rect class="obj fill-2" x="456.8" y="46" width="129.6" height="28" rx="3"/>
   <text class="sl ink" x="521.6" y="63" text-anchor="middle">ENTERPRISE</text>
-  <rect class="obj fill-2" x="598.4" y="46" width="129.6" height="28"/>
+  <rect class="obj fill-2" x="598.4" y="46" width="129.6" height="28" rx="3"/>
   <text class="sl ink" x="663.2" y="63" text-anchor="middle">AI-NATIVE</text>
   <!-- specialists -->
   <rect class="phantom" x="20" y="138" width="720" height="52"/>
   <text class="lt" x="20" y="131">SPECIALISTS</text>
   <text class="vs" x="740" y="131" text-anchor="end">ONE JOB DONE DEEPER</text>
-  <rect class="obj fill-2" x="32" y="150" width="165" height="28"/>
+  <rect class="obj fill-2" x="32" y="150" width="165" height="28" rx="3"/>
   <text class="sl ink" x="114.5" y="167" text-anchor="middle">SCHEDULING ENGINES</text>
-  <rect class="obj fill-2" x="209" y="150" width="165" height="28"/>
+  <rect class="obj fill-2" x="209" y="150" width="165" height="28" rx="3"/>
   <text class="sl ink" x="291.5" y="167" text-anchor="middle">DELIVERY DISPATCH</text>
-  <rect class="obj fill-2" x="386" y="150" width="165" height="28"/>
+  <rect class="obj fill-2" x="386" y="150" width="165" height="28" rx="3"/>
   <text class="sl ink" x="468.5" y="167" text-anchor="middle">D2D FIELD SALES</text>
-  <rect class="obj fill-2" x="563" y="150" width="165" height="28"/>
+  <rect class="obj fill-2" x="563" y="150" width="165" height="28" rx="3"/>
   <text class="sl ink" x="645.5" y="167" text-anchor="middle">AI FRONT OFFICE</text>
   <!-- ecosystem -->
   <rect class="phantom" x="20" y="242" width="720" height="52"/>
   <text class="lt" x="20" y="235">ECOSYSTEM</text>
   <text class="vs" x="740" y="235" text-anchor="end">RAILS AND DATA</text>
-  <rect class="slot" x="32" y="254" width="106" height="28"/>
+  <rect class="slot" x="32" y="254" width="106" height="28" rx="3"/>
   <text class="sl" x="85" y="271" text-anchor="middle">PAYMENTS</text>
-  <rect class="slot" x="150" y="254" width="106" height="28"/>
+  <rect class="slot" x="150" y="254" width="106" height="28" rx="3"/>
   <text class="sl" x="203" y="271" text-anchor="middle">FINANCING</text>
-  <rect class="slot" x="268" y="254" width="106" height="28"/>
+  <rect class="slot" x="268" y="254" width="106" height="28" rx="3"/>
   <text class="sl" x="321" y="271" text-anchor="middle">SMS, VOICE</text>
-  <rect class="slot" x="386" y="254" width="106" height="28"/>
+  <rect class="slot" x="386" y="254" width="106" height="28" rx="3"/>
   <text class="sl" x="439" y="271" text-anchor="middle">TELEMATICS</text>
-  <rect class="slot" x="504" y="254" width="106" height="28"/>
+  <rect class="slot" x="504" y="254" width="106" height="28" rx="3"/>
   <text class="sl" x="557" y="271" text-anchor="middle">PROPERTY DATA</text>
-  <rect class="slot" x="622" y="254" width="106" height="28"/>
+  <rect class="slot" x="622" y="254" width="106" height="28" rx="3"/>
   <text class="sl" x="675" y="271" text-anchor="middle">ACCOUNTING</text>
   <!-- Integration -->
   <path class="flow" d="M380,138L380,86" marker-end="url(#fo-sl-ah)"/>
+  <circle class="dot" cx="380" cy="138" r="1.8"/>
   <text class="sl ko" x="386" y="115">APIS, WEBHOOKS, MARKETPLACES</text>
   <path class="flow" d="M380,242L380,190" marker-end="url(#fo-sl-ah)"/>
+  <circle class="dot" cx="380" cy="242" r="1.8"/>
   <text class="sl ko" x="386" y="219">EMBEDDED OR CONNECTED</text>
   <text class="sl" x="740" y="318" text-anchor="end">THE RECORD OF TRUTH SITS IN THE TOP BAND; EVERYTHING ELSE READS FROM OR WRITES TO IT</text>
 </svg>

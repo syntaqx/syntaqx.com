@@ -1,6 +1,7 @@
 import { project, REST, type Scene } from "./iso";
-import { GAP, GOOD, HOT, LEVELS, ORANGE, WARN, tiles } from "./raster";
+import { GAP, GOOD, HOT, LEVELS, ORANGE, WARN, glows, solids, tiles } from "./raster";
 import { sceneAt, type SceneName } from "./scenes";
+import { GLOW, NEUTRAL, SHEET, fill, mix } from "./paint";
 import { walk, type Ink, type Pen } from "./walk";
 
 /*
@@ -26,19 +27,39 @@ const rgb = (h: string): RGB => {
   return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
 };
 const hex = (c: RGB) => `#${c.map((v) => v.toString(16).padStart(2, "0")).join("")}`;
-const mix = (a: RGB, b: RGB, t: number): RGB =>
-  a.map((v, i) => Math.round(v + (b[i] - v) * t)) as RGB;
 
 function render(scene: Scene, width: number, height: number, pitch: number, wide: boolean): string {
   const C = OG_COLORS;
   const bg = rgb(C.bg);
   const acc = rgb(C.acc);
+  const fg = rgb(C.fg);
   const ramp = [0.14, 0.3, 0.55, 0.85].map((t) => hex(mix(bg, acc, t)));
+  const gray = NEUTRAL.map((t) => hex(mix(bg, fg, t)));
   const hot = hex(mix(acc, [255, 255, 255], 0.35));
-
-  // Tiles
   const P = project(scene.ext, width, height, wide);
+
+  // Glow under accent solids, then each solid face filled whole: a surface
+  // in its tone, which the tiles then texture.
+  const defs: string[] = [];
+  const under: string[] = [];
+  glows(scene, P).forEach((g, i) => {
+    defs.push(
+      `<radialGradient id="g${i}" cx="${g.x.toFixed(1)}" cy="${g.y.toFixed(1)}" r="${g.r.toFixed(1)}" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="${C.acc}" stop-opacity="${GLOW}"/><stop offset="1" stop-color="${C.acc}" stop-opacity="0"/></radialGradient>`,
+    );
+    under.push(
+      `<circle cx="${g.x.toFixed(1)}" cy="${g.y.toFixed(1)}" r="${g.r.toFixed(1)}" fill="url(#g${i})"/>`,
+    );
+  });
+  const markColor = [fg, acc, rgb(C.warn), rgb(C.good), rgb(C.orange)];
+  for (const s of solids(scene, P, 0)) {
+    const c = hex(fill(bg, fg, markColor[s.mark], s.mark, s.tone, false));
+    const dd = s.pts.map(([x, y], i) => `${i ? "L" : "M"}${x.toFixed(1)} ${y.toFixed(1)}`).join("");
+    under.push(`<path fill="${c}"${s.sheet ? ` fill-opacity="${SHEET}"` : ""} d="${dd}Z"/>`);
+  }
+
+  // Tiles: teal for the haze and accent faces, gray for plain solids.
   const tilePaths = Array.from({ length: ORANGE + 1 }, () => [] as string[]);
+  const grayPaths = Array.from({ length: LEVELS + 1 }, () => [] as string[]);
   for (const t of tiles(scene, P, width, height, {
     pitch,
     gap: pitch * GAP,
@@ -58,7 +79,7 @@ function render(scene: Scene, width: number, height: number, pitch: number, wide
       const dy = f(q[i][1] - q[i - 1][1]);
       d += `${i > 1 && !dx.startsWith("-") ? " " : ""}${dx}${dy.startsWith("-") ? "" : " "}${dy}`;
     }
-    tilePaths[t.lv].push(d + "z");
+    (t.mark === 0 && !t.haze && t.lv <= LEVELS ? grayPaths : tilePaths)[t.lv].push(d + "z");
   }
 
   // Line work as vectors, like the canvas: stroked, anti-aliased, on its own
@@ -100,10 +121,13 @@ function render(scene: Scene, width: number, height: number, pitch: number, wide
   };
   walk(scene, P, pen, REST);
 
-  const parts: string[] = [`<rect width="${width}" height="${height}" fill="${C.bg}"/>`];
-  for (let k = 1; k <= LEVELS; k++)
+  const parts: string[] = [`<rect width="${width}" height="${height}" fill="${C.bg}"/>`, ...under];
+  for (let k = 1; k <= LEVELS; k++) {
     if (tilePaths[k].length)
       parts.push(`<path fill="${ramp[k - 1]}" d="${tilePaths[k].join("")}"/>`);
+    if (grayPaths[k].length)
+      parts.push(`<path fill="${gray[k - 1]}" d="${grayPaths[k].join("")}"/>`);
+  }
   if (tilePaths[HOT].length) parts.push(`<path fill="${hot}" d="${tilePaths[HOT].join("")}"/>`);
   if (tilePaths[WARN].length)
     parts.push(`<path fill="${C.warn}" fill-opacity="0.85" d="${tilePaths[WARN].join("")}"/>`);
@@ -112,7 +136,7 @@ function render(scene: Scene, width: number, height: number, pitch: number, wide
   if (tilePaths[ORANGE].length)
     parts.push(`<path fill="${C.orange}" fill-opacity="0.85" d="${tilePaths[ORANGE].join("")}"/>`);
   parts.push(lines);
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}"><defs>${masks.join("")}</defs>${parts.join("")}</svg>`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}"><defs>${defs.join("")}${masks.join("")}</defs>${parts.join("")}</svg>`;
 }
 
 const dataUri = (svg: string) => `data:image/svg+xml;base64,${Buffer.from(svg).toString("base64")}`;

@@ -8,28 +8,28 @@
   <text class="th" x="609.5" y="28">EARNED</text>
   <path class="tbl" d="M20,40L740,40"/>
   <!-- Rows: the model as a box, its values as cells -->
-  <rect class="obj fill-1" x="20" y="45" width="126" height="24"/>
+  <rect class="obj fill-1" x="20" y="45" width="126" height="24" rx="3"/>
   <text class="sl ink" x="83" y="60" text-anchor="middle">PER VISIT</text>
   <text class="tc" x="182" y="60.2">visit completed</text>
   <text class="tc hl" x="324.5" y="60.2">nothing billed</text>
   <text class="tc" x="467" y="60.2">after each</text>
   <text class="tc" x="609.5" y="60.2">on the visit</text>
   <path class="tbl" d="M20,74L740,74"/>
-  <rect class="obj fill-1" x="20" y="79" width="126" height="24"/>
+  <rect class="obj fill-1" x="20" y="79" width="126" height="24" rx="3"/>
   <text class="sl ink" x="83" y="94" text-anchor="middle">PERIODIC</text>
   <text class="tc" x="182" y="94.2">billing day</text>
   <text class="tc hl" x="324.5" y="94.2">still billed</text>
   <text class="tc" x="467" y="94.2">each period</text>
   <text class="tc" x="609.5" y="94.2">over the term</text>
   <path class="tbl" d="M20,108L740,108"/>
-  <rect class="obj fill-1" x="20" y="113" width="126" height="24"/>
+  <rect class="obj fill-1" x="20" y="113" width="126" height="24" rx="3"/>
   <text class="sl ink" x="83" y="128" text-anchor="middle">PREPAID</text>
   <text class="tc" x="182" y="128.2">on activation</text>
   <text class="tc hl" x="324.5" y="128.2">owed a visit</text>
   <text class="tc" x="467" y="128.2">up front</text>
   <text class="tc" x="609.5" y="128.2">per visit</text>
   <path class="tbl" d="M20,142L740,142"/>
-  <rect class="obj fill-1" x="20" y="147" width="126" height="24"/>
+  <rect class="obj fill-1" x="20" y="147" width="126" height="24" rx="3"/>
   <text class="sl ink" x="83" y="162" text-anchor="middle">SEASONAL</text>
   <text class="tc" x="182" y="162.2">each round, in season</text>
   <text class="tc hl" x="324.5" y="162.2">the round moves</text>

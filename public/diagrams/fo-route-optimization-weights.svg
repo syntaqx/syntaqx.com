@@ -7,28 +7,35 @@
   <rect class="obj fill-2" x="40" y="77" width="310" height="6"/>
   <text class="sl" x="350" y="70" text-anchor="end">HIGHWAY: LONGER, FASTER</text>
   <text class="sl" x="195" y="228" text-anchor="middle">SURFACE STREETS: SHORTER, SLOWER</text>
-  <rect class="obj fill-2" x="137" y="117" width="26" height="22"/>
+  <rect class="obj fill-2" x="137" y="117" width="26" height="22" rx="3"/>
   <text class="sl ink" x="150" y="131" text-anchor="middle">A</text>
-  <rect class="obj fill-2" x="217" y="117" width="26" height="22"/>
+  <rect class="obj fill-2" x="217" y="117" width="26" height="22" rx="3"/>
   <text class="sl ink" x="230" y="131" text-anchor="middle">B</text>
-  <rect class="obj fill-2" x="297" y="117" width="26" height="22"/>
+  <rect class="obj fill-2" x="297" y="117" width="26" height="22" rx="3"/>
   <text class="sl ink" x="310" y="131" text-anchor="middle">C</text>
-  <rect class="obj fill-2" x="137" y="179" width="26" height="22"/>
+  <rect class="obj fill-2" x="137" y="179" width="26" height="22" rx="3"/>
   <text class="sl ink" x="150" y="193" text-anchor="middle">F</text>
-  <rect class="obj fill-2" x="217" y="179" width="26" height="22"/>
+  <rect class="obj fill-2" x="217" y="179" width="26" height="22" rx="3"/>
   <text class="sl ink" x="230" y="193" text-anchor="middle">E</text>
-  <rect class="obj fill-2" x="297" y="179" width="26" height="22"/>
+  <rect class="obj fill-2" x="297" y="179" width="26" height="22" rx="3"/>
   <text class="sl ink" x="310" y="193" text-anchor="middle">D</text>
-  <rect class="obj fill-2" x="42" y="147" width="60" height="24"/>
-  <rect class="obj" x="45" y="150" width="54" height="18"/>
+  <rect class="obj fill-2" x="42" y="147" width="60" height="24" rx="3"/>
+  <rect class="obj" x="45" y="150" width="54" height="18" rx="1.5"/>
   <text class="sl ink" x="72" y="162" text-anchor="middle">DEPOT</text>
   <path class="flow hl" d="M72,147L72,80L310,80L310,117" marker-end="url(#fo-rowt-ah-hl)"/>
+  <circle class="dot hl" cx="72" cy="147" r="1.8"/>
   <path class="flow hl" d="M310,139L310,179" marker-end="url(#fo-rowt-ah-hl)"/>
+  <circle class="dot hl" cx="310" cy="139" r="1.8"/>
   <path class="flow hl" d="M297,190L243,190" marker-end="url(#fo-rowt-ah-hl)"/>
+  <circle class="dot hl" cx="297" cy="190" r="1.8"/>
   <path class="flow hl" d="M230,179L230,139" marker-end="url(#fo-rowt-ah-hl)"/>
+  <circle class="dot hl" cx="230" cy="179" r="1.8"/>
   <path class="flow hl" d="M217,128L163,128" marker-end="url(#fo-rowt-ah-hl)"/>
+  <circle class="dot hl" cx="217" cy="128" r="1.8"/>
   <path class="flow hl" d="M150,139L150,179" marker-end="url(#fo-rowt-ah-hl)"/>
+  <circle class="dot hl" cx="150" cy="139" r="1.8"/>
   <path class="flow hl" d="M137,190L72,190L72,171" marker-end="url(#fo-rowt-ah-hl)"/>
+  <circle class="dot hl" cx="137" cy="190" r="1.8"/>
   <text class="sl" x="30" y="262">ORDER</text>
   <text class="tc" x="80" y="262">C D E B A F</text>
   <text class="sl" x="30" y="277">DRIVE</text>
@@ -43,28 +50,35 @@
   <rect class="obj fill-2" x="410" y="77" width="310" height="6"/>
   <text class="sl" x="720" y="70" text-anchor="end">HIGHWAY: LONGER, FASTER</text>
   <text class="sl" x="565" y="228" text-anchor="middle">SURFACE STREETS: SHORTER, SLOWER</text>
-  <rect class="obj fill-2" x="507" y="117" width="26" height="22"/>
+  <rect class="obj fill-2" x="507" y="117" width="26" height="22" rx="3"/>
   <text class="sl ink" x="520" y="131" text-anchor="middle">A</text>
-  <rect class="obj fill-2" x="587" y="117" width="26" height="22"/>
+  <rect class="obj fill-2" x="587" y="117" width="26" height="22" rx="3"/>
   <text class="sl ink" x="600" y="131" text-anchor="middle">B</text>
-  <rect class="obj fill-2" x="667" y="117" width="26" height="22"/>
+  <rect class="obj fill-2" x="667" y="117" width="26" height="22" rx="3"/>
   <text class="sl ink" x="680" y="131" text-anchor="middle">C</text>
-  <rect class="obj fill-2" x="507" y="179" width="26" height="22"/>
+  <rect class="obj fill-2" x="507" y="179" width="26" height="22" rx="3"/>
   <text class="sl ink" x="520" y="193" text-anchor="middle">F</text>
-  <rect class="obj fill-2" x="587" y="179" width="26" height="22"/>
+  <rect class="obj fill-2" x="587" y="179" width="26" height="22" rx="3"/>
   <text class="sl ink" x="600" y="193" text-anchor="middle">E</text>
-  <rect class="obj fill-2" x="667" y="179" width="26" height="22"/>
+  <rect class="obj fill-2" x="667" y="179" width="26" height="22" rx="3"/>
   <text class="sl ink" x="680" y="193" text-anchor="middle">D</text>
-  <rect class="obj fill-2" x="412" y="147" width="60" height="24"/>
-  <rect class="obj" x="415" y="150" width="54" height="18"/>
+  <rect class="obj fill-2" x="412" y="147" width="60" height="24" rx="3"/>
+  <rect class="obj" x="415" y="150" width="54" height="18" rx="1.5"/>
   <text class="sl ink" x="442" y="162" text-anchor="middle">DEPOT</text>
   <path class="flow" d="M442,171L442,190L507,190" marker-end="url(#fo-rowt-ah)"/>
+  <circle class="dot" cx="442" cy="171" r="1.8"/>
   <path class="flow" d="M533,190L587,190" marker-end="url(#fo-rowt-ah)"/>
+  <circle class="dot" cx="533" cy="190" r="1.8"/>
   <path class="flow" d="M613,190L667,190" marker-end="url(#fo-rowt-ah)"/>
+  <circle class="dot" cx="613" cy="190" r="1.8"/>
   <path class="flow" d="M680,179L680,139" marker-end="url(#fo-rowt-ah)"/>
+  <circle class="dot" cx="680" cy="179" r="1.8"/>
   <path class="flow" d="M667,128L613,128" marker-end="url(#fo-rowt-ah)"/>
+  <circle class="dot" cx="667" cy="128" r="1.8"/>
   <path class="flow" d="M587,128L533,128" marker-end="url(#fo-rowt-ah)"/>
+  <circle class="dot" cx="587" cy="128" r="1.8"/>
   <path class="flow" d="M507,128L442,128L442,147" marker-end="url(#fo-rowt-ah)"/>
+  <circle class="dot" cx="507" cy="128" r="1.8"/>
   <text class="sl" x="400" y="262">ORDER</text>
   <text class="tc" x="450" y="262">F E D C B A</text>
   <text class="sl" x="400" y="277">DRIVE</text>

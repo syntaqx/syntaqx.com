@@ -13,29 +13,35 @@
   <text class="vs" x="20" y="322">TWO PARTIES, MONEY HELD BETWEEN THEM</text>
   <path class="tbl" d="M20,428L740,428"/>
   <!-- One pipeline per lane -->
-  <rect class="obj fill-2" x="20" y="68" width="89.14" height="36"/>
+  <rect class="obj fill-2" x="20" y="68" width="89.14" height="36" rx="3"/>
   <text class="sl ink" x="64.57" y="89" text-anchor="middle">UPLOAD</text>
-  <rect class="obj fill-2" x="125.14" y="68" width="89.14" height="36"/>
+  <rect class="obj fill-2" x="125.14" y="68" width="89.14" height="36" rx="3"/>
   <text class="sl ink" x="169.71" y="89" text-anchor="middle">SCAN</text>
-  <rect class="obj fill-2" x="230.29" y="68" width="89.14" height="36"/>
+  <rect class="obj fill-2" x="230.29" y="68" width="89.14" height="36" rx="3"/>
   <text class="sl ink" x="274.86" y="89" text-anchor="middle">PROCESS</text>
-  <rect class="obj fill-2" x="335.43" y="68" width="89.14" height="36"/>
+  <rect class="obj fill-2" x="335.43" y="68" width="89.14" height="36" rx="3"/>
   <text class="sl ink" x="380" y="89" text-anchor="middle">PUBLISH</text>
-  <rect class="obj fill-2" x="440.57" y="68" width="89.14" height="36"/>
+  <rect class="obj fill-2" x="440.57" y="68" width="89.14" height="36" rx="3"/>
   <text class="sl ink" x="485.14" y="83.25" text-anchor="middle">VOTE,</text>
   <text class="sl ink" x="485.14" y="94.75" text-anchor="middle">SPREAD</text>
-  <rect class="obj fill-2" x="545.71" y="68" width="89.14" height="36"/>
+  <rect class="obj fill-2" x="545.71" y="68" width="89.14" height="36" rx="3"/>
   <text class="sl ink" x="590.29" y="83.25" text-anchor="middle">REPORT,</text>
   <text class="sl ink" x="590.29" y="94.75" text-anchor="middle">DECIDE</text>
-  <rect class="obj fill-2" x="650.86" y="68" width="89.14" height="36"/>
+  <rect class="obj fill-2" x="650.86" y="68" width="89.14" height="36" rx="3"/>
   <text class="sl ink" x="695.43" y="83.25" text-anchor="middle">AGE OUT</text>
   <text class="sl ink" x="695.43" y="94.75" text-anchor="middle">OR PURGE</text>
   <path class="flow" d="M109.14,86L125.14,86" marker-end="url(#ugp-pbl-ah)"/>
+  <circle class="dot" cx="109.14" cy="86" r="1.8"/>
   <path class="flow" d="M214.29,86L230.29,86" marker-end="url(#ugp-pbl-ah)"/>
+  <circle class="dot" cx="214.29" cy="86" r="1.8"/>
   <path class="flow" d="M319.43,86L335.43,86" marker-end="url(#ugp-pbl-ah)"/>
+  <circle class="dot" cx="319.43" cy="86" r="1.8"/>
   <path class="flow" d="M424.57,86L440.57,86" marker-end="url(#ugp-pbl-ah)"/>
+  <circle class="dot" cx="424.57" cy="86" r="1.8"/>
   <path class="flow" d="M529.71,86L545.71,86" marker-end="url(#ugp-pbl-ah)"/>
+  <circle class="dot" cx="529.71" cy="86" r="1.8"/>
   <path class="flow" d="M634.86,86L650.86,86" marker-end="url(#ugp-pbl-ah)"/>
+  <circle class="dot" cx="634.86" cy="86" r="1.8"/>
   <text class="sl" x="64.57" y="120" text-anchor="middle">SIGNED URL,</text>
   <text class="sl" x="64.57" y="131.5" text-anchor="middle">BYTES STRAIGHT</text>
   <text class="sl" x="64.57" y="143" text-anchor="middle">TO STORAGE</text>
@@ -54,23 +60,27 @@
   <text class="sl" x="590.29" y="131.5" text-anchor="middle">APPEAL</text>
   <text class="sl" x="695.43" y="120" text-anchor="middle">THE CASE</text>
   <text class="sl" x="695.43" y="131.5" text-anchor="middle">OUTLIVES IT</text>
-  <rect class="obj fill-2" x="20" y="204" width="89.14" height="36"/>
+  <rect class="obj fill-2" x="20" y="204" width="89.14" height="36" rx="3"/>
   <text class="sl ink" x="64.57" y="225" text-anchor="middle">GO LIVE</text>
-  <rect class="obj fill-2" x="125.14" y="204" width="89.14" height="36"/>
+  <rect class="obj fill-2" x="125.14" y="204" width="89.14" height="36" rx="3"/>
   <text class="sl ink" x="169.71" y="219.25" text-anchor="middle">TRANSCODE,</text>
   <text class="sl ink" x="169.71" y="230.75" text-anchor="middle">DELIVER</text>
-  <rect class="obj fill-2" x="230.29" y="204" width="89.14" height="36"/>
+  <rect class="obj fill-2" x="230.29" y="204" width="89.14" height="36" rx="3"/>
   <text class="sl ink" x="274.86" y="225" text-anchor="middle">INTERACT</text>
-  <rect class="obj fill-2" x="335.43" y="204" width="89.14" height="36"/>
+  <rect class="obj fill-2" x="335.43" y="204" width="89.14" height="36" rx="3"/>
   <text class="sl ink" x="380" y="219.25" text-anchor="middle">MODERATE</text>
   <text class="sl ink" x="380" y="230.75" text-anchor="middle">LIVE</text>
-  <rect class="obj fill-2" x="440.57" y="204" width="89.14" height="36"/>
+  <rect class="obj fill-2" x="440.57" y="204" width="89.14" height="36" rx="3"/>
   <text class="sl ink" x="485.14" y="219.25" text-anchor="middle">END</text>
   <text class="sl ink" x="485.14" y="230.75" text-anchor="middle">AND KEEP</text>
   <path class="flow" d="M109.14,222L125.14,222" marker-end="url(#ugp-pbl-ah)"/>
+  <circle class="dot" cx="109.14" cy="222" r="1.8"/>
   <path class="flow" d="M214.29,222L230.29,222" marker-end="url(#ugp-pbl-ah)"/>
+  <circle class="dot" cx="214.29" cy="222" r="1.8"/>
   <path class="flow" d="M319.43,222L335.43,222" marker-end="url(#ugp-pbl-ah)"/>
+  <circle class="dot" cx="319.43" cy="222" r="1.8"/>
   <path class="flow" d="M424.57,222L440.57,222" marker-end="url(#ugp-pbl-ah)"/>
+  <circle class="dot" cx="424.57" cy="222" r="1.8"/>
   <text class="sl" x="64.57" y="256" text-anchor="middle">STREAM KEY,</text>
   <text class="sl" x="64.57" y="267.5" text-anchor="middle">INGEST EDGE</text>
   <text class="sl" x="169.71" y="256" text-anchor="middle">LADDER, CDN,</text>
@@ -81,30 +91,36 @@
   <text class="sl" x="380" y="267.5" text-anchor="middle">AND AUDIO</text>
   <text class="sl" x="485.14" y="256" text-anchor="middle">VOD, CLIPS,</text>
   <text class="sl" x="485.14" y="267.5" text-anchor="middle">MUSIC MUTED</text>
-  <rect class="obj fill-2" x="20" y="340" width="89.14" height="36"/>
+  <rect class="obj fill-2" x="20" y="340" width="89.14" height="36" rx="3"/>
   <text class="sl ink" x="64.57" y="361" text-anchor="middle">SUPPLY</text>
-  <rect class="obj fill-2" x="125.14" y="340" width="89.14" height="36"/>
+  <rect class="obj fill-2" x="125.14" y="340" width="89.14" height="36" rx="3"/>
   <text class="sl ink" x="169.71" y="355.25" text-anchor="middle">SEARCH</text>
   <text class="sl ink" x="169.71" y="366.75" text-anchor="middle">AND BOOK</text>
-  <rect class="obj fill-2" x="230.29" y="340" width="89.14" height="36"/>
+  <rect class="obj fill-2" x="230.29" y="340" width="89.14" height="36" rx="3"/>
   <text class="sl ink" x="274.86" y="355.25" text-anchor="middle">HOLD</text>
   <text class="sl ink" x="274.86" y="366.75" text-anchor="middle">THE MONEY</text>
-  <rect class="obj fill-2" x="335.43" y="340" width="89.14" height="36"/>
+  <rect class="obj fill-2" x="335.43" y="340" width="89.14" height="36" rx="3"/>
   <text class="sl ink" x="380" y="361" text-anchor="middle">HAND OFF</text>
-  <rect class="obj fill-2" x="440.57" y="340" width="89.14" height="36"/>
+  <rect class="obj fill-2" x="440.57" y="340" width="89.14" height="36" rx="3"/>
   <text class="sl ink" x="485.14" y="355.25" text-anchor="middle">RETURN</text>
   <text class="sl ink" x="485.14" y="366.75" text-anchor="middle">AND CLAIM</text>
-  <rect class="obj fill-2" x="545.71" y="340" width="89.14" height="36"/>
+  <rect class="obj fill-2" x="545.71" y="340" width="89.14" height="36" rx="3"/>
   <text class="sl ink" x="590.29" y="361" text-anchor="middle">REVIEW</text>
-  <rect class="obj fill-2" x="650.86" y="340" width="89.14" height="36"/>
+  <rect class="obj fill-2" x="650.86" y="340" width="89.14" height="36" rx="3"/>
   <text class="sl ink" x="695.43" y="355.25" text-anchor="middle">CANCEL,</text>
   <text class="sl ink" x="695.43" y="366.75" text-anchor="middle">DISPUTE</text>
   <path class="flow" d="M109.14,358L125.14,358" marker-end="url(#ugp-pbl-ah)"/>
+  <circle class="dot" cx="109.14" cy="358" r="1.8"/>
   <path class="flow" d="M214.29,358L230.29,358" marker-end="url(#ugp-pbl-ah)"/>
+  <circle class="dot" cx="214.29" cy="358" r="1.8"/>
   <path class="flow" d="M319.43,358L335.43,358" marker-end="url(#ugp-pbl-ah)"/>
+  <circle class="dot" cx="319.43" cy="358" r="1.8"/>
   <path class="flow" d="M424.57,358L440.57,358" marker-end="url(#ugp-pbl-ah)"/>
+  <circle class="dot" cx="424.57" cy="358" r="1.8"/>
   <path class="flow" d="M529.71,358L545.71,358" marker-end="url(#ugp-pbl-ah)"/>
+  <circle class="dot" cx="529.71" cy="358" r="1.8"/>
   <path class="flow" d="M634.86,358L650.86,358" marker-end="url(#ugp-pbl-ah)"/>
+  <circle class="dot" cx="634.86" cy="358" r="1.8"/>
   <text class="sl" x="64.57" y="392" text-anchor="middle">IDENTITY, BANK,</text>
   <text class="sl" x="64.57" y="403.5" text-anchor="middle">TAX, ELIGIBLE</text>
   <text class="sl" x="64.57" y="415" text-anchor="middle">VEHICLE</text>

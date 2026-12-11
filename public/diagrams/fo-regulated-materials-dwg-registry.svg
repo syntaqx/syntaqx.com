@@ -60,19 +60,22 @@
   <path class="ctr" d="M160,531L160,751"/>
   <path class="ctr" d="M50,641L270,641"/>
   <rect class="obj fill-1" x="148" y="633" width="24" height="16"/>
+  <rect class="pill" x="206" y="605" width="41.6" height="16" rx="8"/>
   <circle class="dot" cx="172" cy="637" r="1.6"/>
   <path class="leader" d="M172,637L196,613H206"/>
-  <text class="sl ink" x="210" y="616">SITE</text>
+  <text class="sl ink" x="212" y="616.5">SITE</text>
   <rect class="obj fill-2" x="205" y="546" width="66" height="38"/>
+  <rect class="pill" x="303" y="557" width="56.4" height="16" rx="8"/>
   <circle class="dot" cx="271" cy="565" r="1.6"/>
   <path class="leader" d="M271,565L293,565H303"/>
-  <text class="sl ink" x="307" y="568">LISTED</text>
-  <text class="vs" x="307" y="579">GETS NOTICE</text>
+  <text class="sl ink" x="309" y="568.5">LISTED</text>
+  <text class="vs" x="309" y="584">GETS NOTICE</text>
   <rect class="obj fill-2" x="272" y="681" width="38" height="38"/>
+  <rect class="pill" x="342" y="692" width="56.4" height="16" rx="8"/>
   <circle class="dot" cx="310" cy="700" r="1.6"/>
   <path class="leader" d="M310,700L332,700H342"/>
-  <text class="sl ink" x="346" y="703">LISTED</text>
-  <text class="vs" x="346" y="714">NO NOTICE</text>
+  <text class="sl ink" x="348" y="703.5">LISTED</text>
+  <text class="vs" x="348" y="719">NO NOTICE</text>
   <path class="ext" d="M60,644L60,679"/>
   <path class="ext" d="M160,652L160,679"/>
   <path class="dim" d="M60,675L160,675" marker-start="url(#fo-rmn-ah)" marker-end="url(#fo-rmn-ah)"/>

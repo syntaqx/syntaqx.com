@@ -1,4 +1,13 @@
-import { CYL_FRONT, cylSide, circle, type Projector, type Scene, type V2, type V3 } from "./iso";
+import {
+  CYL_FRONT,
+  cylSide,
+  circle,
+  slabSides,
+  type Projector,
+  type Scene,
+  type V2,
+  type V3,
+} from "./iso";
 
 /*
  * Tile geometry shared by the live canvas and the OG renderer. Every solid
@@ -52,6 +61,8 @@ export interface Tile {
   lv: number;
   /** The face's color mark: 0 plain, 1 accent, 2 warn, 3 good, 4 orange. */
   mark: number;
+  /** Background haze rather than a solid face: keeps the brand tint when solids go neutral. */
+  haze?: boolean;
 }
 
 /** A face as a parametric surface in output units, u and v in 0..1. */
@@ -68,6 +79,8 @@ interface Face {
   tone: (u: number) => number;
   /** 0 plain, 1 accent, 2 warn, 3 good, 4 orange */
   mark: number;
+  /** A plane's top: filled translucent, so stacked layers read as glass. */
+  sheet?: boolean;
 }
 
 const dist = (a: V2, b: V2) => Math.hypot(a[0] - b[0], a[1] - b[1]);
@@ -146,11 +159,20 @@ function faces(scene: Scene, P: Projector, g: number, light: number): Face[] {
     if (p.kind === "plane" && !p.dashed) {
       const pts = p.pts.map(P);
       const tone = p.v + 0.03;
-      if (pts.length === 4) out.push(quadFace(pts, g, tone, 0));
+      // A plate's edges: lit like a box's sides, a step above its top.
+      const sides = slabSides(p.pts, p.slab);
+      if (sides) {
+        out.push(quadFace(sides.left.map(P), g, tone + 0.12 - light * 0.05, 0));
+        out.push(quadFace(sides.right.map(P), g, tone + 0.04 + light * 0.05, 0));
+      }
+      if (pts.length === 4) out.push({ ...quadFace(pts, g, tone, 0), sheet: true });
       // Any other polygon: a fan of triangles, each a quad with a collapsed corner.
       else
         for (let k = 1; k + 1 < pts.length; k++)
-          out.push(quadFace([pts[0], pts[k], pts[k + 1], pts[k + 1]], g, tone, 0));
+          out.push({
+            ...quadFace([pts[0], pts[k], pts[k + 1], pts[k + 1]], g, tone, 0),
+            sheet: true,
+          });
     }
     if (p.kind === "box" && !p.ghost) {
       const b = p.box;
@@ -392,7 +414,7 @@ export function tiles(
         [x + size, y + size],
         [x, y + size],
       ];
-      if (!covered(pts, 0)) out.push({ pts, lv, mark: 0 });
+      if (!covered(pts, 0)) out.push({ pts, lv, mark: 0, haze: true });
     }
 
   fs.forEach((f, n) =>
@@ -403,5 +425,47 @@ export function tiles(
       if (pts && !covered(pts, n + 1)) out.push({ pts, lv: level(lv, f.mark), mark: f.mark });
     }),
   );
+  return out;
+}
+
+/** A solid face as one polygon: its outline, mean tone (0..1) and color mark. */
+export interface Solid {
+  pts: V2[];
+  tone: number;
+  mark: number;
+  sheet?: boolean;
+}
+
+/**
+ * The scene's solid faces in painter's order, whole: filled under the tiles so
+ * a face reads as a surface, not a sieve of cells over the background.
+ */
+export function solids(scene: Scene, P: Projector, light: number): Solid[] {
+  return faces(scene, P, 8, light).map((f) => ({
+    pts: f.outline,
+    tone: f.rings ? f.tone(0) : (f.tone(0.25) + f.tone(0.5) + f.tone(0.75)) / 3,
+    mark: f.mark,
+    sheet: f.sheet,
+  }));
+}
+
+/**
+ * Where a glow goes: under each lit accent solid (box or cylinder), centered
+ * on its footprint, with a radius in output units: twice its footprint, capped
+ * so a tall or large accent doesn't flood the frame.
+ */
+export function glows(scene: Scene, P: Projector): { x: number; y: number; r: number }[] {
+  const out: { x: number; y: number; r: number }[] = [];
+  for (const p of scene.parts) {
+    if (p.kind === "box" && p.accent && !p.soft && !p.ghost) {
+      const b = p.box;
+      const [x, y] = P([b.x + b.a / 2, b.y + b.b / 2, b.z + b.h / 3]);
+      out.push({ x, y, r: Math.min(5, Math.max(b.a, b.b, b.h * 0.5) * 2) * P.sc });
+    }
+    if (p.kind === "cyl" && p.accent && !p.soft) {
+      const [x, y] = P([p.cx, p.cy, p.z + p.h / 3]);
+      out.push({ x, y, r: Math.min(5, Math.max(p.r * 2, p.h * 0.5) * 2) * P.sc });
+    }
+  }
   return out;
 }

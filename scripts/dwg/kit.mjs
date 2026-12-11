@@ -292,17 +292,29 @@ export function sheet({ prefix, width, height = 0, inset = 10, radius = 10, fram
       return s;
     },
 
-    /** Callout: dot on the feature, leader to (ex, ey), shoulder, label. `dir` 1 = right, -1 = left. */
+    /**
+     * Callout: dot on the feature, leader to (ex, ey), shoulder, label in a
+     * pill. `dir` 1 = right, -1 = left.
+     */
     callout(px, py, ex, ey, label, { dir, cls = "sl ink", sub } = {}) {
       const d = dir ?? (ex >= px ? 1 : -1);
+      const pw = widthOf(String(label), cls) + 12;
       s.add(
+        el("rect", {
+          class: "pill",
+          x: d > 0 ? ex + 10 : ex - 10 - pw,
+          y: ey - 8,
+          width: pw,
+          height: 16,
+          rx: 8,
+        }),
         el("circle", { class: "dot", cx: px, cy: py, r: 1.6 }),
         el("path", {
           class: "leader",
           d: `M${f(px)},${f(py)}L${f(ex)},${f(ey)}H${f(ex + d * 10)}`,
         }),
-        text(ex + d * 14, ey + 3, label, cls, d > 0 ? "start" : "end"),
-        sub ? text(ex + d * 14, ey + 14, sub, "vs", d > 0 ? "start" : "end") : null,
+        text(ex + d * 16, ey + 3.5, label, cls, d > 0 ? "start" : "end"),
+        sub ? text(ex + d * 16, ey + 19, sub, "vs", d > 0 ? "start" : "end") : null,
       );
       return s;
     },
@@ -460,14 +472,14 @@ export function sheet({ prefix, width, height = 0, inset = 10, radius = 10, fram
           box,
         );
       } else {
-        if (kind === "actor") s.rect(x + 3, y + 3, w, h, hl ? "obj hl" : "obj fill-1");
+        if (kind === "actor") s.rect(x + 3, y + 3, w, h, hl ? "obj hl" : "obj fill-1", { rx: 3 });
         s.rect(x, y, w, h, kind === "actor" && !hl ? "obj plate" : box, {
-          rx: kind === "state" ? 6 : null,
+          rx: kind === "state" ? 6 : 3,
         });
         // A ghost's inner outline is dashed too: a solid one inside a dashed box reads as broken.
         if (end)
-          s.rect(x + 3, y + 3, w - 6, h - 6, hl ? "obj hl" : kind === "ghost" ? "slot" : "obj", {
-            rx: kind === "state" ? 4 : null,
+          s.rect(x + 3, y + 3, w - 6, h - 6, hl ? "obj hl in" : kind === "ghost" ? "slot" : "obj", {
+            rx: kind === "state" ? 4 : 1.5,
           });
         if (kind === "store") s.line(x + 9, y, x + 9, y + h, hl ? "obj hl" : "obj");
       }
@@ -519,8 +531,8 @@ export function sheet({ prefix, width, height = 0, inset = 10, radius = 10, fram
     /**
      * Orthogonal connector through `points` ([[x, y], ...]), arrow at the
      * end. Options: `hl` accent, `alt` dashed (an exception or exit path),
-     * `arrow` 'end' (default) | 'both' | 'none', `start` 'dot' for a dot on
-     * the first point, `label` (string, "\n" for lines) placed on segment
+     * `arrow` 'end' (default) | 'both' | 'none', `start` 'dot' (default, but
+     * 'none' with arrow 'both') or 'none' for the first point, `label` (string, "\n" for lines) placed on segment
      * `seg` (default the longest) on `side` ('above' | 'below' for a
      * horizontal segment, 'right' | 'left' for a vertical one), shifted
      * along the segment by `shift` (0 = middle, -1 / 1 = the ends) and off
@@ -554,8 +566,16 @@ export function sheet({ prefix, width, height = 0, inset = 10, radius = 10, fram
         "marker-end": arrow === "none" ? null : m,
         "marker-start": arrow === "both" ? m : null,
       });
-      if (start === "dot")
-        s.add(el("circle", { class: "dot", cx: points[0][0], cy: points[0][1], r: 1.8 }));
+      // Every connector leaves its source at a dot, unless an arrowhead sits there.
+      if ((start ?? (arrow === "both" ? "none" : "dot")) === "dot")
+        s.add(
+          el("circle", {
+            class: hl ? "dot hl" : "dot",
+            cx: points[0][0],
+            cy: points[0][1],
+            r: 1.8,
+          }),
+        );
       if (label != null) {
         const segs = points.slice(1).map((p, i) => [points[i], p]);
         const k = seg ?? segs.reduce((best, sg, i) => (len(sg) > len(segs[best]) ? i : best), 0);
@@ -1175,11 +1195,13 @@ export function sheet({ prefix, width, height = 0, inset = 10, radius = 10, fram
      * matrix(.94k .17k -.34k .47k tx ty-z) so upper plates cover lower ones.
      * `draw(p)` returns the layer's content in plate coordinates using p.rect /
      * p.line / p.circle / p.path (no text: it would shear). Projection lines
-     * run through the plate corners behind the plates. Labels go to the left
+     * run through the plate corners behind the plates. Each plate stands on
+     * a slab `slab` deep (screen px, 0 for a bare sheet), its front and
+     * right sides shaded. Labels go to the left
      * at `labelX` with a leader from the plate's front-left corner. Returns
      * the screen point helper P(x, y, z).
      */
-    exploded({ tx, ty, w, d, gap, k = 1, labelX, layers, plateCls = "obj plate" }) {
+    exploded({ tx, ty, w, d, gap, k = 1, labelX, layers, plateCls = "obj plate", slab = 5 }) {
       const a = 0.94 * k,
         b = 0.17 * k,
         c = -0.34 * k,
@@ -1207,6 +1229,15 @@ export function sheet({ prefix, width, height = 0, inset = 10, radius = 10, fram
       layers.forEach((L, i) => {
         const z = i * gap;
         s.comment(`${L.label}`);
+        if (slab > 0) {
+          const side = (p0, p1, cls) =>
+            s.path(
+              `M${f(p0[0])},${f(p0[1])}L${f(p1[0])},${f(p1[1])}L${f(p1[0])},${f(p1[1] + slab)}L${f(p0[0])},${f(p0[1] + slab)}Z`,
+              cls,
+            );
+          side(P(0, d, z), P(w, d, z), "obj fill-1");
+          side(P(w, d, z), P(w, 0, z), "obj fill-2");
+        }
         s.add(
           el(
             "g",

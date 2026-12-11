@@ -13,6 +13,7 @@
   <text class="tc" x="287.5" y="132" text-anchor="middle">[[x, y], ...]</text>
   <!-- LineString -->
   <path class="flow" d="M420,82L460,82L460,36L525,36"/>
+  <circle class="dot" cx="420" cy="82" r="1.8"/>
   <path class="dot" d="M417.8,82a2.2,2.2 0 1,0 4.4,0a2.2,2.2 0 1,0 -4.4,0"/>
   <path class="dot" d="M457.8,82a2.2,2.2 0 1,0 4.4,0a2.2,2.2 0 1,0 -4.4,0"/>
   <path class="dot" d="M457.8,36a2.2,2.2 0 1,0 4.4,0a2.2,2.2 0 1,0 -4.4,0"/>
@@ -21,10 +22,12 @@
   <text class="tc" x="472.5" y="132" text-anchor="middle">[[x, y], ...]</text>
   <!-- MultiLineString -->
   <path class="flow" d="M601,38L651,38L651,60"/>
+  <circle class="dot" cx="601" cy="38" r="1.8"/>
   <path class="dot" d="M598.8,38a2.2,2.2 0 1,0 4.4,0a2.2,2.2 0 1,0 -4.4,0"/>
   <path class="dot" d="M648.8,38a2.2,2.2 0 1,0 4.4,0a2.2,2.2 0 1,0 -4.4,0"/>
   <path class="dot" d="M648.8,60a2.2,2.2 0 1,0 4.4,0a2.2,2.2 0 1,0 -4.4,0"/>
   <path class="flow" d="M654,84L714,84L714,50"/>
+  <circle class="dot" cx="654" cy="84" r="1.8"/>
   <path class="dot" d="M651.8,84a2.2,2.2 0 1,0 4.4,0a2.2,2.2 0 1,0 -4.4,0"/>
   <path class="dot" d="M711.8,84a2.2,2.2 0 1,0 4.4,0a2.2,2.2 0 1,0 -4.4,0"/>
   <path class="dot" d="M711.8,50a2.2,2.2 0 1,0 4.4,0a2.2,2.2 0 1,0 -4.4,0"/>
@@ -42,6 +45,7 @@
   <!-- GeometryCollection -->
   <path class="dot" d="M510.3,178a2.2,2.2 0 1,0 4.4,0a2.2,2.2 0 1,0 -4.4,0"/>
   <path class="flow" d="M506.5,220L556.5,220L556.5,200"/>
+  <circle class="dot" cx="506.5" cy="220" r="1.8"/>
   <path class="dot" d="M504.3,220a2.2,2.2 0 1,0 4.4,0a2.2,2.2 0 1,0 -4.4,0"/>
   <path class="dot" d="M554.3,220a2.2,2.2 0 1,0 4.4,0a2.2,2.2 0 1,0 -4.4,0"/>
   <path class="dot" d="M554.3,200a2.2,2.2 0 1,0 4.4,0a2.2,2.2 0 1,0 -4.4,0"/>

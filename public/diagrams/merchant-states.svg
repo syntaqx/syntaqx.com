@@ -13,16 +13,22 @@
   <text class="tc" x="685" y="114" text-anchor="middle">rejected</text>
   <!-- Transitions -->
   <path class="flow hl" d="M220,111L283.33,111" marker-end="url(#mst-ah-hl)"/>
+  <circle class="dot hl" cx="220" cy="111" r="1.8"/>
   <text class="sl hl ko" x="251.67" y="106" text-anchor="middle">VERIFIED</text>
   <path class="flow alt" d="M393.33,111L456.67,111" marker-end="url(#mst-ah)"/>
+  <circle class="dot" cx="393.33" cy="111" r="1.8"/>
   <text class="sl ko" x="425" y="106" text-anchor="middle">OVERDUE</text>
   <path class="flow" d="M484.17,96L484.17,72L365.83,72L365.83,96" marker-end="url(#mst-ah)"/>
+  <circle class="dot" cx="484.17" cy="96" r="1.8"/>
   <text class="sl ko" x="425" y="67" text-anchor="middle">REQUIREMENT MET</text>
   <!-- From any state to rejected -->
   <path class="flow alt" d="M165,96L165,40L685,40L685,96" marker-end="url(#mst-ah)"/>
+  <circle class="dot" cx="165" cy="96" r="1.8"/>
   <text class="sl ko" x="425" y="35" text-anchor="middle">FROM ANY STATE: FAILED VERIFICATION, A PROHIBITED BUSINESS, OR CONFIRMED FRAUD</text>
   <path class="flow alt" d="M310.83,96L310.83,40"/>
+  <circle class="dot" cx="310.83" cy="96" r="1.8"/>
   <path class="flow alt" d="M539.17,96L539.17,40"/>
+  <circle class="dot" cx="539.17" cy="96" r="1.8"/>
   <!-- What each state allows -->
   <text class="th" x="20" y="151">PAYMENTS</text>
   <text class="tc" x="165" y="151" text-anchor="middle">limited or no</text>
@@ -39,10 +45,12 @@
   <path class="tbl" d="M20,184L740,184"/>
   <!-- Legend -->
   <path class="flow hl" d="M110,210L132,210" marker-end="url(#mst-ah-hl)"/>
+  <circle class="dot hl" cx="110" cy="210" r="1.8"/>
   <text class="sl" x="140" y="213">THE WAY TO ACTIVE</text>
   <path class="flow alt" d="M277.6,210L299.6,210" marker-end="url(#mst-ah)"/>
+  <circle class="dot" cx="277.6" cy="210" r="1.8"/>
   <text class="sl" x="307.6" y="213">RESTRICTS OR REJECTS</text>
-  <rect class="obj fill-2" x="469.6" y="205" width="22" height="10"/>
-  <rect class="obj" x="472.6" y="208" width="16" height="4"/>
+  <rect class="obj fill-2" x="469.6" y="205" width="22" height="10" rx="3"/>
+  <rect class="obj" x="472.6" y="208" width="16" height="4" rx="1.5"/>
   <text class="sl" x="499.6" y="213">TERMINAL STATE</text>
 </svg>

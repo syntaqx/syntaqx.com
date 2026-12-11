@@ -15,15 +15,23 @@
   <text class="sl ink" x="680" y="101" text-anchor="middle">WITH AGENCY</text>
   <!-- Forward on policy days -->
   <path class="flow" d="M140,98L170,98" marker-end="url(#fo-car-ah)"/>
+  <circle class="dot" cx="140" cy="98" r="1.8"/>
   <path class="flow" d="M290,98L320,98" marker-end="url(#fo-car-ah)"/>
+  <circle class="dot" cx="290" cy="98" r="1.8"/>
   <path class="flow" d="M440,98L470,98" marker-end="url(#fo-car-ah)"/>
+  <circle class="dot" cx="440" cy="98" r="1.8"/>
   <path class="flow alt" d="M590,98L620,98" marker-end="url(#fo-car-ah)"/>
+  <circle class="dot" cx="590" cy="98" r="1.8"/>
   <!-- A payment that clears the balance returns to current -->
   <path class="flow hl" d="M680,84L680,46L80,46L80,84" marker-end="url(#fo-car-ah-hl)"/>
+  <circle class="dot hl" cx="680" cy="84" r="1.8"/>
   <text class="sl hl ko" x="380" y="41" text-anchor="middle">A PAYMENT THAT CLEARS THE BALANCE RETURNS THE ACCOUNT TO CURRENT</text>
   <path class="flow hl" d="M230,84L230,46"/>
+  <circle class="dot hl" cx="230" cy="84" r="1.8"/>
   <path class="flow hl" d="M380,84L380,46"/>
+  <circle class="dot hl" cx="380" cy="84" r="1.8"/>
   <path class="flow hl" d="M530,84L530,46"/>
+  <circle class="dot hl" cx="530" cy="84" r="1.8"/>
   <!-- What each state means -->
   <text class="sl" x="80" y="128" text-anchor="middle">AUTOPAY RUNS</text>
   <text class="sl" x="80" y="139.5" text-anchor="middle">VISITS BOOKED</text>

@@ -31,9 +31,10 @@
   <text class="sl ink" x="355.5" y="256" text-anchor="middle">26.21</text>
   <text class="sl ink" x="453.5" y="256" text-anchor="middle">26.22</text>
   <text class="sl ink" x="576" y="256" text-anchor="middle">26.23</text>
+  <rect class="pill" x="677.5" y="245" width="41.2" height="16" rx="8"/>
   <circle class="dot" cx="649.5" cy="253" r="1.6"/>
   <path class="leader" d="M649.5,253L667.5,253H677.5"/>
-  <text class="sl ink" x="681.5" y="256">26.24</text>
+  <text class="sl ink" x="683.5" y="256.5">26.24</text>
   <path class="ext" d="M110.5,233L110.5,210"/>
   <path class="ext" d="M649.5,233L649.5,210"/>
   <path class="dim hl" d="M110.5,214L649.5,214" marker-start="url(#gm-lo-ah-hl)" marker-end="url(#gm-lo-ah-hl)"/>

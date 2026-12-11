@@ -3,28 +3,33 @@
   <defs><marker id="fo-ro-ah" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="6" markerHeight="6" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path class="ah ink" d="M0,1.6L10,5L0,8.4Z"/></marker><marker id="fo-ro-ah-hl" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="6" markerHeight="6" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path class="ah hl" d="M0,1.6L10,5L0,8.4Z"/></marker></defs>
   <!-- Pipeline -->
   <text class="sl" x="100" y="28" text-anchor="middle">BUILD</text>
-  <rect class="obj fill-2" x="50" y="40" width="100" height="28"/>
+  <rect class="obj fill-2" x="50" y="40" width="100" height="28" rx="3"/>
   <text class="sl ink" x="100" y="57" text-anchor="middle">SNAPSHOT</text>
   <text class="sl" x="216" y="28" text-anchor="middle">ENGINE</text>
-  <rect class="obj fill-2" x="166" y="40" width="100" height="28"/>
+  <rect class="obj fill-2" x="166" y="40" width="100" height="28" rx="3"/>
   <text class="sl ink" x="216" y="57" text-anchor="middle">TRAVEL MATRIX</text>
   <text class="sl" x="332" y="28" text-anchor="middle">SOLVER</text>
-  <rect class="obj fill-2" x="282" y="40" width="100" height="28"/>
+  <rect class="obj fill-2" x="282" y="40" width="100" height="28" rx="3"/>
   <text class="sl ink" x="332" y="57" text-anchor="middle">ASYNC JOB</text>
   <text class="sl" x="448" y="28" text-anchor="middle">RESULT</text>
-  <rect class="obj fill-2" x="398" y="40" width="100" height="28"/>
+  <rect class="obj fill-2" x="398" y="40" width="100" height="28" rx="3"/>
   <text class="sl ink" x="448" y="57" text-anchor="middle">CANDIDATE</text>
   <text class="sl" x="564" y="28" text-anchor="middle">GATE</text>
-  <rect class="obj hl" x="514" y="40" width="100" height="28"/>
+  <rect class="obj hl" x="514" y="40" width="100" height="28" rx="3"/>
   <text class="sl ink" x="564" y="57" text-anchor="middle">VERSION CHECK</text>
   <text class="sl" x="680" y="28" text-anchor="middle">COMMIT</text>
-  <rect class="obj hl" x="630" y="40" width="100" height="28"/>
+  <rect class="obj hl" x="630" y="40" width="100" height="28" rx="3"/>
   <text class="sl ink" x="680" y="57" text-anchor="middle">APPLY</text>
   <path class="flow" d="M150,54L166,54" marker-end="url(#fo-ro-ah)"/>
+  <circle class="dot" cx="150" cy="54" r="1.8"/>
   <path class="flow" d="M266,54L282,54" marker-end="url(#fo-ro-ah)"/>
+  <circle class="dot" cx="266" cy="54" r="1.8"/>
   <path class="flow" d="M382,54L398,54" marker-end="url(#fo-ro-ah)"/>
+  <circle class="dot" cx="382" cy="54" r="1.8"/>
   <path class="flow" d="M498,54L514,54" marker-end="url(#fo-ro-ah)"/>
+  <circle class="dot" cx="498" cy="54" r="1.8"/>
   <path class="flow hl" d="M614,54L630,54" marker-end="url(#fo-ro-ah-hl)"/>
+  <circle class="dot hl" cx="614" cy="54" r="1.8"/>
   <text class="sl" x="100" y="84" text-anchor="middle">VISITS, SHIFTS,</text>
   <text class="sl" x="100" y="95.5" text-anchor="middle">PINS, VERSION</text>
   <text class="sl" x="216" y="84" text-anchor="middle">OPEN-SOURCE ENGINE</text>
@@ -38,11 +43,13 @@
   <text class="sl hl" x="680" y="84" text-anchor="middle">ONE TRANSACTION,</text>
   <text class="sl hl" x="680" y="95.5" text-anchor="middle">RUN ID ON STOPS</text>
   <!-- Unassigned work -->
-  <rect class="obj fill-1" x="388" y="133.5" width="120" height="26"/>
+  <rect class="obj fill-1" x="388" y="133.5" width="120" height="26" rx="3"/>
   <path class="obj" d="M397,133.5L397,159.5"/>
   <text class="sl ink" x="452.5" y="149.5" text-anchor="middle">POOL + REASONS</text>
   <path class="flow" d="M448,105.5L448,133.5" marker-end="url(#fo-ro-ah)"/>
+  <circle class="dot" cx="448" cy="105.5" r="1.8"/>
   <!-- Stale: discard and rebuild -->
   <path class="flow alt" d="M564,105.5L564,185.5L34,185.5L34,54L50,54" marker-end="url(#fo-ro-ah)"/>
+  <circle class="dot" cx="564" cy="105.5" r="1.8"/>
   <text class="sl ko" x="299" y="197.5" text-anchor="middle">A VERSION CHANGED WHILE IT RAN: DISCARD THE RESULT, RE-SOLVE FROM A NEW SNAPSHOT</text>
 </svg>

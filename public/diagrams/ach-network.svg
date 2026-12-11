@@ -19,25 +19,25 @@
   <text class="vs" x="20" y="313">INVOICES</text>
   <path class="tbl" d="M20,334L740,334"/>
   <!-- Parties -->
-  <rect class="obj fill-1" x="180" y="39" width="100" height="28"/>
-  <rect class="obj plate" x="177" y="36" width="100" height="28"/>
+  <rect class="obj fill-1" x="180" y="39" width="100" height="28" rx="3"/>
+  <rect class="obj plate" x="177" y="36" width="100" height="28" rx="3"/>
   <text class="sl ink" x="227" y="53" text-anchor="middle">ORIGINATOR</text>
   <text class="vs" x="227" y="82" text-anchor="middle">HAS THE</text>
   <text class="vs" x="227" y="93" text-anchor="middle">AUTHORIZATION</text>
-  <rect class="obj fill-2" x="291" y="36" width="100" height="28"/>
+  <rect class="obj fill-2" x="291" y="36" width="100" height="28" rx="3"/>
   <text class="sl ink" x="341" y="53" text-anchor="middle">ODFI</text>
   <text class="vs" x="341" y="82" text-anchor="middle">SUBMITS,</text>
   <text class="vs" x="341" y="93" text-anchor="middle">AND IS LIABLE</text>
-  <rect class="obj fill-2" x="405" y="36" width="100" height="28"/>
+  <rect class="obj fill-2" x="405" y="36" width="100" height="28" rx="3"/>
   <text class="sl ink" x="455" y="53" text-anchor="middle">ACH OPERATOR</text>
   <text class="vs" x="455" y="82" text-anchor="middle">THE FED, OR A</text>
   <text class="vs" x="455" y="93" text-anchor="middle">PRIVATE OPERATOR</text>
-  <rect class="obj fill-2" x="519" y="36" width="100" height="28"/>
+  <rect class="obj fill-2" x="519" y="36" width="100" height="28" rx="3"/>
   <text class="sl ink" x="569" y="53" text-anchor="middle">RDFI</text>
   <text class="vs" x="569" y="82" text-anchor="middle">POSTS</text>
   <text class="vs" x="569" y="93" text-anchor="middle">THE ENTRY</text>
-  <rect class="obj fill-1" x="636" y="39" width="100" height="28"/>
-  <rect class="obj plate" x="633" y="36" width="100" height="28"/>
+  <rect class="obj fill-1" x="636" y="39" width="100" height="28" rx="3"/>
+  <rect class="obj plate" x="633" y="36" width="100" height="28" rx="3"/>
   <text class="sl ink" x="683" y="53" text-anchor="middle">RECEIVER</text>
   <text class="vs" x="683" y="82" text-anchor="middle">CREDITED</text>
   <text class="vs" x="683" y="93" text-anchor="middle">OR DEBITED</text>
@@ -45,7 +45,7 @@
   <path class="ctr" d="M683,112L683,334"/>
   <!-- Entries out, returns back -->
   <path class="flow hl" d="M227,148L683,148" marker-end="url(#achn-ah-hl)"/>
-  <circle class="dot" cx="227" cy="148" r="1.8"/>
+  <circle class="dot hl" cx="227" cy="148" r="1.8"/>
   <text class="sl hl ko" x="455" y="143" text-anchor="middle">ENTRIES, IN FILES, THROUGH EVERY PARTY</text>
   <path class="flow alt" d="M683,174L227,174" marker-end="url(#achn-ah)"/>
   <circle class="dot" cx="683" cy="174" r="1.8"/>

@@ -25,9 +25,10 @@
   <text class="sl ink" x="102.75" y="312" text-anchor="end">PLAN</text>
   <text class="sl ink" x="102.75" y="348" text-anchor="end">ADD-ON</text>
   <rect class="obj fill-1" x="118.75" y="218" width="6" height="22"/>
+  <rect class="pill" x="168.75" y="221" width="25.2" height="16" rx="8"/>
   <circle class="dot" cx="121.75" cy="229" r="1.6"/>
   <path class="leader" d="M121.75,229L158.75,229H168.75"/>
-  <text class="dt" x="172.75" y="232">O1</text>
+  <text class="dt" x="174.75" y="232.5">O1</text>
   <text class="sl ink" x="191.95" y="232">ONE-TIME VISIT</text>
   <rect class="nb" x="292.05" y="222.5" width="13" height="13"/>
   <text class="nbt" x="298.55" y="232.2" text-anchor="middle">2</text>
@@ -92,9 +93,10 @@
   <path class="ext" d="M440,560L440,581"/>
   <path class="dim" d="M350,577L440,577" marker-start="url(#fo-otu-ah)" marker-end="url(#fo-otu-ah)"/>
   <text class="dt" x="395" y="589" text-anchor="middle">W1</text>
+  <rect class="pill" x="490" y="571" width="66.2" height="16" rx="8"/>
   <circle class="dot" cx="440" cy="557" r="1.6"/>
   <path class="leader" d="M440,557L480,579H490"/>
-  <text class="sl ink" x="494" y="582">I1 POSTS</text>
+  <text class="sl ink" x="496" y="582.5">I1 POSTS</text>
   <text class="vt" x="380" y="621" text-anchor="middle">DETAIL A · OFFER TO ACTIVE</text>
   <text class="vs" x="380" y="634" text-anchor="middle">SCALE 1 DAY = 30 PX · D0 TO D16</text>
   <!-- Variable tables -->

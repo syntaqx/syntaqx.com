@@ -58,9 +58,10 @@
   <text class="tc" x="666" y="200" text-anchor="middle">S</text>
   <text class="tc" x="710" y="200" text-anchor="middle">M</text>
   <rect class="hatch" x="512" y="210" width="44" height="108" fill="url(#wf-sd-hatch)"/>
+  <rect class="pill" x="596" y="254" width="104.2" height="16" rx="8"/>
   <circle class="dot" cx="556" cy="262" r="1.6"/>
   <path class="leader" d="M556,262L586,262H596"/>
-  <text class="sl ink" x="600" y="265">LEGAL HOLIDAY</text>
+  <text class="sl ink" x="602" y="265.5">LEGAL HOLIDAY</text>
   <text class="sl ink" x="146" y="231" text-anchor="end">WED TO FRI</text>
   <rect class="obj fill-1" x="160" y="216" width="132" height="24"/>
   <text class="sl ink" x="226" y="231" text-anchor="middle">PAYDAYS</text>

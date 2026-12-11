@@ -25,9 +25,9 @@
   <text class="tc hl" x="600" y="157">the function and input</text>
   <path class="tbl" d="M488,176L740,176"/>
   <!-- Foundation and contracts -->
-  <rect class="obj fill-1" x="124" y="176" width="316" height="26"/>
+  <rect class="obj fill-1" x="124" y="176" width="316" height="26" rx="3"/>
   <text class="sl ink" x="282" y="192" text-anchor="middle">STATIC: TYPES, LINTING, FORMATTING</text>
-  <rect class="slot" x="124" y="216" width="316" height="26"/>
+  <rect class="slot" x="124" y="216" width="316" height="26" rx="3"/>
   <text class="sl" x="282" y="232" text-anchor="middle">CONTRACT: BESIDE IT, AT EVERY BOUNDARY</text>
   <path class="leader" d="M448,189L480,189"/>
   <text class="tc" x="500" y="192">everything</text>
@@ -39,6 +39,7 @@
   <path class="tbl" d="M488,249L740,249"/>
   <!-- Time to run -->
   <path class="flow" d="M70,202L70,44" marker-end="url(#tp-ah)"/>
+  <circle class="dot" cx="70" cy="202" r="1.8"/>
   <path class="leader" d="M64,202L76,202"/>
   <text class="sl" x="70" y="34" text-anchor="middle">MINUTES</text>
   <text class="sl" x="70" y="218" text-anchor="middle">INSTANT</text>

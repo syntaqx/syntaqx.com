@@ -22,23 +22,31 @@
   <text class="vs" x="676" y="263" text-anchor="middle">MAKE-READY</text>
   <!-- The cycle -->
   <path class="flow hl" d="M148,144L217.33,144" marker-end="url(#pt-puc-ah-hl)"/>
+  <circle class="dot hl" cx="148" cy="144" r="1.8"/>
   <text class="sl hl ko" x="182.67" y="128" text-anchor="middle">LEASE</text><text class="sl hl ko" x="182.67" y="139" text-anchor="middle">SIGNED</text>
   <path class="flow hl" d="M345.33,144L414.67,144" marker-end="url(#pt-puc-ah-hl)"/>
+  <circle class="dot hl" cx="345.33" cy="144" r="1.8"/>
   <text class="sl hl ko" x="380" y="139" text-anchor="middle">MOVE-IN</text>
   <path class="flow hl" d="M542.67,144L612,144" marker-end="url(#pt-puc-ah-hl)"/>
+  <circle class="dot hl" cx="542.67" cy="144" r="1.8"/>
   <text class="sl hl ko" x="577.33" y="139" text-anchor="middle">NOTICE</text>
   <path class="flow hl" d="M676,164L676,228" marker-end="url(#pt-puc-ah-hl)"/>
+  <circle class="dot hl" cx="676" cy="164" r="1.8"/>
   <text class="sl hl ko" x="682" y="199">MOVE-OUT</text>
   <path class="flow hl" d="M612,256L84,256L84,164" marker-end="url(#pt-puc-ah-hl)"/>
+  <circle class="dot hl" cx="612" cy="256" r="1.8"/>
   <text class="sl hl ko" x="348" y="268" text-anchor="middle">READY, NOT YET LEASED</text>
   <path class="flow" d="M612,240L281.33,240L281.33,164" marker-end="url(#pt-puc-ah)"/>
+  <circle class="dot" cx="612" cy="240" r="1.8"/>
   <text class="sl ko" x="446.67" y="235" text-anchor="middle">READY, PRE-LEASED</text>
   <!-- Off the market -->
   <path class="flow" d="M84,124L84,60" marker-end="url(#pt-puc-ah)" marker-start="url(#pt-puc-ah)"/>
   <text class="sl ko" x="90" y="84">RENOVATION, DAMAGE,</text><text class="sl ko" x="90" y="95">MODEL OR OFFICE;</text><text class="sl ko" x="90" y="106">BACK ON THE MARKET</text>
   <!-- Legend -->
   <path class="flow hl" d="M217.33,34L239.33,34" marker-end="url(#pt-puc-ah-hl)"/>
+  <circle class="dot hl" cx="217.33" cy="34" r="1.8"/>
   <text class="sl" x="247.33" y="37">THE CYCLE A UNIT REPEATS</text>
   <path class="flow" d="M430.93,34L452.93,34" marker-end="url(#pt-puc-ah)"/>
+  <circle class="dot" cx="430.93" cy="34" r="1.8"/>
   <text class="sl" x="460.93" y="37">PRE-LEASED OR OFF THE MARKET</text>
 </svg>

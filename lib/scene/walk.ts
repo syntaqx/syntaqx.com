@@ -2,6 +2,7 @@ import {
   CYL_FRONT,
   circle,
   cylSide,
+  slabSides,
   type NoteLine,
   type Projector,
   type Scene,
@@ -43,6 +44,12 @@ export function walk(scene: Scene, P: Projector, pen: Pen, s: SceneState) {
     switch (p.kind) {
       case "plane": {
         const [x, y, z] = p.pts[0];
+        const sides = p.dashed ? null : slabSides(p.pts, p.slab);
+        if (sides)
+          for (const f of [sides.left, sides.right]) {
+            pen.occlude(pts(f), 0.72);
+            pen.path(pts(f), { alpha: 0.55, ink: "fg" });
+          }
         if (!p.dashed) pen.occlude(pts(p.pts), 0.72);
         pen.path(pts(p.pts), { alpha: p.dashed ? 0.55 : 0.7, ink: "fg", dash: p.dashed });
         if (p.grid)

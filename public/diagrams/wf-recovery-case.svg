@@ -9,7 +9,7 @@
   <rect class="obj fill-2" x="416" y="130" width="124" height="30" rx="6"/>
   <text class="tc" x="478" y="148" text-anchor="middle">awaiting_window</text>
   <rect class="obj hl" x="612" y="130" width="124" height="30" rx="6"/>
-  <rect class="obj hl" x="615" y="133" width="118" height="24" rx="4"/>
+  <rect class="obj hl in" x="615" y="133" width="118" height="24" rx="4"/>
   <text class="tc" x="674" y="148" text-anchor="middle">resolved</text>
   <rect class="obj fill-2" x="318" y="40" width="124" height="30" rx="6"/>
   <text class="tc" x="380" y="58" text-anchor="middle">expecting_wire</text>
@@ -22,30 +22,41 @@
   <text class="tc" x="674" y="248" text-anchor="middle">written_off</text>
   <!-- Wire: the fastest cure -->
   <path class="flow hl" d="M86,130L86,55L318,55" marker-end="url(#wf-rc-ah-hl)"/>
+  <circle class="dot hl" cx="86" cy="130" r="1.8"/>
   <text class="sl hl ko" x="202" y="50" text-anchor="middle">WIRE REQUESTED</text>
   <path class="flow hl" d="M442,55L674,55L674,130" marker-end="url(#wf-rc-ah-hl)"/>
+  <circle class="dot hl" cx="442" cy="55" r="1.8"/>
   <text class="sl hl ko" x="558" y="50" text-anchor="middle">WIRE ARRIVES</text>
   <!-- Re-debit through its own return window -->
   <path class="flow" d="M148,145L220,145" marker-end="url(#wf-rc-ah)"/>
+  <circle class="dot" cx="148" cy="145" r="1.8"/>
   <text class="sl ko" x="184" y="157" text-anchor="middle">RE-DEBIT</text>
   <path class="flow" d="M344,145L416,145" marker-end="url(#wf-rc-ah)"/>
+  <circle class="dot" cx="344" cy="145" r="1.8"/>
   <text class="sl ko" x="380" y="157" text-anchor="middle">SETTLES</text>
   <path class="flow" d="M540,145L612,145" marker-end="url(#wf-rc-ah)"/>
+  <circle class="dot" cx="540" cy="145" r="1.8"/>
   <text class="sl ko" x="576" y="157" text-anchor="middle">CLEARS</text>
   <path class="flow alt" d="M478,160L478,195L282,195L282,230" marker-end="url(#wf-rc-ah)"/>
+  <circle class="dot" cx="478" cy="160" r="1.8"/>
   <text class="sl ko" x="380" y="190" text-anchor="middle">RETURNED AGAIN</text>
   <!-- Collections -->
   <path class="flow alt" d="M86,160L86,245L220,245" marker-end="url(#wf-rc-ah)"/>
+  <circle class="dot" cx="86" cy="160" r="1.8"/>
   <text class="sl ko" x="153" y="240" text-anchor="middle">NO CURE</text>
   <path class="flow alt" d="M344,245L416,245" marker-end="url(#wf-rc-ah)"/>
+  <circle class="dot" cx="344" cy="245" r="1.8"/>
   <text class="sl ko" x="380" y="240" text-anchor="middle">DAY 90</text>
   <path class="flow alt" d="M540,245L612,245" marker-end="url(#wf-rc-ah)"/>
+  <circle class="dot" cx="540" cy="245" r="1.8"/>
   <text class="sl ko" x="576" y="240" text-anchor="middle">BAD DEBT</text>
   <path class="flow hl" d="M24,294L46,294" marker-end="url(#wf-rc-ah-hl)"/>
+  <circle class="dot hl" cx="24" cy="294" r="1.8"/>
   <text class="sl" x="54" y="297">THE CURE THAT CAN'T BE RETURNED</text>
   <path class="flow alt" d="M281.6,294L303.6,294" marker-end="url(#wf-rc-ah)"/>
+  <circle class="dot" cx="281.6" cy="294" r="1.8"/>
   <text class="sl" x="311.6" y="297">FAILURE AND COLLECTION</text>
-  <rect class="obj fill-2" x="488.4" y="289" width="22" height="10"/>
-  <rect class="obj" x="491.4" y="292" width="16" height="4"/>
+  <rect class="obj fill-2" x="488.4" y="289" width="22" height="10" rx="3"/>
+  <rect class="obj" x="491.4" y="292" width="16" height="4" rx="1.5"/>
   <text class="sl" x="518.4" y="297">TERMINAL STATE</text>
 </svg>

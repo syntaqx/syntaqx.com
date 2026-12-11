@@ -11,7 +11,7 @@
   <rect class="obj fill-2" x="470" y="110" width="120" height="30" rx="6"/>
   <text class="tc" x="530" y="128" text-anchor="middle">approved</text>
   <rect class="obj hl" x="620" y="110" width="120" height="30" rx="6"/>
-  <rect class="obj hl" x="623" y="113" width="114" height="24" rx="4"/>
+  <rect class="obj hl in" x="623" y="113" width="114" height="24" rx="4"/>
   <text class="tc" x="680" y="128" text-anchor="middle">opened</text>
   <rect class="obj fill-2" x="170" y="24" width="120" height="30" rx="6"/>
   <text class="tc" x="230" y="42" text-anchor="middle">action_required</text>
@@ -20,24 +20,34 @@
   <text class="tc" x="230" y="214" text-anchor="middle">rejected</text>
   <!-- The path to an open account -->
   <path class="flow hl" d="M140,125L170,125" marker-end="url(#iaa-ah-hl)"/>
+  <circle class="dot hl" cx="140" cy="125" r="1.8"/>
   <path class="flow hl" d="M290,125L320,125" marker-end="url(#iaa-ah-hl)"/>
+  <circle class="dot hl" cx="290" cy="125" r="1.8"/>
   <path class="flow hl" d="M440,125L470,125" marker-end="url(#iaa-ah-hl)"/>
+  <circle class="dot hl" cx="440" cy="125" r="1.8"/>
   <path class="flow hl" d="M590,125L620,125" marker-end="url(#iaa-ah-hl)"/>
+  <circle class="dot hl" cx="590" cy="125" r="1.8"/>
   <!-- Document loop -->
   <path class="flow" d="M206,110L206,54" marker-end="url(#iaa-ah)"/>
+  <circle class="dot" cx="206" cy="110" r="1.8"/>
   <path class="flow" d="M254,54L254,110" marker-end="url(#iaa-ah)"/>
+  <circle class="dot" cx="254" cy="54" r="1.8"/>
   <text class="sl ko" x="260" y="79.5">DOCUMENTS</text><text class="sl ko" x="260" y="90.5">RECEIVED</text>
   <!-- Rejections -->
   <path class="flow alt" d="M230,140L230,196" marker-end="url(#iaa-ah)"/>
+  <circle class="dot" cx="230" cy="140" r="1.8"/>
   <text class="sl ko" x="224" y="171" text-anchor="end">CAN'T VERIFY</text>
   <path class="flow alt" d="M380,140L380,211L290,211" marker-end="url(#iaa-ah)"/>
+  <circle class="dot" cx="380" cy="140" r="1.8"/>
   <text class="sl ko" x="386" y="178.5">DECLINED</text>
   <!-- Legend -->
   <path class="flow hl" d="M20,260L42,260" marker-end="url(#iaa-ah-hl)"/>
+  <circle class="dot hl" cx="20" cy="260" r="1.8"/>
   <text class="sl" x="50" y="263">THE PATH AN APPLICATION SHOULD TAKE</text>
   <path class="flow alt" d="M311,260L333,260" marker-end="url(#iaa-ah)"/>
+  <circle class="dot" cx="311" cy="260" r="1.8"/>
   <text class="sl" x="341" y="263">ENDS IT</text>
-  <rect class="obj fill-2" x="410.8" y="255" width="22" height="10"/>
-  <rect class="obj" x="413.8" y="258" width="16" height="4"/>
+  <rect class="obj fill-2" x="410.8" y="255" width="22" height="10" rx="3"/>
+  <rect class="obj" x="413.8" y="258" width="16" height="4" rx="1.5"/>
   <text class="sl" x="440.8" y="263">TERMINAL STATE</text>
 </svg>

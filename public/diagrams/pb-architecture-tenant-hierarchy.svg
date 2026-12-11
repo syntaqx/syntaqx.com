@@ -26,18 +26,24 @@
   <path class="phantom" d="M544,547L544,367"/>
   <path class="phantom" d="M262,496L262,316"/>
   <!-- 03 · Branches -->
+  <path class="obj fill-1" d="M262,496L544,547L544,552L262,501Z"/>
+  <path class="obj fill-2" d="M544,547L612,453L612,458L544,552Z"/>
   <g class="iso" transform="matrix(0.94 0.17 -0.34 0.47 330 402)"><rect class="obj plate" x="0" y="0" width="300" height="200"/><rect class="obj hl" x="16" y="64" width="59.5" height="120"/><path class="ext" d="M24,84L67.5,84"/><path class="ext" d="M24,98L67.5,98"/><path class="ext" d="M24,112L67.5,112"/><path class="ext" d="M24,126L67.5,126"/><path class="ext" d="M24,140L67.5,140"/><path class="ext" d="M24,154L67.5,154"/><rect class="obj hl" x="85.5" y="64" width="59.5" height="120"/><path class="ext" d="M93.5,84L137,84"/><path class="ext" d="M93.5,98L137,98"/><path class="ext" d="M93.5,112L137,112"/><path class="ext" d="M93.5,126L137,126"/><path class="ext" d="M93.5,140L137,140"/><path class="ext" d="M93.5,154L137,154"/><rect class="obj fill-2" x="155" y="64" width="59.5" height="120"/><path class="ext" d="M163,84L206.5,84"/><path class="ext" d="M163,98L206.5,98"/><path class="ext" d="M163,112L206.5,112"/><path class="ext" d="M163,126L206.5,126"/><path class="ext" d="M163,140L206.5,140"/><path class="ext" d="M163,154L206.5,154"/><rect class="obj fill-2" x="224.5" y="64" width="59.5" height="120"/><path class="ext" d="M232.5,84L276,84"/><path class="ext" d="M232.5,98L276,98"/><path class="ext" d="M232.5,112L276,112"/><path class="ext" d="M232.5,126L276,126"/><path class="ext" d="M232.5,140L276,140"/><path class="ext" d="M232.5,154L276,154"/></g>
   <circle class="dot" cx="262" cy="496" r="1.6"/>
   <path class="leader" d="M262,496H238"/>
   <text class="lt" x="230" y="494" text-anchor="end">03 · BRANCHES</text>
   <text class="vs" x="230" y="506" text-anchor="end">LEAF ROWS: TENANT_ID, BRANCH_ID</text>
   <!-- 02 · Regions -->
+  <path class="obj fill-1" d="M262,406L544,457L544,462L262,411Z"/>
+  <path class="obj fill-2" d="M544,457L612,363L612,368L544,462Z"/>
   <g class="iso" transform="matrix(0.94 0.17 -0.34 0.47 330 312)"><rect class="obj plate" x="0" y="0" width="300" height="200"/><rect class="obj hl" x="16" y="64" width="129" height="120"/><rect class="obj fill-1" x="28" y="78" width="70.95" height="12"/><path class="ext" d="M24,108L137,108"/><rect class="obj fill-2" x="155" y="64" width="129" height="120"/><rect class="obj fill-1" x="167" y="78" width="70.95" height="12"/><path class="ext" d="M163,108L276,108"/></g>
   <circle class="dot" cx="262" cy="406" r="1.6"/>
   <path class="leader" d="M262,406H238"/>
   <text class="lt" x="230" y="404" text-anchor="end">02 · REGIONS</text>
   <text class="vs" x="230" y="416" text-anchor="end">OVERRIDES AND GRANTS LIVE ON THE NODE</text>
   <!-- 01 · Tenant -->
+  <path class="obj fill-1" d="M262,316L544,367L544,372L262,321Z"/>
+  <path class="obj fill-2" d="M544,367L612,273L612,278L544,372Z"/>
   <g class="iso" transform="matrix(0.94 0.17 -0.34 0.47 330 222)"><rect class="obj plate" x="0" y="0" width="300" height="200"/><rect class="slot" x="6" y="6" width="288" height="188"/><rect class="obj fill-2" x="16" y="64" width="268" height="120"/><rect class="obj fill-1" x="30" y="80" width="160.8" height="12"/><rect class="obj fill-1" x="30" y="102" width="128.64" height="12"/><rect class="obj fill-1" x="30" y="124" width="96.48" height="12"/></g>
   <circle class="dot" cx="262" cy="316" r="1.6"/>
   <path class="leader" d="M262,316H238"/>

@@ -36,9 +36,10 @@
   <text class="dt" x="600" y="269" text-anchor="middle">U3</text>
   <text class="sl ink" x="150" y="298" text-anchor="end">LABEL</text>
   <circle class="dot" cx="520" cy="295" r="2.6"/>
+  <rect class="pill" x="544" y="299" width="106.6" height="16" rx="8"/>
   <circle class="dot" cx="520" cy="295" r="1.6"/>
   <path class="leader" d="M520,295L534,307H544"/>
-  <text class="sl ink" x="548" y="310">LABEL EVENT T0</text>
+  <text class="sl ink" x="550" y="310.5">LABEL EVENT T0</text>
   <rect class="nb" x="646.1" y="300.5" width="13" height="13"/>
   <text class="nbt" x="652.6" y="310.2" text-anchor="middle">2</text>
   <path class="obj" d="M120,331L680,331"/>

@@ -40,6 +40,8 @@ export type Part =
       handles?: boolean;
       dashed?: boolean;
       rows?: { lengths: number[]; accentRow?: number };
+      /** Thickness below a level plate, in world units; 0 for a bare sheet. Defaults by size. */
+      slab?: number;
     }
   | {
       kind: "box";
@@ -178,6 +180,41 @@ export function box(x: number, y: number, z: number, a: number, b: number, h: nu
       [x + a, y, z + h],
     ],
     top: quad(x, y, z + h, a, b),
+  };
+}
+
+/**
+ * The two visible edges of a level, axis-aligned plate: its near-left (+y) and
+ * near-right (+x) sides, `d` deep. Null for anything else (a tilted or
+ * irregular plane), which stays a bare sheet.
+ */
+export function slabSides(pts: V3[], slab?: number): { left: V3[]; right: V3[] } | null {
+  if (pts.length !== 4) return null;
+  const z = pts[0][2];
+  if (pts.some((p) => Math.abs(p[2] - z) > 1e-6)) return null;
+  const xs = pts.map((p) => p[0]);
+  const ys = pts.map((p) => p[1]);
+  const x0 = Math.min(...xs);
+  const x1 = Math.max(...xs);
+  const y0 = Math.min(...ys);
+  const y1 = Math.max(...ys);
+  // Axis-aligned: every corner sits on the bounding rectangle's corners.
+  if (!pts.every((p) => (p[0] === x0 || p[0] === x1) && (p[1] === y0 || p[1] === y1))) return null;
+  const d = slab ?? Math.min(0.35, Math.max(0.06, 0.025 * Math.max(x1 - x0, y1 - y0)));
+  if (d <= 0) return null;
+  return {
+    left: [
+      [x0, y1, z - d],
+      [x1, y1, z - d],
+      [x1, y1, z],
+      [x0, y1, z],
+    ],
+    right: [
+      [x1, y0, z - d],
+      [x1, y1, z - d],
+      [x1, y1, z],
+      [x1, y0, z],
+    ],
   };
 }
 

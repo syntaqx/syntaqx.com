@@ -17,31 +17,42 @@
   <text class="tc" x="472" y="202" text-anchor="middle">uncollectible</text>
   <!-- The path an invoice should take -->
   <path class="flow hl" d="M164,89L228,89" marker-end="url(#pmis-ah-hl)"/>
+  <circle class="dot hl" cx="164" cy="89" r="1.8"/>
   <text class="sl hl ko" x="196" y="84" text-anchor="middle">FINALIZE</text>
   <path class="flow hl" d="M288,74L288,40L656,40L656,74" marker-end="url(#pmis-ah-hl)"/>
+  <circle class="dot hl" cx="288" cy="74" r="1.8"/>
   <text class="sl hl ko" x="472" y="35" text-anchor="middle">PAID IN FULL</text>
   <!-- Partial payments, and a returned payment reopening a paid invoice -->
   <path class="flow" d="M348,89L412,89" marker-end="url(#pmis-ah)"/>
+  <circle class="dot" cx="348" cy="89" r="1.8"/>
   <text class="sl ko" x="380" y="84" text-anchor="middle">PART PAID</text>
   <path class="flow" d="M532,83L596,83" marker-end="url(#pmis-ah)"/>
+  <circle class="dot" cx="532" cy="83" r="1.8"/>
   <text class="sl ko" x="564" y="78" text-anchor="middle">BALANCE 0</text>
   <path class="flow alt" d="M596,95L532,95" marker-end="url(#pmis-ah)"/>
+  <circle class="dot" cx="596" cy="95" r="1.8"/>
   <text class="sl ko" x="564" y="107" text-anchor="middle">RETURNED</text>
   <!-- Exits -->
   <path class="flow alt" d="M288,104L288,184" marker-end="url(#pmis-ah)"/>
+  <circle class="dot" cx="288" cy="104" r="1.8"/>
   <text class="sl ko" x="282" y="147" text-anchor="end">VOIDED</text>
   <path class="flow alt" d="M472,104L472,184" marker-end="url(#pmis-ah)"/>
+  <circle class="dot" cx="472" cy="104" r="1.8"/>
   <text class="sl ko" x="466" y="147" text-anchor="end">WRITTEN OFF</text>
   <path class="flow" d="M532,199L656,199L656,104" marker-end="url(#pmis-ah)"/>
+  <circle class="dot" cx="532" cy="199" r="1.8"/>
   <text class="sl ko" x="594" y="194" text-anchor="middle">PAID LATE</text>
   <!-- Legend -->
   <path class="flow hl" d="M44,248L66,248" marker-end="url(#pmis-ah-hl)"/>
+  <circle class="dot hl" cx="44" cy="248" r="1.8"/>
   <text class="sl" x="74" y="251">THE PATH AN INVOICE SHOULD TAKE</text>
   <path class="flow" d="M305.4,248L327.4,248" marker-end="url(#pmis-ah)"/>
+  <circle class="dot" cx="305.4" cy="248" r="1.8"/>
   <text class="sl" x="335.4" y="251">PAYMENT APPLIED</text>
   <path class="flow alt" d="M466.2,248L488.2,248" marker-end="url(#pmis-ah)"/>
+  <circle class="dot" cx="466.2" cy="248" r="1.8"/>
   <text class="sl" x="496.2" y="251">EXIT OR REVERSAL</text>
-  <rect class="obj fill-2" x="44" y="261" width="22" height="10"/>
-  <rect class="obj" x="47" y="264" width="16" height="4"/>
+  <rect class="obj fill-2" x="44" y="261" width="22" height="10" rx="3"/>
+  <rect class="obj" x="47" y="264" width="16" height="4" rx="1.5"/>
   <text class="sl" x="74" y="269">TERMINAL STATE</text>
 </svg>

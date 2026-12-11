@@ -32,9 +32,10 @@
   <path class="dim" d="M482,299L482,219" marker-start="url(#gm-mw-ah)" marker-end="url(#gm-mw-ah)"/>
   <text class="dt" x="488" y="262.5">S2</text>
   <circle class="obj hl" cx="376" cy="267" r="3.5"/>
+  <rect class="pill" x="436" y="201" width="50.8" height="16" rx="8"/>
   <circle class="dot" cx="378" cy="264" r="1.6"/>
   <path class="leader" d="M378,264L426,209H436"/>
-  <text class="sl ink" x="440" y="212">MATCH</text>
+  <text class="sl ink" x="442" y="212.5">MATCH</text>
   <rect class="nb" x="481.5" y="202.5" width="13" height="13"/>
   <text class="nbt" x="488" y="212.2" text-anchor="middle">3</text>
   <path class="obj" d="M110,397L670,397"/>
@@ -74,9 +75,10 @@
   <text class="dt" x="138" y="577.5">L0</text>
   <path class="dim" d="M648,589L648,544" marker-start="url(#gm-mw-ah)" marker-end="url(#gm-mw-ah)"/>
   <text class="dt" x="642" y="570" text-anchor="end">L1</text>
+  <rect class="pill" x="370.2" y="520" width="129.8" height="16" rx="8"/>
   <circle class="dot" cx="560" cy="556" r="1.6"/>
   <path class="leader" d="M560,556L510,528H500"/>
-  <text class="sl ink" x="496" y="531" text-anchor="end">NEXT REGION JOINS</text>
+  <text class="sl ink" x="494" y="531.5" text-anchor="end">NEXT REGION JOINS</text>
   <path class="obj" d="M110,589L670,589"/>
   <path class="obj" d="M110,585L110,593"/>
   <text class="vs" x="110" y="605" text-anchor="middle">0</text>

@@ -59,10 +59,11 @@
   <path class="ext" d="M482,476L482,497"/>
   <path class="dim" d="M150,493L482,493" marker-start="url(#gm-bkl-ah)" marker-end="url(#gm-bkl-ah)"/>
   <text class="dt" x="316" y="505" text-anchor="middle">C1</text>
+  <rect class="pill" x="518" y="450" width="83.8" height="16" rx="8"/>
   <circle class="dot" cx="482" cy="458" r="1.6"/>
   <path class="leader" d="M482,458L508,458H518"/>
-  <text class="sl ink" x="522" y="461">MOCK SHARD</text>
-  <text class="vs" x="522" y="472">FAKE GAME SERVERS REPORT RESULTS</text>
+  <text class="sl ink" x="524" y="461.5">MOCK SHARD</text>
+  <text class="vs" x="524" y="477">FAKE GAME SERVERS REPORT RESULTS</text>
   <text class="vt" x="316" y="539" text-anchor="middle">VIEW B · LOAD TEST, ONE SHARD</text>
   <text class="vs" x="316" y="552" text-anchor="middle">NOT TO SCALE · HARNESS PROCESSES</text>
   <!-- View C: CPU headroom -->

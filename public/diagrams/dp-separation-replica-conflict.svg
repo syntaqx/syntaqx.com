@@ -31,9 +31,10 @@
   <rect class="obj fill-2" x="280" y="261" width="420" height="30"/>
   <text class="sl ink" x="160" y="279" text-anchor="middle">APPLYING</text>
   <text class="sl ink" x="490" y="279" text-anchor="middle">CATCHES UP</text>
+  <rect class="pill" x="244" y="237" width="126.4" height="16" rx="8"/>
   <circle class="dot" cx="220" cy="261" r="1.6"/>
   <path class="leader" d="M220,261L234,245H244"/>
-  <text class="sl ink" x="248" y="248">CONFLICT ARRIVES</text>
+  <text class="sl ink" x="250" y="248.5">CONFLICT ARRIVES</text>
   <rect class="nb" x="361.9" y="238.5" width="13" height="13"/>
   <text class="nbt" x="368.4" y="248.2" text-anchor="middle">1</text>
   <path class="ext" d="M100,294L100,317"/>

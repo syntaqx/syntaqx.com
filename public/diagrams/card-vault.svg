@@ -5,48 +5,58 @@
   <rect class="phantom" x="200" y="36" width="390" height="238"/>
   <text class="lt" x="200" y="29">CARDHOLDER DATA ENVIRONMENT</text>
   <!-- Inside: the card number's path -->
-  <rect class="obj hl" x="240" y="56" width="150" height="28"/>
+  <rect class="obj hl" x="240" y="56" width="150" height="28" rx="3"/>
   <text class="sl ink" x="315" y="73" text-anchor="middle">CAPTURE IFRAME</text>
-  <rect class="obj hl" x="240" y="136" width="150" height="28"/>
+  <rect class="obj hl" x="240" y="136" width="150" height="28" rx="3"/>
   <text class="sl ink" x="315" y="153" text-anchor="middle">TOKENIZER + STORE</text>
-  <rect class="obj hl" x="240" y="230" width="150" height="28"/>
+  <rect class="obj hl" x="240" y="230" width="150" height="28" rx="3"/>
   <text class="sl ink" x="315" y="247" text-anchor="middle">FORWARDER</text>
   <!-- Outside -->
-  <rect class="obj fill-1" x="23" y="59" width="120" height="28"/>
-  <rect class="obj plate" x="20" y="56" width="120" height="28"/>
+  <rect class="obj fill-1" x="23" y="59" width="120" height="28" rx="3"/>
+  <rect class="obj plate" x="20" y="56" width="120" height="28" rx="3"/>
   <text class="sl ink" x="80" y="73" text-anchor="middle">BROWSER</text>
-  <rect class="obj fill-2" x="20" y="186" width="120" height="28"/>
+  <rect class="obj fill-2" x="20" y="186" width="120" height="28" rx="3"/>
   <text class="sl ink" x="80" y="203" text-anchor="middle">PLATFORM</text>
   <text class="vs" x="80" y="228" text-anchor="middle">TOKENS IN,</text>
   <text class="vs" x="80" y="239" text-anchor="middle">TOKENS OUT,</text>
   <text class="vs" x="80" y="250" text-anchor="middle">NEVER A CARD NUMBER</text>
-  <rect class="obj fill-1" x="620" y="233" width="120" height="28"/>
-  <rect class="obj plate" x="617" y="230" width="120" height="28"/>
+  <rect class="obj fill-1" x="620" y="233" width="120" height="28" rx="3"/>
+  <rect class="obj plate" x="617" y="230" width="120" height="28" rx="3"/>
   <text class="sl ink" x="677" y="247" text-anchor="middle">PROCESSORS</text>
   <!-- Card number in, and out to processors only -->
   <path class="flow hl" d="M143,70L240,70" marker-end="url(#cv-ah-hl)"/>
+  <circle class="dot hl" cx="143" cy="70" r="1.8"/>
   <path class="flow hl" d="M315,84L315,136" marker-end="url(#cv-ah-hl)"/>
+  <circle class="dot hl" cx="315" cy="84" r="1.8"/>
   <path class="flow hl" d="M315,164L315,230" marker-end="url(#cv-ah-hl)"/>
+  <circle class="dot hl" cx="315" cy="164" r="1.8"/>
   <path class="flow hl" d="M390,244L617,244" marker-end="url(#cv-ah-hl)"/>
+  <circle class="dot hl" cx="390" cy="244" r="1.8"/>
   <text class="sl hl ko" x="480.8" y="239" text-anchor="middle">CARD NUMBER, ALLOWLIST ONLY</text>
   <!-- Tokens: out to the platform, a charge request back in -->
   <path class="flow" d="M240,150L220,150L220,194.4L140,194.4" marker-end="url(#cv-ah)"/>
+  <circle class="dot" cx="240" cy="150" r="1.8"/>
   <path class="flow" d="M140,205.6L170,205.6L170,244L240,244" marker-end="url(#cv-ah)"/>
+  <circle class="dot" cx="140" cy="205.6" r="1.8"/>
   <!-- Keys and reveal -->
-  <rect class="obj fill-2" x="430" y="141.6" width="130" height="28"/>
+  <rect class="obj fill-2" x="430" y="141.6" width="130" height="28" rx="3"/>
   <text class="sl ink" x="495" y="158.6" text-anchor="middle">KEY SERVICE</text>
   <text class="vs" x="495" y="183.6" text-anchor="middle">KMS OR HSM WRAPS</text>
   <text class="vs" x="495" y="194.6" text-anchor="middle">THE DATA KEYS</text>
   <path class="flow" d="M390,155.6L430,155.6" marker-end="url(#cv-ah)" marker-start="url(#cv-ah)"/>
-  <rect class="obj fill-2" x="430" y="56" width="130" height="28"/>
+  <rect class="obj fill-2" x="430" y="56" width="130" height="28" rx="3"/>
   <text class="sl ink" x="495" y="73" text-anchor="middle">REVEAL CONSOLE</text>
   <path class="flow alt" d="M430,70L410,70L410,143L390,143" marker-end="url(#cv-ah)"/>
+  <circle class="dot" cx="430" cy="70" r="1.8"/>
   <text class="sl ko" x="416" y="109.5">ROLE, REASON, MFA</text>
   <!-- Legend -->
   <path class="flow hl" d="M20,304L42,304" marker-end="url(#cv-ah-hl)"/>
+  <circle class="dot hl" cx="20" cy="304" r="1.8"/>
   <text class="sl" x="50" y="307">THE CARD NUMBER</text>
   <path class="flow" d="M176.8,304L198.8,304" marker-end="url(#cv-ah)"/>
+  <circle class="dot" cx="176.8" cy="304" r="1.8"/>
   <text class="sl" x="206.8" y="307">TOKENS AND KEYS</text>
   <path class="flow alt" d="M331.8,304L353.8,304" marker-end="url(#cv-ah)"/>
+  <circle class="dot" cx="331.8" cy="304" r="1.8"/>
   <text class="sl" x="361.8" y="307">A LOGGED REVEAL</text>
 </svg>

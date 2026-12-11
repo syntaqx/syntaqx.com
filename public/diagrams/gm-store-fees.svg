@@ -65,12 +65,14 @@
   <text class="nbt" x="140" y="304.2" text-anchor="middle">4</text>
   <rect class="nb" x="135.1" y="498.5" width="13" height="13"/>
   <text class="nbt" x="141.6" y="508.2" text-anchor="middle">3</text>
+  <rect class="pill" x="338" y="232" width="34.2" height="16" rx="8"/>
   <circle class="dot" cx="292" cy="260" r="1.6"/>
   <path class="leader" d="M292,260L328,240H338"/>
-  <text class="sl ink" x="342" y="243">FEE</text>
+  <text class="sl ink" x="344" y="243.5">FEE</text>
+  <rect class="pill" x="506" y="232" width="122.4" height="16" rx="8"/>
   <circle class="dot" cx="472" cy="260" r="1.6"/>
   <path class="leader" d="M472,260L496,240H506"/>
-  <text class="sl ink" x="510" y="243">NET TO DEVELOPER</text>
+  <text class="sl ink" x="512" y="243.5">NET TO DEVELOPER</text>
   <text class="vt" x="431.8" y="556" text-anchor="middle">PLAN VIEW · ONE PURCHASE, BY STORE</text>
   <text class="vs" x="431.8" y="569" text-anchor="middle">SCALE $1 = 40 PX · USD BEFORE TAX</text>
   <!-- Variable table -->

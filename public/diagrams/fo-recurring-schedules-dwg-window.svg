@@ -85,9 +85,10 @@
   <rect class="nb" x="417.5" y="323.5" width="13" height="13"/>
   <text class="nbt" x="424" y="333.2" text-anchor="middle">1</text>
   <rect class="obj fill-1" x="482" y="297" width="20" height="16"/>
+  <rect class="pill" x="540" y="297" width="83.4" height="16" rx="8"/>
   <circle class="dot" cx="492" cy="305" r="1.6"/>
   <path class="leader" d="M492,305L530,305H540"/>
-  <text class="sl ink" x="544" y="308">DONE AUG 19</text>
+  <text class="sl ink" x="546" y="308.5">DONE AUG 19</text>
   <rect class="nb" x="620.9" y="298.5" width="13" height="13"/>
   <text class="nbt" x="627.4" y="308.2" text-anchor="middle">2</text>
   <text class="vt" x="380" y="371" text-anchor="middle">PLAN VIEW · ONE OCCURRENCE, Q3</text>

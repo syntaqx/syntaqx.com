@@ -14,9 +14,13 @@
   <rect class="obj" x="631" y="33" width="106" height="24" rx="4"/>
   <text class="tc" x="684" y="48" text-anchor="middle">deleted</text>
   <path class="flow hl" d="M132,45L172,45" marker-end="url(#ugp-sun-ah-hl)"/>
+  <circle class="dot hl" cx="132" cy="45" r="1.8"/>
   <path class="flow hl" d="M284,45L324,45" marker-end="url(#ugp-sun-ah-hl)"/>
+  <circle class="dot hl" cx="284" cy="45" r="1.8"/>
   <path class="flow hl" d="M436,45L476,45" marker-end="url(#ugp-sun-ah-hl)"/>
+  <circle class="dot hl" cx="436" cy="45" r="1.8"/>
   <path class="flow hl" d="M588,45L628,45" marker-end="url(#ugp-sun-ah-hl)"/>
+  <circle class="dot hl" cx="588" cy="45" r="1.8"/>
   <!-- What each state means -->
   <text class="sl" x="20" y="78">DATE, EXPORT, MONEY,</text>
   <text class="sl" x="20" y="89">LINKS AND EMBEDS</text>
@@ -33,17 +37,20 @@
   <text class="sl" x="740" y="89" text-anchor="end">URLS ANSWER 410</text>
   <text class="sl" x="740" y="100" text-anchor="end">OR REDIRECT</text>
   <!-- Holds survive the erasure -->
-  <rect class="obj fill-2" x="504" y="130" width="236" height="30"/>
+  <rect class="obj fill-2" x="504" y="130" width="236" height="30" rx="3"/>
   <path class="obj" d="M513,130L513,160"/>
   <text class="sl ink" x="626.5" y="148" text-anchor="middle">RECORDS UNDER HOLDS OR RETENTION</text>
   <path class="flow alt" d="M684,108L684,130" marker-end="url(#ugp-sun-ah)"/>
+  <circle class="dot" cx="684" cy="108" r="1.8"/>
   <text class="sl ko" x="678" y="122" text-anchor="end">KEPT, REPORTED</text>
   <!-- Legend -->
   <path class="flow hl" d="M20,145L42,145" marker-end="url(#ugp-sun-ah-hl)"/>
+  <circle class="dot hl" cx="20" cy="145" r="1.8"/>
   <text class="sl" x="50" y="148">DATED SEQUENCE</text>
   <path class="flow alt" d="M171.6,145L193.6,145" marker-end="url(#ugp-sun-ah)"/>
+  <circle class="dot" cx="171.6" cy="145" r="1.8"/>
   <text class="sl" x="201.6" y="148">SKIPS THE ERASURE</text>
-  <rect class="obj fill-2" x="341.4" y="140" width="22" height="10"/>
-  <rect class="obj" x="344.4" y="143" width="16" height="4"/>
+  <rect class="obj fill-2" x="341.4" y="140" width="22" height="10" rx="3"/>
+  <rect class="obj" x="344.4" y="143" width="16" height="4" rx="1.5"/>
   <text class="sl" x="371.4" y="148">TERMINAL STATE</text>
 </svg>

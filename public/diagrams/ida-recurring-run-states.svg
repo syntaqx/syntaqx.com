@@ -11,7 +11,7 @@
   <rect class="obj fill-2" x="466" y="56" width="112" height="30" rx="6"/>
   <text class="tc" x="522" y="74" text-anchor="middle">filled</text>
   <rect class="obj hl" x="608" y="56" width="112" height="30" rx="6"/>
-  <rect class="obj hl" x="611" y="59" width="106" height="24" rx="4"/>
+  <rect class="obj hl in" x="611" y="59" width="106" height="24" rx="4"/>
   <text class="tc" x="664" y="74" text-anchor="middle">allocated</text>
   <rect class="obj fill-1" x="40" y="150" width="112" height="30" rx="6"/>
   <rect class="obj" x="43" y="153" width="106" height="24" rx="4"/>
@@ -21,22 +21,31 @@
   <text class="tc" x="238" y="168" text-anchor="middle">paused</text>
   <!-- The path to an allocation -->
   <path class="flow hl" d="M152,71L182,71" marker-end="url(#irr-ah-hl)"/>
+  <circle class="dot hl" cx="152" cy="71" r="1.8"/>
   <path class="flow hl" d="M294,71L324,71" marker-end="url(#irr-ah-hl)"/>
+  <circle class="dot hl" cx="294" cy="71" r="1.8"/>
   <path class="flow hl" d="M436,71L466,71" marker-end="url(#irr-ah-hl)"/>
+  <circle class="dot hl" cx="436" cy="71" r="1.8"/>
   <path class="flow hl" d="M578,71L608,71" marker-end="url(#irr-ah-hl)"/>
+  <circle class="dot hl" cx="578" cy="71" r="1.8"/>
   <!-- Exits -->
   <path class="flow alt" d="M96,86L96,150" marker-end="url(#irr-ah)"/>
+  <circle class="dot" cx="96" cy="86" r="1.8"/>
   <text class="sl ko" x="90" y="121" text-anchor="end">FUNDS SHORT</text>
   <path class="flow alt" d="M238,86L238,150" marker-end="url(#irr-ah)"/>
+  <circle class="dot" cx="238" cy="86" r="1.8"/>
   <text class="sl ko" x="244" y="115.5">TRANSFER</text><text class="sl ko" x="244" y="126.5">REVERSED</text>
   <!-- Missed window, over the top -->
   <path class="flow alt" d="M380,56L380,30L96,30L96,56" marker-end="url(#irr-ah)"/>
+  <circle class="dot" cx="380" cy="56" r="1.8"/>
   <text class="sl ko" x="238" y="25" text-anchor="middle">NEXT WINDOW</text>
   <path class="flow hl" d="M40,214L62,214" marker-end="url(#irr-ah-hl)"/>
+  <circle class="dot hl" cx="40" cy="214" r="1.8"/>
   <text class="sl" x="70" y="217">THE PATH A RUN SHOULD TAKE</text>
   <path class="flow alt" d="M264.4,214L286.4,214" marker-end="url(#irr-ah)"/>
+  <circle class="dot" cx="264.4" cy="214" r="1.8"/>
   <text class="sl" x="294.4" y="217">EXIT OR RETRY</text>
-  <rect class="obj fill-2" x="404.6" y="209" width="22" height="10"/>
-  <rect class="obj" x="407.6" y="212" width="16" height="4"/>
+  <rect class="obj fill-2" x="404.6" y="209" width="22" height="10" rx="3"/>
+  <rect class="obj" x="407.6" y="212" width="16" height="4" rx="1.5"/>
   <text class="sl" x="434.6" y="217">TERMINAL STATE</text>
 </svg>

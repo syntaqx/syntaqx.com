@@ -20,27 +20,34 @@
   <text class="sl ink" x="480" y="145" text-anchor="middle">CANCELLED</text>
   <!-- Forward -->
   <path class="flow" d="M140,42L220,42" marker-end="url(#fo-sta-ah)"/>
+  <circle class="dot" cx="140" cy="42" r="1.8"/>
   <text class="sl ko" x="180" y="26" text-anchor="middle">SEND</text><text class="sl ko" x="180" y="37" text-anchor="middle">PACKET</text>
   <path class="flow" d="M340,42L420,42" marker-end="url(#fo-sta-ah)"/>
+  <circle class="dot" cx="340" cy="42" r="1.8"/>
   <text class="sl ko" x="380" y="26" text-anchor="middle">EVERY PARTY</text><text class="sl ko" x="380" y="37" text-anchor="middle">SIGNS</text>
   <path class="flow hl" d="M540,42L620,42" marker-end="url(#fo-sta-ah-hl)"/>
+  <circle class="dot hl" cx="540" cy="42" r="1.8"/>
   <text class="sl hl ko" x="580" y="26" text-anchor="middle">DEADLINE</text><text class="sl hl ko" x="580" y="37" text-anchor="middle">PASSES</text>
   <!-- What active starts -->
   <text class="sl" x="740" y="76" text-anchor="end">RECURRING BILLING STARTS</text>
   <text class="sl" x="740" y="87.5" text-anchor="end">COMMISSION IS EARNED</text>
   <!-- Exits -->
   <path class="flow alt" d="M280,60L280,124" marker-end="url(#fo-sta-ah)"/>
+  <circle class="dot" cx="280" cy="60" r="1.8"/>
   <text class="sl ko" x="274" y="89.5" text-anchor="end">DECLINED,</text><text class="sl ko" x="274" y="100.5" text-anchor="end">EXPIRED</text>
   <path class="flow alt" d="M480,60L480,124" marker-end="url(#fo-sta-ah)"/>
+  <circle class="dot" cx="480" cy="60" r="1.8"/>
   <text class="sl ko" x="474" y="89.5" text-anchor="end">CANCELLED</text><text class="sl ko" x="474" y="100.5" text-anchor="end">IN WINDOW</text>
   <text class="sl" x="280" y="176" text-anchor="middle">NO CUSTOMER CREATED</text>
   <text class="sl" x="480" y="176" text-anchor="middle">REFUND IN 10 BUSINESS DAYS</text>
   <!-- Legend -->
   <path class="flow hl" d="M20,212L42,212" marker-end="url(#fo-sta-ah-hl)"/>
+  <circle class="dot hl" cx="20" cy="212" r="1.8"/>
   <text class="sl" x="50" y="215">THE STEP THAT MAKES IT ACTIVE</text>
   <path class="flow alt" d="M268.4,212L290.4,212" marker-end="url(#fo-sta-ah)"/>
+  <circle class="dot" cx="268.4" cy="212" r="1.8"/>
   <text class="sl" x="298.4" y="215">ENDS IT</text>
-  <rect class="obj fill-2" x="368.2" y="207" width="22" height="10"/>
-  <rect class="obj" x="371.2" y="210" width="16" height="4"/>
+  <rect class="obj fill-2" x="368.2" y="207" width="22" height="10" rx="3"/>
+  <rect class="obj" x="371.2" y="210" width="16" height="4" rx="1.5"/>
   <text class="sl" x="398.2" y="215">TERMINAL STATE</text>
 </svg>

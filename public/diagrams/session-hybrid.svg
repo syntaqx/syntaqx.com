@@ -7,38 +7,46 @@
   <!-- The edge -->
   <rect class="phantom" x="236" y="110" width="200" height="138"/>
   <text class="lt" x="236" y="103">BFF OR GATEWAY</text>
-  <rect class="obj fill-2" x="248" y="122" width="176" height="40"/>
+  <rect class="obj fill-2" x="248" y="122" width="176" height="40" rx="3"/>
   <path class="obj" d="M257,122L257,162"/>
   <text class="sl ink" x="340.5" y="139.5" text-anchor="middle">SESSION STORE</text>
   <text class="vs" x="340.5" y="151.5" text-anchor="middle">WHO SIGNED IN, HOW, WHEN</text>
-  <rect class="obj fill-2" x="248" y="196" width="176" height="40"/>
+  <rect class="obj fill-2" x="248" y="196" width="176" height="40" rx="3"/>
   <text class="sl ink" x="336" y="213.5" text-anchor="middle">TOKEN MINTING</text>
   <text class="vs" x="336" y="225.5" text-anchor="middle">FOR EACH INTERNAL CALL</text>
   <path class="flow" d="M336,162L336,196" marker-end="url(#sh-ah)"/>
+  <circle class="dot" cx="336" cy="162" r="1.8"/>
   <!-- Browser and revocation -->
-  <rect class="obj fill-1" x="23" y="131" width="140" height="28"/>
-  <rect class="obj plate" x="20" y="128" width="140" height="28"/>
+  <rect class="obj fill-1" x="23" y="131" width="140" height="28" rx="3"/>
+  <rect class="obj plate" x="20" y="128" width="140" height="28" rx="3"/>
   <text class="sl ink" x="90" y="145" text-anchor="middle">BROWSER</text>
   <text class="tc" x="90" y="174" text-anchor="middle">opaque HttpOnly cookie</text>
   <path class="flow" d="M163,142L248,142" marker-end="url(#sh-ah)"/>
+  <circle class="dot" cx="163" cy="142" r="1.8"/>
   <text class="sl ko" x="205.5" y="137" text-anchor="middle">COOKIE</text>
-  <rect class="slot" x="20" y="52" width="140" height="28"/>
+  <rect class="slot" x="20" y="52" width="140" height="28" rx="3"/>
   <text class="sl" x="90" y="69" text-anchor="middle">LOGOUT OR REVOKE</text>
   <path class="flow alt" d="M160,66L380,66L380,122" marker-end="url(#sh-ah)"/>
+  <circle class="dot" cx="160" cy="66" r="1.8"/>
   <text class="sl ko" x="270" y="61" text-anchor="middle">DELETES THE SESSION</text>
   <!-- Services verify locally -->
-  <rect class="obj fill-2" x="590" y="154" width="150" height="28"/>
+  <rect class="obj fill-2" x="590" y="154" width="150" height="28" rx="3"/>
   <text class="sl ink" x="665" y="171" text-anchor="middle">ORDERS</text>
-  <rect class="obj fill-2" x="590" y="202" width="150" height="28"/>
+  <rect class="obj fill-2" x="590" y="202" width="150" height="28" rx="3"/>
   <text class="sl ink" x="665" y="219" text-anchor="middle">PAYMENTS</text>
-  <rect class="obj fill-2" x="590" y="250" width="150" height="28"/>
+  <rect class="obj fill-2" x="590" y="250" width="150" height="28" rx="3"/>
   <text class="sl ink" x="665" y="267" text-anchor="middle">ACCOUNTS</text>
   <path class="flow hl" d="M424,216L530,216"/>
+  <circle class="dot hl" cx="424" cy="216" r="1.8"/>
   <text class="sl hl ko" x="483.36" y="200" text-anchor="middle">SIGNED JWT,</text><text class="sl hl ko" x="483.36" y="211" text-anchor="middle">MINUTES LONG</text>
   <path class="flow hl" d="M530,168L530,264"/>
+  <circle class="dot hl" cx="530" cy="168" r="1.8"/>
   <path class="flow hl" d="M530,168L590,168" marker-end="url(#sh-ah-hl)"/>
+  <circle class="dot hl" cx="530" cy="168" r="1.8"/>
   <path class="flow hl" d="M530,216L590,216" marker-end="url(#sh-ah-hl)"/>
+  <circle class="dot hl" cx="530" cy="216" r="1.8"/>
   <path class="flow hl" d="M530,264L590,264" marker-end="url(#sh-ah-hl)"/>
+  <circle class="dot hl" cx="530" cy="264" r="1.8"/>
   <text class="sl" x="740" y="142" text-anchor="end">EACH CHECKS THE SIGNATURE, NO LOOKUP</text>
   <text class="sl" x="20" y="304">DELETE THE SESSION, AND THE NEXT TOKEN IS NEVER MINTED</text>
 </svg>
