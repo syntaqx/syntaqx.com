@@ -19,9 +19,9 @@ A release stage is a promise to the people using it: how stable it is, whether i
 
 Internal use comes first because it's the cheapest feedback there is. GitLab's handbook puts it simply: "The best way to understand how GitLab works is to use it for as much of your job as possible", with dogfooding starting during validation and moving toward using the feature "exclusively" ([Dogfooding for R&D](https://handbook.gitlab.com/handbook/product/product-processes/dogfooding-for-r-d/)).
 
-## Planned Comes Before the Stages
+## The Roadmap Comes Before the Stages
 
-A catalog of products or apps may list things nobody has started building, so people can see what's coming. Mark those **Planned**. A planned entry is never installable or usable, has no flag and no cohort, and promises nothing beyond intent: no date, no scope, no commitment that it ships. It isn't a stage, because a stage is a promise about something people can use. Once work starts, it enters internal, and the stages above take over.
+A catalog of products or apps may list things nobody has started building, so people can see what's being considered. Mark those **On the roadmap, not committed**. Such an entry is never installable or usable, has no flag and no cohort, and promises nothing beyond intent: no date, no scope, no commitment that it ships. It isn't a stage, because a stage is a promise about something people can use. Once work starts, it enters internal, and the stages above take over.
 
 ## Names Vary, Promises Don't
 
@@ -33,11 +33,13 @@ My default for an app marketplace or catalog is three labels, because someone br
 
 | Catalog label | Release stages | What the visitor can do |
 | --- | --- | --- |
-| **Planned** | None yet | See that it's coming |
+| **On the roadmap, not committed** | None yet | See that it's being considered, with no promise that it ships or when |
 | **In development** | Internal, alpha and beta | Use it only if invited or opted in, under that stage's promise |
 | **Available** | General availability | Install it, with the GA promise |
 
-The catalog label comes from the release stage (Planned when there's none yet), never set by hand, so the two can't disagree.
+The catalog label comes from the release stage (on the roadmap when there's none yet), never set by hand, so the two can't disagree.
+
+Don't label it "Planned" or "Coming soon": those read as promises, and people buy, wait or plan around them. "Not committed" in the label itself, not in a footnote, lets the catalog show what you're weighing without promising more than you deliver, and stays true if it slips or never ships.
 
 ## Gates Between Stages
 
