@@ -2,7 +2,8 @@
 
 import { useEffect, useRef } from "react";
 import { project, type SceneState, type V2 } from "@/lib/scene/iso";
-import { GAP, GOOD, HOT, LEVELS, ORANGE, WARN, tiles } from "@/lib/scene/raster";
+import { GLOW, NEUTRAL, SHEET, fill, mix, type RGB } from "@/lib/scene/paint";
+import { GAP, GOOD, HOT, LEVELS, ORANGE, WARN, glows, solids, tiles } from "@/lib/scene/raster";
 import { sceneAt, type SceneName } from "@/lib/scene/scenes";
 import { walk, type Ink, type Pen } from "@/lib/scene/walk";
 import { cn } from "@/lib/cn";
@@ -30,15 +31,11 @@ interface Props {
   still?: boolean;
 }
 
-type RGB = [number, number, number];
-
 const parse = (s: string): RGB => {
   const v = s.trim();
   const n = parseInt(v.slice(1), 16);
   return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
 };
-const mix = (a: RGB, b: RGB, t: number): RGB =>
-  a.map((v, i) => Math.round(v + (b[i] - v) * t)) as RGB;
 const css = (c: RGB, a = 1) => `rgba(${c[0]},${c[1]},${c[2]},${a})`;
 
 function palette() {
@@ -46,10 +43,13 @@ function palette() {
   const bg = parse(cs.getPropertyValue("--background"));
   const acc = parse(cs.getPropertyValue("--primary"));
   const light = (bg[0] + bg[1] + bg[2]) / 3 > 128;
+  const fg = parse(cs.getPropertyValue("--foreground"));
   return {
     bg,
     acc,
-    fg: parse(cs.getPropertyValue("--foreground")),
+    fg,
+    light,
+    gray: NEUTRAL.map((t) => mix(bg, fg, light ? t * 0.7 : t)),
     dim: parse(cs.getPropertyValue("--muted-foreground")),
     ramp: [0.14, 0.3, 0.55, 0.85].map((t) => mix(bg, acc, light ? t * 0.8 : t)),
     hot: mix(acc, light ? bg : [255, 255, 255], 0.35),
@@ -135,7 +135,7 @@ function canvasPen(
           W / 2 - hw,
           Math.min(W / 2 + hw - tw, right ? x1 + 14 * dpr : x1 - 14 * dpr - tw),
         );
-        return { x: x - 4 * dpr, y: y - 8 * dpr, w: tw + 8 * dpr, h: 14 * dpr };
+        return { x: x - 7 * dpr, y: y - 8.5 * dpr, w: tw + 14 * dpr, h: 17 * dpr };
       };
       // The text is a fixed size while the scene scales with the frame, so on
       // a phone labels can land on each other: step this one up or down, a
@@ -146,7 +146,7 @@ function canvasPen(
         placed.every(
           (p) => b.x >= p.x + p.w || p.x >= b.x + b.w || b.y >= p.y + p.h || p.y >= b.y + b.h,
         );
-      const step = 16 * dpr;
+      const step = 20 * dpr;
       let y1 = yWant;
       for (const n of [0, -1, 1, -2, 2, -3, 3]) {
         if (clear(place(yWant + n * step))) {
@@ -156,19 +156,30 @@ function canvasPen(
       }
       const box = place(y1);
       placed.push(box);
-      ctx.strokeStyle = css(pal.dim, 0.9);
+      // A leader from a dot on the part to the pill's near edge, then the
+      // pill: filled teal for the accent part, a dark chip with a hairline
+      // for the rest.
+      ctx.strokeStyle = css(accent ? pal.acc : pal.dim, 0.9);
       ctx.lineWidth = lw;
       ctx.beginPath();
       ctx.moveTo(x0, y0);
       ctx.lineTo(x1, y1);
-      ctx.lineTo(x1 + (right ? 10 : -10) * dpr, y1);
+      ctx.lineTo(right ? box.x : box.x + box.w, y1);
       ctx.stroke();
-      ctx.fillStyle = css(pal.acc);
-      ctx.fillRect(x0 - 1.5 * dpr, y0 - 1.5 * dpr, 3 * dpr, 3 * dpr);
-      ctx.fillStyle = css(pal.bg, 0.85);
-      ctx.fillRect(box.x, box.y, box.w, box.h);
-      ctx.fillStyle = css(accent ? pal.acc : pal.fg, 0.95);
-      ctx.fillText(t, box.x + 4 * dpr, y1 + 3.5 * dpr);
+      ctx.fillStyle = css(accent ? pal.acc : pal.dim);
+      ctx.beginPath();
+      ctx.arc(x0, y0, 2 * dpr, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.beginPath();
+      ctx.roundRect(box.x, box.y, box.w, box.h, box.h / 2);
+      ctx.fillStyle = accent ? css(pal.acc) : css(pal.bg, 0.94);
+      ctx.fill();
+      if (!accent) {
+        ctx.strokeStyle = css(pal.dim, 0.75);
+        ctx.stroke();
+      }
+      ctx.fillStyle = accent ? css(pal.bg) : css(pal.fg, 0.95);
+      ctx.fillText(t, box.x + 7 * dpr, y1 + 3.2 * dpr);
       ctx.letterSpacing = "0px";
     },
     note(lines, fit, top) {
@@ -329,15 +340,41 @@ export function SceneArt({
       });
       ctx.fillStyle = css(pal.bg);
       ctx.fillRect(0, 0, W, H);
+
+      // A glow under each accent solid, then every solid face filled whole,
+      // in its tone, for the tiles to texture.
+      for (const g of glows(data, P)) {
+        const grad = ctx.createRadialGradient(g.x, g.y, 0, g.x, g.y, g.r);
+        grad.addColorStop(0, css(pal.acc, pal.light ? GLOW * 1.2 : GLOW));
+        grad.addColorStop(1, css(pal.acc, 0));
+        ctx.fillStyle = grad;
+        ctx.fillRect(g.x - g.r, g.y - g.r, g.r * 2, g.r * 2);
+      }
+      const inks = [pal.fg, pal.acc, pal.warn, pal.good, pal.orange];
+      for (const f of solids(data, P, st.light)) {
+        ctx.beginPath();
+        f.pts.forEach(([x, y], i) => (i ? ctx.lineTo(x, y) : ctx.moveTo(x, y)));
+        ctx.closePath();
+        ctx.fillStyle = css(
+          fill(pal.bg, pal.fg, inks[f.mark], f.mark, f.tone, pal.light),
+          f.sheet ? SHEET : 1,
+        );
+        ctx.fill();
+      }
+
+      // Tiles: teal for the haze and accent faces, gray for plain solids.
       const paths = Array.from({ length: ORANGE + 1 }, () => new Path2D());
-      for (const { pts, lv } of ts) {
-        const p = paths[lv];
+      const grays = Array.from({ length: LEVELS + 1 }, () => new Path2D());
+      for (const { pts, lv, mark, haze } of ts) {
+        const p = mark === 0 && !haze && lv <= LEVELS ? grays[lv] : paths[lv];
         pts.forEach(([x, y], i) => (i ? p.lineTo(x, y) : p.moveTo(x, y)));
         p.closePath();
       }
       for (let k = 1; k <= LEVELS; k++) {
         ctx.fillStyle = css(pal.ramp[k - 1]);
         ctx.fill(paths[k]);
+        ctx.fillStyle = css(pal.gray[k - 1]);
+        ctx.fill(grays[k]);
       }
       ctx.fillStyle = css(pal.hot);
       ctx.fill(paths[HOT]);

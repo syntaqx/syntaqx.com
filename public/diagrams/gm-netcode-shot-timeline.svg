@@ -50,9 +50,10 @@
   <text class="sl ink" x="664.38" y="271" text-anchor="middle">HIT TEST</text>
   <circle class="dot" cx="187.25" cy="272" r="2.2"/>
   <circle class="dot" cx="584.75" cy="272" r="2.2"/>
+  <rect class="pill" x="158.82" y="305" width="63.8" height="16" rx="8"/>
   <circle class="dot" cx="134.82" cy="279" r="1.6"/>
   <path class="leader" d="M134.82,279L148.82,313H158.82"/>
-  <text class="sl ink" x="162.82" y="316">REFUSED</text>
+  <text class="sl ink" x="164.83" y="316.5">REFUSED</text>
   <text class="sl ink" x="100" y="336" text-anchor="end">NETWORK</text>
   <path class="leader" d="M187.25,290L292.25,376" marker-end="url(#gm-nst-ah)"/>
   <text class="sl ink ko" x="247.75" y="336">SNAPSHOT</text>

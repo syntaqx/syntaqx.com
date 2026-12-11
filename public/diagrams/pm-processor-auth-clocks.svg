@@ -36,9 +36,10 @@
   <text class="dt" x="200" y="223" text-anchor="middle">A1</text>
   <rect class="nb" x="211.5" y="213" width="13" height="13"/>
   <text class="nbt" x="218" y="222.7" text-anchor="middle">2</text>
+  <rect class="pill" x="496" y="241" width="127.4" height="16" rx="8"/>
   <circle class="dot" cx="470" cy="262" r="1.6"/>
   <path class="leader" d="M470,262L486,249H496"/>
-  <text class="sl ink" x="500" y="252">STAND-IN ANSWERS</text>
+  <text class="sl ink" x="502" y="252.5">STAND-IN ANSWERS</text>
   <text class="sl ink" x="96" y="349" text-anchor="end">MERCHANT</text>
   <rect class="hatch" x="110" y="329" width="540" height="34" fill="url(#pm-ac-hatch)"/>
   <rect class="obj" x="110" y="329" width="540" height="34" fill="none"/>

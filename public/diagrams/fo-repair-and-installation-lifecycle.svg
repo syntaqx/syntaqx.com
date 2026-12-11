@@ -7,63 +7,77 @@
   <text class="lt" x="20" y="33">THE CALL</text>
   <text class="lt" x="656" y="33">OFFICE</text>
   <!-- Main path -->
-  <rect class="obj fill-2" x="20" y="50" width="84" height="26"/>
+  <rect class="obj fill-2" x="20" y="50" width="84" height="26" rx="3"/>
   <text class="sl ink" x="62" y="66" text-anchor="middle">CALL</text>
-  <rect class="obj fill-2" x="126" y="50" width="84" height="26"/>
+  <rect class="obj fill-2" x="126" y="50" width="84" height="26" rx="3"/>
   <text class="sl ink" x="168" y="66" text-anchor="middle">TRIAGE</text>
-  <rect class="obj fill-2" x="232" y="50" width="84" height="26"/>
+  <rect class="obj fill-2" x="232" y="50" width="84" height="26" rx="3"/>
   <text class="sl ink" x="274" y="66" text-anchor="middle">DIAGNOSE</text>
-  <rect class="obj fill-2" x="338" y="50" width="84" height="26"/>
+  <rect class="obj fill-2" x="338" y="50" width="84" height="26" rx="3"/>
   <text class="sl ink" x="380" y="66" text-anchor="middle">QUOTE</text>
-  <rect class="obj hl" x="444" y="50" width="84" height="26"/>
+  <rect class="obj hl" x="444" y="50" width="84" height="26" rx="3"/>
   <text class="sl ink" x="486" y="66" text-anchor="middle">APPROVED</text>
-  <rect class="obj fill-2" x="550" y="50" width="84" height="26"/>
+  <rect class="obj fill-2" x="550" y="50" width="84" height="26" rx="3"/>
   <text class="sl ink" x="592" y="66" text-anchor="middle">REPAIR</text>
-  <rect class="obj fill-2" x="656" y="50" width="84" height="26"/>
-  <rect class="obj" x="659" y="53" width="78" height="20"/>
+  <rect class="obj fill-2" x="656" y="50" width="84" height="26" rx="3"/>
+  <rect class="obj" x="659" y="53" width="78" height="20" rx="1.5"/>
   <text class="sl ink" x="698" y="66" text-anchor="middle">CLOSED</text>
   <path class="flow hl" d="M104,63L126,63" marker-end="url(#fo-ril-ah-hl)"/>
+  <circle class="dot hl" cx="104" cy="63" r="1.8"/>
   <path class="flow hl" d="M210,63L232,63" marker-end="url(#fo-ril-ah-hl)"/>
+  <circle class="dot hl" cx="210" cy="63" r="1.8"/>
   <path class="flow hl" d="M316,63L338,63" marker-end="url(#fo-ril-ah-hl)"/>
+  <circle class="dot hl" cx="316" cy="63" r="1.8"/>
   <path class="flow hl" d="M422,63L444,63" marker-end="url(#fo-ril-ah-hl)"/>
+  <circle class="dot hl" cx="422" cy="63" r="1.8"/>
   <path class="flow hl" d="M528,63L550,63" marker-end="url(#fo-ril-ah-hl)"/>
+  <circle class="dot hl" cx="528" cy="63" r="1.8"/>
   <path class="flow hl" d="M634,63L656,63" marker-end="url(#fo-ril-ah-hl)"/>
+  <circle class="dot hl" cx="634" cy="63" r="1.8"/>
   <!-- What triage reads -->
   <text class="sl" x="168" y="104" text-anchor="middle">TRIAGE READS: PROBLEM,</text>
   <text class="sl" x="168" y="116" text-anchor="middle">ASSET, WARRANTY,</text>
   <text class="sl" x="168" y="128" text-anchor="middle">MEMBERSHIP, PRIORITY</text>
   <!-- Declined: the diagnostic fee only -->
-  <rect class="obj fill-1" x="338" y="120" width="84" height="26"/>
-  <rect class="obj" x="341" y="123" width="78" height="20"/>
+  <rect class="obj fill-1" x="338" y="120" width="84" height="26" rx="3"/>
+  <rect class="obj" x="341" y="123" width="78" height="20" rx="1.5"/>
   <text class="sl ink" x="380" y="136" text-anchor="middle">DECLINED</text>
   <path class="flow alt" d="M380,76L380,120" marker-end="url(#fo-ril-ah)"/>
+  <circle class="dot" cx="380" cy="76" r="1.8"/>
   <text class="sl" x="380" y="162" text-anchor="middle">FEE ONLY</text>
   <!-- Part on order: a return visit on the same work order -->
-  <rect class="obj fill-1" x="444" y="120" width="84" height="26"/>
+  <rect class="obj fill-1" x="444" y="120" width="84" height="26" rx="3"/>
   <text class="sl ink" x="486" y="136" text-anchor="middle">PART ORDERED</text>
   <path class="flow alt" d="M486,76L486,120" marker-end="url(#fo-ril-ah)"/>
+  <circle class="dot" cx="486" cy="76" r="1.8"/>
   <text class="sl" x="486" y="162" text-anchor="middle">ORDER ON HOLD</text>
-  <rect class="obj fill-2" x="550" y="120" width="84" height="26"/>
+  <rect class="obj fill-2" x="550" y="120" width="84" height="26" rx="3"/>
   <text class="sl ink" x="592" y="136" text-anchor="middle">RETURN VISIT</text>
   <path class="flow" d="M528,133L550,133" marker-end="url(#fo-ril-ah)"/>
+  <circle class="dot" cx="528" cy="133" r="1.8"/>
   <path class="flow" d="M592,120L592,76" marker-end="url(#fo-ril-ah)"/>
+  <circle class="dot" cx="592" cy="120" r="1.8"/>
   <text class="sl" x="592" y="162" text-anchor="middle">SAME WORK ORDER</text>
   <!-- Warranty claim after close -->
-  <rect class="obj fill-2" x="656" y="120" width="84" height="26"/>
+  <rect class="obj fill-2" x="656" y="120" width="84" height="26" rx="3"/>
   <text class="sl ink" x="698" y="136" text-anchor="middle">CLAIM FILED</text>
   <path class="flow alt" d="M698,76L698,120" marker-end="url(#fo-ril-ah)"/>
-  <rect class="obj fill-2" x="656" y="186" width="84" height="26"/>
-  <rect class="obj" x="659" y="189" width="78" height="20"/>
+  <circle class="dot" cx="698" cy="76" r="1.8"/>
+  <rect class="obj fill-2" x="656" y="186" width="84" height="26" rx="3"/>
+  <rect class="obj" x="659" y="189" width="78" height="20" rx="1.5"/>
   <text class="sl ink" x="698" y="202" text-anchor="middle">CREDITED</text>
   <path class="flow" d="M698,146L698,186" marker-end="url(#fo-ril-ah)"/>
+  <circle class="dot" cx="698" cy="146" r="1.8"/>
   <text class="sl" x="740" y="228" text-anchor="end">PARTS, SOMETIMES LABOR</text>
   <!-- Legend and footer -->
   <path class="flow hl" d="M20,194L42,194" marker-end="url(#fo-ril-ah-hl)"/>
+  <circle class="dot hl" cx="20" cy="194" r="1.8"/>
   <text class="sl" x="50" y="197">THE JOB'S PATH</text>
   <path class="flow alt" d="M163.8,194L185.8,194" marker-end="url(#fo-ril-ah)"/>
+  <circle class="dot" cx="163.8" cy="194" r="1.8"/>
   <text class="sl" x="193.8" y="197">BRANCH OFF IT</text>
-  <rect class="obj fill-2" x="304" y="189" width="22" height="10"/>
-  <rect class="obj" x="307" y="192" width="16" height="4"/>
+  <rect class="obj fill-2" x="304" y="189" width="22" height="10" rx="3"/>
+  <rect class="obj" x="307" y="192" width="16" height="4" rx="1.5"/>
   <text class="sl" x="334" y="197">ENDS THE WORK ORDER</text>
   <text class="sl" x="20" y="256">THE WORK ORDER HOLDS THE PROBLEM AND THE MONEY; EACH TRIP IS A VISIT</text>
 </svg>

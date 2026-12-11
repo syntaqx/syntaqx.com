@@ -53,9 +53,10 @@
   <path class="ext" d="M590,187L590,160"/>
   <path class="dim hl" d="M70,164L590,164" marker-start="url(#gm-tp-ah-hl)" marker-end="url(#gm-tp-ah-hl)"/>
   <text class="dt hl" x="330" y="160" text-anchor="middle">LH</text>
+  <rect class="pill" x="225" y="284" width="25.2" height="16" rx="8"/>
   <circle class="dot" cx="185" cy="228" r="1.6"/>
   <path class="leader" d="M185,228L215,292H225"/>
-  <text class="dt" x="229" y="295">E1</text>
+  <text class="dt" x="231" y="295.5">E1</text>
   <path class="leader" d="M430,240H445V342H457" marker-end="url(#gm-tp-ah)"/>
   <rect class="obj fill-2" x="460" y="322" width="100" height="40"/>
   <text class="sl ink" x="510" y="345" text-anchor="middle">RAW</text>
@@ -67,9 +68,10 @@
   <text class="sl ink" x="435" y="345" text-anchor="end">COLD PATH</text>
   <rect class="nb" x="353.9" y="335" width="13" height="13"/>
   <text class="nbt" x="360.4" y="344.7" text-anchor="middle">3</text>
+  <rect class="pill" x="582" y="292" width="25.2" height="16" rx="8"/>
   <circle class="dot" cx="530" cy="322" r="1.6"/>
   <path class="leader" d="M530,322L572,300H582"/>
-  <text class="dt" x="586" y="303">D1</text>
+  <text class="dt" x="588" y="303.5">D1</text>
   <path class="ext" d="M460,381L460,402"/>
   <path class="ext" d="M590,381L590,402"/>
   <path class="dim" d="M460,398L590,398" marker-start="url(#gm-tp-ah)" marker-end="url(#gm-tp-ah)"/>

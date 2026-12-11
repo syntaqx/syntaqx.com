@@ -752,13 +752,21 @@ body:has([data-full-bleed]) {
    matters, gray for everything else, dashes for what can go wrong. */
 .diagram {
   --fig-paper: var(--background);
-  --fig-shade: color-mix(in oklab, var(--foreground) 4%, var(--background));
-  /* 6%, not more: gray labels on it keep 4.5:1 in the light theme. */
-  --fig-shade-2: color-mix(in oklab, var(--foreground) 6%, var(--background));
+  --fig-shade: color-mix(in oklab, var(--foreground) 7%, var(--background));
+  /* 10% in the dark theme and 6% in the light one, not more: gray labels on
+     it keep 4.5:1 in both. */
+  --fig-shade-2: color-mix(in oklab, var(--foreground) 10%, var(--background));
   --fig-ink: color-mix(in oklab, var(--foreground) 82%, var(--background));
   --fig-line: var(--muted-foreground);
   --fig-accent: var(--primary);
+  --fig-accent-fill: color-mix(in oklab, var(--primary) 18%, var(--background));
+  --fig-glow: color-mix(in oklab, var(--primary) 45%, transparent);
+}
+.light .diagram {
+  --fig-shade: color-mix(in oklab, var(--foreground) 4%, var(--background));
+  --fig-shade-2: color-mix(in oklab, var(--foreground) 6%, var(--background));
   --fig-accent-fill: color-mix(in oklab, var(--primary) 14%, var(--background));
+  --fig-glow: color-mix(in oklab, var(--primary) 30%, transparent);
 }
 .prose figure.diagram {
   margin: 2.25em 0;
@@ -864,9 +872,14 @@ body:has([data-full-bleed]) {
 .diagram .dwg .obj.plate {
   fill: var(--fig-paper);
 }
+/* The one accented subject sits in a soft glow. */
 .diagram .dwg .obj.hl {
   fill: var(--fig-accent-fill);
   stroke: var(--fig-accent);
+  filter: drop-shadow(0 0 7px var(--fig-glow));
+}
+.diagram .dwg .obj.hl.in {
+  filter: none;
 }
 .diagram .dwg .dim:not(text) {
   fill: none;
@@ -913,6 +926,15 @@ body:has([data-full-bleed]) {
 }
 .diagram .dwg .dot {
   fill: var(--fig-ink);
+}
+.diagram .dwg .dot.hl {
+  fill: var(--fig-accent);
+}
+/* A callout's label sits in a pill at the end of its leader. */
+.diagram .dwg .pill {
+  fill: var(--fig-paper);
+  stroke: var(--fig-line);
+  stroke-width: 0.6;
 }
 .diagram .dwg .hatch {
   stroke: var(--fig-ink);

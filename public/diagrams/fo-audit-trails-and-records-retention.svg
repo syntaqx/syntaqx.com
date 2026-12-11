@@ -66,9 +66,9 @@
   <rect class="slot" x="220" y="332" width="420" height="10"/>
   <text class="tc" x="648" y="340.2">5 years</text>
   <!-- Footnotes -->
-  <rect class="obj fill-2" x="20" y="368" width="22" height="10"/>
+  <rect class="obj fill-2" x="20" y="368" width="22" height="10" rx="3"/>
   <text class="sl" x="50" y="376">MINIMUM RETENTION</text>
-  <rect class="slot" x="199.2" y="368" width="22" height="10"/>
+  <rect class="slot" x="199.2" y="368" width="22" height="10" rx="3"/>
   <text class="sl" x="229.2" y="376">HOW LONG A REQUEST IS HONORED, NOT A RETENTION PERIOD</text>
   <text class="sl" x="20" y="396">MINIMUMS: CLOCKS START AT DIFFERENT EVENTS, STATE RULES ARE OFTEN LONGER, HOLDS OVERRIDE ALL</text>
 </svg>

@@ -27,9 +27,10 @@
   <text class="sl ink" x="309.95" y="205.5" text-anchor="middle">RENDER</text>
   <text class="sl ink" x="309.95" y="216.5" text-anchor="middle">SUBMIT</text>
   <text class="sl ink" x="474.95" y="211" text-anchor="middle">GPU</text>
+  <rect class="pill" x="658.05" y="200" width="63.8" height="16" rx="8"/>
   <circle class="dot" cx="612.5" cy="208" r="1.6"/>
   <path class="leader" d="M612.5,208L648.05,208H658.05"/>
-  <text class="sl ink" x="662.05" y="211">PRESENT</text>
+  <text class="sl ink" x="664.05" y="211.5">PRESENT</text>
   <path class="ext" d="M129.95,190L129.95,167"/>
   <path class="ext" d="M630.05,190L630.05,167"/>
   <path class="dim hl" d="M129.95,171L630.05,171" marker-start="url(#gm-fb-ah-hl)" marker-end="url(#gm-fb-ah-hl)"/>

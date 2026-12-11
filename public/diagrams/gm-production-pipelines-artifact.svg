@@ -17,24 +17,32 @@
   <path class="phantom" d="M476.4,488.2L476.4,290.2"/>
   <path class="phantom" d="M232,444L232,246"/>
   <!-- 01 · Manifest -->
+  <path class="obj fill-1" d="M232,444L476.4,488.2L476.4,493.2L232,449Z"/>
+  <path class="obj fill-2" d="M476.4,488.2L544.4,394.2L544.4,399.2L476.4,493.2Z"/>
   <g class="iso" transform="matrix(0.94 0.17 -0.34 0.47 300 350)"><rect class="obj plate" x="0" y="0" width="260" height="200"/><rect class="obj fill-1" x="16" y="90" width="228" height="16"/><rect class="obj fill-2" x="16" y="114" width="64" height="12"/><rect class="slot" x="88" y="114" width="156" height="12"/><rect class="obj fill-2" x="16" y="132" width="64" height="12"/><rect class="slot" x="88" y="132" width="156" height="12"/><rect class="obj fill-2" x="16" y="150" width="64" height="12"/><rect class="slot" x="88" y="150" width="156" height="12"/><rect class="obj fill-2" x="16" y="168" width="64" height="12"/><rect class="slot" x="88" y="168" width="156" height="12"/></g>
   <circle class="dot" cx="232" cy="444" r="1.6"/>
   <path class="leader" d="M232,444H208"/>
   <text class="lt" x="200" y="442" text-anchor="end">01 · MANIFEST</text>
   <text class="vs" x="200" y="454" text-anchor="end">BUILD ID · FILE AND CHUNK HASHES</text>
   <!-- 02 · Content archives -->
+  <path class="obj fill-1" d="M232,378L476.4,422.2L476.4,427.2L232,383Z"/>
+  <path class="obj fill-2" d="M476.4,422.2L544.4,328.2L544.4,333.2L476.4,427.2Z"/>
   <g class="iso" transform="matrix(0.94 0.17 -0.34 0.47 300 284)"><rect class="obj plate" x="0" y="0" width="260" height="200"/><rect class="obj fill-2" x="16" y="92" width="52" height="90"/><rect class="slot" x="22" y="100" width="19" height="20"/><rect class="obj fill-1" x="43" y="100" width="19" height="20"/><rect class="obj fill-1" x="22" y="126" width="19" height="20"/><rect class="obj fill-1" x="43" y="126" width="19" height="20"/><rect class="obj fill-1" x="22" y="152" width="19" height="20"/><rect class="slot" x="43" y="152" width="19" height="20"/><rect class="obj fill-2" x="74" y="92" width="52" height="90"/><rect class="obj fill-1" x="80" y="100" width="19" height="20"/><rect class="obj fill-1" x="101" y="100" width="19" height="20"/><rect class="obj fill-1" x="80" y="126" width="19" height="20"/><rect class="slot" x="101" y="126" width="19" height="20"/><rect class="slot" x="80" y="152" width="19" height="20"/><rect class="obj fill-1" x="101" y="152" width="19" height="20"/><rect class="obj fill-2" x="132" y="92" width="52" height="90"/><rect class="obj fill-1" x="138" y="100" width="19" height="20"/><rect class="slot" x="159" y="100" width="19" height="20"/><rect class="slot" x="138" y="126" width="19" height="20"/><rect class="obj fill-1" x="159" y="126" width="19" height="20"/><rect class="obj fill-1" x="138" y="152" width="19" height="20"/><rect class="obj fill-1" x="159" y="152" width="19" height="20"/><rect class="obj fill-2" x="190" y="92" width="52" height="90"/><rect class="slot" x="196" y="100" width="19" height="20"/><rect class="obj fill-1" x="217" y="100" width="19" height="20"/><rect class="obj fill-1" x="196" y="126" width="19" height="20"/><rect class="obj fill-1" x="217" y="126" width="19" height="20"/><rect class="obj fill-1" x="196" y="152" width="19" height="20"/><rect class="slot" x="217" y="152" width="19" height="20"/></g>
   <circle class="dot" cx="232" cy="378" r="1.6"/>
   <path class="leader" d="M232,378H208"/>
   <text class="lt" x="200" y="376" text-anchor="end">02 · CONTENT ARCHIVES</text>
   <text class="vs" x="200" y="388" text-anchor="end">COOKED ASSETS, PACKED IN CHUNKS</text>
   <!-- 03 · Shaders -->
+  <path class="obj fill-1" d="M232,312L476.4,356.2L476.4,361.2L232,317Z"/>
+  <path class="obj fill-2" d="M476.4,356.2L544.4,262.2L544.4,267.2L476.4,361.2Z"/>
   <g class="iso" transform="matrix(0.94 0.17 -0.34 0.47 300 218)"><rect class="obj plate" x="0" y="0" width="260" height="200"/><rect class="obj fill-2" x="16" y="92" width="72" height="90"/><rect class="obj fill-1" x="24" y="104" width="56" height="10"/><rect class="obj fill-1" x="24" y="124" width="56" height="10"/><rect class="obj fill-1" x="24" y="144" width="56" height="10"/><rect class="obj fill-1" x="24" y="164" width="56" height="10"/><rect class="obj fill-2" x="94" y="92" width="72" height="90"/><rect class="obj fill-1" x="102" y="104" width="56" height="10"/><rect class="obj fill-1" x="102" y="124" width="56" height="10"/><rect class="obj fill-1" x="102" y="144" width="56" height="10"/><rect class="obj fill-1" x="102" y="164" width="56" height="10"/><rect class="obj fill-2" x="172" y="92" width="72" height="90"/><rect class="obj fill-1" x="180" y="104" width="56" height="10"/><rect class="obj fill-1" x="180" y="124" width="56" height="10"/><rect class="obj fill-1" x="180" y="144" width="56" height="10"/><rect class="obj fill-1" x="180" y="164" width="56" height="10"/></g>
   <circle class="dot" cx="232" cy="312" r="1.6"/>
   <path class="leader" d="M232,312H208"/>
   <text class="lt" x="200" y="310" text-anchor="end">03 · SHADERS</text>
   <text class="vs" x="200" y="322" text-anchor="end">COMPILED PER GRAPHICS API</text>
   <!-- 04 · Executable -->
+  <path class="obj fill-1" d="M232,246L476.4,290.2L476.4,295.2L232,251Z"/>
+  <path class="obj fill-2" d="M476.4,290.2L544.4,196.2L544.4,201.2L476.4,295.2Z"/>
   <g class="iso" transform="matrix(0.94 0.17 -0.34 0.47 300 152)"><rect class="obj plate" x="0" y="0" width="260" height="200"/><rect class="obj fill-1" x="16" y="90" width="228" height="16"/><rect class="obj fill-2" x="16" y="112" width="228" height="70"/><path class="obj" d="M28,124L220,124"/><path class="obj" d="M28,136L190,136"/><path class="obj" d="M28,148L160,148"/><path class="obj" d="M28,160L220,160"/><path class="obj" d="M28,172L190,172"/></g>
   <circle class="dot" cx="232" cy="246" r="1.6"/>
   <path class="leader" d="M232,246H208"/>

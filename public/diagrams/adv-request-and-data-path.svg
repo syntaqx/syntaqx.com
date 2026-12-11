@@ -15,70 +15,95 @@
   <text class="vs" x="20" y="231">DATA RESTATES</text>
   <path class="tbl" d="M20,276L740,276"/>
   <!-- Control path -->
-  <rect class="obj fill-2" x="159" y="34" width="100" height="40"/>
+  <rect class="obj fill-2" x="159" y="34" width="100" height="40" rx="3"/>
   <text class="sl ink" x="209" y="51.25" text-anchor="middle">CAMPAIGN</text>
   <text class="sl ink" x="209" y="62.75" text-anchor="middle">MANAGEMENT</text>
-  <rect class="obj fill-2" x="277" y="34" width="100" height="40"/>
+  <rect class="obj fill-2" x="277" y="34" width="100" height="40" rx="3"/>
   <text class="sl ink" x="327" y="51.25" text-anchor="middle">REVIEW AND</text>
   <text class="sl ink" x="327" y="62.75" text-anchor="middle">POLICY</text>
-  <rect class="obj fill-2" x="395" y="34" width="100" height="40"/>
+  <rect class="obj fill-2" x="395" y="34" width="100" height="40" rx="3"/>
   <text class="sl ink" x="445" y="51.25" text-anchor="middle">SNAPSHOT</text>
   <text class="sl ink" x="445" y="62.75" text-anchor="middle">BUILDER</text>
   <path class="flow" d="M259,54L277,54" marker-end="url(#advrp-ah)"/>
+  <circle class="dot" cx="259" cy="54" r="1.8"/>
   <path class="flow" d="M377,54L395,54" marker-end="url(#advrp-ah)"/>
+  <circle class="dot" cx="377" cy="54" r="1.8"/>
   <!-- Request path -->
-  <rect class="obj fill-2" x="159" y="134" width="100" height="40"/>
+  <rect class="obj fill-2" x="159" y="134" width="100" height="40" rx="3"/>
   <text class="sl ink" x="209" y="157" text-anchor="middle">INGRESS</text>
-  <rect class="obj fill-2" x="277" y="134" width="100" height="40"/>
+  <rect class="obj fill-2" x="277" y="134" width="100" height="40" rx="3"/>
   <text class="sl ink" x="327" y="151.25" text-anchor="middle">CONSENT</text>
   <text class="sl ink" x="327" y="162.75" text-anchor="middle">PARSER</text>
-  <rect class="obj fill-2" x="395" y="134" width="100" height="40"/>
+  <rect class="obj fill-2" x="395" y="134" width="100" height="40" rx="3"/>
   <text class="sl ink" x="445" y="157" text-anchor="middle">DECISION</text>
-  <rect class="obj fill-2" x="513" y="134" width="100" height="40"/>
+  <rect class="obj fill-2" x="513" y="134" width="100" height="40" rx="3"/>
   <text class="sl ink" x="563" y="157" text-anchor="middle">AUCTION</text>
-  <rect class="obj fill-2" x="631" y="134" width="100" height="40"/>
+  <rect class="obj fill-2" x="631" y="134" width="100" height="40" rx="3"/>
   <text class="sl ink" x="681" y="157" text-anchor="middle">BIDDER</text>
   <path class="flow" d="M259,154L277,154" marker-end="url(#advrp-ah)"/>
+  <circle class="dot" cx="259" cy="154" r="1.8"/>
   <path class="flow" d="M377,154L395,154" marker-end="url(#advrp-ah)"/>
+  <circle class="dot" cx="377" cy="154" r="1.8"/>
   <path class="flow" d="M495,154L513,154" marker-end="url(#advrp-ah)"/>
+  <circle class="dot" cx="495" cy="154" r="1.8"/>
   <path class="flow" d="M613,154L631,154" marker-end="url(#advrp-ah)"/>
+  <circle class="dot" cx="613" cy="154" r="1.8"/>
   <path class="flow" d="M445,74L445,118"/>
+  <circle class="dot" cx="445" cy="74" r="1.8"/>
   <path class="flow" d="M209,118L681,118"/>
+  <circle class="dot" cx="209" cy="118" r="1.8"/>
   <path class="flow" d="M209,118L209,134" marker-end="url(#advrp-ah)"/>
+  <circle class="dot" cx="209" cy="118" r="1.8"/>
   <path class="flow" d="M327,118L327,134" marker-end="url(#advrp-ah)"/>
+  <circle class="dot" cx="327" cy="118" r="1.8"/>
   <path class="flow" d="M445,118L445,134" marker-end="url(#advrp-ah)"/>
+  <circle class="dot" cx="445" cy="118" r="1.8"/>
   <path class="flow" d="M563,118L563,134" marker-end="url(#advrp-ah)"/>
+  <circle class="dot" cx="563" cy="118" r="1.8"/>
   <path class="flow" d="M681,118L681,134" marker-end="url(#advrp-ah)"/>
+  <circle class="dot" cx="681" cy="118" r="1.8"/>
   <text class="sl" x="453" y="91">VERSIONED SNAPSHOTS</text>
   <!-- Data path -->
-  <rect class="obj fill-2" x="159" y="220" width="100" height="40"/>
+  <rect class="obj fill-2" x="159" y="220" width="100" height="40" rx="3"/>
   <path class="obj" d="M168,220L168,260"/>
   <text class="sl ink" x="213.5" y="243" text-anchor="middle">EVENT STREAM</text>
-  <rect class="obj fill-2" x="277" y="220" width="100" height="40"/>
+  <rect class="obj fill-2" x="277" y="220" width="100" height="40" rx="3"/>
   <text class="sl ink" x="327" y="237.25" text-anchor="middle">IVT AND</text>
   <text class="sl ink" x="327" y="248.75" text-anchor="middle">ATTRIBUTION</text>
-  <rect class="obj fill-2" x="395" y="220" width="100" height="40"/>
+  <rect class="obj fill-2" x="395" y="220" width="100" height="40" rx="3"/>
   <path class="obj" d="M404,220L404,260"/>
   <text class="sl ink" x="449.5" y="237.25" text-anchor="middle">AGGREGATION</text>
   <text class="sl ink" x="449.5" y="248.75" text-anchor="middle">AND BILLING</text>
-  <rect class="obj fill-2" x="631" y="220" width="100" height="40"/>
+  <rect class="obj fill-2" x="631" y="220" width="100" height="40" rx="3"/>
   <text class="sl ink" x="681" y="237.25" text-anchor="middle">PACING AND</text>
   <text class="sl ink" x="681" y="248.75" text-anchor="middle">BUDGET</text>
   <path class="flow" d="M259,240L277,240" marker-end="url(#advrp-ah)"/>
+  <circle class="dot" cx="259" cy="240" r="1.8"/>
   <path class="flow" d="M377,240L395,240" marker-end="url(#advrp-ah)"/>
+  <circle class="dot" cx="377" cy="240" r="1.8"/>
   <path class="flow" d="M495,240L631,240" marker-end="url(#advrp-ah)"/>
+  <circle class="dot" cx="495" cy="240" r="1.8"/>
   <text class="sl ko" x="563" y="224" text-anchor="middle">PROVISIONAL</text><text class="sl ko" x="563" y="235" text-anchor="middle">DELIVERY</text>
   <path class="flow hl" d="M209,174L209,204"/>
+  <circle class="dot hl" cx="209" cy="174" r="1.8"/>
   <path class="flow hl" d="M327,174L327,204"/>
+  <circle class="dot hl" cx="327" cy="174" r="1.8"/>
   <path class="flow hl" d="M445,174L445,204"/>
+  <circle class="dot hl" cx="445" cy="174" r="1.8"/>
   <path class="flow hl" d="M563,174L563,204"/>
+  <circle class="dot hl" cx="563" cy="174" r="1.8"/>
   <path class="flow hl" d="M681,174L681,204"/>
+  <circle class="dot hl" cx="681" cy="174" r="1.8"/>
   <path class="flow hl" d="M209,204L681,204"/>
+  <circle class="dot hl" cx="209" cy="204" r="1.8"/>
   <path class="flow hl" d="M209,204L209,220" marker-end="url(#advrp-ah-hl)"/>
+  <circle class="dot hl" cx="209" cy="204" r="1.8"/>
   <path class="flow" d="M711,220L711,174" marker-end="url(#advrp-ah)"/>
+  <circle class="dot" cx="711" cy="220" r="1.8"/>
   <path class="flow hl" d="M20,298L42,298" marker-end="url(#advrp-ah-hl)"/>
+  <circle class="dot hl" cx="20" cy="298" r="1.8"/>
   <text class="sl" x="50" y="301">EVERY RECORD EMITTED ASYNC, NEVER A SYNCHRONOUS WRITE</text>
-  <rect class="obj fill-2" x="436" y="293" width="22" height="10"/>
+  <rect class="obj fill-2" x="436" y="293" width="22" height="10" rx="3"/>
   <path class="obj" d="M445,293L445,303"/>
   <text class="sl" x="466" y="301">LOG OR LEDGER</text>
 </svg>

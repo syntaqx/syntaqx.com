@@ -20,18 +20,24 @@
   <path class="phantom" d="M554,535.46L554,355.46"/>
   <path class="phantom" d="M272,484.46L272,304.46"/>
   <!-- 01 · Branch service area -->
+  <path class="obj fill-1" d="M272,484.46L554,535.46L554,540.46L272,489.46Z"/>
+  <path class="obj fill-2" d="M554,535.46L622,441.46L622,446.46L554,540.46Z"/>
   <g class="iso" transform="matrix(0.94 0.17 -0.34 0.47 340 390.46)"><rect class="obj plate" x="0" y="0" width="300" height="200"/><path class="obj fill-2" d="M24,58L150,52L276,68L284,182L140,190L18,180Z"/></g>
   <circle class="dot" cx="272" cy="484.46" r="1.6"/>
   <path class="leader" d="M272,484.46H228"/>
   <text class="lt" x="220" y="482.46" text-anchor="end">01 · BRANCH SERVICE AREA</text>
   <text class="vs" x="220" y="494.46" text-anchor="end">THE WHOLE MAP ONE BRANCH SERVES</text>
   <!-- 02 · Territories -->
+  <path class="obj fill-1" d="M272,394.46L554,445.46L554,450.46L272,399.46Z"/>
+  <path class="obj fill-2" d="M554,445.46L622,351.46L622,356.46L554,450.46Z"/>
   <g class="iso" transform="matrix(0.94 0.17 -0.34 0.47 340 300.46)"><rect class="obj plate" x="0" y="0" width="300" height="200"/><path class="obj fill-2" d="M24,58L150,52L140,190L18,180Z"/><path class="obj fill-1" d="M150,52L276,68L284,182L140,190Z"/></g>
   <circle class="dot" cx="272" cy="394.46" r="1.6"/>
   <path class="leader" d="M272,394.46H228"/>
   <text class="lt" x="220" y="392.46" text-anchor="end">02 · TERRITORIES</text>
   <text class="vs" x="220" y="404.46" text-anchor="end">DRAWN AREAS WITH A PRIORITY</text>
   <!-- 03 · Leaf territories -->
+  <path class="obj fill-1" d="M272,304.46L554,355.46L554,360.46L272,309.46Z"/>
+  <path class="obj fill-2" d="M554,355.46L622,261.46L622,266.46L554,360.46Z"/>
   <g class="iso" transform="matrix(0.94 0.17 -0.34 0.47 340 210.46)"><rect class="obj plate" x="0" y="0" width="300" height="200"/><path class="obj fill-2" d="M24,58L150,52L145,121L21,118Z"/><path class="obj fill-2" d="M21,118L145,121L140,190L18,180Z"/><path class="obj fill-2" d="M150,52L276,68L280,124L145,121Z"/><path class="obj hl" d="M145,121L280,124L284,182L140,190Z"/></g>
   <circle class="dot" cx="272" cy="304.46" r="1.6"/>
   <path class="leader" d="M272,304.46H228"/>
@@ -44,10 +50,11 @@
   <circle class="dot" cx="488.28" cy="497" r="2.2"/>
   <circle class="dot" cx="488.28" cy="407" r="2.2"/>
   <circle class="dot" cx="488.28" cy="317" r="2.2"/>
+  <rect class="pill" x="558.28" y="175" width="71.2" height="16" rx="8"/>
   <circle class="dot" cx="488.28" cy="207" r="1.6"/>
   <path class="leader" d="M488.28,207L548.28,183H558.28"/>
-  <text class="sl ink" x="562.28" y="186">PROPERTY</text>
-  <text class="vs" x="562.28" y="197">ONE GEOCODED POINT</text>
+  <text class="sl ink" x="564.28" y="186.5">PROPERTY</text>
+  <text class="vs" x="564.28" y="202">ONE GEOCODED POINT</text>
   <rect class="nb" x="626.98" y="176.5" width="13" height="13"/>
   <text class="nbt" x="633.48" y="186.2" text-anchor="middle">1</text>
   <text class="vt" x="447" y="575.46" text-anchor="middle">EXPLODED VIEW · TERRITORY LEVELS</text>

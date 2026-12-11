@@ -18,30 +18,40 @@
   <path class="phantom" d="M596.6,559.3L596.6,295.3"/>
   <path class="phantom" d="M324,510L324,246"/>
   <!-- 01 · Raw -->
+  <path class="obj fill-1" d="M324,510L596.6,559.3L596.6,564.3L324,515Z"/>
+  <path class="obj fill-2" d="M596.6,559.3L664.6,465.3L664.6,470.3L596.6,564.3Z"/>
   <g class="iso" transform="matrix(0.94 0.17 -0.34 0.47 392 416)"><rect class="obj plate" x="0" y="0" width="290" height="200"/><rect class="obj fill-2" x="16" y="92" width="74" height="92"/><rect class="obj fill-1" x="24" y="104" width="58" height="10"/><rect class="obj fill-1" x="24" y="118" width="58" height="10"/><rect class="obj fill-1" x="24" y="132" width="58" height="10"/><rect class="obj fill-1" x="24" y="146" width="58" height="10"/><rect class="slot" x="24" y="160" width="58" height="10"/><rect class="obj fill-2" x="108" y="92" width="74" height="92"/><rect class="obj fill-1" x="116" y="104" width="58" height="10"/><rect class="obj fill-1" x="116" y="118" width="58" height="10"/><rect class="obj fill-1" x="116" y="132" width="58" height="10"/><rect class="obj fill-1" x="116" y="146" width="58" height="10"/><rect class="slot" x="116" y="160" width="58" height="10"/><rect class="obj fill-2" x="200" y="92" width="74" height="92"/><rect class="obj fill-1" x="208" y="104" width="58" height="10"/><rect class="obj fill-1" x="208" y="118" width="58" height="10"/><rect class="obj fill-1" x="208" y="132" width="58" height="10"/><rect class="obj fill-1" x="208" y="146" width="58" height="10"/><rect class="slot" x="208" y="160" width="58" height="10"/></g>
   <circle class="dot" cx="324" cy="510" r="1.6"/>
   <path class="leader" d="M324,510H292"/>
   <text class="lt" x="284" y="508" text-anchor="end">01 · RAW</text>
   <text class="vs" x="284" y="520" text-anchor="end">AS LOADED · APPEND-ONLY · PER SOURCE</text>
   <!-- 02 · Staging -->
+  <path class="obj fill-1" d="M324,444L596.6,493.3L596.6,498.3L324,449Z"/>
+  <path class="obj fill-2" d="M596.6,493.3L664.6,399.3L664.6,404.3L596.6,498.3Z"/>
   <g class="iso" transform="matrix(0.94 0.17 -0.34 0.47 392 350)"><rect class="obj plate" x="0" y="0" width="290" height="200"/><rect class="obj fill-2" x="16" y="92" width="74" height="40"/><rect class="obj fill-1" x="16" y="92" width="74" height="10"/><path class="ext" d="M34.5,102L34.5,132"/><path class="ext" d="M53,102L53,132"/><path class="ext" d="M71.5,102L71.5,132"/><rect class="obj fill-2" x="16" y="140" width="74" height="40"/><rect class="obj fill-1" x="16" y="140" width="74" height="10"/><path class="ext" d="M34.5,150L34.5,180"/><path class="ext" d="M53,150L53,180"/><path class="ext" d="M71.5,150L71.5,180"/><rect class="obj fill-2" x="108" y="92" width="74" height="40"/><rect class="obj fill-1" x="108" y="92" width="74" height="10"/><path class="ext" d="M126.5,102L126.5,132"/><path class="ext" d="M145,102L145,132"/><path class="ext" d="M163.5,102L163.5,132"/><rect class="obj fill-2" x="108" y="140" width="74" height="40"/><rect class="obj fill-1" x="108" y="140" width="74" height="10"/><path class="ext" d="M126.5,150L126.5,180"/><path class="ext" d="M145,150L145,180"/><path class="ext" d="M163.5,150L163.5,180"/><rect class="obj fill-2" x="200" y="92" width="74" height="40"/><rect class="obj fill-1" x="200" y="92" width="74" height="10"/><path class="ext" d="M218.5,102L218.5,132"/><path class="ext" d="M237,102L237,132"/><path class="ext" d="M255.5,102L255.5,132"/><rect class="obj fill-2" x="200" y="140" width="74" height="40"/><rect class="obj fill-1" x="200" y="140" width="74" height="10"/><path class="ext" d="M218.5,150L218.5,180"/><path class="ext" d="M237,150L237,180"/><path class="ext" d="M255.5,150L255.5,180"/></g>
   <circle class="dot" cx="324" cy="444" r="1.6"/>
   <path class="leader" d="M324,444H292"/>
   <text class="lt" x="284" y="442" text-anchor="end">02 · STAGING</text>
   <text class="vs" x="284" y="454" text-anchor="end">ONE PER SOURCE TABLE · RENAMED · TYPED</text>
   <!-- 03 · Intermediate -->
+  <path class="obj fill-1" d="M324,378L596.6,427.3L596.6,432.3L324,383Z"/>
+  <path class="obj fill-2" d="M596.6,427.3L664.6,333.3L664.6,338.3L596.6,432.3Z"/>
   <g class="iso" transform="matrix(0.94 0.17 -0.34 0.47 392 284)"><rect class="obj plate" x="0" y="0" width="290" height="200"/><rect class="obj fill-2" x="16" y="94" width="50" height="30"/><rect class="obj fill-2" x="16" y="150" width="50" height="30"/><path class="obj" d="M66,109L92,137"/><path class="obj" d="M66,165L92,137"/><rect class="obj fill-1" x="92" y="117" width="46" height="40"/><rect class="obj fill-2" x="152" y="94" width="50" height="30"/><rect class="obj fill-2" x="152" y="150" width="50" height="30"/><path class="obj" d="M202,109L228,137"/><path class="obj" d="M202,165L228,137"/><rect class="obj fill-1" x="228" y="117" width="46" height="40"/></g>
   <circle class="dot" cx="324" cy="378" r="1.6"/>
   <path class="leader" d="M324,378H292"/>
   <text class="lt" x="284" y="376" text-anchor="end">03 · INTERMEDIATE</text>
   <text class="vs" x="284" y="388" text-anchor="end">JOINS AND RESHAPING · VERB NAMES</text>
   <!-- 04 · Marts -->
+  <path class="obj fill-1" d="M324,312L596.6,361.3L596.6,366.3L324,317Z"/>
+  <path class="obj fill-2" d="M596.6,361.3L664.6,267.3L664.6,272.3L596.6,366.3Z"/>
   <g class="iso" transform="matrix(0.94 0.17 -0.34 0.47 392 218)"><rect class="obj plate" x="0" y="0" width="290" height="200"/><path class="ext" d="M31,106L81,137"/><rect class="obj fill-2" x="16" y="94" width="30" height="24"/><path class="ext" d="M131,106L81,137"/><rect class="obj fill-2" x="116" y="94" width="30" height="24"/><path class="ext" d="M31,172L81,137"/><rect class="obj fill-2" x="16" y="160" width="30" height="24"/><path class="ext" d="M131,172L81,137"/><rect class="obj fill-2" x="116" y="160" width="30" height="24"/><rect class="obj fill-1" x="56" y="118" width="50" height="38"/><rect class="obj fill-2" x="170" y="100" width="104" height="76"/><rect class="obj fill-1" x="170" y="100" width="104" height="12"/><path class="ext" d="M183,112L183,176"/><path class="ext" d="M196,112L196,176"/><path class="ext" d="M209,112L209,176"/><path class="ext" d="M222,112L222,176"/><path class="ext" d="M235,112L235,176"/><path class="ext" d="M248,112L248,176"/><path class="ext" d="M261,112L261,176"/></g>
   <circle class="dot" cx="324" cy="312" r="1.6"/>
   <path class="leader" d="M324,312H292"/>
   <text class="lt" x="284" y="310" text-anchor="end">04 · MARTS</text>
   <text class="vs" x="284" y="322" text-anchor="end">FACTS · CONFORMED DIMENSIONS · WIDE TABLES</text>
   <!-- 05 · Semantic layer -->
+  <path class="obj fill-1" d="M324,246L596.6,295.3L596.6,300.3L324,251Z"/>
+  <path class="obj fill-2" d="M596.6,295.3L664.6,201.3L664.6,206.3L596.6,300.3Z"/>
   <g class="iso" transform="matrix(0.94 0.17 -0.34 0.47 392 152)"><rect class="obj plate" x="0" y="0" width="290" height="200"/><circle class="obj fill-1" cx="46" cy="46" r="16"/><circle class="obj fill-1" cx="94" cy="46" r="16"/><circle class="obj fill-1" cx="46" cy="94" r="16"/><circle class="obj fill-1" cx="94" cy="94" r="16"/><rect class="obj fill-2" x="140" y="30" width="56" height="34"/><rect class="obj fill-2" x="214" y="30" width="56" height="34"/><path class="obj" d="M196,47L214,47"/><rect class="obj fill-2" x="177" y="92" width="56" height="34"/><path class="obj" d="M168,64L196,92"/><path class="obj" d="M242,64L214,92"/><rect class="obj fill-2" x="24" y="152" width="52" height="16" rx="8"/><rect class="obj fill-2" x="88" y="152" width="52" height="16" rx="8"/><rect class="obj fill-2" x="152" y="152" width="52" height="16" rx="8"/><rect class="obj fill-2" x="216" y="152" width="52" height="16" rx="8"/></g>
   <circle class="dot" cx="324" cy="246" r="1.6"/>
   <path class="leader" d="M324,246H292"/>

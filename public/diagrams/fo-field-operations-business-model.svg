@@ -3,54 +3,66 @@
   <defs><marker id="fo-fobm-ah" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="6" markerHeight="6" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path class="ah ink" d="M0,1.6L10,5L0,8.4Z"/></marker><marker id="fo-fobm-ah-hl" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="6" markerHeight="6" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path class="ah hl" d="M0,1.6L10,5L0,8.4Z"/></marker></defs>
   <!-- Who and where -->
   <text class="lt" x="20" y="41.5">WHO AND WHERE</text>
-  <rect class="obj fill-2" x="140" y="24" width="94" height="28"/>
+  <rect class="obj fill-2" x="140" y="24" width="94" height="28" rx="3"/>
   <text class="tc" x="187" y="41" text-anchor="middle">person</text>
-  <rect class="obj fill-2" x="272" y="24" width="94" height="28"/>
+  <rect class="obj fill-2" x="272" y="24" width="94" height="28" rx="3"/>
   <text class="tc" x="319" y="41" text-anchor="middle">account</text>
-  <rect class="obj fill-2" x="404" y="24" width="94" height="28"/>
+  <rect class="obj fill-2" x="404" y="24" width="94" height="28" rx="3"/>
   <text class="tc" x="451" y="41" text-anchor="middle">property</text>
-  <rect class="obj fill-2" x="536" y="24" width="94" height="28"/>
+  <rect class="obj fill-2" x="536" y="24" width="94" height="28" rx="3"/>
   <text class="tc" x="583" y="41" text-anchor="middle">asset</text>
   <path class="flow" d="M234,38L272,38" marker-end="url(#fo-fobm-ah)"/>
+  <circle class="dot" cx="234" cy="38" r="1.8"/>
   <text class="sl ko" x="253" y="33" text-anchor="middle">ROLE</text>
   <path class="flow" d="M366,38L404,38" marker-end="url(#fo-fobm-ah)"/>
+  <circle class="dot" cx="366" cy="38" r="1.8"/>
   <text class="tc ko" x="385" y="33" text-anchor="middle">1..n</text>
   <path class="flow" d="M498,38L536,38" marker-end="url(#fo-fobm-ah)"/>
+  <circle class="dot" cx="498" cy="38" r="1.8"/>
   <text class="tc ko" x="517" y="33" text-anchor="middle">1..n</text>
   <!-- What was sold -->
   <text class="lt" x="20" y="113.5">WHAT WAS SOLD</text>
-  <rect class="obj fill-2" x="140" y="96" width="94" height="28"/>
+  <rect class="obj fill-2" x="140" y="96" width="94" height="28" rx="3"/>
   <text class="tc" x="187" y="113" text-anchor="middle">plan</text>
-  <rect class="obj fill-2" x="272" y="96" width="94" height="28"/>
+  <rect class="obj fill-2" x="272" y="96" width="94" height="28" rx="3"/>
   <text class="tc" x="319" y="113" text-anchor="middle">plan_version</text>
-  <rect class="obj fill-1" x="404" y="96" width="94" height="28"/>
+  <rect class="obj fill-1" x="404" y="96" width="94" height="28" rx="3"/>
   <text class="tc" x="451" y="113" text-anchor="middle">agreement</text>
-  <rect class="obj fill-2" x="536" y="96" width="94" height="28"/>
+  <rect class="obj fill-2" x="536" y="96" width="94" height="28" rx="3"/>
   <text class="tc" x="583" y="113" text-anchor="middle">recurrence</text>
   <path class="flow" d="M234,110L272,110" marker-end="url(#fo-fobm-ah)"/>
+  <circle class="dot" cx="234" cy="110" r="1.8"/>
   <path class="flow" d="M366,110L404,110" marker-end="url(#fo-fobm-ah)"/>
+  <circle class="dot" cx="366" cy="110" r="1.8"/>
   <path class="flow" d="M451,52L451,96" marker-end="url(#fo-fobm-ah)"/>
+  <circle class="dot" cx="451" cy="52" r="1.8"/>
   <path class="flow" d="M498,110L536,110" marker-end="url(#fo-fobm-ah)"/>
+  <circle class="dot" cx="498" cy="110" r="1.8"/>
   <text class="tc" x="642" y="113">RRULE plus window</text>
   <!-- The work -->
   <text class="lt" x="20" y="197.5">THE WORK</text>
-  <rect class="obj fill-2" x="140" y="180" width="94" height="28"/>
+  <rect class="obj fill-2" x="140" y="180" width="94" height="28" rx="3"/>
   <text class="tc" x="187" y="197" text-anchor="middle">occurrence</text>
-  <rect class="obj hl" x="272" y="180" width="94" height="28"/>
+  <rect class="obj hl" x="272" y="180" width="94" height="28" rx="3"/>
   <text class="tc" x="319" y="197" text-anchor="middle">work_order</text>
-  <rect class="obj hl" x="404" y="180" width="94" height="28"/>
+  <rect class="obj hl" x="404" y="180" width="94" height="28" rx="3"/>
   <text class="tc" x="451" y="197" text-anchor="middle">visit</text>
-  <rect class="obj fill-2" x="536" y="180" width="94" height="28"/>
+  <rect class="obj fill-2" x="536" y="180" width="94" height="28" rx="3"/>
   <text class="tc" x="583" y="197" text-anchor="middle">route</text>
   <path class="flow alt" d="M583,124L583,150L187,150L187,180" marker-end="url(#fo-fobm-ah)"/>
+  <circle class="dot" cx="583" cy="124" r="1.8"/>
   <text class="sl ko" x="385" y="145" text-anchor="middle">GENERATES</text>
   <path class="flow" d="M234,194L272,194" marker-end="url(#fo-fobm-ah)"/>
+  <circle class="dot" cx="234" cy="194" r="1.8"/>
   <path class="flow hl" d="M366,194L404,194" marker-end="url(#fo-fobm-ah-hl)"/>
+  <circle class="dot hl" cx="366" cy="194" r="1.8"/>
   <text class="tc hl ko" x="385" y="189" text-anchor="middle">1..n</text>
   <path class="flow" d="M498,194L536,194" marker-end="url(#fo-fobm-ah)"/>
-  <rect class="slot" x="536" y="244" width="94" height="28"/>
+  <circle class="dot" cx="498" cy="194" r="1.8"/>
+  <rect class="slot" x="536" y="244" width="94" height="28" rx="3"/>
   <text class="tc" x="583" y="261" text-anchor="middle">resource</text>
   <path class="flow alt" d="M583,208L583,244" marker-end="url(#fo-fobm-ah)"/>
+  <circle class="dot" cx="583" cy="208" r="1.8"/>
   <text class="sl ko" x="589" y="229">ONE DAY</text>
   <text class="sl" x="319" y="224" text-anchor="middle">ALSO FROM A REQUEST OR A SALE</text>
   <!-- Visit states -->

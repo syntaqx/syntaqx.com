@@ -7,16 +7,16 @@
   <path class="ctr" d="M470,48L470,228"/>
   <path class="ctr" d="M650,48L650,228"/>
   <!-- Parties -->
-  <rect class="obj fill-1" x="48" y="23" width="130" height="28"/>
-  <rect class="obj plate" x="45" y="20" width="130" height="28"/>
+  <rect class="obj fill-1" x="48" y="23" width="130" height="28" rx="3"/>
+  <rect class="obj plate" x="45" y="20" width="130" height="28" rx="3"/>
   <text class="sl ink" x="110" y="37" text-anchor="middle">PAYER</text>
-  <rect class="obj fill-1" x="228" y="23" width="130" height="28"/>
-  <rect class="obj plate" x="225" y="20" width="130" height="28"/>
+  <rect class="obj fill-1" x="228" y="23" width="130" height="28" rx="3"/>
+  <rect class="obj plate" x="225" y="20" width="130" height="28" rx="3"/>
   <text class="sl ink" x="290" y="37" text-anchor="middle">STORE REGISTER</text>
-  <rect class="obj fill-1" x="408" y="23" width="130" height="28"/>
-  <rect class="obj plate" x="405" y="20" width="130" height="28"/>
+  <rect class="obj fill-1" x="408" y="23" width="130" height="28" rx="3"/>
+  <rect class="obj plate" x="405" y="20" width="130" height="28" rx="3"/>
   <text class="sl ink" x="470" y="37" text-anchor="middle">NETWORK</text>
-  <rect class="obj fill-2" x="585" y="20" width="130" height="28"/>
+  <rect class="obj fill-2" x="585" y="20" width="130" height="28" rx="3"/>
   <text class="sl ink" x="650" y="37" text-anchor="middle">PLATFORM</text>
   <!-- Messages, in seconds -->
   <path class="flow" d="M110,82L290,82" marker-end="url(#cash-ah)"/>
@@ -32,7 +32,7 @@
   <circle class="dot" cx="650" cy="178" r="1.8"/>
   <text class="sl ko" x="560" y="173" text-anchor="middle">ACCEPT, WITHIN THE DEADLINE</text>
   <path class="flow hl" d="M470,210L650,210" marker-end="url(#cash-ah-hl)"/>
-  <circle class="dot" cx="470" cy="210" r="1.8"/>
+  <circle class="dot hl" cx="470" cy="210" r="1.8"/>
   <text class="sl hl ko" x="560" y="205" text-anchor="middle">CONFIRMED: POST IT</text>
   <text class="sl" x="740" y="250" text-anchor="end">ALL OF THIS IN SECONDS; SETTLEMENT, NET OF FEES, FOLLOWS DAYS LATER</text>
 </svg>

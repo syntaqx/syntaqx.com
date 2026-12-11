@@ -25,9 +25,10 @@
   <rect class="obj fill-2" x="260" y="225" width="360" height="28"/>
   <text class="sl ink" x="190" y="242" text-anchor="middle">ONLINE, TOLD</text>
   <text class="sl ink" x="440" y="242" text-anchor="middle">OFFLINE</text>
+  <rect class="pill" x="290" y="203" width="71.2" height="16" rx="8"/>
   <circle class="dot" cx="250" cy="231" r="1.6"/>
   <path class="leader" d="M250,231L280,211H290"/>
-  <text class="sl ink" x="294" y="214">FILTERED</text>
+  <text class="sl ink" x="296" y="214.5">FILTERED</text>
   <rect class="nb" x="341.5" y="204.5" width="13" height="13"/>
   <text class="nbt" x="348" y="214.2" text-anchor="middle">2</text>
   <path class="ext" d="M140,222L140,187"/>

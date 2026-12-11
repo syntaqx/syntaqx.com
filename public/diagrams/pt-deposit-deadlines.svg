@@ -42,9 +42,9 @@
   <rect class="slot" x="180" y="178" width="270" height="10"/>
   <text class="tc" x="458" y="186.2">30 days to notice a claim</text>
   <!-- Footnotes -->
-  <rect class="obj fill-2" x="20" y="214" width="22" height="10"/>
+  <rect class="obj fill-2" x="20" y="214" width="22" height="10" rx="3"/>
   <text class="sl" x="50" y="222">ITEMIZE AND RETURN BY</text>
-  <rect class="slot" x="217.2" y="214" width="22" height="10"/>
+  <rect class="slot" x="217.2" y="214" width="22" height="10" rx="3"/>
   <text class="sl" x="247.2" y="222">NOTICE OF A CLAIM, NOT THE RETURN</text>
   <text class="sl" x="20" y="242">A SELECTION AS OF OCTOBER 2026; EACH CLOCK STARTS AT THE EVENT NAMED</text>
 </svg>

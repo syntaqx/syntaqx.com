@@ -19,27 +19,27 @@
   <text class="vs" x="20" y="331">LATER</text>
   <path class="tbl" d="M20,364L740,364"/>
   <!-- Parties -->
-  <rect class="obj fill-1" x="184" y="39" width="92" height="28"/>
-  <rect class="obj plate" x="181" y="36" width="92" height="28"/>
+  <rect class="obj fill-1" x="184" y="39" width="92" height="28" rx="3"/>
+  <rect class="obj plate" x="181" y="36" width="92" height="28" rx="3"/>
   <text class="sl ink" x="227" y="53" text-anchor="middle">CARDHOLDER</text>
   <text class="vs" x="227" y="82" text-anchor="middle">PRESENTS</text>
   <text class="vs" x="227" y="93" text-anchor="middle">THE CARD</text>
-  <rect class="obj fill-1" x="298" y="39" width="92" height="28"/>
-  <rect class="obj plate" x="295" y="36" width="92" height="28"/>
+  <rect class="obj fill-1" x="298" y="39" width="92" height="28" rx="3"/>
+  <rect class="obj plate" x="295" y="36" width="92" height="28" rx="3"/>
   <text class="sl ink" x="341" y="53" text-anchor="middle">MERCHANT</text>
   <text class="vs" x="341" y="82" text-anchor="middle">SELLS, THEN</text>
   <text class="vs" x="341" y="93" text-anchor="middle">CAPTURES</text>
-  <rect class="obj fill-1" x="412" y="39" width="92" height="28"/>
-  <rect class="obj plate" x="409" y="36" width="92" height="28"/>
+  <rect class="obj fill-1" x="412" y="39" width="92" height="28" rx="3"/>
+  <rect class="obj plate" x="409" y="36" width="92" height="28" rx="3"/>
   <text class="sl ink" x="455" y="53" text-anchor="middle">ACQUIRER</text>
   <text class="vs" x="455" y="82" text-anchor="middle">AND ITS</text>
   <text class="vs" x="455" y="93" text-anchor="middle">PROCESSOR</text>
-  <rect class="obj fill-2" x="523" y="36" width="92" height="28"/>
+  <rect class="obj fill-2" x="523" y="36" width="92" height="28" rx="3"/>
   <text class="sl ink" x="569" y="53" text-anchor="middle">NETWORK</text>
   <text class="vs" x="569" y="82" text-anchor="middle">ROUTES, CLEARS,</text>
   <text class="vs" x="569" y="93" text-anchor="middle">RULES</text>
-  <rect class="obj fill-1" x="640" y="39" width="92" height="28"/>
-  <rect class="obj plate" x="637" y="36" width="92" height="28"/>
+  <rect class="obj fill-1" x="640" y="39" width="92" height="28" rx="3"/>
+  <rect class="obj plate" x="637" y="36" width="92" height="28" rx="3"/>
   <text class="sl ink" x="683" y="53" text-anchor="middle">ISSUER</text>
   <text class="vs" x="683" y="82" text-anchor="middle">APPROVES,</text>
   <text class="vs" x="683" y="93" text-anchor="middle">THEN PAYS</text>
@@ -58,6 +58,6 @@
   <text class="sl ko" x="512" y="248" text-anchor="middle">THE FINAL AMOUNT, IN A CLEARING FILE</text><text class="sl ko" x="512" y="259" text-anchor="middle">THE NETWORK MATCHES TO THE AUTHORIZATION</text>
   <!-- 3. Settlement and funding -->
   <path class="flow hl" d="M683,338L341,338" marker-end="url(#cf-ah-hl)"/>
-  <circle class="dot" cx="683" cy="338" r="1.8"/>
+  <circle class="dot hl" cx="683" cy="338" r="1.8"/>
   <text class="sl hl ko" x="512" y="322" text-anchor="middle">MONEY MOVES LAST, THE OTHER WAY,</text><text class="sl hl ko" x="512" y="333" text-anchor="middle">LESS INTERCHANGE AND FEES</text>
 </svg>

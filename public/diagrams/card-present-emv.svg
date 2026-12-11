@@ -17,23 +17,23 @@
   <text class="vs" x="20" y="320">NO ISSUER CHECK</text>
   <path class="tbl" d="M20,364L740,364"/>
   <!-- Parties -->
-  <rect class="obj fill-1" x="180" y="39" width="100" height="28"/>
-  <rect class="obj plate" x="177" y="36" width="100" height="28"/>
+  <rect class="obj fill-1" x="180" y="39" width="100" height="28" rx="3"/>
+  <rect class="obj plate" x="177" y="36" width="100" height="28" rx="3"/>
   <text class="sl ink" x="227" y="53" text-anchor="middle">CHIP CARD</text>
   <text class="vs" x="227" y="82" text-anchor="middle">A KEY IT</text>
   <text class="vs" x="227" y="93" text-anchor="middle">NEVER REVEALS</text>
-  <rect class="obj fill-2" x="291" y="36" width="100" height="28"/>
+  <rect class="obj fill-2" x="291" y="36" width="100" height="28" rx="3"/>
   <text class="sl ink" x="341" y="53" text-anchor="middle">TERMINAL</text>
   <text class="vs" x="341" y="82" text-anchor="middle">ASKS FOR</text>
   <text class="vs" x="341" y="93" text-anchor="middle">A CRYPTOGRAM</text>
-  <rect class="obj fill-2" x="405" y="36" width="100" height="28"/>
+  <rect class="obj fill-2" x="405" y="36" width="100" height="28" rx="3"/>
   <text class="sl ink" x="455" y="53" text-anchor="middle">ACQUIRER</text>
   <text class="vs" x="455" y="82" text-anchor="middle">AND ITS</text>
   <text class="vs" x="455" y="93" text-anchor="middle">PROCESSOR</text>
-  <rect class="obj fill-2" x="519" y="36" width="100" height="28"/>
+  <rect class="obj fill-2" x="519" y="36" width="100" height="28" rx="3"/>
   <text class="sl ink" x="569" y="53" text-anchor="middle">NETWORK</text>
   <text class="vs" x="569" y="82" text-anchor="middle">ROUTES IT</text>
-  <rect class="obj fill-2" x="633" y="36" width="100" height="28"/>
+  <rect class="obj fill-2" x="633" y="36" width="100" height="28" rx="3"/>
   <text class="sl ink" x="683" y="53" text-anchor="middle">ISSUER</text>
   <text class="vs" x="683" y="82" text-anchor="middle">HOLDS THE</text>
   <text class="vs" x="683" y="93" text-anchor="middle">SAME KEY</text>
@@ -48,10 +48,10 @@
   <text class="sl" x="355" y="160">AND THE TERMINAL'S RANDOM NUMBER</text>
   <!-- 2. Online -->
   <path class="flow hl" d="M341,222L683,222" marker-end="url(#cpe-ah-hl)"/>
-  <circle class="dot" cx="341" cy="222" r="1.8"/>
+  <circle class="dot hl" cx="341" cy="222" r="1.8"/>
   <text class="sl hl ko" x="512" y="217" text-anchor="middle">AUTHORIZATION WITH THE ARQC (DE 55); THE ISSUER RECOMPUTES IT</text>
   <path class="flow hl" d="M683,252L341,252" marker-end="url(#cpe-ah-hl)"/>
-  <circle class="dot" cx="683" cy="252" r="1.8"/>
+  <circle class="dot hl" cx="683" cy="252" r="1.8"/>
   <text class="sl hl ko" x="512" y="264" text-anchor="middle">APPROVED + ARPC: PROOF IT CAME FROM THE REAL ISSUER</text>
   <!-- Offline -->
   <path class="flow alt" d="M227,330L341,330" marker-end="url(#cpe-ah)"/>

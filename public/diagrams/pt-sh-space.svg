@@ -4,18 +4,18 @@
   <text class="th" x="20" y="26">LEVEL</text>
   <text class="th" x="300" y="26">WHAT LIVES HERE</text>
   <path class="tbl" d="M20,34L740,34"/>
-  <rect class="obj fill-2" x="20" y="44" width="110" height="26"/>
+  <rect class="obj fill-2" x="20" y="44" width="110" height="26" rx="3"/>
   <text class="sl ink" x="75" y="60" text-anchor="middle">PROPERTY</text>
-  <rect class="obj fill-2" x="56" y="84" width="110" height="26"/>
+  <rect class="obj fill-2" x="56" y="84" width="110" height="26" rx="3"/>
   <text class="sl ink" x="111" y="100" text-anchor="middle">BUILDING</text>
   <path class="flow" d="M34.4,70V97H56"/>
-  <rect class="obj fill-2" x="92" y="124" width="110" height="26"/>
+  <rect class="obj fill-2" x="92" y="124" width="110" height="26" rx="3"/>
   <text class="sl ink" x="147" y="140" text-anchor="middle">UNIT</text>
   <path class="flow" d="M70.4,110V137H92"/>
-  <rect class="obj fill-2" x="128" y="164" width="110" height="26"/>
+  <rect class="obj fill-2" x="128" y="164" width="110" height="26" rx="3"/>
   <text class="sl ink" x="183" y="180" text-anchor="middle">BEDROOM</text>
   <path class="flow" d="M106.4,150V177H128"/>
-  <rect class="obj hl" x="164" y="204" width="110" height="26"/>
+  <rect class="obj hl" x="164" y="204" width="110" height="26" rx="3"/>
   <text class="sl ink" x="219" y="220" text-anchor="middle">BED</text>
   <path class="flow hl" d="M142.4,190V217H164"/>
   <!-- What lives at each level -->

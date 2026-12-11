@@ -3,16 +3,18 @@
   <defs><marker id="imp-ah" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="6" markerHeight="6" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path class="ah ink" d="M0,1.6L10,5L0,8.4Z"/></marker><marker id="imp-ah-hl" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="6" markerHeight="6" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path class="ah hl" d="M0,1.6L10,5L0,8.4Z"/></marker></defs>
   <!-- Pipeline -->
   <text class="sl" x="90" y="52" text-anchor="middle">ORDER ENTRY</text>
-  <rect class="obj fill-2" x="20" y="64" width="140" height="30"/>
+  <rect class="obj fill-2" x="20" y="64" width="140" height="30" rx="3"/>
   <text class="sl ink" x="90" y="82" text-anchor="middle">GATEWAYS</text>
   <text class="sl" x="260" y="52" text-anchor="middle">ORDER</text>
-  <rect class="obj fill-2" x="190" y="64" width="140" height="30"/>
+  <rect class="obj fill-2" x="190" y="64" width="140" height="30" rx="3"/>
   <text class="sl ink" x="260" y="82" text-anchor="middle">SEQUENCER</text>
   <text class="sl hl" x="430" y="52" text-anchor="middle">STATE</text>
-  <rect class="obj hl" x="360" y="64" width="140" height="30"/>
+  <rect class="obj hl" x="360" y="64" width="140" height="30" rx="3"/>
   <text class="sl ink" x="430" y="82" text-anchor="middle">MATCHING CORE</text>
   <path class="flow" d="M160,79L190,79" marker-end="url(#imp-ah)"/>
+  <circle class="dot" cx="160" cy="79" r="1.8"/>
   <path class="flow hl" d="M330,79L360,79" marker-end="url(#imp-ah-hl)"/>
+  <circle class="dot hl" cx="330" cy="79" r="1.8"/>
   <text class="sl" x="90" y="110" text-anchor="middle">FIX, REST, WEBSOCKET</text>
   <text class="sl" x="90" y="121.5" text-anchor="middle">SESSIONS, RISK CHECKS</text>
   <text class="sl" x="260" y="110" text-anchor="middle">ONE ORDER FOR ALL INPUTS,</text>
@@ -20,36 +22,46 @@
   <text class="sl hl" x="430" y="110" text-anchor="middle">ONE THREAD PER BOOK,</text>
   <text class="sl hl" x="430" y="121.5" text-anchor="middle">IN MEMORY</text>
   <!-- Outputs -->
-  <rect class="obj fill-2" x="560" y="18" width="180" height="30"/>
+  <rect class="obj fill-2" x="560" y="18" width="180" height="30" rx="3"/>
   <text class="sl ink" x="650" y="36" text-anchor="middle">EXECUTION REPORTS</text>
-  <rect class="obj fill-2" x="560" y="64" width="180" height="30"/>
+  <rect class="obj fill-2" x="560" y="64" width="180" height="30" rx="3"/>
   <text class="sl ink" x="650" y="82" text-anchor="middle">MARKET DATA</text>
-  <rect class="obj fill-2" x="560" y="110" width="180" height="30"/>
+  <rect class="obj fill-2" x="560" y="110" width="180" height="30" rx="3"/>
   <text class="sl ink" x="650" y="128" text-anchor="middle">LEDGER POSTINGS</text>
   <path class="flow" d="M500,79L526,79"/>
+  <circle class="dot" cx="500" cy="79" r="1.8"/>
   <path class="flow" d="M526,33L526,125"/>
+  <circle class="dot" cx="526" cy="33" r="1.8"/>
   <path class="flow" d="M526,33L560,33" marker-end="url(#imp-ah)"/>
+  <circle class="dot" cx="526" cy="33" r="1.8"/>
   <path class="flow" d="M526,79L560,79" marker-end="url(#imp-ah)"/>
+  <circle class="dot" cx="526" cy="79" r="1.8"/>
   <path class="flow" d="M526,125L560,125" marker-end="url(#imp-ah)"/>
+  <circle class="dot" cx="526" cy="125" r="1.8"/>
   <!-- Recovery, dashed -->
-  <rect class="obj fill-2" x="190" y="165.5" width="140" height="30"/>
+  <rect class="obj fill-2" x="190" y="165.5" width="140" height="30" rx="3"/>
   <path class="obj" d="M199,165.5L199,195.5"/>
   <text class="sl ink" x="264.5" y="178" text-anchor="middle">SNAPSHOTS</text>
   <text class="vs" x="264.5" y="190" text-anchor="middle">TAKEN ON A FOLLOWER</text>
-  <rect class="obj fill-2" x="360" y="165.5" width="140" height="30"/>
+  <rect class="obj fill-2" x="360" y="165.5" width="140" height="30" rx="3"/>
   <text class="sl ink" x="430" y="178" text-anchor="middle">REPLAY</text>
   <text class="vs" x="430" y="190" text-anchor="middle">INPUTS AFTER IT</text>
   <path class="flow alt" d="M260,131.5L260,165.5" marker-end="url(#imp-ah)"/>
+  <circle class="dot" cx="260" cy="131.5" r="1.8"/>
   <text class="sl ko" x="254" y="151.5" text-anchor="end">INPUT LOG</text>
   <path class="flow alt" d="M330,180.5L360,180.5" marker-end="url(#imp-ah)"/>
+  <circle class="dot" cx="330" cy="180.5" r="1.8"/>
   <path class="flow alt" d="M430,165.5L430,131.5" marker-end="url(#imp-ah)"/>
+  <circle class="dot" cx="430" cy="165.5" r="1.8"/>
   <text class="sl ko" x="436" y="151.5">REBUILDS</text>
   <!-- Legend -->
   <path class="flow hl" d="M20,235.5L42,235.5" marker-end="url(#imp-ah-hl)"/>
+  <circle class="dot hl" cx="20" cy="235.5" r="1.8"/>
   <text class="sl" x="50" y="238.5">THE LIVE PATH</text>
   <path class="flow alt" d="M160.2,235.5L182.2,235.5" marker-end="url(#imp-ah)"/>
+  <circle class="dot" cx="160.2" cy="235.5" r="1.8"/>
   <text class="sl" x="190.2" y="238.5">RECOVERY</text>
-  <rect class="obj fill-2" x="271.4" y="230.5" width="22" height="10"/>
+  <rect class="obj fill-2" x="271.4" y="230.5" width="22" height="10" rx="3"/>
   <path class="obj" d="M280.4,230.5L280.4,240.5"/>
   <text class="sl" x="301.4" y="238.5">DURABLE STORE</text>
 </svg>

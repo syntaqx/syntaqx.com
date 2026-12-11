@@ -15,12 +15,16 @@
   <text class="tc" x="532" y="58" text-anchor="middle">probably good</text>
   <text class="sl" x="684" y="28" text-anchor="middle">A YEAR OR MORE</text>
   <rect class="obj hl" x="628" y="40" width="112" height="30" rx="6"/>
-  <rect class="obj hl" x="631" y="43" width="106" height="24" rx="4"/>
+  <rect class="obj hl in" x="631" y="43" width="106" height="24" rx="4"/>
   <text class="tc" x="684" y="58" text-anchor="middle">final</text>
   <path class="flow" d="M132,55L172,55" marker-end="url(#chk-ah)"/>
+  <circle class="dot" cx="132" cy="55" r="1.8"/>
   <path class="flow" d="M284,55L324,55" marker-end="url(#chk-ah)"/>
+  <circle class="dot" cx="284" cy="55" r="1.8"/>
   <path class="flow" d="M436,55L476,55" marker-end="url(#chk-ah)"/>
+  <circle class="dot" cx="436" cy="55" r="1.8"/>
   <path class="flow" d="M588,55L628,55" marker-end="url(#chk-ah)"/>
+  <circle class="dot" cx="588" cy="55" r="1.8"/>
   <text class="sl" x="380" y="86" text-anchor="middle">REG CC RELEASES FUNDS</text>
   <text class="sl hl" x="684" y="86" text-anchor="middle">BY YOUR POLICY</text>
   <!-- Returns -->
@@ -28,13 +32,16 @@
   <rect class="obj" x="405" y="137" width="102" height="24" rx="4"/>
   <text class="tc" x="456" y="152" text-anchor="middle">returned</text>
   <path class="flow alt" d="M380,96L380,149L402,149" marker-end="url(#chk-ah)"/>
+  <circle class="dot" cx="380" cy="96" r="1.8"/>
   <text class="sl ko" x="374" y="120" text-anchor="end">RETURN BY THE PAYING BANK'S DEADLINE</text><text class="sl ko" x="374" y="131" text-anchor="end">(A NSF, C STOP, D CLOSED)</text>
   <path class="flow alt" d="M532,70L532,149L510,149" marker-end="url(#chk-ah)"/>
+  <circle class="dot" cx="532" cy="70" r="1.8"/>
   <text class="sl ko" x="538" y="107">WARRANTY OR FORGERY CLAIM:</text><text class="sl ko" x="538" y="118">ALTERED, FORGED, DEPOSITED TWICE</text>
   <!-- Legend -->
   <path class="flow alt" d="M20,198L42,198" marker-end="url(#chk-ah)"/>
+  <circle class="dot" cx="20" cy="198" r="1.8"/>
   <text class="sl" x="50" y="201">A RETURN OR CLAIM TAKES IT BACK</text>
-  <rect class="obj fill-2" x="279.2" y="193" width="22" height="10"/>
-  <rect class="obj" x="282.2" y="196" width="16" height="4"/>
+  <rect class="obj fill-2" x="279.2" y="193" width="22" height="10" rx="3"/>
+  <rect class="obj" x="282.2" y="196" width="16" height="4" rx="1.5"/>
   <text class="sl" x="309.2" y="201">TERMINAL STATE</text>
 </svg>

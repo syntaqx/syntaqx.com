@@ -81,9 +81,10 @@
   <rect class="obj fill-2" x="410" y="408" width="294" height="30"/>
   <rect class="obj fill-1" x="704" y="408" width="6" height="30"/>
   <path class="ctr" d="M647,400L647,442"/>
+  <rect class="pill" x="574" y="386" width="86" height="16" rx="8"/>
   <circle class="dot" cx="707" cy="423" r="1.6"/>
   <path class="leader" d="M707,423L670,394H660"/>
-  <text class="sl ink" x="656" y="397" text-anchor="end">GUARANTEED</text>
+  <text class="sl ink" x="654" y="397.5" text-anchor="end">GUARANTEED</text>
   <path class="ext" d="M410,441L410,462"/>
   <path class="ext" d="M647,445L647,462"/>
   <path class="dim" d="M410,458L647,458" marker-start="url(#gm-lb-ah)" marker-end="url(#gm-lb-ah)"/>

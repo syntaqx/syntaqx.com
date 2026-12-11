@@ -95,9 +95,10 @@
   <text class="vs" x="380" y="574" text-anchor="middle">SCALE 1 S = 20 PX · TIMELINE</text>
   <!-- Detail A: backoff J2 -->
   <rect class="hatch" x="320" y="664" width="120" height="36" fill="url(#pb-rt-hatch)"/>
+  <rect class="pill" x="460" y="666" width="124.2" height="16" rx="8"/>
   <circle class="dot" cx="428" cy="674" r="1.6"/>
   <path class="leader" d="M428,674L450,674H460"/>
-  <text class="sl ink" x="464" y="677">DRAWN AT CEILING</text>
+  <text class="sl ink" x="466" y="677.5">DRAWN AT CEILING</text>
   <path class="ext" d="M320,661L320,640"/>
   <path class="ext" d="M440,661L440,640"/>
   <path class="dim" d="M320,644L440,644" marker-start="url(#pb-rt-ah)" marker-end="url(#pb-rt-ah)"/>

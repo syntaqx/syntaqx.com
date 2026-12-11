@@ -13,54 +13,54 @@
   <text class="sl" x="716" y="30" text-anchor="middle">WED</text>
   <!-- One row per worked example -->
   <text class="sl ink" x="20" y="59">MONDAY SALE</text>
-  <rect class="obj fill-1" x="224" y="44" width="48" height="24"/>
+  <rect class="obj fill-1" x="224" y="44" width="48" height="24" rx="3"/>
   <text class="sl ink" x="248" y="59" text-anchor="middle">SALE</text>
-  <rect class="obj fill-2" x="276" y="44" width="48" height="24"/>
+  <rect class="obj fill-2" x="276" y="44" width="48" height="24" rx="3"/>
   <text class="sl ink" x="300" y="59" text-anchor="middle">1</text>
-  <rect class="obj fill-2" x="328" y="44" width="48" height="24"/>
+  <rect class="obj fill-2" x="328" y="44" width="48" height="24" rx="3"/>
   <text class="sl ink" x="352" y="59" text-anchor="middle">2</text>
-  <rect class="obj hl" x="380" y="44" width="48" height="24"/>
+  <rect class="obj hl" x="380" y="44" width="48" height="24" rx="3"/>
   <text class="sl ink" x="404" y="59" text-anchor="middle">3</text>
   <text class="sl ink" x="20" y="91">MONDAY SALE, TUE HOLIDAY</text>
-  <rect class="obj fill-1" x="224" y="76" width="48" height="24"/>
+  <rect class="obj fill-1" x="224" y="76" width="48" height="24" rx="3"/>
   <text class="sl ink" x="248" y="91" text-anchor="middle">SALE</text>
-  <rect class="slot" x="276" y="76" width="48" height="24"/>
+  <rect class="slot" x="276" y="76" width="48" height="24" rx="3"/>
   <text class="sl" x="300" y="91" text-anchor="middle">HOL</text>
-  <rect class="obj fill-2" x="328" y="76" width="48" height="24"/>
+  <rect class="obj fill-2" x="328" y="76" width="48" height="24" rx="3"/>
   <text class="sl ink" x="352" y="91" text-anchor="middle">1</text>
-  <rect class="obj fill-2" x="380" y="76" width="48" height="24"/>
+  <rect class="obj fill-2" x="380" y="76" width="48" height="24" rx="3"/>
   <text class="sl ink" x="404" y="91" text-anchor="middle">2</text>
-  <rect class="obj hl" x="432" y="76" width="48" height="24"/>
+  <rect class="obj hl" x="432" y="76" width="48" height="24" rx="3"/>
   <text class="sl ink" x="456" y="91" text-anchor="middle">3</text>
   <text class="sl ink" x="20" y="123">FRIDAY SALE</text>
-  <rect class="obj fill-1" x="432" y="108" width="48" height="24"/>
+  <rect class="obj fill-1" x="432" y="108" width="48" height="24" rx="3"/>
   <text class="sl ink" x="456" y="123" text-anchor="middle">SALE</text>
-  <rect class="obj fill-2" x="484" y="108" width="48" height="24"/>
+  <rect class="obj fill-2" x="484" y="108" width="48" height="24" rx="3"/>
   <text class="sl ink" x="508" y="123" text-anchor="middle">1</text>
-  <rect class="slot" x="536" y="108" width="48" height="24"/>
+  <rect class="slot" x="536" y="108" width="48" height="24" rx="3"/>
   <text class="sl" x="560" y="123" text-anchor="middle">SKIP</text>
-  <rect class="obj fill-2" x="588" y="108" width="48" height="24"/>
+  <rect class="obj fill-2" x="588" y="108" width="48" height="24" rx="3"/>
   <text class="sl ink" x="612" y="123" text-anchor="middle">2</text>
-  <rect class="obj hl" x="640" y="108" width="48" height="24"/>
+  <rect class="obj hl" x="640" y="108" width="48" height="24" rx="3"/>
   <text class="sl ink" x="664" y="123" text-anchor="middle">3</text>
   <text class="sl ink" x="20" y="155">FRIDAY SALE, MON HOLIDAY</text>
-  <rect class="obj fill-1" x="432" y="140" width="48" height="24"/>
+  <rect class="obj fill-1" x="432" y="140" width="48" height="24" rx="3"/>
   <text class="sl ink" x="456" y="155" text-anchor="middle">SALE</text>
-  <rect class="obj fill-2" x="484" y="140" width="48" height="24"/>
+  <rect class="obj fill-2" x="484" y="140" width="48" height="24" rx="3"/>
   <text class="sl ink" x="508" y="155" text-anchor="middle">1</text>
-  <rect class="slot" x="536" y="140" width="48" height="24"/>
+  <rect class="slot" x="536" y="140" width="48" height="24" rx="3"/>
   <text class="sl" x="560" y="155" text-anchor="middle">SKIP</text>
-  <rect class="slot" x="588" y="140" width="48" height="24"/>
+  <rect class="slot" x="588" y="140" width="48" height="24" rx="3"/>
   <text class="sl" x="612" y="155" text-anchor="middle">HOL</text>
-  <rect class="obj fill-2" x="640" y="140" width="48" height="24"/>
+  <rect class="obj fill-2" x="640" y="140" width="48" height="24" rx="3"/>
   <text class="sl ink" x="664" y="155" text-anchor="middle">2</text>
-  <rect class="obj hl" x="692" y="140" width="48" height="24"/>
+  <rect class="obj hl" x="692" y="140" width="48" height="24" rx="3"/>
   <text class="sl ink" x="716" y="155" text-anchor="middle">3</text>
   <!-- Legend and the closing time -->
-  <rect class="obj fill-2" x="20" y="183" width="22" height="10"/>
+  <rect class="obj fill-2" x="20" y="183" width="22" height="10" rx="3"/>
   <text class="sl" x="50" y="191">COUNTED DAY</text>
-  <rect class="slot" x="149.4" y="183" width="22" height="10"/>
+  <rect class="slot" x="149.4" y="183" width="22" height="10" rx="3"/>
   <text class="sl" x="179.4" y="191">SUNDAY OR FEDERAL HOLIDAY, NOT COUNTED</text>
-  <rect class="obj hl" x="20" y="201" width="22" height="10"/>
+  <rect class="obj hl" x="20" y="201" width="22" height="10" rx="3"/>
   <text class="sl" x="50" y="209">DEADLINE: MIDNIGHT, BUYER'S LOCAL TIME</text>
 </svg>

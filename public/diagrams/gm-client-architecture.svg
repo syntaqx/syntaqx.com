@@ -24,6 +24,8 @@
   <path class="phantom" d="M558,605L558,605"/>
   <path class="phantom" d="M276,554L276,554"/>
   <!-- 00 · Game process -->
+  <path class="obj fill-1" d="M276,554L558,605L558,610L276,559Z"/>
+  <path class="obj fill-2" d="M558,605L626,511L626,516L558,610Z"/>
   <g class="iso" transform="matrix(0.94 0.17 -0.34 0.47 344 460)"><rect class="obj plate" x="0" y="0" width="300" height="200"/><rect class="obj fill-2" x="16" y="96" width="150" height="84"/><rect class="obj fill-1" x="26" y="106" width="130" height="50"/><path class="ctr" d="M26,168L156,168"/><rect class="obj fill-2" x="186" y="96" width="98" height="84"/><circle class="slot" cx="235" cy="118" r="7"/><circle class="slot" cx="235" cy="138" r="7"/><circle class="slot" cx="235" cy="158" r="7"/></g>
   <circle class="dot" cx="276" cy="554" r="1.6"/>
   <path class="leader" d="M276,554H244"/>
@@ -35,18 +37,24 @@
   <path class="phantom" d="M558,485L558,353"/>
   <path class="phantom" d="M276,434L276,302"/>
   <!-- 01 · Plugin host -->
+  <path class="obj fill-1" d="M276,434L558,485L558,490L276,439Z"/>
+  <path class="obj fill-2" d="M558,485L626,391L626,396L558,490Z"/>
   <g class="iso" transform="matrix(0.94 0.17 -0.34 0.47 344 340)"><rect class="obj plate" x="0" y="0" width="300" height="200"/><rect class="obj fill-2" x="16" y="96" width="76" height="84"/><path class="obj" d="M26,110L82,110"/><path class="obj" d="M26,124L82,124"/><path class="obj" d="M26,138L82,138"/><path class="obj" d="M26,152L82,152"/><path class="obj" d="M26,166L82,166"/><rect class="obj fill-1" x="108" y="98" width="52" height="36"/><rect class="obj fill-1" x="168" y="98" width="52" height="36"/><rect class="slot" x="228" y="98" width="52" height="36"/><rect class="obj fill-1" x="108" y="142" width="52" height="36"/><rect class="slot" x="168" y="142" width="52" height="36"/><rect class="obj fill-1" x="228" y="142" width="52" height="36"/></g>
   <circle class="dot" cx="276" cy="434" r="1.6"/>
   <path class="leader" d="M276,434H244"/>
   <text class="lt" x="236" y="432" text-anchor="end">01 · PLUGIN HOST</text>
   <text class="vs" x="236" y="444" text-anchor="end">MANIFEST · SEMVER · ENTITLEMENTS</text>
   <!-- 02 · Local services -->
+  <path class="obj fill-1" d="M276,368L558,419L558,424L276,373Z"/>
+  <path class="obj fill-2" d="M558,419L626,325L626,330L558,424Z"/>
   <g class="iso" transform="matrix(0.94 0.17 -0.34 0.47 344 274)"><rect class="obj plate" x="0" y="0" width="300" height="200"/><rect class="obj fill-2" x="16" y="96" width="58" height="84"/><rect class="obj fill-1" x="26" y="140" width="38" height="30"/><path class="obj" d="M26,150L64,150"/><path class="obj" d="M26,160L64,160"/><rect class="obj fill-2" x="84" y="96" width="58" height="84"/><rect class="obj fill-1" x="94" y="140" width="38" height="30"/><path class="obj" d="M94,150L132,150"/><path class="obj" d="M94,160L132,160"/><rect class="obj fill-2" x="152" y="96" width="58" height="84"/><rect class="obj fill-1" x="162" y="140" width="38" height="30"/><path class="obj" d="M162,150L200,150"/><path class="obj" d="M162,160L200,160"/><rect class="obj fill-2" x="220" y="96" width="58" height="84"/><rect class="obj fill-1" x="230" y="140" width="38" height="30"/><path class="obj" d="M230,150L268,150"/><path class="obj" d="M230,160L268,160"/></g>
   <circle class="dot" cx="276" cy="368" r="1.6"/>
   <path class="leader" d="M276,368H244"/>
   <text class="lt" x="236" y="366" text-anchor="end">02 · LOCAL SERVICES</text>
   <text class="vs" x="236" y="378" text-anchor="end">BACK-END PLUGINS · CANONICAL STATE</text>
   <!-- 03 · Web UI -->
+  <path class="obj fill-1" d="M276,302L558,353L558,358L276,307Z"/>
+  <path class="obj fill-2" d="M558,353L626,259L626,264L558,358Z"/>
   <g class="iso" transform="matrix(0.94 0.17 -0.34 0.47 344 208)"><rect class="obj plate" x="0" y="0" width="300" height="200"/><rect class="obj fill-2" x="16" y="20" width="268" height="166"/><path class="obj" d="M16,36L284,36"/><rect class="obj fill-1" x="28" y="48" width="70" height="126"/><rect class="obj fill-1" x="110" y="48" width="162" height="60"/><rect class="obj fill-1" x="110" y="120" width="162" height="54"/></g>
   <circle class="dot" cx="276" cy="302" r="1.6"/>
   <path class="leader" d="M276,302H244"/>

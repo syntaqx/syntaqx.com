@@ -11,28 +11,36 @@
   <rect class="obj fill-2" x="466" y="56" width="112" height="30" rx="6"/>
   <text class="tc" x="522" y="74" text-anchor="middle">determined</text>
   <rect class="obj hl" x="608" y="56" width="112" height="30" rx="6"/>
-  <rect class="obj hl" x="611" y="59" width="106" height="24" rx="4"/>
+  <rect class="obj hl in" x="611" y="59" width="106" height="24" rx="4"/>
   <text class="tc" x="664" y="74" text-anchor="middle">settled</text>
   <rect class="obj fill-1" x="40" y="150" width="112" height="30" rx="6"/>
   <rect class="obj" x="43" y="153" width="106" height="24" rx="4"/>
   <text class="tc" x="96" y="168" text-anchor="middle">withdrawn</text>
   <!-- The path to a settled market -->
   <path class="flow hl" d="M152,71L182,71" marker-end="url(#iem-ah-hl)"/>
+  <circle class="dot hl" cx="152" cy="71" r="1.8"/>
   <path class="flow hl" d="M294,71L324,71" marker-end="url(#iem-ah-hl)"/>
+  <circle class="dot hl" cx="294" cy="71" r="1.8"/>
   <path class="flow hl" d="M436,71L466,71" marker-end="url(#iem-ah-hl)"/>
+  <circle class="dot hl" cx="436" cy="71" r="1.8"/>
   <path class="flow hl" d="M578,71L608,71" marker-end="url(#iem-ah-hl)"/>
+  <circle class="dot hl" cx="578" cy="71" r="1.8"/>
   <!-- Withdrawal before trading -->
   <path class="flow alt" d="M96,86L96,150" marker-end="url(#iem-ah)"/>
+  <circle class="dot" cx="96" cy="86" r="1.8"/>
   <text class="sl ko" x="102" y="121">STAY OR 40.11 REVIEW</text>
   <!-- Re-determination loop over the top -->
   <path class="flow alt" d="M522,56L522,30L380,30L380,56" marker-end="url(#iem-ah)"/>
+  <circle class="dot" cx="522" cy="56" r="1.8"/>
   <text class="sl ko" x="451" y="25" text-anchor="middle">SOURCE REVISED: RE-DETERMINE</text>
   <!-- Legend -->
   <path class="flow hl" d="M182,156L204,156" marker-end="url(#iem-ah-hl)"/>
+  <circle class="dot hl" cx="182" cy="156" r="1.8"/>
   <text class="sl" x="212" y="159">THE PATH A MARKET SHOULD TAKE</text>
   <path class="flow alt" d="M430.4,156L452.4,156" marker-end="url(#iem-ah)"/>
+  <circle class="dot" cx="430.4" cy="156" r="1.8"/>
   <text class="sl" x="460.4" y="159">WITHDRAWAL OR REVISION</text>
-  <rect class="obj fill-2" x="182" y="169" width="22" height="10"/>
-  <rect class="obj" x="185" y="172" width="16" height="4"/>
+  <rect class="obj fill-2" x="182" y="169" width="22" height="10" rx="3"/>
+  <rect class="obj" x="185" y="172" width="16" height="4" rx="1.5"/>
   <text class="sl" x="212" y="177">TERMINAL STATE</text>
 </svg>

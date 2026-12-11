@@ -4,23 +4,28 @@
   <!-- Stages -->
   <text class="th" x="20" y="26">STAGE</text>
   <path class="tbl" d="M20,32L740,32"/>
-  <rect class="obj fill-2" x="20" y="44" width="105" height="28"/>
+  <rect class="obj fill-2" x="20" y="44" width="105" height="28" rx="3"/>
   <text class="sl ink" x="72.5" y="61" text-anchor="middle">KNOCK</text>
-  <rect class="obj fill-2" x="143" y="44" width="105" height="28"/>
+  <rect class="obj fill-2" x="143" y="44" width="105" height="28" rx="3"/>
   <text class="sl ink" x="195.5" y="61" text-anchor="middle">SIGN</text>
-  <rect class="obj hl" x="266" y="44" width="105" height="28"/>
+  <rect class="obj hl" x="266" y="44" width="105" height="28" rx="3"/>
   <text class="sl ink" x="318.5" y="61" text-anchor="middle">WINDOW</text>
-  <rect class="obj fill-2" x="389" y="44" width="105" height="28"/>
+  <rect class="obj fill-2" x="389" y="44" width="105" height="28" rx="3"/>
   <text class="sl ink" x="441.5" y="61" text-anchor="middle">TERM</text>
-  <rect class="obj fill-2" x="512" y="44" width="105" height="28"/>
+  <rect class="obj fill-2" x="512" y="44" width="105" height="28" rx="3"/>
   <text class="sl ink" x="564.5" y="61" text-anchor="middle">CONTACT</text>
-  <rect class="obj fill-2" x="635" y="44" width="105" height="28"/>
+  <rect class="obj fill-2" x="635" y="44" width="105" height="28" rx="3"/>
   <text class="sl ink" x="687.5" y="61" text-anchor="middle">COLLECTIONS</text>
   <path class="flow" d="M125,58L143,58" marker-end="url(#fo-cpl-ah)"/>
+  <circle class="dot" cx="125" cy="58" r="1.8"/>
   <path class="flow" d="M248,58L266,58" marker-end="url(#fo-cpl-ah)"/>
+  <circle class="dot" cx="248" cy="58" r="1.8"/>
   <path class="flow" d="M371,58L389,58" marker-end="url(#fo-cpl-ah)"/>
+  <circle class="dot" cx="371" cy="58" r="1.8"/>
   <path class="flow" d="M494,58L512,58" marker-end="url(#fo-cpl-ah)"/>
+  <circle class="dot" cx="494" cy="58" r="1.8"/>
   <path class="flow alt" d="M617,58L635,58" marker-end="url(#fo-cpl-ah)"/>
+  <circle class="dot" cx="617" cy="58" r="1.8"/>
   <!-- The rules -->
   <text class="th" x="20" y="98">THE RULES</text>
   <path class="tbl" d="M20,106L740,106"/>
@@ -49,9 +54,10 @@
   <text class="tc" x="687.5" y="152" text-anchor="middle">if a third</text>
   <text class="tc" x="687.5" y="166" text-anchor="middle">party collects</text>
   <!-- Cancellation -->
-  <rect class="obj fill-1" x="258.5" y="204" width="120" height="26"/>
-  <rect class="obj" x="261.5" y="207" width="114" height="20"/>
+  <rect class="obj fill-1" x="258.5" y="204" width="120" height="26" rx="3"/>
+  <rect class="obj" x="261.5" y="207" width="114" height="20" rx="1.5"/>
   <text class="sl ink" x="318.5" y="220" text-anchor="middle">CANCELLED</text>
   <path class="flow alt" d="M318.5,174L318.5,204" marker-end="url(#fo-cpl-ah)"/>
+  <circle class="dot" cx="318.5" cy="174" r="1.8"/>
   <text class="sl" x="392.5" y="220">RECEIPT TIME STARTS THE REFUND CLOCK</text>
 </svg>

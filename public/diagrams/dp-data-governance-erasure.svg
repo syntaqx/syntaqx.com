@@ -62,9 +62,10 @@
   <text class="tc" x="560" y="359" text-anchor="middle">25</text>
   <path class="obj" d="M650,339L650,347"/>
   <text class="tc" x="650" y="359" text-anchor="middle">30</text>
+  <rect class="pill" x="142" y="371" width="126.4" height="16" rx="8"/>
   <circle class="dot" cx="110" cy="343" r="1.6"/>
   <path class="leader" d="M110,343L132,379H142"/>
-  <text class="sl ink" x="146" y="382">REQUEST RECEIVED</text>
+  <text class="sl ink" x="148" y="382.5">REQUEST RECEIVED</text>
   <text class="vt" x="380" y="419" text-anchor="middle">PLAN VIEW · ONE ERASURE REQUEST</text>
   <text class="vs" x="380" y="432" text-anchor="middle">SCALE 1 DAY = 18 PX · TIMELINE · DAYS AFTER THE REQUEST</text>
   <!-- Variable table -->

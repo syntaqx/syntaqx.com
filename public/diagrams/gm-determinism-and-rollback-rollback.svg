@@ -62,9 +62,10 @@
   <rect class="hatch" x="653" y="287" width="22" height="26" fill="url(#gm-rb-hatch)"/>
   <rect class="nb" x="657.5" y="195" width="13" height="13"/>
   <text class="nbt" x="664" y="204.7" text-anchor="middle">3</text>
+  <rect class="pill" x="295.8" y="257" width="137.2" height="16" rx="8"/>
   <circle class="dot" cx="477" cy="230" r="1.6"/>
   <path class="leader" d="M477,230L443,265H433"/>
-  <text class="sl ink" x="429" y="268" text-anchor="end">LATE INPUTS ARRIVE</text>
+  <text class="sl ink" x="427" y="268.5" text-anchor="end">LATE INPUTS ARRIVE</text>
   <rect class="nb" x="287.3" y="258.5" width="13" height="13"/>
   <text class="nbt" x="293.8" y="268.2" text-anchor="middle">2</text>
   <circle class="detail" cx="499" cy="300" r="19"/>

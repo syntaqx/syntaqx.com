@@ -6,56 +6,71 @@
   <text class="th" x="310" y="26">TOOLS IT MAY CALL</text>
   <text class="th" x="500" y="26">YOUR CODE DECIDES</text>
   <!-- Tools -->
-  <rect class="obj fill-2" x="310" y="44" width="150" height="26"/>
+  <rect class="obj fill-2" x="310" y="44" width="150" height="26" rx="3"/>
   <text class="sl ink" x="385" y="60" text-anchor="middle">FIND CUSTOMER</text>
-  <rect class="obj fill-2" x="310" y="96" width="150" height="26"/>
+  <rect class="obj fill-2" x="310" y="96" width="150" height="26" rx="3"/>
   <text class="sl ink" x="385" y="112" text-anchor="middle">OFFER SLOTS</text>
-  <rect class="obj fill-2" x="310" y="148" width="150" height="26"/>
+  <rect class="obj fill-2" x="310" y="148" width="150" height="26" rx="3"/>
   <text class="sl ink" x="385" y="164" text-anchor="middle">REQUEST BOOKING</text>
-  <rect class="obj fill-2" x="310" y="200" width="150" height="26"/>
+  <rect class="obj fill-2" x="310" y="200" width="150" height="26" rx="3"/>
   <text class="sl ink" x="385" y="216" text-anchor="middle">HAND OFF</text>
   <!-- The conversation -->
-  <rect class="obj fill-1" x="23" y="151" width="90" height="26"/>
-  <rect class="obj plate" x="20" y="148" width="90" height="26"/>
+  <rect class="obj fill-1" x="23" y="151" width="90" height="26" rx="3"/>
+  <rect class="obj plate" x="20" y="148" width="90" height="26" rx="3"/>
   <text class="sl ink" x="65" y="164" text-anchor="middle">CALLER</text>
-  <rect class="obj fill-2" x="140" y="148" width="110" height="26"/>
+  <rect class="obj fill-2" x="140" y="148" width="110" height="26" rx="3"/>
   <text class="sl ink" x="195" y="164" text-anchor="middle">AI AGENT</text>
   <path class="flow" d="M113,161L140,161" marker-end="url(#fo-aic-ah)" marker-start="url(#fo-aic-ah)"/>
   <text class="sl" x="65" y="192" text-anchor="middle">TOLD IT IS AI</text>
   <!-- Tool calls: a bus from the agent, the booking branch in the accent -->
   <path class="flow" d="M282,57L282,213"/>
   <path class="flow" d="M282,57L310,57" marker-end="url(#fo-aic-ah)"/>
+  <circle class="dot" cx="282" cy="57" r="1.8"/>
   <path class="flow" d="M282,109L310,109" marker-end="url(#fo-aic-ah)"/>
+  <circle class="dot" cx="282" cy="109" r="1.8"/>
   <path class="flow" d="M282,213L310,213" marker-end="url(#fo-aic-ah)"/>
+  <circle class="dot" cx="282" cy="213" r="1.8"/>
   <path class="flow hl" d="M250,161L310,161" marker-end="url(#fo-aic-ah-hl)"/>
+  <circle class="dot hl" cx="250" cy="161" r="1.8"/>
   <!-- Your code decides -->
-  <rect class="obj fill-1" x="500" y="148" width="120" height="26"/>
+  <rect class="obj fill-1" x="500" y="148" width="120" height="26" rx="3"/>
   <text class="sl ink" x="560" y="164" text-anchor="middle">POLICY CHECK</text>
   <text class="sl" x="560" y="140" text-anchor="middle">JOB TYPE, CAPS, IDENTITY</text>
   <rect class="obj hl" x="650" y="148" width="90" height="26" rx="6"/>
-  <rect class="obj hl" x="653" y="151" width="84" height="20" rx="4"/>
+  <rect class="obj hl in" x="653" y="151" width="84" height="20" rx="4"/>
   <text class="sl ink" x="695" y="164" text-anchor="middle">BOOKED</text>
-  <rect class="slot" x="500" y="200" width="120" height="26"/>
+  <rect class="slot" x="500" y="200" width="120" height="26" rx="3"/>
   <text class="sl" x="560" y="216" text-anchor="middle">OFFICE QUEUE</text>
   <path class="flow hl" d="M460,161L500,161" marker-end="url(#fo-aic-ah-hl)"/>
+  <circle class="dot hl" cx="460" cy="161" r="1.8"/>
   <path class="flow hl" d="M620,161L650,161" marker-end="url(#fo-aic-ah-hl)"/>
+  <circle class="dot hl" cx="620" cy="161" r="1.8"/>
   <path class="flow alt" d="M560,174L560,200" marker-end="url(#fo-aic-ah)"/>
+  <circle class="dot" cx="560" cy="174" r="1.8"/>
   <text class="sl ko" x="566" y="190">DENIED</text>
   <path class="flow alt" d="M460,213L500,213" marker-end="url(#fo-aic-ah)"/>
+  <circle class="dot" cx="460" cy="213" r="1.8"/>
   <!-- Audit -->
-  <rect class="obj fill-2" x="140" y="270" width="600" height="36"/>
+  <rect class="obj fill-2" x="140" y="270" width="600" height="36" rx="3"/>
   <path class="obj" d="M149,270L149,306"/>
   <text class="sl ink" x="444.5" y="285.5" text-anchor="middle">AUDIT RECORD</text>
   <text class="vs" x="444.5" y="297.5" text-anchor="middle">RECORDING, TRANSCRIPT, TOOL CALLS, CHECKS, OUTCOME, APPROVER</text>
   <path class="flow" d="M195,174L195,270" marker-end="url(#fo-aic-ah)"/>
+  <circle class="dot" cx="195" cy="174" r="1.8"/>
   <path class="flow" d="M385,226L385,270" marker-end="url(#fo-aic-ah)"/>
+  <circle class="dot" cx="385" cy="226" r="1.8"/>
   <path class="flow" d="M560,226L560,270" marker-end="url(#fo-aic-ah)"/>
+  <circle class="dot" cx="560" cy="226" r="1.8"/>
   <path class="flow" d="M695,174L695,270" marker-end="url(#fo-aic-ah)"/>
+  <circle class="dot" cx="695" cy="174" r="1.8"/>
   <!-- Legend -->
   <path class="flow hl" d="M140,334L162,334" marker-end="url(#fo-aic-ah-hl)"/>
+  <circle class="dot hl" cx="140" cy="334" r="1.8"/>
   <text class="sl" x="170" y="337">A BOOKING THE CHECK APPROVES</text>
   <path class="flow alt" d="M383.2,334L405.2,334" marker-end="url(#fo-aic-ah)"/>
+  <circle class="dot" cx="383.2" cy="334" r="1.8"/>
   <text class="sl" x="413.2" y="337">TO A PERSON</text>
   <path class="flow" d="M508.6,334L530.6,334" marker-end="url(#fo-aic-ah)"/>
+  <circle class="dot" cx="508.6" cy="334" r="1.8"/>
   <text class="sl" x="538.6" y="337">WRITES TO THE RECORD</text>
 </svg>

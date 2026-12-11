@@ -3,36 +3,44 @@
   <defs><marker id="fo-cssr-ah" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="6" markerHeight="6" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path class="ah ink" d="M0,1.6L10,5L0,8.4Z"/></marker><marker id="fo-cssr-ah-hl" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="6" markerHeight="6" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path class="ah hl" d="M0,1.6L10,5L0,8.4Z"/></marker></defs>
   <text class="lt" x="20" y="26">THE PORTAL CALLS THE SAME SCHEDULING SERVICE THE OFFICE USES</text>
   <!-- The path -->
-  <rect class="obj fill-2" x="20" y="46" width="124" height="28"/>
+  <rect class="obj fill-2" x="20" y="46" width="124" height="28" rx="3"/>
   <text class="sl ink" x="82" y="63" text-anchor="middle">CUSTOMER ASKS</text>
-  <rect class="obj fill-2" x="169" y="46" width="124" height="28"/>
+  <rect class="obj fill-2" x="169" y="46" width="124" height="28" rx="3"/>
   <text class="sl ink" x="231" y="63" text-anchor="middle">POLICY CHECK</text>
-  <rect class="obj fill-2" x="318" y="46" width="124" height="28"/>
+  <rect class="obj fill-2" x="318" y="46" width="124" height="28" rx="3"/>
   <text class="sl ink" x="380" y="63" text-anchor="middle">SLOT SEARCH</text>
-  <rect class="obj fill-2" x="467" y="46" width="124" height="28"/>
+  <rect class="obj fill-2" x="467" y="46" width="124" height="28" rx="3"/>
   <text class="sl ink" x="529" y="63" text-anchor="middle">HOLD THE SLOT</text>
-  <rect class="obj hl" x="616" y="46" width="124" height="28"/>
+  <rect class="obj hl" x="616" y="46" width="124" height="28" rx="3"/>
   <text class="sl ink" x="678" y="63" text-anchor="middle">COMMIT</text>
   <path class="flow hl" d="M144,60L169,60" marker-end="url(#fo-cssr-ah-hl)"/>
+  <circle class="dot hl" cx="144" cy="60" r="1.8"/>
   <path class="flow hl" d="M293,60L318,60" marker-end="url(#fo-cssr-ah-hl)"/>
+  <circle class="dot hl" cx="293" cy="60" r="1.8"/>
   <path class="flow hl" d="M442,60L467,60" marker-end="url(#fo-cssr-ah-hl)"/>
+  <circle class="dot hl" cx="442" cy="60" r="1.8"/>
   <path class="flow hl" d="M591,60L616,60" marker-end="url(#fo-cssr-ah-hl)"/>
+  <circle class="dot hl" cx="591" cy="60" r="1.8"/>
   <!-- Exits -->
-  <rect class="slot" x="169" y="126" width="124" height="36"/>
+  <rect class="slot" x="169" y="126" width="124" height="36" rx="3"/>
   <text class="sl" x="231" y="147" text-anchor="middle">OFFICE REQUEST</text>
   <path class="flow alt" d="M231,74L231,126" marker-end="url(#fo-cssr-ah)"/>
+  <circle class="dot" cx="231" cy="74" r="1.8"/>
   <text class="sl ko" x="237" y="97.5">TOO LATE, OWES,</text><text class="sl ko" x="237" y="108.5">OR LOCKED</text>
-  <rect class="slot" x="318" y="126" width="124" height="36"/>
+  <rect class="slot" x="318" y="126" width="124" height="36" rx="3"/>
   <text class="sl" x="380" y="147" text-anchor="middle">NEXT OPEN DATES</text>
   <path class="flow alt" d="M380,74L380,126" marker-end="url(#fo-cssr-ah)"/>
+  <circle class="dot" cx="380" cy="74" r="1.8"/>
   <text class="sl ko" x="386" y="103">NOTHING FITS</text>
-  <rect class="slot" x="467" y="126" width="124" height="36"/>
+  <rect class="slot" x="467" y="126" width="124" height="36" rx="3"/>
   <text class="sl" x="529" y="147" text-anchor="middle">SEARCH AGAIN</text>
   <path class="flow alt" d="M529,74L529,126" marker-end="url(#fo-cssr-ah)"/>
+  <circle class="dot" cx="529" cy="74" r="1.8"/>
   <text class="sl ko" x="535" y="103">HOLD EXPIRED</text>
-  <rect class="obj fill-2" x="616" y="126" width="124" height="36"/>
+  <rect class="obj fill-2" x="616" y="126" width="124" height="36" rx="3"/>
   <text class="sl ink" x="678" y="141.5" text-anchor="middle">EVENT, NOTIFY</text>
   <text class="vs" x="678" y="153.5" text-anchor="middle">AUDIT, CONFIRM</text>
   <path class="flow" d="M678,74L678,126" marker-end="url(#fo-cssr-ah)"/>
+  <circle class="dot" cx="678" cy="74" r="1.8"/>
   <text class="sl hl" x="740" y="190" text-anchor="end">THE PORTAL NEVER WRITES THE VISIT DIRECTLY</text>
 </svg>

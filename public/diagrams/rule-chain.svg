@@ -3,46 +3,54 @@
   <defs><marker id="rc-ah" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="6" markerHeight="6" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path class="ah ink" d="M0,1.6L10,5L0,8.4Z"/></marker><marker id="rc-ah-hl" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="6" markerHeight="6" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path class="ah hl" d="M0,1.6L10,5L0,8.4Z"/></marker></defs>
   <!-- cards chain -->
   <text class="lt" x="260" y="44" text-anchor="middle">CARDS</text>
-  <rect class="obj fill-1" x="160" y="56" width="200" height="34"/>
+  <rect class="obj fill-1" x="160" y="56" width="200" height="34" rx="3"/>
   <text class="sl ink" x="260" y="70.5" text-anchor="middle">CARD NETWORKS</text>
   <text class="vs" x="260" y="82.5" text-anchor="middle">BRAND RULES, SECURITY STANDARD</text>
-  <rect class="obj fill-2" x="160" y="116" width="200" height="34"/>
+  <rect class="obj fill-2" x="160" y="116" width="200" height="34" rx="3"/>
   <text class="sl ink" x="260" y="136" text-anchor="middle">ACQUIRING BANK</text>
-  <rect class="obj fill-2" x="160" y="176" width="200" height="34"/>
+  <rect class="obj fill-2" x="160" y="176" width="200" height="34" rx="3"/>
   <text class="sl ink" x="260" y="196" text-anchor="middle">PAYFAC OR PLATFORM</text>
-  <rect class="obj fill-2" x="160" y="236" width="200" height="34"/>
+  <rect class="obj fill-2" x="160" y="236" width="200" height="34" rx="3"/>
   <text class="sl ink" x="260" y="250.5" text-anchor="middle">MERCHANT</text>
   <text class="vs" x="260" y="262.5" text-anchor="middle">LISTED IF TERMINATED</text>
   <path class="flow" d="M260,90L260,116" marker-end="url(#rc-ah)"/>
+  <circle class="dot" cx="260" cy="90" r="1.8"/>
   <text class="sl ko" x="254" y="106" text-anchor="end">ACQUIRER AGREEMENT</text>
   <path class="flow" d="M260,150L260,176" marker-end="url(#rc-ah)"/>
+  <circle class="dot" cx="260" cy="150" r="1.8"/>
   <text class="sl ko" x="254" y="166" text-anchor="end">PAYFAC AGREEMENT</text>
   <path class="flow" d="M260,210L260,236" marker-end="url(#rc-ah)"/>
+  <circle class="dot" cx="260" cy="210" r="1.8"/>
   <text class="sl ko" x="254" y="226" text-anchor="end">MERCHANT TERMS</text>
   <!-- ach chain -->
   <text class="lt" x="500" y="44" text-anchor="middle">ACH</text>
-  <rect class="obj fill-1" x="400" y="56" width="200" height="34"/>
+  <rect class="obj fill-1" x="400" y="56" width="200" height="34" rx="3"/>
   <text class="sl ink" x="500" y="70.5" text-anchor="middle">ACH RULES BODY</text>
   <text class="vs" x="500" y="82.5" text-anchor="middle">OPERATING RULES</text>
-  <rect class="obj fill-2" x="400" y="116" width="200" height="34"/>
+  <rect class="obj fill-2" x="400" y="116" width="200" height="34" rx="3"/>
   <text class="sl ink" x="500" y="136" text-anchor="middle">ODFI</text>
-  <rect class="obj fill-2" x="400" y="176" width="200" height="34"/>
+  <rect class="obj fill-2" x="400" y="176" width="200" height="34" rx="3"/>
   <text class="sl ink" x="500" y="196" text-anchor="middle">THIRD-PARTY SENDER</text>
-  <rect class="obj fill-2" x="400" y="236" width="200" height="34"/>
+  <rect class="obj fill-2" x="400" y="236" width="200" height="34" rx="3"/>
   <text class="sl ink" x="500" y="256" text-anchor="middle">ORIGINATOR</text>
   <path class="flow" d="M500,90L500,116" marker-end="url(#rc-ah)"/>
+  <circle class="dot" cx="500" cy="90" r="1.8"/>
   <text class="sl ko" x="506" y="106">ORIGINATION AGREEMENT</text>
   <path class="flow" d="M500,150L500,176" marker-end="url(#rc-ah)"/>
+  <circle class="dot" cx="500" cy="150" r="1.8"/>
   <text class="sl ko" x="506" y="166">REGISTERED BY THE ODFI</text>
   <path class="flow" d="M500,210L500,236" marker-end="url(#rc-ah)"/>
+  <circle class="dot" cx="500" cy="210" r="1.8"/>
   <text class="sl ko" x="506" y="226">ORIGINATION TERMS</text>
   <!-- Rules down, evidence up -->
   <text class="sl hl" x="32" y="22">RULES, FINES, TERMINATION</text>
   <path class="flow hl" d="M40,32L40,270" marker-end="url(#rc-ah-hl)"/>
+  <circle class="dot hl" cx="40" cy="32" r="1.8"/>
   <text class="sl" x="728" y="22" text-anchor="end">EVIDENCE: ATTESTATIONS, PROOF OF AUTHORIZATION</text>
   <path class="flow" d="M720,270L720,32" marker-end="url(#rc-ah)"/>
+  <circle class="dot" cx="720" cy="270" r="1.8"/>
   <!-- Law at every level -->
-  <rect class="obj fill-1" x="20" y="290" width="720" height="40"/>
+  <rect class="obj fill-1" x="20" y="290" width="720" height="40" rx="3"/>
   <text class="sl ink" x="380" y="307.5" text-anchor="middle">LAW APPLIES AT EVERY LEVEL, SIGNED OR NOT</text>
   <text class="vs" x="380" y="319.5" text-anchor="middle">CONSUMER PROTECTION, ANTI-MONEY-LAUNDERING, SANCTIONS AND STATE REGULATORS</text>
 </svg>

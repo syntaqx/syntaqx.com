@@ -3,53 +3,64 @@
   <defs><marker id="cm-arch-ah" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="6" markerHeight="6" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path class="ah ink" d="M0,1.6L10,5L0,8.4Z"/></marker><marker id="cm-arch-ah-hl" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="6" markerHeight="6" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path class="ah hl" d="M0,1.6L10,5L0,8.4Z"/></marker></defs>
   <!-- Synchronous write -->
   <text class="sl" x="95" y="28" text-anchor="middle">BROWSER</text>
-  <rect class="obj fill-2" x="20" y="40" width="150" height="28"/>
+  <rect class="obj fill-2" x="20" y="40" width="150" height="28" rx="3"/>
   <text class="sl ink" x="95" y="57" text-anchor="middle">STOREFRONT</text>
   <text class="sl" x="285" y="28" text-anchor="middle">SYNC</text>
-  <rect class="obj fill-2" x="210" y="40" width="150" height="28"/>
+  <rect class="obj fill-2" x="210" y="40" width="150" height="28" rx="3"/>
   <text class="sl ink" x="285" y="57" text-anchor="middle">CHECKOUT</text>
   <text class="sl hl" x="475" y="28" text-anchor="middle">ONE TRANSACTION</text>
-  <rect class="obj hl" x="400" y="40" width="150" height="28"/>
+  <rect class="obj hl" x="400" y="40" width="150" height="28" rx="3"/>
   <path class="obj hl" d="M409,40L409,68"/>
   <text class="sl ink" x="479.5" y="57" text-anchor="middle">ORDER + OUTBOX</text>
   <text class="sl" x="665" y="28" text-anchor="middle">AT LEAST ONCE</text>
-  <rect class="obj fill-2" x="590" y="40" width="150" height="28"/>
+  <rect class="obj fill-2" x="590" y="40" width="150" height="28" rx="3"/>
   <path class="obj" d="M599,40L599,68"/>
   <text class="sl ink" x="669.5" y="57" text-anchor="middle">RELAY, BROKER</text>
   <path class="flow" d="M170,54L210,54" marker-end="url(#cm-arch-ah)"/>
+  <circle class="dot" cx="170" cy="54" r="1.8"/>
   <path class="flow hl" d="M360,54L400,54" marker-end="url(#cm-arch-ah-hl)"/>
+  <circle class="dot hl" cx="360" cy="54" r="1.8"/>
   <path class="flow hl" d="M550,54L590,54" marker-end="url(#cm-arch-ah-hl)"/>
+  <circle class="dot hl" cx="550" cy="54" r="1.8"/>
   <text class="sl" x="95" y="84" text-anchor="middle">CATALOG, CART</text>
   <text class="sl" x="285" y="84" text-anchor="middle">FREEZE TOTAL,</text>
   <text class="sl" x="285" y="95.5" text-anchor="middle">RESERVE, AUTHORIZE</text>
   <text class="sl hl" x="475" y="84" text-anchor="middle">THE ORDER AND</text>
   <text class="sl hl" x="475" y="95.5" text-anchor="middle">ITS PLACED EVENT</text>
   <!-- Consumers -->
-  <rect class="obj fill-2" x="20" y="163.5" width="106.67" height="46"/>
+  <rect class="obj fill-2" x="20" y="163.5" width="106.67" height="46" rx="3"/>
   <text class="sl ink" x="73.33" y="184" text-anchor="middle">INVENTORY</text>
   <text class="vs" x="73.33" y="196" text-anchor="middle">COMMIT STOCK</text>
-  <rect class="obj fill-2" x="142.67" y="163.5" width="106.67" height="46"/>
+  <rect class="obj fill-2" x="142.67" y="163.5" width="106.67" height="46" rx="3"/>
   <text class="sl ink" x="196" y="184" text-anchor="middle">SOURCING</text>
   <text class="vs" x="196" y="196" text-anchor="middle">FULFILLMENTS</text>
-  <rect class="obj fill-2" x="265.33" y="163.5" width="106.67" height="46"/>
+  <rect class="obj fill-2" x="265.33" y="163.5" width="106.67" height="46" rx="3"/>
   <text class="sl ink" x="318.67" y="184" text-anchor="middle">PAYMENTS</text>
   <text class="vs" x="318.67" y="196" text-anchor="middle">CAPTURE ON SHIP</text>
-  <rect class="obj fill-2" x="388" y="163.5" width="106.67" height="46"/>
+  <rect class="obj fill-2" x="388" y="163.5" width="106.67" height="46" rx="3"/>
   <text class="sl ink" x="441.33" y="184" text-anchor="middle">MESSAGES</text>
   <text class="vs" x="441.33" y="196" text-anchor="middle">NOTIFY CUSTOMER</text>
-  <rect class="obj fill-2" x="510.67" y="163.5" width="106.67" height="46"/>
+  <rect class="obj fill-2" x="510.67" y="163.5" width="106.67" height="46" rx="3"/>
   <text class="sl ink" x="564" y="184" text-anchor="middle">WEBHOOKS</text>
   <text class="vs" x="564" y="196" text-anchor="middle">APPS, PARTNERS</text>
-  <rect class="obj fill-2" x="633.33" y="163.5" width="106.67" height="46"/>
+  <rect class="obj fill-2" x="633.33" y="163.5" width="106.67" height="46" rx="3"/>
   <text class="sl ink" x="686.67" y="184" text-anchor="middle">ERP, LEDGER</text>
   <text class="vs" x="686.67" y="196" text-anchor="middle">JOURNAL ENTRIES</text>
   <path class="flow" d="M665,68L665,139.5"/>
+  <circle class="dot" cx="665" cy="68" r="1.8"/>
   <path class="flow" d="M73.33,139.5L686.67,139.5"/>
+  <circle class="dot" cx="73.33" cy="139.5" r="1.8"/>
   <path class="flow" d="M73.33,139.5L73.33,163.5" marker-end="url(#cm-arch-ah)"/>
+  <circle class="dot" cx="73.33" cy="139.5" r="1.8"/>
   <path class="flow" d="M196,139.5L196,163.5" marker-end="url(#cm-arch-ah)"/>
+  <circle class="dot" cx="196" cy="139.5" r="1.8"/>
   <path class="flow" d="M318.67,139.5L318.67,163.5" marker-end="url(#cm-arch-ah)"/>
+  <circle class="dot" cx="318.67" cy="139.5" r="1.8"/>
   <path class="flow" d="M441.33,139.5L441.33,163.5" marker-end="url(#cm-arch-ah)"/>
+  <circle class="dot" cx="441.33" cy="139.5" r="1.8"/>
   <path class="flow" d="M564,139.5L564,163.5" marker-end="url(#cm-arch-ah)"/>
+  <circle class="dot" cx="564" cy="139.5" r="1.8"/>
   <path class="flow" d="M686.67,139.5L686.67,163.5" marker-end="url(#cm-arch-ah)"/>
+  <circle class="dot" cx="686.67" cy="139.5" r="1.8"/>
   <text class="sl" x="740" y="239.5" text-anchor="end">EACH CONSUMER DEDUPES BY EVENT ID AND EMITS ITS OWN EVENTS THROUGH ITS OWN OUTBOX</text>
 </svg>
