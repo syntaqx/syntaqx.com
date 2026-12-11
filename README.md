@@ -63,7 +63,7 @@ npm run a11y -- https://your-preview.vercel.app   # axe against a deployment
 [.github/workflows/a11y.yml](.github/workflows/a11y.yml) runs it on every preview and production deployment. What the site commits to, and how to report a barrier, is in [ACCESSIBILITY.md](ACCESSIBILITY.md).
 
 ```bash
-npm run links      # check every URL cited in content/docs, content/books and docs/adr
+npm run links      # check every URL cited in content/docs and content/books
 ```
 
 [.github/workflows/doc-links.yml](.github/workflows/doc-links.yml) runs the same check every Monday: dead links open (or update) one issue, and a clean run closes it.
@@ -84,7 +84,7 @@ To roll back, use Vercel's instant rollback to the previous production deploymen
 
 ## Decisions
 
-The site follows its own [playbook](https://www.syntaqx.com/docs/playbook). Where it deliberately doesn't, the reason is an [Architecture Decision Record](docs/adr/README.md).
+The site follows its own [playbook](https://www.syntaqx.com/docs/playbook). Where the code deliberately doesn't, a comment there says why.
 
 ## Project Structure
 
@@ -94,7 +94,6 @@ components/     → React components
 content/posts/  → Blog posts (Markdown with TOML frontmatter)
 content/docs/   → The playbook, one folder per section (/docs/<section>/<slug>)
 content/books/  → Industry books, one folder per book (/books/<book>/<chapter>)
-docs/adr/       → Architecture Decision Records
 lib/            → Utilities: docs and posts, API helpers, rate limiting, QUERY
 proxy.ts        → API headers, rate limiting, HTTP QUERY routing
 public/         → Static assets

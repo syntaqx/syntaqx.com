@@ -10,7 +10,7 @@ This is the playbook I bring to every team: the decisions I've already made, wri
 
 Each doc makes its own case: the problem, the default, why it beats the alternatives, and what it costs. The sources at the bottom are evidence and further reading, not the argument. If a default can't be defended without "because Stripe does it", it doesn't belong here.
 
-Defaults can be overridden, but an override is a decision, and it gets written down ([Decisions & Design Docs](/docs/development/design-docs)). Where this site departs from its own playbook, the departure is an [ADR](https://github.com/syntaqx/syntaqx.com/tree/main/docs/adr); everywhere else, the playbook is the explanation. CI fails any doc that drops its references, links to a doc that doesn't exist, or wraps JSON in an envelope.
+Defaults can be overridden, but an override is a decision, and it gets written down ([Decisions & Design Docs](/docs/development/design-docs)). CI fails any doc that drops its references, links to a doc that doesn't exist, or wraps JSON in an envelope.
 
 ## How to Read It
 

@@ -74,7 +74,7 @@ Tests added, manual steps, screenshots for UI.
 Migrations, flags, how to roll back.
 ```
 
-Link the [design doc](/docs/development/design-docs) for anything significant, and the ADR if the change departs from the playbook. The PR explains the change; the doc explains the decision.
+Link the [design doc](/docs/development/design-docs) for anything significant, and if the change departs from the playbook, say why in the PR and in the docs the next engineer will read. The PR explains the change; the doc explains the decision.
 
 ## Reviewing
 

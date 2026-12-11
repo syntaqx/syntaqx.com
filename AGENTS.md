@@ -8,8 +8,9 @@ There is no authentication or user identity, and no user data. That layer
 without being asked. Datastores are allowed when they earn their place
 (managed, free tier, no personal data, and the site keeps working when
 they're down). Upstash Redis backs rate limiting;
-`compose.yml` runs it locally. ADRs record departures from the playbook
-only; don't write one for a choice the playbook already makes.
+`compose.yml` runs it locally. Don't write ADRs: good documentation
+carries decisions. Where the site departs from the playbook, a comment at
+that code says why.
 
 When a claim in content can't be sourced (no public source, only a secondary
 one, or a status still pending), say so in the text where a reader would

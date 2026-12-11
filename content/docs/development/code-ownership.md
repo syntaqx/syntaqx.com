@@ -47,7 +47,7 @@ GitHub reads `CODEOWNERS` from `.github/`, the repository root, or `docs/`, usin
 | Runbook | What to do when it breaks |
 | SLOs and dashboards | What "healthy" means. See [SLOs & Error Budgets](/docs/operations/slos) |
 | Dependencies | What it calls, and what calls it |
-| Repository and docs | Where the code, ADRs and design docs live |
+| Repository and docs | Where the code and design docs live |
 | Lifecycle | Experimental, production, or deprecated |
 
 An entry that's wrong is worse than none, so the catalog file lives next to the code and changes in the same pull request.
@@ -60,7 +60,7 @@ Someone new should go from clone to running in minutes, without asking anyone.
 2. **Run it locally, in one command,** with every dependency it needs (`make setup`, then `make dev`). If it takes a wiki page, it's a bug; see [Repositories](/docs/development/repositories).
 3. **Test it,** in one command.
 4. **How it deploys,** and how to roll back.
-5. **Where the rest lives:** ADRs, design docs, runbook, dashboards.
+5. **Where the rest lives:** design docs, runbook, dashboards.
 
 Anything longer than a screen belongs in linked docs, not the README.
 

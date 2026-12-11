@@ -229,43 +229,14 @@ describe("sidebar", () => {
 });
 
 describe("links from outside the site", () => {
-  // ADRs and the README live on GitHub, so they link to the site absolutely
-  // and the site's redirects can't fix them if they break.
-  const files = [
-    "README.md",
-    ...fs
-      .readdirSync(path.join(process.cwd(), "docs", "adr"))
-      .map((f) => path.join("docs", "adr", f)),
-  ];
+  // The README lives on GitHub, so it links to the site absolutely and the
+  // site's redirects can't fix those links if they break.
+  const files = ["README.md"];
   it.each(files)("%s only links to docs and books that exist", (file) => {
     const text = fs.readFileSync(path.join(process.cwd(), file), "utf8");
     for (const [, slug] of text.matchAll(/syntaqx\.com\/docs\/([a-z0-9/-]+)/g))
       expect(slugs, slug).toContain(slug);
     for (const [, slug] of text.matchAll(/syntaqx\.com\/books\/([a-z0-9/-]+)/g))
       expect(bookSlugs, slug).toContain(slug);
-  });
-});
-
-describe("architecture decision records", () => {
-  const dir = path.join(process.cwd(), "docs", "adr");
-  const files = fs
-    .readdirSync(dir)
-    .filter((f) => /^\d{4}-.+\.md$/.test(f))
-    .sort();
-  const index = fs.readFileSync(path.join(dir, "README.md"), "utf8");
-
-  it("are numbered without gaps", () => {
-    expect(files.map((f) => Number(f.slice(0, 4)))).toEqual(files.map((_, i) => i + 1));
-  });
-
-  it.each(files)("%s has a title, a status and the Nygard sections, and is indexed", (file) => {
-    const text = fs.readFileSync(path.join(dir, file), "utf8");
-    expect(text).toMatch(new RegExp(`^# ${file.slice(0, 4)}\. .+`, "m"));
-    expect(text).toMatch(/^Status: (Proposed|Accepted|Deprecated|Superseded by \[\d{4}\]\(.+\))/m);
-    for (const section of ["Context", "Decision", "Consequences"]) {
-      expect(h2s(text), section).toContain(section);
-    }
-    expect(text).not.toContain("—");
-    expect(index).toContain(`](${file})`);
   });
 });
