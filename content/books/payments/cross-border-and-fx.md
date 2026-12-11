@@ -156,7 +156,7 @@ Decide who carries refund and dispute FX (provider or merchant), write it in the
 
 ## Sanctions and Data on Cross-Border Flows
 
-Cross-border payments are where sanctions screening does its real work, because both ends are rarely under the same regime. [The Financial Crime Layer](/books/payments/payments-rulebook#the-financial-crime-layer) covers the US obligations; the cross-border additions:
+Cross-border payments are where sanctions screening does its real work, because both ends are rarely under the same regime. [The Financial Crime Layer](/books/payments/payments-rulebook#the-financial-crime-layer) covers the US obligations and the playbook's [Sanctions & Export Controls](/docs/compliance/sanctions-and-export-controls) the product-side checks (screening at payout, geo-blocking); the cross-border additions:
 
 - **US sanctions follow US persons everywhere.** OFAC's rules bind US citizens and permanent residents wherever they are, everyone in the US, and US companies with their foreign branches, so a US provider screens a payout to Vietnam as carefully as one to Virginia. The EU and UK run their own lists and regimes, and a provider with entities there screens against each.
 - **Screen both parties and the route.** The payer, the payee, the beneficiary bank and the destination country, at onboarding and on each payment or payout, against the lists as of that moment. A cross-border payout to a new account is the highest-risk thing most providers do.
