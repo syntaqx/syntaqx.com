@@ -24,11 +24,33 @@ My default: **publish small, well-bounded libraries and tools with a named ownin
 
 ## Picking a License
 
-A repository without a license isn't open source: without one, as choosealicense.com puts it, "the work is under exclusive copyright by default." The license families, compatibility and how I choose among them are in [Open-Source Licenses: Publishing Your Own Code](/docs/compliance/open-source-licenses#publishing-your-own-code); the short version for what most companies publish:
+A repository without a license isn't open source: without one, as choosealicense.com puts it, "the work is under exclusive copyright by default." The license families, compatibility and how I choose among them are in [Open-Source Licenses: Publishing Your Own Code](/docs/compliance/open-source-licenses#publishing-your-own-code); the short version:
 
-- **Libraries and tools: Apache-2.0 or MIT.** choosealicense.com describes MIT as "short and to the point," letting people do "almost anything they want with your project, like making and distributing closed source versions." Apache-2.0 is just as permissive and adds that "contributors provide an express grant of patent rights," with the grant terminating for anyone who sues over the work. That patent grant is why Apache-2.0 is my default for code a company publishes.
+- **Personal projects: MIT.** For anything I publish on my own account, MIT is my default. choosealicense.com describes it as "short and to the point," letting people do "almost anything they want with your project, like making and distributing closed source versions." With no patent portfolio behind the code, a license anyone can read in a minute is worth more than extra clauses.
+- **Company projects: Apache-2.0 or MIT, the company's call.** Apache-2.0 is just as permissive as MIT and adds that "contributors provide an express grant of patent rights," with the grant terminating for anyone who sues over the work. A company that holds patents, or wants that grant from every contributor, picks Apache-2.0; one that wants the shortest text picks MIT. Either is fine. What matters is that the organization sets one default, so each new repository isn't a fresh debate.
 - **Rust crates: `MIT OR Apache-2.0`.** The Rust project's own software "is dual-licensed, under either the MIT or Apache 2.0 licenses," and the Rust API Guidelines recommend the same for "crates that simply need the maximum compatibility with the Rust ecosystem." Ship both license texts (`LICENSE-MIT` and `LICENSE-APACHE` by convention) and set `license = "MIT OR Apache-2.0"` in `Cargo.toml`.
 - **Anything else is a business decision.** Copyleft, network copyleft or source-available terms change who will adopt the code; decide that with product and legal, not in the repository settings.
+
+### What Large Organizations Do
+
+Big publishers split across the same two licenses. Two publish their default. Google's release guide says "The Apache License is Google's default" and "you must use it unless there is a specific reason not to," the reason being that "the main audience for your release is a community which has standardized around another license." Microsoft's repository templates call `mit` "the standard, default template for Microsoft releases."
+
+Most others, Uber included, don't publish a stated default. Their public repositories show what they choose in practice. These counts are for active repositories, not forks, by the license GitHub detects, as of December 11, 2026:
+
+| Organization | Apache-2.0 | MIT | Other notable |
+| --- | --- | --- | --- |
+| Google (`google`) | 878 | 13 | 59 BSD-3-Clause |
+| Microsoft (`microsoft`) | 57 | 3,325 | |
+| Uber (`uber`) | 61 | 39 | |
+| Uber Go (`uber-go`) | 4 | 13 | |
+| Netflix (`Netflix`) | 137 | 3 | 3 BSD-2-Clause |
+| Airbnb (`airbnb`) | 31 | 52 | |
+| Shopify (`Shopify`) | 3 | 196 | |
+| Stripe (`stripe`) | 10 | 72 | |
+| Cloudflare (`cloudflare`) | 106 | 73 | 87 BSD-3-Clause |
+| HashiCorp (`hashicorp`) | 22 | 26 | 470 MPL-2.0 |
+
+Google and Netflix default to Apache-2.0, and Microsoft, Shopify and Stripe default to MIT. Uber and Airbnb use both: Uber's main organization leans Apache-2.0, while its Go libraries (zap, fx and the rest under `uber-go`) lean MIT. Any of these is a reasonable model to copy. HashiCorp's MPL-2.0 is the business-decision case from the list above.
 
 I'm not a lawyer. Publishing a company project, choosing anything other than a standard permissive license, or relicensing later all go to counsel first; this page is the engineering side.
 
@@ -158,7 +180,7 @@ Projects end. Ending one well costs an afternoon; ending one badly strands every
 ## Checklist
 
 - **A named owning team** and time budgeted to run the project, decided before publishing.
-- **A license** (Apache-2.0 by default, `MIT OR Apache-2.0` for Rust crates), SPDX identifiers in manifests and headers, approved by counsel.
+- **A license** (MIT for personal projects, the organization's Apache-2.0 or MIT default for company ones, `MIT OR Apache-2.0` for Rust crates), SPDX identifiers in manifests and headers, approved by counsel.
 - **DCO sign-off** enforced in CI, or a CLA with a reason.
 - **History scanned for secrets,** anything found rotated, and internal names, data and unlicensed code removed; a clean snapshot if the history can't be cleared.
 - **Name checked against trademarks.**
@@ -186,6 +208,9 @@ Projects end. Ending one well costs an afternoon; ending one badly strands every
 - [choosealicense.com](https://choosealicense.com/), MIT, GPLv3 and the framing for choosing
 - [choosealicense.com: Apache License 2.0](https://choosealicense.com/licenses/apache-2.0/), the express patent grant
 - [choosealicense.com: No license](https://choosealicense.com/no-permission/), unlicensed code is under exclusive copyright
+- [Google Open Source: Preparing for release](https://opensource.google/documentation/reference/releasing/preparing), Apache 2.0 as Google's default and the exception for communities standardized on another license
+- [Microsoft repo-templates](https://github.com/microsoft/repo-templates), `mit` as the default template for Microsoft releases
+- [GitHub REST API: List organization repositories](https://docs.github.com/en/rest/repos/repos#list-organization-repositories), the endpoint and detected license behind the organization counts
 - [Rust API Guidelines: Necessities](https://rust-lang.github.io/api-guidelines/necessities.html), `MIT OR Apache-2.0` dual licensing for crates
 - [Go Modules Reference](https://go.dev/ref/mod), major version suffixes, `retract` and module deprecation
 - [Go: Developing a major version update](https://go.dev/doc/modules/major-version), the new module path and updating majors only when necessary
