@@ -55,7 +55,11 @@ const text = (value: string) => ({ content: [{ type: "text" as const, text: valu
 export function createServer(): McpServer {
   const server = new McpServer(
     { name: "syntaqx", title: "syntaqx", version: "1.0.0" },
-    { instructions: INSTRUCTIONS },
+    // The tools are fixed per deploy, so there's no list change to announce.
+    // registerTool would otherwise advertise listChanged, and the SDK then
+    // holds each subscriptions/listen stream open until Vercel kills the
+    // function at 300s; without it, a listen is acknowledged and closed.
+    { instructions: INSTRUCTIONS, capabilities: { tools: { listChanged: false } } },
   );
 
   server.registerTool(
