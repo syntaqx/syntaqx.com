@@ -24,6 +24,10 @@ const bigShoulders = Big_Shoulders({
   // skips the lookup (Turbopack warns on it even with adjustFontFallback off).
   fallback: ["Hanken Grotesk", "sans-serif"],
   adjustFontFallback: false,
+  // Not preloaded: the opsz axis makes it 57 KB, the largest face, and a
+  // chapter's LCP is a paragraph in Hanken. On a 3 Mbps link, dropping this
+  // preload painted ~150 ms sooner with no layout shift; headings swap in.
+  preload: false,
 });
 
 const michroma = Michroma({
