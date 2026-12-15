@@ -40,7 +40,7 @@ An **ISO/IEC 27001 certificate** says the vendor runs a management system; check
 When the report doesn't answer a question, ask. Two standard questionnaires save both sides time because vendors often have them filled in already:
 
 - **The CSA CAIQ:** "an industry-accepted way to document what security controls exist in IaaS, PaaS, and SaaS services," a set of yes/no questions mapped to the Cloud Controls Matrix; vendors publish completed ones to the CSA STAR Registry ([CSA: CAIQ v4.1](https://cloudsecurityalliance.org/artifacts/star-level-1-security-questionnaire-caiq-v4)).
-- **The Shared Assessments SIG,** a licensed questionnaire with a short and a comprehensive form, common in financial services. I couldn't open the publisher's own page to confirm its current size and versions. <!-- source-gap: vendor-security-sig | missing | Shared Assessments SIG versions and question counts | closes with: sharedassessments.org SIG product page readable without sign-in | checked: 2026-12-14 | human: Shared Assessments redirects to a sign-in -->
+- **The Shared Assessments SIG,** a licensed questionnaire, updated every year, from the group five banks, the big four consulting firms and several vendors formed in 2005. The 2025 edition had 128 questions in SIG Lite, 627 in SIG Core and 1,936 in the full SIG (SIG Detail), across 21 risk domains; the 2026 edition, released September 19, 2025, added ISO 42001 references, but its question counts aren't on a public page I could open. <!-- source-gap: vendor-security-sig | missing | the 2026 SIG's question counts (the 2025 counts are sourced to Shared Assessments' blog) | closes with: a public Shared Assessments page giving the 2026 SIG Lite, Core and Detail counts; the about-sig page still quotes 2023 counts and the 2026 release post gives none | checked: 2026-12-14 | human: the SIG product pages redirect to a Shared Assessments sign-in -->
 
 My default: **accept whatever standard questionnaire the vendor already has, and add a short custom list of 10 to 15 questions** about what's specific to you: how support staff reach your data, whether your data trains anything, where it's stored, how fast they notify you, what integrations they need into your systems. A long custom questionnaire mostly measures how patient the vendor's sales engineer is.
 
@@ -124,6 +124,9 @@ AI vendors get the same review with four extra questions, asked in writing and c
 **Specifications**
 
 - [GDPR Article 28: Processor](https://gdpr-info.eu/art-28-gdpr/), subprocessor authorisation, deletion or return, and audits
+- [Shared Assessments: What's new in the 2025 SIG update](https://sharedassessments.org/blog/2025-sig/), the SIG Lite, Core and Detail question counts and the 21 risk domains
+- [Shared Assessments: 2026 SIG Workbook, key updates](https://sharedassessments.org/blog/2026-sig-workbook-updates/), the September 19, 2025 release and its ISO 42001 references
+- [Shared Assessments: What is the SIG?](https://sharedassessments.org/about-sig/), its 2005 founding by banks and consulting firms, licensing by membership or subscription, and updates at least annually
 - [CSA: STAR Level 1 Security Questionnaire (CAIQ v4.1)](https://cloudsecurityalliance.org/artifacts/star-level-1-security-questionnaire-caiq-v4), the yes/no questionnaire mapped to the Cloud Controls Matrix
 
 **Reference**

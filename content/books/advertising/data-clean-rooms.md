@@ -19,7 +19,7 @@ As of November 2026, from each platform's documentation and IAB Tech Lab's pages
 
 | Platform or standard | Model | Output controls | Privacy over time |
 | --- | --- | --- | --- |
-| **Amazon Marketing Cloud** | "A suite of marketing tools and services offered by Amazon Web Services", with advertisers' CRM and first-party data integrated | Custom audience segments and campaign analysis; Amazon's public guide gives no numeric threshold | Not documented in the public guide |
+| **Amazon Marketing Cloud** | "A suite of marketing tools and services offered by Amazon Web Services", with advertisers' CRM and first-party data integrated | Thresholds set per column: at least 2 distinct users per row for campaign dimensions, at least 100 for sensitive columns, and user IDs never in output; literal filters blocked on the most sensitive columns | Not documented in the public guide |
 | **AWS Clean Rooms** | Cloud-native collaborations; each member's data stays in its own account | Aggregation rule (COUNT, SUM, AVG; equality INNER JOINs; minimum COUNT DISTINCT per output, at least 2); list rule for row-level overlap; custom rules with minimum aggregation thresholds of 2 to 100,000 | Differential privacy with a privacy budget and noise per query |
 | **Google Ads Data Hub** | Google-hosted queries over Google's ad event data joined with the advertiser's | About 20 users per row with noise injection; about 50 with legacy difference checks; about 10 for click and conversion only queries | A data access budget per piece of data |
 | **IAB Tech Lab** | Guidance v1.0; PAIR for matching across rooms; ADMaP for attribution | Recommended practices, not enforcement | Not specified |
@@ -27,7 +27,7 @@ As of November 2026, from each platform's documentation and IAB Tech Lab's pages
 
 Three patterns run through the table:
 
-- **Every platform thresholds outputs, and the numbers differ by an order of magnitude.** AWS lets the data owner choose from 2 to 100,000, Google uses about 20 with noise, Snowflake lets the owner set a minimum group size. A threshold is a contract term, not a constant.
+- **Every platform thresholds outputs, and the numbers differ by an order of magnitude.** AWS lets the data owner choose from 2 to 100,000, Google uses about 20 with noise, Amazon Marketing Cloud fixes 2 or 100 by column, Snowflake lets the owner set a minimum group size. A threshold is a contract term, not a constant.
 - **Noise and budgets replace hand-checked queries.** Google calls difference checks "legacy" and recommends noise injection; AWS and Snowflake offer differential privacy with budgets. The shift is from blocking suspicious queries to bounding what any sequence of queries can reveal.
 - **The match is the first computation.** Every collaboration starts by joining on an identifier, and interoperability between rooms run by different parties needs a protocol for matching without exchanging keys, which is what PAIR is.
 
@@ -67,7 +67,7 @@ The list rule's example in AWS's documentation shows the shape of a typical enri
 
 **Google Ads Data Hub.** Every result row needs enough users: "Noise injection requires approximately 20 unique users per result row", difference checks about 50, and queries over click and conversion data only about 10. Rows below the threshold are filtered, events with zeroed or null user IDs don't count toward it, noised `COUNT`s come back as non-negative integers, and each piece of data has an access budget, with a `DATA_ACCESS_BUDGET_IS_NEARLY_EXHAUSTED` notice as it runs out. Difference checks, which filter rows that would reveal a difference between overlapping results, are the legacy mode Google says "often leads to significant and unpredictable data redaction". The figure "50 users" often quoted for Ads Data Hub applies only to that legacy mode.
 
-**Amazon Marketing Cloud.** Amazon describes AMC as "a suite of marketing tools and services offered by Amazon Web Services (AWS)" in which advertisers integrate CRM and first-party data, build custom audience segments and analyze campaigns. Amazon's public guide does not publish an aggregation threshold, and the "100" sometimes cited comes from AWS Clean Rooms examples, a different product. <!-- source-gap: adv-amc-aggregation-threshold | missing | Amazon Marketing Cloud's minimum aggregation threshold per output row | closes with: an Amazon Ads public documentation page stating AMC's aggregation threshold | checked: 2026-12-14 | human: Amazon Ads docs, a site agents never open -->
+**Amazon Marketing Cloud.** Amazon describes AMC as "a suite of marketing tools and services offered by Amazon Web Services (AWS)" in which advertisers integrate CRM and first-party data, build custom audience segments and analyze campaigns. Each column carries an aggregation threshold level: NONE (threshold 1, metrics such as impressions), LOW (at least 2 distinct users per output row, campaign dimensions such as `campaign_id`), MEDIUM and HIGH (at least 100 distinct users per row; HIGH also blocks filters on literal values, as on `postal_code`), VERY_HIGH (never in output, usable only when dropped or aggregated with `COUNT` or `COUNT DISTINCT`, as with `user_id`) and INTERNAL. Values below the threshold come back as NULL, and a query comparing literal values to HIGH or VERY_HIGH columns is rejected.
 
 ## Thresholds and Differential Privacy in Practice
 
@@ -296,3 +296,4 @@ The mechanics are in [Audit Trails](/docs/building-blocks/audit-trails).
 - [Snowflake: Data Clean Rooms introduction](https://docs.snowflake.com/en/user-guide/cleanrooms/introduction), YAML collaborations and JinjaSQL templates
 - [Google Ads Data Hub: Privacy checks](https://developers.google.com/ads-data-hub/guides/privacy-checks), the 20, 50 and 10 user thresholds, filtered rows, noise injection and its 35-to-38 example, difference checks as legacy and the data access budget
 - [Amazon Ads: Amazon Marketing Cloud](https://advertising.amazon.com/library/guides/amazon-marketing-cloud), what AMC is and what its public guide covers
+- [Amazon Ads Support Center: Aggregation thresholds](https://advertising.amazon.com/help/G6ZYAPTTTE54UQPP), the column classifications NONE to INTERNAL, the 2 and 100 distinct-user thresholds, literal filter restrictions and NULL rows
