@@ -478,7 +478,7 @@ Design notes:
 
 **Standards**
 
-- [DCSA EVENT_DOMAIN 1.0.4 (SwaggerHub)](https://api.swaggerhub.com/domains/dcsaorg/EVENT_DOMAIN/1.0.4), the ACT, PLN and EST event classifiers
+- [DCSA: Track & Trace releases](https://reference.dcsa.org/content/standards/releases/track-and-trace), the ACT, PLN and EST event classifiers. The codes come from DCSA's EVENT_DOMAIN 1.0.4 specification, which DCSA no longer publishes; its releases are now open only to DCSA members and partners. <!-- source-gap: logi-dcsa-event-domain-etas | missing | the DCSA ACT, PLN and EST event classifiers | closes with: a public copy of the DCSA EVENT_DOMAIN 1.0.4 specification from DCSA | checked: 2026-12-14 -->
 - [NMFTA Digital Standards: API catalog](https://dsdc.nmfta.org/apis), delay reasons and updated arrival times in LTL Pickup Request and Visibility, exception alerts in LTL In-Transit Visibility, and early delay flags in FTL In-Transit Visibility 1.1.0
 
 **Implementation guides**
