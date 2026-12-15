@@ -48,7 +48,7 @@ Enacted and taking effect later:
 | Alabama | HB 351 (2026), Personal Data Protection Act | May 1, 2027 |
 | Vermont | S.71 (2026), Act 145, signed June 16, 2026 | January 1, 2028 |
 
-Alabama's enrolled text fixes the May 1, 2027 date; the governor's signing date and act number I could only find in secondary sources. <!-- source-gap: alabama-hb351-signing | secondary | Alabama HB 351 signed by the governor in April 2026 (act number and date) | closes with: the Alabama Legislature's bill status page or the Secretary of State's act record | checked: 2026-12-10 -->
+Alabama's enrolled text fixes the May 1, 2027 date; the Legislature's bill page shows the bill delivered to the governor on April 8, 2026 and enacted on April 17, 2026 as Act No. 2026-552.
 
 Two narrower laws are often counted alongside these. **Florida's** Digital Bill of Rights (Fla. Stat. 501.701 et seq., in force July 1, 2024) reaches only controllers with more than $1 billion in global revenue that also run a smart speaker service, an app store with at least 250,000 apps, or make at least half their revenue from online ads, though its consent rule for selling sensitive data applies more widely. **Nevada** has an online privacy notice and sale opt-out law (NRS 603A) and a consumer health data law, covered below. Other states keep trying: Massachusetts and Pennsylvania both had comprehensive bills move in 2026 without enactment as of this writing.
 
@@ -160,7 +160,7 @@ The engineering consequence: classify health-adjacent data, including inferences
 
 ## No Federal Law Yet
 
-Congress has tried for years to pass a comprehensive privacy law, and as of December 2026 none has passed. The current attempt is the **SECURE Data Act** (H.R. 8413), introduced in April 2026 by House Energy and Commerce Republicans; the Commerce, Manufacturing and Trade Subcommittee held a legislative hearing on it on June 3, 2026. I found no record of a markup or a floor vote, so it is pending. <!-- source-gap: secure-data-act-status | status | H.R. 8413 (SECURE Data Act) pending after the June 3, 2026 subcommittee hearing, no markup or passage found | closes with: congress.gov actions for H.R. 8413 showing markup, passage or no further action at the end of the 119th Congress | checked: 2026-12-10 --> The question every federal bill turns on is preemption: whether it replaces the state laws or sets a floor under them. Until one passes and answers that, the state laws are the law, and the strictest-denominator design is the one that survives either outcome.
+Congress has tried for years to pass a comprehensive privacy law, and as of December 2026 none has passed. The current attempt is the **SECURE Data Act** (H.R. 8413), introduced in April 2026 by House Energy and Commerce Republicans; the Commerce, Manufacturing and Trade Subcommittee held a legislative hearing on it on June 3, 2026. I found no record of a markup or a floor vote, so it is pending. <!-- source-gap: secure-data-act-status | status | H.R. 8413 (SECURE Data Act) pending after the June 3, 2026 subcommittee hearing, no markup or passage found | closes with: congress.gov actions for H.R. 8413 showing markup, passage or no further action at the end of the 119th Congress | checked: 2026-12-14 --> The question every federal bill turns on is preemption: whether it replaces the state laws or sets a floor under them. Until one passes and answers that, the state laws are the law, and the strictest-denominator design is the one that survives either outcome.
 
 ## Checklist
 
@@ -221,6 +221,7 @@ Congress has tried for years to pass a comprehensive privacy law, and as of Dece
 - [Oklahoma SB 546 (2026), enrolled (PDF)](https://www.oklegislature.gov/cf_pdf/2025-26%20ENR/SB/SB546%20ENR.PDF), effective January 1, 2027, with its approval on the [bill page](http://www.oklegislature.gov/BillInfo.aspx?Bill=SB546&Session=2600)
 - [Louisiana SB 386 (2026), Act 502](https://www.legis.la.gov/legis/BillInfo.aspx?s=26RS&b=SB386&sbi=y), signed May 29, 2026, effective January 1, 2027, the qualified browser opt-out and the 2027 cure window
 - [Alabama HB 351 (2026), enrolled (PDF)](https://alaleg.gov/files/pdf/SearchableInstruments/2026RS/HB351-enr.pdf), the May 1, 2027 date, thresholds, the 13 to 15 consent rule and the 45-day cure
+- [Alabama Legislature: HB351, 2026 Regular Session](https://alaleg.gov/legislation/HB351-2026RS), delivery to the governor on April 8, 2026, enactment on April 17, 2026 and Act No. 2026-552
 - [Vermont Act 145 (2026), as enacted (PDF)](https://legislature.vermont.gov/Documents/2026/Docs/ACTS/ACT145/ACT145%20As%20Enacted.pdf), the January 1, 2028 date, thresholds, the signal, the 13 to 17 rule and the cure window
 - [Florida Statutes 501.702](http://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0500-0599/0501/Sections/0501.702.html), the $1 billion controller definition, and [Laws of Florida 2023-201](https://laws.flrules.org/2023/201), the July 1, 2024 date
 - [Washington RCW 19.373](https://app.leg.wa.gov/RCW/default.aspx?cite=19.373&full=true), the My Health My Data Act: consumer definition, separate consents, sale authorization and the 2,000-foot geofence

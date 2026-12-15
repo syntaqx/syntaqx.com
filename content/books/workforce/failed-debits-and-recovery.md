@@ -117,11 +117,11 @@ The platform's quarterly loss is $18,000 against 800 x 6.5 payrolls x $18,000, a
 
 Most failed debits are distress, not fraud. The controls in [Funding a Payroll](/books/workforce/funding-a-payroll#underwriting-the-employer) exist for the rest, and the patterns they target follow from the mechanics above:
 
-- **The fake employer.** A business is set up with a real-looking EIN and bank account, adds "employees" whose accounts the fraudster controls, runs a payroll on a fast speed, and lets the debit return. The money left with the credits. Verification of the business, the earned-speed blockers that keep new companies on 4-day, and limits that start small are the defense; a new employer's first payrolls to brand-new accounts are the signal.
+- **The fake employer.** A business is set up with a real-looking EIN and bank account, adds "employees" whose accounts the fraudster controls, runs a payroll on a fast speed, and lets the debit return. The money left with the credits. Verification of the business, the earned-speed blockers that keep new companies on 4-day, and limits that start small are the defense; a new employer's first payrolls to brand-new accounts are the signal. In one federal case, a former accounting employee posed as a Dallas company's office manager, gave payroll companies a list of bogus employees and a victim's bank account to debit, and was ordered in 2015 to repay $484,109.19 to 11 payroll companies.
 - **The bust-out.** An employer builds history on small payrolls until it earns fast speed and a higher limit, then runs one large payroll (or an off-cycle bonus) and abandons the account. Aggregate 24-hour limits and alerts on payrolls far above the employer's history, especially off-cycle runs approved close to the cutoff, are the defense.
 - **The hijacked funding account.** Someone without authority links a victim's bank account as the funding account; the victim's bank returns the debit R29, unauthorized, two banking days later, after the credits went out. Bank account verification that proves control (a prenote proves only that the account exists), and a hold on first payrolls after a funding account change, are the defense. Nacha's 2026 rules require originators and their banks to monitor for entries "authorized under False Pretenses" ([The Rules You Inherit](/books/payments/ach#the-rules-you-inherit)).
 - **Payroll as a cash-out.** A legitimate-looking employer whose payroll goes mostly to new accounts at a few prepaid or fintech banks is laundering, not paying people; the provider's anti-money laundering monitoring applies.
-<!-- source-gap: wf-payroll-bustout | missing | Public cases of fake employers and bust-outs against payroll providers or embedded payroll platforms | closes with: a DOJ press release, court record or provider disclosure describing such a scheme against a payroll provider (an FBI Sacramento 2015 release on a Yuba City scheme against a payroll staffing company (fake client, bounced checks) returned 403 on 2026-12-10) | checked: 2026-12-10 -->
+<!-- source-gap: wf-payroll-bustout | missing | Public cases of bust-outs against payroll providers, and of fake employers against embedded payroll platforms (the fake-employer case against payroll companies is sourced to USAO W.D. Okla.) | closes with: a DOJ press release, court record or provider disclosure describing a bust-out against a payroll provider or a scheme against an embedded payroll platform (an FBI Sacramento 2015 release on a Yuba City scheme against a payroll staffing company (fake client, bounced checks) returned 403 on 2026-12-10) | checked: 2026-12-14 -->
 
 Direct deposit diversion (a criminal changing a real employee's account) is the other big payroll fraud, but it doesn't make a debit fail; [Payroll Fraud & Security](/books/workforce/payroll-fraud-and-security) covers it.
 
@@ -242,6 +242,10 @@ Design notes:
 
 - [Paychex: Form 10-K for the fiscal year ended May 31, 2026](https://www.sec.gov/Archives/edgar/data/723531/000119312526307785/payx-20260531.htm), liability when a client has insufficient funds and payments not reimbursed
 - [Paylocity: Form 10-K for the fiscal year ended June 30, 2026](https://www.sec.gov/Archives/edgar/data/1591698/000159169826000069/pcty-20260630.htm), paying before client transfers settle and limited past shortfalls
+
+**Enforcement**
+
+- [U.S. Attorney's Office, W.D. Okla.: Dallas Woman Sentenced to More Than Ten Years in Federal Prison for Payroll Fraud Against Local Payroll Company and Tax Fraud (November 20, 2015)](https://www.justice.gov/usao-wdok/pr/dallas-woman-sentenced-more-ten-years-federal-prison-payroll-fraud-against-local), the fake office manager, bogus employees, a victim's funding account and $484,109.19 in restitution to 11 payroll companies
 
 **Vendor documentation**
 
