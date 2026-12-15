@@ -445,7 +445,7 @@ Design notes:
 
 **Standards**
 
-- [DCSA: Track & Trace releases](https://reference.dcsa.org/content/standards/releases/track-and-trace), the event classifier codes ACT, PLN and EST (REQ for operations events), transport event codes ARRI and DEPA, equipment event codes, and `eventDateTime` as the local date and time of the event. The codes come from DCSA's EVENT_DOMAIN 1.0.4 specification, which DCSA no longer publishes; its releases are now open only to DCSA members and partners. <!-- source-gap: logi-dcsa-event-domain-visibility | missing | the DCSA event classifier, transport and equipment event codes and eventDateTime | closes with: a public copy of the DCSA EVENT_DOMAIN 1.0.4 specification from DCSA | checked: 2026-12-14 -->
+- [DCSA: Track & Trace API 2.2.0](https://reference.dcsa.org/files/content/standards/openapi-archive/tnt/dcsa-tnt-2.2.0-openapi-specification.yaml), the event classifier codes ACT, PLN and EST, transport event codes ARRI and DEPA, equipment event codes, and `eventDateTime` as the local date and time of the event
 - [IATA ONE Record: XFSU mapping](https://iata-cargo.github.io/ONE-Record/development/Orchestration/xfsu/), FSU codes as `StatusUpdateEvent` with `eventCode`, `eventDate`, `eventTimeType` (actual, planned) and `partialEventIndicator` with recorded pieces
 - [NMFTA Digital Standards: API catalog](https://dsdc.nmfta.org/apis), LTL In-Transit Visibility 1.0.0, LTL Pickup Request and Visibility 1.0.0, FTL In-Transit Visibility 1.1.0 and what each covers, including on-demand and event-driven updates
 

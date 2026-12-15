@@ -374,4 +374,4 @@ Design notes:
 
 **Standards**
 
-- [DCSA: Booking releases](https://reference.dcsa.org/content/standards/releases/booking), Booking API 2.0.0: the CFS receipt type for LCL. DCSA no longer publishes the Booking 2.0.0 specification; its releases are now open only to DCSA members and partners. <!-- source-gap: logi-dcsa-bkg-forwarders | missing | the DCSA Booking 2.0.0 CFS receipt type | closes with: a public copy of the DCSA Booking 2.0.0 specification from DCSA | checked: 2026-12-14 -->
+- [DCSA: Booking API 2.0.0](https://reference.dcsa.org/files/content/standards/openapi-archive/bkg/dcsa-bkg-2.0.0-openapi-specification.yaml), the CFS receipt type for LCL
