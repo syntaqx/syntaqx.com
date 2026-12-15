@@ -37,7 +37,7 @@ And the vendors that connect to them:
 | **PetDesk** | Reads client, patient and appointment data from the PIMS "without manual data exports" | Bookings write back ("all scheduling is automatically updated in Cornerstone") | A compatible-PIMS list |
 | **Vetstoria** | "A direct, approved link to your PMS" per system, 29 listed | Confirms and writes bookings in real time | An integration table (Cornerstone, AVImark, ezyVet, Neo, Provet Cloud, Vetspire and others) |
 
-<!-- source-gap: weave-data-sync-app | secondary | Weave's Data Sync App installed on the practice server by its install team and configured against the PMS database (from search snippets of weavehelp.com, which renders empty to fetch) | closes with: a fetchable Weave help center article on the Data Sync App's requirements and scope (weavehelp.com returned 401 to fetching on recheck) | checked: 2026-12-14 -->
+<!-- source-gap: weave-data-sync-app | secondary | Weave's Data Sync App installed on the practice server by its install team and configured against the PMS database (from search snippets of weavehelp.com, which renders empty to fetch) | closes with: a fetchable Weave help center article on the Data Sync App's requirements and scope (weavehelp.com returned 401 to fetching on recheck) | checked: 2026-12-14 | human: Weave, a site agents never open -->
 
 The pattern across both tables: the cloud systems publish APIs and the on-premises systems mostly don't, so the engagement industry built its own access layer, a fleet of agents on practice servers, and the PMS vendors have spent the last few years pulling that access back into programs they control.
 
