@@ -384,7 +384,7 @@ Three smaller decisions make the tables useful later:
 
 **In practice**
 
-- [EA SEED: Applying machine learning research to AAA game testing](https://www.ea.com/seed/news/seed-ml-research-aaa-game-testing), the Battlefield V manual-testing estimate, the limits of scripted bots and RL test agents in Battlefield V and Dead Space
+- [EA SEED: Applying machine learning research to AAA game testing](https://www.ea.com/technology/news/seed-ml-research-aaa-game-testing), the Battlefield V manual-testing estimate, the limits of scripted bots and RL test agents in Battlefield V and Dead Space
 - [Microsoft Learn: Automated Testing of Shader Code (Pure Virtual C++ 2024)](https://learn.microsoft.com/en-us/shows/pure-virtual-cpp-2024/automated-testing-of-shader-code), Rare's hundreds of thousands of automated tests on Sea of Thieves
 - [Riot Games: Automated Testing for League of Legends](https://www.riotgames.com/en/news/automated-testing-league-legends), test volume and run time per build, time to results, patch cadence and the eight-times-faster resolution of automation-found bugs
 - [Riot Games: Legends of Runeterra CI/CD pipeline](https://www.riotgames.com/en/news/legends-runeterra-cicd-pipeline), the move from Perforce to Git LFS, repository size, Jenkins, run counts and test stages

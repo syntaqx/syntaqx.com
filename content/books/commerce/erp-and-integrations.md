@@ -255,7 +255,7 @@ Design notes:
 - [Microsoft Learn: Get started with the Shopify Connector](https://learn.microsoft.com/en-us/dynamics365/business-central/shopify/get-started), the preinstalled connector and token refresh
 - [Microsoft Learn: Synchronize and fulfill sales orders](https://learn.microsoft.com/en-us/dynamics365/business-central/shopify/synchronize-orders), sales orders, invoices, returns and shipment sync
 - [SAP Knowledge Base 3450503: Timeout creating sales orders using API_SALES_ORDER_SRV](https://userapps.support.sap.com/sap/support/knowledge/en/3450503), the 1,000-line timeout and the asynchronous alternative
-- [SAP Learning: SAP Business One Service Layer](https://learning.sap.com/courses/leveraging-the-sap-business-one-service-layer/exploring-the-service-layer-api-architecture-and-capabilities), the Service Layer's OData and JSON interface
+- [SAP Help: Service Layer API Reference](https://help.sap.com/doc/056f69366b5345a386bb8149f1700c19/10.0/en-US/Service%20Layer%20API%20Reference.html), the Service Layer's OData interface and its JSON payloads
 - [SAP Learning: Order replication from SAP Commerce Cloud to S/4HANA](https://learning.sap.com/courses/commerce-and-s-4hana-end-to-end-integration/monitoring-and-verifying-the-order-replication_d1d633b3-657d-4a06-9c2a-e2f2cc0771c3), outbound order replication
 - [Acumatica (MYOB Acumatica documentation): License restrictions for API users](https://help.myob.com.au/advanced/Docs/Published/IntegrationDevelopmentGuide/IS__con_License_Restrictions_API_Users.html), per-license API limits and queueing
 - [Acumatica (MYOB Acumatica documentation): Shopify stores](https://help.myob.com.au/advanced/Docs/Published/UserGuide/BC_20_10_10.html), entities, sync directions and the primary system
