@@ -1,14 +1,14 @@
 +++
 title = "Pay Transparency, Pay Equity & EEO-1"
 nav_title = "Pay Transparency"
-description = "Salary range posting laws as a rules table, salary history bans, state pay data reports, EEO-1's proposed rescission, the EU Directive and pay equity."
+description = "Salary range posting laws as a rules table, salary history bans, state pay data reports, EEO-1's rescission, the EU Directive and pay equity."
 category = "Workforce Industry"
 order = 2639
 part = "Hiring and HR Records"
 tags = ["pay-transparency", "pay-equity", "eeo-1", "compliance", "eu", "compensation"]
 +++
 
-Pay used to be private until the offer. A growing list of states and cities now require an employer to publish the pay range for a job in the posting, to give it to applicants and employees who ask, to stop asking candidates what they earned before, and, for larger employers, to report pay by sex, race and job category to the state every year. The EU's Pay Transparency Directive goes further: a range before the interview, a right for every worker to learn the average pay of colleagues doing the same work by sex, a published gender pay gap, and a joint assessment with worker representatives when a gap of 5% or more can't be explained. Federally, the direction is the opposite: the EEO-1 report that collected the same kind of data for decades is the subject of a proposed rescission.
+Pay used to be private until the offer. A growing list of states and cities now require an employer to publish the pay range for a job in the posting, to give it to applicants and employees who ask, to stop asking candidates what they earned before, and, for larger employers, to report pay by sex, race and job category to the state every year. The EU's Pay Transparency Directive goes further: a range before the interview, a right for every worker to learn the average pay of colleagues doing the same work by sex, a published gender pay gap, and a joint assessment with worker representatives when a gap of 5% or more can't be explained. Federally, the direction is the opposite: the EEO-1 report that collected the same kind of data for decades is rescinded by a final rule effective February 9, 2027.
 
 For software, every one of these laws is a rule keyed by where the job is, where the applicant is, how many employees the employer has and in which state, and the date. A posting for a remote job advertised nationwide can be subject to a dozen laws at once. The same job architecture that answers "what range goes in this posting" answers "what are the comparison groups for a pay equity analysis" and "which job category does this person go in on a pay data report," which is why the chapter treats them together. Job codes and positions come from [The HRIS as Record of Truth](/books/workforce/hris-record-of-truth#positions-and-org-structures); postings and offers from [Recruiting, ATS & AI in Hiring](/books/workforce/recruiting-and-hiring#requisitions-postings-and-applications).
 
@@ -22,8 +22,9 @@ What pay equity and compensation vendors publish, and what ATS and HRIS vendors 
 | **Pave** | Compensation platform | "Pave connects to HRIS, ATS, and equity systems to create a unified, real-time data foundation for compensation decisions" |
 | **Payscale** | Compensation data and software | "Analyze pay equity with auditable methodology" |
 | **Syndio** | Pay equity software | "the pay equity leader trusted by 350+ global enterprises," with "EU Pay Transparency Directive readiness built in: continuous pay gap reporting across jurisdictions" |
+| **Trusaic** | Pay equity and reporting software | "RAPTR supports pay transparency reporting across 50+ jurisdictions worldwide, tracking deadlines, generating reports in the required local format and language," fed by its PayParity pay equity analysis |
 
-<!-- source-gap: wf-pay-vendors | missing | public product documentation for Trusaic, Carta Total Compensation, Mercer and HCM suites' pay transparency features | closes with: public product or help pages describing range management and pay gap reporting; trusaic.com 403 on Dec 10, 2026 | checked: 2026-12-10 -->
+<!-- source-gap: wf-pay-vendors | missing | public product documentation for Carta Total Compensation, Mercer and HCM suites' pay transparency features (Trusaic's is sourced to its product page) | closes with: public product or help pages describing range management and pay gap reporting; carta.com/total-compensation/ and /total-comp/ were 404 in a browser on Dec 14, 2026 | checked: 2026-12-14 -->
 
 The industry's split is between systems that hold the ranges (compensation planning and the job architecture in the HRIS), systems that publish them (the ATS and job boards), and systems that analyze outcomes (pay equity tools that read the HRIS's job, pay and demographic data). The data model below follows the same split.
 
@@ -53,7 +54,7 @@ The rules as of November 2026. Rows marked *secondary* rest on Brightmine's char
 | **Virginia** | Va. Code 40.1-28.7:12 (2026 Acts, cc. 996 and 1063) | No size threshold in the section | "the wage, salary, or wage or salary range" in "each public and internal posting for each job, promotion, transfer, or other employment opportunity" | Salary history ban, cause of action and civil penalty | In the published code; effective date not stated there |
 | **New York City** | *secondary* | Four or more employees | Range in any ad for a job, promotion or transfer | | Yes |
 
-<!-- source-gap: wf-pay-primaries | secondary | Hawaii and New York City pay transparency rules, Connecticut's 2026 posting amendment, Maine's and Virginia's effective dates, and effective dates for California's 432.3 posting rule, Minnesota and New York State | closes with: each statute or agency page (ilga.gov certificate error, capitol.hawaii.gov and codelibrary.amlegal.com 403 on Nov 22, 2026; Illinois closed from the IDOL FAQ on Dec 10, 2026) | checked: 2026-12-10 -->
+<!-- source-gap: wf-pay-primaries | secondary | Hawaii and New York City pay transparency rules, Connecticut's 2026 posting amendment, Maine's and Virginia's effective dates, and effective dates for California's 432.3 posting rule, Minnesota and New York State | closes with: each statute or agency page (ilga.gov certificate error, capitol.hawaii.gov and codelibrary.amlegal.com 403 on Nov 22, 2026; Illinois closed from the IDOL FAQ on Dec 10, 2026) | checked: 2026-12-14 -->
 
 Cities add their own (Brightmine lists Jersey City at five or more employees, Cleveland at 15 or more and Columbus from January 1, 2027, among others), and the chart counts 27 jurisdictions in all.
 
@@ -87,7 +88,7 @@ Two states require annual pay data from larger employers, and both are built on 
 
 **California.** Under Government Code 12999, "private employers of 100 or more payroll employees and private client employers of 100 or more labor contractor employees" file pay data reports with the Civil Rights Department "on or before the second Wednesday of May of each year"; reports for reporting year 2025 were due May 13, 2026. Each establishment reports employee counts by "race/ethnicity, sex, job category, pay band, exemption status, and employment type," payroll employees and labor contractor employees go in separate reports ("Do not combine"), and employees "physically located in California... including by working remotely" are included. Failure to file can lead to a court order, costs and penalties.
 
-**Massachusetts.** Employers with "not less than 100 employees in the commonwealth" that are subject to federal EEO reports file a copy of them with the state "Annually, not later than February 1" (G.L. c. 149, s. 105E): the EEO-1 every year, and the EEO-3 and EEO-5 or EEO-4 in alternate years. Because the obligation is defined by the federal reports, a final EEOC rescission would change what Massachusetts receives, and the engine should key the Massachusetts filing to the federal form's status by year rather than assume it.
+**Massachusetts.** Employers with "not less than 100 employees in the commonwealth" that are subject to federal EEO reports file a copy of them with the state "Annually, not later than February 1" (G.L. c. 149, s. 105E): the EEO-1 every year, and the EEO-3 and EEO-5 or EEO-4 in alternate years. Because the obligation is defined by the federal reports, the EEOC's final rescission (effective February 9, 2027) changes what Massachusetts receives, and the engine should key the Massachusetts filing to the federal form's status by year rather than assume it.
 
 **Illinois** runs a certificate rather than an annual report. The [Department of Labor's EPRC page](https://labor.illinois.gov/laws-rules/conmed/eprc.html) applies Section 11 of the Equal Pay Act to "any private employer who has 100 or more employees in the State of Illinois," who must certify "every two years after their first submission" with "a $150 fee": a compliance statement signed by an officer, counsel or authorized agent, and a list of all employees from the past calendar year with gender, race and ethnicity, county, start date and total wages "rounded to the nearest $100." IDOL assigns each business its submission deadline, and noncompliance can bring a "civil penalty or fine of up to $10,000."
 
@@ -95,15 +96,13 @@ The pay band is the technical core of California's report: each employee is coun
 
 ## EEO-1 Component 1
 
-The EEO-1 requires "all private sector employers with 100 or more employees, and federal contractors with 50 or more employees meeting certain criteria, to submit workforce demographic data" by job category, sex and race or ethnicity. As of December 10, 2026:
+The EEO-1 requires "all private sector employers with 100 or more employees, and federal contractors with 50 or more employees meeting certain criteria, to submit workforce demographic data" by job category, sex and race or ethnicity. As of December 14, 2026:
 
-- **The last collection.** "The 2024 EEO-1 Component 1 Data Collection is CLOSED," and the EEOC says updates on a 2025 collection "will be posted to this page as they become available."
+- **The last collection.** "The 2024 EEO-1 Component 1 Data Collection is CLOSED," and the EEOC says updates on a 2025 collection "will be posted to this page as they become available." The page says nothing yet about the final rule.
 - **The proposal.** "Removal of Reporting Requirements" (91 FR 46332, published July 23, 2026) would rescind the EEO-1 through EEO-6 reports and the related recordkeeping and record preservation requirements in 29 CFR part 1602, which the EEOC calls "inconsistent with equal employment opportunity law and potentially unconstitutional." Comments closed August 24, 2026, after a public hearing noticed July 30.
-- **The status.** No final rule appears in the Federal Register's EEOC listing as of December 10, 2026 (the latest EEOC items are meeting notices, a federal sector EEO rule and an ADEA waiver collection extension), and the proposal itself says the Commission will include other part 1602 revisions in "the final rule issued at the conclusion of this rulemaking." The reporting requirement remains in the regulations until a final rule removes it.
+- **The final rule.** "Removal of Reporting Requirements" (91 FR 81958, published December 11, 2026, RIN 3046-AB37) rescinds the EEO-1 through EEO-6 reports and the recordkeeping that exists only to support them, and "is effective February 9, 2027." It keeps the general record-preservation provisions (current sections 1602.14, 1602.21, 1602.28, 1602.31, 1602.40 and 1602.49, with conforming amendments and references to the Pregnant Workers Fairness Act), so employers still preserve personnel records after the reports end. The reporting requirement stays in the regulations until that date.
 
-<!-- source-gap: wf-pay-eeo1-final | status | whether the EEOC finalizes the rescission of EEO-1 reporting and part 1602 recordkeeping | closes with: a final rule in the Federal Register or a 2025 collection notice on eeoc.gov (eeoc.gov still said "The 2024 EEO-1 Component 1 Data Collection is CLOSED" with no 2025 collection on Dec 10, 2026) | checked: 2026-12-10 -->
-
-A system should keep the EEO-1's data model even if the federal report goes: California's and Massachusetts' reports use its job categories and demographic categories, pay equity analyses use the same groupings, and an employer's own records of the snapshot it filed for 2024 stay within their retention period. What changes is that the federal filing becomes a `filings` row the calendar stops generating once the rule's effective date passes.
+A system should keep the EEO-1's data model after the federal report goes: California's and Massachusetts' reports use its job categories and demographic categories, pay equity analyses use the same groupings, and an employer's own records of the snapshot it filed for 2024 stay within their retention period. What changes is that the federal filing becomes a `filings` row the calendar stops generating once the rule's effective date passes.
 
 ## The EU Pay Transparency Directive
 
@@ -122,7 +121,7 @@ Directive (EU) 2023/970 binds employers through national law, and Member States 
 
 Transposition is uneven. The EUR-Lex national transposition page (updated weekly, with Member States solely responsible for its content) lists notified measures from 17 Member States (Austria, Belgium, Bulgaria, Czechia, Estonia, Finland, Greece, Italy, Latvia, Lithuania, Malta, Poland, Romania, Slovakia, Slovenia, Spain and Sweden) and none from ten (Croatia, Cyprus, Denmark, France, Germany, Hungary, Ireland, Luxembourg, the Netherlands and Portugal), as of November 2026. A notification shows that a state sent a measure, not that it transposed the whole directive. The Commission's monthly infringement packages of July 15, September 25 and November 19, 2026, which sent letters of formal notice for late transposition of other directives, list no case on Directive 2023/970, so I can't state the Commission's position on the delays.
 
-<!-- source-gap: wf-pay-eu-status | secondary | which Member States have fully transposed Directive 2023/970 and the European Commission's position on delays | closes with: the Commission's transposition scoreboard or infringement notices (the EUR-Lex transposition page returned no content to a fetch on Dec 10, 2026, and no infringement package through November 2026 names the directive) | checked: 2026-12-10 -->
+<!-- source-gap: wf-pay-eu-status | secondary | which Member States have fully transposed Directive 2023/970 and the European Commission's position on delays | closes with: the Commission's transposition scoreboard or infringement notices (the EUR-Lex transposition page returned no content to a fetch on Dec 10, 2026, and no infringement package through November 2026 names the directive) | checked: 2026-12-14 -->
 
 ## Pay Equity Analysis as a System
 
@@ -309,7 +308,8 @@ Pay transparency is enforced by complaint, and pay data by filing. Keep:
 - [New York State DOL: Pay transparency](https://dol.ny.gov/pay-transparency), employers with four or more employees and ranges for jobs, promotions and transfers
 - [EEOC: EEO data collections](https://www.eeoc.gov/data/eeo-data-collections), EEO-1 filers and the closed 2024 collection
 - [Federal Register: Removal of Reporting Requirements (2026-14937)](https://www.federalregister.gov/api/v1/documents/2026-14937.json), 91 FR 46332, the proposed rescission of EEO-1 to EEO-6 and part 1602 recordkeeping
-- [Federal Register: EEOC documents](https://www.federalregister.gov/api/v1/documents.json?conditions[agencies][]=equal-employment-opportunity-commission&order=newest&per_page=10), the July 30, 2026 hearing notice and no final rule as of November 22, 2026
+- [Federal Register: EEOC documents](https://www.federalregister.gov/api/v1/documents.json?conditions[agencies][]=equal-employment-opportunity-commission&order=newest&per_page=10), the July 30, 2026 hearing notice
+- [Federal Register: Removal of Reporting Requirements, final rule (2026-25183)](https://www.federalregister.gov/documents/2026/12/11/2026-25183/removal-of-reporting-requirements), 91 FR 81958, the rescission of EEO-1 to EEO-6 effective February 9, 2027 and the retained record-preservation sections
 - [EUR-Lex: National transposition measures for Directive 2023/970](https://eur-lex.europa.eu/legal-content/EN/NIM/?uri=CELEX:32023L0970), notified measures by Member State
 - [European Commission: July 2026 infringements package (INF/26/1380)](https://ec.europa.eu/commission/presscorner/api/files/document/print/en/inf_26_1380/INF_26_1380_EN.pdf), July 15, 2026 non-transposition letters, none on Directive 2023/970
 - [European Commission: September 2026 infringements package (INF/26/1834)](https://ec.europa.eu/commission/presscorner/api/files/document/print/en/inf_26_1834/INF_26_1834_EN.pdf), September 25, 2026 non-transposition letters, none on Directive 2023/970
@@ -321,6 +321,7 @@ Pay transparency is enforced by complaint, and pay data by filing. Keep:
 - [Pave](https://www.pave.com/), compensation data connected to HRIS, ATS and equity systems
 - [Payscale](https://www.payscale.com/), pay equity analysis with auditable methodology
 - [Syndio](https://synd.io/), pay equity software and EU directive pay gap reporting
+- [Trusaic: Global Pay Transparency & Reporting](https://trusaic.com/global-pay-transparency-reporting-solution/), RAPTR reporting across 50+ jurisdictions built on PayParity pay equity analysis
 
 **In practice**
 

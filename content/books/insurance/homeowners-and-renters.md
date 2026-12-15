@@ -39,10 +39,10 @@ Most homeowners policies follow forms published by ISO (Verisk) or a few other a
 | HO 6 (unit owners) | Condominium unit owners | Named perils on contents, the unit's interior and improvements; loss assessment |
 | HO 8 (modified) | Older homes where replacement cost far exceeds market value | Named perils, repair with functionally equivalent materials |
 
-The coverages, lettered A to F in the ISO forms:<!-- source-gap: iso-ho-forms-text | missing | ISO HO 00 03 and related form text for coverage letters, default percentages of Coverage A for B, C and D, and the named-peril lists | closes with: a state DOI or court copy of the ISO HO 00 03 form, or a filed carrier homeowners form on SERFF Filing Access | checked: 2026-12-10 -->
+The coverages, lettered A to F in the ISO forms (the 1991 edition of HO 00 03, which Nevada's Division of Insurance posts, uses these letters and insures personal property against 16 named perils, from fire or lightning to volcanic eruption):<!-- source-gap: iso-ho-forms-text | missing | the current ISO HO 00 03 edition's text, default percentages of Coverage A for C and D (the 04 91 edition states none), and the HO 2, HO 4, HO 5, HO 6 and HO 8 named-peril lists | closes with: a state DOI or court copy of the current ISO HO 00 03 and related forms, or a filed carrier homeowners form on SERFF Filing Access (Maine's Bureau of Insurance posted the 10 00 and 05 11 editions, but both PDFs returned 403 to a fetcher, and the 05 11 PDF was "Page not found" in a browser on 2026-12-14) | checked: 2026-12-14 -->
 
 - **Coverage A, Dwelling.** The house, rebuilt at replacement cost under most forms, to the limit.
-- **Coverage B, Other structures.** Detached garages, fences, sheds; commonly a percentage of A.
+- **Coverage B, Other structures.** Detached garages, fences, sheds; commonly a percentage of A (the 04 91 edition of HO 00 03 caps it at "10% of the limit of liability that applies to Coverage A").
 - **Coverage C, Personal property.** Belongings, with special limits on categories such as jewelry and cash; Texas's consumer guide notes it usually pays "a percentage of your dwelling coverage limit."
 - **Coverage D, Loss of use.** Additional living expense while the home is uninhabitable, and fair rental value; the Texas guide notes ALE "might be limited to 10 to 20%" of the dwelling limit.
 - **Coverage E, Personal liability.** Bodily injury and property damage to others for which the insured is legally liable, with defense.
@@ -124,7 +124,7 @@ Florida and California are where the homeowners market broke most visibly ([Stre
 - Homeowners in the riskiest 20% of ZIP codes paid an average premium of $2,321, 82% more than those in the least risky 20%.
 - Average claims were about $24,000 in high-risk areas against about $19,000 in low-risk areas.
 
-FIO's September 2026 annual report adds the 2025 turn: homeowners lines "benefited from nearly 12 percent growth in net premiums earned and an approximately 10 percent decline in net losses incurred," and personal lines posted a second consecutive year of underwriting profit despite significant catastrophe losses. Prices rose to meet costs, so availability eased in places while affordability did not.<!-- source-gap: homeowners-availability-states | missing | state-level homeowners availability data outside Florida and California (e.g. Louisiana, Texas, Colorado, Iowa nonrenewal and residual plan growth) | closes with: a state DOI or residual plan report with 2025-2026 figures, or the NAIC homeowners market data call | checked: 2026-12-10 -->
+FIO's September 2026 annual report adds the 2025 turn: homeowners lines "benefited from nearly 12 percent growth in net premiums earned and an approximately 10 percent decline in net losses incurred," and personal lines posted a second consecutive year of underwriting profit despite significant catastrophe losses. Prices rose to meet costs, so availability eased in places while affordability did not.<!-- source-gap: homeowners-availability-states | missing | state-level homeowners availability data outside Florida and California (e.g. Louisiana, Texas, Colorado, Iowa nonrenewal and residual plan growth) | closes with: a state DOI or residual plan report with 2025-2026 figures, or the NAIC homeowners market data call | checked: 2026-12-14 -->
 
 For the system, availability shows up as underwriting and notice volume: tighter eligibility rules by geography and roof ([Underwriting Rules, Referrals & Models](/books/insurance/underwriting)), more nonrenewals with state notice periods and moratoria after disasters ([Catastrophe Events](/books/insurance/catastrophes)), more referrals to residual plans and surplus lines markets, and more mitigation data (roof type, opening protection, defensible space) collected to qualify for coverage or discounts.
 
@@ -222,4 +222,5 @@ Design choices that matter:
 
 **Filings**
 
+- [Nevada Division of Insurance: ISO HO 00 03 04 91, Homeowners 3 special form, as filed by Homesite (PDF)](https://doi.nv.gov/uploadedfiles/doinvgov/_public-documents/Consumers/Home/American_Family/Homesite_HO_00_03_04_91.pdf), Coverages A to F, Coverage B limited to 10% of Coverage A, and the 16 named perils for Coverage C
 - [Lemonade: Form 10-K for 2025](https://www.sec.gov/Archives/edgar/data/1691421/000169142126000016/lmnd-20251231.htm), products, more than 3 million customers, and the concentration of premium in California, New York and Texas

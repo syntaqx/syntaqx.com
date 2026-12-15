@@ -140,7 +140,7 @@ A **match** is money the broker adds to an IRA as a percentage of the customer's
 What a match adds to the system:
 
 - **A conditional asset.** The match is in the account and invested from day one but can be reclaimed if the conditions fail, so each match is a row with its contribution, amount, start date and condition dates, and a transfer out or withdrawal within five years has to find the matches it affects before it completes.
-- **A contribution that isn't one.** The match isn't the customer's contribution and doesn't count toward their limit in the broker's register; how it is reported on the 5498 is a tax question I couldn't source from the materials I opened. <!-- source-gap: ida-ira-match-tax-reporting | missing | how a broker's IRA match is characterized and reported (5498 box, taxability, effect on the customer's contribution limit) | closes with: a broker's published match terms or tax FAQ, or IRS guidance, opened | checked: 2026-12-10 -->
+- **A contribution that isn't one.** The match isn't the customer's contribution: Robinhood's match FAQ says it "counts as interest income in your IRA and doesn't count toward your annual IRA contribution limit," is "considered income earned by the IRA account for tax reporting purposes," gets no 1099 because of "the tax status of IRAs," and "generally would be taxable" in a Roth conversion. Which 5498 box, if any, reflects it is a tax question I couldn't source from the materials I opened. <!-- source-gap: ida-ira-match-tax-reporting | missing | whether and where a broker's IRA match appears on Form 5498 (its characterization as IRA earnings, the contribution limit and the 1099 treatment are sourced to Robinhood's match FAQ) | closes with: IRS guidance or a broker's tax FAQ naming the 5498 treatment of a match, opened | checked: 2026-12-14 -->
 - **A marketing expense with a clawback.** The firm books the match as a cost and any reclaimed match as a recovery, by legal entity.
 
 ## Crypto in IRAs
@@ -295,6 +295,7 @@ The IRS relies on the custodian's forms; examiners and auditors test the custodi
 **Vendor documentation**
 
 - [Robinhood: Gold](https://robinhood.com/us/en/gold/), the 3% match, the $225 figure for 2026 and the one-year and five-year conditions
+- [Robinhood: IRA match FAQ](https://robinhood.com/us/en/support/articles/ira-match-faq/), the match as interest income in the IRA, outside the contribution limit, with no 1099 and taxable in a conversion
 - [Robinhood: Multiple investing accounts FAQ](https://robinhood.com/us/en/support/articles/multiple-investing-accounts-faq/), IRAs that "don't support trading or transferring crypto" and the one individual margin account
 - [Fidelity: Account FAQs](https://www.fidelity.com/trading/faqs-about-account), SPAXX or the FDIC-insured deposit sweep as the retirement account core position
 - [Betterment: Tax-loss harvesting methodology (updated August 4, 2026)](https://www.betterment.com/resources/tax-loss-harvesting-methodology), tertiary tickers so IRA deposits don't wash taxable losses

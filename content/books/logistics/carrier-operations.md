@@ -26,7 +26,7 @@ As of November 2026, from vendor product pages (each vendor's claims are its own
 | **Trimble** | TMW.Suite, TruckMate, Trimble TMS for Carriers | TMW.Suite, "our enterprise level TMS solution" for truckload carriers, brokers, 3PLs and private fleets; TruckMate for LTL, intermodal and "complex trucking companies"; "AI-powered dispatch and order management" in TMS for Carriers | TMS for Carriers tracks "driver and equipment compliance deadlines" | TruckMate runs "from order entry to settlement" |
 | **Trimble** | TMT Fleet Maintenance | Not applicable | Preventive maintenance, repairs and warranty recovery; "real-time engine diagnostics" connected to "shop work orders and parts inventory"; fault code tracking | Not applicable |
 
-McLeod Software, whose LoadMaster product is a long-standing carrier TMS, refused automated fetches of its site, so it appears here without its own description. <!-- source-gap: logistics-carrier-ops-mcleod | missing | McLeod LoadMaster's scope for asset carriers | closes with: McLeod's product pages or a public customer filing describing LoadMaster | checked: 2026-12-10 -->
+McLeod Software's site refused automated fetches, but a 2012 joint development agreement filed with the SEC describes McLeod as "engaged in the business of designing, developing, and marketing trucking dispatch software" and names its product "LoadMaster® dispatch software," with mobile communications screens that take positions and trailer-tracking data from a telematics provider.
 
 Three patterns:
 
@@ -414,6 +414,10 @@ Design notes:
 - [49 CFR 396.17: Periodic inspection](https://www.law.cornell.edu/cfr/text/49/396.17), the 12-month inspection, proof on the vehicle and who may perform it
 - [49 CFR 396.21: Periodic inspection recordkeeping](https://www.law.cornell.edu/cfr/text/49/396.21), report contents and fourteen-month retention
 - [49 CFR 376.12: Written lease requirements](https://www.law.cornell.edu/cfr/text/49/376.12), the 15-day payment, rated freight bill, chargeback documents, damage deductions and escrow on settlement sheets
+
+**Filings**
+
+- [East Coast Diversified: Form 8-K exhibit 10.1, joint development agreement with Tom McLeod Software (July 2012)](https://www.sec.gov/Archives/edgar/data/1256540/000101968712002529/ecdc_8k-ex1001.htm), McLeod as a designer and marketer of trucking dispatch software, LoadMaster dispatch software and its mobile communications positions and trailer screens
 
 **Vendors**
 

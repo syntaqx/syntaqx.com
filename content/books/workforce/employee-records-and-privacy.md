@@ -58,9 +58,9 @@ The federal floor, with the event each clock starts from:
 | **FMLA records** | 29 CFR 825.500 | "for no less than three years" | |
 | **OSHA 300 Log, annual summary, 301 forms** | 29 CFR 1904.33 | "five (5) years following the end of the calendar year that these records cover" | Year end |
 
-States add their own: California's personnel records three years after termination and job title and wage rate history for employment plus three years ([Salary Range Posting Laws](/books/workforce/pay-transparency-and-equity#salary-range-posting-laws)), California's four years for employment records including automated-decision data ([Candidate Data Retention](/books/workforce/recruiting-and-hiring#candidate-data-retention)), Massachusetts' three years after termination, New York's payroll records, which Labor Law 195(4) says to "establish, maintain and preserve for not less than six years," and many more. The EEOC's July 2026 proposal would remove part 1602's recordkeeping and preservation rules along with the EEO-1; until a final rule takes effect, 1602.14 applies.
+States add their own: California's personnel records three years after termination and job title and wage rate history for employment plus three years ([Salary Range Posting Laws](/books/workforce/pay-transparency-and-equity#salary-range-posting-laws)), California's four years for employment records including automated-decision data ([Candidate Data Retention](/books/workforce/recruiting-and-hiring#candidate-data-retention)), Massachusetts' three years after termination, New York's payroll records, which Labor Law 195(4) says to "establish, maintain and preserve for not less than six years," and many more. The EEOC's final rule rescinding the EEO-1 (91 FR 81958, effective February 9, 2027) removes only the recordkeeping that exists to support the EEO reports and keeps the general record-preservation provisions, so 1602.14 still applies.
 
-<!-- source-gap: wf-rec-state-retention | missing | a primary-source table of state payroll and personnel record retention periods beyond California, Massachusetts, New York and Oregon | closes with: each state labor agency's recordkeeping rule | checked: 2026-12-10 -->
+<!-- source-gap: wf-rec-state-retention | missing | a primary-source table of state payroll and personnel record retention periods beyond California, Massachusetts, New York and Oregon | closes with: each state labor agency's recordkeeping rule | checked: 2026-12-14 -->
 
 ### Worked Numbers: One Employee's Purge Dates
 
@@ -279,7 +279,7 @@ Records programs are reviewed by DOL, the IRS, ICE, the EEOC, state agencies, pl
 - [USCIS: M-274, Retaining Form I-9](https://www.uscis.gov/i-9-central/form-i-9-resources/handbook-for-employers-m-274/100-retaining-form-i-9), the I-9 retention rule
 - [California Labor Commissioner: Paydays, pay periods, and the final payment of wages](https://www.dir.ca.gov/dlse/faq_paydays.htm), the last four SSN digits on itemized wage statements
 - [California Privacy Protection Agency: FAQ](https://cppa.ca.gov/faq.html), employees and applicants as consumers, the expired employment exemption, the revenue threshold and response deadlines
-- [Federal Register: Removal of Reporting Requirements (2026-14937)](https://www.federalregister.gov/api/v1/documents/2026-14937.json), the proposed removal of part 1602 recordkeeping
+- [Federal Register: Removal of Reporting Requirements, final rule (2026-25183)](https://www.federalregister.gov/documents/2026/12/11/2026-25183/removal-of-reporting-requirements), 91 FR 81958, effective February 9, 2027, keeping the general record-preservation provisions of part 1602
 
 **Vendor documentation**
 
