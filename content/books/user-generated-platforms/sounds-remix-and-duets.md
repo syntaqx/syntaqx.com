@@ -128,13 +128,11 @@ A remix graph is a set of edges from a child post to its parent, each with a sha
 
 The parent can be deleted by its author, removed by the platform, made private, have reuse turned off, or be trimmed or blurred. The platforms disagree on what that does to children:
 
-<!-- source-gap: tiktok-duet-parent-deleted | missing | what happens to a TikTok Duet when the original is deleted | closes with: a TikTok support page documenting it | checked: 2026-12-14 | human: TikTok, a site agents never open -->
-
 | Event | TikTok | Instagram | YouTube Shorts |
 | --- | --- | --- | --- |
-| Parent deleted | Existing Stitches remain | Remixes deleted, including those shared to Facebook; restored if the post is restored within 30 days | Video remixes deleted; audio remixes muted, unlisted, deleted after 30 days |
+| Parent deleted | Existing Duets and Stitches remain; the original's author can delete associated Duets | Remixes deleted, including those shared to Facebook; restored if the post is restored within 30 days | Video remixes deleted; audio remixes muted, unlisted, deleted after 30 days |
 | Parent made private | Private accounts can't be reused | Remixes deleted if the account stays private for more than 24 hours | Private videos can't be remixed |
-| Reuse turned off | Existing Stitches remain | Existing remixes remain | Limiting remixing triggers the same actions as deletion |
+| Reuse turned off | Existing Duets and Stitches remain | Existing remixes remain | Limiting remixing triggers the same actions as deletion |
 | Author removes derivatives | "Remove all posts" removes the original and every associated Duet and Stitch; more than 10 posts may need account verification | Deleting the original deletes them | Deleting the original deletes them |
 
 There's no single right answer, because two interests collide: the parent's author controls their own content and likeness, and the child's author made something of their own that the platform let them publish. My rule:
@@ -553,7 +551,7 @@ Notes on the sketch:
 
 **Platforms: TikTok**
 
-- [TikTok Support: Duets](https://www.tiktok.com/support/faq_detail?id=7636670084584512021), side-by-side split screen, Everyone or Friends, Duet only on the recorder's profile, the recorder's settings govern the Duet, deleting associated Duets
+- [TikTok Support: Duets](https://www.tiktok.com/support/faq_detail?id=7636670084584512021), side-by-side split screen, Everyone or Friends, Duet only on the recorder's profile, the recorder's settings govern the Duet, deleting associated Duets, existing Duets remain after settings change or deletion of the original
 - [TikTok Support: Stitch](https://www.tiktok.com/support/faq_detail?id=7612493022214822420), Everyone, Friends or Only you, existing Stitches remain after settings change or deletion, the Stitch on the recorder's profile
 - [TikTok Support: Stitch privacy settings](https://www.tiktok.com/support/faq_detail?id=7636676986101864980), the Allow reuse of content switch covering Duet, stickers and Stories, Remove all posts removing the original and associated Duets and Stitches, verification above 10 posts
 - [TikTok Support: Teen privacy and safety settings](https://www.tiktok.com/support/faq_detail?id=7611839632052853259), private by default, Duet, Stitch, downloads and stickers by age band, Duet and Stitch of videos by people over 16

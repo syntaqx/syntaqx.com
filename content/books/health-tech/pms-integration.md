@@ -33,11 +33,9 @@ And the vendors that connect to them:
 | **NexHealth** | A Synchronizer agent on the office server reading the PMS database; for cloud systems, a dedicated user and a Chrome extension kept signed in at the office | Asynchronous: the API accepts a write, the agent applies it later, a webhook reports the outcome | Hardware and OS table, database roles per PMS, ports and folders, sync-status thresholds, write lifecycle |
 | **Sikka** | Sikka Platform Cloud agent "installed on the server where the practice management data resides" | Through its API, per PMS | Agent requirements (Windows 10, 11 or Server 2022 and later, .NET Framework 4.7.2) |
 | **Dental Intelligence** (including Modento) | An Analytics Sync Client on the database machine and an Engagement "Bridge" | Forms write-back through a service for Dentrix Enterprise | A PMS support matrix with minimum versions and exclusions |
-| **Weave** | A Data Sync App on the practice server, installed remotely by Weave | Through partner integrations where they exist | 90+ PMS integrations in its 10-K; install details in its help center |
+| **Weave** | An on-premises Weave Sync App on the practice's database server, self-installed by an admin or installed by Weave in a remote session; syncs every 15 to 20 minutes (Dentrix guide) | Through partner integrations where they exist; for Dentrix, demographics, form PDFs, confirmation status and medical history | 90+ PMS integrations in its 10-K; per-PMS integration guides in its help center |
 | **PetDesk** | Reads client, patient and appointment data from the PIMS "without manual data exports" | Bookings write back ("all scheduling is automatically updated in Cornerstone") | A compatible-PIMS list |
 | **Vetstoria** | "A direct, approved link to your PMS" per system, 29 listed | Confirms and writes bookings in real time | An integration table (Cornerstone, AVImark, ezyVet, Neo, Provet Cloud, Vetspire and others) |
-
-<!-- source-gap: weave-data-sync-app | secondary | Weave's Data Sync App installed on the practice server by its install team and configured against the PMS database (from search snippets of weavehelp.com, which renders empty to fetch) | closes with: a fetchable Weave help center article on the Data Sync App's requirements and scope (weavehelp.com returned 401 to fetching on recheck) | checked: 2026-12-14 | human: Weave, a site agents never open -->
 
 The pattern across both tables: the cloud systems publish APIs and the on-premises systems mostly don't, so the engagement industry built its own access layer, a fleet of agents on practice servers, and the PMS vendors have spent the last few years pulling that access back into programs they control.
 
@@ -283,6 +281,7 @@ Support engineers will need to look at a practice's synced data to diagnose a co
 **Filings and regulators**
 
 - [Weave Communications: Form 10-K for 2025](https://www.sec.gov/Archives/edgar/data/1609151/000160915126000016/weav-20251231.htm), more than 90 PMS integrations, partnership agreements with payments to partners, the risk of integration partners changing terms, 39,625 locations
+- [Weave Help: Dentrix integration guide](https://www.weavehelp.com/weavehelp/article/dentrix-integration-guide), the locally hosted Weave Sync App, self-install and assisted install routes, the 15 to 20 minute sync and the writeback matrix
 - [Phreesia: Form 10-K for fiscal 2026](https://www.sec.gov/Archives/edgar/data/1412408/000141240826000079/phr-20260131.htm), the EHR and PM systems it integrates with as competitors that could make doing business with them more costly
 - [FTC: Benco, Schein, Patterson matter (Docket 9379)](https://www.ftc.gov/legal-library/browse/cases-proceedings/151-0190-bencoscheinpatterson-matter), the February 12, 2018 complaint, the October 16, 2019 initial decision and the November 8, 2019 decision not to appeal
 - [FTC: Henry Schein Practice Solutions matter](https://www.ftc.gov/legal-library/browse/cases-proceedings/142-3161-henry-schein-practice-solutions-inc-matter), charges of misleading customers about encryption of patient data, proposed January 5 and final May 23, 2016
