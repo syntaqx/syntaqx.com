@@ -16,7 +16,11 @@ When a claim in content can't be sourced (no public source, only a secondary
 one, or a status still pending), say so in the text where a reader would
 otherwise assume an omission, and leave a marker at the sentence:
 `<!-- source-gap: id | missing|secondary|status | claim | closes with: what would source it | checked: YYYY-MM-DD -->`.
-`npm run gaps` lists them (`--stale 30`, `--json`). When a source turns up,
+`npm run gaps` lists them (`--stale 30`, `--json`). A marker ending in
+`| human: reason` is reserved for the owner (a login, a bot check, a site
+agents never open): agents and automation don't recheck, bump or edit it,
+and work from `npm run gaps -- --no-human`. Only the owner deletes the
+field, which hands the gap back. When a source turns up,
 cite it and delete the marker; when rechecked without luck, bump `checked`.
 
 UI changes meet [ACCESSIBILITY.md](ACCESSIBILITY.md): WCAG 2.2 AA, native

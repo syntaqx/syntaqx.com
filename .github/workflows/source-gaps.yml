@@ -4,6 +4,8 @@ name: Source gaps
 # recheck is 90 days old. Stale gaps open (or update) one issue, and a run
 # with none closes it. Nothing here edits content or bumps `checked:` dates:
 # a gap is rechecked by someone who actually opens the sources. See AGENTS.md.
+# Gaps marked `human:` are reserved for a person and left out of the list;
+# the issue only counts them.
 
 on:
   schedule:
@@ -36,8 +38,9 @@ jobs:
       - name: List gaps
         id: list
         run: |
-          node scripts/source-gaps.mjs --json --stale "$STALE_DAYS" > gaps.json
+          node scripts/source-gaps.mjs --json --stale "$STALE_DAYS" --no-human > gaps.json
           count=$(jq length gaps.json)
+          human=$(node scripts/source-gaps.mjs --json --human | jq length)
           echo "count=$count" >> "$GITHUB_OUTPUT"
           blob="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/blob/$GITHUB_SHA"
           {
@@ -51,7 +54,11 @@ jobs:
             ' gaps.json
             if [ "$count" -gt "$LISTED" ]; then
               echo
-              echo "And $((count - LISTED)) more: \`npm run gaps -- --stale $STALE_DAYS\`."
+              echo "And $((count - LISTED)) more: \`npm run gaps -- --stale $STALE_DAYS --no-human\`."
+            fi
+            if [ "$human" -gt 0 ]; then
+              echo
+              echo "Not listed: $human gaps reserved for a person (\`npm run gaps -- --human\`)."
             fi
             echo
             echo "From [this run]($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID)."
