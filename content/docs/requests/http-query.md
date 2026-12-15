@@ -29,7 +29,7 @@ Field names, operator suffixes and `sort` are exactly the filtering parameters, 
 ```http
 HTTP/1.1 200 OK
 Content-Type: application/json
-Link: <https://api.example.com/payments/queries/0194a7f3-2b11-7e80-9c3d-4e8f1a2b5c70?cursor=eyJpZCI6IjEyMyJ9>; rel="next"
+Link: <https://api.example.com/payments?query_id=8c2e51d0-4b7a-8f13-9d2e-6a1b3c4d5e6f&cursor=eyJpZCI6IjEyMyJ9>; rel="next"
 
 [
   { "id": "01932c6c-7616-7590-a8db-cb4b0e4d1c8a", "status": "captured", "amount": 25000, "currency": "USD" }
@@ -106,13 +106,14 @@ A `QUERY` body can't be bookmarked, linked to, or cached by most of today's infr
 
 ```http
 HTTP/1.1 200 OK
-Location: /payments/queries/0194a7f3-2b11-7e80-9c3d-4e8f1a2b5c70
+Location: /payments?query_id=8c2e51d0-4b7a-8f13-9d2e-6a1b3c4d5e6f
 ETag: "a3f9c1"
 ```
 
-- `Location` points to the stored query. A `GET` to it runs the query again, with current results, without resending the body.
+- `Location` points to the stored query: the collection's own `GET` with its ID in `query_id`. That `GET` runs the query again, with current results, without resending the body, and refuses any other filter or sort beside it (`422`): the stored query carries its own.
+- It's a parameter of the collection, not a path beneath it (`/payments/queries/{id}`), because a path there collides with every item's sub-resources: `/payments/{id}/refunds` and `/payments/queries/{id}` both match `/payments/queries/refunds`, and routers refuse or misroute the pair.
 - That `GET` works with everything `GET` already works with: [conditional requests](/docs/requests/caching) (`If-None-Match` and `304`), CDNs, browser caches, pagination links.
-- The stored query ID is derived from a hash of the normalized query, so the same query always gets the same URL ([UUID v5](/docs/fundamentals/identifier-conventions) is a natural fit).
+- The stored query ID is derived from a hash of the normalized query, so the same query always gets the same URL. The body is untrusted input, so it's a [name-based UUID v8](/docs/fundamentals/identifier-conventions) over SHA-256 rather than v5's SHA-1.
 - Stored queries expire after 24 hours without use. A `GET` after that returns `404`, and the client re-sends the original `QUERY`.
 - The URL never contains the query's contents, so nothing sensitive ends up in logs, as the RFC requires.
 
