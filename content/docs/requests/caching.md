@@ -8,11 +8,11 @@ tags = ["api", "caching", "http", "concurrency"]
 aliases = ["caching"]
 +++
 
-Caching and concurrency control are two sides of one question: "is the copy I have still the current one?" HTTP answers it with validators (`ETag`, `Last-Modified`) and conditional requests, defined in [RFC 9110](https://www.rfc-editor.org/rfc/rfc9110) and [RFC 9111](https://www.rfc-editor.org/rfc/rfc9111). Use that model instead of inventing one, and every browser, CDN, proxy and HTTP library already knows how to take part.
+Caching and concurrency control ask the same question: is my copy still current? HTTP answers it with validators (`ETag`, `Last-Modified`) and conditional requests, defined in [RFC 9110](https://www.rfc-editor.org/rfc/rfc9110) and [RFC 9111](https://www.rfc-editor.org/rfc/rfc9111). Use that model and every browser, CDN, proxy and HTTP library already takes part.
 
 ## Cache-Control
 
-Every response says how it may be cached. With no `Cache-Control`, caches fall back to heuristics, and a shared cache that guesses "cacheable" on an account-specific response serves one customer's data to another.
+Every response says how it may be cached. Without `Cache-Control`, caches use heuristics, and a shared cache that guesses "cacheable" on an account-specific response serves one customer's data to another.
 
 | Response | `Cache-Control` |
 | -------- | --------------- |
@@ -21,10 +21,10 @@ Every response says how it may be cached. With no `Cache-Control`, caches fall b
 | Immutable data (a versioned asset, a settled ledger entry) | `public, max-age=31536000, immutable` |
 | Anything with secrets or card data | `no-store` |
 
-- **`private`** keeps account-specific responses out of shared caches (CDNs, corporate proxies). Only the client's own cache may store them.
-- **`no-cache` doesn't mean "don't cache".** It means "revalidate before reuse": the client keeps its copy and asks whether it's still current, a round trip but almost no bandwidth with the ETags below. It's the right default for data that changes unpredictably.
-- **`no-store` is the one that forbids storing,** for responses that must never sit on a disk: secrets, card data, one-time tokens.
-- **`immutable`** tells the client not to revalidate at all, for content that by definition can't change.
+- **`private`** keeps account-specific responses out of shared caches (CDNs, corporate proxies); only the client's own cache may store them.
+- **`no-cache` doesn't mean "don't cache".** It means "revalidate before reuse": a round trip, but almost no bandwidth with the ETags below. It's the right default for data that changes unpredictably.
+- **`no-store` forbids storing,** for responses that must never sit on a disk: secrets, card data, one-time tokens.
+- **`immutable`** tells the client never to revalidate, for content that can't change.
 
 ## Validators: ETag and Last-Modified
 
@@ -37,10 +37,10 @@ Last-Modified: Thu, 22 Oct 2026 14:23:45 GMT
 Cache-Control: private, no-cache
 ```
 
-- **Strong ETags** (`"a3f1c9"`) when the bytes are identical. A hash of the response body, or the row's version number, both work.
-- **Weak ETags** (`W/"a3f1c9"`) when two representations are equivalent but not byte-identical (different compression, key order). Weak ETags are fine for revalidating a read, but `If-Match` compares strongly, so a resource that supports conditional writes needs a strong one. [HTTP Compression](/docs/requests/http-compression#vary-and-the-cache-key) covers how compression and validators interact.
+- **Strong ETags** (`"a3f1c9"`) when the bytes are identical: a hash of the body or the row's version number.
+- **Weak ETags** (`W/"a3f1c9"`) when representations are equivalent but not byte-identical (different compression, key order). They're fine for revalidating reads, but `If-Match` compares strongly, so a resource with conditional writes needs a strong one. [HTTP Compression](/docs/requests/http-compression#vary-and-the-cache-key) covers how compression and validators interact.
 
-Prefer `ETag` to `Last-Modified` as the validator. `Last-Modified` has one-second resolution, so two writes in the same second look identical, and clocks across servers disagree. A version number or a hash has neither problem.
+Prefer `ETag` to `Last-Modified`. `Last-Modified` has one-second resolution, so two writes in one second look identical, and server clocks disagree. A version number or hash has neither problem.
 
 Apply it to every deterministic `GET`: an `ETag` hashed from the body where the response can change, `immutable` where a given input always produces the same response, and `no-store` on generated values like a fresh UUID.
 
@@ -58,15 +58,15 @@ HTTP/1.1 304 Not Modified
 ETag: "a3f1c9"
 ```
 
-Make revalidation the path of least resistance for clients that poll. A `304` costs the server a lookup and a comparison, not a serialized body, so it shouldn't cost the client [rate-limit](/docs/requests/rate-limiting) quota either; otherwise the polite client pays the same as the one that downloads everything every time. [GitHub](https://docs.github.com/en/rest/using-the-rest-api/best-practices-for-using-the-rest-api) works this way: an authorized conditional request that returns `304` doesn't count against its primary rate limit.
+Make revalidation the cheap path for polling clients. A `304` costs the server a lookup and a comparison, not a serialized body, so it shouldn't cost [rate-limit](/docs/requests/rate-limiting) quota either; otherwise the polite client pays the same as one that downloads everything. [GitHub](https://docs.github.com/en/rest/using-the-rest-api/best-practices-for-using-the-rest-api) works this way: an authorized conditional request that returns `304` doesn't count against its primary rate limit.
 
-When the rate limiter counts each request in a proxy or middleware, before the response exists, the endpoint gives the request back when it answers `304`: one extra store command per revalidation.
+When a proxy or middleware counts each request before the response exists, the endpoint refunds the request when it answers `304`: one extra store command per revalidation.
 
 One trap: some platforms answer conditional requests at their edge. Vercel compares `If-None-Match` with your `ETag` itself and strips the header before your code runs, so the handler never sees a revalidation and can't refund it. The refund works locally and silently does nothing in production. If your code needs to know, forward the header under a name the platform leaves alone, from a layer that still sees it.
 
 ## Optimistic Concurrency: If-Match
 
-Two clients read the same resource, both edit it, the second write silently overwrites the first. Conditional writes prevent the lost update:
+Two clients read the same resource, both edit it, and the second write silently overwrites the first. Conditional writes prevent the lost update:
 
 ```http
 PATCH /customers/0194a7f3-2b11-7e80-9c3d-4e8f1a2b5c70
@@ -79,14 +79,14 @@ Content-Type: application/merge-patch+json
 | Situation | Response |
 | --------- | -------- |
 | ETag matches | `200`, with the new `ETag` |
-| ETag doesn't match, someone else changed it | `412 Precondition Failed` |
+| ETag doesn't match (changed by someone else) | `412 Precondition Failed` |
 | `If-Match` required but missing | `428 Precondition Required` ([RFC 6585](https://www.rfc-editor.org/rfc/rfc6585)) |
 
-On `412`, the client re-reads, reapplies its change, and tries again. That's optimistic concurrency: instead of locking the resource while someone edits it, every write proves it was based on the current version, and the rare conflict goes to the client, the only party that knows what the user meant. `If-Match` is required where a lost update is costly (configuration, settings, anything humans edit in two tabs). In the database it's a guarded update, `UPDATE ... WHERE id = $1 AND version = $2`, as in [Transactions & Concurrency](/docs/database/transactions-and-concurrency).
+On `412`, the client re-reads, reapplies its change and retries. Instead of locking, every write proves it was based on the current version, and the rare conflict goes to the client, the only party that knows what the user meant. `If-Match` is required where a lost update is costly (configuration, settings, anything humans edit in two tabs). In the database it's a guarded update, `UPDATE ... WHERE id = $1 AND version = $2`, as in [Transactions & Concurrency](/docs/database/transactions-and-concurrency).
 
 ## Vary
 
-A cache keys on the URL by default. Any request header that changes the response must be listed in `Vary`, or a cache will serve one client's representation to another: a CSV to a client that asked for JSON, or the `2026-10-01` shape to a client pinned to an older version.
+Caches key on the URL by default. Every request header that changes the response must be in `Vary`, or a cache serves one client's representation to another: a CSV to a client that asked for JSON, or the `2026-10-01` shape to a client pinned to an older version.
 
 ```http
 Vary: Accept, Api-Version, Accept-Encoding
@@ -94,11 +94,11 @@ Vary: Accept, Api-Version, Accept-Encoding
 
 - `Accept` because of [content negotiation](/docs/api-design/principles).
 - `Api-Version` because each version can shape the response differently ([Versioning](/docs/api-design/versioning)).
-- `Authorization` responses should be `private` instead of relying on `Vary: Authorization`, which shared caches handle poorly.
+- `Authorization` responses should be `private` rather than rely on `Vary: Authorization`, which shared caches handle poorly.
 
 ## Don't Cache Errors by Accident
 
-`4xx` and `5xx` responses get `Cache-Control: no-store` unless the error is genuinely stable (a `404` on an ID that can never exist, a `410` after [sunset](/docs/api-design/versioning)). A cached `503` turns a ten-second blip into a ten-minute outage.
+`4xx` and `5xx` responses get `Cache-Control: no-store` unless the error is stable (a `404` on an ID that can never exist, a `410` after [sunset](/docs/api-design/versioning)). A cached `503` turns a ten-second blip into a ten-minute outage.
 
 ## References
 

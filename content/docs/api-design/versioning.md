@@ -7,13 +7,13 @@ tags = ["api", "versioning", "deprecation", "headers"]
 aliases = ["versioning", "operations/versioning"]
 +++
 
-An API is a promise to code you'll never see. Someone wrote an integration, shipped it and moved on; if a response changes shape, their code breaks at 3 a.m. and they hear about it from their customers. Versioning is how the API keeps changing without breaking that promise.
+An API is a promise to code you'll never see. Change a response's shape and someone's integration breaks at 3 a.m., and they hear about it from their customers. Versioning lets the API change without breaking that promise.
 
-Versions are chosen with a request header and named by date, breaking changes only ever ship in a new version, and anything being removed is announced in the responses themselves, with the [`Deprecation`](https://datatracker.ietf.org/doc/html/rfc9745) and [`Sunset`](https://datatracker.ietf.org/doc/html/rfc8594) headers, well before it goes away.
+Versions are chosen by request header and named by date, breaking changes ship only in a new version, and removals are announced well in advance in the responses themselves, with the [`Deprecation`](https://datatracker.ietf.org/doc/html/rfc9745) and [`Sunset`](https://datatracker.ietf.org/doc/html/rfc8594) headers.
 
 ## Header Versioning
 
-Clients pick a version with the `Api-Version` request header. Versions are named by their release date, in the `YYYY-MM-DD` form from [Time & Date Formats](/docs/fundamentals/time).
+Clients pick a version with the `Api-Version` request header. Versions are named by release date, in the `YYYY-MM-DD` form from [Time & Date Formats](/docs/fundamentals/time).
 
 ```http
 GET /resources
@@ -26,21 +26,21 @@ Api-Version: 2026-10-01
 Vary: Api-Version
 ```
 
-The response echoes the version that served it, so a client can confirm what it got. `Vary: Api-Version` matters as much: without it, a cache can serve one version's response to a client that asked for another.
+The response echoes the version that served it. `Vary: Api-Version` matters as much: without it, a cache can serve one version's response to a client that asked for another.
 
 ### Why a Header
 
-The version describes how the client wants to talk, not which resource it wants, and the URL is for the resource. That has practical consequences:
+The URL names the resource; the version describes how the client wants to talk. So:
 
-- **URLs stay stable.** Links, bookmarks, stored IDs and webhook targets keep working across versions. A `/v1/` in the URL bakes the version into every URL a client has ever saved.
-- **Versions can be small.** When the version lives in the URL, each new one is a new tree of routes, so APIs batch years of breaking changes into one painful `/v2`. A header version costs nothing to add, so each breaking change can be its own version, and clients upgrade one change at a time.
-- **The pin is in one place.** A client's version is a single header, set once in its HTTP client, not scattered across every URL it builds.
+- **URLs stay stable.** Links, bookmarks, stored IDs and webhook targets survive new versions. A `/v1/` bakes the version into every URL a client has saved.
+- **Versions can be small.** A URL version is a new tree of routes, so APIs batch years of breaking changes into one painful `/v2`. A header version costs nothing, so each breaking change can be its own version and clients upgrade one change at a time.
+- **The pin is in one place:** one header, set once in the HTTP client.
 
-The cost is visibility: a header doesn't show up when someone pastes a URL into a browser or a chat. That's why the response echoes it, and why errors about versions say which versions exist.
+The cost is visibility: a pasted URL doesn't show the header. Hence the echo, and version errors that list the versions that exist.
 
 ### Why Dates
 
-Dates sort, show a version's age at a glance, and map directly to the changelog entry that introduced them. `2026-10-01` tells you more than `v7`, and nobody argues about major versus minor bumps.
+Dates sort, show age at a glance, and map to the changelog entry. `2026-10-01` says more than `v7`, and nobody argues about major versus minor bumps.
 
 ### Missing or Unknown Versions
 
@@ -50,25 +50,25 @@ Dates sort, show a version's age at a glance, and map directly to the changelog 
 | A supported version | Served by that version |
 | An unknown or retired version | `400` with the standard [error format](/docs/requests/error-responses), listing the supported versions |
 
-Defaulting to the oldest version is deliberate. A client that never sent the header was built against whatever existed then; serving it the newest would break it the day a version ships. The oldest supported version only changes on a retirement, announced in advance. Still, pin explicitly: an unpinned client moves at every retirement, and can't tell from its own code which behavior it depends on.
+Defaulting to the oldest is deliberate: a client that never sent the header was built against what existed then, and serving it the newest would break it the day a version ships. The oldest supported version changes only at an announced retirement. Still, pin explicitly: an unpinned client moves at every retirement and can't tell from its own code which behavior it depends on.
 
 ## URL Versioning (Fallback)
 
-When a client genuinely can't set request headers, the version goes in the first path segment instead:
+When a client can't set request headers, the version goes in the first path segment:
 
 ```http
 GET /v1/resources
 ```
 
-It's a fallback, for all the reasons above. When every client an API has can send a header, it can skip path versions entirely: endpoints live at the root and the version is only ever the header.
+It's a fallback only. If every client can send a header, skip path versions: endpoints live at the root.
 
 ## Breaking and Non-Breaking Changes
 
-The test is whether correct client code, written against the documented contract, can break.
+The test: can correct client code, written against the documented contract, break?
 
 ### Non-Breaking Changes
 
-These ship into every supported version. Clients are expected to tolerate them, and that expectation is part of the contract:
+These ship into every supported version, and clients tolerating them is part of the contract:
 
 - New endpoints
 - New optional query parameters or request fields
@@ -76,11 +76,11 @@ These ship into every supported version. Clients are expected to tolerate them, 
 - New response headers
 - New values in a field documented as open-ended
 
-That last line is why enums that can grow are documented as open-ended ([JSON Field Conventions](/docs/requests/json-conventions)): it makes handling unknown values the client's job, before the day a new one appears.
+That's why growable enums are documented as open-ended ([JSON Field Conventions](/docs/requests/json-conventions)): handling unknown values is the client's job before one appears.
 
 ### Breaking Changes
 
-These never ship in place. Each one ships in a new dated version:
+These never ship in place; each gets a new dated version:
 
 - Removing or renaming an endpoint, parameter, or response field
 - Changing a field's type, format, or meaning
@@ -88,7 +88,7 @@ These never ship in place. Each one ships in a new dated version:
 - Changing a default (sort order, page size, which version is served)
 - Changing status codes or the error format for existing behavior
 
-The subtle ones keep the same shape: a stricter validation rule, a different default, a field that used to be `null` and is now omitted. The JSON looks compatible and the client still breaks.
+The subtle ones keep the shape: stricter validation, a new default, a `null` field now omitted. The JSON looks compatible and the client still breaks.
 
 ## The Lifecycle
 
@@ -98,14 +98,14 @@ The subtle ones keep the same shape: a stricter validation rule, a different def
 | Deprecated | Deprecation date | Normal responses, plus `Deprecation`, `Sunset` and `Link` headers |
 | Sunset | Sunset date | `410 Gone` for a retired endpoint, `400` for a retired `Api-Version` |
 
-- **At least 30 days between deprecation and sunset.** That's the floor, long enough for a team on a monthly release cycle to notice and ship a fix. APIs with many consumers should give far longer: GitHub supports a previous REST version for at least 24 months after its successor ships.
-- **The sunset date is set when deprecation starts,** and it never moves earlier. Clients plan around it; pulling it in breaks the plan.
-- **Nothing is deprecated until its replacement exists.** A deprecation with nowhere to go is just a removal with a delay.
-- **Mobile clients can't upgrade on your schedule.** An installed app keeps calling the old API until its user updates, so the sunset has to come after the app's minimum supported version moves past every release that uses it. The order of operations is in [Retiring Old App Versions and APIs](/docs/quality/cross-platform-testing#retiring-old-app-versions-and-apis).
+- **At least 30 days between deprecation and sunset,** enough for a team on a monthly release cycle to notice and ship a fix. APIs with many consumers should give far longer: GitHub supports a previous REST version for at least 24 months after its successor ships.
+- **The sunset date is set when deprecation starts** and never moves earlier; clients plan around it.
+- **Nothing is deprecated until its replacement exists.** Otherwise it's a removal with a delay.
+- **Mobile clients can't upgrade on your schedule.** An installed app calls the old API until its user updates, so the sunset must wait until the app's minimum supported version is past every release that uses it. The order of operations is in [Retiring Old App Versions and APIs](/docs/quality/cross-platform-testing#retiring-old-app-versions-and-apis).
 
 ## Deprecation Headers
 
-Every response from a deprecated version or endpoint carries these headers for the whole window. Announcing it in the response, not only in a changelog, reaches the integration nobody has looked at in a year, through the logs and alerts its owners already watch.
+Every response from a deprecated version or endpoint carries these headers for the whole window. A changelog alone misses the integration nobody has touched in a year; the headers reach it through logs and alerts its owners already watch.
 
 | Header | Format | Description |
 | ------ | ------ | ----------- |
@@ -121,11 +121,11 @@ Sunset: Mon, 01 Feb 2027 00:00:00 GMT
 Link: <https://example.com/docs/migrations/2026-10-01>; rel="deprecation"
 ```
 
-The two date formats differ for historical reasons: `Deprecation` is a newer Structured Field date, `Sunset` predates them and uses the classic HTTP-date.
+The formats differ for historical reasons: `Deprecation` is a newer Structured Field date; `Sunset` predates them and uses the classic HTTP-date.
 
 ## After the Sunset
 
-Once the sunset passes, a retired endpoint returns `410 Gone` and a retired `Api-Version` returns `400`, both with the standard [error format](/docs/requests/error-responses). `410` instead of `404` tells the client the thing existed and was removed on purpose, so it's a migration to do, not a typo to debug.
+A retired endpoint returns `410 Gone` and a retired `Api-Version` returns `400`, both in the standard [error format](/docs/requests/error-responses). `410`, not `404`, says it was removed on purpose: a migration to do, not a typo to debug.
 
 ```http
 HTTP/1.1 410 Gone
@@ -136,7 +136,7 @@ Content-Type: application/json
 }
 ```
 
-The client's side of the deal: send `Api-Version` on every request, alert on any `Deprecation` header (it's the earliest warning you'll get), follow the `rel="deprecation"` link, and move before the `Sunset` date.
+The client's side: send `Api-Version` on every request, alert on any `Deprecation` header (the earliest warning you'll get), follow the `rel="deprecation"` link, and move before the `Sunset` date.
 
 ## References
 

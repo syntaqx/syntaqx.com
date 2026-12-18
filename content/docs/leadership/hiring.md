@@ -6,47 +6,47 @@ order = 1301
 tags = ["leadership", "hiring", "interviews", "process"]
 +++
 
-Every practice in this playbook is carried out by people, and the most consequential decision a team makes about them is who joins. An interview loop is a measurement instrument, and most are bad ones: interviewers ask different questions, judge against private standards, then talk each other into a decision in a debrief where the most confident voice wins. The result predicts job performance only a little better than chance and is full of the interviewers' biases. Everything below exists to make the measurement better.
+Who joins is the most consequential decision a team makes about its people. An interview loop is a measurement instrument, and most are bad ones: interviewers ask different questions, judge against private standards, then argue to a decision in a debrief where the most confident voice wins. The result predicts job performance only slightly better than chance and carries the interviewers' biases. Everything below improves the measurement.
 
 ## Define the Bar Before You Meet Anyone
 
-Before the first interview, write down the work the person will actually do in their first year, the skills it requires, and what "meets the bar" looks like for each. If the hiring team can't agree on that list, no amount of interviewing will fix it; you'll hire whoever the loudest interviewer liked. The list also decides what you *don't* test: a backend role that never touches algorithms doesn't need a dynamic programming question, and every slot spent on something the job doesn't need filters out people who'd have been good at the actual work.
+Before the first interview, write down the first year's work, the skills it requires, and what "meets the bar" looks like for each. If the hiring team can't agree on that list, interviewing won't fix it; you'll hire whoever the loudest interviewer liked. The list also says what *not* to test: a backend role that never touches algorithms needs no dynamic programming question, and every slot spent on what the job doesn't need filters out people who'd do the real work well.
 
 ## Structured Interviews
 
-A structured interview asks every candidate for the role the same planned questions and scores the answers against a written rubric. It's the single biggest improvement most loops can make, and the evidence for it is unusually strong.
+A structured interview asks every candidate for the role the same planned questions and scores answers against a written rubric. It's the biggest improvement most loops can make, and the evidence is unusually strong.
 
-The classic meta-analysis by Schmidt and Hunter (1998) put the validity of structured interviews at .51 and unstructured ones at .38. A 2022 re-analysis by Sackett and colleagues found both estimates had been inflated by overcorrection, revising them to .42 and .19, and with that correction [structured interviews came out as the best single predictor of job performance](https://www.siop.org/tip-article/is-cognitive-ability-the-best-predictor-of-job-performance) of the methods it covered. The gap between them roughly doubled: [an unstructured conversation predicts less than half as well](https://master-hr.com/insights/new-study-providing-updated-validity-estimates/) as a structured one.
+Schmidt and Hunter's 1998 meta-analysis put the validity of structured interviews at .51 and unstructured at .38. Sackett and colleagues' 2022 re-analysis found both inflated by overcorrection and revised them to .42 and .19, making [structured interviews the best single predictor of job performance](https://www.siop.org/tip-article/is-cognitive-ability-the-best-predictor-of-job-performance) of the methods covered. The gap roughly doubled: [an unstructured conversation predicts less than half as well](https://master-hr.com/insights/new-study-providing-updated-validity-estimates/) as a structured one.
 
-Why it works isn't mysterious. You can't compare candidates who were asked different things; a rubric written in advance makes "good" mean the same to every interviewer; and interviewers who practice on a question see the range of real answers and drift less. Structure doesn't mean a script read aloud: follow-ups are where the signal is, and they just probe the same competency in the same direction for everyone.
+It works because you can't compare candidates asked different things, a rubric written in advance makes "good" mean the same to every interviewer, and interviewers who reuse a question see the range of answers and drift less. Structure isn't a script: follow-ups carry the signal, and they probe the same competency the same way for everyone.
 
 ## Work Samples Over Puzzles
 
-The closest thing to the job is the best test of it: reviewing a pull request with real problems in it, debugging a failing service, extending a small codebase, designing a system the team actually built. Brain teasers mostly measure whether someone has seen the trick, selecting for interview practice over engineering skill. Make the expectations explicit: what you're looking for, how long it should take, and that asking questions is part of the exercise, as on the job.
+The best test of the job is the closest thing to it: reviewing a pull request with real problems, debugging a failing service, extending a small codebase, designing a system the team built. Brain teasers mostly measure whether someone has seen the trick, selecting for interview practice over engineering skill. State the expectations: what you're looking for, how long it should take, and that asking questions is part of it, as on the job.
 
 ## A Loop With Distinct Signals
 
-Each interview owns specific competencies from the bar, and no two measure the same thing. Four interviews that each probe "can they code?" give one signal measured four times, plus four chances for a bad day to sink a candidate. Coding, system design, collaboration on a real problem and the role's domain give four signals.
+Each interview owns specific competencies from the bar; no two measure the same thing. Four interviews probing "can they code?" give one signal four times and four chances for a bad day to sink a candidate. Coding, system design, collaboration on a real problem and the role's domain give four signals.
 
 ## Independent Feedback, Then the Debrief
 
-Every interviewer writes their feedback and their decision **before** seeing anyone else's or talking about the candidate. Once a senior person says "strong no" in a debrief, the room anchors on it, and the independent signals you paid for collapse into one opinion.
+Every interviewer writes feedback and a decision **before** seeing anyone else's or discussing the candidate. Once a senior person says "strong no" in a debrief, the room anchors on it, and the independent signals collapse into one opinion.
 
-The debrief then reviews evidence against the rubric: what did the candidate say or do, and which level of the rubric does that match. "Not a culture fit" and "I just didn't get a good feeling" aren't evidence; ask what was observed, and if nothing can be named, the concern doesn't count.
+The debrief reviews evidence against the rubric: what did the candidate say or do, and which rubric level does it match? "Not a culture fit" and "I just didn't get a good feeling" aren't evidence; ask what was observed, and if nothing can be named, the concern doesn't count.
 
 ## Reducing Bias
 
-Structure is itself the most effective bias reduction, because it replaces private standards with shared ones. Beyond that, score before discussing, build diverse panels that catch each other's blind spots, distrust the "like me" signal (shared schools, employers or hobbies feel like evidence and aren't), and review outcomes: if pass rates differ sharply by group at one interview, look at that interview.
+Structure is the most effective bias reduction, replacing private standards with shared ones. Beyond that: score before discussing, build diverse panels that catch each other's blind spots, distrust the "like me" signal (shared schools, employers or hobbies feel like evidence and aren't), and review outcomes: if pass rates differ sharply by group at one interview, look at that interview.
 
 ## Candidate Experience
 
-Every candidate is evaluating you as hard as you're evaluating them, and the ones you reject talk to the ones you'll want later. Tell people the process up front, how long it takes and what each step measures. Respond within days, not weeks. Give rejected candidates something useful when you can.
+Candidates evaluate you as hard as you evaluate them, and rejected ones talk to the ones you'll want later. Explain the process up front: how long it takes and what each step measures. Respond within days, not weeks. Give rejected candidates something useful when you can.
 
-**Take-home exercises** need care. They shift unpaid hours onto candidates, and they quietly favor people without children or second jobs. If you use one, time-box it honestly (two to three hours, and design it so that's true), consider paying for longer work, and offer a live alternative. Never use a take-home on top of a full loop that tests the same thing.
+**Take-home exercises** shift unpaid hours onto candidates and favor people without children or second jobs. If you use one, time-box it honestly (two to three hours, designed so that's true), consider paying for longer work, and offer a live alternative. Never add one to a full loop that tests the same thing.
 
 ## Closing and References
 
-Close the way you interviewed: on evidence. Tell the candidate specifically why you want them, what the first months would look like, and who they'd work with. References are most useful when they're specific ("tell me about a time they disagreed with a technical decision") and least useful as a formality checked after the decision is made.
+Close on evidence: tell the candidate specifically why you want them, what the first months would look like, and who they'd work with. References help most when specific ("tell me about a time they disagreed with a technical decision") and least as a formality after the decision.
 
 ## References
 

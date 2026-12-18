@@ -6,31 +6,31 @@ order = 701
 tags = ["security", "threat-modeling", "stride", "design"]
 +++
 
-Security starts before the code: a threat model is a design review with an attacker in the room. Its value is timing. The flaws it finds cost a sentence to fix on a whiteboard and a migration to fix in production: a webhook receiver designed without signature verification is a one-line change in the design doc, and the same receiver shipped, integrated by partners and moving money is a breaking change and possibly an incident.
+A threat model is a design review with an attacker in the room, and its value is timing. A flaw costs a sentence to fix on a whiteboard and a migration in production: a webhook receiver missing signature verification is a one-line change in the design doc, and a breaking change, possibly an incident, once partners integrate it and it moves money.
 
-It doesn't need a specialist or a week, just an hour with the people building the thing while the design is still cheap to change.
+It needs no specialist or week, just an hour with the people building the thing while the design is cheap to change.
 
 ## When to Do One
 
-Not every change needs one; modeling a copy change teaches the team that threat modeling is ceremony. Do one when a change:
+Not every change needs one; modeling a copy change teaches the team it's ceremony. Do one when a change:
 
-- **Adds a way in:** a new service, a public endpoint, a webhook receiver, a queue consumer. Every entry point is something an attacker will try.
-- **Creates or moves a trust boundary:** data crosses from a less trusted zone into a more trusted one. That's where assumptions break.
-- **Touches authentication, authorization, money or personal data,** where a mistake is expensive by definition.
-- **Adds a third party:** a vendor API, an SDK, an AI model, an MCP server. You're extending trust to code you don't control.
+- **Adds a way in:** a new service, a public endpoint, a webhook receiver, a queue consumer.
+- **Creates or moves a trust boundary:** data crosses from a less trusted zone into a more trusted one, where assumptions break.
+- **Touches authentication, authorization, money or personal data,** where mistakes are expensive.
+- **Adds a third party:** a vendor API, an SDK, an AI model, an MCP server. You're trusting code you don't control.
 
-It lives in the [design doc](/docs/development/design-docs) as its own section and gets reviewed with the rest, so it happens before the code exists instead of after.
+It's a section of the [design doc](/docs/development/design-docs), reviewed with the rest, so it happens before the code exists.
 
 ## Four Questions
 
-The process fits in four questions, Adam Shostack's framing, small enough that teams actually do it:
+Adam Shostack's four questions, small enough that teams do it:
 
 1. **What are we working on?** Draw it.
 2. **What can go wrong?** Walk it, systematically.
 3. **What are we going to do about it?** Mitigate, accept, or transfer each threat.
 4. **Did we do a good job?** Check that the mitigations shipped, and revisit when the design changes.
 
-Most failed threat models skip the first or the fourth. Without a drawing, people argue about a system they each imagine differently. Without a check, the model is a document nobody acts on.
+Most failed threat models skip the first or fourth. Without a drawing, people argue about systems they each imagine differently; without a check, nobody acts on the model.
 
 ## Draw the System
 
@@ -43,13 +43,13 @@ A data flow diagram, with four kinds of things:
 | Data store | Postgres, Redis, an S3 bucket, a log index |
 | Data flow | An HTTPS request, a queue message, a webhook |
 
-Then draw the **trust boundaries**, a dashed line wherever trust changes: the internet and your edge, your API and a vendor's, one tenant's data and another's, user-supplied text and the model that reads it.
+Then draw the **trust boundaries**, dashed lines wherever trust changes: the internet and your edge, your API and a vendor's, one tenant's data and another's, user-supplied text and the model that reads it.
 
-The boundaries are the point. Attacks happen where data crosses from something you don't control into something you do, so every flow crossing a dashed line gets examined, and flows inside one zone mostly don't.
+The boundaries are the point. Attacks happen where data crosses from something you don't control into something you do, so examine every flow crossing a dashed line; flows inside one zone mostly don't need it.
 
 ## What Can Go Wrong: STRIDE
 
-Brainstorming finds the threats people already worry about and misses the rest. STRIDE makes it a checklist: for every element and every flow across a boundary, ask six questions, one per security property.
+Brainstorming finds the threats people already worry about and misses the rest. STRIDE is a checklist: for every element and every flow across a boundary, ask six questions, one per security property.
 
 | Threat | Violates | Ask | Typical mitigation |
 | ------ | -------- | --- | ------------------ |
@@ -60,32 +60,32 @@ Brainstorming finds the threats people already worry about and misses the rest. 
 | **D**enial of service | Availability | Can someone exhaust a resource? | [Rate limits](/docs/requests/rate-limiting), size limits, timeouts |
 | **E**levation of privilege | Authorization | Can someone do more than they're allowed? | Object-level checks, least privilege, [tenant isolation](/docs/architecture/multi-tenancy) |
 
-Not every letter applies to every element: a data store can't spoof anyone, but it can be tampered with, leaked or filled up. Skipping letters that don't apply is fine; skipping uncomfortable ones is how breaches happen.
+Not every letter applies to every element: a data store can't spoof anyone, but it can be tampered with, leaked or filled up. Skip letters that don't apply, never uncomfortable ones: that's how breaches happen.
 
 ### A Worked Example
 
 A webhook receiver that takes payment events from a processor:
 
-- **Spoofing:** anyone can `POST` to a public URL. Without signature verification, a forged `payment.succeeded` ships goods for free. Mitigation: verify the HMAC on the raw body.
+- **Spoofing:** anyone can `POST` to a public URL, so without signature verification a forged `payment.succeeded` ships free goods. Mitigation: verify the HMAC on the raw body.
 - **Tampering and replay:** a captured valid request, replayed a week later, double-credits an account. Mitigation: reject old timestamps and dedupe by event ID.
-- **Denial of service:** a flood of junk requests ties up workers that verify signatures. Mitigation: cheap rejections first, rate limits, a queue in front of processing.
+- **Denial of service:** junk requests tie up signature-verifying workers. Mitigation: cheap rejections first, rate limits, a queue in front of processing.
 - **Information disclosure:** error responses that echo the payload leak card data into the sender's logs. Mitigation: return a bare status.
 
-Four rows, an hour of discussion, each far cheaper now than after launch.
+Four rows, an hour, each far cheaper now than after launch.
 
 ## Rate and Decide
 
-Score each threat by **likelihood times impact**, each from 1 (low) to 3 (high). Anything at 6 or above gets a mitigation before launch. A 3 or 4 gets a ticket. Below that, write down that you accept it and why.
+Score each threat by **likelihood times impact**, each from 1 (low) to 3 (high). 6 or above gets a mitigation before launch; 3 or 4 gets a ticket; below that, record that you accept it and why.
 
-The scale is deliberately coarse. The score only sorts the list so effort goes to the top; a finer scale invites arguing over 6.5 versus 7 instead of fixing it.
+The scale is deliberately coarse: the score only sorts the list so effort goes to the top, and a finer scale invites arguing over 6.5 versus 7 instead of fixing it.
 
 ## The Output Is Work
 
 A threat model that ends as a document has failed. It ends as work:
 
-- Each mitigation becomes a tracked ticket, linked from the design doc, with an owner.
-- Accepted risks are listed with the reason and a date to revisit, so "we accepted this" is a decision someone can find and question, not an accident.
-- The launch checklist confirms the "before launch" mitigations actually shipped.
+- Each mitigation is a tracked ticket with an owner, linked from the design doc.
+- Accepted risks are listed with the reason and a revisit date, so "we accepted this" is a decision someone can find and question.
+- The launch checklist confirms the "before launch" mitigations shipped.
 
 ## Template
 
@@ -105,7 +105,7 @@ A threat model that ends as a document has failed. It ends as work:
 
 ## Keep It Alive
 
-Revisit the model when the design changes, after a [security incident](/docs/security/breach-response), and whenever an [AI system](/docs/security/ai-security) gains a new tool or data source. A stale model is worse than none, because people trust it: the risk was handled for a design that no longer exists.
+Revisit the model when the design changes, after a [security incident](/docs/security/breach-response), and whenever an [AI system](/docs/security/ai-security) gains a new tool or data source. A stale model is worse than none because people trust it, though it handled risks for a design that no longer exists.
 
 ## References
 

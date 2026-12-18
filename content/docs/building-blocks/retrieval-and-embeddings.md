@@ -7,15 +7,15 @@ order = 473
 tags = ["architecture", "ai", "llm", "rag", "embeddings", "vector-search", "postgres"]
 +++
 
-Retrieval-augmented generation puts the right pieces of your data into a model's context at the moment it answers. The idea is older than most products built on it: the 2020 paper that named it paired a model's "parametric memory" with "a dense vector index of Wikipedia" as non-parametric memory, and called out "providing provenance for their decisions and updating their world knowledge" as the open problems a retriever helps with. Both are still why it's used: answers that cite where they came from, over data that changed this morning.
+Retrieval-augmented generation puts the right pieces of your data into a model's context when it answers. The 2020 paper that named it paired a model's "parametric memory" with "a dense vector index of Wikipedia" as non-parametric memory, and named "providing provenance for their decisions and updating their world knowledge" as open problems a retriever helps with. Those are still the reasons: answers that cite sources, over data that changed this morning.
 
-[LLM Features](/docs/building-blocks/llm-features#retrieval) covers the feature side: skip retrieval for small corpora, chunk on structure, search hybrid, put permissions in the query, verify citations. [Search](/docs/building-blocks/search#semantic-and-hybrid-search) covers vector search inside product search and fusing rankings. This chapter is the store and the pipeline underneath both: where the vectors live, which model made them, how good the index is, who may see what it returns, and how it forgets.
+[LLM Features](/docs/building-blocks/llm-features#retrieval) covers the feature side: skip retrieval for small corpora, chunk on structure, search hybrid, put permissions in the query, verify citations. [Search](/docs/building-blocks/search#semantic-and-hybrid-search) covers vector search in product search and rank fusion. This chapter is the store and pipeline under both: where vectors live, which model made them, how good the index is, who may see results, and how it forgets.
 
-My default: **start with Postgres, pgvector and full-text search in the database you already run, search hybrid from day one, store the embedding model with every vector, measure retrieval separately from answers, and treat every embedding as a copy of the text it came from.** A dedicated vector database comes later, for a load or a feature you can name.
+My default: **start with Postgres, pgvector and full-text search in the database you already run, search hybrid from day one, store the embedding model with every vector, measure retrieval separately from answers, and treat every embedding as a copy of the text it came from.** A dedicated vector database comes later, for a load or feature you can name.
 
 ## When Retrieval Is the Right Tool
 
-Three ways to get knowledge into a model's answer, and they solve different problems.
+Three ways to get knowledge into an answer, for different problems.
 
 | Approach | Fits | Doesn't fit |
 | --- | --- | --- |
@@ -23,13 +23,13 @@ Three ways to get knowledge into a model's answer, and they solve different prob
 | **Retrieval** | Large or growing corpora, per-tenant and per-user data, content that changes daily, answers that must cite sources | Questions that need the whole corpus at once ("summarize every contract"), which are batch jobs, not retrieval |
 | **Fine-tuning** | Format, tone and task behavior the prompt can't hold reliably | Facts, anything per tenant, anything that changes, anything you might have to delete |
 
-- **Long context first when it fits.** Anthropic's guidance is that a knowledge base "smaller than 200,000 tokens (about 500 pages of material)" can go in the prompt whole, with prompt caching keeping it affordable ([LLM Features](/docs/building-blocks/llm-features#cost) covers caching). No index, no pipeline, no recall to measure.
-- **Fine-tuning changes behavior, not knowledge you can govern.** OpenAI's optimization guide describes fine-tuning as a way to "consistently format responses in a certain way or handle novel inputs," while context in the prompt is where "data from private databases or current, up-to-the-minute information" goes. A fact trained into weights can't be filtered per user, can't be cited, and can't be removed for one customer without retraining. I fine-tune for shape, never for content.
-- **Retrieval is the default for product data.** Customer documents, tickets, contracts and knowledge bases are per tenant, permissioned, edited and deleted. Only retrieval keeps each of those properties at answer time.
+- **Long context first when it fits.** Per Anthropic, a knowledge base "smaller than 200,000 tokens (about 500 pages of material)" can go in the prompt whole, with prompt caching keeping it affordable ([LLM Features](/docs/building-blocks/llm-features#cost) covers caching). No index, no pipeline, no recall to measure.
+- **Fine-tuning changes behavior, not knowledge you can govern.** OpenAI describes fine-tuning as a way to "consistently format responses in a certain way or handle novel inputs," while the prompt is where "data from private databases or current, up-to-the-minute information" goes. A fact in the weights can't be filtered per user, cited, or removed for one customer without retraining. I fine-tune for shape, never content.
+- **Retrieval is the default for product data.** Customer documents, tickets, contracts and knowledge bases are per tenant, permissioned, edited and deleted. Only retrieval keeps those properties at answer time.
 
 ## Start in Postgres
 
-Most products already run Postgres, and the [Search](/docs/building-blocks/search#start-in-postgres) chapter already puts keyword search there. pgvector adds a `vector` type, distance operators (`<->` L2, `<#>` negative inner product, `<=>` cosine) and approximate indexes, so chunks, their embeddings, their full-text vectors and their permissions live in one database, under one backup, one set of [row-level security](/docs/architecture/multi-tenancy#enforce-it-in-the-database) policies, and one transaction when a document is deleted.
+Most products already run Postgres, and [Search](/docs/building-blocks/search#start-in-postgres) already puts keyword search there. pgvector adds a `vector` type, distance operators (`<->` L2, `<#>` negative inner product, `<=>` cosine) and approximate indexes, so chunks, embeddings, full-text vectors and permissions share one database, one backup, one set of [row-level security](/docs/architecture/multi-tenancy#enforce-it-in-the-database) policies, and one transaction when a document is deleted.
 
 ```sql
 CREATE EXTENSION IF NOT EXISTS vector;
@@ -65,45 +65,45 @@ CREATE INDEX CONCURRENTLY chunk_embeddings_voyage4_idx ON chunk_embeddings
   WHERE model = 'voyage-4/1024';
 ```
 
-- **The model is a column, not an assumption.** pgvector lets a `vector` column without a size hold vectors of different dimensions, but "you can only create indexes on rows with the same number of dimensions (using expression and partial indexing)," which is exactly the shape a model migration needs: one partial index per model, built while the old one serves.
-- **Tenant and permission columns sit on the indexed table,** so the vector query can filter without a join (below).
-- **Dimension limits shape model choice.** pgvector indexes `vector` up to 2,000 dimensions and `halfvec` up to 4,000. OpenAI's `text-embedding-3-large` returns 3,072 dimensions by default, so it needs a `halfvec` index or a shorter output (next sections).
-- **Storage is predictable.** Each `vector` takes `4 * dimensions + 8` bytes and each `halfvec` `2 * dimensions + 8`. A million 1,024-dimension chunks is about 4.1 GB as `vector` and 2.1 GB as `halfvec`, before the index. pgvector's own advice is to "use the `halfvec` type instead of `vector` for a smaller working set."
+- **The model is a column, not an assumption.** A sizeless `vector` column can hold mixed dimensions, but "you can only create indexes on rows with the same number of dimensions (using expression and partial indexing)," exactly the shape a model migration needs: one partial index per model, built while the old one serves.
+- **Tenant and permission columns sit on the indexed table,** so the vector query filters without a join (below).
+- **Dimension limits shape model choice.** pgvector indexes `vector` up to 2,000 dimensions and `halfvec` up to 4,000. OpenAI's `text-embedding-3-large` defaults to 3,072, so it needs a `halfvec` index or a shorter output (next sections).
+- **Storage is predictable.** A `vector` takes `4 * dimensions + 8` bytes, a `halfvec` `2 * dimensions + 8`. A million 1,024-dimension chunks is about 4.1 GB as `vector` and 2.1 GB as `halfvec`, before the index. pgvector advises: "use the `halfvec` type instead of `vector` for a smaller working set."
 
-**When to leave Postgres.** The same test as [Search](/docs/building-blocks/search#when-to-move-to-a-search-engine): a measured load that competes with transactions (a read replica first), an index that no longer fits in memory after `halfvec` and quantization, or retrieval across sources that don't share a database. A dedicated store is then a derived copy fed by the outbox, with the [sync rules](/docs/building-blocks/search#keeping-the-index-in-sync) Search already sets, permissions and deletes included.
+**When to leave Postgres.** Same test as [Search](/docs/building-blocks/search#when-to-move-to-a-search-engine): a measured load competing with transactions (try a read replica first), an index that won't fit in memory after `halfvec` and quantization, or retrieval across sources that don't share a database. The dedicated store is then a derived copy fed by the outbox, under Search's [sync rules](/docs/building-blocks/search#keeping-the-index-in-sync), permissions and deletes included.
 
 ## Chunking
 
-A chunk is the unit that gets embedded, retrieved, cited and deleted, so its boundaries decide what the model can see.
+A chunk is the unit embedded, retrieved, cited and deleted; its boundaries decide what the model sees.
 
-- **Split on structure.** Headings, sections, paragraphs, list items, table rows with their header. Fixed character windows cut sentences and tables in half. Anthropic's experiments note that chunk size, boundaries and overlap "can affect retrieval performance," which is a reason to measure your choices, not to copy someone else's number.
-- **Keep the context the chunk lost.** A paragraph that says "this doesn't apply to annual plans" means nothing without its document. Store the title path with every chunk and embed it with the text. Contextual retrieval goes further: a model writes a short description of where the chunk sits, usually 50 to 100 tokens, prepended before embedding and before keyword indexing. Anthropic put the one-time cost at "$1.02 per million document tokens" with prompt caching, under its assumed chunk and document sizes; price it for your corpus.
-- **Fit the model's input limit.** OpenAI's embedding models take 8,192 input tokens, `gemini-embedding-001` 2,048 and Voyage's current models 32,000. Chunk below the smallest limit of any model you might migrate to, so nothing depends on how an API treats an overlong input.
-- **Keep offsets to the source.** Document ID, position and character range, so a citation opens the exact passage and a changed paragraph re-embeds alone. A content hash per chunk lets re-ingestion skip everything that didn't change.
-- **Index what people ask about, not everything.** Boilerplate (navigation, footers, legal notices repeated on every page) crowds out real matches in both keyword and vector results. Strip it at ingestion.
+- **Split on structure.** Headings, sections, paragraphs, list items, table rows with their header. Fixed character windows cut sentences and tables in half. Anthropic notes chunk size, boundaries and overlap "can affect retrieval performance": measure your choices rather than copying a number.
+- **Keep the context the chunk lost.** A paragraph saying "this doesn't apply to annual plans" means nothing alone. Store the title path with every chunk and embed it with the text. Contextual retrieval goes further: a model writes a short description of where the chunk sits, usually 50 to 100 tokens, prepended before embedding and keyword indexing. Anthropic put the one-time cost at "$1.02 per million document tokens" with prompt caching, under its assumed chunk and document sizes; price it for your corpus.
+- **Fit the model's input limit.** OpenAI's embedding models take 8,192 input tokens, `gemini-embedding-001` 2,048 and Voyage's current models 32,000. Chunk below the smallest limit of any model you might migrate to, so nothing depends on how an API handles overlong input.
+- **Keep offsets to the source.** Document ID, position and character range, so a citation opens the exact passage and a changed paragraph re-embeds alone. A per-chunk content hash lets re-ingestion skip unchanged text.
+- **Index what people ask about, not everything.** Boilerplate (navigation, footers, repeated legal notices) crowds out real matches in keyword and vector results. Strip it at ingestion.
 
 ## Choosing an Embedding Model
 
-The model decides what "similar" means. Pick it the way [LLM Features](/docs/building-blocks/llm-features#choosing-and-routing-models) picks a generation model: on your eval set, not a leaderboard.
+The model decides what "similar" means. Pick it as [LLM Features](/docs/building-blocks/llm-features#choosing-and-routing-models) picks a generation model: on your eval set, not a leaderboard.
 
-- **Use the MTEB leaderboard as a shortlist.** The benchmark behind it spans "8 embedding tasks covering a total of 58 datasets and 112 languages," and its authors found "no particular text embedding method dominates across all tasks." Filter to retrieval tasks and your languages, take three candidates, and run them against your labelled set (below).
-- **Queries and documents are embedded differently.** Cohere requires `input_type` (`search_query` for queries, `search_document` for passages). Voyage's `input_type` prepends a retrieval prompt ("Represent the query for retrieving supporting documents:"). `gemini-embedding-001` takes a `task_type` (`RETRIEVAL_QUERY`, `RETRIEVAL_DOCUMENT`), while `gemini-embedding-2` takes task instructions in the prompt instead. Getting this wrong silently lowers recall, so the adapter sets it, not each caller.
-- **Shorter vectors are a setting, not a new model.** OpenAI's `dimensions` parameter shortens embeddings by removing numbers "from the end of the sequence"; Voyage's current models offer 256 to 2,048 with 1,024 by default; Gemini outputs 3,072 by default and recommends 768, 1,536 or 3,072. Fewer dimensions mean smaller indexes and faster search for some loss of quality, which your eval measures.
-- **Normalize, and match the operator to the model.** OpenAI's embeddings "are normalized to length 1," so cosine and dot product rank the same. Gemini's docs say `gemini-embedding-001` vectors at a non-default size must be normalized manually, while `gemini-embedding-2` normalizes truncated dimensions itself. Normalize in the adapter when in doubt, and use the matching pgvector operator class (`vector_cosine_ops` for `<=>`).
-- **The provider sees every chunk.** Embedding a corpus sends all of it to the provider, under the same retention terms and processor duties as prompts ([LLM Features](/docs/building-blocks/llm-features#what-goes-to-the-provider)). A self-hosted open model is the answer when the data can't leave.
+- **Use the MTEB leaderboard as a shortlist.** The benchmark spans "8 embedding tasks covering a total of 58 datasets and 112 languages," and its authors found "no particular text embedding method dominates across all tasks." Filter to retrieval tasks and your languages, take three candidates, and run them on your labelled set (below).
+- **Queries and documents are embedded differently.** Cohere requires `input_type` (`search_query` for queries, `search_document` for passages). Voyage's `input_type` prepends a retrieval prompt ("Represent the query for retrieving supporting documents:"). `gemini-embedding-001` takes a `task_type` (`RETRIEVAL_QUERY`, `RETRIEVAL_DOCUMENT`), while `gemini-embedding-2` takes task instructions in the prompt. Getting this wrong silently lowers recall, so the adapter sets it, not each caller.
+- **Shorter vectors are a setting, not a new model.** OpenAI's `dimensions` parameter shortens embeddings by removing numbers "from the end of the sequence"; Voyage's current models offer 256 to 2,048, default 1,024; Gemini defaults to 3,072 and recommends 768, 1,536 or 3,072. Fewer dimensions mean smaller indexes and faster search for some quality loss, which your eval measures.
+- **Normalize, and match the operator to the model.** OpenAI's embeddings "are normalized to length 1," so cosine and dot product rank the same. Per Gemini's docs, `gemini-embedding-001` vectors at a non-default size need manual normalization, while `gemini-embedding-2` normalizes truncated dimensions itself. When in doubt, normalize in the adapter, and use the matching pgvector operator class (`vector_cosine_ops` for `<=>`).
+- **The provider sees every chunk.** Embedding a corpus sends all of it to the provider, under the same retention terms and processor duties as prompts ([LLM Features](/docs/building-blocks/llm-features#what-goes-to-the-provider)). When data can't leave, self-host an open model.
 
 ## Versioning and Re-embedding
 
-Vectors from two models don't share a space. Google says it plainly: the embedding spaces of `gemini-embedding-001` and `gemini-embedding-2` "are **incompatible**," and upgrading means you "must re-embed all of your existing data." The same holds between any two models, and between two output sizes of one model.
+Vectors from two models don't share a space. Google: the embedding spaces of `gemini-embedding-001` and `gemini-embedding-2` "are **incompatible**," and upgrading means you "must re-embed all of your existing data." The same holds between any two models, and between two output sizes of one model.
 
-- **Store the model (and dimensions) on every vector,** as above, and record it on every answer with the prompt and index versions ([LLM Features](/docs/building-blocks/llm-features#prompts-are-versioned-code)).
-- **The query is embedded with the index's model.** One config value names the active model; the query path reads it, embeds with it, and filters `WHERE model = ...`. A query embedded with model B searched against vectors from model A returns confident nonsense with no error.
-- **Migrate like a reindex.** Backfill the new model's rows in batches (batch APIs where the provider has them), embed new and changed chunks with both models while the backfill runs, build the new partial index, run the retrieval eval against both, switch the config, then delete the old rows and drop the old index. Search's [alias swap](/docs/building-blocks/search#keeping-the-index-in-sync) is the same pattern.
-- **Pin model versions.** A provider alias that moves to a new model changes the space under your stored vectors. Use dated or versioned model names where offered.
+- **Store the model (and dimensions) on every vector,** and record it on every answer with the prompt and index versions ([LLM Features](/docs/building-blocks/llm-features#prompts-are-versioned-code)).
+- **The query is embedded with the index's model.** One config value names the active model; the query path embeds with it and filters `WHERE model = ...`. A model-B query against model-A vectors returns confident nonsense with no error.
+- **Migrate like a reindex.** Backfill the new model's rows in batches (batch APIs where offered), embed new and changed chunks with both models meanwhile, build the new partial index, run the retrieval eval on both, switch the config, then delete the old rows and index. Search's [alias swap](/docs/building-blocks/search#keeping-the-index-in-sync) is the same pattern.
+- **Pin model versions.** A provider alias that moves to a new model changes the space under your stored vectors. Use dated or versioned names where offered.
 
 ## Approximate Indexes and Recall
 
-Without an index, pgvector "performs exact nearest neighbor search, which provides perfect recall." An index "trades some recall for speed." That trade is a setting you own, so measure it.
+Without an index, pgvector "performs exact nearest neighbor search, which provides perfect recall." An index "trades some recall for speed." You own that setting, so measure it.
 
 | Index | Build | Query | Tuning |
 | --- | --- | --- | --- |
@@ -112,18 +112,18 @@ Without an index, pgvector "performs exact nearest neighbor search, which provid
 
 My default is HNSW: retrieval is read-heavy and recall per millisecond is what users feel.
 
-- **Raise `ef_search` per query, not globally.** `SET LOCAL hnsw.ef_search = 100` inside the transaction trades latency for recall on the queries that need it.
-- **Filters apply to what the scan finds.** Approximate indexes filter after the index scan, so a tenant filter that matches a small share of rows can starve the results. Iterative index scans keep scanning until enough rows pass the filter; they were added in 0.8.0, and pgvector 1.0 (December 8, 2026) "enables iterative index scans by default for HNSW," in `strict_order` mode. Scans stop at `hnsw.max_scan_tuples` (20,000 by default) or a memory limit, which is why a heavily filtered query can still return fewer than `LIMIT` rows. On versions before 1.0, turn it on.
-- **Isolate large tenants physically.** pgvector's advice: "If filtering by only a few distinct values, consider partial indexing," and "For tenant isolation, use list partitioning or separate tables." A partition per large tenant gives each its own index, so its scan never wades through other tenants' vectors.
-- **Distance thresholds go outside the scan.** The 1.0 upgrade notes warn that iterative scans "can cause a performance regression for queries with a distance filter," and recommend a materialized CTE with the distance filter outside it.
-- **Measure index recall directly.** Run a sample of real queries twice, with the index and with an exact scan (`SET LOCAL enable_indexscan = off`), and compare the top k. That isolates what the index loses from what the model and chunking lose.
-- **Quantize at scale.** `halfvec` halves storage; pgvector recommends "binary quantization with re-ranking to keep indexes in-memory at scale": an approximate pass over bit vectors, then exact distances over the candidates. HNSW builds are "significantly faster when the graph fits into `maintenance_work_mem`," so size that setting for the build, not the server's lifetime.
+- **Raise `ef_search` per query, not globally.** `SET LOCAL hnsw.ef_search = 100` in the transaction trades latency for recall where needed.
+- **Filters apply to what the scan finds.** Approximate indexes filter after the scan, so a tenant filter matching a small share of rows can starve results. Iterative index scans keep scanning until enough rows pass; added in 0.8.0, and pgvector 1.0 (December 8, 2026) "enables iterative index scans by default for HNSW," in `strict_order` mode. Scans stop at `hnsw.max_scan_tuples` (20,000 by default) or a memory limit, so a heavily filtered query can still return fewer than `LIMIT` rows. Before 1.0, turn it on.
+- **Isolate large tenants physically.** pgvector: "If filtering by only a few distinct values, consider partial indexing," and "For tenant isolation, use list partitioning or separate tables." A partition per large tenant gets its own index, so its scan never wades through other tenants' vectors.
+- **Distance thresholds go outside the scan.** The 1.0 upgrade notes warn iterative scans "can cause a performance regression for queries with a distance filter," and recommend a materialized CTE with the distance filter outside it.
+- **Measure index recall directly.** Run sample real queries with the index and with an exact scan (`SET LOCAL enable_indexscan = off`), and compare the top k. That separates what the index loses from what the model and chunking lose.
+- **Quantize at scale.** `halfvec` halves storage; pgvector recommends "binary quantization with re-ranking to keep indexes in-memory at scale": an approximate pass over bit vectors, then exact distances over the candidates. HNSW builds are "significantly faster when the graph fits into `maintenance_work_mem`," so size that setting for the build.
 
 ## Hybrid Retrieval and Reranking
 
-Embeddings blur exactly what users paste into a question: error codes, SKUs, names, clause numbers. Keyword search catches them. Anthropic found contextual embeddings alone cut the top-20 retrieval failure rate by 35%, adding contextual BM25 brought it to 49%, and reranking on top to 67%. Run both, fuse by rank, rerank the fused list.
+Embeddings blur what users paste into questions: error codes, SKUs, names, clause numbers. Keyword search catches them. Anthropic found contextual embeddings alone cut the top-20 retrieval failure rate by 35%; adding contextual BM25 made the cut 49%, and reranking on top 67%. Run both, fuse by rank, rerank the fused list.
 
-Postgres full-text ranking isn't BM25 (`ts_rank` "ranks vectors based on the frequency of their matching lexemes," `ts_rank_cd` adds proximity), but rank fusion only uses positions, so it fuses cleanly. Elastic describes reciprocal rank fusion as requiring "no tuning," with the rank constant defaulting to 60. One query, both sides filtered, fused in SQL:
+Postgres full-text ranking isn't BM25 (`ts_rank` "ranks vectors based on the frequency of their matching lexemes," `ts_rank_cd` adds proximity), but rank fusion uses only positions, so it fuses cleanly. Elastic says reciprocal rank fusion needs "no tuning," with the rank constant defaulting to 60. One query, both sides filtered, fused in SQL:
 
 ```sql
 -- $1 tenant, $2 the user's groups, $3 the question, $4 its embedding (active model)
@@ -152,21 +152,21 @@ SELECT chunk_id, sum(1.0 / (60 + rank)) AS score
  LIMIT 50;
 ```
 
-The nearest-neighbor subquery keeps `ORDER BY distance LIMIT` on the indexed expression, which pgvector needs to use the index; the ranks are numbered outside it. [Search](/docs/building-blocks/search#semantic-and-hybrid-search) has the same fusion in application code, for when the two sides come from different systems.
+The nearest-neighbor subquery keeps `ORDER BY distance LIMIT` on the indexed expression, which pgvector needs to use the index; ranks are numbered outside it. [Search](/docs/building-blocks/search#semantic-and-hybrid-search) has the same fusion in application code, for when the sides come from different systems.
 
-**Rerank the fused candidates.** A reranker (a cross-encoder) reads the query and each candidate together and scores relevance, which is more accurate than comparing two independently made vectors and far too slow to run over a corpus. So it runs on the 50 to 100 fused candidates, and the top 20 or so go to the model.
+**Rerank the fused candidates.** A reranker (a cross-encoder) reads the query and each candidate together and scores relevance: more accurate than comparing independent vectors, and far too slow for a whole corpus. It runs on the 50 to 100 fused candidates, and the top 20 or so go to the model.
 
-- **Know the reranker's limits.** Cohere's rerank API truncates each document to `max_tokens_per_doc` (4,096 by default) and recommends "against sending more than 1,000 documents in a single request." Chunks already fit; whole documents may not.
-- **It costs latency on every question.** Anthropic notes "an inherent trade-off between reranking more chunks for better performance" and reranking fewer for latency and cost. Measure both ends on your eval set and pick the candidate count, then put the reranker behind the same deadline and fallback as any model call: if it times out, send the fused order.
+- **Know the reranker's limits.** Cohere's rerank API truncates each document to `max_tokens_per_doc` (4,096 by default) and recommends "against sending more than 1,000 documents in a single request." Chunks fit; whole documents may not.
+- **It costs latency on every question.** Anthropic notes "an inherent trade-off between reranking more chunks for better performance" and reranking fewer for latency and cost. Measure both ends on your eval set to pick the candidate count, and give the reranker the same deadline and fallback as any model call: on timeout, send the fused order.
 - **Order the context.** Strongest chunks first, for the position effects [LLM Features](/docs/building-blocks/llm-features#retrieval) cites.
 
 ## Evaluating Retrieval
 
-An answer can be wrong because retrieval missed the passage or because the model misread a passage it had. Measure them separately, or every fix is a guess. Answer quality is [LLM Features](/docs/building-blocks/llm-features#evals-are-tests)' job; retrieval quality is a search problem with a labelled set.
+An answer can be wrong because retrieval missed the passage or because the model misread it. Measure them separately, or every fix is a guess. Answer quality is [LLM Features](/docs/building-blocks/llm-features#evals-are-tests)' job; retrieval quality is a search problem with a labelled set.
 
-- **A labelled set of real questions.** A few hundred questions from logs and support, each with the chunk or document IDs that answer it, labelled by people who know the content. Include questions with no answer in the corpus, so "I don't know" has cases to be right on.
-- **Recall@k first.** The share of questions where a relevant chunk appears in the top k, at the k you send to the model. Anthropic's experiments report "1 minus recall@20" as the failure rate. Track MRR or nDCG when order matters ([Search](/docs/building-blocks/search#measuring-search-quality) defines them).
-- **Every pipeline change runs the set:** chunking, contextualization, embedding model and size, index parameters, `ef_search`, fusion, reranker, candidate counts. Compare against the exact-search baseline to see how much the index itself costs.
+- **A labelled set of real questions.** A few hundred from logs and support, each with the chunk or document IDs that answer it, labelled by people who know the content. Include questions the corpus can't answer, so "I don't know" has cases to be right on.
+- **Recall@k first.** The share of questions with a relevant chunk in the top k, at the k you send to the model. Anthropic reports "1 minus recall@20" as the failure rate. Track MRR or nDCG when order matters ([Search](/docs/building-blocks/search#measuring-search-quality) defines them).
+- **Every pipeline change runs the set:** chunking, contextualization, embedding model and size, index parameters, `ef_search`, fusion, reranker, candidate counts. Compare against the exact-search baseline to see what the index itself costs.
 - **Online signals:** citations clicked, answers marked unhelpful, "I don't know" rate, questions followed by a manual search for the same thing.
 
 ```go tab="Go"
@@ -239,56 +239,56 @@ pub fn recall_at_k(cases: &[Case], retrieve: impl Fn(&str) -> Vec<String>, k: us
 }
 ```
 
-Questions with no relevant chunk are left out of this function and graded on the answer side, where the right output is "I don't know."
+Questions with no relevant chunk are left out here and graded on the answer side, where the right output is "I don't know."
 
 ## Permissions and Tenancy
 
-Anything retrieved can end up in the answer, quoted, paraphrased or summarized. Once a chunk is in the prompt, it's disclosed. So access control happens before retrieval returns, never after generation: filtering or redacting the model's output can't reliably remove what it read. OWASP lists the failure as LLM08, including "context leakage between users or queries" in shared vector stores, and calls for "permission-aware vector and embedding stores" ([AI & LLM Security](/docs/security/ai-security#the-owasp-top-10-for-llm-applications-2025)).
+Once a chunk is in the prompt, it's disclosed: quoted, paraphrased or summarized. So access control happens before retrieval returns, never after generation; filtering or redacting the model's output can't reliably remove what it read. OWASP lists the failure as LLM08, including "context leakage between users or queries" in shared vector stores, and calls for "permission-aware vector and embedding stores" ([AI & LLM Security](/docs/security/ai-security#the-owasp-top-10-for-llm-applications-2025)).
 
-- **Tenant scope from the authenticated context,** added by the retrieval layer, enforced again by row-level security on both tables ([Multi-Tenancy](/docs/architecture/multi-tenancy#enforce-it-in-the-database)). A test that retrieves with no tenant set expects an error, not every tenant's chunks.
-- **Permission filters inside both queries,** before ranking and `LIMIT`, by the rules in [Search](/docs/building-blocks/search#tenants-and-permissions-in-results). Filtering a top-20 list afterwards starves the context and makes recall depend on who's asking.
-- **Recheck the candidates against the source of truth** before building the prompt. The `reader_groups` copy lags a permission change by however long the rewrite takes; a join from the final candidates to the documents' current permissions closes that gap cheaply, because it runs over 20 rows. This is the advantage of keeping retrieval in the same database.
-- **Permission changes rewrite the copies,** in the same transaction as the change where possible, through the outbox otherwise.
-- **Agents retrieve as the user.** A retrieval tool an agent calls carries the user's identity and scope, never a service account that can read everything ([AI Agents in the Product](/docs/building-blocks/ai-agents)).
+- **Tenant scope from the authenticated context,** added by the retrieval layer, enforced again by row-level security on both tables ([Multi-Tenancy](/docs/architecture/multi-tenancy#enforce-it-in-the-database)). A test retrieving with no tenant set expects an error, not every tenant's chunks.
+- **Permission filters inside both queries,** before ranking and `LIMIT`, per [Search](/docs/building-blocks/search#tenants-and-permissions-in-results). Filtering a top-20 list afterwards starves the context and makes recall depend on who's asking.
+- **Recheck candidates against the source of truth** before building the prompt. The `reader_groups` copy lags a permission change by however long the rewrite takes; joining the final 20 candidates to the documents' current permissions closes that gap cheaply. That's the advantage of retrieval in the same database.
+- **Permission changes rewrite the copies,** in the same transaction where possible, through the outbox otherwise.
+- **Agents retrieve as the user.** An agent's retrieval tool carries the user's identity and scope, never a service account that reads everything ([AI Agents in the Product](/docs/building-blocks/ai-agents)).
 
 ## Deletion and Retention
 
-An embedding is not an anonymized summary. Morris et al. (EMNLP 2023) showed a method that "is able to recover 92% of 32-token text inputs exactly" from embeddings, and "can recover important personal information (full names) from a dataset of clinical notes." OWASP lists embedding inversion as a risk of its own. So a vector carries the classification of the text it came from ([Sensitive Data](/docs/security/sensitive-data#classify-every-field)), and dropping the `content` column while keeping vectors doesn't make a store safe to share or keep ([De-identification](/docs/data/de-identification#why-removing-names-isn-t-enough)).
+An embedding is not an anonymized summary. Morris et al. (EMNLP 2023) showed a method that "is able to recover 92% of 32-token text inputs exactly" from embeddings, and "can recover important personal information (full names) from a dataset of clinical notes." OWASP lists embedding inversion as its own risk. A vector carries the classification of its source text ([Sensitive Data](/docs/security/sensitive-data#classify-every-field)); dropping `content` while keeping vectors doesn't make a store safe to share or keep ([De-identification](/docs/data/de-identification#why-removing-names-isn-t-enough)).
 
-- **Deleting a document deletes its chunks and vectors.** The foreign keys above cascade, so one `DELETE` removes text, keyword vector and every model's embedding in one transaction. In an external vector store, the delete flows through the outbox and the reconciliation job checks it.
-- **Erasure reaches every derived copy:** chunks, embeddings in each model, contextual descriptions generated from the text, rerank and answer caches, prompt and retrieval logs, eval sets built from real questions, and backups on their own schedule ([Data Retention](/docs/building-blocks/data-retention#erasure-requests)).
-- **Retention follows the source.** A chunk can't outlive its document. Tickets purged on their schedule take their embeddings with them; a retention job that only knows about the `tickets` table leaves a searchable shadow.
-- **Vacuum after large deletes.** Deleted rows leave dead entries in the index until vacuum; pgvector notes "vacuuming can take a while for HNSW indexes" and suggests reindexing first to speed it up.
+- **Deleting a document deletes its chunks and vectors.** The foreign keys cascade, so one `DELETE` removes text, keyword vector and every model's embedding in one transaction. In an external vector store, the delete flows through the outbox and the reconciliation job checks it.
+- **Erasure reaches every derived copy:** chunks, embeddings in each model, contextual descriptions, rerank and answer caches, prompt and retrieval logs, eval sets built from real questions, and backups on their own schedule ([Data Retention](/docs/building-blocks/data-retention#erasure-requests)).
+- **Retention follows the source.** A chunk can't outlive its document. Purged tickets take their embeddings with them; a retention job that only knows the `tickets` table leaves a searchable shadow.
+- **Vacuum after large deletes.** Deleted rows leave dead index entries until vacuum; pgvector notes "vacuuming can take a while for HNSW indexes" and suggests reindexing first to speed it up.
 - **Purge by source.** The `source` column lets you delete everything ingested from one integration, account or time window, which is also the incident response to a poisoned source (next).
 
 ## Retrieved Text Is Untrusted Input
 
-Retrieval is how indirect prompt injection reaches a model: a document in a shared drive, a ticket from a customer, a web page an integration synced. Whatever instructions it contains arrive in the context looking like data, and no filter reliably tells them apart ([AI & LLM Security](/docs/security/ai-security#prompt-injection-is-unsolved)). A retrieval feature has private data and untrusted content by construction, two legs of the [lethal trifecta](/docs/security/ai-security#the-lethal-trifecta), so the third leg (a way to send data out) must be closed.
+Retrieval is how indirect prompt injection reaches a model: a document in a shared drive, a customer ticket, a synced web page. Their instructions arrive looking like data, and no filter reliably tells them apart ([AI & LLM Security](/docs/security/ai-security#prompt-injection-is-unsolved)). A retrieval feature has private data and untrusted content by construction, two legs of the [lethal trifecta](/docs/security/ai-security#the-lethal-trifecta), so the third (a way to send data out) must be closed.
 
-- **Delimit retrieved chunks as data,** with their IDs and sources, separate from instructions; it reduces injection without preventing it.
+- **Delimit retrieved chunks as data,** with IDs and sources, separate from instructions; it reduces injection without preventing it.
 - **No exfiltration channels in the answer.** Rendered links and images only to allowed domains, and no tools with outbound side effects in a retrieval-only feature ([Design Rules](/docs/security/ai-security#design-rules)).
 - **Provenance and write controls on the index.** Who wrote each source, how trusted it is, and which sources may be ingested at all, so a planted document can't become trusted context for every user ([Memory and Retrieval Poisoning](/docs/security/ai-security#memory-and-retrieval-poisoning)).
 - **Injection cases in the eval set:** documents that try to redirect the answer, leak other chunks or change the citation format.
 
 ## Cost
 
-Retrieval moves cost from every call (a huge prompt) to ingestion (embedding the corpus) and storage. Account each part per tenant, next to the generation costs [LLM Features](/docs/building-blocks/llm-features#cost) covers ([Cost & FinOps](/docs/operations/cost-and-finops#measure-cost-per-unit-not-just-in-total)).
+Retrieval moves cost from every call (a huge prompt) to ingestion (embedding the corpus) and storage. Account each part per tenant, beside the generation costs in [LLM Features](/docs/building-blocks/llm-features#cost) ([Cost & FinOps](/docs/operations/cost-and-finops#measure-cost-per-unit-not-just-in-total)).
 
-- **Embedding at ingestion.** Providers price embeddings per input token (OpenAI: "Usage is priced per input token"). The content hash skips unchanged chunks, which keeps routine re-ingestion close to free.
-- **Re-embedding is the big bill.** A model change re-embeds the whole corpus. Use batch APIs where offered, and budget it in the migration, not as a surprise.
-- **Contextualization is a one-time generation cost** per chunk, cheap with caching at Anthropic's quoted figure, but it repeats on every re-chunk.
-- **Storage and memory.** Dimensions times rows times bytes per dimension, plus the index. Smaller output dimensions, `halfvec` and binary quantization each cut it; the eval says how much quality each costs.
+- **Embedding at ingestion.** Providers price embeddings per input token (OpenAI: "Usage is priced per input token"). The content hash skips unchanged chunks, keeping routine re-ingestion near free.
+- **Re-embedding is the big bill.** A model change re-embeds the whole corpus. Use batch APIs where offered, and budget it in the migration.
+- **Contextualization is a one-time generation cost** per chunk, cheap with caching at Anthropic's figure, but repeated on every re-chunk.
+- **Storage and memory.** Dimensions times rows times bytes per dimension, plus the index. Smaller dimensions, `halfvec` and binary quantization each cut it; the eval says what quality each costs.
 - **Reranking is per query.** Price per search times question volume; the candidate count is the lever.
-- **Generation shrinks.** Twenty good chunks instead of a whole manual is fewer input tokens on every call. That saving is usually what pays for the rest; check that it does.
+- **Generation shrinks.** Twenty good chunks instead of a whole manual means fewer input tokens on every call. That saving usually pays for the rest; check that it does.
 
 ## Checklist
 
 - **Long context for small, shared, stable corpora;** retrieval for large, permissioned or changing data; fine-tuning for behavior, never facts.
 - **Postgres with pgvector and full-text** in the existing database, until a measured load or missing feature says otherwise.
-- **Chunks follow document structure,** carry their title path and offsets, fit every candidate model's input limit, and skip re-embedding when their hash is unchanged.
-- **Embedding model chosen on your labelled set,** with query and document input types set in the adapter and vectors normalized for the operator.
+- **Chunks follow document structure,** carry title path and offsets, fit every candidate model's input limit, and skip re-embedding when unchanged.
+- **Embedding model chosen on your labelled set,** query and document input types set in the adapter, vectors normalized for the operator.
 - **Model and dimensions stored on every vector;** queries embedded with the active model; migrations re-embed, build a new partial index, compare, then switch.
-- **HNSW by default,** `ef_search` raised per query where needed, iterative scans on (default from pgvector 1.0), large tenants partitioned, index recall measured against exact search.
+- **HNSW by default,** `ef_search` raised per query, iterative scans on (default from pgvector 1.0), large tenants partitioned, index recall measured against exact search.
 - **Hybrid retrieval fused by rank,** reranked within a deadline, strongest chunks first.
 - **Recall@k on a labelled set** for every pipeline change, separate from answer evals.
 - **Tenant and permission filters inside both queries,** candidates rechecked against current permissions before the prompt, agents retrieving as the user.

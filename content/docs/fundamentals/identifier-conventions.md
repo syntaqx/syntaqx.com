@@ -7,7 +7,7 @@ tags = ["ids", "uuid", "ulid", "mongodb", "database"]
 aliases = ["identifier-conventions"]
 +++
 
-An identifier is the value a system uses to point at one record and only that one: the `id` on a row, the last segment of `/invoices/…`, the reference in a webhook payload. Once it's issued, it spreads into foreign keys, URLs, logs, caches and other companies' databases, so changing its format later means migrating all of them. It's one of the few decisions worth getting right on day one.
+An identifier points at one record and only that one: the `id` on a row, the last segment of `/invoices/…`, the reference in a webhook payload. Once issued, it spreads into foreign keys, URLs, logs, caches and other companies' databases, so changing its format later means migrating all of them. It's one of the few decisions worth getting right on day one.
 
 Identifiers come from three places:
 
@@ -15,36 +15,36 @@ Identifiers come from three places:
 - **Sequences** are handed out by a single counter, usually the database: 1, 2, 3.
 - **Generated IDs** are created by any program on its own, from randomness, a clock, a name, or a mix: UUIDs, ULIDs, Snowflake IDs, MongoDB ObjectIds.
 
-Records almost always get a sequential or generated key, and natural keys stay on the row as data.
+Records almost always get a sequential or generated key; natural keys stay on the row as data.
 
 ## What I Choose
 
 My default is **UUID v7**: a 128-bit ID that starts with a millisecond timestamp and ends with random bits. Four questions decide an identifier format, and v7 answers them best for most data:
 
 - **Who generates it?** Anyone. Services, clients and batch jobs create IDs without asking a database, so a client knows an object's ID before the insert, and two systems never collide.
-- **What does it reveal?** When it was created, which is usually in the response as `created_at` anyway. It doesn't reveal how many rows exist or how fast they grow.
+- **What does it reveal?** When it was created, which is usually in the response as `created_at` anyway. Not how many rows exist or how fast they grow.
 - **How does it index?** Well. New IDs sort after old ones, so inserts append to the end of the index instead of landing at random.
-- **Who reads it?** Everything. It's a standard UUID, so databases store it in a native 16-byte type and every language, driver and log tool already parses it.
+- **Who reads it?** Everything. It's a standard UUID: databases store it in a native 16-byte type and every language, driver and log tool parses it.
 
 ### Why It Used to Be v4
 
-For most of the time UUIDs have existed, my default was v4. [RFC 4122](https://datatracker.ietf.org/doc/html/rfc4122) (July 2005) defined versions 1 through 5. Of the ones that don't need a name to hash, v1 embedded the generating machine's MAC address and a timestamp laid out so it doesn't sort, which left v4: random bits, revealing nothing, and available everywhere. PostgreSQL made that easy in version 13, which [added `gen_random_uuid()`](https://www.postgresql.org/docs/release/13.0/) to core; before that, UUID generation needed the `uuid-ossp` or `pgcrypto` extension.
+For most of UUIDs' history, my default was v4. [RFC 4122](https://datatracker.ietf.org/doc/html/rfc4122) (July 2005) defined versions 1 through 5. Of those that don't hash a name, v1 embedded the machine's MAC address and a timestamp laid out so it doesn't sort, which left v4: random, revealing nothing, available everywhere. PostgreSQL 13 [added `gen_random_uuid()`](https://www.postgresql.org/docs/release/13.0/) to core; before that, UUID generation needed the `uuid-ossp` or `pgcrypto` extension.
 
-The cost of v4 was always the index. [RFC 9562](https://datatracker.ietf.org/doc/html/rfc9562#section-2.1) says it plainly: versions that aren't time-ordered, "such as UUIDv4", have poor database-index locality. Teams that felt it built their own time-ordered formats outside the standard, and the RFC counts 16 of them, among them ULID, Twitter's Snowflake, Segment's KSUID and MongoDB's ObjectId. Each fixed the ordering, but each came with its own size, encoding and libraries.
+v4's cost was always the index. [RFC 9562](https://datatracker.ietf.org/doc/html/rfc9562#section-2.1) says versions that aren't time-ordered, "such as UUIDv4", have poor database-index locality. Teams built their own time-ordered formats outside the standard, and the RFC counts 16 of them, among them ULID, Twitter's Snowflake, Segment's KSUID and MongoDB's ObjectId. Each fixed the ordering with its own size, encoding and libraries.
 
-RFC 9562 (May 2024) folded that idea into the UUID layout as v7, and that's what moved my default. v7 keeps everything v4 gave me (generated anywhere, the same 16-byte type, the same columns and drivers) and fixes the index. Native support followed: [PostgreSQL 18](https://www.postgresql.org/docs/release/18.0/) (released September 25, 2025) generates it with `uuidv7()`, and Go 1.27 has it in the standard library. v4 is still my choice for one case: when the ID must not reveal when it was created.
+RFC 9562 (May 2024) folded that idea into the UUID layout as v7, and that moved my default. v7 keeps everything v4 gave me (generated anywhere, the same 16-byte type, columns and drivers) and fixes the index. [PostgreSQL 18](https://www.postgresql.org/docs/release/18.0/) (released September 25, 2025) generates it with `uuidv7()`, and Go 1.27 has it in the standard library. I still choose v4 when the ID must not reveal when it was created.
 
-Switching an existing table is cheap. v4 and v7 are both UUIDs, so the column takes either without a migration. Rows created before the switch just don't sort by time: paging by `id` still returns every row exactly once, but the old ones come back in random order, not creation order.
+Switching an existing table is cheap: the column takes either version without a migration. Rows created before the switch don't sort by time: paging by `id` still returns every row exactly once, but old ones come back in random order.
 
 ## Choosing Something Else
 
 v7 is where I start. These are the reasons I move off it:
 
-- **The key never leaves one database, and size matters.** Use an integer sequence: 8 bytes, fastest to index, and nothing outside the database ever sees it.
+- **The key never leaves one database, and size matters.** Use an integer sequence: 8 bytes, fastest to index, never seen outside the database.
 - **Creation time must stay private.** Use v4.
 - **The same input must always produce the same ID.** Use v5, or a name-based v8 when the names come from untrusted input.
 - **The ID must fit in a 64-bit integer.** Use a Snowflake-style ID, if you can assign every generator a machine ID.
-- **The database is MongoDB.** Keep its ObjectId for `_id`, unless other systems need to share the ID, in which case store a UUID.
+- **The database is MongoDB.** Keep its ObjectId for `_id`, unless other systems share the ID; then store a UUID.
 - **People type it, or it goes in a short link.** Add a short random string in its own column, and keep the v7 as the key.
 - **People quote it on a document.** Invoices and orders get a short number, a prefix and a counter like Stripe's `MYSHOP-1203`, in its own column beside the key.
 - **People read it in logs and support tickets.** Prefix the public form with the type, as Stripe does with `cus_` and `ch_`; TypeID does the same for a v7 (`user_01jcp6rxgpep8ahpyb9c74t74a`).
@@ -64,24 +64,22 @@ v7 is where I start. These are the reasons I move off it:
 | Short random string | 21 characters (Nano ID) | Anyone | Nothing | Poor | Short links and typed codes, beside the key |
 | Document number | Prefix and counter (`MYSHOP-1203`) | One counter per series | Count, per customer or account | Not a key | Invoices and orders, beside the key |
 
-The rest of this page covers each option in detail.
-
 ## Natural Keys
 
-A natural key is a value the record already has: an email address, a SKU, a government-issued number. It's tempting as a primary key because it's already unique, but it isn't stable. People change email addresses, products get re-numbered, and a typo fixed later becomes a cascade through every foreign key that copied it. Keep natural keys in unique columns, so they still prevent duplicates and match imports ([Imports and Exports](/docs/building-blocks/imports-and-exports)), and point everything else at a key that never changes.
+A natural key is a value the record already has: an email address, a SKU, a government-issued number. It's already unique, but it isn't stable. People change email addresses, products get re-numbered, and a typo fixed later cascades through every foreign key that copied it. Keep natural keys in unique columns, so they still prevent duplicates and match imports ([Imports and Exports](/docs/building-blocks/imports-and-exports)), and point everything else at a key that never changes.
 
 ## Auto-Increment Integers
 
-`BIGSERIAL` keys are small (8 bytes), fast, ordered and easy to read aloud. Their problems all come from being a single counter:
+`BIGSERIAL` keys are small (8 bytes), fast, ordered and easy to read aloud. Their problems come from being a single counter:
 
-- **They leak.** `/invoices/10482` tells a competitor how many invoices you've issued, and two invoices a week apart tell them your growth rate. Sequential IDs also make enumeration attacks trivial: increment and try the next one.
-- **They need one writer.** Only the database can hand them out, so a client can't create an ID before the insert, and two databases (a sharded table, a merger, an offline client) will collide.
+- **They leak.** `/invoices/10482` tells a competitor how many invoices you've issued, and two invoices a week apart give your growth rate. They also make enumeration attacks trivial: increment and try the next one.
+- **They need one writer.** Only the database hands them out, so a client can't create an ID before the insert, and two databases (a sharded table, a merger, an offline client) will collide.
 
-Use them inside a single database for things that are never exposed: join tables, internal queues, and warehouse tables where 8-byte keys measurably shrink indexes.
+Use them inside a single database for things never exposed: join tables, internal queues, and warehouse tables where 8-byte keys measurably shrink indexes.
 
 ## What a UUID Is
 
-A UUID (universally unique identifier) is a 128-bit value that any program can generate on its own, without asking a database or a central service, and with no practical chance of producing one that already exists. It's stored as 16 bytes and written as 32 hex digits in five groups:
+A UUID (universally unique identifier) is a 128-bit value any program can generate on its own, without a database or central service, with no practical chance of a duplicate. It's stored as 16 bytes and written as 32 hex digits in five groups:
 
 ```text
 01932c6c-7616-7590-a8db-cb4b0e4d1c8a
@@ -90,7 +88,7 @@ A UUID (universally unique identifier) is a 128-bit value that any program can g
               version: 7
 ```
 
-The first digit of the third group is the **version**, and it names the recipe that made the ID, not a release. v7 isn't an upgrade of v4, and v8 isn't the newest and best; they're different recipes for different jobs, all defined in [RFC 9562](https://datatracker.ietf.org/doc/html/rfc9562), which replaced RFC 4122 in 2024:
+The first digit of the third group is the **version**: the recipe that made the ID, not a release. v7 isn't an upgrade of v4, and v8 isn't the newest; they're recipes for different jobs, all defined in [RFC 9562](https://datatracker.ietf.org/doc/html/rfc9562), which replaced RFC 4122 in 2024:
 
 | Version | Recipe | Where it stands |
 | ------- | ------ | --------------- |
@@ -107,20 +105,20 @@ Three ideas cover almost every need: **time-ordered** (v7), **random** (v4) and 
 
 ## UUID v7
 
-A [UUID v7](https://datatracker.ietf.org/doc/html/rfc9562#section-5.7) puts the time first: a 48-bit Unix timestamp in milliseconds, then the version and variant, then 74 random bits. Because the time leads, v7 IDs sort in the order they were made.
+A [UUID v7](https://datatracker.ietf.org/doc/html/rfc9562#section-5.7) puts the time first: a 48-bit Unix timestamp in milliseconds, then the version and variant, then 74 random bits, so v7 IDs sort in the order they were made.
 
 ```text
 01932c6c-7616-7590-a8db-cb4b0e4d1c8a
 ```
 
-- **Generated anywhere.** Services, clients and batch jobs create IDs without asking anyone, so a client knows an object's ID before the insert.
-- **Index-friendly.** A database index is a sorted tree. A new v7 sorts after everything before it, so inserts land on the last page; a random key lands anywhere, so the database splits full pages to make room and has to keep more of the index in memory. On large tables that's the difference that matters most against v4.
+- **Generated anywhere.** A client knows an object's ID before the insert, without asking anyone.
+- **Index-friendly.** A database index is a sorted tree. A new v7 sorts after everything before it, so inserts land on the last page; a random key lands anywhere, so the database splits full pages and keeps more of the index in memory. On large tables that's the biggest difference from v4.
 - **Sorted by creation.** Sorting by `id` is sorting by creation time, which makes cursor pagination simple ([Pagination](/docs/requests/pagination)).
 
 What it costs:
 
-- **It reveals when it was created,** to the millisecond. Usually that's fine, since `created_at` is in the response anyway. When creation time is itself sensitive (an anonymous report, a signup that shouldn't be correlated with an event), use v4, as [RFC 9562](https://datatracker.ietf.org/doc/html/rfc9562#section-8) recommends for security-sensitive uses.
-- **Order within a millisecond isn't guaranteed.** Two IDs from the same millisecond share a timestamp, so their order comes down to the random bits, unless the generator uses one of RFC 9562's monotonic methods (a counter or extra clock precision in the bits after the timestamp). If two IDs from the same millisecond must sort in creation order, use a generator that does, or don't depend on it.
+- **It reveals when it was created,** to the millisecond. Usually fine, since `created_at` is in the response anyway. When creation time is sensitive (an anonymous report, a signup that shouldn't be correlated with an event), use v4, as [RFC 9562](https://datatracker.ietf.org/doc/html/rfc9562#section-8) recommends for security-sensitive uses.
+- **Order within a millisecond isn't guaranteed.** Two IDs from the same millisecond share a timestamp, so the random bits decide their order, unless the generator uses one of RFC 9562's monotonic methods (a counter or extra clock precision after the timestamp). If that order matters, use such a generator, or don't depend on it.
 
 ```sql
 -- PostgreSQL 18+
@@ -131,7 +129,7 @@ CREATE TABLE posts (
 );
 ```
 
-PostgreSQL 18 generates v7 natively with `uuidv7()`. On older versions, generate it in the application. Go has it in the standard library since 1.27 ([`uuid`](https://pkg.go.dev/uuid), no third-party package), and its `NewV7` returns IDs that sort in increasing order unless the system clock moves backwards, which covers the same-millisecond case above:
+PostgreSQL 18 generates v7 with `uuidv7()`; on older versions, generate it in the application. Go has it in the standard library since 1.27 ([`uuid`](https://pkg.go.dev/uuid)), and its `NewV7` returns increasing IDs unless the system clock moves backwards, which covers the same-millisecond case:
 
 ```go tab="Go"
 id := uuid.NewV7() // standard library, Go 1.27+
@@ -145,7 +143,7 @@ id.to_string()           // 01932c6c-7616-7590-a8db-cb4b0e4d1c8a
 
 ## UUID v4
 
-Everything except the version and variant is random: 122 bits, nothing else.
+Everything except the version and variant is random: 122 bits.
 
 ```text
 f47ac10b-58cc-4372-a567-0e02b2c3d479
@@ -161,14 +159,14 @@ let id = Uuid::new_v4(); // uuid crate, "v4" feature
 
 In a browser or Node, [`crypto.randomUUID()`](https://developer.mozilla.org/en-US/docs/Web/API/Crypto/randomUUID) returns one. Use v4 when the ID must reveal nothing, including when it was made. The cost is index locality: on a large, write-heavy table, random inserts mean more page splits, cache misses and write amplification.
 
-Random isn't secret. RFC 9562 says not to assume any UUID is [hard to guess](https://datatracker.ietf.org/doc/html/rfc9562#section-8), and never to let possession of one grant access. A v4 in a URL still needs an authorization check behind it.
+Random isn't secret. RFC 9562 says not to assume any UUID is [hard to guess](https://datatracker.ietf.org/doc/html/rfc9562#section-8), and never to let possession of one grant access. A v4 in a URL still needs an authorization check.
 
 ## UUID v5
 
-Every version above makes a new ID each time you call it. A [v5](https://datatracker.ietf.org/doc/html/rfc9562#section-5.5) UUID is computed instead: hash a **namespace** and a **name** with SHA-1, keep the first 128 bits, and set the version and variant. The same namespace and name always produce the same ID, on any machine, in any language.
+The versions above make a new ID on every call. A [v5](https://datatracker.ietf.org/doc/html/rfc9562#section-5.5) UUID is computed: hash a **namespace** and a **name** with SHA-1, keep the first 128 bits, and set the version and variant. The same namespace and name always produce the same ID, on any machine, in any language.
 
-- **The name** is whatever identifies the thing: a URL, a source system's key, a fixture label like `user-admin`.
-- **The namespace** is itself a UUID that keeps names from different domains apart, so `42` in your users namespace and `42` in your orders namespace give different IDs. RFC 9562 predefines four (DNS names, URLs, ISO OIDs and X.500 names). For your own, generate a v4 or v7 once, as the RFC [recommends](https://datatracker.ietf.org/doc/html/rfc9562#section-6.6), and hard-code it.
+- **The name** identifies the thing: a URL, a source system's key, a fixture label like `user-admin`.
+- **The namespace** is a UUID that keeps domains apart, so `42` in your users namespace and `42` in your orders namespace give different IDs. RFC 9562 predefines four (DNS names, URLs, ISO OIDs and X.500 names). For your own, generate a v4 or v7 once, as the RFC [recommends](https://datatracker.ietf.org/doc/html/rfc9562#section-6.6), and hard-code it.
 
 ```go tab="Go"
 uuid.NewSHA1(uuid.NameSpaceURL, []byte("https://example.com/users/42")) // github.com/google/uuid; the standard library has no v5
@@ -188,8 +186,8 @@ uuid.uuid5(uuid.NAMESPACE_URL, "https://example.com/users/42")
 
 Where that pays off:
 
-- **Deterministic tests.** Fixtures built from readable names get the same IDs on every run and every machine, so snapshots, golden files and seed data stay stable, and a failing assertion shows an ID you can trace back to `user-admin` instead of a fresh random value ([Deterministic Fixtures](/docs/quality/testing#deterministic-fixtures)).
-- **Idempotent imports.** Derive each imported record's ID from the source system's key, and re-running the import finds the rows it already made instead of duplicating them. Keep that derived ID in its own unique column and give the row a v7 primary key: RFC 9562 [cautions](https://datatracker.ietf.org/doc/html/rfc9562#section-6.13) against name-based UUIDs as primary keys, because the ID changes whenever the name does.
+- **Deterministic tests.** Fixtures built from readable names get the same IDs on every run and machine, so snapshots, golden files and seed data stay stable, and a failing assertion shows an ID you can trace back to `user-admin` ([Deterministic Fixtures](/docs/quality/testing#deterministic-fixtures)).
+- **Idempotent imports.** Derive each imported record's ID from the source system's key, and a re-run finds the rows it already made instead of duplicating them. Keep that derived ID in its own unique column and give the row a v7 primary key: RFC 9562 [cautions](https://datatracker.ietf.org/doc/html/rfc9562#section-6.13) against name-based UUIDs as primary keys, because the ID changes whenever the name does.
 - **Shared identity without a mapping table.** Two systems that agree on a namespace compute the same ID for the same entity independently.
 
 A fixture helper is a few lines:
@@ -216,70 +214,70 @@ fn fixture_id(name: &str) -> Uuid {
 let admin_id = fixture_id("user-admin"); // the same ID on every run
 ```
 
-Don't use v5 where a user can guess the input. Anyone who knows the namespace and the name can compute the ID, so it's no access control, and it can leak the input it was derived from.
+Don't use v5 where a user can guess the input. Anyone who knows the namespace and name can compute the ID, so it's no access control, and it can leak the input.
 
 ### Why Not v3, and Where v8 Fits
 
-v3 is the same recipe with MD5 in place of SHA-1, and RFC 9562 says to use [v5 instead](https://datatracker.ietf.org/doc/html/rfc9562#section-5.3) where possible. Both hashes are broken in the cryptographic sense: it's possible to construct two different inputs that hash to the same value ([MD5](https://datatracker.ietf.org/doc/html/rfc6151), [SHA-1](https://shattered.io/), first shown in 2017). That's why Go left v3 and v5 out of its standard library; the [design notes](https://github.com/golang/go/issues/62026#issuecomment-4209523935) call both algorithms "cryptographically broken" and expect people who want hashed IDs to use v8.
+v3 is the same recipe with MD5 instead of SHA-1, and RFC 9562 says to use [v5 instead](https://datatracker.ietf.org/doc/html/rfc9562#section-5.3) where possible. Both hashes are cryptographically broken: two different inputs can be constructed to hash to the same value ([MD5](https://datatracker.ietf.org/doc/html/rfc6151), [SHA-1](https://shattered.io/), first shown in 2017). That's why Go left v3 and v5 out of its standard library; the [design notes](https://github.com/golang/go/issues/62026#issuecomment-4209523935) call both algorithms "cryptographically broken" and expect people who want hashed IDs to use v8.
 
-A broken hash only matters here when an attacker chooses the names and two names landing on one ID would hurt, such as names taken from user input that could be steered onto another account's record. Test fixtures, import keys and URLs you control aren't that case, and v5 is the one name-based recipe every language computes identically, so it's still my choice there.
+A broken hash only matters when an attacker chooses the names and a collision would hurt, such as user-supplied names steered onto another account's record. Test fixtures, import keys and URLs you control aren't that case, and v5 is the one name-based recipe every language computes identically, so I still choose it there.
 
-When the names do come from untrusted input, RFC 9562 puts name-based IDs on SHA-256 or newer [in the v8 space](https://datatracker.ietf.org/doc/html/rfc9562#appendix-B.2). v8 is the custom version: the RFC fixes only the version and variant bits and leaves the other 122 to you, so its [uniqueness "MUST NOT be assumed"](https://datatracker.ietf.org/doc/html/rfc9562#section-5.8) and two libraries won't derive the same ID from the same name. Even the RFC's own SHA-256 example comes with a note that it hasn't been rigorously tested and that implementers should design their own. Use v8 only when every system that derives these IDs runs your code.
+For untrusted names, RFC 9562 puts name-based IDs on SHA-256 or newer [in the v8 space](https://datatracker.ietf.org/doc/html/rfc9562#appendix-B.2). v8 is the custom version: the RFC fixes only the version and variant bits and leaves the other 122 to you, so its [uniqueness "MUST NOT be assumed"](https://datatracker.ietf.org/doc/html/rfc9562#section-5.8) and two libraries won't derive the same ID from the same name. The RFC's own SHA-256 example notes it hasn't been rigorously tested and that implementers should design their own. Use v8 only when every system deriving these IDs runs your code.
 
 ### v1 and v6
 
 - **v1** embeds a timestamp and a node ID (historically the MAC address) in an order that doesn't sort. Don't create new ones.
-- **v6** is v1 reordered to sort by time. It exists for systems migrating from v1; the RFC says everything else [should use v7](https://datatracker.ietf.org/doc/html/rfc9562#section-5.6).
+- **v6** is v1 reordered to sort by time, for systems migrating from v1; the RFC says everything else [should use v7](https://datatracker.ietf.org/doc/html/rfc9562#section-5.6).
 
 ## Other Time-Ordered Formats
 
-These are the formats that solved v4's index problem before v7 existed. They all put time first so new IDs sort last; they differ in size and encoding.
+These solved v4's index problem before v7 existed. All put time first so new IDs sort last; they differ in size and encoding.
 
-- **[ULID](https://github.com/ulid/spec)** is v7's idea in a different encoding: a 48-bit millisecond timestamp and 80 random bits, written as 26 characters of Crockford Base32, case-insensitive, no dashes. It's nicer in a URL, but most databases have a native 16-byte UUID type and no ULID type, so ULIDs usually end up stored as strings, larger and slower. Prefer v7 unless the string form genuinely matters.
-- **[Snowflake](https://github.com/twitter-archive/snowflake/tree/snowflake-2010)**, Twitter's format, fits in 64 bits: a 41-bit millisecond timestamp from a custom epoch, a 10-bit machine ID and a 12-bit per-machine sequence. Fitting a `BIGINT` is its whole advantage, and the machine ID is its cost: every generator needs a unique one assigned, which is exactly the coordination UUIDs avoid. Choose it only when the ID has to be a 64-bit integer.
-- **[KSUID](https://github.com/segmentio/ksuid)**, from Segment, is 20 bytes: a 32-bit timestamp from a 2014 epoch and 128 random bits, written as 27 base62 characters. It's larger than a UUID and has no native column type. I keep it where a system already uses it and don't start new ones on it.
+- **[ULID](https://github.com/ulid/spec)** is v7's idea in another encoding: a 48-bit millisecond timestamp and 80 random bits, written as 26 characters of Crockford Base32, case-insensitive, no dashes. It's nicer in a URL, but most databases have a native UUID type and no ULID type, so ULIDs usually end up stored as strings, larger and slower. Prefer v7 unless the string form matters.
+- **[Snowflake](https://github.com/twitter-archive/snowflake/tree/snowflake-2010)**, Twitter's format, fits in 64 bits: a 41-bit millisecond timestamp from a custom epoch, a 10-bit machine ID and a 12-bit per-machine sequence. Fitting a `BIGINT` is its whole advantage; the cost is that every generator needs a unique machine ID assigned, which is the coordination UUIDs avoid. Choose it only when the ID must be a 64-bit integer.
+- **[KSUID](https://github.com/segmentio/ksuid)**, from Segment, is 20 bytes: a 32-bit timestamp from a 2014 epoch and 128 random bits, written as 27 base62 characters. It's larger than a UUID with no native column type. I keep it where a system already uses it and don't start new ones on it.
 
 ## MongoDB ObjectId
 
-MongoDB's default `_id` is an [ObjectId](https://www.mongodb.com/docs/manual/reference/bson-types/#objectid): 12 bytes, made of a 4-byte timestamp in seconds, a 5-byte random value generated once per client process, and a 3-byte counter. If an inserted document has no `_id`, the driver generates one.
+MongoDB's default `_id` is an [ObjectId](https://www.mongodb.com/docs/manual/reference/bson-types/#objectid): 12 bytes, made of a 4-byte timestamp in seconds, a 5-byte random value generated once per client process, and a 3-byte counter. The driver generates one if an inserted document has no `_id`.
 
-- **It's time-ordered, roughly.** The timestamp comes first, so ObjectIds sort approximately by creation time. MongoDB's documentation is explicit that the order isn't exact: IDs from the same second have no guaranteed order, and different clients' clocks disagree.
+- **It's roughly time-ordered.** ObjectIds sort approximately by creation time, but MongoDB's documentation says the order isn't exact: IDs from the same second have no guaranteed order, and clients' clocks disagree.
 - **It reveals creation time to the second.** `ObjectId.getTimestamp()` reads it back, and so can anyone who sees the ID.
-- **It's MongoDB's format.** Other databases and languages don't have a native type for it, so it travels as a 24-character hex string.
+- **It's MongoDB's format.** Other databases and languages have no native type for it, so it travels as a 24-character hex string.
 
-Inside MongoDB I keep ObjectId for `_id`. It's generated anywhere, indexes well and every driver supports it. When the ID has to be shared with systems outside MongoDB, I store a UUID instead: MongoDB has a binary [UUID subtype](https://www.mongodb.com/docs/manual/reference/bson-types/#binary-data), and the application generates a v7 for it. MongoDB's own [`UUID()`](https://www.mongodb.com/docs/manual/reference/method/UUID/) helper generates v4 by default, so don't rely on it when you want time order.
+Inside MongoDB I keep ObjectId for `_id`: it's generated anywhere, indexes well and every driver supports it. When the ID is shared with systems outside MongoDB, I store a UUID instead, using MongoDB's binary [UUID subtype](https://www.mongodb.com/docs/manual/reference/bson-types/#binary-data) and a v7 from the application. MongoDB's [`UUID()`](https://www.mongodb.com/docs/manual/reference/method/UUID/) helper generates v4 by default, so don't rely on it for time order.
 
 ## Short Random Strings
 
-Sometimes the ID is for a person to type or share: a short link, an invite code, a code read over the phone. A 36-character UUID is too long for that. [Nano ID](https://github.com/ai/nanoid) is the common answer: 21 URL-safe characters (`A-Za-z0-9_-`) carrying about 126 random bits, close to v4's 122.
+Some IDs are for a person to type or share: a short link, an invite code, a code read over the phone. A 36-character UUID is too long. [Nano ID](https://github.com/ai/nanoid) is the common answer: 21 URL-safe characters (`A-Za-z0-9_-`) carrying about 126 random bits, close to v4's 122.
 
-Treat these as a second, public column, not the key. Generate them randomly, put a unique constraint on them, and keep the v7 as the primary key that everything joins on. A shorter code than 21 characters is fine for things like invite codes, but fewer random bits make collisions and guessing more likely, so check for collisions on insert and rate-limit lookups. Running a short-link service around these codes (the domain, redirects, abuse and expiry) is [Short Links](/docs/building-blocks/short-links).
+Treat these as a second, public column, not the key. Generate them randomly, put a unique constraint on them, and keep the v7 as the primary key everything joins on. Codes shorter than 21 characters are fine for things like invites, but fewer random bits make collisions and guessing likelier, so check for collisions on insert and rate-limit lookups. Running a short-link service (domain, redirects, abuse, expiry) is [Short Links](/docs/building-blocks/short-links).
 
 ## Document Numbers
 
-Invoices, orders and credit notes need a number people quote on the phone and print on paper, and tax rules can require it to run in sequence. That's a second identifier beside the key, not the key. Stripe's invoices show the split: each has an [`id`](https://docs.stripe.com/api/invoices/object) like `in_1MtHbELkdIwHu7ixl4OzzPMv` that the API uses, and a `number` that appears on the invoice and in the emails the customer receives.
+Invoices, orders and credit notes need a number people quote on the phone and print on paper, and tax rules can require it to run in sequence. That's a second identifier beside the key. Stripe's invoices show the split: each has an [`id`](https://docs.stripe.com/api/invoices/object) like `in_1MtHbELkdIwHu7ixl4OzzPMv` that the API uses, and a `number` that appears on the invoice and in the customer's emails.
 
 Stripe [builds that number](https://docs.stripe.com/invoicing/customize) from a prefix and a counter, such as `MYSHOP-1203`:
 
-- **The prefix** is 1 to 12 uppercase letters or digits. Stripe assigns one, and you can set your own for the account or for each customer.
+- **The prefix** is 1 to 12 uppercase letters or digits. Stripe assigns one; you can set your own for the account or each customer.
 - **The counter** starts at `0001` by default. You can move it forward, but only past every number already used.
-- **The scheme** is either per customer or per account. Per customer, each customer gets their own prefix and sequence (`TYPGRA-0001`, `TYPGRA-0002`), which Stripe notes doesn't expose your total number of invoices. Per account, one sequence runs across every customer (`RKTRIDE-0001`, `RKTRIDE-0002`), which the EU and UK typically require, so Stripe picks the default by the account's country.
-- **Nothing is reused.** The full number is unique across the account in both schemes, and a prefix can't be taken again, even after the customer who had it stops using it.
+- **The scheme** is per customer or per account. Per customer, each customer gets their own prefix and sequence (`TYPGRA-0001`, `TYPGRA-0002`), which Stripe notes doesn't expose your total number of invoices. Per account, one sequence runs across every customer (`RKTRIDE-0001`, `RKTRIDE-0002`), which the EU and UK typically require, so Stripe picks the default by the account's country.
+- **Nothing is reused.** The full number is unique across the account in both schemes, and a prefix can't be taken again, even after its customer stops using it.
 
-Two things carry over to my own systems. An account-wide sequence leaks volume exactly as an integer key does, so I number per customer (or per tenant) wherever the jurisdiction allows it. And the number is assigned when the document is issued, from a counter that can't skip; a database sequence can, so it's the wrong tool ([Numbering](/docs/building-blocks/generated-documents#numbering) has the counter table).
+Two things carry over to my own systems. An account-wide sequence leaks volume like an integer key, so I number per customer (or per tenant) wherever the jurisdiction allows. And the number is assigned at issue, from a counter that can't skip; a database sequence can skip, so it's the wrong tool ([Numbering](/docs/building-blocks/generated-documents#numbering) has the counter table).
 
 ## Prefixed Public IDs
 
-A prefix makes an ID say what it points at. Stripe's customers have IDs like [`cus_NffrFeUfNV2Hib`](https://docs.stripe.com/api/customers/object) and its charges like [`ch_3MmlLrLkdIwHu7ix0snN0B15`](https://docs.stripe.com/api/charges/object), so a stray ID in a log line or a support ticket is identifiable at a glance, and passing a charge ID where a customer ID belongs fails visibly.
+A prefix makes an ID say what it points at. Stripe's customers have IDs like [`cus_NffrFeUfNV2Hib`](https://docs.stripe.com/api/customers/object) and its charges like [`ch_3MmlLrLkdIwHu7ix0snN0B15`](https://docs.stripe.com/api/charges/object), so a stray ID in a log or ticket is identifiable at a glance, and passing a charge ID where a customer ID belongs fails visibly.
 
-The prefix belongs to the public form, not the storage. Store the UUID in a `UUID` column and add the prefix (and any shorter encoding) when the ID leaves the API, stripping and checking it on the way back in. That keeps the database type native and the prefix free to change.
+The prefix belongs to the public form, not storage. Store the UUID in a `UUID` column, add the prefix (and any shorter encoding) when the ID leaves the API, and strip and check it on the way in. The database type stays native and the prefix stays free to change.
 
-UUIDs take a prefix as well as any other key, and two encodings are worth knowing:
+Two encodings for UUIDs are worth knowing:
 
-- **[TypeID](https://github.com/jetify-com/typeid)** is a written [specification](https://github.com/jetify-com/typeid/tree/main/spec) (v0.3.0), "inspired by Stripe IDs": a lowercase prefix of up to 63 letters and underscores, an underscore, then a v7 UUID encoded as 26 characters of lowercase Crockford Base32, the same alphabet ULID uses. The v7 `01932c6c-7616-7590-a8db-cb4b0e4d1c8a` from earlier becomes `user_01jcp6rxgpep8ahpyb9c74t74a`. Because the suffix is a v7, TypeIDs still sort by creation time. Jetify maintains the Go and TypeScript implementations, and the community maintains others, including Rust's [`type-safe-id`](https://github.com/conradludgate/type-safe-id).
-- **[`prefixed_uuids`](https://github.com/minhajuddin/prefixed_uuids)** is a small Go package, also inspired by Stripe, that writes the UUID's 16 bytes in URL-safe base64 after a dot: `user.AZXje_k_dRiprKK-aEY8fg`. The dot is deliberate, since `_` and `-` belong to the base64url alphabet. Prefixes are registered up front, and decoding rejects an unknown prefix or a prefix for the wrong entity.
+- **[TypeID](https://github.com/jetify-com/typeid)** is a written [specification](https://github.com/jetify-com/typeid/tree/main/spec) (v0.3.0), "inspired by Stripe IDs": a lowercase prefix of up to 63 letters and underscores, an underscore, then a v7 UUID encoded as 26 characters of lowercase Crockford Base32, ULID's alphabet. The v7 `01932c6c-7616-7590-a8db-cb4b0e4d1c8a` from earlier becomes `user_01jcp6rxgpep8ahpyb9c74t74a`. The suffix is a v7, so TypeIDs still sort by creation time. Jetify maintains the Go and TypeScript implementations; the community maintains others, including Rust's [`type-safe-id`](https://github.com/conradludgate/type-safe-id).
+- **[`prefixed_uuids`](https://github.com/minhajuddin/prefixed_uuids)** is a small Go package, also inspired by Stripe, that writes the UUID's 16 bytes in URL-safe base64 after a dot: `user.AZXje_k_dRiprKK-aEY8fg`. The dot is deliberate, since `_` and `-` belong to the base64url alphabet. Prefixes are registered up front, and decoding rejects an unknown prefix or one for the wrong entity.
 
-I use TypeID when IDs cross language boundaries, because a written spec is what makes a Go service and a TypeScript client produce and accept the same string. Either way the database keeps a plain `UUID` column: the encoding happens at the API boundary. TypeID's own [SQL helpers](https://github.com/jetify-com/typeid-sql) can store a prefix and a native UUID side by side, but a column that only ever holds users doesn't need to store the word `user` on every row.
+I use TypeID when IDs cross language boundaries, because a written spec makes a Go service and a TypeScript client produce and accept the same string. Either way the database keeps a plain `UUID` column and the encoding happens at the API boundary. TypeID's [SQL helpers](https://github.com/jetify-com/typeid-sql) can store a prefix and a native UUID side by side, but a column that only holds users doesn't need the word `user` on every row.
 
 ## Conventions
 

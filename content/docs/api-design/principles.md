@@ -8,13 +8,13 @@ tags = ["api", "design", "rest"]
 aliases = ["api-design-principles"]
 +++
 
-An API's real users are the people who integrate against it at 11 p.m. with a deadline. Every rule here exists to make their first guess correct: having used one endpoint, they can predict the next without reading its docs. Consistency is the feature, and a clever exception in one endpoint costs every integrator a lookup, forever. These rules build directly on the method and status-code promises in [REST & HTTP Verbs](/docs/fundamentals/rest-http-verbs).
+An API's real users integrate against it at 11 p.m. with a deadline. Every rule here makes their first guess correct: having used one endpoint, they can predict the next without its docs. Consistency is the feature; a clever exception costs every integrator a lookup, forever. These rules build on the method and status-code promises in [REST & HTTP Verbs](/docs/fundamentals/rest-http-verbs).
 
 ## Resources, Methods, Status Codes
 
-- **URLs name things, methods say what you're doing to them.** `GET /uuid`, not `GET /generateUuid`. Verb-shaped URLs push intent into names, where caches, retries and tooling can't see it.
-- **Status codes carry the outcome.** `2xx` worked, `4xx` means the client should change something, `5xx` means the server failed. Every HTTP client, proxy, monitor and retry library already understands that, so there's no `"success": true` in the body to disagree with the status.
-- **`400` and `422` mean different things.** `400` is a request the server couldn't parse (bad JSON, a missing header); `422` is a well-formed request with invalid values. A client can branch on the code alone: fix the format, or fix the data. See [Error Responses](/docs/requests/error-responses).
+- **URLs name things, methods say what you're doing to them.** `GET /uuid`, not `GET /generateUuid`. Verb-shaped URLs hide intent from caches, retries and tooling.
+- **Status codes carry the outcome.** `2xx` worked, `4xx` means the client should change something, `5xx` means the server failed. Every HTTP client, proxy, monitor and retry library understands that, so no `"success": true` in the body can disagree with the status.
+- **`400` and `422` mean different things.** `400` is a request the server couldn't parse (bad JSON, a missing header); `422` is a well-formed request with invalid values. The client knows from the code alone whether to fix the format or the data. See [Error Responses](/docs/requests/error-responses).
 
 ## Bodies Carry Resources, Headers Carry Metadata
 
@@ -35,26 +35,26 @@ A single resource is a JSON object. A list is a JSON array. No envelope.
 ]
 ```
 
-The common alternative wraps every response in an envelope, the payload under `data` beside a `meta` object for pagination and counts. I don't:
+The common alternative wraps the payload in an envelope, under `data` beside a `meta` object for pagination and counts. I don't:
 
-- **The envelope is noise on every response.** Every client unwraps `data` on every call, forever, to get the thing it asked for.
-- **HTTP already has a place for metadata.** Pagination goes in the `Link` header ([RFC 8288](https://datatracker.ietf.org/doc/html/rfc8288)), rate limits in `RateLimit`, versions in `Api-Version`, tracing in `Request-Id`. Generic HTTP tooling reads headers without knowing your body schema.
-- **The same resource has the same shape everywhere.** A payment looks the same in `GET /payments/{id}`, in a list, and in a webhook. With envelopes, each context tends to grow its own wrapper.
+- **The envelope is noise.** Every client unwraps `data` on every call, forever.
+- **HTTP already has a place for metadata.** Pagination goes in the `Link` header ([RFC 8288](https://datatracker.ietf.org/doc/html/rfc8288)), rate limits in `RateLimit`, versions in `Api-Version`, tracing in `Request-Id`. Generic tooling reads headers without knowing your body schema.
+- **A resource has one shape everywhere.** A payment looks the same in `GET /payments/{id}`, in a list, and in a webhook; envelopes tend to grow a wrapper per context.
 
-GitHub's REST API works this way, the most widely used proof that unwrapped responses scale. Naming and types inside the body are in [JSON Field Conventions](/docs/requests/json-conventions).
+GitHub's REST API, the most widely used example, shows unwrapped responses scale. Naming and types inside the body are in [JSON Field Conventions](/docs/requests/json-conventions).
 
 ## Content Negotiation
 
-JSON is the default. Where an endpoint can return another representation of the same resource, the client asks with `Accept`, instead of the API growing parallel URLs like `/report.csv`:
+JSON is the default. For another representation of the same resource, the client asks with `Accept` instead of using parallel URLs like `/report.csv`:
 
 ```http
 GET /reports/01932c6c-7616-7590-a8db-cb4b0e4d1c8a
 Accept: text/csv
 ```
 
-- One URL per resource, many representations. Links, caches and permissions don't fork per format.
+- One URL per resource, many representations, so links, caches and permissions don't fork per format.
 - Responses that vary by `Accept` send `Vary: Accept`, so caches don't serve CSV to a client that asked for JSON.
-- A client asking for a format the endpoint can't produce gets `406 Not Acceptable`, not JSON it didn't ask for.
+- A format the endpoint can't produce gets `406 Not Acceptable`, not unrequested JSON.
 
 ## Versioning
 
@@ -66,9 +66,9 @@ Clients pin a dated version with the `Api-Version` header. Additive changes ship
 Request-Id: 01a1648f-c612-79f6-9e96-d0e9005fb00c
 ```
 
-A unique ID on every response, success or error, logged on every line the server writes for that request. When an integrator reports a problem, the ID turns "it failed around 3 p.m." into a single search, so clients should log it next to their own errors. See [Request IDs](/docs/observability/overview#request-ids).
+Every response, success or error, carries a unique ID logged on every server log line for that request. When an integrator reports a problem, it turns "it failed around 3 p.m." into one search, so clients should log it beside their own errors. See [Request IDs](/docs/observability/overview#request-ids).
 
-The header has no `X-` prefix: [RFC 6648](https://datatracker.ietf.org/doc/html/rfc6648) deprecated the convention because "experimental" headers become permanent and then can never be renamed.
+No `X-` prefix: [RFC 6648](https://datatracker.ietf.org/doc/html/rfc6648) deprecated it because "experimental" headers become permanent and can never be renamed.
 
 ## Request Headers
 

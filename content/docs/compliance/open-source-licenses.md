@@ -6,9 +6,9 @@ order = 909
 tags = ["compliance", "licensing", "open-source", "spdx", "supply-chain", "legal"]
 +++
 
-Almost every product is mostly other people's code, and every piece of it arrived with a license: a set of conditions under which you may copy, change and ship it. Most of those conditions are easy (keep a copyright notice), a few are expensive (publish your source), and some aren't open source at all (don't offer it as a service). None of them are visible in a lockfile. The engineering job is knowing which licenses are in what you ship, knowing which ones your way of shipping triggers, and catching the expensive ones in review instead of in an acquirer's audit.
+Almost every product is mostly other people's code, each piece under a license: conditions for copying, changing and shipping it. Most are easy (keep a copyright notice), a few are expensive (publish your source), and some aren't open source at all (don't offer it as a service). None show in a lockfile. The engineering job is knowing which licenses are in what you ship, which ones your way of shipping triggers, and catching the expensive ones in review instead of an acquirer's audit.
 
-This isn't legal advice. Licenses are contracts and copyright grants, and how they apply to your product depends on facts and jurisdiction; the last section says when a lawyer needs to be in the room. What follows is how an engineering organization makes their decisions cheap to enforce. Vetting a dependency's health and security is [Dependencies & Upgrades](/docs/development/dependencies); SBOMs as a vulnerability tool are in [Vulnerability Management](/docs/security/vulnerability-management#finding-them).
+This isn't legal advice. Licenses are contracts and copyright grants, and how they apply depends on facts and jurisdiction; the last section says when to bring in a lawyer. What follows is how an engineering organization makes its license decisions cheap to enforce. Vetting a dependency's health and security is [Dependencies & Upgrades](/docs/development/dependencies); SBOMs for vulnerabilities are in [Vulnerability Management](/docs/security/vulnerability-management#finding-them).
 
 ## The Families
 
@@ -22,53 +22,53 @@ Licenses sort into five families by what they ask of you:
 | **Network copyleft** | AGPL-3.0 | The GPL's terms, plus source for users who interact with a modified version over a network | Distribution, or network use of a modified version |
 | **Source-available** | BUSL-1.1, SSPL-1.0, Elastic-2.0 | Varies; typically no competing hosted service | Use, as the license defines it |
 
-The first four are open source: they meet the Open Source Definition, whose sixth criterion says a license "must not restrict anyone from making use of the program in a specific field of endeavor". The fifth family fails exactly that test, which is why it gets its own row and its own review.
+The first four meet the Open Source Definition, whose sixth criterion says a license "must not restrict anyone from making use of the program in a specific field of endeavor". The fifth fails that test, so it gets its own review.
 
 ### Permissive
 
-**MIT and BSD** ask for the copyright and license text to travel with copies. That's it, and that's why they're the default for libraries.
+**MIT and BSD** ask only that the copyright and license text travel with copies, which is why they're the default for libraries.
 
-**Apache-2.0** adds two things worth knowing. Section 3 grants a patent license from every contributor, and terminates it for anyone who sues: if you institute patent litigation "alleging that the Work or a Contribution incorporated within the Work constitutes direct or contributory patent infringement", your patent licenses for that work end "as of the date such litigation is filed". Section 4(d) says that if the work ships a `NOTICE` file, derivative works you distribute "must include a readable copy of the attribution notices contained within such NOTICE file". The patent grant is why many companies prefer Apache-2.0 over MIT for what they publish.
+**Apache-2.0** adds two things. Section 3 grants a patent license from every contributor, and terminates it for anyone who sues: if you institute patent litigation "alleging that the Work or a Contribution incorporated within the Work constitutes direct or contributory patent infringement", your patent licenses for that work end "as of the date such litigation is filed". Section 4(d) says that if the work ships a `NOTICE` file, derivative works you distribute "must include a readable copy of the attribution notices contained within such NOTICE file". The patent grant is why many companies publish under Apache-2.0 rather than MIT.
 
-Compatibility matters when permissive code flows into copyleft code. The Apache Software Foundation says Apache-2.0 code can be included in GPLv3 projects, but that the FSF "has never considered the Apache License to be compatible with GPL version 2", citing the patent termination and indemnification provisions.
+Compatibility matters when permissive code flows into copyleft code. The Apache Software Foundation says Apache-2.0 code can go into GPLv3 projects, but the FSF "has never considered the Apache License to be compatible with GPL version 2", citing the patent termination and indemnification provisions.
 
 ### Weak Copyleft
 
 Weak copyleft draws the line around the licensed component, not your program.
 
-- **MPL-2.0** is file-level. Mozilla's FAQ: modifications to MPL-licensed files "must be licensed under the MPL and made available to anyone to whom you distribute the Source Code", while new files with no MPL code aren't modifications, which lets MPL code be "statically linked to and distributed as part of a larger proprietary piece of software". Change an MPL file, publish that file; your other files are yours.
-- **LGPL** is library-level, with a condition on how you combine. LGPL-3.0 section 4(d) requires that you either "Use a suitable shared library mechanism for linking with the Library" or convey the material needed for users to relink against a modified version. In practice: dynamic linking is the comfortable path, and static linking (common in Go and Rust binaries, and in mobile apps) needs care and usually counsel.
+- **MPL-2.0** is file-level. Per Mozilla's FAQ, modifications to MPL-licensed files "must be licensed under the MPL and made available to anyone to whom you distribute the Source Code", while new files with no MPL code aren't modifications, which lets MPL code be "statically linked to and distributed as part of a larger proprietary piece of software". Change an MPL file, publish that file; your other files stay yours.
+- **LGPL** is library-level, with a condition on how you combine. LGPL-3.0 section 4(d) requires that you either "Use a suitable shared library mechanism for linking with the Library" or convey what users need to relink against a modified version. Dynamic linking is the comfortable path; static linking (common in Go and Rust binaries, and mobile apps) needs care and usually counsel.
 
 ### Strong Copyleft
 
-The **GPL** asks that a work based on GPL code, when distributed, be distributed under the GPL with its complete source. Two boundaries decide most cases:
+The **GPL** asks that a work based on GPL code, when distributed, be distributed under the GPL with complete source. Two boundaries decide most cases:
 
-- **Distribution is the trigger.** The FSF's own FAQ is plain: "The GPL permits anyone to make a modified version and use it without ever distributing it to others." Running GPL software on your servers, or modifying it for internal use, triggers nothing. This is the SaaS gap the AGPL was written to close.
-- **Combination, not proximity.** Separate programs shipped side by side are an "aggregate", in the FAQ's word, and each keeps its own license: a GPL command-line tool in your container image doesn't relicense your service. Linking GPL code into your program is the case that does. Where exactly that line falls (plugins, shared memory, RPC) is the most argued question in open-source licensing, and the place to stop and ask counsel.
+- **Distribution is the trigger.** The FSF's FAQ: "The GPL permits anyone to make a modified version and use it without ever distributing it to others." Running or modifying GPL software on your own servers triggers nothing. This is the SaaS gap the AGPL closes.
+- **Combination, not proximity.** Separate programs shipped side by side are an "aggregate", in the FAQ's word, and each keeps its own license: a GPL command-line tool in your container image doesn't relicense your service. Linking GPL code into your program does. Where that line falls (plugins, shared memory, RPC) is the most argued question in open-source licensing; stop and ask counsel.
 
-**Versions matter.** Asked whether GPLv3 is compatible with GPLv2, the FSF's FAQ answers "No. Many requirements have changed from GPLv2 to GPLv3", with an exception for code released under "version 2 or later". That difference is why the SPDX identifiers distinguish `GPL-2.0-only` from `GPL-2.0-or-later`.
+**Versions matter.** Asked whether GPLv3 is compatible with GPLv2, the FSF's FAQ answers "No. Many requirements have changed from GPLv2 to GPLv3", except for code released under "version 2 or later". Hence SPDX's `GPL-2.0-only` versus `GPL-2.0-or-later`.
 
 ### Network Copyleft
 
-The **AGPL-3.0** is the GPLv3 plus section 13, "Remote Network Interaction": if you modify the program, users interacting with your modified version remotely over a network must be offered its source code at no charge. Three consequences:
+The **AGPL-3.0** is the GPLv3 plus section 13, "Remote Network Interaction": if you modify the program, users interacting with your modified version over a network must be offered its source at no charge. Three consequences:
 
-- **Unmodified use** of an AGPL server (running a stock AGPL database or service) doesn't trigger section 13, but any patch does, including a one-line fix you never meant as a fork.
-- **Embedding an AGPL library** in your service makes your service the modified program. That's the case many companies' policies deny outright.
+- **Unmodified use** of an AGPL server (a stock AGPL database or service) doesn't trigger section 13, but any patch does, even a one-line fix.
+- **Embedding an AGPL library** makes your service the modified program. Many companies' policies deny this outright.
 - **Distribution still triggers it** like the GPL, if you ship the software to customers.
 
 ### Source-Available
 
-These licenses publish the code and restrict its use, usually against competitors offering it as a service:
+These licenses publish the code but restrict use, usually against competitors offering it as a service:
 
 - **Business Source License 1.1 (BUSL-1.1).** Non-production use is free; production use is allowed only as the licensor's "Additional Use Grant" says. Each version converts to an open-source "Change License" on its Change Date or "the fourth anniversary of the first publicly available distribution", whichever comes first, and the Change License must be GPL-2.0-or-later or compatible with it.
-- **Server Side Public License (SSPL-1.0).** Offering the software as a service requires releasing the source of the whole service stack. The OSI calls it "fauxpen source", and it was withdrawn from OSI review once it was clear it wouldn't be approved.
-- **Elastic License 2.0.** Its first limitation: "You may not provide the software to third parties as a hosted or managed service", where the service gives access to a substantial set of the software's features. It also forbids circumventing license keys.
+- **Server Side Public License (SSPL-1.0).** Offering the software as a service requires releasing the source of the whole service stack. The OSI calls it "fauxpen source"; it was withdrawn from OSI review once clearly headed for rejection.
+- **Elastic License 2.0.** Its first limitation: "You may not provide the software to third parties as a hosted or managed service", where the service exposes a substantial set of the software's features. It also forbids circumventing license keys.
 
-For most companies using these products internally, the restrictions never bite. For a company whose product is a hosted platform, they may bite exactly there, so they go to review every time (below).
+For most companies using these products internally, the restrictions never bite. For a company whose product is a hosted platform, they may bite exactly there, so they always go to review (below).
 
 ## Relicensing Is a Property of Versions
 
-Licenses change, and the change applies to new versions only: the version you already have keeps the license it shipped with. Recent changes, from the vendors' own announcements:
+A license change applies to new versions only: the version you have keeps the license it shipped with. Recent changes, from the vendors' announcements:
 
 - **HashiCorp** moved "all future releases" of its products from MPL-2.0 to BUSL-1.1 on August 10, 2023, restricting competitive offerings. The Linux Foundation announced OpenTofu, "an open source alternative to Terraform", on September 20, 2023.
 - **Redis** moved to source-available licensing, including the SSPL, in March 2024. The Linux Foundation announced Valkey on March 28, 2024, continuing development from Redis 7.2.4 under the BSD 3-clause license. On May 1, 2025, Redis added the OSI-approved AGPL as an option, starting with Redis 8.
@@ -76,28 +76,28 @@ Licenses change, and the change applies to new versions only: the version you al
 
 What engineering takes from this:
 
-- **Pin and scan versions, not package names.** The scanner must report the license of the exact version in the lockfile, and an upgrade across a relicensing is a license change that goes to review, even when the semver bump is a minor.
-- **Know which dependencies a single company controls.** Projects owned by one company with a contributor agreement can relicense; projects with many copyright holders and no CLA effectively can't. That's a risk signal like a single maintainer.
-- **Forks are an exit, not a plan.** OpenTofu and Valkey exist because foundations and large vendors backed them; most relicensed projects don't get one.
+- **Pin and scan versions, not package names.** The scanner reports the license of the exact version in the lockfile, and an upgrade across a relicensing goes to review, even as a semver minor.
+- **Know which dependencies a single company controls.** A project one company owns under a contributor agreement can relicense; one with many copyright holders and no CLA effectively can't. That's a risk signal like a single maintainer.
+- **Forks are an exit, not a plan.** OpenTofu and Valkey exist because foundations and large vendors backed them; most relicensed projects get no such fork.
 
 ## SPDX Identifiers and Expressions
 
-License names in prose are ambiguous ("BSD", "GPL"). **SPDX** fixes that: a standard list of identifiers (`MIT`, `Apache-2.0`, `GPL-2.0-only`, `GPL-2.0-or-later`, `LGPL-3.0-only`) and an expression syntax, published as ISO/IEC 5962:2021. The expression rules:
+License names in prose are ambiguous ("BSD", "GPL"). **SPDX** fixes that with a standard list of identifiers (`MIT`, `Apache-2.0`, `GPL-2.0-only`, `GPL-2.0-or-later`, `LGPL-3.0-only`) and an expression syntax, published as ISO/IEC 5962:2021. The expression rules:
 
-- `OR` is a choice: `MIT OR Apache-2.0` lets you take either; it's the license the Rust API guidelines recommend in `Cargo.toml`.
+- `OR` is a choice: `MIT OR Apache-2.0` lets you take either; the Rust API guidelines recommend it in `Cargo.toml`.
 - `AND` is a conjunction: a package with files under two licenses is `MIT AND BSD-3-Clause`, and you comply with both.
 - `WITH` attaches an exception: `GPL-2.0-or-later WITH Bison-exception-2.2`.
 - `LicenseRef-` names a license not on the list, such as a vendor's own.
 - Precedence runs `+`, `WITH`, `AND`, `OR`, so `LGPL-2.1-only OR BSD-3-Clause AND MIT` means the AND binds first; write the parentheses anyway.
 
-Use SPDX everywhere a license is recorded: package manifests (`"license": "Apache-2.0"`), per-file headers in your own code (`// SPDX-License-Identifier: Apache-2.0`), SBOMs and policy files. A policy keyed on identifiers can be enforced by a machine; one keyed on names needs a person reading text.
+Use SPDX everywhere a license is recorded: package manifests (`"license": "Apache-2.0"`), per-file headers in your own code (`// SPDX-License-Identifier: Apache-2.0`), SBOMs and policy files. A machine can enforce a policy keyed on identifiers; one keyed on names needs a person reading text.
 
 ## Scanning in CI
 
-License compliance has the same shape as vulnerability management: an inventory of every component in every build, checked against a policy, with exceptions recorded.
+License compliance has the shape of vulnerability management: an inventory of every component in every build, checked against a policy, with exceptions recorded.
 
-- **The inventory is the SBOM.** The same per-build SBOM that answers "are we affected?" for a CVE carries each component's license; CycloneDX (published as Ecma standard ECMA-424) and SPDX both record it. Generate it from the built artifact (container image, app bundle), not just the manifest, so vendored code and OS packages show up.
-- **Check pull requests.** A license problem is cheapest the moment a dependency is added. GitHub's dependency review action fails a pull request that introduces a dependency whose license isn't on an allow list of "SPDX-compliant identifier(s)":
+- **The inventory is the SBOM.** The per-build SBOM that answers "are we affected?" for a CVE also carries each component's license; CycloneDX (Ecma standard ECMA-424) and SPDX both record it. Generate it from the built artifact (container image, app bundle), not just the manifest, so vendored code and OS packages show up.
+- **Check pull requests,** where a license problem is cheapest. GitHub's dependency review action fails a pull request adding a dependency whose license isn't on an allow list of "SPDX-compliant identifier(s)":
 
 ```yaml
 # .github/workflows/dependency-review.yml (major tags: without a workflow lockfile)
@@ -114,13 +114,13 @@ jobs:
           allow-licenses: MIT, Apache-2.0, BSD-2-Clause, BSD-3-Clause, ISC, MPL-2.0, Unicode-3.0
 ```
 
-  Prefer the allow list: the action's `deny-licenses` option is deprecated "for possible removal in the next major release", and an allow list fails closed on a license nobody has seen before.
-- **Scan the whole tree on a schedule,** because a transitive dependency's new version can change license without a direct change in your manifest.
-- **Detect, then verify.** Scanners read declared licenses and match license text; they miss code copied into files, misread custom licenses, and report "unknown" for packages with none. Unknowns are findings, not noise: code with no license grants no rights at all.
+  Prefer the allow list: `deny-licenses` is deprecated "for possible removal in the next major release", and an allow list fails closed on an unfamiliar license.
+- **Scan the whole tree on a schedule:** a transitive dependency's new version can change license without touching your manifest.
+- **Detect, then verify.** Scanners read declared licenses and match license text; they miss copied code, misread custom licenses, and report "unknown" for packages with none. Unknowns are findings: code with no license grants no rights.
 
 ## An Allow, Review, Deny Policy
 
-A written policy turns most decisions into lookups and sends the rest to the right person. Mine has three lists, decided per way of shipping:
+A written policy turns most decisions into lookups and routes the rest to the right person. Mine has three lists, per way of shipping:
 
 | | SaaS backend | Shipped to customers (apps, on-prem, devices) |
 | --- | --- | --- |
@@ -129,51 +129,51 @@ A written policy turns most decisions into lookups and sends the rest to the rig
 | **Deny** | AGPL in the service's own code, SSPL | GPL and AGPL linked into the product, SSPL, BUSL and Elastic-2.0 without a commercial license |
 
 - **Allow** merges without a human.
-- **Review** goes to a named owner (an engineering lead with legal on call), who decides and records the decision as an exception with the package, version range, use and reason. Exceptions expire, like [vulnerability exceptions](/docs/security/vulnerability-management#exceptions), so they're reread when the use changes.
-- **Deny** fails the build. A denied license can still be used with a commercial license from the vendor, recorded the same way.
+- **Review** goes to a named owner (an engineering lead with legal on call), who decides and records the decision as an exception with package, version range, use and reason. Exceptions expire, like [vulnerability exceptions](/docs/security/vulnerability-management#exceptions), so they're reread when the use changes.
+- **Deny** fails the build. A commercial license from the vendor can override it, recorded the same way.
 
-The columns differ because the triggers differ: a GPL tool in a SaaS backend is never distributed, while the same code in an on-premises installer is. A product that's both (a cloud service with a self-hosted edition) uses the stricter column for everything that ships. ISO/IEC 5230, the OpenChain standard, "defines the key requirements of a quality open source license compliance program" if you need a formal frame for this; most teams need the table, an owner and the CI check.
+The columns differ because the triggers differ: a GPL tool in a SaaS backend is never distributed; in an on-premises installer it is. A product that's both (a cloud service with a self-hosted edition) uses the stricter column for everything that ships. For a formal frame, ISO/IEC 5230, the OpenChain standard, "defines the key requirements of a quality open source license compliance program"; most teams need only the table, an owner and the CI check.
 
 ### What Counts as Shipping
 
 The trigger question, by deployment:
 
-- **SaaS backend.** Not distributed. Permissive and copyleft obligations are dormant; the AGPL and source-available licenses are the ones to check.
-- **Web frontend.** JavaScript, CSS and fonts sent to the browser are copies delivered to users, so I treat them as distribution: permissive notices go in the bundle or a linked notices page, and copyleft libraries in the bundle get the shipped column.
-- **Mobile apps.** Distributed ([Mobile Apps](/docs/frontend/mobile-apps)), through stores whose terms add their own restrictions. The FSF has argued that App Store terms conflict with the GPL's ban on "further restrictions on the recipients' exercise of the rights granted herein", so GPL code in an app store build is a review item at minimum.
-- **On-premises and self-hosted software.** Distributed, in full: every obligation applies, including source offers for copyleft components.
-- **Firmware and devices.** Distributed, with extra GPLv3 terms: for a "User Product" (a consumer product, or something designed for a dwelling), the source must come with "Installation Information", the keys and procedures needed to install a modified version. A locked bootloader and GPLv3 code don't mix.
-- **Internal tools.** Not distributed outside the company; record them anyway, because internal tools have a way of becoming products.
+- **SaaS backend.** Not distributed. Permissive and copyleft obligations are dormant; check the AGPL and source-available licenses.
+- **Web frontend.** JavaScript, CSS and fonts sent to the browser are copies delivered to users, so I treat them as distribution: permissive notices go in the bundle or a linked notices page, and bundled copyleft libraries get the shipped column.
+- **Mobile apps.** Distributed ([Mobile Apps](/docs/frontend/mobile-apps)), through stores whose terms add restrictions. The FSF has argued App Store terms conflict with the GPL's ban on "further restrictions on the recipients' exercise of the rights granted herein", so GPL code in an app store build is at least a review item.
+- **On-premises and self-hosted software.** Fully distributed: every obligation applies, including source offers for copyleft components.
+- **Firmware and devices.** Distributed, with extra GPLv3 terms: for a "User Product" (a consumer product, or something designed for a dwelling), the source must come with "Installation Information", the keys and procedures to install a modified version. A locked bootloader and GPLv3 code don't mix.
+- **Internal tools.** Not distributed outside the company; record them anyway, since internal tools tend to become products.
 
 ## Attribution and NOTICE Files
 
-Nearly every license, permissive ones included, requires the copyright notice and license text to travel with copies. For anything distributed:
+Nearly every license, permissive included, requires the copyright notice and license text to travel with copies. For anything distributed:
 
-- **Generate a third-party notices file** from the SBOM at build time: each component, version, license identifier, copyright lines and full license text, with Apache-2.0 `NOTICE` contents included as section 4(d) requires.
-- **Ship it where users can find it:** an "Open-source licenses" screen in the app's settings, a `THIRD_PARTY_NOTICES` file in the installer and container image, a notices page linked from the web app's footer.
-- **Fail the build on a component with no license text found,** rather than shipping an incomplete file.
-- **Offer source where copyleft requires it,** as the license specifies (with the binary, or a written offer), from an archive of the exact versions shipped. That archive is easiest to produce at build time and nearly impossible to reconstruct three years later.
+- **Generate a third-party notices file** from the SBOM at build time: each component, version, license identifier, copyright lines and full license text, plus Apache-2.0 `NOTICE` contents per section 4(d).
+- **Ship it where users can find it:** an "Open-source licenses" screen in app settings, a `THIRD_PARTY_NOTICES` file in the installer and container image, a notices page linked from the web app's footer.
+- **Fail the build when a component's license text is missing,** rather than ship an incomplete file.
+- **Offer source where copyleft requires it,** as the license specifies (with the binary, or a written offer), from an archive of the exact versions shipped. Build that archive at build time; it's nearly impossible to reconstruct three years later.
 
 ## Contributing Upstream
 
-Fixing a bug in a dependency upstream is cheaper than carrying a patch forever, and it's the default. Two things need a policy:
+Fixing a dependency's bug upstream is cheaper than carrying a patch forever, and it's the default. Two things need a policy:
 
-- **Permission to contribute.** Employees' code usually belongs to the employer, so engineers need a standing approval to contribute to open-source projects on company time, with a short list of what needs review (new projects, anything touching security, anything the company competes with).
-- **Contributor agreements.** Projects ask for one of two things. A **Contributor License Agreement (CLA)** is a signed agreement granting the project rights to your contribution; the Apache Software Foundation's ICLA exists to "clearly define the terms under which intellectual property has been contributed", and contributors "retain full rights to use their original contributions for any other purpose". Corporate CLAs need someone authorized to sign for the company, so route them to legal once per project. The **Developer Certificate of Origin (DCO)** is lighter: a `Signed-off-by:` line on each commit (`git commit -s`), certifying, in the DCO 1.1's words, that "The contribution was created in whole or in part by me and I have the right to submit it under the open source license". The Linux kernel uses it and requires "a known identity".
+- **Permission to contribute.** Employees' code usually belongs to the employer, so engineers need standing approval to contribute on company time, with a short list of what needs review (new projects, anything touching security, anything the company competes with).
+- **Contributor agreements.** Projects ask for one of two. A **Contributor License Agreement (CLA)** is a signed grant of rights to your contribution; the Apache Software Foundation's ICLA exists to "clearly define the terms under which intellectual property has been contributed", and contributors "retain full rights to use their original contributions for any other purpose". Corporate CLAs need an authorized signer, so route them to legal once per project. The **Developer Certificate of Origin (DCO)** is lighter: a `Signed-off-by:` line on each commit (`git commit -s`), certifying, in DCO 1.1's words, that "The contribution was created in whole or in part by me and I have the right to submit it under the open source license". The Linux kernel uses it and requires "a known identity".
 
-A CLA that assigns copyright or grants broad relicensing rights is what lets a company relicense a project later, which is worth knowing both when you sign one and when you choose what to depend on.
+A CLA that assigns copyright or grants broad relicensing rights is what lets a company relicense later: worth knowing when you sign one and when you choose what to depend on.
 
 ## Publishing Your Own Code
 
 The license is one decision among several; releasing and maintaining a project is in [Publishing Open Source](/docs/development/publishing-open-source).
 
-A repository without a license isn't open source. As choosealicense.com puts it, without one "the work is under exclusive copyright by default" and "nobody else can copy, distribute, or modify your work". Publishing code means choosing:
+A repository without a license isn't open source: per choosealicense.com, "the work is under exclusive copyright by default" and "nobody else can copy, distribute, or modify your work". Choose:
 
 - **MIT** is my default for personal projects: short, permissive and easy to read.
 - **Apache-2.0 or MIT** for libraries and tools a company publishes, set once as the organization's default. Apache-2.0 adds the explicit patent grant and termination; MIT is shorter. What large publishers choose is in [Publishing Open Source: What Large Organizations Do](/docs/development/publishing-open-source#what-large-organizations-do).
-- **MPL-2.0** when you want changes to your files shared back but don't want to restrict how others combine them.
-- **AGPL-3.0** for a server product where you want hosted forks to share their changes; know that many companies' policies deny it, which limits adoption.
-- **Source-available** only as a deliberate business decision, with the understanding that it isn't open source and that some users and distributions will treat it accordingly.
+- **MPL-2.0** when you want changes to your files shared back without restricting how others combine them.
+- **AGPL-3.0** for a server product where hosted forks should share their changes; many companies' policies deny it, which limits adoption.
+- **Source-available** only as a deliberate business decision, knowing it isn't open source and some users and distributions will treat it accordingly.
 
 Then: a `LICENSE` file at the root, SPDX headers on source files, the identifier in package manifests, a contributing guide stating CLA or DCO, and a check that nothing confidential or third-party-licensed is in the history before the repository goes public.
 
@@ -181,7 +181,7 @@ Then: a `LICENSE` file at the root, SPDX headers on source files, the identifier
 
 Acquirers and large customers ask about licenses because problems are common. Black Duck's 2026 Open Source Security and Risk Analysis, based on 947 codebases audited between November 2024 and October 2025 (for M&A transactions, regulatory compliance and internal risk assessments), found license conflicts in 68% of codebases, 8% of components with no detected license, and 11% with custom or modified licenses that "require individual legal review".
 
-The questions arrive as a list. Being able to answer them from the build is the point of everything above:
+The questions arrive as a list; answering them from the build is the point of everything above:
 
 - **An inventory** of open-source components per product and version, with licenses: the SBOM.
 - **Copyleft in distributed products,** with how each component is combined, and the source offers made.
@@ -190,7 +190,7 @@ The questions arrive as a list. Being able to answer them from the build is the 
 - **Contribution and publication records:** what the company has open-sourced, under which license, and which CLAs it has signed.
 - **Code with unclear provenance:** copied snippets, vendored code with headers stripped, and, increasingly, AI-generated code, which buyers ask about by name.
 
-Enterprise customers buying on-premises or embedded software ask a shorter version of the same list, often as a contract clause requiring a notices file and an SBOM with each release.
+Enterprise customers buying on-premises or embedded software ask a shorter version, often as a contract clause requiring a notices file and an SBOM with each release.
 
 ## When to Involve Counsel
 

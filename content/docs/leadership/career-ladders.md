@@ -6,17 +6,17 @@ order = 1304
 tags = ["leadership", "careers", "promotion", "management"]
 +++
 
-The growth conversations in [1:1s](/docs/leadership/one-on-ones) need a shared language, and so does every decision about level and pay. Without a written ladder, levels are decided by whoever argues best in calibration, and promotions go to the people whose work is most visible to the people who decide. A ladder doesn't remove judgment, but it makes it explicit, discussable and the same for everyone: two engineers doing the same work land at the same level whoever their manager is, "what do I need to do to get promoted?" gets a better answer than "keep doing great work", and the same descriptions set the bar for [interviews](/docs/leadership/hiring) and the level of an offer.
+Growth conversations in [1:1s](/docs/leadership/one-on-ones) and every decision about level and pay need a shared language. Without a written ladder, levels go to whoever argues best in calibration, and promotions to whoever's work is most visible to the deciders. A ladder doesn't remove judgment; it makes it explicit, discussable and the same for everyone. Two engineers doing the same work land at the same level whoever their manager is, "what do I need to do to get promoted?" gets a better answer than "keep doing great work", and the same descriptions set the bar for [interviews](/docs/leadership/hiring) and offer levels.
 
 ## Describe Scope and Impact, Not Tasks
 
-A ladder that lists tasks ("writes unit tests", "participates in code review") is a checklist anyone can game and nobody grows by completing. Describe levels by the scope a person owns and the impact they have: a well-defined task, then a feature, a system, a domain spanning several teams, the organization's technical direction.
+A ladder that lists tasks ("writes unit tests", "participates in code review") is a checklist anyone can game and nobody grows by completing. Describe levels by scope owned and impact: a well-defined task, then a feature, a system, a domain spanning several teams, the organization's technical direction.
 
-[Dropbox's public career framework](https://dropbox.github.io/dbx-career-framework/) is a good model: each level is defined by its "scope, collaborative reach, and levers for impact", with separate core responsibilities (results, direction, talent, culture) and craft skills per discipline. It's also explicit that the framework is a guide, not a promotion checklist, which is the right way to read any ladder.
+[Dropbox's career framework](https://dropbox.github.io/dbx-career-framework/) is a good model: each level is defined by its "scope, collaborative reach, and levers for impact", with core responsibilities (results, direction, talent, culture) and craft skills per discipline. It also says the framework is a guide, not a promotion checklist, which is how to read any ladder.
 
 ## Two Tracks, Equal Seniority
 
-Management is a different job, not a promotion. If the only way to keep growing is to manage, you'll convert some of your best engineers into unhappy managers and lose the work only they could do. Run parallel tracks with equal seniority: a Staff Engineer and an Engineering Manager are peers, and a Principal Engineer sits alongside a Director. [CircleCI's competency matrix](https://circleci.com/blog/why-we-re-designed-our-engineering-career-paths-at-circleci/) states the premise directly, that it doesn't assume all engineers should or want to become managers, and it builds leadership expectations into every IC level rather than reserving them for managers. Moving between tracks should be possible in both directions without loss of level.
+Management is a different job, not a promotion. If managing is the only way to keep growing, you'll turn some of your best engineers into unhappy managers and lose the work only they could do. Run parallel tracks with equal seniority: a Staff Engineer and an Engineering Manager are peers, and a Principal Engineer sits alongside a Director. [CircleCI's competency matrix](https://circleci.com/blog/why-we-re-designed-our-engineering-career-paths-at-circleci/) doesn't assume all engineers should or want to become managers, and builds leadership expectations into every IC level. Moving between tracks should be possible both ways without losing level.
 
 ## Staff and Principal
 
@@ -31,13 +31,13 @@ Naming them matters for promotion: a Solver and a Tech Lead produce very differe
 
 ## Promotion Recognizes Sustained Work
 
-Promote people who are **already working at the next level, consistently, over a meaningful period**, not people who might be able to. Promoting on potential sets people up to struggle without support, and it signals to everyone else that the bar is negotiable. The ladder is the reference for "working at the next level", and the evidence is the work itself: designs, outcomes, the people they've grown.
+Promote people who are **already working at the next level, consistently, over a meaningful period**, not people who might be able to. Promoting on potential sets people up to struggle without support and tells everyone else the bar is negotiable. The ladder defines "working at the next level"; the evidence is the work: designs, outcomes, the people they've grown.
 
-Managers owe their reports a path, not a verdict: what the next level looks like for them, what work would demonstrate it, and the chance to do that work. A promotion should rarely surprise the person or the committee. Levels also drift without cross-team calibration, as each manager's sense of "senior" slides toward their own team; how to calibrate without rewarding the most persuasive manager is in [Performance Reviews](/docs/leadership/performance-reviews).
+Managers owe their reports a path, not a verdict: what the next level looks like for them, what work would show it, and the chance to do that work. A promotion should rarely surprise the person or the committee. Without cross-team calibration, each manager's sense of "senior" drifts toward their own team; calibrating without rewarding the most persuasive manager is in [Performance Reviews](/docs/leadership/performance-reviews).
 
 ## Avoid Promotion-Driven Development
 
-A ladder that rewards "led a large project" will get large projects, needed or not: rewrites, new services and frameworks that exist partly as promotion evidence. Watch for it, and make the ladder reward outcomes and judgment over activity: the migration someone talked the team out of, the system that got simpler, the problem solved with a small change. Saying no to the wrong project is senior work, and the ladder should recognize it.
+A ladder that rewards "led a large project" gets large projects, needed or not: rewrites, new services and frameworks that exist partly as promotion evidence. Make the ladder reward outcomes and judgment over activity: the migration someone talked the team out of, the system that got simpler, the problem solved with a small change. Saying no to the wrong project is senior work.
 
 ## References
 

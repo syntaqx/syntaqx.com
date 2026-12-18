@@ -7,9 +7,9 @@ order = 1206
 tags = ["observability", "opentelemetry", "collector", "kubernetes", "operations"]
 +++
 
-The OpenTelemetry Collector is the process between your services and wherever telemetry is stored. It receives traces, metrics and logs, processes them (adds Kubernetes metadata, redacts, samples, batches) and exports them to one or more backends. Putting one in the path is what makes [instrumentation](/docs/observability/opentelemetry) portable in practice: services always send OTLP to a nearby Collector, and the choice of backend, the credentials, the sampling and the redaction live in the Collector's configuration instead of in every service.
+The OpenTelemetry Collector sits between your services and telemetry storage. It receives traces, metrics and logs, processes them (Kubernetes metadata, redaction, sampling, batching) and exports them to one or more backends. It makes [instrumentation](/docs/observability/opentelemetry) portable: services send OTLP to a nearby Collector, and backend choice, credentials, sampling and redaction live in its configuration instead of in every service.
 
-This page is the operating manual: where Collectors run, a working configuration with every line explained, which build to run, how to keep it from losing data, how to watch it, how to secure it and how to manage many of them.
+This page covers where Collectors run, an annotated configuration, which build to run, not losing data, monitoring, security and fleet management.
 
 ## The Pipeline Model
 
@@ -23,26 +23,26 @@ A Collector configuration declares components and then wires them into pipelines
 | **Connectors** | "Join two pipelines, acting as both exporter and receiver": spans in, metrics out |
 | **Extensions** | Capabilities outside the data path: health checks, authentication, storage |
 
-"If a component is configured, but not defined within the `service` section, then it's not enabled." Processors run in the order the pipeline lists them, and that order is a design decision (below).
+"If a component is configured, but not defined within the `service` section, then it's not enabled." Processors run in pipeline order, and that order is a design decision (below).
 
 ## Deployment Patterns
 
-The [deployment docs](https://opentelemetry.io/docs/collector/deploy/) describe the patterns, each with its own tradeoffs:
+The [deployment docs](https://opentelemetry.io/docs/collector/deploy/) describe the patterns and their tradeoffs:
 
 | Pattern | Shape | When I use it |
 | ------- | ----- | ------------- |
-| No Collector | SDKs export straight to a backend | Local development and tests. OpenTelemetry lists the cost: it "requires code changes if collection, processing, or ingestion needs change" and couples code to the backend |
+| No Collector | SDKs export straight to a backend | Local development and tests. It "requires code changes if collection, processing, or ingestion needs change" and couples code to the backend |
 | Agent | A Collector "alongside the application or on the same host, such as a sidecar or DaemonSet" | Small systems: one hop, host metrics and files collected locally |
-| Gateway | Services or agents send to a central, load-balanced Collector tier | When credentials, redaction and policy must be in one place |
-| Agent and gateway | Agents on each host forward to a gateway tier | My default for anything in production on more than a couple of hosts |
+| Gateway | Services or agents send to a central, load-balanced Collector tier | Credentials, redaction and policy in one place |
+| Agent and gateway | Agents on each host forward to a gateway tier | My default in production beyond a couple of hosts |
 
-The agent-to-gateway page gives the reasoning: "agent configurations stay small and focused, while central processors handle the heavier collection tasks"; "gateways can see the full picture, including complete traces, and can be independently scaled"; and "gateways become a stable egress point that can handle retries and manage credentials." The gateway docs are as clear about the cost: "one more thing to maintain and that can fail," "added latency in case of cascaded collectors" and "higher overall resource usage."
+The agent-to-gateway page gives the reasoning: "agent configurations stay small and focused, while central processors handle the heavier collection tasks"; "gateways can see the full picture, including complete traces, and can be independently scaled"; and "gateways become a stable egress point that can handle retries and manage credentials." The gateway docs list the cost: "one more thing to maintain and that can fail," "added latency in case of cascaded collectors" and "higher overall resource usage."
 
-**DaemonSet or sidecar.** On Kubernetes the agent is usually a DaemonSet: one per node, reading node and pod metrics and container log files, receiving OTLP from every pod on the node. A sidecar (one Collector per pod) costs a Collector per replica and is for the exceptions: a workload that needs its own pipeline or credentials, or a platform like a serverless container service with no node to run a DaemonSet on. The [Operator](/docs/observability/opentelemetry#the-kubernetes-operator) manages either through its `OpenTelemetryCollector` resource and `mode` field.
+**DaemonSet or sidecar.** On Kubernetes the agent is usually a DaemonSet: one per node, reading node and pod metrics and container log files, receiving OTLP from every pod on the node. A sidecar costs a Collector per replica and is for exceptions: a workload needing its own pipeline or credentials, or a serverless container platform with no node for a DaemonSet. The [Operator](/docs/observability/opentelemetry#the-kubernetes-operator) manages either through its `OpenTelemetryCollector` resource and `mode` field.
 
 ## An Agent Configuration
 
-A DaemonSet agent that receives OTLP from pods, collects host and kubelet metrics and container logs, adds Kubernetes metadata, and forwards everything to the gateway. Component stability is from each component's README as of December 2026:
+A DaemonSet agent that receives OTLP from pods, collects host and kubelet metrics and container logs, adds Kubernetes metadata, and forwards to the gateway. Component stability is from each README as of December 2026:
 
 ```yaml
 receivers:
@@ -106,17 +106,17 @@ service:
 
 The lines that matter most:
 
-- **`memory_limiter` first.** Its README says "the best practice is to add it as the first processor in a pipeline," and recommends a `check_interval` of 1 second. Above its soft limit it starts "refusing the data," which pushes back on the receiver (and on the SDK, which retries); above the hard limit it also forces garbage collection. Without it, a traffic spike becomes an out-of-memory kill and everything in memory is lost. Percentages track the container's memory limit; `limit_mib` and `spike_limit_mib` are the fixed alternative.
-- **`batch` after it.** The batch processor "should be defined in the pipeline after the `memory_limiter` as well as any sampling processors," so it batches only what survives. Its defaults are a `send_batch_size` of 8,192 and a `timeout` of 200ms. Exporters can also batch inside their sending queue (`sending_queue` with a `batch` block); a 2026 proposal to deprecate the batch processor in favor of that was closed without merging, so both are supported and I use the processor until the project decides.
-- **Endpoints bound explicitly.** "From Collector v0.110.0, the default host for all servers in Collector components is localhost," which is safe and also means a containerized Collector receives nothing from other pods until you bind it to the pod IP.
-- **`k8sattributes` needs RBAC** to read pods and namespaces from the API server. Without it the processor runs and adds nothing.
-- **Logs from files and OTLP.** Applications that log JSON to stdout are collected by `filelog`; applications using the OpenTelemetry log bridge send OTLP. Don't do both for the same lines ([Logs](/docs/observability/logs)).
+- **`memory_limiter` first.** Its README: "the best practice is to add it as the first processor in a pipeline," and recommends a `check_interval` of 1 second. Above its soft limit it starts "refusing the data," pushing back on the receiver (and the SDK, which retries); above the hard limit it also forces garbage collection. Without it, a traffic spike becomes an out-of-memory kill that loses everything in memory. Percentages track the container's memory limit; `limit_mib` and `spike_limit_mib` are the fixed alternative.
+- **`batch` after it.** The batch processor "should be defined in the pipeline after the `memory_limiter` as well as any sampling processors," so it batches only what survives. Defaults: `send_batch_size` 8,192, `timeout` 200ms. Exporters can also batch in their sending queue (`sending_queue` with a `batch` block); a 2026 proposal to deprecate the batch processor for that was closed without merging, so both are supported and I use the processor until the project decides.
+- **Endpoints bound explicitly.** "From Collector v0.110.0, the default host for all servers in Collector components is localhost," so a containerized Collector receives nothing from other pods until you bind it to the pod IP.
+- **`k8sattributes` needs RBAC** to read pods and namespaces. Without it the processor runs and adds nothing.
+- **Logs from files and OTLP.** JSON on stdout is collected by `filelog`; apps using the OpenTelemetry log bridge send OTLP. Don't do both for the same lines ([Logs](/docs/observability/logs)).
 
-For services that already expose Prometheus metrics, the `prometheus` receiver scrapes them. It is "meant to minimally be a drop-in replacement for Prometheus" scraping (not its alerting or recording rules), and "when running multiple replicas of the collector with the same config, it will scrape the targets multiple times," so scrape from one place or shard the targets.
+The `prometheus` receiver scrapes services that already expose Prometheus metrics. It is "meant to minimally be a drop-in replacement for Prometheus" scraping (not alerting or recording rules), and "when running multiple replicas of the collector with the same config, it will scrape the targets multiple times," so scrape from one place or shard the targets.
 
 ## A Gateway Configuration
 
-The gateway tier authenticates agents, redacts and filters, samples, and exports to the backend with a durable queue:
+The gateway authenticates agents, redacts, filters, samples, and exports with a durable queue:
 
 ```yaml
 extensions:
@@ -186,18 +186,18 @@ service:
 
 ### Redacting and Filtering
 
-Four processors change or drop data, and they suit different jobs:
+Four processors change or drop data:
 
-- **`filter`** drops whole spans, metrics, data points or log records that match an OTTL condition. The `trace_conditions`, `metric_conditions` and `log_conditions` keys are the current form; the older `traces.span` style is deprecated. Health checks, readiness probes and noisy debug logs from one library are the usual targets.
-- **`transform`** "modifies telemetry based on configuration using the OpenTelemetry Transformation Language (OTTL)": set, rename, delete or pattern-replace any field. Its README warns about unsound transformations, identity conflicts and orphaned telemetry: "understand your data before using the Transform Processor." The older `attributes` processor (delete, hash, insert) "has been superseded by the transform processor."
-- **`redaction`** "deletes span, log, and metric datapoint attributes that don't match a list of allowed attributes," and its `allowed_keys` list "is designed to fail closed." It can also mask values matching `blocked_values` patterns. It is beta for traces and alpha for logs and metrics, and for logs its README describes body handling only for map bodies, so a plain-string body that might carry a card number needs a `transform` statement too. An allow-list is the stronger control for regulated data; a block-list catches what slipped through.
+- **`filter`** drops spans, metrics, data points or log records matching an OTTL condition. `trace_conditions`, `metric_conditions` and `log_conditions` are the current keys; the older `traces.span` style is deprecated. Usual targets: health checks, readiness probes, one library's noisy debug logs.
+- **`transform`** "modifies telemetry based on configuration using the OpenTelemetry Transformation Language (OTTL)": set, rename, delete or pattern-replace any field. Its README warns of unsound transformations, identity conflicts and orphaned telemetry: "understand your data before using the Transform Processor." The older `attributes` processor (delete, hash, insert) "has been superseded by the transform processor."
+- **`redaction`** "deletes span, log, and metric datapoint attributes that don't match a list of allowed attributes," and its `allowed_keys` list "is designed to fail closed." It can also mask values matching `blocked_values`. It is beta for traces, alpha for logs and metrics, and for logs its README covers only map bodies, so a plain-string body that might carry a card number needs a `transform` statement too. An allow-list is the stronger control for regulated data; a block-list catches what slipped through.
 - **`tail_sampling`** keeps or drops whole traces ([below](#tail-sampling-needs-two-layers)).
 
-The Collector is the last place to catch sensitive data before it leaves your network, not the first: redaction belongs at the logger and in the instrumentation ([Logs](/docs/observability/logs#what-not-to-log), [Sensitive Data](/docs/security/sensitive-data)), and the gateway's rules are the backstop that holds when a new attribute shows up.
+The Collector is the last place to catch sensitive data before it leaves your network, not the first: redaction belongs at the logger and in instrumentation ([Logs](/docs/observability/logs#what-not-to-log), [Sensitive Data](/docs/security/sensitive-data)), and gateway rules are the backstop for a new attribute.
 
 ### Tail Sampling Needs Two Layers
 
-The tail sampling processor needs every span of a trace on one instance ("all spans for a given trace MUST be received by the same collector instance"), but a load-balanced gateway spreads them. The fix is a routing layer with the [load-balancing exporter](https://github.com/open-telemetry/opentelemetry-collector-contrib/blob/main/exporter/loadbalancingexporter/README.md), which routes traces by trace ID by default and is beta for traces:
+Tail sampling needs every span of a trace on one instance ("all spans for a given trace MUST be received by the same collector instance"), but a load-balanced gateway spreads them. The fix is a routing layer with the [load-balancing exporter](https://github.com/open-telemetry/opentelemetry-collector-contrib/blob/main/exporter/loadbalancingexporter/README.md), which routes by trace ID by default and is beta for traces:
 
 ```yaml
 exporters:
@@ -212,13 +212,13 @@ exporters:
         service: otel-sampler.observability
 ```
 
-The routing layer is stateless and scales freely; the sampling layer (a StatefulSet behind a headless Service) holds traces for the `decision_wait` window. When sampler pods are added or removed, some traces are split during the change, so scale it deliberately. The policies themselves are in [Head or Tail Sampling](/docs/observability/tracing#head-or-tail-sampling).
+The routing layer is stateless and scales freely; the sampling layer (a StatefulSet behind a headless Service) holds traces for the `decision_wait` window. Adding or removing sampler pods splits some traces, so scale it deliberately. Policies are in [Head or Tail Sampling](/docs/observability/tracing#head-or-tail-sampling).
 
 ## Distributions and Building Your Own
 
-The project ships several [distributions](https://opentelemetry.io/docs/collector/distributions/): `otelcol` (core), `otelcol-contrib` (nearly every component), `otelcol-k8s`, `otelcol-otlp` and an eBPF profiler build. Contrib is convenient and large: hundreds of components you'll never use, each one attack surface and binary size. OpenTelemetry's security guidance recommends "limiting the set of components in your Collector configuration to only those you need," and the contrib README encourages users "to build their own custom distributions" with only "the components they need."
+The project ships several [distributions](https://opentelemetry.io/docs/collector/distributions/): `otelcol` (core), `otelcol-contrib` (nearly every component), `otelcol-k8s`, `otelcol-otlp` and an eBPF profiler build. Contrib is convenient but carries hundreds of unused components, each adding attack surface and binary size. OpenTelemetry's security guidance recommends "limiting the set of components in your Collector configuration to only those you need," and the contrib README encourages users "to build their own custom distributions" with only "the components they need."
 
-The [OpenTelemetry Collector Builder](https://opentelemetry.io/docs/collector/extend/ocb/) (`ocb`) does that from a manifest:
+The [OpenTelemetry Collector Builder](https://opentelemetry.io/docs/collector/extend/ocb/) (`ocb`) builds one from a manifest:
 
 ```yaml
 dist:
@@ -239,9 +239,9 @@ exporters:
 ./ocb --config builder-config.yaml
 ```
 
-My default is a minimal build per role (one for agents, one for gateways), rebuilt in CI on each Collector release like any other dependency ([Dependencies & Upgrades](/docs/development/dependencies)), with every component version pinned to the same release.
+My default is a minimal build per role (agents, gateways), rebuilt in CI on each Collector release like any dependency ([Dependencies & Upgrades](/docs/development/dependencies)), every component pinned to the same release.
 
-Vendors ship their own distributions, each documented as a Collector with their components and support added:
+Vendors ship distributions that add their components and support:
 
 | Distribution | As its vendor describes it |
 | ------------ | -------------------------- |
@@ -251,11 +251,11 @@ Vendors ship their own distributions, each documented as a Collector with their 
 | [Elastic EDOT Collector](https://www.elastic.co/docs/reference/edot-collector) | Built into Elastic Agent as "an open-source distribution of the OpenTelemetry Collector" |
 | [Datadog DDOT Collector](https://docs.datadoghq.com/opentelemetry/setup/ddot_collector/) | A Collector embedded in the Datadog Agent |
 
-A vendor distribution is the easy path to that vendor and a reasonable choice when you've committed to it. The neutrality you keep is in the services' instrumentation and the OTLP between them; the more vendor-specific components and configuration the Collector uses, the more of the migration cost moves into it ([Vendor Neutrality](/docs/observability/opentelemetry#vendor-neutrality-and-what-it-doesn-t-buy)).
+A vendor distribution is the easy path to that vendor, and reasonable once you've committed to that vendor. Your neutrality lives in the services' instrumentation and OTLP; the more vendor-specific components and configuration the Collector uses, the more migration cost moves into it ([Vendor Neutrality](/docs/observability/opentelemetry#vendor-neutrality-and-what-it-doesn-t-buy)).
 
 ## Not Losing Data
 
-Every exporter has a sending queue and retries ([exporter helper](https://github.com/open-telemetry/opentelemetry-collector/blob/main/exporter/exporterhelper/README.md)), and their defaults are worth knowing:
+Every exporter has a sending queue and retries ([exporter helper](https://github.com/open-telemetry/opentelemetry-collector/blob/main/exporter/exporterhelper/README.md)). The defaults:
 
 | Setting | Default |
 | ------- | ------- |
@@ -266,13 +266,13 @@ Every exporter has a sending queue and retries ([exporter helper](https://github
 | `retry_on_failure.max_interval` | 30s |
 | `retry_on_failure.max_elapsed_time` | 300s |
 
-The [resiliency guide](https://opentelemetry.io/docs/collector/resiliency/) spells out the consequences: the queue is in memory, so a restart loses it, and "once the queue is full, incoming data is dropped to prevent the Collector from running out of memory." Retries stop after five minutes. For a backend outage longer than that, or a gateway restart, the persistent queue writes to "a Write-Ahead Log (WAL) on disk before attempting to export it" through the `file_storage` extension. "Data loss can still occur if the disk fails or runs out of space," so size the volume for the outage you want to ride out.
+Per the [resiliency guide](https://opentelemetry.io/docs/collector/resiliency/), the queue is in memory, so a restart loses it, and "once the queue is full, incoming data is dropped to prevent the Collector from running out of memory." Retries stop after five minutes. For a longer backend outage or a gateway restart, the `file_storage` extension gives a persistent queue that writes to "a Write-Ahead Log (WAL) on disk before attempting to export it". "Data loss can still occur if the disk fails or runs out of space," so size the volume for the outage you want to ride out.
 
-Backpressure is the other half. When the memory limiter refuses data, receivers return an error and SDKs retry with backoff; when the SDK's own queue fills, it drops. A healthy pipeline is one where each stage either holds data or says no, and where every drop is counted. None of it may reach back into the application: what bounds the SDK, the sidecar and the Operator's webhook when a Collector is down is [Failing Open](/docs/observability/opentelemetry#failing-open).
+Backpressure is the other half. When the memory limiter refuses data, receivers return an error and SDKs retry with backoff; when the SDK's own queue fills, it drops. In a healthy pipeline each stage holds data or says no, and every drop is counted. None of it may reach back into the application: [Failing Open](/docs/observability/opentelemetry#failing-open) covers what bounds the SDK, the sidecar and the Operator's webhook when a Collector is down.
 
 ## Monitoring the Collector
 
-A Collector that silently drops data looks exactly like a quiet system. Its [internal telemetry](https://opentelemetry.io/docs/collector/internal-telemetry/) is a Prometheus endpoint on port 8888 (`/metrics`), configured under `service::telemetry`, at the `normal` level by default. The metrics I alert on:
+A Collector that silently drops data looks like a quiet system. Its [internal telemetry](https://opentelemetry.io/docs/collector/internal-telemetry/) is a Prometheus endpoint on port 8888 (`/metrics`), configured under `service::telemetry`, at the `normal` level by default. The metrics I alert on:
 
 | Metric | Means |
 | ------ | ----- |
@@ -282,7 +282,7 @@ A Collector that silently drops data looks exactly like a quiet system. Its [int
 | `otelcol_exporter_queue_size` against `otelcol_exporter_queue_capacity` | How close the queue is to full |
 | `otelcol_processor_incoming_items` against `otelcol_processor_outgoing_items` | What a processor (filter, sampler) is dropping, intended or not |
 
-The docs note send failures "do not inherently imply data loss since there could be retries," and to check the logs for "Dropping data because sending_queue is full." Collector metrics go to a different place than the data they describe (or at least through a separate pipeline), so an outage of the main pipeline doesn't hide itself. The `pprof` (localhost:1777) and `zpages` (localhost:55679) extensions are for debugging a live Collector; they stay on localhost.
+The docs note send failures "do not inherently imply data loss since there could be retries"; check the logs for "Dropping data because sending_queue is full." Send Collector metrics somewhere other than the data they describe (or at least through a separate pipeline), so a main-pipeline outage can't hide itself. The `pprof` (localhost:1777) and `zpages` (localhost:55679) extensions debug a live Collector and stay on localhost.
 
 ## Securing the Collector
 
@@ -293,26 +293,26 @@ A Collector holds backend credentials and sees every attribute your services emi
 - **Keep secrets out of the file.** "Store sensitive information securely such as on an encrypted filesystem or secret store," and reference it with `${env:...}`.
 - **Fewer components.** The minimal build above is a security control.
 
-And from how it fails: an OTLP receiver must never be reachable from the internet. Browser and mobile telemetry go to a dedicated, authenticated, rate-limited intake that forwards to the Collector ([Frontend & Synthetic Monitoring](/docs/observability/frontend-and-synthetic)), not to the gateway's port. Debug extensions stay on localhost, and the Collector runs as a non-root user except where a receiver (host metrics, log files) needs a specific read permission, granted narrowly.
+Beyond that: an OTLP receiver must never be reachable from the internet. Browser and mobile telemetry go to a dedicated, authenticated, rate-limited intake that forwards to the Collector ([Frontend & Synthetic Monitoring](/docs/observability/frontend-and-synthetic)), not to the gateway's port. Debug extensions stay on localhost, and the Collector runs as non-root except where a receiver (host metrics, log files) needs a specific read permission, granted narrowly.
 
 ## Managing a Fleet with OpAMP
 
-Hundreds of agents with hand-deployed configs drift. [OpAMP](https://opentelemetry.io/docs/specs/opamp/) (Open Agent Management Protocol) "is a network protocol for remote management of large fleets" of telemetry agents: they report status and health, receive configuration from a server and take package updates. The specification is Beta, with some features in Development. On the Collector side, the [OpAMP supervisor](https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/main/cmd/opampsupervisor) "runs a Collector instance using configuration provided from an OpAMP server" and the OpAMP extension reports to it; both are alpha in December 2026.
+Hundreds of hand-deployed agent configs drift. [OpAMP](https://opentelemetry.io/docs/specs/opamp/) (Open Agent Management Protocol) "is a network protocol for remote management of large fleets" of telemetry agents: they report status and health, receive configuration and take package updates. The specification is Beta, with some features in Development. The [OpAMP supervisor](https://github.com/open-telemetry/opentelemetry-collector-contrib/tree/main/cmd/opampsupervisor) "runs a Collector instance using configuration provided from an OpAMP server" and the OpAMP extension reports to it; both are alpha in December 2026.
 
-My default until those mature: Collector configuration in Git, rolled out by the same pipeline as everything else ([Infrastructure as Code](/docs/delivery/infrastructure-as-code)), with the Operator on Kubernetes. OpAMP, or a vendor's fleet manager built on it, earns its place when the fleet spans many environments that a single deploy pipeline can't reach, such as customer-hosted agents.
+My default until those mature: Collector configuration in Git, rolled out by the same pipeline as everything else ([Infrastructure as Code](/docs/delivery/infrastructure-as-code)), with the Operator on Kubernetes. OpAMP, or a vendor fleet manager built on it, earns its place when the fleet spans environments one deploy pipeline can't reach, such as customer-hosted agents.
 
 ## Checklist
 
 - Services send OTLP to a local agent; agents forward to a gateway tier; only gateways hold backend credentials.
 - `memory_limiter` is first in every pipeline; `batch` comes after it and after sampling.
 - Receivers bind to the pod IP or localhost, never `0.0.0.0` without a reason.
-- Redaction and filtering run in the gateway as a backstop to redaction at the source.
+- Gateway redaction and filtering back up redaction at the source.
 - Tail sampling runs behind a trace-ID routing layer.
-- Exporters to a remote backend use a persistent queue sized for the outage you accept.
-- Every queue drops when full (`block_on_overflow: false`), so a Collector outage costs telemetry, never requests.
-- Refused, failed and dropped counts from the Collector's own metrics are alerted on, through a separate path.
+- Remote exporters use a persistent queue sized for the outage you accept.
+- Every queue drops when full (`block_on_overflow: false`): a Collector outage costs telemetry, never requests.
+- Alert on the Collector's refused, failed and dropped counts, through a separate path.
 - A minimal custom build per role, pinned and upgraded in CI.
-- TLS and authentication on every receiver that accepts traffic from another host; no OTLP port on the internet.
+- TLS and authentication on every receiver taking traffic from another host; no OTLP port on the internet.
 
 ## References
 

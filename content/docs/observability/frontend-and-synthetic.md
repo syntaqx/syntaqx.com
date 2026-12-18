@@ -7,28 +7,28 @@ order = 1208
 tags = ["observability", "rum", "web-vitals", "synthetic-monitoring", "health-checks", "kubernetes"]
 +++
 
-Server-side telemetry sees a request once it arrives. It doesn't see the page that took nine seconds to paint on a mid-range phone, the button that did nothing because a script failed to load, or the region where DNS stopped resolving and no request arrived at all. Three kinds of monitoring cover that gap, and each sees something the others can't:
+Server-side telemetry starts when a request arrives. It misses the page that took nine seconds to paint on a mid-range phone, the button that did nothing because a script failed to load, and the region where DNS stopped resolving so no request arrived. Three kinds of monitoring cover that gap, each seeing what the others can't:
 
 | | Real-user monitoring | Synthetic monitoring | Health checks |
 | --- | --- | --- | --- |
 | Who generates it | Your actual users | Scripts you run on a schedule | The orchestrator or load balancer |
-| Sees | What people experience, on their devices and networks | Whether a known journey works right now, from outside | Whether one instance should get traffic or be restarted |
+| Sees | What people experience, on their devices and networks | Whether a known journey works now, from outside | Whether one instance should get traffic or be restarted |
 | Blind to | Pages nobody visited; users who couldn't load anything | Everything outside the scripted path | Everything beyond the one process |
 | Answers | "How fast is it for real people?" | "Is it up, from where customers are?" | "Is this pod OK?" |
 
 ## Real-User Monitoring
 
-Real-user monitoring (RUM) measures each page view in the visitor's browser and sends the numbers home. The targets themselves, the Core Web Vitals and their thresholds, belong to [Web Performance](/docs/frontend/web-performance#targets-core-web-vitals); getting events off a device that's about to close the tab belongs to [Collecting Events](/docs/telemetry/collection#web-and-mobile-constraints). This section is how the two meet in monitoring.
+Real-user monitoring (RUM) measures each page view in the visitor's browser and sends the numbers home. The Core Web Vitals targets belong to [Web Performance](/docs/frontend/web-performance#targets-core-web-vitals); getting events off a device that's closing the tab belongs to [Collecting Events](/docs/telemetry/collection#web-and-mobile-constraints). This section is where the two meet.
 
 ### Field Data, Not Lab Data
 
-web.dev draws the line: "Lab data is determined by loading a web page in a controlled environment," while "Field data is determined by monitoring all users who visit a page." Lab tools such as Lighthouse deliberately limit the variables, which makes them good for explaining a regression and checking a fix in CI, and bad at saying what users feel. Interaction to Next Paint can't be measured at all without a real person interacting.
+web.dev draws the line: "Lab data is determined by loading a web page in a controlled environment," while "Field data is determined by monitoring all users who visit a page." Lab tools such as Lighthouse limit the variables, so they're good for explaining a regression and checking a fix in CI, and bad at saying what users feel. Interaction to Next Paint can't be measured without a real person interacting.
 
-The assessment is field data at the 75th percentile: web.dev considers a page passing "if it meets the recommended targets at the 75th percentile," segmented across mobile and desktop. The good thresholds are LCP within 2.5 seconds, INP of 200 milliseconds or less and CLS of 0.1 or less ([Web Vitals](https://web.dev/articles/vitals)). Monitoring should report exactly that statistic, split the same way, so the dashboard and Google's assessment agree.
+The assessment is field data at the 75th percentile: web.dev passes a page "if it meets the recommended targets at the 75th percentile," segmented across mobile and desktop. Good is LCP within 2.5 seconds, INP of 200 milliseconds or less and CLS of 0.1 or less ([Web Vitals](https://web.dev/articles/vitals)). Report exactly that statistic, split the same way, so the dashboard agrees with Google's assessment.
 
 ### Measuring with web-vitals
 
-The browser exposes the raw entries through `PerformanceObserver` (with `buffered: true` to receive entries recorded before the observer was created), but the exact definitions of LCP, INP and CLS have edge cases (background tabs, back/forward cache restores, iframes) that are easy to get wrong. Use Google's [`web-vitals`](https://github.com/GoogleChrome/web-vitals) library instead of reimplementing them: each metric "is exposed as a single function that takes a `callback` function."
+The browser exposes raw entries through `PerformanceObserver` (`buffered: true` delivers entries recorded before the observer existed), but LCP, INP and CLS have edge cases (background tabs, back/forward cache restores, iframes) that are easy to get wrong. Use Google's [`web-vitals`](https://github.com/GoogleChrome/web-vitals) library instead: each metric "is exposed as a single function that takes a `callback` function."
 
 ```js
 import { onCLS, onINP, onLCP } from "web-vitals/attribution";
@@ -60,23 +60,23 @@ addEventListener("visibilitychange", () => {
 });
 ```
 
-- **Flush when the page is hidden, with `sendBeacon`.** The library's README recommends reporting "whenever the page is backgrounded or unloaded" and says `visibilitychange` "is recommended over events like `beforeunload` and `unload`."
-- **Expect gaps, and don't treat them as zero.** Per the README, "INP is not reported if the user never interacts with the page," and "CLS, FCP, and LCP are not reported if the page was loaded in the background."
-- **Use the attribution build in production.** It adds "additional diagnostic information with each metric": which element was the LCP, which interaction was slow and which script handled it. A bad p75 without attribution is a number nobody can act on.
+- **Flush when the page is hidden, with `sendBeacon`.** The README recommends reporting "whenever the page is backgrounded or unloaded" and says `visibilitychange` "is recommended over events like `beforeunload` and `unload`."
+- **Expect gaps; they aren't zeros.** Per the README, "INP is not reported if the user never interacts with the page," and "CLS, FCP, and LCP are not reported if the page was loaded in the background."
+- **Use the attribution build in production.** It adds "additional diagnostic information with each metric": the LCP element, the slow interaction and the script that handled it. A bad p75 without attribution is a number nobody can act on.
 - **Leave `reportAllChanges` off** for monitoring; the README says it's "not needed (or recommended)" in general.
-- **Tag every beacon with a route template and the release,** with the same cardinality rules as [Metrics](/docs/observability/metrics#cardinality), so a regression is traceable to a page type and a deploy.
+- **Tag every beacon with a route template and the release,** under the cardinality rules in [Metrics](/docs/observability/metrics#cardinality), so a regression traces to a page type and a deploy.
 
 ### Sampling and Volume
 
-Vitals are one small beacon per page view, and most sites can keep all of them. A high-traffic site can sample by session, deterministically, recording the rate, by the rules in [Collecting Events](/docs/telemetry/collection#sampling). Percentiles survive uniform sampling well; small segments (a new browser version, a single country) don't, so keep those at full rate. The beacon endpoint is a [Collector](/docs/observability/collector) or a thin first-party endpoint in front of one, not a third-party host that ad blockers drop.
+Vitals are one small beacon per page view; most sites can keep all of them. A high-traffic site can sample by session, deterministically, recording the rate ([Collecting Events](/docs/telemetry/collection#sampling)). Percentiles survive uniform sampling; small segments (a new browser version, one country) don't, so keep those at full rate. Send beacons to a [Collector](/docs/observability/collector) or a thin first-party endpoint in front of one, not a third-party host that ad blockers drop.
 
 ### Mobile
 
-Native apps have no Web Vitals. The equivalents are app start time (cold and warm), frozen frames and slow rendering, hangs and "application not responding" events, crash-free sessions, and network request latency measured on the device. Crash reporting and symbolication are in [Errors & Profiling](/docs/observability/errors-and-profiling#readable-stack-traces-source-maps-and-symbols). OpenTelemetry's status table, as of December 2026, lists Swift traces as Stable with metrics and logs in Development, and Kotlin as Development for all three, so most mobile RUM still comes from vendor SDKs or the platforms' own consoles.
+Native apps have no Web Vitals. The equivalents are app start time (cold and warm), frozen frames and slow rendering, hangs and "application not responding" events, crash-free sessions, and on-device network latency. Crash reporting and symbolication are in [Errors & Profiling](/docs/observability/errors-and-profiling#readable-stack-traces-source-maps-and-symbols). OpenTelemetry's status table, as of December 2026, lists Swift traces as Stable with metrics and logs in Development, and Kotlin as Development for all three, so most mobile RUM still comes from vendor SDKs or the platforms' consoles.
 
 ## Traces That Start on the Client
 
-A server trace begins when the request reaches the edge. Starting it in the browser or app adds DNS, connection setup, queueing on the device and rendering, which is often where the time went. The client creates a span and sends [W3C Trace Context](https://www.w3.org/TR/trace-context/) on the request, and the backend continues the same trace ([Tracing](/docs/observability/tracing)).
+A server trace begins at the edge. Starting it in the browser or app adds DNS, connection setup, on-device queueing and rendering, often where the time went. The client creates a span and sends [W3C Trace Context](https://www.w3.org/TR/trace-context/) on the request; the backend continues the trace ([Tracing](/docs/observability/tracing)).
 
 ```js
 import { FetchInstrumentation } from "@opentelemetry/instrumentation-fetch";
@@ -87,25 +87,25 @@ new FetchInstrumentation({
 });
 ```
 
-- **CORS has to allow it.** `traceparent` isn't one of the CORS-safelisted request headers (`Accept`, `Accept-Language`, `Content-Language`, `Content-Type`, `Range`), so a cross-origin request carrying it is preflighted, and the API must answer the preflight with `Access-Control-Allow-Headers: traceparent, tracestate`. Without that, adding tracing breaks the request outright, which is why the instrumentation only adds the header to origins you list.
-- **Only to your own APIs.** Never send trace headers to third parties; it leaks your trace IDs and can break their CORS.
-- **The backend decides whether to trust the incoming sampling flag.** A client can claim `sampled` on every request. Head sampling at the edge ([Tracing](/docs/observability/tracing)) should be free to override it.
-- **It's experimental.** OpenTelemetry's own docs say "Client instrumentation for the browser is **experimental** and mostly **unspecified**." I use it for request tracing into the backend, and keep Web Vitals on `web-vitals`.
+- **CORS has to allow it.** `traceparent` isn't a CORS-safelisted request header (`Accept`, `Accept-Language`, `Content-Language`, `Content-Type`, `Range`), so a cross-origin request carrying it is preflighted, and the API must answer with `Access-Control-Allow-Headers: traceparent, tracestate`. Otherwise tracing breaks the request outright, which is why the instrumentation only adds the header to origins you list.
+- **Only to your own APIs.** Trace headers sent to third parties leak your trace IDs and can break their CORS.
+- **The backend decides whether to trust the incoming sampling flag.** A client can claim `sampled` on every request; head sampling at the edge ([Tracing](/docs/observability/tracing)) should be free to override it.
+- **It's experimental.** OpenTelemetry says "Client instrumentation for the browser is **experimental** and mostly **unspecified**." I use it for request tracing into the backend and keep Web Vitals on `web-vitals`.
 
 ## Synthetic Monitoring
 
-A synthetic check is a script that acts like a user on a schedule: an HTTP request, an API call sequence, or a real browser walking through a journey. It works when nobody's using the product (3am, a new region, a feature behind a flag) and tests from outside your network, through DNS, CDN and TLS, the way customers arrive.
+A synthetic check is a script that acts like a user on a schedule: an HTTP request, an API call sequence, or a real browser walking a journey. It works when nobody's using the product (3am, a new region, a feature behind a flag) and tests from outside your network, through DNS, CDN and TLS, the way customers arrive.
 
 ### What to Check
 
 - **Uptime checks** on every public entry point: the site, the API, the login page, the webhook receiver. HTTP status, a string in the body, and TLS certificate expiry.
-- **Multi-step journeys** for the paths that make money: sign in, search, add to cart, check out against a test account. A browser check catches the failed script load that every uptime check would pass.
-- **API flows** that chain calls: create, read back, delete. The cleanup step matters; synthetic data that piles up becomes someone's analytics problem, so mark it as test data and exclude it ([Event Design & Instrumentation](/docs/telemetry/event-design)).
-- **Dependencies you don't own,** when your users depend on them working: the payment page, the identity provider.
+- **Multi-step journeys** for the paths that make money: sign in, search, add to cart, check out against a test account. A browser check catches the failed script load every uptime check would pass.
+- **API flows** that chain calls: create, read back, delete. Clean up: synthetic data that piles up becomes someone's analytics problem, so mark it as test data and exclude it ([Event Design & Instrumentation](/docs/telemetry/event-design)).
+- **Dependencies you don't own** that your users need: the payment page, the identity provider.
 
 ### From Several Places, Alerting on Agreement
 
-One probe failing once is usually the probe's network. Every vendor's guidance converges on the same two defenses: several locations and a confirmation before alerting.
+One probe failing once is usually the probe's network. Vendor guidance converges on two defenses: several locations and confirmation before alerting.
 
 | Tool | Locations | Confirmation |
 | --- | --- | --- |
@@ -114,19 +114,19 @@ One probe failing once is usually the probe's network. Every vendor's guidance c
 | Checkly | "always select at least 2 locations" | Fixed, linear or exponential retries, in the same or a different location, before alerting |
 | Amazon CloudWatch Synthetics | "up to 50 replica locations" | Alarms "that activate only when issues are detected from multiple locations" |
 
-My default: three or more regions near real users, a run every minute for critical journeys, and an alert when **at least two locations fail on consecutive runs**. That ignores a flaky probe and still pages within a few minutes of a real outage. Checks are code, in the repository with the service, deployed with it ([Dashboards & Alerts](/docs/observability/dashboards-and-alerts#dashboards-as-code)).
+My default: three or more regions near real users, a run every minute for critical journeys, and an alert when **at least two locations fail on consecutive runs**. That ignores a flaky probe and still pages within minutes of a real outage. Checks are code, in the service's repository, deployed with it ([Dashboards & Alerts](/docs/observability/dashboards-and-alerts#dashboards-as-code)).
 
 A synthetic failure is a strong symptom ("customers can't check out") and can page. It isn't an SLO measurement: a few probes a minute are too small a sample to stand in for user traffic. Use it as an [SLO](/docs/operations/slos) signal only for low-traffic services where real requests are too sparse to measure.
 
 ## Health Checks
 
-Health endpoints answer a narrower question: should this one instance get traffic, or be restarted? Kubernetes defines three probes, and their difference is in what failure does. The full treatment, with the classic mistakes, is in [Kubernetes Operations](/docs/operations/kubernetes#probes-and-the-classic-mistakes); the essentials from the [Kubernetes docs](https://kubernetes.io/docs/concepts/configuration/liveness-readiness-startup-probes/):
+Health endpoints answer a narrower question: should this instance get traffic, or be restarted? Kubernetes defines three probes that differ in what failure does. [Kubernetes Operations](/docs/operations/kubernetes#probes-and-the-classic-mistakes) has the full treatment and classic mistakes; the essentials from the [Kubernetes docs](https://kubernetes.io/docs/concepts/configuration/liveness-readiness-startup-probes/):
 
-- **Liveness** "determine[s] when to restart a container." It should only check the process itself. The docs warn that "Incorrect implementation of liveness probes can lead to cascading failures."
+- **Liveness** "determine[s] when to restart a container." It should check only the process. The docs warn that "Incorrect implementation of liveness probes can lead to cascading failures."
 - **Readiness** "determine[s] when a container is ready to accept traffic," and runs "during its whole lifecycle," not only at start.
-- **Startup**: when one is configured, "Kubernetes does not execute liveness or readiness probes until the startup probe succeeds." Size it as `failureThreshold * periodSeconds` covering the worst-case boot.
+- **Startup**: when configured, "Kubernetes does not execute liveness or readiness probes until the startup probe succeeds." Size `failureThreshold * periodSeconds` to cover the worst-case boot.
 
-Defaults in the API are a 10-second period, a 1-second timeout and 3 failures before acting, so a liveness failure takes about 30 seconds to restart a container.
+API defaults are a 10-second period, 1-second timeout and 3 failures before acting, so a liveness failure takes about 30 seconds to restart a container.
 
 ```yaml tab="Kubernetes"
 startupProbe:
@@ -142,23 +142,23 @@ readinessProbe:
 
 ### What Readiness Should Check
 
-A readiness check is a promise that requests sent to this instance will succeed. It should check:
+Readiness promises that requests sent to this instance will succeed. It should check:
 
 - **Startup work is done:** configuration loaded, migrations checked, caches warmed, connection pools opened.
 - **The instance isn't shutting down.** Fail readiness on `SIGTERM`, before draining, so the endpoint leaves the load balancer while in-flight requests finish ([Kubernetes Operations](/docs/operations/kubernetes#graceful-shutdown)).
-- **The instance isn't overloaded,** if it can tell (a full worker pool), so traffic shifts to its peers.
+- **The instance isn't overloaded,** if it can tell (a full worker pool), so traffic shifts to peers.
 
 It shouldn't check:
 
-- **Shared dependencies every instance uses.** If the database is down, every pod fails readiness together, the Service has no endpoints, and callers get connection errors instead of a clean `503` with a [retry hint](/docs/architecture/retries-and-timeouts). Worse, the service can no longer serve the requests that didn't need the database. A dependency check belongs in readiness only when it's specific to this instance (its own sidecar, its own local cache).
-- **Anything slow or expensive.** The probe runs every few seconds on every pod; a health check that runs a query is load you added to the thing you're checking.
-- **Downstream health checks.** Calling other services' health endpoints chains failures across the whole graph.
+- **Shared dependencies every instance uses.** If the database is down, every pod fails readiness together, the Service has no endpoints, and callers get connection errors instead of a clean `503` with a [retry hint](/docs/architecture/retries-and-timeouts). The service also stops serving requests that didn't need the database. Check a dependency in readiness only when it's specific to this instance (its own sidecar, its own local cache).
+- **Anything slow or expensive.** The probe runs every few seconds on every pod; a health check that runs a query adds load to the thing it checks.
+- **Downstream health checks.** Calling other services' health endpoints chains failures across the graph.
 
-Report dependency health on a separate diagnostic endpoint (`/healthz/deps`, internal only) for humans and dashboards, and keep the probes cheap and local.
+Report dependency health on a separate internal diagnostic endpoint (`/healthz/deps`) for humans and dashboards, and keep probes cheap and local.
 
 ## Status Pages
 
-Synthetic checks tell you something's down; a status page tells customers. What it should say, who updates it, and why it can't be hosted on the infrastructure it reports on are covered in [Outages, Post-Mortems & Status Pages](/books/hosting-and-cloud/outages-and-status-pages#status-pages), and when to post during an incident in [Incidents & Postmortems](/docs/operations/incident-response#communicate-on-a-clock).
+Synthetic checks tell you something's down; a status page tells customers. What it says, who updates it, and why it can't run on the infrastructure it reports on are in [Outages, Post-Mortems & Status Pages](/books/hosting-and-cloud/outages-and-status-pages#status-pages); when to post during an incident is in [Incidents & Postmortems](/docs/operations/incident-response#communicate-on-a-clock).
 
 ## Checklist
 
@@ -167,7 +167,7 @@ Synthetic checks tell you something's down; a status page tells customers. What 
 - Browser and app requests to your own APIs carry `traceparent`, and the APIs allow it in CORS.
 - Every public entry point has an uptime check; every revenue journey has a scripted browser check.
 - Synthetic checks run from three or more regions and alert when several locations fail consecutively.
-- Liveness checks only the process, readiness checks only what this instance needs, and startup covers the boot.
+- Liveness checks only the process, readiness only what this instance needs, and startup covers the boot.
 - Readiness fails on shutdown before draining.
 
 ## References

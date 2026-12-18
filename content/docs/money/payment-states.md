@@ -8,11 +8,11 @@ tags = ["payments", "state-machines", "ledger", "database"]
 aliases = ["payments/payment-states", "payment-states"]
 +++
 
-With amounts represented exactly and every write [idempotent](/docs/requests/idempotency), the next question is what a payment *is* over its life. This chapter uses card vocabulary (issuer, authorization, capture, clearing, settlement); if it's new, [How Card Payments Work](/books/payments/card-payments) introduces it and the [Payments Glossary](/books/payments/glossary) defines it. Financial data has two rules: every change of state is explicit, and nothing that happened is ever rewritten. Mistakes are corrected with new entries, as accountants have done for centuries, and for the same reason: the most important question about money is never "what is the balance?", it's "why is that the balance?", and only an intact history can answer it.
+With amounts exact and every write [idempotent](/docs/requests/idempotency), the next question is what a payment *is* over its life. This chapter uses card vocabulary (issuer, authorization, capture, clearing, settlement); [How Card Payments Work](/books/payments/card-payments) introduces it and the [Payments Glossary](/books/payments/glossary) defines it. Financial data has two rules: every change of state is explicit, and nothing that happened is ever rewritten. Mistakes are corrected with new entries, as accountants have always done, because the important question about money isn't "what is the balance?" but "why is that the balance?", and only an intact history answers it.
 
 ## Explicit State Machines
 
-Every financial object has a `status` with a closed set of values and a documented set of [allowed transitions](/docs/building-blocks/workflows). Anything not on the list is rejected.
+Every financial object has a `status` with a closed set of values and documented [allowed transitions](/docs/building-blocks/workflows). Anything else is rejected.
 
 ### Example: Payment
 
@@ -29,19 +29,19 @@ Every financial object has a `status` with a closed set of values and a document
 | `authorized` | `voided` | Merchant cancels, or the authorization expires uncaptured |
 | `captured` | `settled` | The processor's settlement report includes it and its funding is matched |
 
-The alternative, a status column any code path can set to anything, fails quietly. A late webhook marks a voided payment as captured. A retry captures twice. A support tool "fixes" a failed payment by setting it to settled. Each is a single `UPDATE` that looked reasonable to whoever wrote it; a transition table makes them impossible instead of merely unlikely.
+A status column any code path can set fails quietly. A late webhook marks a voided payment captured. A retry captures twice. A support tool "fixes" a failed payment by setting it to settled. Each is one reasonable-looking `UPDATE`; a transition table makes them impossible, not just unlikely.
 
-- **Terminal states are terminal.** `failed`, `voided` and `settled` never transition again. A refund after settlement isn't a state change on the payment; it's a new object (below). Bank debits and checks are the exception that proves the rule: their settlement can be undone by the network, so their state machines continue past `settled` ([below](#settled-is-not-final)).
-- **Transitions are guarded in the database,** not only in code: `UPDATE payments SET status = 'captured' WHERE id = $1 AND status = 'authorized'`. Zero rows updated means someone else got there first, a concurrent void or a duplicate webhook, and the second actor stops instead of overwriting. Read-then-write in application code has a race window; the guarded update doesn't (see [Transactions & Concurrency](/docs/database/transactions-and-concurrency)).
-- **Every transition is recorded** with when it happened, what triggered it and the processor's reference. When a customer disputes a charge six months later, "it's captured" isn't enough; you need the path it took.
+- **Terminal states are terminal.** `failed`, `voided` and `settled` never transition again. A refund after settlement is a new object (below), not a state change. Bank debits and checks are the exception: the network can undo their settlement, so their state machines continue past `settled` ([below](#settled-is-not-final)).
+- **Transitions are guarded in the database,** not only in code: `UPDATE payments SET status = 'captured' WHERE id = $1 AND status = 'authorized'`. Zero rows updated means a concurrent void or duplicate webhook got there first, and the second actor stops instead of overwriting. Read-then-write in application code has a race window; the guarded update doesn't (see [Transactions & Concurrency](/docs/database/transactions-and-concurrency)).
+- **Every transition is recorded** with when it happened, what triggered it and the processor's reference. When a customer disputes a charge six months later, you need the path it took, not just "it's captured".
 
 ### In-Flight States
 
-A call to a processor can time out with the outcome unknown: the authorization may have happened, or not. If the only states are before and after, a retry can't tell which it is. So record the attempt before making it: `authorizing`, `capturing`, `voiding`, each with the idempotency key the request will carry ([Idempotency](/docs/requests/idempotency)). A worker that finds a payment stuck in `capturing` knows exactly what to do: ask the processor about that key, or retry with the same one, and move the payment to `captured` or back to `authorized` on the answer. Nothing is ever "probably captured", and a crash between the request and the response leaves a record that says so instead of a gap. The diagram above shows only where a payment rests; each arrow that calls a processor passes through one of these states on the way. (A void, in this vocabulary, is the merchant-facing name for an authorization reversal: it releases the issuer's hold.)
+A processor call can time out with the outcome unknown. With only before and after states, a retry can't tell which happened. So record the attempt before making it: `authorizing`, `capturing`, `voiding`, each with the idempotency key the request will carry ([Idempotency](/docs/requests/idempotency)). A worker that finds a payment stuck in `capturing` asks the processor about that key, or retries with it, and moves the payment to `captured` or back to `authorized` on the answer. A crash between request and response leaves a record that says so instead of a gap, so nothing is ever "probably captured". The diagram shows only where a payment rests; each arrow that calls a processor passes through one of these states. (A void is the merchant-facing name for an authorization reversal: it releases the issuer's hold.)
 
 ### Settled Is Not Final
 
-For a card, settlement ends the payment's own state machine; a dispute months later is a separate object, below. For other methods, money that settled can still be taken back by the network itself, and the state machine has to say so:
+For a card, settlement ends the payment's state machine; a dispute months later is a separate object, below. For other methods, the network itself can take settled money back, and the state machine has to say so:
 
 | Method | Can come back | For how long |
 | --- | --- | --- |
@@ -52,28 +52,28 @@ For a card, settlement ends the payment's own state machine; a dispute months la
 | SEPA Direct Debit, Bacs Direct Debit | As a scheme refund through the payer's bank | Eight weeks for SEPA, 13 months without a valid mandate; Bacs under its guarantee ([Wallets & Local Payment Methods](/books/payments/wallets-and-local-methods)) |
 | Instant push, wire, retail cash | No, except fraud reimbursement schemes like the UK's for scams and Pix's MED, which run outside the payment | Final when confirmed |
 
-So a bank debit runs `submitted`, `settled`, `available` once the administrative return window closes, and `final` when the last window does, with `returned` as a terminal branch from any state before `final`. A card payment collected while a terminal was offline is `collected_offline` until it's forwarded and authorized, because it may yet be declined ([Card-Present Payments](/books/payments/card-present)). What these states drive is when value is released: a payout, a shipped order, a cleared balance waits for the state that makes the risk acceptable, never for `settled` alone.
+So a bank debit runs `submitted`, `settled`, `available` once the administrative return window closes, and `final` when the last one does, with `returned` as a terminal branch from any state before `final`. A card payment taken while a terminal was offline is `collected_offline` until it's forwarded and authorized, because it may yet be declined ([Card-Present Payments](/books/payments/card-present)). These states decide when value is released: a payout, a shipped order or a cleared balance waits for the state that makes the risk acceptable, never for `settled` alone.
 
 ### Authorizations Expire
 
-An authorization only holds funds for a limited time, set by the card networks and varying by brand and channel ([How Card Payments Work](/books/payments/card-payments) lists the windows).
+An authorization holds funds for a limited time, set by the card networks and varying by brand and channel ([How Card Payments Work](/books/payments/card-payments) lists the windows).
 
-Ignore this and an order that ships after the window, on day 11 for a Visa online authorization, tries to capture an authorization that no longer exists: the goods are gone and the customer was never charged. Store the deadline as `capture_before` when the authorization succeeds, alert before it passes, and have a scheduled job move anything past it to `voided`, so the state reflects reality instead of a hold that silently lapsed.
+An order that ships after the window, on day 11 for a Visa online authorization, tries to capture an authorization that no longer exists: the goods are gone and the customer was never charged. Store `capture_before` when the authorization succeeds, alert before it passes, and have a scheduled job move anything past it to `voided`, so the state matches reality instead of a silently lapsed hold.
 
 ### Holds That Change Size
 
-Not every authorization is for the final amount, and the network rules make each variation explicit:
+Not every authorization is for the final amount, and network rules make each variation explicit:
 
-- **Estimated and incremental authorizations.** When the final amount isn't known yet (a hotel stay, a rental, a tab), Visa lets any merchant send an **estimated** authorization, flagged as one and disclosed to the cardholder, and add **incremental** authorizations under the same transaction identifier when the estimate runs short. Increments don't extend the hold's validity window. Mastercard calls the estimate a **pre-authorization**, cleared within 30 days, against a **final** authorization, which must clear for exactly its amount within 7.
-- **Partial capture.** Capture less than was authorized, and reverse the rest. Visa requires the unused difference to be reversed within 24 hours of completing the transaction, and an uncompleted one reversed in full within 24 hours of cancellation or the window closing; processors pass on fees for authorizations left hanging.
-- **Multiple captures.** A split shipment captures one authorization in pieces. Visa allows it for card-absent merchants that disclose the possibility and notify the cardholder of each shipment, with a sequence number on each clearing, and for airlines and cruise lines; the last capture is marked final and releases whatever remains.
-- **Capturing more than authorized.** Visa tolerates clearing above the authorized amount only within set limits: up to 20% for taxis, bars and beauty services (and, outside the US, restaurants), 15% for lodging, cruises and any other card-absent purchase the cardholder started, the greater of 15% or $75 for car rental, and, since February 21, 2026, up to 30% for US restaurants, where tips arrive after the authorization. After a partial approval, and for transactions inside the EEA, the amounts must match exactly. Everything else captures at or below the authorized amount, or authorizes again.
+- **Estimated and incremental authorizations.** When the final amount isn't known (a hotel stay, a rental, a tab), Visa lets any merchant send an **estimated** authorization, flagged and disclosed to the cardholder, and add **incremental** authorizations under the same transaction identifier when it runs short. Increments don't extend the hold's validity window. Mastercard calls the estimate a **pre-authorization**, cleared within 30 days, against a **final** authorization, which must clear for exactly its amount within 7.
+- **Partial capture.** Capture less than authorized, and reverse the rest. Visa requires the unused difference reversed within 24 hours of completing the transaction, and an uncompleted one reversed in full within 24 hours of cancellation or the window closing; processors pass on fees for authorizations left hanging.
+- **Multiple captures.** A split shipment captures one authorization in pieces. Visa allows it for card-absent merchants that disclose the possibility and notify the cardholder of each shipment, with a sequence number on each clearing, and for airlines and cruise lines; the last capture is marked final and releases the remainder.
+- **Capturing more than authorized.** Visa tolerates clearing above the authorized amount only within limits: up to 20% for taxis, bars and beauty services (and, outside the US, restaurants), 15% for lodging, cruises and any other cardholder-initiated card-absent purchase, the greater of 15% or $75 for car rental, and, since February 21, 2026, up to 30% for US restaurants, where tips arrive after the authorization. After a partial approval, and inside the EEA, amounts must match exactly. Everything else captures at or below the authorized amount, or authorizes again.
 
-In the state machine, each of these is a recorded event on the payment (`authorization_incremented`, `partially_captured`, `remainder_released`) with the amounts it moved, and the payment's capturable amount is derived from them, never stored as a number someone updates.
+Each is a recorded event on the payment (`authorization_incremented`, `partially_captured`, `remainder_released`) with the amounts it moved, and the capturable amount is derived from them, never stored as a number someone updates.
 
 ### Refunds and Disputes Are Their Own Objects
 
-A refund doesn't move a payment to `refunded`. It's a new `refund` object, with its own state machine (refunds can fail too), that references the payment. Disputes work the same way. The payment keeps derived totals:
+A refund doesn't move a payment to `refunded`. It's a new `refund` object, with its own state machine (refunds can fail too), referencing the payment. Disputes work the same way. The payment keeps derived totals:
 
 ```json
 {
@@ -85,11 +85,11 @@ A refund doesn't move a payment to `refunded`. It's a new `refund` object, with 
 }
 ```
 
-Status-on-the-payment works for exactly one full refund. Real payments get two partial refunds, then a dispute, then a dispute reversal. Modeled as payment states, that becomes `partially_refunded_then_disputed`; modeled as objects, it's three rows that each have their own lifecycle, and the payment's totals are a sum.
+Status-on-the-payment works for exactly one full refund. Real payments get two partial refunds, then a dispute, then a dispute reversal. As payment states, that's `partially_refunded_then_disputed`; as objects, it's three rows with their own lifecycles, and the payment's totals are a sum.
 
 ### Words That Sound Alike
 
-Half the confusion in payments is five words for money going back, each a different mechanism with a different owner:
+Five words mean money going back, each a different mechanism with a different owner:
 
 | Term | What happens | Who starts it | Card or bank |
 | --- | --- | --- | --- |
@@ -99,23 +99,23 @@ Half the confusion in payments is five words for money going back, each a differ
 | **Return** | The receiving bank sends an entry back, a debit it won't honor or a credit it can't post, with a reason code | Receiving bank (RDFI) | Bank |
 | **Chargeback** (dispute) | The cardholder's bank takes the money back and the merchant may contest it | Cardholder, through the issuer | Card ([Disputes](/books/payments/disputes-and-chargebacks)) |
 
-Each is its own object or entry in the ledger, and none is ever an edit to the original payment.
+Each is its own object or ledger entry, never an edit to the original payment.
 
 ## Append-Only Records
 
-Financial rows are inserted, never updated in place, and never deleted.
+Financial rows are inserted, never updated in place, never deleted.
 
-- **Corrections are reversals.** A wrong fee is fixed with an entry that reverses it and another with the right amount. The original stays, so the books show both the mistake and the fix, and anyone reconciling last month's report can still reproduce it.
-- **Status history is a table,** not an overwritten column. The current `status` is a cached projection of the latest transition, convenient for queries, never the source of truth.
-- **Moving a misapplied payment is a transfer.** A tenant's rent posted to the wrong unit, or a customer's payment to the wrong invoice, is corrected by moving the money between accounts in the ledger, with a reason, never by editing the payment's account. The payment keeps its original payer of record, because a return, dispute or refund still belongs to the instrument it came from.
-- **Refunds go back where the money came from.** A card refund is a credit to the same card, which Visa's rules require "to the extent possible", falling back to another method only when that card is closed or declines the credit, and an ACH payment is refunded by a credit to the account it was debited from. Paying a refund to a different instrument is a payout, with a payout's checks and its fraud risk.
-- **No hard deletes.** Retention is applied by archiving, with an audit trail. (Destroying a card number's encryption key in a [vault](/books/payments/card-vault#storing-the-number) isn't deleting a financial row: the payment and its ledger entries stay.) See [Data Retention & Deletion](/docs/building-blocks/data-retention) for how that coexists with privacy erasure.
+- **Corrections are reversals.** A wrong fee is fixed by an entry reversing it and another with the right amount. The original stays, so the books show the mistake and the fix, and last month's report can still be reproduced.
+- **Status history is a table,** not an overwritten column. The current `status` is a cached projection of the latest transition, never the source of truth.
+- **Moving a misapplied payment is a transfer.** Rent posted to the wrong unit, or a payment to the wrong invoice, is corrected by moving money between ledger accounts with a reason, never by editing the payment's account. The payment keeps its original payer of record, because a return, dispute or refund still belongs to the instrument it came from.
+- **Refunds go back where the money came from.** A card refund credits the same card, which Visa's rules require "to the extent possible", falling back to another method only when that card is closed or declines the credit; an ACH payment is refunded to the account it was debited from. A refund to a different instrument is a payout, with a payout's checks and fraud risk.
+- **No hard deletes.** Retention archives, with an audit trail. (Destroying a card number's encryption key in a [vault](/books/payments/card-vault#storing-the-number) doesn't delete a financial row: the payment and its ledger entries stay.) See [Data Retention & Deletion](/docs/building-blocks/data-retention) for how that coexists with privacy erasure.
 
-The test: given any balance, you can list every row that produced it. If an `UPDATE` ever changed an amount, you can't.
+The test: for any balance, you can list every row that produced it. If an `UPDATE` ever changed an amount, you can't.
 
 ## Double-Entry Ledger
 
-Money movement is recorded as a **transaction** made of two or more **entries** that sum to zero, per currency. Money is never created or destroyed; it moves from one account to another.
+Money movement is a **transaction** of two or more **entries** that sum to zero, per currency. Money is never created or destroyed; it moves between accounts.
 
 | Entry | Account | Amount |
 | ----- | ------- | ------ |
@@ -124,17 +124,17 @@ Money movement is recorded as a **transaction** made of two or more **entries** 
 | 3 | `processing_costs` | `+110` |
 | 4 | `platform_revenue` | `+65` |
 
-Why not a single `balance` column per merchant? Because a single balance can be wrong silently. If a bug credits the merchant $48.25 but forgets the fee, a balance column just holds the wrong number; in a double-entry ledger the transaction doesn't sum to zero, and the database refuses it. Errors become imbalances you can detect instead of balances you have to trust.
+Why not one `balance` column per merchant? It can be wrong silently. If a bug credits the merchant $48.25 but forgets the fee, a balance column holds the wrong number; in a double-entry ledger the transaction doesn't sum to zero, and the database refuses it. Errors become detectable imbalances instead of balances you have to trust.
 
 - **Entries are written atomically,** and a constraint rejects any transaction that doesn't balance.
-- **Account balances are the sum of their entries.** A cached balance is fine for reads, but it's derived, and it can always be rebuilt from the entries.
-- **Postings are idempotent.** Each ledger transaction carries the ID of the event that caused it (a capture, a refund), with a unique constraint, so a retried event can't post twice. See [Idempotency](/docs/requests/idempotency).
-- **Entries have a lifecycle too.** As Modern Treasury's ledgers model it, a transaction is **pending** when it's expected but not yet certain (a capture awaiting settlement, a payout sent but not confirmed) and **posted** when it's final enough to count, and a pending transaction that never happens is archived, not deleted. That split is where a merchant's pending and available balances come from: the posted balance is the starting point for the available balance, what can safely be paid out, which [Payouts & Settlement](/books/payments/payouts-and-settlement) defines.
+- **Account balances are the sum of their entries.** A cached balance is fine for reads, but it's derived and can always be rebuilt.
+- **Postings are idempotent.** Each ledger transaction carries the ID of the event that caused it (a capture, a refund) under a unique constraint, so a retried event can't post twice. See [Idempotency](/docs/requests/idempotency).
+- **Entries have a lifecycle too.** In Modern Treasury's ledgers, a transaction is **pending** when expected but not certain (a capture awaiting settlement, a payout not yet confirmed) and **posted** when final enough to count; a pending transaction that never happens is archived, not deleted. That split gives a merchant's pending and available balances: the posted balance is the starting point for the available balance, what can safely be paid out, which [Payouts & Settlement](/books/payments/payouts-and-settlement) defines.
 - **Amounts follow [Money & Amounts](/docs/money/amounts):** integer minor units, explicit currency. Signs live here and only here.
 
 ### A Chart of Accounts
 
-Every chapter of the payments volume posts to the same accounts, and naming them once keeps reports from disagreeing:
+Every chapter of the payments volume posts to the same accounts, so reports agree:
 
 | Account | Holds |
 | --- | --- |
@@ -149,28 +149,28 @@ Every chapter of the payments volume posts to the same accounts, and naming them
 | `payouts_in_transit` | Payouts sent and not yet confirmed |
 | `unapplied_cash` | Money received from a customer and not yet applied to a charge |
 
-A real platform has more, one per bank account and per currency among them ([Treasury & Bank Operations](/books/payments/treasury)), but every entry lands in an account with a name like these, and every report sums the same ones.
+A real platform has more, including one per bank account and per currency ([Treasury & Bank Operations](/books/payments/treasury)), but every entry lands in an account like these, and every report sums the same ones.
 
 ### Payments Are Applied, Not Assigned
 
-A payment records money that moved; an **application** records what that money paid for. Bill-paying businesses need the two apart, because they rarely match one to one: a tenant pays $1,600 against $1,500 rent and a $75 late fee, a customer pays two invoices with one check, a utility customer pays twice by mistake.
+A payment records money that moved; an **application** records what it paid for. Bill-paying businesses need them apart, because they rarely match one to one: a tenant pays $1,600 against $1,500 rent and a $75 late fee, a customer pays two invoices with one check, a utility customer pays twice by mistake.
 
-- **Applications allocate a payment across charges,** by a rule the business sets (oldest charge first, or fees before rent, or whatever the lease or law requires), and every application is a ledger entry against a receivable.
-- **What's left over is unapplied cash,** money received but not yet matched, distinct from a credit balance the business granted; both are liabilities to the customer, shown as a credit on their account and applied to the next charge, or refunded on request. It never quietly disappears into revenue.
+- **Applications allocate a payment across charges** by a rule the business sets (oldest first, fees before rent, or whatever the lease or law requires), and each application is a ledger entry against a receivable.
+- **What's left over is unapplied cash,** received but not yet matched, distinct from a credit balance the business granted; both are liabilities to the customer, shown as a credit and applied to the next charge or refunded on request. It never quietly becomes revenue.
 - **Underpayments leave charges partially paid,** each with its own remaining balance, so late fees and dunning act on what's actually outstanding.
 - **Moving a payment changes its application, not the payment,** as above, so the payer of record stays intact for returns and refunds.
 
 ## Reconciliation
 
-Every external system is wrong sometimes, including yours: processors drop transactions from settlement files, banks post late, and your own code has bugs. Reconciliation is how you find out before a merchant does. How a payment provider runs it at scale, matching its ledger to processor files and bank statements every day, is in [Ledger & Reconciliation at Provider Scale](/books/payments/ledger-and-reconciliation).
+Every external system is wrong sometimes, including yours: processors drop transactions from settlement files, banks post late, your code has bugs. Reconciliation finds out before a merchant does. How a provider runs it at scale, matching its ledger to processor files and bank statements daily, is in [Ledger & Reconciliation at Provider Scale](/books/payments/ledger-and-reconciliation).
 
-- **Reconcile daily,** matching ledger entries against processor settlement files and bank statements. A break found the next day has one day of context. One found at month end has thirty.
-- **Breaks are tracked, not patched.** A mismatch becomes a record with an owner, and it's resolved with a correcting entry, so the fix is as auditable as the mistake.
-- **Reconciliation runs on its own data path.** If it reads the same tables through the same code as the payment flow, a bug in that code hides itself in the check.
+- **Reconcile daily** against processor settlement files and bank statements. A break found the next day has one day of context; at month end, thirty.
+- **Breaks are tracked, not patched.** A mismatch becomes a record with an owner, resolved by a correcting entry, so the fix is as auditable as the mistake.
+- **Reconciliation runs on its own data path.** If it reads the same tables through the same code as the payment flow, a bug there hides itself in the check.
 
 ## Timestamps
 
-Each transition records when it happened at the source (`authorized_at`, from the processor) and when it was recorded (`created_at`), both in UTC per [Time & Date Formats](/docs/fundamentals/time). They're often different: a webhook arrives minutes late, or a settlement file covers yesterday. Reconciliation matches on the source time; debugging needs both.
+Each transition records when it happened at the source (`authorized_at`, from the processor) and when it was recorded (`created_at`), both in UTC per [Time & Date Formats](/docs/fundamentals/time). They often differ: a webhook arrives late, or a settlement file covers yesterday. Reconciliation matches on source time; debugging needs both.
 
 ## References
 

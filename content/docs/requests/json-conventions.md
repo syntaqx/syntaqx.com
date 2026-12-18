@@ -7,7 +7,7 @@ tags = ["api", "json", "naming", "standards"]
 aliases = ["json-conventions"]
 +++
 
-[Naming Conventions](/docs/api-design/naming-conventions) settle the URLs; this settles what's inside the bodies, the part of an API clients touch on every line of code. When fields are consistent, a developer who has used one resource can guess the shape of the next. When they drift (`createdAt` here, `created_at` there, `"active"` or `"is_active"` or `"enabled"`), every resource is a separate thing to learn, and every guess is a bug waiting to happen.
+[Naming Conventions](/docs/api-design/naming-conventions) settle the URLs; this settles the bodies, which clients touch on every line of code. Consistent fields let a developer who knows one resource guess the next. Drift (`createdAt` here, `created_at` there, `"active"` or `"is_active"` or `"enabled"`) makes every resource a separate thing to learn and every guess a likely bug.
 
 ## No Envelopes
 
@@ -22,19 +22,19 @@ A `GET` on a resource returns the resource. A list returns an array. Nothing is 
 }
 ```
 
-Envelopes usually exist to carry metadata next to the payload: a page cursor, a request ID, a status flag. HTTP already has a place for metadata, and using it keeps the body exactly the resource:
+Envelopes usually carry metadata beside the payload: a page cursor, a request ID, a status flag. HTTP already has a place for metadata, which keeps the body exactly the resource:
 
 - **Pagination** lives in `Link` ([Pagination](/docs/requests/pagination)).
 - **Rate limits** live in `RateLimit` ([Rate Limiting](/docs/requests/rate-limiting)).
 - **The version** lives in `Api-Version` ([Versioning](/docs/api-design/versioning)).
 - **Success or failure** lives in the status code ([Error Responses](/docs/requests/error-responses)).
 
-Clients stop writing `response.data.data`, a resource from a `GET` is byte-for-byte what a webhook or an expansion embeds, and generic tooling (caches, logs, `curl | jq`) sees the actual object. Metadata is a little less visible in raw bodies, a fair trade for never unwrapping anything. GitHub's REST API has worked this way for years.
+Clients stop writing `response.data.data`, a resource from a `GET` is byte-for-byte what a webhook or expansion embeds, and generic tooling (caches, logs, `curl | jq`) sees the actual object. Metadata is a little less visible in raw bodies, a fair trade for never unwrapping. GitHub's REST API has worked this way for years.
 
 ## Naming
 
-- **snake_case, everywhere:** `first_name`, `created_at`, `amount_refunded`. JavaScript's convention is camelCase, and either choice works; what doesn't work is mixing them. snake_case wins here because it matches the [database columns](/docs/database/naming-conventions), so nothing gets renamed between the table, the API and the logs, and a field means the same thing wherever you grep for it.
-- **Full words,** not abbreviations: `description`, not `desc`. Abbreviations save keystrokes once and cost a lookup every time someone reads them.
+- **snake_case, everywhere:** `first_name`, `created_at`, `amount_refunded`. JavaScript uses camelCase, and either works; mixing them doesn't. snake_case wins because it matches the [database columns](/docs/database/naming-conventions), so nothing is renamed between table, API and logs, and a field means the same thing wherever you grep.
+- **Full words,** not abbreviations: `description`, not `desc`. Abbreviations save keystrokes once and cost a lookup on every read.
 - **Plural for arrays,** singular for everything else: `tags`, `owner`.
 
 ## Types
@@ -49,35 +49,35 @@ Clients stop writing `response.data.data`, a resource from a `GET` is byte-for-b
 | Boolean | `is_`, `has_`, `can_` prefix | `"is_active": true` |
 | Enum | Lowercase snake_case string | `"status": "requires_capture"` |
 
-The suffixes and prefixes carry the type in the name: `published_on` has no time component, and `is_active` can't be mistaken for a timestamp of when something became active.
+The suffixes and prefixes carry the type: `published_on` has no time component, and `is_active` can't be mistaken for a timestamp.
 
-They name a resource's own fields: what a response returns, and what a request that creates or updates the resource sends. Filters aren't fields. They follow [Filtering & Sorting](/docs/requests/filtering-and-sorting#ranges), where an operator suffix takes the place of the type suffix (`created_after`, not `created_at_after`), and that holds wherever a filter is written: in a query string or in a [QUERY](/docs/requests/http-query) body.
+They name a resource's own fields: what a response returns, and what a create or update request sends. Filters aren't fields. They follow [Filtering & Sorting](/docs/requests/filtering-and-sorting#ranges), where an operator suffix replaces the type suffix (`created_after`, not `created_at_after`), whether in a query string or a [QUERY](/docs/requests/http-query) body.
 
 ### Enums Are Strings
 
 Enum values are lowercase snake_case strings, never integers. `"status": "captured"` reads correctly in a log, a support ticket and a database query; `"status": 3` needs a lookup table, and the table drifts.
 
-Adding a value to an enum is a non-breaking change ([Versioning](/docs/api-design/versioning)), so **clients must handle values they don't recognize**: a `switch` with a default case, not one that throws.
+Adding an enum value is non-breaking ([Versioning](/docs/api-design/versioning)), so **clients must handle values they don't recognize**: a `switch` with a default case, not one that throws.
 
 ### Large Integers
 
-JSON doesn't limit number size, but JavaScript and many other parsers read every number as an IEEE 754 double, which is exact only up to 2^53 - 1. Past that, `9007199254740993` silently becomes `9007199254740992`: no error, just a different number, and if it's an ID, a different record.
+JSON doesn't limit number size, but JavaScript and many other parsers read every number as an IEEE 754 double, exact only up to 2^53 - 1. Past that, `9007199254740993` silently becomes `9007199254740992`: no error, a different number, and for an ID, a different record.
 
-So any integer that can exceed 2^53 - 1 is sent as a **string**. Amounts in minor units fit comfortably (2^53 cents is about 90 trillion dollars). 64-bit database IDs and counters may not, which is one more reason public IDs are UUID strings in the first place.
+So any integer that can exceed 2^53 - 1 is sent as a **string**. Amounts in minor units fit (2^53 cents is about 90 trillion dollars). 64-bit database IDs and counters may not, one more reason public IDs are UUID strings.
 
 ## Absent vs. `null`
 
 - **Responses include every documented field.** A field with no value is `null`, not missing, so clients can rely on the shape.
-- **In a `PATCH`, absent means "leave it alone" and `null` means "clear it".** That's [JSON Merge Patch](https://datatracker.ietf.org/doc/html/rfc7396). Without the distinction, a client that only wants to change `email` has to resend every other field, and one stale copy overwrites someone else's change.
+- **In a `PATCH`, absent means "leave it alone" and `null` means "clear it"** ([JSON Merge Patch](https://datatracker.ietf.org/doc/html/rfc7396)). Without the distinction, a client changing only `email` must resend every field, and one stale copy overwrites someone else's change.
 - **Empty collections are `[]`,** never `null`, so no loop needs a null check.
 - **Expansions are the exception:** a related object appears inline only when requested ([Relationships & Expansion](/docs/api-design/resource-relationships#expanding-on-request)).
 
 ## Unknown Fields
 
-- **Clients ignore response fields they don't recognize.** That's what lets the server add fields without a new version.
-- **Servers reject request fields they don't recognize** with `422`. A typo like `ammount` that's silently dropped means the request "succeeds" with the default amount, and nobody finds out until reconciliation. Failing loudly makes it a test failure on day one.
+- **Clients ignore response fields they don't recognize,** so the server can add fields without a new version.
+- **Servers reject request fields they don't recognize** with `422`. A silently dropped typo like `ammount` lets the request "succeed" with the default amount, and nobody notices until reconciliation. Failing loudly makes it a day-one test failure.
 
-The opposite rules are deliberate. Strictness means a newer client sending a field an older server doesn't know gets an error instead of partial success, which is correct: it asked for something the server can't do.
+The opposite rules are deliberate. A newer client sending a field an older server doesn't know gets an error instead of partial success, which is correct: it asked for something the server can't do.
 
 ## References
 

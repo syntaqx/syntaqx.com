@@ -8,7 +8,7 @@ tags = ["api", "authentication", "oauth", "security"]
 aliases = ["api-authentication"]
 +++
 
-Authentication answers "who is calling?"; [authorization](/docs/security/authorization) answers "are they allowed to do this?". They fail differently, so keep them separate in code, status codes and error messages. Most API breaches aren't broken cryptography but a valid credential reaching data it shouldn't, an authorization bug ([API Security](/docs/security/api-security)). This doc is about the first question for programs calling an API: the credential. People signing in to an application are covered in [Authentication & Sessions](/docs/security/authentication) and [SSO & Identity Federation](/docs/security/sso-and-federation).
+Authentication answers "who is calling?"; [authorization](/docs/security/authorization) answers "are they allowed to do this?". They fail differently, so keep them separate in code, status codes and error messages. Most API breaches are authorization bugs, a valid credential reaching data it shouldn't, not broken cryptography ([API Security](/docs/security/api-security)). This doc covers the credential programs use to call an API; people signing in are in [Authentication & Sessions](/docs/security/authentication) and [SSO & Identity Federation](/docs/security/sso-and-federation).
 
 ## Credentials Go in the Authorization Header
 
@@ -17,13 +17,13 @@ GET /payments
 Authorization: Bearer sk_live_4f2a9c...
 ```
 
-- **Never in the URL.** Query strings land in access logs, proxy logs, browser history and `Referer` headers: a dozen places you don't control. [RFC 6750](https://datatracker.ietf.org/doc/html/rfc6750) says bearer tokens "SHOULD NOT be passed in page URLs".
-- **Not in a cookie,** for a server-to-server API. Browsers attach cookies automatically, which is what makes CSRF possible; an API called by servers gains nothing from that and inherits the risk.
-- **HTTPS only.** A credential sent over plain HTTP should be rejected and treated as leaked, because it was.
+- **Never in the URL.** Query strings land in access logs, proxy logs, browser history and `Referer` headers, none of which you control. [RFC 6750](https://datatracker.ietf.org/doc/html/rfc6750) says bearer tokens "SHOULD NOT be passed in page URLs".
+- **Not in a cookie,** for a server-to-server API. Browsers attach cookies automatically, which makes CSRF possible; a server-called API gains nothing and inherits the risk.
+- **HTTPS only.** Reject a credential sent over plain HTTP and treat it as leaked, because it was.
 
 ## API Keys
 
-For one server talking to another as itself, a long-lived API key is the simplest thing that works. Keys go wrong in the details.
+For one server calling another as itself, a long-lived API key is simplest. Keys go wrong in the details.
 
 ### Prefixes Say What a Key Is
 
@@ -33,23 +33,23 @@ For one server talking to another as itself, a long-lived API key is the simples
 | `rk_live_`, `rk_test_` | Restricted: only the permissions it was granted | No |
 | `sk_live_`, `sk_test_` | Secret: full access | No |
 
-A prefix costs a few characters and pays off three ways. Whoever finds a key in a log knows at a glance whether it's live and how bad the leak is. Secret scanners find leaked keys by pattern, so a distinctive prefix gets yours revoked within minutes of a public push. And live infrastructure can refuse a test key before any lookup. Stripe's keys and GitHub's tokens (`ghp_`, `gho_`) do the same.
+A prefix pays off three ways. Whoever finds a key in a log sees whether it's live and how bad the leak is. Secret scanners match by pattern, so a distinctive prefix gets a leaked key revoked within minutes of a public push. And live infrastructure can refuse a test key before any lookup. Stripe's keys and GitHub's tokens (`ghp_`, `gho_`) work this way.
 
 ### Restricted by Default
 
-A full-access secret key is the worst case of every leak, so new integrations get **restricted keys** with only the permissions they need, and full access is an exception someone justifies. The integration that only creates refunds can't read your customer list when its key shows up in a pastebin.
+A leaked full-access secret key is the worst case, so new integrations get **restricted keys** with only the permissions they need, and full access must be justified. An integration that only creates refunds can't read your customer list when its key shows up in a pastebin.
 
 ### Store a Hash, Show the Key Once
 
-The API never needs to read a key back, only to recognize it. So store a hash and show the plaintext exactly once, at creation.
+The API only needs to recognize a key, never read it back. Store a hash and show the plaintext once, at creation.
 
-- **Plain SHA-256 is right here,** unlike for passwords. Slow hashes like bcrypt exist because passwords are guessable; a random 32-byte key isn't, so a fast hash is just as safe without adding latency to every request.
-- **Look up by prefix, compare in constant time.** Store a short non-secret identifier with the hash so lookups are indexed, then compare hashes with a constant-time function so response timing doesn't leak how much of a guess was right.
-- **Show the prefix plus the last four characters** in dashboards (`sk_live_...9c3e`), saved at creation, so people can tell keys apart and see their type without ever seeing one again.
+- **Plain SHA-256 is right here,** unlike for passwords. Slow hashes like bcrypt exist because passwords are guessable; a random 32-byte key isn't, so a fast hash is as safe and adds no latency.
+- **Look up by prefix, compare in constant time.** Store a short non-secret identifier with the hash for indexed lookups, then compare hashes in constant time so timing doesn't leak how much of a guess was right.
+- **Show the prefix plus the last four characters** in dashboards (`sk_live_...9c3e`), saved at creation, so people can tell keys and their types apart.
 
 ## OAuth 2.0 for Delegated Access
 
-When a third-party app acts on someone else's account, don't ask the account owner for their API key. A pasted key is all-or-nothing, never expires, and can't be revoked for one app without breaking every other. [OAuth 2.0](https://datatracker.ietf.org/doc/html/rfc6749) issues each app its own scoped, revocable token:
+When a third-party app acts on someone's account, don't ask for their API key. A pasted key is all-or-nothing, never expires, and can't be revoked for one app without breaking the rest. [OAuth 2.0](https://datatracker.ietf.org/doc/html/rfc6749) issues each app its own scoped, revocable token:
 
 | Situation | Grant |
 | --------- | ----- |
@@ -57,15 +57,15 @@ When a third-party app acts on someone else's account, don't ask the account own
 | A service calls another service as itself | Client credentials |
 | A device without a browser (a CLI, a TV) | [Device authorization](https://datatracker.ietf.org/doc/html/rfc8628) |
 
-The implicit and password grants are out: the first leaks tokens through redirects, the second trains users to type their password into third-party apps. The [OAuth security BCP](https://datatracker.ietf.org/doc/html/rfc9700) retires both. Access tokens live minutes to an hour, and refresh tokens rotate on every use, so a stolen refresh token stops working the moment the legitimate client uses it.
+The [OAuth security BCP](https://datatracker.ietf.org/doc/html/rfc9700) retires the implicit grant (leaks tokens through redirects) and the password grant (trains users to type passwords into third-party apps). Access tokens live minutes to an hour, and refresh tokens rotate on every use, so a stolen one dies when the legitimate client next uses it.
 
 ## Scopes
 
 Every credential carries the smallest set of permissions it needs.
 
-- Scopes are `resource:action`: `payments:read`, `payments:write`, `refunds:write`. Readable in a consent screen and in a log.
-- `write` doesn't imply `read`. A webhook relay that only creates objects shouldn't be able to list them.
-- Every request is checked against the credential's scopes, and the owner can see which scopes each credential has.
+- Scopes are `resource:action`: `payments:read`, `payments:write`, `refunds:write`, readable in a consent screen and a log.
+- `write` doesn't imply `read`. A webhook relay that only creates objects shouldn't list them.
+- Check every request against the credential's scopes, and let the owner see each credential's scopes.
 
 ## 401, 403 or 404
 
@@ -76,11 +76,11 @@ Every credential carries the smallest set of permissions it needs.
 | Valid credential, missing scope | `403` | `WWW-Authenticate: Bearer error="insufficient_scope", scope="refunds:write"` |
 | Valid credential, resource belongs to someone else | `404` | None |
 
-`401` means "I don't know who you are" and must say how to authenticate with `WWW-Authenticate`. `403` means "I know who you are, and you can't do this", and the scope hint tells the developer what to request.
+`401` means "I don't know who you are" and must say how to authenticate with `WWW-Authenticate`. `403` means "I know who you are, and you can't do this"; the scope hint says what to request.
 
-The last row matters most. A `403` for another account's resource confirms it exists, and an attacker iterating IDs learns which are real. So a resource you can't see doesn't exist: `404`, identical to an ID never issued. GitHub does this for private repositories.
+The last row matters most. A `403` for another account's resource confirms it exists, so an attacker iterating IDs learns which are real. Return `404`, identical to an ID never issued, as GitHub does for private repositories.
 
-Error bodies use the standard [error format](/docs/requests/error-responses), say which permission is missing, and never say which part of a credential was wrong:
+Error bodies use the standard [error format](/docs/requests/error-responses), name the missing permission, and never say which part of a credential was wrong:
 
 ```json
 { "message": "This API key does not have the refunds:write permission." }
@@ -88,12 +88,12 @@ Error bodies use the standard [error format](/docs/requests/error-responses), sa
 
 ## Rotation
 
-Every credential can be replaced without downtime, because one day it will have to be, in a hurry. Where keys live and how secrets reach running services is in [Environments & Configuration](/docs/operations/environments).
+Every credential must be replaceable without downtime, because one day it will need replacing in a hurry. Where keys live and how secrets reach services is in [Environments & Configuration](/docs/operations/environments).
 
-- **Overlap.** A rotated key keeps working for a grace period so deployments can pick up the new one. I use up to 7 days: long enough for a weekly deploy cycle, short enough that a leaked key doesn't linger. Stripe's rolling keys allow the same window.
-- **Expire on evidence.** Retire the old key once its traffic has been at zero for a while, not when a timer says so.
-- **Rotate on departure.** When someone with access leaves or changes roles, the keys they could see get rotated.
-- **Show last use.** Every key shows when and from where it was last used, so forgotten keys can be found and deleted before they leak.
+- **Overlap.** A rotated key works for a grace period while deployments pick up the new one. I use up to 7 days: long enough for a weekly deploy cycle, short enough that a leaked key doesn't linger. Stripe's rolling keys allow the same window.
+- **Expire on evidence.** Retire the old key once its traffic has been at zero for a while, not on a timer.
+- **Rotate on departure.** When someone with access leaves or changes roles, rotate the keys they could see.
+- **Show last use.** Show when and from where each key was last used, so forgotten keys get deleted before they leak.
 
 ## References
 

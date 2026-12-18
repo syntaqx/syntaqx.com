@@ -7,13 +7,13 @@ order = 700
 tags = ["security", "owasp", "asvs", "appsec", "web"]
 +++
 
-The OWASP Top 10 is what most teams reach for first when someone asks "is the app secure?", and it's the wrong tool for that question. OWASP calls it "primarily an awareness document" and "the bare minimum and just a starting point," and it "discourages any claims of full coverage of the OWASP Top 10, because it's simply untrue" ([OWASP: Establishing a Modern Application Security Program](https://top10.owasp.org/2025/0x03_2025-Establishing_a_Modern_Application_Security_Program/)). Its categories are broad risk groups, not requirements anyone can test. Use it as a map of where breaches come from, and use the [Application Security Verification Standard](#asvs-the-standard-to-verify-against) (ASVS) when you need to say what "secure" means and check it.
+The OWASP Top 10 is what most teams reach for first when someone asks "is the app secure?", and it's the wrong tool for that question. OWASP calls it "primarily an awareness document" and "the bare minimum and just a starting point," and it "discourages any claims of full coverage of the OWASP Top 10, because it's simply untrue" ([OWASP: Establishing a Modern Application Security Program](https://top10.owasp.org/2025/0x03_2025-Establishing_a_Modern_Application_Security_Program/)). Its categories are broad risk groups, not testable requirements. Use it as a map of where breaches come from, and the [Application Security Verification Standard](#asvs-the-standard-to-verify-against) (ASVS) to define what "secure" means and check it.
 
-This page is the front door to application security: each Top 10 category, my default fix in a sentence, and the page that owns it in depth.
+This page maps each Top 10 category to my default fix and the page that owns it.
 
 ## The OWASP Top 10:2025
 
-The 2025 edition ranks 12 categories from contributed data covering over 2.8 million applications, keeps eight of them, and lets a community survey promote two risks the data under-counts ([OWASP: Top 10:2025 Introduction](https://top10.owasp.org/2025/0x00_2025-Introduction/)). What changed from 2021: Server-Side Request Forgery is rolled into Broken Access Control, Security Misconfiguration rises from fifth to second, Software Supply Chain Failures widens the old Vulnerable and Outdated Components, Authentication and Logging are renamed, and Mishandling of Exceptional Conditions is new.
+The 2025 edition ranks 12 categories from data on over 2.8 million applications, keeps eight, and lets a community survey promote two risks the data under-counts ([OWASP: Top 10:2025 Introduction](https://top10.owasp.org/2025/0x00_2025-Introduction/)). Since 2021: Server-Side Request Forgery is rolled into Broken Access Control, Security Misconfiguration rises from fifth to second, Software Supply Chain Failures widens the old Vulnerable and Outdated Components, Authentication and Logging are renamed, and Mishandling of Exceptional Conditions is new.
 
 | ID | Name | My default | Where |
 | --- | --- | --- | --- |
@@ -28,47 +28,47 @@ The 2025 edition ranks 12 categories from contributed data covering over 2.8 mil
 | A09:2025 | [Security Logging and Alerting Failures](https://top10.owasp.org/2025/A09_2025-Security_Logging_and_Alerting_Failures/) | Log every auth and access failure, out of the attacker's reach, with a few alerts that page | [Security Logging & Detection](/docs/security/detection), [Logs](/docs/observability/logs) |
 | A10:2025 | [Mishandling of Exceptional Conditions](https://top10.owasp.org/2025/A10_2025-Mishandling_of_Exceptional_Conditions/) | Fail closed, one global error handler, roll back whole transactions | [Below](#exceptional-conditions) |
 
-Most rows point at a page because most of these risks are prevented by ordinary conventions applied everywhere, not by security tooling. The sections below cover only what a table cell can't.
+Most rows point at a page because ordinary conventions applied everywhere prevent most of these risks, not security tooling. The sections below cover what a table cell can't.
 
 ### Access Control Includes SSRF Now
 
-A01 now carries Server-Side Request Forgery as one of its mapped weaknesses. The two share a shape: the server does something on the caller's behalf that the caller shouldn't be able to make it do. The object-level fix is in [Authorization](/docs/security/authorization); the outbound-fetch fix (allowlisted destinations, blocked private ranges, an egress proxy) is in [API Security](/docs/security/api-security), under API7.
+A01 now includes Server-Side Request Forgery as a mapped weakness. Both share a shape: the server does something for the caller that the caller shouldn't be able to make it do. The object-level fix is in [Authorization](/docs/security/authorization); the outbound-fetch fix (allowlisted destinations, blocked private ranges, an egress proxy) is in [API Security](/docs/security/api-security), under API7.
 
 ### Supply Chain Is More Than Known CVEs
 
-A03 ranked first in the community survey and has the highest average incidence rate in the contributed data, yet few mapped CVEs, because these failures are hard to see from the outside ([OWASP: A03:2025](https://top10.owasp.org/2025/A03_2025-Software_Supply_Chain_Failures/)). Its scope now includes developer tooling, IDE extensions, CI/CD pipelines and registries, not just the libraries in a lockfile. That overlaps A08, which is about trusting what arrives: a pipeline that pulls unverified artifacts, an auto-updater that doesn't check signatures, serialized data from a client. My split: A03 is what you choose to depend on ([Dependencies](/docs/development/dependencies)), A08 is proving that what you received is what was published ([Securing Software Updates](/docs/security/software-updates), [CI Pipelines](/docs/delivery/ci-pipelines)).
+A03 ranked first in the community survey and has the highest average incidence rate in the data, yet few mapped CVEs, because these failures are hard to see from outside ([OWASP: A03:2025](https://top10.owasp.org/2025/A03_2025-Software_Supply_Chain_Failures/)). Its scope now includes developer tooling, IDE extensions, CI/CD pipelines and registries, not just lockfile libraries. It overlaps A08, trusting what arrives: a pipeline that pulls unverified artifacts, an auto-updater that doesn't check signatures, serialized data from a client. My split: A03 is what you choose to depend on ([Dependencies](/docs/development/dependencies)), A08 is proving that what you received is what was published ([Securing Software Updates](/docs/security/software-updates), [CI Pipelines](/docs/delivery/ci-pipelines)).
 
 ### Injection
 
-No page here owns injection, because the fix is a library choice rather than a design: never build an interpreter's input by concatenating strings. OWASP's first prevention is "a safe API" that avoids the interpreter, such as a parameterized interface or an ORM, and it warns that escaping by hand is error-prone and fragile ([OWASP: A05:2025](https://top10.owasp.org/2025/A05_2025-Injection/)).
+No page here owns injection, because the fix is a library choice, not a design: never build an interpreter's input by concatenating strings. OWASP's first prevention is "a safe API" that avoids the interpreter, such as a parameterized interface or an ORM, and it warns that escaping by hand is error-prone and fragile ([OWASP: A05:2025](https://top10.owasp.org/2025/A05_2025-Injection/)).
 
 - **SQL and NoSQL:** parameterized queries or the ORM's query builder, always. Table and column names can't be parameterized, so a user-chosen sort field goes through an allowlist ([Filtering & Sorting](/docs/requests/filtering-and-sorting)).
 - **OS commands:** call the program with an argument array, never through a shell.
-- **Cross-site scripting:** a template engine or framework that escapes by default, no raw-HTML escape hatches without review, and a strict CSP so the bug that slips through can't run ([Security Headers & CSP](/docs/security/security-headers)).
-- **Prompt injection** is a related class OWASP tracks separately, and unlike SQL injection it has no parameterized fix ([AI & LLM Security](/docs/security/ai-security)).
+- **Cross-site scripting:** a framework that escapes by default, no raw-HTML escape hatches without review, and a strict CSP so a bug that slips through can't run ([Security Headers & CSP](/docs/security/security-headers)).
+- **Prompt injection** is a related class OWASP tracks separately, with no parameterized fix ([AI & LLM Security](/docs/security/ai-security)).
 
 The [Query Parameterization Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Query_Parameterization_Cheat_Sheet.html) has the pattern in most languages.
 
 ### Exceptional Conditions
 
-A10 is new in 2025: failures to prevent, notice or respond well to an unusual state, such as an unhandled exception, an error caught too high in the stack, or a transaction that half-completes ([OWASP: A10:2025](https://top10.owasp.org/2025/A10_2025-Mishandling_of_Exceptional_Conditions/)). The security bug is usually the fallback path: an authorization check that returns "allow" when the policy service times out, a payment that's captured when the order write fails.
+A10 is new in 2025: failures to prevent, notice or respond well to an unusual state, such as an unhandled exception, an error caught too high in the stack, or a transaction that half-completes ([OWASP: A10:2025](https://top10.owasp.org/2025/A10_2025-Mishandling_of_Exceptional_Conditions/)). The security bug is usually the fallback: an authorization check that returns "allow" when the policy service times out, a payment that's captured when the order write fails.
 
 - **Fail closed.** When a check can't complete, the answer is no.
 - **One global handler** that logs the detail and returns a generic error, so stack traces never reach a caller ([Error Responses](/docs/requests/error-responses), [OWASP: Error Handling Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Error_Handling_Cheat_Sheet.html)).
-- **Roll back the whole transaction** rather than recovering part of it, and make retries safe ([Idempotency](/docs/requests/idempotency)).
+- **Roll back the whole transaction,** not part of it, and make retries safe ([Idempotency](/docs/requests/idempotency)).
 - **Limits on everything** that can be exhausted: request size, rate, time, memory ([Rate Limiting](/docs/requests/rate-limiting)).
 
 ## Other OWASP Lists
 
-The web Top 10 isn't the only one, and for some systems it isn't the right one.
+For some systems, the web Top 10 is the wrong list.
 
-- **[API Security Top 10](https://api-security.owasp.org/editions/2023/en/0x11-t10) (2023):** for anything that's mostly an API, which is most backends now. Broken object level authorization leads it. Risk by risk, with fixes: [API Security](/docs/security/api-security).
+- **[API Security Top 10](https://api-security.owasp.org/editions/2023/en/0x11-t10) (2023):** for anything mostly an API, as most backends now are. Broken object level authorization leads it. Risk by risk, with fixes: [API Security](/docs/security/api-security).
 - **[Top 10 for LLM Applications](https://genai.owasp.org/llm-top-10/) (2025)** and the **[Top 10 for Agentic Applications](https://genai.owasp.org/top-10-for-agentic-applications-2026/)** (the 2026 edition, published December 2025): for anything that calls a model or lets one act. Both are in [AI & LLM Security](/docs/security/ai-security).
-- **[Mobile Top 10](https://owasp.org/www-project-mobile-top-10/) (2024):** for shipped mobile apps, where the client and its storage are in the attacker's hands. The platform-side defaults (PKCE through the system browser, secure storage, App Attest and Play Integrity) are in [Mobile Apps](/docs/frontend/mobile-apps).
+- **[Mobile Top 10](https://owasp.org/www-project-mobile-top-10/) (2024):** for shipped mobile apps, where the attacker holds the client and its storage. The platform-side defaults (PKCE through the system browser, secure storage, App Attest and Play Integrity) are in [Mobile Apps](/docs/frontend/mobile-apps).
 
 ## ASVS: the Standard to Verify Against
 
-The [ASVS](https://asvs.owasp.org/) is what the Top 10 isn't: a list of around 350 testable requirements in 17 chapters, from encoding and validation through authentication, authorization, cryptography, logging and error handling. Version 5.0.0 is the current stable release, published May 30, 2025. OWASP's own Top 10 guidance points teams to it for requirements, because "it's designed to be verifiable and tested" ([OWASP: Establishing a Modern Application Security Program](https://top10.owasp.org/2025/0x03_2025-Establishing_a_Modern_Application_Security_Program/)).
+The [ASVS](https://asvs.owasp.org/) is what the Top 10 isn't: around 350 testable requirements in 17 chapters, from encoding and validation through authentication, authorization, cryptography, logging and error handling. Version 5.0.0 is the current stable release, published May 30, 2025. OWASP's own Top 10 guidance points teams to it for requirements, because "it's designed to be verifiable and tested" ([OWASP: Establishing a Modern Application Security Program](https://top10.owasp.org/2025/0x03_2025-Establishing_a_Modern_Application_Security_Program/)).
 
 It has three cumulative levels ([OWASP ASVS 5.0: What is the ASVS?](https://github.com/OWASP/ASVS/blob/master/5.0/en/0x03-What-is-the-ASVS.md)):
 
@@ -80,28 +80,28 @@ It has three cumulative levels ([OWASP ASVS 5.0: What is the ASVS?](https://gith
 
 How I use it:
 
-1. **Pick a level per application, not per company.** The standard says to analyze your risks and decide; an internal tool and the payments service don't need the same bar. My default is L2 for anything holding customer data or money, L1 as the floor for everything else, and L3 only where a regulator or customer expects it.
+1. **Pick a level per application, not per company.** The standard says to decide from your risks; an internal tool and the payments service don't need the same bar. My default is L2 for anything holding customer data or money, L1 as the floor for everything else, and L3 only where a regulator or customer expects it.
 2. **Fork it.** OWASP encourages an organization-specific version that starts from L1, drops chapters that don't apply (no WebRTC, no GraphQL) and keeps the requirement IDs traceable.
-3. **Make it the engineering checklist.** Design reviews and [threat models](/docs/security/threat-modeling) reference requirement IDs, and the ones that can be tested automatically become tests in CI.
+3. **Make it the engineering checklist.** Design reviews and [threat models](/docs/security/threat-modeling) cite requirement IDs, and automatable ones become CI tests.
 4. **Make it the pen test scope.** "Verify ASVS 5.0 L2 for these services, with source access" is a scope a vendor can price and a report you can compare year to year. OWASP strongly encourages documentation or source-led (hybrid) testing, and notes that many L2 and L3 requirements need documentation, code or configuration to verify at all ([OWASP ASVS 5.0: Assessment and Certification](https://github.com/OWASP/ASVS/blob/master/5.0/en/0x04-Assessment_and_Certification.md)). That matches my white-box default in [Pen Tests, Bounties & Tabletops](/docs/security/security-testing).
 
 OWASP doesn't certify anyone against the ASVS, so treat a vendor's "ASVS certified" badge as their claim, not OWASP's.
 
 ## Cheat Sheets and SAMM
 
-The [OWASP Cheat Sheet Series](https://cheatsheetseries.owasp.org/) is the how-to reference: "a concise collection of high value information on specific application security topics," one sheet per problem (sessions, password storage, file uploads, SSRF, CSRF). When an ASVS requirement says what, the cheat sheet usually says how. I link them from the relevant pages here rather than restating them.
+The [OWASP Cheat Sheet Series](https://cheatsheetseries.owasp.org/) is the how-to reference: "a concise collection of high value information on specific application security topics," one sheet per problem (sessions, password storage, file uploads, SSRF, CSRF). When an ASVS requirement says what, the cheat sheet usually says how. I link them from relevant pages rather than restating them.
 
-[OWASP SAMM](https://owaspsamm.org/model/) measures the program rather than the application: five business functions and 15 security practices to assess how an organization builds software securely. Where it fits next to the other frameworks is in [Security Programs & the CISO](/docs/security/security-program).
+[OWASP SAMM](https://owaspsamm.org/model/) measures the program, not the application: five business functions and 15 security practices for assessing how an organization builds software securely. How it fits with other frameworks is in [Security Programs & the CISO](/docs/security/security-program).
 
 ## My Default
 
-1. **Fix access control first.** Scope every query to the caller and deny by default ([Authorization](/docs/security/authorization)). It's A01 and API1 for a reason.
+1. **Fix access control first.** Scope every query to the caller and deny by default ([Authorization](/docs/security/authorization)); it's A01 and API1 for a reason.
 2. **Buy authentication** and turn on passkeys and MFA ([Authentication & Sessions](/docs/security/authentication)).
 3. **Lock the supply chain:** lockfiles, automated small upgrades, locked CI ([Dependencies](/docs/development/dependencies)).
 4. **Ship the header baseline and a CSP** ([Security Headers & CSP](/docs/security/security-headers)).
 5. **Log the security events** somewhere an attacker can't erase them ([Security Logging & Detection](/docs/security/detection)).
 6. **Pick an ASVS level per application** and use it as both the checklist and the next pen test's scope.
-7. **Threat model each new service** before it's built, so A06 is a design conversation and not a finding ([Threat Modeling](/docs/security/threat-modeling)).
+7. **Threat model each new service** before it's built, so A06 is a design conversation, not a finding ([Threat Modeling](/docs/security/threat-modeling)).
 
 ## References
 
