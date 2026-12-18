@@ -181,7 +181,7 @@ Built yourself, as a broker, a crypto exchange or both, the system this volume d
 - **Rail and clearing gateways.** ACH and wires, ACATS, NSCC and DTC (directly or through a clearing firm), OCC, custodians, stablecoin issuers: each storing inbound files and messages under their identity before acting on them.
 - **The warehouse.** Change data capture from every shard into an analytical store, which statements, tax forms, surveillance, regulatory reports and metrics read; nobody runs a report against a shard ([What Crosses the Boundary](/docs/data/separating-production-and-analytics#what-crosses-the-boundary-snapshots-or-events)).
 
-What I buy rather than build, even when building the rest: identity verification, sanctions and blockchain analytics data, market data feeds, chain node infrastructure for long-tail chains, and, for a broker starting out, clearing and custody ([Brokerage as a Service](/books/investing-and-digital-assets/brokerage-as-a-service)).
+What I buy rather than build, even when building the rest: identity verification ([The Vendor Integration](/docs/building-blocks/identity-verification#the-vendor-integration)), sanctions and blockchain analytics data, market data feeds, chain node infrastructure for long-tail chains, and, for a broker starting out, clearing and custody ([Brokerage as a Service](/books/investing-and-digital-assets/brokerage-as-a-service)).
 
 ## How to Build It
 

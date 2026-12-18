@@ -77,7 +77,7 @@ Rules that keep this sane: only an admin grant can create grants, and never abov
 
 ## Booking and Rescheduling Online
 
-Online booking for new work, including each vendor's booking settings (earliest availability, buffers, drive-time limits, request fallbacks), lives in [Booking Appointments](/books/field-operations/booking-appointments); the portal's version is mostly rescheduling existing visits, and it should honor those same settings.
+Online booking for new work, including each vendor's booking settings (earliest availability, buffers, drive-time limits, request fallbacks), lives in [Booking Appointments](/books/field-operations/booking-appointments); the portal's version is mostly rescheduling existing visits, and it should honor those same settings. The general rules for a reschedule are in [Rescheduling and Cancellation](/docs/building-blocks/scheduling-and-availability#rescheduling-and-cancellation).
 
 Recurring route-based work (pest, lawn, pool) is harder to reschedule than one-off trades work, because the visit belongs to a route on a day in an area. Moving a quarterly pest visit from Tuesday to Thursday is only cheap if a technician is already in that neighborhood on Thursday, so the portal should offer reschedule windows ranked by what they add to a route, as [Booking Appointments](/books/field-operations/booking-appointments#offer-times-where-the-routes-already-are) describes for new bookings.
 

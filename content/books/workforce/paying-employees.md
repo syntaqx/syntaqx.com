@@ -102,7 +102,7 @@ Workers want money sooner than the check date, and payroll has three hooks for i
 
 ## Uncashed Paychecks and Unclaimed Wages
 
-A paycheck nobody cashes is still wages owed. The employer (or the provider, for checks drawn on its account) holds the money, and after a dormancy period the state's unclaimed property law requires due diligence to reach the worker, then a report and delivery to the state. Payroll is a named category: the unclaimed property administrators' association lists "Uncashed dividends or payroll checks" among the common forms. The worker's last known address decides which state gets it, under *Texas v. New Jersey*; Banking & Lending covers the priority rules, the due diligence notices and the reports ([Which State Gets It](/books/banking-and-lending/dormancy-and-escheat#which-state-gets-it)).
+A paycheck nobody cashes is still wages owed. The employer (or the provider, for checks drawn on its account) is the holder, and after a dormancy period it owes due diligence, a report and delivery to the state. The shared mechanics (what counts as property, dormancy, due diligence letters and the reporting cycle) are in [Unclaimed Property](/docs/money/unclaimed-property), whose dormancy table also shows how far wage periods spread: Delaware waits 5 years after payable. The worker's last known address decides which state gets it, under *Texas v. New Jersey* ([Which State Gets It](/books/banking-and-lending/dormancy-and-escheat#which-state-gets-it)).
 
 Payroll's part is the record: every outstanding check aging from its issue date, every returned direct deposit that couldn't be re-sent, and every pay card balance left after a worker leaves, each with the worker's last known address on the date it became payable.
 

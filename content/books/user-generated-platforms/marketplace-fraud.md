@@ -31,7 +31,7 @@ The patterns:
 
 ## Guest and Driver Verification
 
-Identity verification is the first filter: a document and a live selfie, or data matched against third-party sources with document and selfie as fallbacks ([Verification and Badges](/books/user-generated-platforms/accounts-and-identity#verification-and-badges)). The marketplace adds:
+[Identity verification](/docs/building-blocks/identity-verification) is the first filter: a document and a live selfie, or data matched against third-party sources with document and selfie as fallbacks ([Verification and Badges](/books/user-generated-platforms/accounts-and-identity#verification-and-badges)). The marketplace adds:
 
 - **Every driver, before they drive.** Outdoorsy verifies each driver (license front and back, live face capture) and denies coverage to unverified drivers; additional drivers need their own accounts. The booking's participants list ([Availability & Booking](/books/user-generated-platforms/availability-and-booking)) is what the handoff checks.
 - **A deadline, not a gate at search.** Airbnb gives a booking guest 12 hours to verify (1 hour if check-in is within 12 hours) before the reservation stays pending; checking at booking time rather than sign-up keeps browsing free and puts the cost where the risk is.

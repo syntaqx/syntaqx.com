@@ -83,7 +83,7 @@ On the bank's core, a program is a handful of accounts. Synctera's published str
 What the bank earns, and pays:
 
 - **Program fees,** monthly minimums and per-account fees charged to the program.
-- **A share of interchange,** with the rest remitted to the program; Synctera's guide has the bank send interchange to the platform and receive its revenue share back, and Chime's partner banks remit interchange less costs and fixed fees ([Interchange](/books/banking-and-lending/neobanks#interchange)).
+- **A share of interchange,** with the rest remitted to the program; Synctera's guide has the bank send interchange to the platform and receive its [revenue share](/docs/money/commissions-and-revenue-share#a-share-needs-its-base) back, and Chime's partner banks remit interchange less costs and fixed fees ([Interchange](/books/banking-and-lending/neobanks#interchange)).
 - **Low-cost deposits,** the reason many community banks sponsor at all; the program may negotiate a share of the spread, and a bank that sweeps program deposits off its balance sheet (Coastal moved $843.6 million of CCBX deposits off balance sheet at year-end 2025) is managing insurance, liquidity and capital, not only earnings.
 - **Loan yield** on the share of program loans it keeps, net of what it pays partners.
 
@@ -107,7 +107,7 @@ A move is a conversion across institutions ([Core Modernization & Conversions](/
 
 - **Account and routing numbers change.** A routing number belongs to an institution, so every customer's account number changes, and every payroll direct deposit, biller and linked app points at the old one. The old bank must keep receiving and forwarding, or returning, for months; programs typically run both banks in parallel and move customers in cohorts.
 - **Cards are reissued.** The BIN belongs to the sponsor ([BINs and account ranges](/books/payments/card-issuing#bin-sponsorship)), so a new bank means new card numbers, new wallet tokens, and every saved card at every merchant updated or broken.
-- **The customer's contract changes.** The deposit agreement is the bank's, so moving is a new account under a new agreement, with new disclosures and, for consumer accounts, notice; the new bank applies its own CIP program and decides under its own procedures whether existing verification records satisfy it.
+- **The customer's contract changes.** The deposit agreement is the bank's, so moving is a new account under a new agreement, with new disclosures and, for consumer accounts, notice; the new bank applies its own CIP program and decides under its own procedures whether existing verification records satisfy it ([Re-Verification Triggers](/docs/building-blocks/identity-verification#re-verification-triggers)).
 - **Two ledgers must agree twice.** Balances leave one bank and arrive at another by transfer, and in between the program's ledger is the only place that knows which customer moved how much. Deposit insurance applies at each bank separately, so a customer whose balance sits at both during the move is two depositors' worth of records.
 
 My default plan: new customers at the new bank first, then cohorts of existing customers with a fixed cutover date each, direct deposit switching offered in-app, old account numbers forwarding until volume on them falls to an agreed level, and the old bank's per-owner file and the new bank's reconciled every day of the overlap.

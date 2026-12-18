@@ -33,7 +33,7 @@ As of November 2026, these are the fees intermediaries publish or the court reco
 Three patterns:
 
 - **Fees stack multiplicatively.** Each intermediary takes its share of what reaches it, not of the advertiser's original dollar. Two 20% fees in sequence leave 64%, not 60%.
-- **Basis matters as much as rate.** AdSense's 80% is a share of spend after the buy side's 15%, so the publisher's net is about 68% of advertiser spend. The Trade Desk's fee is on total spend that includes data and value-added services; AdX's is on a clearing price. A "20% take rate" from two companies can be two different numbers.
+- **Basis matters as much as rate.** AdSense's 80% is a share of spend after the buy side's 15%, so the publisher's net is about 68% of advertiser spend. The Trade Desk's fee is on total spend that includes data and value-added services; AdX's is on a clearing price. A "20% take rate" from two companies can be two different numbers ([A Share Needs Its Base](/docs/money/commissions-and-revenue-share#a-share-needs-its-base)).
 - **The highest fees are the least visible.** A principal buy's margin, a reseller's share inside a supply chain, and the spread between a DSP's charge and the exchange's clearing price don't appear on any published rate card; they show up only when logs from both sides are matched.
 
 ## What the Studies Measured

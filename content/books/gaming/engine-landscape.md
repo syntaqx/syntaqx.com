@@ -174,7 +174,7 @@ License fees are the visible part of an engine's cost, and they're easy to compa
 What the sheet shows:
 
 - **The Unreal royalty scales with success; Unity seats scale with headcount.** Below the break-even K1, seats cost more than the royalty; above it, the royalty costs more. K1 moves with team size and years, so compute it for your own numbers rather than reading it off this sheet.
-- **The royalty base is gross revenue,** before the store's share. A store that takes its cut and an engine royalty on the same gross dollar compound ([Stores, Fees & Payments](/books/gaming/stores-and-payments)).
+- **The [royalty base](/docs/money/commissions-and-revenue-share#a-share-needs-its-base) is gross revenue,** before the store's share. A store that takes its cut and an engine royalty on the same gross dollar compound ([Stores, Fees & Payments](/books/gaming/stores-and-payments)).
 - **License fees are the small number.** An in-house engine has no license fee and a payroll; an open-source engine has no license fee and makes the studio its own support desk. Neither appears on a pricing page, and both usually dwarf the fees on this sheet.
 - **Middleware sits on top.** Audio, physics and video libraries add per-title fees set by budget, not revenue, owed whether or not the game sells ([Middleware](#middleware)).
 

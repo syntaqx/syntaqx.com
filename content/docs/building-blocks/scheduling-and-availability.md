@@ -245,7 +245,7 @@ My default: a mirror of each connected calendar's busy ranges, kept current by n
 
 ## Reminders and No-Shows
 
-Reminders work, and more than one works better:
+Missed bookings are common. A 2018 systematic review of 105 studies put the average no-show rate "of the order of 23%," with lead time and prior no-shows the most commonly reported predictors ([Dantas et al.](https://pubmed.ncbi.nlm.nih.gov/29482948/)). Reminders work, and more than one works better:
 
 - **A 2013 Cochrane review** of 8 randomized trials (6,615 participants) found text reminders improved attendance over no reminder (risk ratio 1.14), with attendance of 67.8% without a reminder and 78.6% with a text; texts and calls performed about the same, and texts cost 55% and 65% less per attendance in the two studies that measured it ([Gurol-Urganci et al.](https://pubmed.ncbi.nlm.nih.gov/24310741/)).
 - **A 2016 meta-analysis** found patients sent digital notifications were 23% more likely to attend (67% against 54%), and "Multiple notifications were significantly more effective at improving attendance than single notifications" ([Robotham et al.](https://pmc.ncbi.nlm.nih.gov/articles/PMC5093388/)).
@@ -327,7 +327,7 @@ The offer is a race. Several people get the same message about one slot, the fir
 
 - [Gurol-Urganci et al.: Mobile phone messaging reminders for attendance at healthcare appointments (Cochrane, 2013)](https://pubmed.ncbi.nlm.nih.gov/24310741/), 8 trials, risk ratio 1.14, attendance 67.8% and 78.6%, texts against calls
 - [Robotham et al.: Using digital notifications to improve attendance in clinic (BMJ Open, 2016)](https://pmc.ncbi.nlm.nih.gov/articles/PMC5093388/), 23% more likely to attend, multiple notifications better than one
-- [Dantas et al.: No-shows in appointment scheduling, a systematic literature review (Health Policy, 2018)](https://pubmed.ncbi.nlm.nih.gov/29482948/), 105 studies; lead time and prior no-shows as the most common predictors
+- [Dantas et al.: No-shows in appointment scheduling, a systematic literature review (Health Policy, 2018)](https://pubmed.ncbi.nlm.nih.gov/29482948/), 105 studies, an average no-show rate of about 23%, and lead time and prior no-shows as the most common predictors
 
 **In practice**
 

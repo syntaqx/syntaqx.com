@@ -26,7 +26,7 @@ What identity and account-opening vendors document publicly, as of October 2026:
 | **Plaid Identity Verification** | Document, selfie, database and phone checks in one session, with watchlist screening | Templates; sessions (a new ID on each retry); steps `accept_tos`, `verify_sms`, `kyc_check`, `documentary_verification`, `selfie_check`, `watchlist_screening`, `risk_check` | Session `active`, `success`, `failed`, `expired`, `canceled`, `pending_review`; only failed steps can be overridden |
 | **Socure** | Identity, synthetic and first-party fraud scores, document verification, watchlist screening, eCBSV and deceased checks on its RiskOS platform | Products (Sigma Identity Fraud, Sigma Synthetic Fraud, Sigma First-Party Fraud, Predictive DocV, Global Watchlist Screening, eCBSV) | Scores and decisions on its platform; it says it serves "19 of 20 top U.S. banks" (its claim) |
 
-Three things stand out. **Every vendor separates the check from the decision.** A Persona inquiry can complete and still need review; a person can override a failed step in a Plaid session; an Alloy evaluation runs the institution's workflow, not the vendor's opinion. The bank's CIP says what result forms a reasonable belief, and the vendor's output is evidence for it. **Manual review is a designed state, not an exception:** every vendor has a review status, and that is where a good flow sends thin files, recent movers, name changes and new immigrants. **The record of what was checked is the vendor's ID plus your copy.** Every vendor returns a reference the bank can pull later, but the CIP rule makes the bank keep the description of what it relied on and how discrepancies were resolved, so the result has to land in the bank's records, not only the vendor's dashboard.
+Every vendor separates the check from the decision and has a manual review state, which is where thin files, recent movers, name changes and new immigrants belong; how to integrate one is in [Identity Verification](/docs/building-blocks/identity-verification#the-vendor-integration). For a bank the consequence is specific: the CIP says what result forms a reasonable belief, and the vendor's output is only evidence for it. And because the CIP rule makes the bank keep the description of what it relied on and how discrepancies were resolved, the result has to land in the bank's records, not only the vendor's dashboard.
 
 ## The CIP Rule
 
@@ -68,7 +68,7 @@ Two things moved and one did not:
 
 ## Verifying Identity in Software
 
-A modern opening flow runs the non-documentary path first and falls back to documents, because most applicants never notice the first and the second costs conversion. The usual order, which every vendor above implements:
+A modern opening flow runs the non-documentary path first and falls back to documents; the general case for that order, and how data and document checks work, is in [Identity Verification](/docs/building-blocks/identity-verification#two-ways-to-verify-a-person). For a bank the steps are:
 
 1. **Collect the four CIP elements** and the notice, plus contact data (phone, email) and device signals. With the TIN exemption, collect the last four of the SSN and complete it from a source.
 2. **Match the elements against authoritative and commercial data:** credit bureau headers, public records, phone and email tenure, and, where the applicant consents, the Social Security Administration's eCBSV.
@@ -79,9 +79,9 @@ A modern opening flow runs the non-documentary path first and falls back to docu
 
 **eCBSV** (electronic Consent Based SSN Verification, 42 USC 405b) exists, in the statute's words, to "reduce the prevalence of synthetic identity fraud." Section 215 of the Economic Growth, Regulatory Relief, and Consumer Protection Act (May 24, 2018) directed SSA to build it. Permitted entities (financial institutions and their service providers, affiliates and agents) submit a name, SSN and full date of birth with the consumer's written consent, which may be electronic under E-SIGN, and get back a confirmation or non-confirmation, for a credit transaction or other FCRA permissible purpose. It is fee-funded; fees cut effective April 7, 2025 run from $5,100 a year for up to 10,000 verifications (Tier 1) to $5,878,125 a year for up to 200 million (Tier 12). Because consent is a condition, the consent is a `disclosures` row with its text. And because eCBSV answers only "these three match an SSN record", it is one input to verification, not the verification.
 
-**Document verification** reads the ID (barcode, MRZ, security features), compares the photo to a live selfie, and checks the data against what was typed. It is the documentary method the CIP names, but in a remote flow the bank never sees the physical document, which is why the CIP treats non-face-to-face opening as a circumstance requiring non-documentary procedures as well.
+**Document verification** (an ID scan with a selfie match) is the documentary method the CIP names, but in a remote flow the bank never sees the physical document, which is why the CIP treats non-face-to-face opening as a circumstance requiring non-documentary procedures as well.
 
-**Authentication is not identity.** A verified identity tells you who opened the account; it doesn't tell you who is logging in next month. The credentials, devices and phone numbers bound at opening are what [Account Takeover & Scams](/books/banking-and-lending/account-takeover-and-scams#account-takeover) protects.
+Verification says who opened the account, not who logs in next month; the credentials, devices and phone numbers bound at opening are what [Account Takeover & Scams](/books/banking-and-lending/account-takeover-and-scams#account-takeover) protects.
 
 ## Deposit Screening: ChexSystems and Early Warning
 
@@ -99,21 +99,15 @@ The policy question this decade has been whether a report of an unpaid $200 over
 
 The Federal Reserve defines **synthetic identity fraud** as "the use of a combination of personally identifiable information (PII) to fabricate a person or entity in order to commit a dishonest act for personal or financial gain." The classic synthetic pairs a real SSN (often a child's, an elderly person's or a never-used one) with an invented name and date of birth, applies for credit until a bureau creates a file, builds the file with small, well-paid accounts, and then "busts out": draws every line and disappears. There is no victim to complain, so the loss is usually booked as a credit loss rather than fraud, and the Fed's materials put losses only at "billions" annually; I have not found a primary-source figure worth citing.
 
-Why ordinary checks miss them:
-
-- **A bureau match proves the file exists, not the person.** The synthetic built the file.
-- **The SSN may be valid and unused in any visible way,** which is exactly what eCBSV was created to test: SSA knows whose SSN it is.
-- **Documents can be forged to match,** and a selfie matches the forged document.
-
-The signals that work look at the identity's history and its neighbors, not its fields: an SSN that SSA's eCBSV won't confirm with the name and date of birth, credit history that begins in adulthood with authorized-user tradelines, a phone or email with no history before the application, and many applications sharing an address, device, phone or email. That last one is a graph problem: link applications by shared attributes and look for clusters ([Record Linkage](/docs/building-blocks/record-linkage#match-before-create) covers the matching side). Vendors sell synthetic-specific scores (Socure's Sigma Synthetic Fraud among them), and a bank combines them with eCBSV and its own linkage.
+A bureau match proves only that the file exists, and the synthetic built the file, so data checks alone pass it. The general signals (an SSN eCBSV won't confirm, contact data with no history, applications clustered by shared attributes) are in [Identity Verification](/docs/building-blocks/identity-verification#fraud-synthetic-identities-deepfakes-and-injection), with the clustering side in [Record Linkage](/docs/building-blocks/record-linkage#match-before-create). The credit-file signal is the bank's own: a history that begins in adulthood with authorized-user tradelines. Vendors sell synthetic-specific scores (Socure's Sigma Synthetic Fraud among them), and a bank combines them with eCBSV and its own linkage.
 
 ## KYB: Business Accounts
 
-A business account adds three things to the person's flow:
+A business account verifies the entity, its people and its structure; the general outline is [Verifying a Business (KYB)](/docs/building-blocks/identity-verification#verifying-a-business-kyb). What a bank adds:
 
-- **The entity is verified as an entity.** Legal name, formation and good standing with the Secretary of State, address, EIN (matched against IRS records through a vendor), industry, and what the business says it does. Middesk's task list (name, address, TIN, SOS match and active status, watchlist, people, industry, adverse media) is a fair outline of what a bank checks.
-- **The people are verified as people.** Each beneficial owner and the control person go through the person's CIP verification, and so do authorized signers, who are customers' agents on the account even when they are not owners.
-- **The structure is understood.** A company owned by another company means following the chain until individuals appear, which is where sanctions' aggregate ownership rule meets CDD's 25% rule ([The 50 Percent Rule](/books/banking-and-lending/sanctions-screening#the-50-percent-rule)). Sole proprietors are individuals with a trade name, not legal entity customers.
+- **The entity checks follow a KYB vendor's list.** Middesk's tasks (name, address, TIN, SOS match and active status, watchlist, people, industry, adverse media) are a fair outline of what a bank checks, with the EIN matched against IRS records through a vendor.
+- **Authorized signers are verified too.** Beyond each beneficial owner and the control person, signers go through the person's CIP verification, because they are customers' agents on the account even when they are not owners.
+- **Ownership chains meet two thresholds.** Following a company owned by another company until individuals appear is where sanctions' aggregate ownership rule meets CDD's 25% rule ([The 50 Percent Rule](/books/banking-and-lending/sanctions-screening#the-50-percent-rule)). Sole proprietors are individuals with a trade name, not legal entity customers.
 
 Business banking for startups, with sub-accounts, user permissions and multiple sponsor banks, is the subject of [Business Accounts & Startup Banking](/books/banking-and-lending/business-accounts); the payment-provider version, where the business is a merchant to be paid, is [Merchant Onboarding](/books/payments/merchant-onboarding).
 
@@ -209,9 +203,9 @@ ALTER TABLE parties
 Design notes:
 
 - **CIP belongs to the party and the application, beneficial ownership to the business.** `cip_determinations` is per application and per customer on it, because each new account is a CIP event unless the existing-customer exclusion applies; `party_relationships` and `beneficial_owners_verified_at` are on the business, because after February 2026 a bank may verify owners once and refresh them on a trigger.
-- **Vendor output is stored, then interpreted.** `identity_verifications.checks` and `vendor_outcome` are as returned; the CIP outcome is the bank's, with its version. When the vendor template changes, old decisions still show what ran ([Record Which Rule Decided](/docs/building-blocks/rules-as-data#record-which-rule-decided)).
+- **Vendor output is stored, then interpreted,** as in the general [data model](/docs/building-blocks/identity-verification#a-data-model): `identity_verifications` holds what the vendor returned, and `cip_determinations` holds the bank's outcome under its CIP version, so old decisions still show what ran after a template changes ([Record Which Rule Decided](/docs/building-blocks/rules-as-data#record-which-rule-decided)).
 - **Restricted opening is a status and controls.** `open_restricted` sets the account to `restricted` with an expiry and blocks outbound rails until `verified`; a scheduled job closes accounts whose restriction expired, through the CIP failure procedure.
-- **Identity data is the most sensitive data you hold.** SSNs, ID images and selfies are vaulted, tokenized and access-logged ([Encryption at Rest](/docs/security/encryption-at-rest), [Log Access, Not Just Changes](/docs/building-blocks/audit-trails#log-access-not-just-changes)), and retention follows the CIP schedule, not a product's general deletion policy ([Retention Schedules by Record Type](/docs/building-blocks/data-retention#retention-schedules-by-record-type)).
+- **Identity data is the most sensitive data you hold.** SSNs are vaulted, tokenized and access-logged ([Encryption at Rest](/docs/security/encryption-at-rest), [Log Access, Not Just Changes](/docs/building-blocks/audit-trails#log-access-not-just-changes)), ID images and selfies stay with the vendor ([Store Results, Not Images](/docs/building-blocks/identity-verification#store-results-not-images)), and retention follows the CIP schedule, not a product's general deletion policy ([Retention Schedules by Record Type](/docs/building-blocks/data-retention#retention-schedules-by-record-type)).
 - **Emit `party.verified`, `application.cip_decided` and `party.owners_changed`,** which monitoring, sanctions rescreening and the program's dashboards subscribe to.
 
 The control query: every open account has a verified CIP determination for each owner, or a restriction that hasn't expired.

@@ -101,7 +101,7 @@ The data shapes are the same as a robo-adviser's with one more layer:
 
 - **A model provider** publishes model versions; the adviser **subscribes** an account (or a sleeve of it) to a model, and the provider's changes flow to every subscribed account, so the version and the subscription are dated rows, as in [Model Portfolios](/books/investing-and-digital-assets/robo-advisors#model-portfolios).
 - **Sleeves.** A unified managed account (UMA) splits one account into sleeves, each following a different model or manager, with an overlay that nets trades across sleeves, avoids wash sales between them and manages taxes for the whole account.
-- **Who has discretion.** A model provider that only supplies models isn't trading; a TAMP or sub-adviser that trades has discretion and its own fiduciary duty. The account record says which party has trading authority, and the fee schedule splits the client's fee among adviser, TAMP, model provider and custodian.
+- **Who has discretion.** A model provider that only supplies models isn't trading; a TAMP or sub-adviser that trades has discretion and its own fiduciary duty. The account record says which party has trading authority, and the fee schedule [splits the client's fee](/docs/money/commissions-and-revenue-share#a-share-needs-its-base) among adviser, TAMP, model provider and custodian.
 
 ## Crypto for Advisers
 

@@ -21,7 +21,7 @@ Unattended work (exterior lawn, pest or pool service, a meter read) needs no win
 
 ## How Slots Are Found
 
-Slot search is the [availability engine](/books/field-operations/territories-and-capacity) run forward over a range of days, and the platforms take noticeably different approaches.
+The general model (availability computed from schedules, bookings, buffers and travel, slots derived at the edge and never stored, a search that offers times without claiming them) is in [Scheduling & Availability](/docs/building-blocks/scheduling-and-availability). In field service, slot search is the [availability engine](/books/field-operations/territories-and-capacity) run forward over a range of days, and the platforms take noticeably different approaches.
 
 | Platform | How slots are offered | What decides them |
 | --- | --- | --- |
@@ -174,21 +174,19 @@ Lead marketplaces book too. Google Local Services Ads charge for "a booking requ
 
 ## Rescheduling and Cancellation
 
-A reschedule is the same visit with a new window. Keep its identity, so the recurring occurrence, the agreement, the notifications and the history all stay attached ([Recurring Schedules](/books/field-operations/recurring-schedules) covers identifying an instance of a series). The operation is: find a new slot through the same search, then atomically move the visit, so the old slot is released only when the new one is secured.
+The general rules (a reschedule keeps the booking's identity and moves it atomically, policy depends on who started the change, the policy is frozen on the booking) are in [Rescheduling and Cancellation](/docs/building-blocks/scheduling-and-availability#rescheduling-and-cancellation). In field service the identity that must survive is the visit's: the recurring occurrence, the agreement, the notifications and the history all stay attached ([Recurring Schedules](/books/field-operations/recurring-schedules) covers identifying an instance of a series). What each initiator adds here:
 
-Policy differs by who initiated it:
-
-- **Customer-initiated.** Allow self-service changes up to a cutoff (the day before, say), and route later changes to the office. ServiceTitan's voice agent can make retention offers before cancelling.
+- **Customer-initiated.** Self-service up to a cutoff (the day before, say), with later changes routed to the office. ServiceTitan's voice agent can make retention offers before cancelling.
 - **Business-initiated.** Sick technicians and weather move many bookings at once. Keep the arrival window if the reassignment fits it; otherwise the customer must be told and, for recurring work, the occurrence must stay inside its service window. A repair that needs a part not on the truck books a second visit on the same work order, not a new job.
-- **Optimizer-initiated.** Re-optimization moves scheduled times constantly. It must not move arrival windows already communicated; ServiceTitan's route optimizer "doesn't move *Confirmed* jobs" and "schedules each job within the indicated arrival window."
+- **Optimizer-initiated.** Re-optimization moves scheduled times constantly, but not arrival windows already communicated; ServiceTitan's route optimizer "doesn't move *Confirmed* jobs" and "schedules each job within the indicated arrival window."
 
-Cancellations need a `status_reason` from the catalog in [The Field Operations Business](/books/field-operations/field-operations-business#the-core-data-model) and, where the agreement says so, a fee. Cancellation fees and their disclosure are consumer-law questions covered in [Consumer Protection](/books/field-operations/consumer-protection); the booking system's job is to record which policy applied and when the customer was told. A cancelled slot is released immediately and can trigger a waitlist or a backlog pull, since a fresh gap in a dense route is the most valuable capacity of the day.
+Cancellations need a `status_reason` from the catalog in [The Field Operations Business](/books/field-operations/field-operations-business#the-core-data-model) and, where the agreement says so, a fee. Cancellation fees and their disclosure are consumer-law questions covered in [Consumer Protection](/books/field-operations/consumer-protection); the booking system's job is to record which policy applied and when the customer was told. A cancelled slot is released immediately and can trigger a waitlist offer or a backlog pull, since a fresh gap in a dense route is the most valuable capacity of the day.
 
 ## Notifications
 
 Every visit state change is a potential customer message. Housecall Pro sends a text and email when a job is scheduled, sends an update "if a change is made to the time it is scheduled for," and again when the assigned employee changes. Derive notifications from visit events, not from UI actions, so a change made by the optimizer, the voice agent or the API notifies the customer exactly as a dispatcher's change would; and debounce, so a dispatcher dragging a job three times sends one message.
 
-Appointment reminders are informational messages under CTIA's principles, and still need the customer's consent for that purpose. Capture it at booking, per channel, into the consent ledger and send through the one outbound gate described in [Notifications](/docs/building-blocks/notifications); the TCPA side is in [Consumer Contact](/docs/compliance/consumer-contact). The field message lifecycle (confirmations, reminders, on-my-way, completion reports) is in [Customer Communications](/books/field-operations/customer-communications).
+Reminder cadence, confirmation as a status and the re-check at send time are covered in [Reminders and No-Shows](/docs/building-blocks/scheduling-and-availability#reminders-and-no-shows). Appointment reminders are informational messages under CTIA's principles, and still need the customer's consent for that purpose: capture it at booking, per channel, into the consent ledger, and send through the one outbound gate in [Notifications](/docs/building-blocks/notifications), with the TCPA side in [Consumer Contact](/docs/compliance/consumer-contact). The field message lifecycle (confirmations, reminders, on-my-way, completion reports) is in [Customer Communications](/books/field-operations/customer-communications).
 
 ## Idempotency and Double-Booking
 

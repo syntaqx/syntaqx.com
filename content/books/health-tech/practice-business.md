@@ -87,7 +87,7 @@ The practices are mostly private, but the companies that sell to them publish nu
 | **Covetrus** | $4,575 million of net sales, North America $2,719 million; prescription management through 503A pharmacies and an outsourcing facility | 2021, its last public year |
 | **Weave** | 72% gross margin; net revenue retention 93% and gross revenue retention 89%; nearly 40,000 locations | 2025 |
 
-Two readings matter. Suppliers own the software because software keeps them in the practice every day: Henry Schein's technology segment is a small share of its sales and the gateway to the rest, and IDEXX sells software next to the diagnostics its software orders. And practices churn slowly but do churn: Weave's gross revenue retention of 89% means about a tenth of revenue leaves each year, mostly from small practices that close, sell or switch, which is why vendors chase groups and DSOs.
+Two readings matter. Suppliers own the software because software keeps them in the practice every day: Henry Schein's technology segment is a small share of its sales and the gateway to the rest, and IDEXX sells software next to the diagnostics its software orders. And practices churn slowly but do churn: Weave's [gross revenue retention](/docs/product/business-metrics#gross-and-net-revenue-retention) of 89% means about a tenth of revenue leaves each year, mostly from small practices that close, sell or switch, which is why vendors chase groups and DSOs.
 
 ## How to Build It
 

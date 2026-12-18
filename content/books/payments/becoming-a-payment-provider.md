@@ -106,7 +106,7 @@ The licensing analysis often turns on where merchants' money sits on its way thr
 
 ## Gatekeeping: Sanctions, AML and Losses
 
-A provider is a gatekeeper for the financial system. [Merchant Onboarding](/books/payments/merchant-onboarding) covers how to build KYC, KYB, underwriting and monitoring; at the provider level, the difference is who you answer to.
+A provider is a gatekeeper for the financial system. [Merchant Onboarding](/books/payments/merchant-onboarding) covers how to build KYC, KYB, underwriting and monitoring for payments ([Identity Verification](/docs/building-blocks/identity-verification) has the general mechanics); at the provider level, the difference is who you answer to.
 
 - **Sanctions screening is not optional.** OFAC is direct: all US persons must comply, and an entity owned 50% or more by blocked persons is itself blocked even if it isn't named on a list. Screen the business, its owners and its payout destinations, at onboarding and whenever the lists change. How a bank builds the screening itself (list management, matching and tuning, clearing a hit) is in the Banking & Lending volume's [Sanctions Screening](/books/banking-and-lending/sanctions-screening).
 - **AML is a program, not a check.** Your sponsor, and any regulator that licenses you, will expect a written anti-money-laundering program with a named officer, risk assessment, transaction monitoring and suspicious activity reporting. A vendor that "does KYC" is one input. [Operating the Platform](/books/payments/operating-the-platform#compliance-operations) covers the daily work.

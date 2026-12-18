@@ -100,7 +100,7 @@ EU law has required tax-inclusive totals since long before the US junk-fee wave:
 
 ## Dark Patterns at Checkout
 
-A dark pattern is an interface that gets a decision the user wouldn't otherwise make. For pricing, the FTC report's catalogue names the ones that show up at checkout ([*Bringing Dark Patterns to Light*](https://www.ftc.gov/reports/bringing-dark-patterns-light), Appendix A):
+A dark pattern is an interface that gets a decision the user wouldn't otherwise make. The FTC's 2022 staff report sorts them into four groups: "misleading consumers and disguising ads," "making it difficult to cancel subscriptions or charges," "burying key terms and junk fees," and "tricking consumers into sharing data" ([FTC press release](https://www.ftc.gov/news-events/news/press-releases/2022/09/ftc-report-shows-rise-sophisticated-dark-patterns-designed-trick-trap-consumers)). This page is mostly the third. For pricing, the FTC report's catalogue names the ones that show up at checkout ([*Bringing Dark Patterns to Light*](https://www.ftc.gov/reports/bringing-dark-patterns-light), Appendix A):
 
 - **Sneak-into-basket:** adding items to the cart without permission, or through "a pre-checked box."
 - **Hidden costs and drip pricing:** for example, "a 'convenience fee' that appears only when a shopper reaches the check-out screen."
@@ -357,6 +357,7 @@ Keep every checkout and receipt record. Sample search and listing records at hig
 
 - [FTC: Rule on Unfair or Deceptive Fees, frequently asked questions](https://www.ftc.gov/business-guidance/resources/rule-unfair-or-deceptive-fees-frequently-asked-questions), scope, total price, exclusions, handling, platforms, post-purchase charges and fee labels
 - [FTC: Bringing Dark Patterns to Light (September 2022)](https://www.ftc.gov/reports/bringing-dark-patterns-light), drip pricing, the ticketing study and the catalogue of dark patterns
+- [FTC: Report shows rise in sophisticated dark patterns (September 15, 2022)](https://www.ftc.gov/news-events/news/press-releases/2022/09/ftc-report-shows-rise-sophisticated-dark-patterns-designed-trick-trap-consumers), the report's four groups of dark patterns
 - [CPPA: Enforcement Advisory 2024-02 (PDF)](https://www.cppa.ca.gov/pdf/enfadvisory202402.pdf), dark patterns as effect, not intent, and the CPRA's consent definition
 - [European Commission: Making your online experience fairer](https://commission.europa.eu/news-and-media/news/making-your-online-experience-fairer-2026-11-11_en), what the proposed Digital Fairness Act targets
 

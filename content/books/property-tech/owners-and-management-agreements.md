@@ -138,7 +138,7 @@ My rules for owner reporting:
 
 ## Owner Taxes: 1099s and Foreign Owners
 
-A property manager that collects rent for an owner is an information reporter. The IRS instructions for Form 1099-MISC say that when rent is paid to a real estate agent or property manager, "the real estate agent or property manager must use Form 1099-MISC to report the rent paid over to the property owner," in box 1, and for tax years beginning after 2025 the threshold for reporting rents is $2,000, which may be adjusted for inflation from 2027. The instructions don't spell out how fees and expenses netted from collections are treated, so the platform should keep both gross rents collected and net amounts paid per owner per year, and make the reported basis a setting the operator's tax adviser chooses.
+A property manager that collects rent for an owner is an [information reporter](/docs/money/tax-information-reporting). The IRS instructions for Form 1099-MISC say that when rent is paid to a real estate agent or property manager, "the real estate agent or property manager must use Form 1099-MISC to report the rent paid over to the property owner," in box 1, and for tax years beginning after 2025 the threshold for reporting rents is $2,000, which may be adjusted for inflation from 2027. The instructions don't spell out how fees and expenses netted from collections are treated, so the platform should keep both gross rents collected and net amounts paid per owner per year, and make the reported basis a setting the operator's tax adviser chooses.
 
 That puts tax data on the owner record from onboarding:
 

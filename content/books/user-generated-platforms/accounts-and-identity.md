@@ -30,7 +30,7 @@ The table is sparse because each platform documents a different slice, but the p
 
 A handle is a public, mentionable, impersonable name, and three rules follow:
 
-- **Normalize for uniqueness, display as typed.** Two handles that look the same to a reader must collide: fold case, map confusable characters (Latin "a" and Cyrillic "а"), and decide what you do with dots and underscores. The core model's `handle_key` is the normalized form with the unique constraint; `handle` is what the user typed.
+- **Normalize for uniqueness, display as typed.** Two handles that look the same to a reader must collide: fold case, map confusable characters (Latin "a" and Cyrillic "а"), and decide what you do with dots and underscores. The core model's `handle_key` is the normalized form with the unique constraint; `handle` is what the user typed. The same key is what an offensive-word filter matches against ([Profanity & Offensive-Text Filtering](/docs/building-blocks/profanity-filtering#matching-that-holds-up)).
 - **Changes are history, not edits.** A handle change keeps the old one in a history table, redirects mentions and profile links for a period, and holds the old name back from reuse, because links, screenshots and other people's memories still point at it. Releasing a popular handle the day it's abandoned invites impersonation of its former owner.
 - **Reserve and protect.** Brand and public-figure names, staff-like names ("admin", "support", "trust-and-safety") and names of banned accounts are reserved. A trademark claim on a handle is a moderation case like any other, with the [Trust & Safety](/docs/building-blocks/trust-and-safety#reports-and-queues) machinery.
 
@@ -62,8 +62,8 @@ What this means for any platform, federated or not:
 My rules for badges:
 
 - **One badge kind per meaning,** visually distinct, with a tap-through that says what was checked, by whom and when. Bluesky's tap-through to the granting organization is the pattern.
-- **Verification is a record, not a flag.** Store the method, the verifier (the platform, a delegated organization, a vendor), the evidence reference, when it was granted and when it expires or was revoked. A badge is then a query over verifications in force.
-- **A handle or name change re-opens it.** Airbnb asks for re-verification when a user changes their legal name or other account information, or when it detects risk, and blocks new reservations (or the host's calendar) until it's done. A notability badge that survives a rename is an impersonation kit.
+- **Verification is a record, not a flag,** with a validity range ([A Data Model](/docs/building-blocks/identity-verification#a-data-model)). For badges, the record also names the verifier (the platform, a delegated organization, a vendor), and a badge is a query over verifications in force.
+- **A handle or name change re-opens it** ([Re-Verification Triggers](/docs/building-blocks/identity-verification#re-verification-triggers)). Airbnb asks for re-verification when a user changes their legal name or other account information, or when it detects risk, and blocks new reservations (or the host's calendar) until it's done. A notability badge that survives a rename is an impersonation kit.
 - **Delegated verifiers are accountable.** A newsroom that verifies its journalists is acting for the platform; record which verifier granted each badge, review them, and be able to revoke a verifier's grants in bulk.
 
 Identity verification for supply (hosts, sellers, high-volume traders under the INFORM Consumers Act and the DSA) adds bank accounts, tax data and business records, and [Supply Onboarding & Verification](/books/user-generated-platforms/supply-onboarding#the-onboarding-gates) owns it. The vendors are in [The Platform Landscape](/books/user-generated-platforms/platform-landscape#marketplace-infrastructure).

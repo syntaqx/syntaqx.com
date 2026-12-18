@@ -28,7 +28,7 @@ Classify by what the law attaches to the data, not by the table it sits in. The 
 
 | Category | Examples | What attaches |
 | --- | --- | --- |
-| **Identity** | Name, date of birth, SSN or ITIN, ID document images, selfies and liveness checks | Breach notification laws; state biometric laws for face geometry ([Biometric Privacy](/books/property-tech/applications-and-screening#biometric-privacy)) |
+| **Identity** | Name, date of birth, SSN or ITIN, ID document images, [selfies and liveness checks](/docs/building-blocks/identity-verification#biometrics-and-retention) | Breach notification laws; state biometric laws for face geometry ([Biometric Privacy](/books/property-tech/applications-and-screening#biometric-privacy)) |
 | **Consumer reports** | Credit, criminal, eviction and rental-history reports, scores, and anything derived from them | FCRA permissible purpose and the [disposal rule](#fcra-disposal) |
 | **Financial** | Bank statements, pay stubs, account and routing numbers, card data | Breach laws; [PCI DSS](/docs/compliance/pci-dss) for card data; Payments volume for tokens |
 | **Program data** | Household income and assets, family composition, race and ethnicity collected for HUD programs | Program confidentiality and retention ([Certifications and Income](/books/property-tech/affordable-housing#certifications-and-income)); kept out of decisions ([Fair Housing](/books/property-tech/fair-housing#protected-classes)) |
@@ -96,7 +96,7 @@ Each is a `legal_rules` row of type `record_retention` ([Landlord-Tenant Law as 
 
 Retention runs from an event, so the schedule stores a trigger and the job computes each record's disposal date when the trigger fires, the way [Deadlines Are Computed and Stored](/docs/building-blocks/rules-as-data#deadlines-are-computed-and-stored) describes. A lease file's clock starts at move-out, not at signing; a rejected applicant's starts when they leave the waiting list.
 
-A **legal hold** suspends disposal for records in scope until it's released. Holds come from fair housing complaints, eviction and collection suits, deposit disputes, injury claims, subpoenas, regulatory inquiries and owner disputes, and the scope is usually a property or a person over a period rather than a list of documents. The disposal job never deletes a record covered by an active hold, and the hold, its scope, who placed it and who released it are themselves kept ([Erasure vs Append-Only Records](/docs/building-blocks/data-retention#erasure-vs-append-only-records) covers the interaction with immutable ledgers).
+A **legal hold** suspends disposal for records in scope until it's released. Holds come from fair housing complaints, eviction and collection suits, deposit disputes, injury claims, [subpoenas](/docs/compliance/legal-requests), regulatory inquiries and owner disputes, and the scope is usually a property or a person over a period rather than a list of documents. The disposal job never deletes a record covered by an active hold, and the hold, its scope, who placed it and who released it are themselves kept ([Erasure vs Append-Only Records](/docs/building-blocks/data-retention#erasure-vs-append-only-records) covers the interaction with immutable ledgers).
 
 ## Regulatory and Commission Audits
 

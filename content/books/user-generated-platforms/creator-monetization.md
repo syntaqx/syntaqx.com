@@ -158,7 +158,7 @@ The creator's share on each product, as published as of October 2026:
 | YouTube | Memberships, Super Chat, Super Stickers, Super Thanks | 70% | Net revenue |
 | YouTube | Premium (Shorts) | 45% | Net Premium revenue allocated by Shorts views |
 
-The percentages hide the base. "Net" excludes taxes (YouTube says transaction taxes aren't revenue to Google and are excluded) and may exclude store fees and processing; Discord's help center warns that "various fees" affect the final amount. A creator comparing platforms needs the base as much as the rate, which is why the terms record what the share is computed on.
+The percentages hide the base, so a creator comparing platforms needs the base as much as the rate ([A Share Needs Its Base](/docs/money/commissions-and-revenue-share#a-share-needs-its-base)). Net revenue may also exclude store fees and processing, and Discord's help center warns that "various fees" affect the final amount.
 
 ## Fraud on Creator Money
 
@@ -166,8 +166,8 @@ Creator programs pay out money that came in through the platform's checkout, so 
 
 - **Stolen cards buying currency or gifts.** A stolen card buys Bits, gift subs or Gold, which are spent on a channel the fraudster controls; the creator's earnings are real until the chargeback arrives. Paid units should carry the payment they came from, so a chargeback can find and reverse what they bought ([Fraud & Risk](/books/payments/fraud-and-risk)).
 - **Self-gifting and wash support.** A creator, or friends, buy subscriptions and tips for the creator's own channel to reach a points threshold or an eligibility bar, losing the platform's cut to gain a better split or a program level. Linking payer and payee accounts (shared payment instruments, devices, identity) is the check, run before enrollment decisions as well as after.
-- **Fake views and engagement.** Pools and ad shares paid by views invite bots ([Spam, Bots & Inauthentic Behavior](/books/user-generated-platforms/spam-and-bots#vote-rings-and-manipulation)). YouTube's policy is that earnings from invalid traffic may be withheld, changed or offset, including from future balances when found after payment, that payments can be held up to 90 days while traffic is reviewed, and that editing, deleting or unlisting videos won't recover them. The same principle as game engagement pools applies: pay on a measure that's expensive to fake, computed on the server.
-- **Refunds and reversals.** YouTube's membership policy refunds members' last payment when a program ends after more than 120 days in paused mode, and the refunds come out of the creator's share. Every earning needs a way to be reversed, with the reversal linked to its cause.
+- **Fake views and engagement.** Pools and ad shares paid by views invite bots ([Spam, Bots & Inauthentic Behavior](/books/user-generated-platforms/spam-and-bots#vote-rings-and-manipulation)). YouTube withholds or offsets earnings from invalid traffic, even after payment, and editing, deleting or unlisting videos won't recover them. The same principle as game engagement pools applies: pay on a measure that's expensive to fake, computed on the server.
+- **Refunds and reversals.** YouTube's membership policy refunds members' last payment when a program ends after more than 120 days in paused mode, and the refunds come out of the creator's share. How a reversal is recorded (a separate negative entry, at the original rate, labeled with its cause) is in [Clawbacks and Chargeback Recovery](/docs/money/commissions-and-revenue-share#clawbacks-and-chargeback-recovery).
 
 The holds that give these reversals time to arrive before money leaves are in [Paying Creators & Sellers](/books/user-generated-platforms/paying-creators-and-sellers).
 

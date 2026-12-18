@@ -44,7 +44,7 @@ A UTXO is spent whole ([Unspent outputs](/books/investing-and-digital-assets/blo
 
 - **Heuristic 1:** A and B are inputs to the same transaction, so {A, B} is one cluster.
 - **Heuristic 2:** X has appeared on chain before (it is an exchange's deposit address, known from earlier deposits), C appears for the first time, there is no self-change, and C is the only first-appearance output. C is the one-time change: the cluster is {A, B, C}.
-- **Attribution:** X is labeled as a deposit address of a regulated exchange, so the cluster sent 0.8 BTC to an account there; the exchange's KYC record is one subpoena away. That edge, not the cluster, is usually what an investigation is looking for.
+- **Attribution:** X is labeled as a deposit address of a regulated exchange, so the cluster sent 0.8 BTC to an account there; the exchange's KYC record is one [subpoena](/docs/compliance/legal-requests#what-each-can-compel) away. That edge, not the cluster, is usually what an investigation is looking for.
 
 **tx2** spends C (0.2999 BTC) and D (1.0 BTC): inputs 1.2999 BTC; outputs 1.2 BTC to Y and 0.0998 BTC to Z; fee 1.2999 - 1.2 - 0.0998 = 0.0001 BTC.
 

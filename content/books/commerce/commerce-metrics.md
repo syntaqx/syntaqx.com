@@ -72,7 +72,7 @@ AOV is computed per channel, never blended across retail and wholesale: a brand 
 
 ## Customers and Acquisition
 
-The unit economics behind these (contribution margin, CAC, LTV, payback) are explained in [The Unit Economics](/books/commerce/business-models#the-unit-economics); the definitions here are the computable ones.
+The unit economics behind these (contribution margin, CAC, LTV, payback) are explained in [The Unit Economics](/books/commerce/business-models#the-unit-economics), and the industry-neutral definition fights (fully loaded or paid CAC, revenue-based LTV, uncapped horizons) are in the playbook's [Business Metrics](/docs/product/business-metrics#cac-and-cac-payback). The definitions here are the computable ones over this book's tables.
 
 | Metric | Definition | Notes |
 | --- | --- | --- |
@@ -85,7 +85,7 @@ The unit economics behind these (contribution margin, CAC, LTV, payback) are exp
 | **Contribution margin** | Net revenue − cost of goods − fulfillment, payment, marketplace and other variable costs, per order | `order_margin` in [How to Build It](/books/commerce/business-models#how-to-build-it); reported before and after acquisition spend |
 | **LTV** | Cumulative contribution per customer of a cohort, by months since first order | Observed by cohort, never projected from an average; a projection is labeled as one |
 | **Payback (months)** | Months until a cohort's cumulative contribution ≥ its CAC | |
-| **LTV:CAC** | LTV at a stated horizon (12 or 24 months) ÷ CAC | Without a horizon the ratio means nothing |
+| **LTV:CAC** | LTV at a stated horizon (12 or 24 months) ÷ CAC | Same horizon for every cohort compared |
 
 ## Returns and Margin
 

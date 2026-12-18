@@ -94,7 +94,7 @@ So a payout's state machine doesn't end at `paid`. It goes `pending`, then `in_t
 
 A changed payout account is where takeovers cash out, so a change re-verifies the account and holds the next payout, with the controls in [Vendor Payouts](/books/payments/vendor-payouts#stopping-the-changed-bank-account).
 
-**Unclaimed balances** have an owner too. A merchant who stops processing and never updates a closed bank account leaves money on the platform, and after the state's dormancy period it's unclaimed property, owed to the state with notice to the merchant first, the same rule [Vendor Payouts](/books/payments/vendor-payouts) describes for uncashed checks.
+**Unclaimed balances** have an owner too. A merchant who stops processing and never updates a closed bank account leaves money on the platform, and after the state's dormancy period it's [unclaimed property](/docs/money/unclaimed-property), owed to the state with notice to the merchant first, the same rule [Vendor Payouts](/books/payments/vendor-payouts) describes for uncashed checks.
 
 ## Idempotent Payouts
 
@@ -118,7 +118,7 @@ Each chapter of this volume describes one layer, several of them still ahead in 
 | Two business days later | The merchant's $96.80 becomes available and goes out in that day's ACH payout, which the bank statement later confirms | This chapter, [Treasury & Bank Operations](/books/payments/treasury) |
 | For 120 days | The payment can still be disputed; if it is, a dispute object holds the $100 and a fee from the merchant's balance | [Disputes & Chargebacks](/books/payments/disputes-and-chargebacks) |
 | Month end | The statement shows the payment, its fees and its payout | [Operating the Platform](/books/payments/operating-the-platform#statements-and-reports) |
-| Next January | The merchant's 1099-K includes the full $100, gross | [Payments for Software Platforms](/books/payments/software-platforms#1099-k-and-taxpayer-data) |
+| Next January | The merchant's 1099-K includes the full $100, gross | [Payments for Software Platforms](/books/payments/software-platforms#1099-k-and-taxpayer-data), [Tax Information Reporting](/docs/money/tax-information-reporting) |
 
 ![A business-day timeline of one US card payment: captured on day T, settled with the network on T+1 (illustrative), available in the merchant's balance on T+2, paid out by an ACH credit that settles on T+3 (illustrative) and can still be returned for 2 banking days, while the payment itself can be disputed for 120 calendar days.](/diagrams/pm-payouts-timeline.svg "The money is available on T+2 and in the bank a day later, but it isn't settled for good: the payout can come back for 2 more banking days, and the payment can be disputed for 120.")
 

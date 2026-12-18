@@ -284,7 +284,7 @@ The mechanics are in [Audit Trails](/docs/building-blocks/audit-trails).
 
 ## What This Means for the System You Build
 
-- **Treat identity as a fact with evidence,** separate from the registry record, and re-verify it whenever contacts change.
+- **Treat identity as a fact with evidence,** separate from the registry record, and re-verify it whenever contacts change ([Re-Verification Triggers](/docs/building-blocks/identity-verification#re-verification-triggers)).
 - **Send confirmations, pickup details and payments only to verified contacts and payees,** and treat a request to change any of them as a fraud signal until proven otherwise.
 - **Put a check where freight or money changes hands:** expected carrier, driver and equipment shared before pickup, a recorded match at the gate, a verified payee before the first payment.
 - **Look across carriers,** for shared phones, emails, devices, trucks and bank accounts.

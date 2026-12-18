@@ -56,7 +56,7 @@ Actions are block the message (with an optional custom explanation of up to 150 
 
 The design lessons from both:
 
-- **Offer structured rules first, expressions second.** Keyword lists with allow lists and platform-maintained presets serve most communities; regular expressions are powerful and easy to get catastrophically wrong, so cap their number, length and flavor (a linear-time engine such as Rust's, which can't be made to backtrack forever).
+- **Offer structured rules first, expressions second.** Keyword lists with allow lists and platform-maintained presets serve most communities (why allow lists matter, from Scunthorpe to real surnames, is in [Profanity & Offensive-Text Filtering](/docs/building-blocks/profanity-filtering#real-names-fail-naive-filters)); regular expressions are powerful and easy to get catastrophically wrong, so cap their number, length and flavor (a linear-time engine such as Rust's, which can't be made to backtrack forever).
 - **Filter, don't only remove.** "Hold for review" is the action that lets a cautious rule run without silencing legitimate members; it feeds the mod queue.
 - **Bound the blast radius.** Limits per community on rules, keywords and timeouts keep a misconfigured rule from timing out every member, and exemptions for moderator roles keep it from locking out the people who can fix it.
 - **Show who acted.** An automated removal is attributed to the rule and the moderator who last changed it, so the mod log and the author's notice say "removed by AutoMod under rule X" rather than leaving a mystery.

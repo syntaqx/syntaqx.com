@@ -318,7 +318,7 @@ Design notes:
 - **Store suitability as topic plus risk tier,** against a named framework version, and evaluate policies through taxonomy crosswalks rather than renames.
 - **Treat unknown and expired classifications as their own state,** let advertisers avoid them, and count them in reports.
 - **Enforce pre-bid first,** use post-bid blocking only where pre-bid signals are weak, and report the cost of blocked impressions.
-- **Use keywords sparingly and review them,** because they block legitimate news and sports along with what they target.
+- **Use keywords sparingly and review them,** because they block legitimate news and sports along with what they target, the same over-blocking [profanity filters](/docs/building-blocks/profanity-filtering) face.
 - **Tie adjacency remedies to delivery,** so a make-good or credit for a bad placement is computed from the impressions that ran there.
 
 ## References

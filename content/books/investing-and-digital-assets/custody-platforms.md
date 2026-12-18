@@ -56,7 +56,7 @@ The policy engine is what an institutional client buys. Its rules live at three 
 
 - **Organization.** Users, roles (Fireblocks' range from "Owner" to read-only "Viewer"), approval groups, and the quorum needed to change any of it. Fireblocks' Admin Quorum is "the minimum number of workspace admins required to approve sensitive workspace changes," such as adding users or allowlisting addresses, so one compromised admin can't open a path.
 - **Wallet or vault.** Allowlisted destinations, per-transaction and per-period limits, allowed assets and contract methods, time locks on new addresses.
-- **Transaction.** Each request is evaluated against the policy version in force: allow, deny or require approvals from named groups. BitGo's custody wallets add a human step on the custodian's side, video identity verification before the custodian signs, which a client policy can waive "under specific conditions."
+- **Transaction.** Each request is evaluated against the policy version in force: allow, deny or require approvals from named groups. BitGo's custody wallets add a human step on the custodian's side, [video identity verification](/docs/building-blocks/identity-verification#tiers-and-step-up) before the custodian signs, which a client policy can waive "under specific conditions."
 
 A worked policy, my own example for a fund's custody account:
 

@@ -84,7 +84,7 @@ In the data model, each seller order is an ordinary `orders` row at the seller's
 
 ## Commissions, Fees and Payouts
 
-The operator's revenue is a commission on each sale, sometimes with subscription and listing fees. A commission rule needs:
+The operator's revenue is a commission on each sale, sometimes with subscription and listing fees. The general model (plans as data, the base, earned versus payable, statements) is [Commissions & Revenue Share](/docs/money/commissions-and-revenue-share); a marketplace commission rule needs:
 
 - **A rate by seller and category,** with exceptions: Marketplacer's packages give each seller a base rate and category ("taxon") rates; a launch rate for new sellers is a package.
 - **A base.** Item price only, or including shipping (Marketplacer's `appliesToPostage`), before or after operator-funded discounts, excluding tax. The base is the most common source of disputes.
@@ -100,7 +100,7 @@ Payouts follow from the charges: the seller is owed its lines' amounts, less com
 
 **Marketplace facilitator sales tax.** Every US state with a sales tax, plus the District of Columbia and Puerto Rico, has a marketplace facilitator law that shifts "the obligation to collect and remit sales tax from the seller to the marketplace platform" (Avalara's state guide, which lists Washington's as the earliest, January 1, 2018, and Missouri's as the latest, January 1, 2023). Thresholds vary: $100,000 in sales is the most common, $500,000 in California and New York, $250,000 in Alabama and Connecticut. An operator over a state's threshold calculates, collects and remits tax on its sellers' sales there as well as its own. The seller's side, and why the order's `merchant_of_record` and the tax line's remitter decide who files, is [Marketplace Facilitator Laws](/books/commerce/sales-tax-vat-and-duties#marketplace-facilitator-laws); the general law is the User-Generated Platforms volume's [Marketplace Facilitator Tax](/books/user-generated-platforms/pricing-and-fees#marketplace-facilitator-tax). EU VAT has its own deemed-supplier rules for some marketplace sales ([EU VAT: OSS and IOSS](/books/commerce/sales-tax-vat-and-duties#eu-vat-oss-and-ioss)).
 
-**Information returns.** In the US, the payment settlement entity files Form 1099-K for sellers paid more than $20,000 in more than 200 transactions in a year; the One Big Beautiful Bill Act "retroactively restored" that threshold, as the IRS announced on October 23, 2025. In the EU, DAC7 requires platform operators to report sellers' identity and income each year by January 31, with goods sellers below 30 sales and €2,000 excluded ([DAC7 and UK Platform Reporting](/books/user-generated-platforms/paying-creators-and-sellers#dac7-and-uk-platform-reporting)).
+**Information returns.** The general mechanics (W-9s, TIN matching, backup withholding, filing) are [Tax Information Reporting](/docs/money/tax-information-reporting). In the US, the payment settlement entity files Form 1099-K for sellers paid more than $20,000 in more than 200 transactions in a year; the One Big Beautiful Bill Act "retroactively restored" that threshold, as the IRS announced on October 23, 2025. In the EU, DAC7 requires platform operators to report sellers' identity and income each year by January 31, with goods sellers below 30 sales and €2,000 excluded ([DAC7 and UK Platform Reporting](/books/user-generated-platforms/paying-creators-and-sellers#dac7-and-uk-platform-reporting)).
 
 ## EU Marketplace Duties: DSA and GPSR
 

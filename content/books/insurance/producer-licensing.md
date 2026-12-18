@@ -177,7 +177,7 @@ pub fn can_pay(ls: &[License], state: &str, line: &str,
 }
 ```
 
-The license windows come from the license history, not the current license: a license that lapsed in March and was reinstated in May has two windows with a gap, and business sold in April fails the check. A failed check at bind is a hold (bind under a properly licensed producer, or refer); a failed check at payment is a held commission with a reason, not a silent skip, because the producer will ask.
+The license windows come from the license history, not the current license: a license that lapsed in March and was reinstated in May has two windows with a gap, and business sold in April fails the check. A failed check at bind is a hold (bind under a properly licensed producer, or refer); a failed check at payment is a [held commission](/docs/money/commissions-and-revenue-share#holdbacks-and-reserves) with a reason, not a silent skip, because the producer will ask.
 
 ## How to Build It
 

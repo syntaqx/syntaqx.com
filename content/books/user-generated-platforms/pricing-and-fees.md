@@ -99,27 +99,21 @@ A split schedule is a set of installments with due dates, each a payment against
 
 Two regimes now govern how marketplaces show prices in the US, and they reach different marketplaces (drip pricing at stores selling goods is the Commerce volume's [Fees and Drip Pricing](/books/commerce/online-consumer-protection#fees-and-drip-pricing)):
 
-**The FTC Rule on Unfair or Deceptive Fees** (16 CFR Part 464), effective May 12, 2025, covers live-event tickets and short-term lodging, which includes vacation rentals and platform home shares. The FTC's guidance:
+What each regime requires, and how to tell a mandatory fee from an optional or contingent one, is in [Fees, Prices & Dark Patterns](/docs/compliance/fees-and-pricing-disclosure). What matters for a marketplace is which one reaches it:
 
-- The total price, including all mandatory fees the business knows and can calculate, is shown upfront and more prominently than other pricing information (except the final payment amount). Itemizing is allowed if it doesn't overshadow the total.
-- Only government charges, shipping charges and optional goods or services may be left out, and they must be disclosed before payment, with the final amount shown as prominently as the total.
-- A mandatory cleaning fee for a vacation rental is part of the total price.
-- Online marketplaces must pass accurate pricing information, and a platform that displays prices must show the total price.
-- Charges incurred after purchase can be left out only if they couldn't be known at purchase or aren't part of the same transaction; damage to a room is the FTC's example.
+**The FTC Rule on Unfair or Deceptive Fees** (16 CFR Part 464), effective May 12, 2025, covers live-event tickets and short-term lodging, which includes vacation rentals and platform home shares. A mandatory cleaning fee for a vacation rental is part of the total price, a platform that displays prices must show the total, and damage to a room is the FTC's example of a later charge that can stay out. The rule doesn't reach RV, car or goods marketplaces, which face state law instead.
 
-The rule doesn't reach RV, car or goods marketplaces, which face state law instead.
-
-**California's Honest Pricing Law** (SB 478, Civil Code section 1770(a)(29)), effective July 1, 2024, makes it unlawful for most businesses to advertise or list a price that leaves out mandatory fees or charges, other than government taxes and fees and reasonable shipping costs. The Attorney General's guidance names short-term rentals among covered sectors, says that disclosing a fee at the start and adding it at checkout doesn't comply, and says optional fees and charges that depend on later conduct (a late return fee is its example) don't have to be included. It isn't limited to lodging.
+**California's Honest Pricing Law** (SB 478, Civil Code section 1770(a)(29)), effective July 1, 2024, isn't limited to lodging. The Attorney General's guidance names short-term rentals among covered sectors, says that disclosing a fee at the start and adding it at checkout doesn't comply, and gives a late return fee as a conduct-based charge that can stay out of the price.
 
 Drip pricing claims follow. A law firm has advertised individual arbitration claims against Outdoorsy alleging that base prices were shown with mandatory fees added at checkout, in violation of state consumer protection laws (an advertisement for claims, not a filed case or finding). The Property Tech volume's [Fee Transparency and All-In Pricing](/books/property-tech/listings-and-marketing#fee-transparency-and-all-in-pricing) covers the federal and state record and the classification model in more depth.
 
 What the rules do to the quote:
 
-- **Every line is classified.** Mandatory (rental, cleaning or prep, platform service fee, required protection, mandatory screening fee), optional (add-ons, optional protection upgrades, deposit waiver where optional), government (taxes) or contingent (usage, late return, damage). The displayed price is a sum over classes, computed from the lines, never typed separately.
+- **Every line is classified.** On a rental marketplace, mandatory means rental, cleaning or prep, platform service fee, required protection and a mandatory screening fee; optional means add-ons, protection upgrades and a deposit waiver where optional; government means taxes; contingent means usage, late return and damage. The displayed price is a sum over classes, computed from the lines.
 - **The rule applied depends on where.** Listing category, the listing's location and the guest's location select which display rule applies ([Rules as Data](/docs/building-blocks/rules-as-data)); the strictest applicable one is the safe default.
-- **Search shows the total.** A search result, a map pin and a listing page show the price for the requested dates with mandatory fees included, which means pricing is computed for search, not only at checkout ([Listings, Search & Ranking](/books/user-generated-platforms/listings-search-and-ranking)).
+- **Search shows the total.** A search result, a map pin and a listing page show the price for the requested dates with mandatory fees included, so pricing is computed for search, not only at checkout ([Listings, Search & Ranking](/books/user-generated-platforms/listings-search-and-ranking)).
 - **A required protection product is a mandatory fee.** If the guest can't book without one of several protection plans, the cheapest is part of the total.
-- **Snapshot what was shown.** The quote shown at each step is recorded, because a drip-pricing claim asks what the guest saw before checkout.
+- **Snapshot what was shown** at each step, because a drip-pricing claim asks what the guest saw before checkout.
 
 ![Four classes of quote lines. Mandatory, accented: rental, cleaning or prep, platform service fee, required protection and screening fee, all in the total shown at search, listing and checkout. Optional: add-ons, protection upgrades, and a deposit waiver where optional, chosen by the guest and allowed to stay out of the advertised total. Government: taxes, which may stay out of the total but are disclosed before payment. Contingent: usage, late return and damage, out of the price, with the allowance and rate disclosed before booking. A footer says the displayed price is a sum over classes, computed from the lines, never typed separately.](/diagrams/ugp-pricing-and-fees-display.svg "Only the mandatory class sums into the advertised total under the FTC fees rule and California's SB 478; the other three are disclosed, not hidden.")
 
@@ -136,7 +130,7 @@ The design follows the lodging tax model there:
 - **Every booking gets tax lines,** each marked with its remitter. Platform-remitted tax is the platform's liability to the authority; host-remitted tax is a line the host is responsible for, shown to them for filing.
 - **Tax is a quote until the booking finalizes,** and post-trip charges and refunds adjust it ([Tax Is a Quote Until the Invoice Finalizes](/docs/money/sales-tax#tax-is-a-quote-until-the-invoice-finalizes)). Outdoorsy refunds taxes in proportion to the charges refunded.
 
-Seller tax reporting (1099-K, DAC7) belongs to [Paying Creators & Sellers](/books/user-generated-platforms/paying-creators-and-sellers#information-returns-1099-k-1099-misc-and-1042-s). Sales tax and the end of the US de minimis exemption for cross-border sellers in video shops are in [Social Commerce & Live Shopping](/books/user-generated-platforms/social-commerce-and-live-shopping#sales-tax).
+Seller tax reporting (1099-K, DAC7) belongs to [Paying Creators & Sellers](/books/user-generated-platforms/paying-creators-and-sellers#information-returns-1099-k-1099-misc-and-1042-s), with the general rules in [Tax Information Reporting](/docs/money/tax-information-reporting). Sales tax and the end of the US de minimis exemption for cross-border sellers in video shops are in [Social Commerce & Live Shopping](/books/user-generated-platforms/social-commerce-and-live-shopping#sales-tax).
 
 ## How to Build It
 
@@ -289,7 +283,7 @@ Design decisions behind it:
 - **The total is a sum, never a field to edit.** `bookings.total_amount` equals the sum of quote and change lines; a check on write keeps it honest. Post-trip lines are collected separately and don't change the agreed total.
 - **Fee programs are versioned terms.** The booking keeps the program versions it was priced under, so a fee change, a migration to host-only fees or a new tier never reprices an existing booking.
 - **Recommendations are logged with their outcome,** so the pricing tool can be explained to a host and measured by the platform.
-- **What was shown is evidence.** `price_displays` keeps the total shown at each step with the display rule applied; sample it at search volume, keep it at checkout.
+- **What was shown is evidence.** `price_displays` is the snapshot described in [Recording What Was Shown](/docs/compliance/fees-and-pricing-disclosure#recording-what-was-shown), per booking step, sampled at search volume and kept at checkout.
 - **Tax lines carry the remitter.** Platform-remitted tax posts to the platform's liability; host-remitted tax is reported to the host; refunds adjust tax in proportion.
 - **Events:** `booking.quoted`, `booking.repriced` (a change), `booking.post_trip_charge_added`, `payment_schedule.due` and `payment_schedule.failed` drive collection jobs ([Background Jobs](/docs/architecture/background-jobs)) and notifications.
 

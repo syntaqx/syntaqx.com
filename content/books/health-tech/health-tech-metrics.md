@@ -71,7 +71,7 @@ Patient engagement platforms sell on outcomes they can measure in their own data
 What a health software company tracks about itself, defined the way the filings above define them:
 
 - **Locations and organizations.** Count both. A location is a physical office under active subscription; an organization is the contracting customer. Report net additions as gross adds minus churned locations, and define when a location counts (contract signed, go-live, first invoice).
-- **Net and gross revenue retention.** Cohort-based: the recurring revenue in a month from locations (or customers) active a year earlier, over their revenue then; GRR caps each at its starting value and excludes expansion. State whether payments and other usage revenue are included and how they're smoothed, as Weave does.
+- **Net and gross revenue retention.** The general definitions are in [Business Metrics](/docs/product/business-metrics#gross-and-net-revenue-retention). In health tech the cohort is often locations rather than customers, and payments revenue makes the basis matter: state whether payments and other usage revenue are included and how they're smoothed, as Weave does.
 - **Revenue per unit.** Revenue per location or per client per period, with the unit's averaging rule (Phreesia averages monthly client counts).
 - **Payment volume and attach.** Patient payment volume processed, the share of locations using payments, and, for a payment facilitator, the share of volume under the facilitator model, which Phreesia reports.
 - **Integration health as a business metric.** The share of locations with a healthy PMS sync, because a location whose sync is broken is a location about to churn; [Health Tech Architecture](/books/health-tech/health-tech-architecture)'s [Sync and Integration Layer](/books/health-tech/health-tech-architecture#the-sync-and-integration-layer) produces the signal.
@@ -125,7 +125,7 @@ CREATE TABLE metric_values (             -- computed, frozen when reported
 );
 ```
 
-No-show rate for a location and month, with the late-cancellation cutoff the definition names:
+No-show rate for a location and month, with the late-cancellation cutoff the definition names (how no-shows get recorded in the first place is in [Reminders and No-Shows](/docs/building-blocks/scheduling-and-availability#reminders-and-no-shows)):
 
 ```sql
 ALTER TABLE appointments

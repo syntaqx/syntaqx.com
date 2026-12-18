@@ -53,7 +53,7 @@ Worked with invented numbers: a provider's recurring revenues for the measuremen
 
 Revenue retention = ($100.0 million − $9.0 million) ÷ $100.0 million = 91.0%.
 
-Two features of the definition matter. Attrition uses each lost client's full trailing year of fees, not the fees lost during the period, so a client lost in month 2 counts as much as one lost in month 11. And expansion at retained clients is not added back: this is a gross retention rate, so it can't exceed 100%. Paylocity's definition starts from the preceding 12 months' total revenue and subtracts annualized revenue lost from clients, and excludes interest income on funds held for clients, which keeps rate moves out of a customer metric. Neither is comparable with a net revenue retention rate that adds expansion; a metric table that holds both needs a `kind` column.
+Two features of the definition matter. Attrition uses each lost client's full trailing year of fees, not the fees lost during the period, so a client lost in month 2 counts as much as one lost in month 11. And expansion at retained clients is not added back: this is a [gross retention rate](/docs/product/business-metrics#gross-and-net-revenue-retention), so it can't exceed 100%. Paylocity's definition starts from the preceding 12 months' total revenue and subtracts annualized revenue lost from clients, and excludes interest income on funds held for clients, which keeps rate moves out of a customer metric. Neither is comparable with a net revenue retention rate that adds expansion; a metric table that holds both needs a `kind` column.
 
 ## Revenue per Worker per Month
 

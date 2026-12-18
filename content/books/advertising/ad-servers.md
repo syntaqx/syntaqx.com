@@ -379,7 +379,7 @@ The ad server's records are the publisher's side of every delivery argument:
 
 - **What was live, when.** Every line item's tier, priority, rotation, labels, targeting and flight as of each serving snapshot, with the version each decision used. A make-good negotiation over an under-delivered guarantee starts with whether the line item was eligible for the inventory the publisher sold it.
 - **Why each impression went where it did.** The decision's outcome, winner, source and the prices it ranked against, for every impression; the full candidate list for a sample. Buyers asking whether their deal or header bid was outranked by a guarantee, and regulators asking whether an exchange was favored, are answered from these.
-- **Which outside partners competed, on which terms.** Yield groups and partners with their seller accounts, revenue shares and waterfall positions as dated configuration, since the net price a partner competed at depends on them.
+- **Which outside partners competed, on which terms.** Yield groups and partners with their seller accounts, revenue shares and waterfall positions as dated configuration (the general case for versioned share terms is in [Commissions & Revenue Share](/docs/money/commissions-and-revenue-share#plans-are-rules-as-data)), since the net price a partner competed at depends on them.
 - **Exclusions and caps applied.** Which labels removed which candidates, so an advertiser's competitive separation promise can be shown kept.
 
 Changes to this configuration are audited like any business rule ([Audit Trails](/docs/building-blocks/audit-trails)).

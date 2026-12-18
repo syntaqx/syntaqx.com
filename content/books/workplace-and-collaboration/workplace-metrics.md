@@ -31,10 +31,10 @@ The patterns:
 
 ## What the Vendor Metrics Count
 
-The definitions behind the numbers, and the traps in each:
+The general definitions (ARR, gross and net revenue retention, logo churn) are in [Business Metrics](/docs/product/business-metrics); what follows is how they behave for workplace vendors, and the traps in each:
 
-- **ARR.** Annualized recurring revenue at a point in time: committed subscription value, annualized. It excludes usage and one-time fees by definition at most vendors, which matters as AI credits and metered add-ons grow. [Recurring Revenue: ARR and Run Rate](/books/hosting-and-cloud/operating-metrics#recurring-revenue-arr-and-run-rate) covers the variants.
-- **Net dollar retention (or net expansion, net revenue retention).** Revenue this period from customers who were customers a year ago, divided by their revenue a year ago. It includes seat expansion, tier upgrades and cross-sell, net of contraction and churn. For seat-based workplace software it is mostly a measure of customers' hiring and of how many teams adopt; it falls when customers cut staff, regardless of product quality. [Net Dollar Retention and Its Variants](/books/hosting-and-cloud/operating-metrics#net-dollar-retention-and-its-variants) covers the formulas.
+- **ARR.** Committed subscription value, annualized. Most vendors exclude usage and one-time fees, which matters as AI credits and metered add-ons grow.
+- **Net dollar retention (or net expansion, net revenue retention).** For seat-based workplace software it is mostly a measure of customers' hiring and of how many teams adopt; it falls when customers cut staff, regardless of product quality.
 - **Churn by segment.** Zoom reports Online (self-serve) monthly churn separately from Enterprise expansion: 2.9% a month for Online customers, consistent with a year earlier. Self-serve and enterprise customers behave so differently that a blended churn number hides both.
 - **Customers.** Defined by the vendor: an organization with a minimum number of paid users, a business unit, a billing account. The definition decides whether a company with five workspaces is one customer or five.
 - **Paid seats.** The quantity on subscriptions, which for annual plans is the commitment, not current use ([Billing, Seats & Resellers](/books/workplace-and-collaboration/billing-and-seat-management#counting-seats)). A vendor's paid seats can rise while customers' active users fall, until renewal.

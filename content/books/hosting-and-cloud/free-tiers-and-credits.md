@@ -326,7 +326,7 @@ Notes on the sketch:
 - **Every drawdown.** Which grant paid which line in which invoice, so a balance can be rebuilt and the expiry order shown to have been followed.
 - **Every void and why.** The fraud case or terms violation behind it, and the drawdowns already made, which the terms say can be reclaimed.
 - **Every trial and limit transition.** When a trial ended, which restrictions lifted, when a spending limit was reached and what it stopped, and whether anything billed above a hard limit was credited back.
-- **Breakage by cohort.** Issue date, amount, redemptions and expiry per program, for finance's estimate and for unclaimed property rules where they reach credits ([Breakage](/docs/money/accounting#breakage)).
+- **Breakage by cohort.** Issue date, amount, redemptions and expiry per program, for finance's estimate and for [unclaimed property rules](/docs/money/unclaimed-property) where they reach credits ([Breakage](/docs/money/accounting#breakage)).
 
 ## What This Means for the System You Build
 

@@ -70,22 +70,17 @@ The federal tests a counsel will weigh:
 - **IRS statutory nonemployees.** Direct sellers are treated as self-employed for federal tax purposes if substantially all their pay is "directly related to sales or other output" rather than hours, and they work under a written contract saying they won't be treated as employees. The statute (26 U.S.C. 3508) limits a "direct seller" to someone selling or soliciting the sale of **consumer products** in the home or otherwise than in a permanent retail establishment (or delivering newspapers). A pest, lawn or HVAC service plan is a service, not plainly a consumer product, so a rep selling service agreements may not qualify: a question for counsel, not an assumption to build in. Either way it's only a tax rule and doesn't settle wage-and-hour status.
 - **The outside sales exemption.** Under federal law, an employee whose primary duty is making sales and who is "customarily and regularly engaged away from the employer's place or places of business" is exempt from FLSA minimum wage and overtime, with no salary requirement. DOL's fact sheet treats door-to-door sales at a customer's home as away from the employer's place of business, while phone and internet selling generally isn't outside sales. States apply their own tests: California's Labor Commissioner defines an outside salesperson as one who "customarily and regularly works more than half the working time away" from the employer's place of business, a time test the federal rule doesn't use. Store the exemption decision per person, period and state.
 
-For non-exempt employees (inside sales, most technicians), commissions "are payments for hours worked and must be included in the regular rate" used to calculate overtime, including commissions paid after the period they were earned. A commission credited in August for July hours means recomputing July's overtime; the regular-rate rules and the reallocation are in [Overtime and the Regular Rate](/books/field-operations/technician-workforce#overtime-and-the-regular-rate). State law adds more: California requires commission agreements to be in writing, to "set forth the method by which the commissions shall be computed and paid," and to be given to the employee signed, with a signed receipt kept.
+For non-exempt employees (inside sales, most technicians), commissions count toward the regular rate for overtime, even when paid after the period they were earned, and some states (California among them) require the plan in writing with a signed receipt; both rules are in [Employees Are Different](/docs/money/commissions-and-revenue-share#employees-are-different). For technicians the reallocation across workweeks is in [Overtime and the Regular Rate](/books/field-operations/technician-workforce#overtime-and-the-regular-rate).
 
 ## Commission Plans as Data
 
-A **commission plan** is a versioned set of rules that turns sales events into pay. Plans change every season and often mid-season, and a dispute in October needs the plan that was in force in June. So plans are data with versions and effective dates, assigned to people through the effective-dated assignment table above.
+A **commission plan** is a versioned set of rules that turns sales events into pay. Plans change every season and often mid-season, so they're data with versions and effective dates, assigned to people through the effective-dated assignment table above. The general components (base rate, tiers and the retroactive-or-marginal rule, overrides, splits, draws, holdbacks, bonuses) and the arithmetic behind them are in [Commissions & Revenue Share](/docs/money/commissions-and-revenue-share#plans-are-rules-as-data). What a door-to-door plan adds:
 
-The components the industry uses, in roughly the order they appear in a door-to-door plan:
-
-- **Base rate:** a percentage of contract value, a flat amount per sale, or a per-product rate.
-- **Tiers and accelerators:** a higher rate once a rep passes a volume threshold, applied retroactively to the season or only above the threshold (the plan must say which).
+- **Volume tiers by season:** a higher rate once a rep passes an account count, retroactive to the season or only above the threshold.
 - **Adjustments:** a different rate for sales the plan treats differently, such as sales below the price floor ([Pricing & Sales Rules](/books/field-operations/pricing-and-sales-rules)).
-- **Overrides:** a manager's cut of their team's production, read from the hierarchy on the sale date.
-- **Splits:** two reps (or a rep and a technician) sharing one sale by percentage.
-- **Advances and draws:** pay before the commission is earned, recovered from later earnings.
-- **Holdback:** a share of earned commission withheld until a later date the plan names to cover cancellations.
-- **Bonuses and contests:** one-time payouts for a target or a contest win.
+- **Overrides and splits:** a manager's cut read from the hierarchy on the sale date, and a rep and a technician sharing one sale.
+- **Holdback to season end:** a share of earned commission withheld to cover cancellations and churn.
+- **Contests:** one-time payouts for a contest win (below).
 
 ```json
 {
@@ -104,11 +99,11 @@ The components the industry uses, in roughly the order they appear in a door-to-
 
 The numbers here are made up and deliberately round; the shape is the point. `earn_when` names the milestones the plan pays on. Contract value is defined by the business (initial charge plus a year of recurring charges, or the full term), and commission must be computed from that declared production value, not from whatever the next invoice happens to be. FieldRoutes shows why: when billing frequency differs from service frequency, its docs set a "Custom Production" value to the full service price "to ensure the technician gets proper credit".
 
-My rule: test plan changes against last season's real sales before they go live, the way CaptivateIQ describes testing against historical data. A tier change that looks small can move a top rep's pay by thousands.
+My rule: test plan changes against last season's real sales before they go live, the way CaptivateIQ describes testing against historical data.
 
 ## The Commission Ledger
 
-The most important design decision is to treat commissions as a **ledger** of immutable entries, not as a number on the sale that gets updated. A sale produces a pending entry, later events produce more entries, and a rep's balance is the sum. Nothing is edited after it's paid, which is what makes disputes answerable.
+Commissions are a **ledger** of immutable entries, not a number on the sale that gets updated: a sale produces a pending entry, later events produce more, and a rep's balance is the sum. The general design (buckets, idempotency keys from the triggering event, per-line rounding, clawbacks as linked negative entries, the recovery order for negative balances) is in [The Payee Ledger](/docs/money/commissions-and-revenue-share#the-payee-ledger). What's specific to field sales is which events move it.
 
 ![The commission ledger lifecycle. A signed sale creates a pending commission. If the agreement is cancelled inside the cooling-off window, the pending entry is voided. Once the agreement is active and the first visit is completed, the commission is earned; part is paid in the next pay period and part is held back. A termination within the clawback period after earning creates a negative clawback entry recovered from future pay. On the plan's release date the remaining holdback is released. The money that reaches the rep is accented; dashed arrows and boxes mark cancellations and reversals.](/diagrams/fo-sales-teams-and-commissions-ledger.svg "Each arrow is a new ledger entry, never an edit. A rep's balance is the sum of entries, so every number on a statement traces to an event.")
 
@@ -125,11 +120,9 @@ The events that move it come from the rest of the system ([Signing the Agreement
 | Holdback release date | `release` of remaining holdback, net of clawbacks |
 | Manual correction | `adjustment` with reason and approver |
 
-**Clawbacks** are where trust is won or lost. Field-service windows are set by each business; what generalizes is that the window, the triggers and the recovery method are in the plan the rep signed, and the rep can see at-risk accounts on their statement. QuotaPath's guidance (written for software sales) calls "a 3–4 month period post-sale" standard, recommends clawing back commission dollars rather than quota credit, and says reps should acknowledge the clause in writing and see which deals are at risk.
+**Clawbacks** are where trust is won or lost. Field-service windows are set by each business, and a door-to-door account can churn for months after its first visit, so the window, the triggers and the recovery method belong in the plan the rep signed, with at-risk accounts visible on their statement ([Clawbacks and Chargeback Recovery](/docs/money/commissions-and-revenue-share#clawbacks-and-chargeback-recovery)). Seasonal reps leave, so a departed rep with a clawed-back balance and no future pay is a normal case: the receivable stays in the ledger until the business decides, with counsel, whether to pursue it, because wage law limits deductions from an employee's pay. The holdback exists partly to avoid that question.
 
-Recovering a clawback means deducting from future pay, and federal and state wage laws limit deductions from an employee's wages, so the plan and the recovery method need counsel's review in each state. The holdback exists partly to avoid that: a clawback nets against held money first. For a departed rep with no future pay, the system records the receivable and the business decides (with counsel) whether to pursue it; the system must never silently zero it.
-
-Two engineering rules keep the ledger sane. Every entry carries an idempotency key derived from the triggering event (`agreement_id` + event type + plan version), so a replayed webhook can't pay twice ([Idempotency](/docs/requests/idempotency)). Amounts are integers in minor units with explicit rounding per entry, so a statement sums to the payroll export to the cent ([Money](/docs/money/amounts)).
+The idempotency key here is `agreement_id` + event type + plan version, so a replayed webhook can't pay twice ([Idempotency](/docs/requests/idempotency)).
 
 ## Technician Sales and Upsells
 
@@ -184,7 +177,7 @@ These platforms were built for B2B software sales: annual contracts, CRM opportu
 
 Commissions leave the ledger through payroll for employees and accounts payable for contractors. For employees, each pay period's payable entries are summed per person and earning type and exported to the payroll provider. Gusto's embedded payroll API, for example, has standard earning types including "Bonus," "Tips" and "Commission," and lets a platform create company-specific earning types with `POST companies/{company_uuid}/earning_types`. Keep commission, spiffs, contest bonuses and draws as separate earning types, because they're taxed and treated for overtime differently.
 
-Contractors are paid like vendors, by ACH or another payout rail, with the W-9 on file and year-end information returns ([Vendor Payouts](/books/payments/vendor-payouts)).
+Contractors are paid like vendors, by ACH or another payout rail, with the W-9 on file and year-end information returns ([Vendor Payouts](/books/payments/vendor-payouts); TIN matching, backup withholding and the 1099 itself are in [Tax Information Reporting](/docs/money/tax-information-reporting)).
 
 The export is a batch with a cutoff: entries earned before the cutoff go in this period, later ones wait. Lock the batch when it's exported, store the provider's reference, and reconcile what the provider actually paid against the batch. A correction after export is a new ledger entry in the next period, never a change to the locked batch.
 

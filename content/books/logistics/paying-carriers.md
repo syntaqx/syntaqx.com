@@ -180,7 +180,7 @@ Carriers are paid by ACH most often, by check where they still ask for it, by ca
 
 - **Remittance by load.** One payment usually covers many invoices; the remittance must list each with the carrier's invoice number and the payer's load number, the approved amount, any quick pay fee, short pay with its reason and offset with its reference, because the carrier (or its factor) applies cash by load ([Remittance and Reconciliation](/books/payments/vendor-payouts#remittance-and-reconciliation)).
 - **A return reopens the invoice.** An ACH return to a carrier's account means the invoice is unpaid again, and the account is suspect until re-verified; the payment row moves to `returned` and the invoice back to `approved`, never deleted.
-- **Tax reporting follows the payee.** Information returns are the payer's obligation to the party it paid and are Payments' ([Tax: W-9s, TIN Matching and 1099s](/books/payments/vendor-payouts#tax-w-9s-tin-matching-and-1099s)); a factor that collects a carrier's invoice is a payee with its own tax identity, so W-9s are kept per party, not per carrier.
+- **Tax reporting follows the payee.** Information returns are the payer's obligation to the party it paid and are Payments' ([Tax: W-9s, TIN Matching and 1099s](/books/payments/vendor-payouts#tax-w-9s-tin-matching-and-1099s); the general mechanics are in [Tax Information Reporting](/docs/money/tax-information-reporting)); a factor that collects a carrier's invoice is a payee with its own tax identity, so W-9s are kept per party, not per carrier.
 
 ## The Broker's Credit
 

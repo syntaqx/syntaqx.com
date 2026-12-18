@@ -139,7 +139,7 @@ A platform that holds the trust ledger should be able to produce, for any accoun
 
 A matter can't close with money in trust ([Matter Closing and File Retention](/books/workplace-and-collaboration/matters-intake-and-conflicts#matter-closing-and-file-retention)). Rule 1.16(d) requires refunding "any advance payment of fee or expense that has not been earned or incurred." The closing workflow bills any remaining earned time, transfers the earned amount, refunds the rest with a final accounting, and confirms the matter's trust ledger is zero.
 
-When the client can't be found, the balance is unclaimed property under the state's escheat law; Property Tech covers the mechanics of dormancy periods and reporting ([Unclaimed Property](/books/property-tech/trust-accounting#unclaimed-property)). The ledger needs a holding beneficiary for unidentified and unclaimed money with an aging clock, never a plug to zero.
+When the client can't be found, the balance is unclaimed property under the state's escheat law. Dormancy periods, which state gets it, due diligence and reporting are in [Unclaimed Property & Escheatment](/docs/money/unclaimed-property); Property Tech covers the trust-account case ([Unclaimed Property](/books/property-tech/trust-accounting#unclaimed-property)). The ledger needs a holding beneficiary for unidentified and unclaimed money with an aging clock, never a plug to zero.
 
 ## How to Build It
 

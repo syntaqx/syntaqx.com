@@ -150,13 +150,13 @@ Reconciling a statement is matching each line to the agency's own record of the 
 - **Missing lines**: a transaction the agency booked that the carrier hasn't paid (timing, or a transaction the carrier never processed), or one the carrier paid that the agency never booked (an endorsement made at the carrier).
 - **Chargebacks**: negative lines for cancellations and reductions, matched to the transactions that caused them.
 
-Unmatched lines carry over to the next statement with an age, and a break older than a threshold is worked by a person. The agency's revenue is what it can prove from statements and its own transactions, so neither side is overwritten by the other.
+Unmatched lines carry over to the next statement with an age, and a break older than a threshold is worked by a person. The agency's revenue is what it can prove from statements and its own transactions, so neither side's record overwrites the other. What a statement line should carry so the payee can recompute it, and how disputes resolve, is in [Commissions & Revenue Share](/docs/money/commissions-and-revenue-share#statements-payees-can-reproduce).
 
 ## Clawbacks and Chargebacks
 
-When premium comes back, commission comes back with it. The worked policy above returned $1,446.03 of premium on cancellation and with it $216.90 of commission, leaving the agency $199.40 on $1,329.31 of earned premium. In direct bill the carrier deducts the chargeback from the next statement; in agency bill the agency refunds the insured and nets the returned commission against the account current. The amount is the commission rate times the returned premium, at the rate the original transaction used, not today's schedule.
+When premium comes back, commission comes back with it. The worked policy above returned $1,446.03 of premium on cancellation and with it $216.90 of commission, leaving the agency $199.40 on $1,329.31 of earned premium. In direct bill the carrier deducts the chargeback from the next statement; in agency bill the agency refunds the insured and nets the returned commission against the account current. The amount is the commission rate times the returned premium, at the rate the original transaction used, not today's schedule. The general clawback rules (a separate negative entry, recovered in a published order) are in [Commissions & Revenue Share](/docs/money/commissions-and-revenue-share#clawbacks-and-chargeback-recovery).
 
-Three cases need explicit rules:
+Three insurance cases need explicit rules:
 
 - **Cancellation after the producer is terminated.** The chargeback is still owed, and the carrier offsets it against any remaining commission or bills the former producer.
 - **Commission paid after termination.** Under the model act, renewal and deferred commissions may be paid to a producer who was licensed at the time of the sale ([Checking Before You Bind and Pay](/books/insurance/producer-licensing#checking-before-you-bind-and-pay)); whether they are owed is the agency contract's question, and the system needs both answers on the record.

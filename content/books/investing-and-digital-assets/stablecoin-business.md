@@ -150,7 +150,7 @@ That chapter covers the reward as a customer product. For the revenue line under
 
 ## How to Build It
 
-These extend [the core data model](/books/investing-and-digital-assets/investing-business#the-core-data-model). An issuer and a distributor need the same three records from opposite sides: the agreement, the daily accrual of reserve income that the agreement divides, and each payment it produces. A coin is an `instruments` row (`instrument_type = 'stablecoin'`), and the issuer is a `legal_entities` row of kind `stablecoin_issuer`; the reserve's holdings belong to the next chapter.
+These extend [the core data model](/books/investing-and-digital-assets/investing-business#the-core-data-model). An issuer and a distributor need the same three records from opposite sides: the agreement, the daily accrual of reserve income that the agreement divides, and each payment it produces, the same shape as any [revenue share](/docs/money/commissions-and-revenue-share). A coin is an `instruments` row (`instrument_type = 'stablecoin'`), and the issuer is a `legal_entities` row of kind `stablecoin_issuer`; the reserve's holdings belong to the next chapter.
 
 ```sql
 CREATE TABLE distribution_agreements (       -- a revenue share between issuer and distributor

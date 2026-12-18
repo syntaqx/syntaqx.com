@@ -21,7 +21,7 @@ Three tensions run through this chapter. **Control against conversion:** hosts w
 | **RVshare** | Contact owner, request a quote, request to book | Not published | Not published | Not published |
 | **Turo** | Book; extensions and changes requested in-app | Not published | Host setting | Not a channel-manager market |
 
-The guest's identity is part of booking. Airbnb gives a booking guest 12 hours to complete identity verification (1 hour if check-in is within 12 hours) or the reservation stays pending; Outdoorsy verifies every driver before coverage applies ([Marketplace Fraud & Risk](/books/user-generated-platforms/marketplace-fraud) covers the verification; here it's a state the booking waits in).
+The guest's identity is part of booking. Airbnb gives a booking guest 12 hours to complete [identity verification](/docs/building-blocks/identity-verification) (1 hour if check-in is within 12 hours) or the reservation stays pending; Outdoorsy verifies every driver before coverage applies ([Marketplace Fraud & Risk](/books/user-generated-platforms/marketplace-fraud) covers the verification; here it's a state the booking waits in).
 
 The patterns:
 
@@ -37,10 +37,10 @@ The calendar is a view over everything that occupies the listing, never a grid o
 - **Bookings** that are held at checkout, confirmed or in progress.
 - **Host blocks:** personal use, maintenance, "not renting that week."
 - **Imported blocks** from external calendars.
-- **Buffers:** preparation time between trips (cleaning, dumping tanks, a vehicle check), which belongs inside the occupied range, not in code the database can't see ([Exclusion Constraints for Time](/docs/building-blocks/reservations-and-holds#exclusion-constraints-for-time)).
+- **Buffers:** preparation time between trips (cleaning, dumping tanks, a vehicle check), stored inside the occupied range ([Buffers](/docs/building-blocks/scheduling-and-availability#buffers)).
 - **Eligibility closures:** an inspection that will have lapsed by the departure date closes bookability for those days ([Supply Onboarding & Verification](/books/user-generated-platforms/supply-onboarding)).
 
-Around occupancy sit the rules that decide which free days a guest can actually book:
+Around occupancy sit the rules that decide which free days a guest can actually book. The general versions (minimum notice, horizon, caps) are in [Lead Time, Horizon and Limits](/docs/building-blocks/scheduling-and-availability#lead-time-horizon-and-limits); a rental marketplace's set:
 
 | Rule | What it does |
 | --- | --- |
@@ -53,15 +53,15 @@ Around occupancy sit the rules that decide which free days a guest can actually 
 
 Rentals of vehicles are measured in time, not nights. A car booked from 10:00 Friday to 10:00 Sunday and another from 14:00 Sunday don't collide if the buffer is under four hours; a stay from Friday to Sunday and another from Sunday don't collide at all. The core model's `service_period` is a timestamp range in UTC for that reason, with the listing's time zone deciding what "Friday" means to the people involved.
 
-My rule: **one table holds every claim on a listing's time, with one exclusion constraint.** Bookings, holds, host blocks, imported blocks and buffers are all occupancy; if any of them lives in a different table, the database can't stop two of them overlapping, and the application check that tries to will lose a race.
+My rule: **one table holds every claim on a listing's time, with one exclusion constraint.** Bookings, holds, host blocks, imported blocks and buffers are all occupancy; if any lives elsewhere, the database can't stop two of them overlapping, and an application check that tries to will lose a race.
 
 ## External Calendars
 
-Hosts who list on several marketplaces connect calendars by iCal: each side publishes a feed of blocked dates and polls the other's. Outdoorsy refreshes imported calendars every two hours, Airbnb every three and Vrbo's owner app every 30 minutes. The gap between polls is the window in which two marketplaces can sell the same day. The Property Tech volume covers the mechanics and the host's side ([API Connections and iCal](/books/property-tech/short-term-rentals#api-connections-and-ical)); the marketplace operator's side adds four points:
+Hosts who list on several marketplaces connect calendars by iCal: each side publishes a feed of blocked dates and polls the other's. Outdoorsy refreshes imported calendars every two hours, Airbnb every three and Vrbo's owner app every 30 minutes. The gap between polls is the window in which two marketplaces can sell the same day. The general rules for imported busy time (blocks, not bookings; export only your own; show the mirror's age) are in [Calendar Sync](/docs/building-blocks/scheduling-and-availability#calendar-sync), and the Property Tech volume covers the host's side ([API Connections and iCal](/books/property-tech/short-term-rentals#api-connections-and-ical)). On a marketplace, the operator's side comes down to four points:
 
-- **Export only your own bookings.** Outdoorsy's export carries only bookings made on Outdoorsy. Re-exporting imported blocks creates loops in which a block bounces between platforms and never clears.
-- **Show the host the staleness.** Each feed has a last successful fetch, a last change and an error state; a feed that hasn't loaded in a day is a double booking waiting to happen, and the host should see it.
-- **Treat imports as blocks, not bookings.** An imported block has no guest, price or contract on this marketplace; it closes days and nothing more. When an import overlaps an existing booking here, the booking wins in the database, and the conflict goes to the host as a task, because the other marketplace's guest exists too.
+- **Export only your own bookings,** as Outdoorsy's export does, so blocks don't bounce between platforms.
+- **Show the host the staleness:** each feed's last successful fetch, last change and error state.
+- **Treat imports as blocks, not bookings.** When an import overlaps an existing booking here, the booking wins in the database, and the conflict goes to the host as a task, because the other marketplace's guest exists too.
 - **Measure the window.** A booking made here for days that an import later blocks is the platform's evidence about which channel sold first; keep the fetch log, the Property Tech rule of logging every message in and out ([API Connections and iCal](/books/property-tech/short-term-rentals#api-connections-and-ical)).
 
 API connections replace iCal where channel managers and property management systems connect directly, which professional hosts use; the marketplace exposes availability and booking APIs and treats partner pushes like any other writer to the occupancy table.

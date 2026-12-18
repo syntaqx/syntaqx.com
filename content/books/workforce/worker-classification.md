@@ -118,7 +118,7 @@ An invented worker was paid $60,000 in 2026 as a contractor and is reclassified 
 | Employer FICA: 7.65% in full | $4,590.00 | $4,590.00 |
 | **Total under 3509, before FUTA, interest and penalties** | **$6,408.00** | **$8,226.00** |
 
-Filing the 1099 saved $1,818.00 on one worker, which is why the reporting obligation in the previous chapter is also the classification defense. Without 3509 (intentional disregard), the employer would owe the full income tax that should have been withheld and both shares of FICA.
+[Filing the 1099](/docs/money/tax-information-reporting) saved $1,818.00 on one worker, which is why the reporting obligation in the previous chapter is also the classification defense. Without 3509 (intentional disregard), the employer would owe the full income tax that should have been withheld and both shares of FICA.
 
 ## The Voluntary Classification Settlement Program
 

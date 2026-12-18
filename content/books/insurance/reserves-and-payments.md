@@ -100,7 +100,7 @@ Third-party payments go to the claimant and, when represented, usually to their 
 - **Medical payments.** Medical and health care payments by insurers under accident and sickness programs go in box 6, and the corporate exemption doesn't apply to them.
 - **Services.** Payments for services, including parts incidental to the service (the example is an insurer's payments to an auto repair shop under a repair contract), go on Form 1099-NEC, with payments to corporations generally exempt except for attorneys and medical providers.
 
-The thresholds rose to $2,000 for certain returns for tax years beginning after 2025, while the attorney gross proceeds box still reads $600, so the threshold is per form and box and per tax year. W-9 collection and TIN matching are in [Tax: W-9s, TIN Matching and 1099s](/books/payments/vendor-payouts#tax-w-9s-tin-matching-and-1099s).
+The thresholds rose to $2,000 for certain returns for tax years beginning after 2025, while the attorney gross proceeds box still reads $600, so the threshold is per form and box and per tax year. W-9 collection, TIN matching and backup withholding are in [Tax Information Reporting](/docs/money/tax-information-reporting), and their place in a payout flow in [Tax: W-9s, TIN Matching and 1099s](/books/payments/vendor-payouts#tax-w-9s-tin-matching-and-1099s).
 
 ## Closing and Reopening
 

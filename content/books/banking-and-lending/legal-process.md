@@ -35,7 +35,7 @@ Two things stand out. **Cores provide the block and the seizure, not the law:** 
 | **Search warrant, grand jury subpoena** | Law enforcement, a grand jury | Demands records, often with a bar on telling the customer | Immediate or as stated; nondisclosure |
 | **Court order freezing or turning over an account** | A court, in a divorce, an estate or a forfeiture | As ordered | As ordered |
 
-Each one is a `legal_process` case, and the first task for all of them is the same: identify the right customer and the accounts the process reaches, from the identifiers in it, and record how the match was made.
+The records rows work as they do for any company holding customer data, covered with intake, verification, emergency requests and preservation in [Legal Requests](/docs/compliance/legal-requests); what's specific to a bank is the money rows and the RFPA below. Every process in the table is a `legal_process` case, and the first task for all of them is the same: identify the right customer and the accounts the process reaches, from the identifiers in it, and record how the match was made.
 
 ## Protected Federal Benefits: 31 CFR 212
 
@@ -102,7 +102,7 @@ Requests for records are the more common kind of legal process and have their ow
 
 **Getting it wrong.** A bank or agency that discloses in violation of the Act owes $100 per violation "without regard to the volume of records involved", plus actual damages, punitive damages if willful, and costs and attorney's fees; a bank that relied in good faith on the agency's certificate has a defense (3417).
 
-**Civil subpoenas and state process** follow the issuing court's and state's rules for service, response time and customer notice, so the same records request may require telling the customer in one case and forbid it in another. My rule is that every records request is a case with a nondisclosure flag and an end date, checked by every channel that could tell the customer, including the customer service agent who sees the case.
+**Civil subpoenas and state process** follow the issuing court's and state's rules for service, response time and customer notice, so the same records request may require telling the customer in one case and forbid it in another. My rule is that every records request is a case with a nondisclosure flag and an end date, checked by every channel that could tell the customer, including the customer service agent who sees the case ([Nondisclosure Orders and User Notice](/docs/compliance/legal-requests#nondisclosure-orders-and-user-notice)).
 
 ## Freezes, Setoff and Holds
 
