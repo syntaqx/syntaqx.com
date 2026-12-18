@@ -7,13 +7,13 @@ tags = ["api", "payments", "idempotency", "headers"]
 aliases = ["payments/idempotency", "idempotency"]
 +++
 
-Networks fail after the server has done the work: a client sends `POST /payments`, the connection drops, and it can't know whether the card was charged. Retry, and the customer may pay twice. Don't, and the order may never be paid. Money makes the stakes obvious, but every write with a side effect has the same problem: an email sent twice, an order shipped twice, a job queued twice.
+Networks fail after the server has done the work: a client sends `POST /payments`, the connection drops, and it can't know whether the card was charged. Retry, and the customer may pay twice; don't, and the order may never be paid. Every write with a side effect has this problem: an email sent twice, an order shipped twice, a job queued twice.
 
-An idempotency key removes the dilemma. The client attaches a key to the operation, and the server promises that the same key always produces the same result, with the side effect happening at most once. Retrying becomes always safe, so clients can retry freely, which is exactly what you want them to do.
+An idempotency key removes the dilemma. The client attaches a key to the operation, and the server promises the same key always produces the same result, with the side effect happening at most once, so clients can always retry safely.
 
 ## The Header
 
-Every `POST` accepts an `Idempotency-Key` header, as defined by the [IETF Idempotency-Key draft](https://datatracker.ietf.org/doc/draft-ietf-httpapi-idempotency-key-header/).
+Every `POST` accepts an `Idempotency-Key` header, per the [IETF Idempotency-Key draft](https://datatracker.ietf.org/doc/draft-ietf-httpapi-idempotency-key-header/).
 
 ```http
 POST /payments
@@ -23,10 +23,10 @@ Content-Type: application/json
 { "amount": 1999, "currency": "USD", "source": "tok_visa" }
 ```
 
-- **The client generates the key,** because only the client knows when two requests are the same operation. A [UUID v4](/docs/fundamentals/identifier-conventions) is ideal: random, with no information to leak. Up to 255 characters.
-- **One key per logical operation, not per HTTP attempt.** A key generated fresh on every retry protects nothing. Generate it when the user clicks "Pay", store it with the order, and reuse it until the operation resolves.
-- **Never put sensitive data in a key.** Keys end up in logs and storage. An email or card number in a key is a leak waiting to happen.
-- **Only `POST` needs one.** `GET`, `PUT` and `DELETE` are idempotent by definition in [RFC 9110](https://datatracker.ietf.org/doc/html/rfc9110#name-idempotent-methods): repeating them leaves the same state. `PATCH` isn't by definition, but a [JSON Merge Patch](/docs/requests/json-conventions) that sets absolute values is idempotent in practice. A key sent with any of these is ignored.
+- **The client generates the key,** because only the client knows when two requests are the same operation. A [UUID v4](/docs/fundamentals/identifier-conventions) is ideal: random, leaking nothing. Up to 255 characters.
+- **One key per logical operation, not per HTTP attempt.** A fresh key on every retry protects nothing. Generate it when the user clicks "Pay", store it with the order, and reuse it until the operation resolves.
+- **Never put sensitive data in a key.** Keys end up in logs and storage, so an email or card number in one is a leak.
+- **Only `POST` needs one.** `GET`, `PUT` and `DELETE` are idempotent by definition in [RFC 9110](https://datatracker.ietf.org/doc/html/rfc9110#name-idempotent-methods): repeating them leaves the same state. `PATCH` isn't, but a [JSON Merge Patch](/docs/requests/json-conventions) that sets absolute values is idempotent in practice. A key sent with any of these is ignored.
 
 ## What the Server Stores
 
@@ -40,13 +40,13 @@ The first request with a key records:
 | Response | Status code, headers and body, once completed |
 | Created at | For expiry |
 
-The key record and the side effect are written in the **same database transaction** wherever possible. That's the whole trick: if the payment row commits, so does the key, and if either fails, neither exists. Storing the key in a separate system (a cache, a different database) reopens the gap the key was meant to close, because a crash between the two writes leaves a charge with no record of it.
+The key record and the side effect are written in the **same database transaction** wherever possible: if the payment row commits, so does the key, and if either fails, neither exists. Storing the key in a separate system (a cache, another database) reopens the gap, because a crash between the two writes leaves a charge with no record.
 
-When the side effect lives somewhere else, like a card network, a single transaction isn't possible. Record the key as `in_progress` first, call the processor with its own idempotency key derived from the client's, then complete the record. A crash in the middle leaves an `in_progress` key that a recovery job reconciles against the processor.
+When the side effect lives elsewhere, like a card network, one transaction isn't possible. Record the key as `in_progress`, call the processor with its own idempotency key derived from the client's, then complete the record. A crash in between leaves an `in_progress` key that a recovery job reconciles against the processor.
 
-Claiming a key is a single atomic operation: an insert against a unique constraint, or a set-if-absent in a key store. A read followed by a write lets two simultaneous first requests both see "new" and both run.
+Claiming a key is one atomic operation: an insert against a unique constraint, or a set-if-absent in a key store. A read then a write lets two simultaneous first requests both see "new" and both run.
 
-If the key store is unreachable, fail closed: reject the request with a `503` and do nothing. A rate limiter can reasonably keep serving when its store is down ([Rate Limiting](/docs/requests/rate-limiting)), but a write without its idempotency protection is exactly what the key exists to prevent.
+If the key store is unreachable, fail closed: reject with `503` and do nothing. A rate limiter can keep serving when its store is down ([Rate Limiting](/docs/requests/rate-limiting)), but a write without idempotency protection is exactly what the key exists to prevent.
 
 ## Behavior
 
@@ -60,20 +60,20 @@ If the key store is unreachable, fail closed: reject the request with a `503` an
 
 ![Dimensional timeline of one idempotency key. The first attempt claims the key and the connection drops; a retry while the key is in progress gets 409; the key and the payment row commit together; a later retry gets the stored 201 replayed; the same key with a different body gets 400; and after at least 24 hours the key is pruned, so the same key starts a new operation.](/diagrams/pb-payments-idempotency-key.svg "One key, five attempts: the stored record decides every answer until it is pruned, and the side effect happens once.")
 
-A replayed response is byte-for-byte the original and adds one header, so the client can tell it's a replay:
+A replay is byte-for-byte the original plus one header that marks it:
 
 ```http
 HTTP/1.1 201 Created
 Idempotent-Replayed: true
 ```
 
-The mismatch case is a client bug: the same key was attached to two different operations. The IETF draft suggests `422` here, and I return `400` instead, as Stripe does. In these docs `422` means field-level validation failed and comes with an `errors` object pointing at the fields ([Error Responses](/docs/requests/error-responses)). A key mismatch has no field to point at. The body itself may be perfectly valid; it's the pairing with the key that's wrong.
+A mismatch is a client bug: one key attached to two operations. The IETF draft suggests `422`, but I return `400`, as Stripe does, because in these docs `422` means field-level validation failed, with an `errors` object pointing at the fields ([Error Responses](/docs/requests/error-responses)). A key mismatch has no field to point at: the body may be valid, and it's the pairing with the key that's wrong.
 
 ### What Gets Stored, and Why Errors Count
 
-A result is stored once the endpoint **begins executing**, whatever the outcome. That includes declines and even `500` errors, which surprises people.
+A result is stored once the endpoint **begins executing**, whatever the outcome, including declines and even `500` errors.
 
-A `500` from a payment endpoint doesn't mean nothing happened; it means the server doesn't know what happened. The charge may have gone through before the error, and re-executing on retry could charge the card again. Replaying the stored `500` is the honest answer: "this outcome is uncertain, go and check". The client reconciles by fetching the payment or watching [webhooks](/docs/api-design/webhooks) instead of gambling with a second charge.
+A `500` from a payment endpoint means the server doesn't know what happened. The charge may have gone through before the error, and re-executing could charge the card again. Replaying the stored `500` honestly says the outcome is uncertain. The client reconciles by fetching the payment or watching [webhooks](/docs/api-design/webhooks) instead of gambling on a second charge.
 
 Requests rejected **before** execution aren't stored: failed validation, bad authentication, [rate limiting](/docs/requests/rate-limiting) (`429`), or a `409` for a concurrent request. Nothing happened, so the client fixes the problem and retries with the same key.
 
@@ -81,24 +81,24 @@ Requests rejected **before** execution aren't stored: failed validation, bad aut
 
 Keys are kept for **at least 24 hours**, then pruned. Reusing a pruned key starts a new operation.
 
-A retry window has to outlast realistic failures: seconds cover network blips, minutes cover a deploy, and a day covers a client that crashed overnight and drains its queue in the morning. Past that, a "retry" is really a new decision someone should make deliberately, and keeping keys forever means a table that grows with every write the API has ever served. Stripe uses the same 24-hour minimum. Past the window, clients stop retrying with any key and reconcile: fetch the object, or check events.
+The window has to outlast realistic failures: seconds cover network blips, minutes a deploy, and a day a client that crashed overnight and drains its queue in the morning. Beyond that, a "retry" is a new decision someone should make deliberately, and keeping keys forever grows a table with every write ever served. Stripe uses the same 24-hour minimum. Past the window, clients stop retrying and reconcile: fetch the object, or check events.
 
 ## Idempotency Beyond the API
 
-The header protects the API boundary. The same rule applies at every hop inside the system, because every hop can fail halfway:
+The header protects the API boundary. The same rule applies at every internal hop, because every hop can fail halfway:
 
 - **Calls to processors** carry their own idempotency key, derived from the client's, so a retry to the card network can't double-charge either.
 - **Queue consumers** dedupe by message ID, because every queue worth using delivers at least once.
 - **Webhook receivers** dedupe by event ID. See [Webhooks](/docs/api-design/webhooks).
 
-Exactly-once delivery doesn't exist across a network. At-least-once delivery plus idempotent handling is how you get exactly-once **effects**, and that's the only kind that matters.
+Exactly-once delivery doesn't exist across a network. At-least-once delivery plus idempotent handling gives exactly-once **effects**, the only kind that matters.
 
 ## Client Expectations
 
-1. Generate a key before the first attempt, and persist it with the operation so it survives process restarts.
-2. Reuse that key on every retry, with the exact same body, backing off as in [Retries & Timeouts](/docs/architecture/retries-and-timeouts).
-3. On `409`, retry the same key. A new key could start a second operation while the first is still running.
-4. On `400` for a key mismatch, you've reused a key for a different operation. Fix the client.
+1. Generate a key before the first attempt, and persist it with the operation so it survives restarts.
+2. Reuse it on every retry, with the exact same body, backing off as in [Retries & Timeouts](/docs/architecture/retries-and-timeouts).
+3. On `409`, retry the same key; a new key could start a second operation while the first still runs.
+4. On `400` for a key mismatch, the client reused a key for a different operation. Fix the client.
 5. To change the parameters, first confirm the original didn't succeed and isn't still running, then use a new key.
 
 ## References

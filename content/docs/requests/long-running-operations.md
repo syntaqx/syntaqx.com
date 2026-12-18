@@ -7,13 +7,13 @@ tags = ["api", "async", "operations", "http"]
 aliases = ["long-running-operations"]
 +++
 
-Some work takes longer than a client should wait on an open connection: exports, imports, bulk jobs, anything that calls slow third parties. Holding the request open and hoping fails in predictable ways:
+Some work takes longer than a client should wait on an open connection: exports, imports, bulk jobs, anything calling slow third parties. Holding the request open fails predictably:
 
-- **Something in the middle gives up first.** Load balancers, proxies and serverless platforms cap how long a request may run, usually well under what a large export takes.
+- **Something in the middle gives up first.** Load balancers, proxies and serverless platforms cap request duration, usually well under what a large export takes.
 - **The client retries, and the work runs twice.** A timeout doesn't say whether the work finished, so a reasonable client starts a second export.
-- **Nobody can see progress.** A spinning request is a black box until it ends.
+- **Nobody can see progress** until the request ends.
 
-So accept the work, give it an address, and let the client check back. [Google AIP-151](https://google.aip.dev/151)'s rule of thumb is a good one: anything that can take more than about 10 seconds is long-running. The work itself runs as a [background job](/docs/architecture/background-jobs); this is the API in front of it.
+So accept the work, give it an address, and let the client check back. My threshold is [Google AIP-151](https://google.aip.dev/151)'s: anything that can take more than about 10 seconds is long-running. The work runs as a [background job](/docs/architecture/background-jobs); this is the API in front of it.
 
 ## Accepting the Work
 
@@ -33,7 +33,7 @@ Location: /operations/019a0b70-1e2f-7a3b-8c4d-5e6f7a8b9c0d
 Retry-After: 5
 ```
 
-The response body is the operation resource (below), so the client doesn't need a second request to see it. An [Idempotency-Key](/docs/requests/idempotency) makes the `POST` safe to retry: a client that lost the `202` sends the same request again and gets the same operation back, not a second job.
+The body is the operation resource (below), saving a second request. An [Idempotency-Key](/docs/requests/idempotency) makes the `POST` safe to retry: a client that lost the `202` resends and gets the same operation back, not a second job.
 
 ## The Operation Resource
 
@@ -58,11 +58,11 @@ The response body is the operation resource (below), so the client doesn't need 
 | `failed` | Done; `error` uses the standard [error format](/docs/requests/error-responses) |
 | `canceled` | Stopped at the client's request |
 
-Terminal states are terminal, as in [Payment States & Ledgers](/docs/money/payment-states): a client that has seen `succeeded` never wonders whether it might change. Errors that stop the work being accepted at all (validation, auth) are ordinary `4xx` responses to the original request, never a `failed` operation. Validate everything you can before returning `202`, so a typo surfaces in seconds, not after polling a job that was doomed from the start.
+Terminal states are terminal, as in [Payment States & Ledgers](/docs/money/payment-states): `succeeded` never changes. Errors that prevent acceptance (validation, auth) are ordinary `4xx` responses to the original request, never a `failed` operation. Validate everything you can before returning `202`, so a typo surfaces in seconds, not after polling a doomed job.
 
 ### Operation or Pending Resource?
 
-When the work produces a resource of its own, consider creating that resource immediately in a pending state instead: `POST /exports` returns `201` with an export whose `status` is `running` and whose `file_url` fills in when it's done, so the client polls the thing it actually wants. A generic `/operations` resource earns its place when the work has no natural resource (a reindex, a bulk update), or when many kinds of jobs should share one polling and cancellation model.
+When the work produces a resource of its own, consider creating it immediately in a pending state: `POST /exports` returns `201` with an export whose `status` is `running` and whose `file_url` fills in when done, so the client polls the thing it wants. A generic `/operations` resource earns its place when the work has no natural resource (a reindex, a bulk update), or when many job types should share one polling and cancellation model.
 
 ## Polling
 
@@ -70,13 +70,13 @@ When the work produces a resource of its own, consider creating that resource im
 GET /operations/019a0b70-1e2f-7a3b-8c4d-5e6f7a8b9c0d
 ```
 
-- While the operation runs, responses include `Retry-After`, the suggested seconds until the next poll, and clients honor it.
+- While the operation runs, responses include `Retry-After` (seconds until the next poll), and clients honor it.
 - Polls support `If-None-Match` and return `304` when nothing changed ([Caching](/docs/requests/caching)), so polling is cheap.
-- On success, the client follows `result_url` to the result, which is a normal resource.
+- On success, the client follows `result_url` to the result, a normal resource.
 
 ## Webhooks on Completion
 
-Polling is the fallback. Clients that have a [webhook](/docs/api-design/webhooks) endpoint receive `operation.succeeded` or `operation.failed` instead, with the operation in the payload. Good clients use both: the webhook for speed, an occasional poll for anything the webhook missed.
+Polling is the fallback. Clients with a [webhook](/docs/api-design/webhooks) endpoint receive `operation.succeeded` or `operation.failed`, with the operation in the payload. Good clients use both: the webhook for speed, an occasional poll for anything it missed.
 
 ## Cancellation
 
@@ -84,19 +84,19 @@ Polling is the fallback. Clients that have a [webhook](/docs/api-design/webhooks
 POST /operations/019a0b70-1e2f-7a3b-8c4d-5e6f7a8b9c0d/cancel
 ```
 
-The bare verb is the documented exception to the [noun rule for actions](/docs/api-design/naming-conventions#actions). A cancellation isn't a record worth its own ID: the operation's state and history already carry it, and `cancel` on an operation is the convention Google's long-running operations service uses (`POST /v1/{name=operations/**}:cancel`), so clients that know one operation API recognize it.
+The bare verb is the documented exception to the [noun rule for actions](/docs/api-design/naming-conventions#actions). A cancellation isn't a record worth its own ID, since the operation's state and history carry it. And `cancel` on an operation is the convention of Google's long-running operations service (`POST /v1/{name=operations/**}:cancel`), so clients that know one operation API recognize it.
 
-- Cancellation is a request, not a guarantee. The response is `202` and the operation moves to `canceled` once the worker stops.
+- Cancellation is a request, not a guarantee: the response is `202`, and the operation moves to `canceled` once the worker stops.
 - Canceling a finished operation returns `409` with the current state.
 - Work that has side effects (charges, emails) documents what's undone and what isn't.
 
 ## Retention
 
-Completed operations and their results are kept for **30 days**, the window AIP-151 suggests: long enough to come back after a weekend or an incident, short enough that exported files, which often contain customer data, don't accumulate forever ([Data Retention & Deletion](/docs/building-blocks/data-retention)). A `GET` on an expired operation returns `404`. Results that need to live longer belong in a real resource, not an operation.
+Completed operations and results are kept for **30 days**, the window AIP-151 suggests: long enough to return after a weekend or an incident, short enough that exported files, often holding customer data, don't accumulate forever ([Data Retention & Deletion](/docs/building-blocks/data-retention)). A `GET` on an expired operation returns `404`. Results that must live longer belong in a real resource.
 
 ## When Not to Use This
 
-If the work reliably finishes in a second or two, keep it synchronous. An async API costs every client a polling loop, a webhook handler or both. Reach for operations when the work is slow, variable, or depends on systems you don't control, the cases where a synchronous request eventually times out in production.
+If the work reliably finishes in a second or two, keep it synchronous: an async API costs every client a polling loop, a webhook handler or both. Use operations when the work is slow, variable, or depends on systems you don't control, where a synchronous request eventually times out in production.
 
 ## References
 

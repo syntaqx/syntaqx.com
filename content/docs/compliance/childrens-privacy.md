@@ -7,11 +7,11 @@ order = 908
 tags = ["compliance", "coppa", "children", "age-assurance", "privacy", "consent"]
 +++
 
-Most products that children can reach never set out to serve them. A game is rated for teens and twelve-year-olds play it anyway; a streaming app is built for families; an edtech tool is bought by a school; a social app says 13+ in its terms and has no way of knowing. The law doesn't care much what you intended. It asks who actually uses the product, what you know about them, and what you did once you knew.
+Most products children reach never set out to serve them. Twelve-year-olds play a teen-rated game; a streaming app is built for families; a school buys an edtech tool; a social app says 13+ in its terms and has no way of knowing. The law cares less about intent than about who actually uses the product, what you know about them, and what you did once you knew.
 
-Three ideas run through every regime in this chapter. **Know enough about age to apply the right rules,** and no more. **Get a parent involved before the risky things happen,** not after. **Collect and keep less from children** than you would from adults, with protective settings on by default. The rest is detail, and the detail changes: the US children's privacy rule was amended in 2025, the UK's age-check duties came into force in 2025, and US states began imposing age checks on app stores in 2026, while two of them pushed their start dates to 2027. Dates below are as of December 2026.
+Three ideas run through every regime here. **Know enough about age to apply the right rules,** and no more. **Get a parent involved before the risky things happen,** not after. **Collect and keep less from children** than from adults, with protective settings on by default. The detail changes: the US children's privacy rule was amended in 2025, the UK's age-check duties came into force in 2025, and US states began imposing age checks on app stores in 2026, while two pushed their start dates to 2027. Dates are as of December 2026.
 
-I'm not a lawyer, and this describes how the rules shape a system. It isn't legal advice; which rules reach your product depends on its audience, features and markets, which is a question for counsel. The general privacy machinery (lawful bases, data subject rights, erasure) is in [GDPR & Privacy](/docs/compliance/gdpr) and [Data Retention & Deletion](/docs/building-blocks/data-retention); this chapter covers what changes when the person is a child.
+I'm not a lawyer; this describes how the rules shape a system, not legal advice. Which rules reach your product depends on its audience, features and markets, a question for counsel. The general privacy machinery (lawful bases, data subject rights, erasure) is in [GDPR & Privacy](/docs/compliance/gdpr) and [Data Retention & Deletion](/docs/building-blocks/data-retention); this chapter covers what changes when the person is a child.
 
 ## Which Rules Apply
 
@@ -25,15 +25,15 @@ I'm not a lawyer, and this describes how the rules shape a system. It isn't lega
 | **EU Digital Services Act, Article 28** | Minors | Privacy, safety and security for minors; no profiling-based ads to known minors | Online platforms accessible to minors |
 | **US state app-store laws** (Utah, Texas, Louisiana) | Under 18, in bands | Age verification by the app store; parental consent for downloads, purchases and significant changes; developers consume the signals | The user is in the state; dates per state |
 
-Two things stand out. The age that matters ranges from 13 to 18 depending on the regime, so a system that stores "is a child: yes or no" can't answer the questions it will be asked. And almost every regime reaches products that aren't aimed at children, through "actual knowledge", "likely to be accessed" or "accessible to minors". If children can get in, plan for them.
+The age that matters ranges from 13 to 18, so a system that stores "is a child: yes or no" can't answer the questions it will be asked. And almost every regime reaches products that aren't aimed at children, through "actual knowledge", "likely to be accessed" or "accessible to minors". If children can get in, plan for them.
 
 ## COPPA
 
-The Children's Online Privacy Protection Rule (16 CFR Part 312) is the US baseline. A **child** is "an individual under the age of 13." The rule reaches operators of a website or online service **directed to children**, and any operator with **actual knowledge** that it is collecting personal information from a child. Whether a service is directed to children is judged on its subject matter, visual content, animated characters, child-oriented activities and incentives, music, the age of models, celebrities who appeal to children, the ads on it, and evidence of who actually uses it, including "the age of users on similar websites or services."
+The Children's Online Privacy Protection Rule (16 CFR Part 312) is the US baseline. A **child** is "an individual under the age of 13." The rule reaches operators of a website or online service **directed to children**, and any operator with **actual knowledge** that it is collecting personal information from a child. Being directed to children is judged on subject matter, visual content, animated characters, child-oriented activities and incentives, music, the age of models, celebrities who appeal to children, the ads on it, and evidence of who actually uses it, including "the age of users on similar websites or services."
 
 ### The 2025 Amendments
 
-The FTC finalized changes to the rule in January 2025 by a 5-0 vote. They were published in the Federal Register on April 22, 2025: "The amended Rule is effective June 23, 2025," and regulated entities had **until April 22, 2026 to comply**, except for three safe-harbor reporting provisions (312.11(d)(1), (d)(4) and (g)) that ran on their own schedule. As of December 2026, the amended rule is fully in force. What changed for builders:
+The FTC finalized changes in January 2025 by a 5-0 vote and published them in the Federal Register on April 22, 2025. The amended rule took effect June 23, 2025, and regulated entities had **until April 22, 2026 to comply**, except for three safe-harbor reporting provisions (312.11(d)(1), (d)(4) and (g)) on their own schedule. As of December 2026 it is fully in force. What changed for builders:
 
 - **Separate consent for third-party disclosure.** An operator must let the parent consent to collection and use without consenting to disclosure to third parties, "unless such disclosure is integral to the website or online service," and must "obtain separate verifiable parental consent to such disclosure." The FTC's announcement names targeted advertising as the main target.
 - **A broader definition of personal information.** It now includes "a government-issued identifier" and "a biometric identifier that can be used for the automated or semi-automated recognition of an individual," such as fingerprints, voiceprints, gait patterns, facial templates or faceprints.
@@ -42,15 +42,13 @@ The FTC finalized changes to the rule in January 2025 by a 5-0 vote. They were p
 - **Mixed audience services** get a definition: directed to children but not primarily, and not collecting personal information "prior to collecting age information or using another means that is reasonably calculated... to determine whether the visitor is a child." The age screen "must be done in a neutral manner that does not default to a set age or encourage visitors to falsify age information."
 - **New consent methods,** covered below.
 
-The FTC dropped a proposal to restrict push notifications to children, and declined to require age verification beyond self-declaration.
-
-It has since moved to encourage age checks instead. A February 25, 2026 enforcement policy statement, adopted 2-0, says the FTC won't bring COPPA actions against operators of general audience and mixed audience services that collect, use or disclose personal information **solely to determine a user's age** without first getting parental consent, provided they use it for nothing else, delete it promptly, share it only with third parties that will protect it, give parents and children clear notice, secure it, and take reasonable steps to confirm the method or vendor is reasonably accurate. It stays in effect until the FTC amends the rule on age verification, a review it says it intends to start, or withdraws it.
+The FTC dropped a proposal to restrict push notifications to children, and declined to require age verification beyond self-declaration. It has since encouraged age checks instead: a February 25, 2026 enforcement policy statement, adopted 2-0, says the FTC won't bring COPPA actions against operators of general audience and mixed audience services that collect, use or disclose personal information **solely to determine a user's age** without first getting parental consent. To qualify, an operator must use the information for nothing else, delete it promptly, share it only with third parties that will protect it, give parents and children clear notice, secure it, and take reasonable steps to confirm the method or vendor is reasonably accurate. The statement holds until the FTC withdraws it or amends the rule on age verification, a review it intends to start.
 
 ### What Counts as Personal Information
 
 The list is longer than most teams expect: name, address, online contact information, a screen or user name "where it functions in the same manner as online contact information", phone number, government identifier, a **persistent identifier** that can recognize a user over time and across services (a cookie ID, an IP address, a device serial or unique device identifier), a photo, video or audio file with the child's image or voice, geolocation precise enough to identify a street and city, biometric identifiers, and anything collected from the child and combined with one of those.
 
-The persistent identifier is the one that catches products: any analytics SDK, crash reporter or ad network collects one. COPPA's way out is **support for the internal operations** of the service: maintaining and analyzing how it functions, network communications, authentication, personalizing content, serving contextual ads or capping ad frequency, security and integrity, legal compliance, and fulfilling a child's request. An identifier collected only for those purposes needs no parental consent (312.5(c)(7)), but it "cannot be used or disclosed to contact a specific individual, including through behavioral advertising, to amass a profile on a specific individual, or for any other purpose," and the privacy notice must say which internal operations it serves. Analytics that build a per-child profile for marketing are outside the exception.
+The persistent identifier is what catches most products, because any analytics SDK, crash reporter or ad network collects one. COPPA's way out is **support for the internal operations** of the service: maintaining and analyzing how it functions, network communications, authentication, personalizing content, serving contextual ads or capping ad frequency, security and integrity, legal compliance, and fulfilling a child's request. An identifier collected only for those purposes needs no parental consent (312.5(c)(7)). It still "cannot be used or disclosed to contact a specific individual, including through behavioral advertising, to amass a profile on a specific individual, or for any other purpose," and the privacy notice must say which internal operations it serves, so analytics that build a per-child profile for marketing are outside the exception.
 
 ### What the Operator Owes
 
@@ -60,7 +58,7 @@ The persistent identifier is the one that catches products: any analytics SDK, c
 - **No conditioning:** a child's participation "in a game, the offering of a prize, or another activity" may not depend on disclosing more than is reasonably necessary (312.7).
 - **Security and retention** as above.
 
-Violations are treated as unfair or deceptive practices under the FTC Act, with civil penalties per violation. The largest to date, by the FTC's own description, is the $275 million civil penalty against Epic Games in December 2022 for COPPA violations in Fortnite ([Ratings, Age & Children](/books/gaming/ratings-and-age) covers the gaming orders).
+Violations are unfair or deceptive practices under the FTC Act, with civil penalties per violation. The largest to date, by the FTC's description, is the $275 million civil penalty against Epic Games in December 2022 for COPPA violations in Fortnite ([Ratings, Age & Children](/books/gaming/ratings-and-age) covers the gaming orders).
 
 ## Verifiable Parental Consent
 
@@ -78,15 +76,15 @@ Consent must be obtained by a method "reasonably calculated, in light of availab
 | **Email plus** | Only if the operator does not disclose children's data; a confirmatory email, letter or call follows, and the parent is told consent can be revoked |
 | **Text plus** (new in 2025) | The same, by text message |
 
-A safe harbor program approved by the FTC may also approve other methods for its members (312.5(b)(3)).
+An FTC-approved safe harbor program may approve other methods for its members (312.5(b)(3)).
 
-The choice is a product decision with legal limits. Email plus and text plus are the lowest-friction methods and are only available if you don't disclose children's data, which is one more reason not to: an ad network or data broker in the pipeline forces a stronger, costlier method on every family. Platform consent changes the picture too: where an app store or console has already verified a parent account and offers consent through its APIs (below), the store's flow can carry the consent, but it's still your obligation to check it.
+The choice is a product decision with legal limits. Email plus and text plus are the lowest-friction methods and only available if you don't disclose children's data, one more reason not to: an ad network or data broker in the pipeline forces a stronger, costlier method on every family. Where an app store or console has already verified a parent account and offers consent through its APIs (below), the store's flow can carry the consent, but checking it is still your obligation.
 
-There are exceptions to prior consent (312.5(c)), and they are narrow on purpose: collecting a parent's contact details only to ask for consent (deleted if no consent arrives in a reasonable time); answering a child's one-time request and then deleting the contact details; a child's safety; security, liability and legal process; a persistent identifier used only for internal operations; and a child's voice recording used only to answer the child's request and deleted immediately after.
+The exceptions to prior consent (312.5(c)) are narrow on purpose: collecting a parent's contact details only to ask for consent (deleted if no consent arrives in a reasonable time); answering a child's one-time request and then deleting the contact details; a child's safety; security, liability and legal process; a persistent identifier used only for internal operations; and a child's voice recording used only to answer the child's request and deleted immediately after.
 
 ## The UK Age Appropriate Design Code
 
-The ICO's Children's Code is a statutory code of practice under UK data protection law. It was issued on August 12, 2020, took effect on September 2, 2020, and services were expected to conform by September 2, 2021. It applies to information society services "likely to be accessed by children," where a child is "a person under 18," and the ICO lists online games among the services covered, including free games funded by advertising. "Likely" means more probable than not; a service not aimed at children can still be in scope.
+The ICO's Children's Code is a statutory code of practice under UK data protection law, issued August 12, 2020, in effect September 2, 2020, with conformance expected by September 2, 2021. It applies to information society services "likely to be accessed by children," where a child is "a person under 18," and the ICO lists online games among the services covered, including free games funded by advertising. "Likely" means more probable than not, so a service not aimed at children can be in scope.
 
 It sets fifteen standards: best interests of the child, data protection impact assessments, age appropriate application, transparency, detrimental use of data, policies and community standards, default settings, data minimisation, data sharing, geolocation, parental controls, profiling, nudge techniques, connected toys and devices, and online tools. The ones that change a build:
 
@@ -94,28 +92,37 @@ It sets fifteen standards: best interests of the child, data protection impact a
 - **Data minimisation:** collect and keep only the minimum personal data needed.
 - **Data sharing:** children's data generally isn't shared.
 - **Geolocation:** off by default.
-- **Nudge techniques:** don't use them to lead children to provide unnecessary data or to weaken or turn off privacy settings.
-- **Profiling and parental controls** have standards of their own; read them before building recommendation, ad or monitoring features for child users.
+- **Nudge techniques:** don't use them to lead children to provide unnecessary data or weaken privacy settings.
+- **Profiling and parental controls** have their own standards; read them before building recommendation, ad or monitoring features for children.
 
-**Age appropriate application** is the code's age assurance standard: "Take a risk-based approach to recognising the age of individual users," establishing age "with a level of certainty that is appropriate to the risks," or applying the code's standards to all users instead. It names the approaches: self-declaration (for low-risk processing or alongside other methods), artificial intelligence that estimates age from how users interact (with users told up front and minimal data collected), third-party age verification returning a yes or no on an age attribute, account holder confirmation (an adult account confirming a child's age range), technical measures such as neutral age screens and stopping a user from immediately resubmitting a different age after a denial, and hard identifiers such as a passport, which the code says to avoid unless the risks clearly justify them. It describes development in five bands: 0-5, 6-9, 10-12, 13-15 and 16-17.
+**Age appropriate application** is the code's age assurance standard: "Take a risk-based approach to recognising the age of individual users," establishing age "with a level of certainty that is appropriate to the risks," or applying the code's standards to all users instead. The approaches it lists:
 
-That last point is the design lever. Applying child-appropriate defaults to everyone is a legitimate way to comply, and for many products it's cheaper than knowing ages precisely.
+- Self-declaration, for low-risk processing or alongside other methods.
+- Artificial intelligence that estimates age from how users interact, with users told up front and minimal data collected.
+- Third-party age verification returning a yes or no on an age attribute.
+- Account holder confirmation: an adult account confirming a child's age range.
+- Technical measures, such as neutral age screens and blocking an immediate resubmission after a denial.
+- Hard identifiers such as a passport, to avoid unless the risks clearly justify them.
+
+It describes development in five bands: 0-5, 6-9, 10-12, 13-15 and 16-17.
+
+The design lever is the alternative: applying child-appropriate defaults to everyone is a legitimate way to comply, and often cheaper than knowing ages precisely.
 
 ## The UK Online Safety Act
 
-The Online Safety Act became law on October 26, 2023. Its duties apply to search services and to services "that allow users to post content online or to interact with each other," which covers chat, user-generated content and most multiplayer games. The illegal content duties became enforceable on March 17, 2025; services likely to be accessed by children had to complete a children's risk assessment by July 24, 2025, and the government's explainer says the child safety regime was to be "fully in effect by Summer 2025." Fines run up to £18 million or 10 percent of qualifying worldwide revenue, "whichever is greater." Ofcom is the regulator, and publishes the codes and guidance that say what compliance looks like.
+The Online Safety Act became law on October 26, 2023. Its duties apply to search services and to services "that allow users to post content online or to interact with each other," covering chat, user-generated content and most multiplayer games. The illegal content duties became enforceable March 17, 2025; services likely to be accessed by children had to complete a children's risk assessment by July 24, 2025, and the government's explainer says the child safety regime was to be "fully in effect by Summer 2025." Fines run up to £18 million or 10 percent of qualifying worldwide revenue, "whichever is greater." Ofcom, the regulator, publishes the codes and guidance that define compliance.
 
-The age check is in section 12. A service must prevent children "of any age from encountering" **primary priority content** (pornography, and content encouraging, promoting or instructing self-harm, eating disorders or suicide), and that duty "requires a provider to use age verification or age estimation (or both)" unless its terms prohibit that kind of content for all users. The method "must be of such a kind, and used in such a way, that it is highly effective at correctly determining whether or not a particular user is a child." A self-declared birthday is not age verification or estimation. Which methods qualify as highly effective is set out in Ofcom's guidance; read it directly before choosing a vendor.
+The age check is in section 12. A service must prevent children "of any age from encountering" **primary priority content** (pornography, and content encouraging, promoting or instructing self-harm, eating disorders or suicide), and that duty "requires a provider to use age verification or age estimation (or both)" unless its terms prohibit that kind of content for all users. The method "must be of such a kind, and used in such a way, that it is highly effective at correctly determining whether or not a particular user is a child." A self-declared birthday is neither. Ofcom's guidance sets out which methods qualify as highly effective; read it before choosing a vendor.
 
 ## The EU: DSA Article 28 and GDPR Article 8
 
 The Digital Services Act requires providers of online platforms accessible to minors to take "appropriate and proportionate measures" for a high level of privacy, safety and security of minors, and bars advertising "based on profiling" when the provider is aware with reasonable certainty that the user is a minor. It doesn't oblige a provider to process extra personal data to determine age. The Commission's guidelines under it, launched on July 14, 2025, recommend accounts private by default for minors, the ability to "block and mute any user", "effective age assurance methods", and protection from commercial risks.
 
-Separately, GDPR Article 8 makes consent-based processing for an online service offered directly to a child lawful from 16, or a lower age a member state sets "not below 13"; below that, a parent must give or authorize consent, and the controller "shall make reasonable efforts to verify" it. The UK version fixes the age at 13. Article 8 matters only where consent is your lawful basis; processing needed to run the service usually rests on contract instead ([GDPR & Privacy](/docs/compliance/gdpr#lawful-bases)).
+Separately, GDPR Article 8 makes consent-based processing for an online service offered directly to a child lawful from 16, or a lower age a member state sets "not below 13"; below that, a parent must give or authorize consent, and the controller "shall make reasonable efforts to verify" it. The UK version fixes the age at 13. Article 8 matters only where consent is your lawful basis; processing needed to run the service usually rests on contract ([GDPR & Privacy](/docs/compliance/gdpr#lawful-bases)).
 
 ## US State App-Store Laws
 
-Since 2025, several US states have passed laws moving age checks to the app store, with duties for developers that consume the result. Texas's was the first in force, in 2026.
+Since 2025, several US states have moved age checks to the app store, with duties for developers that consume the result. Texas's was first in force, in 2026.
 
 **Utah's App Store Accountability Act** (S.B. 142, 2025) is the template. H.B. 498, effective March 18, 2026, amended it before its duties began, moved it to Title 13, Chapter 76 of the Utah Code, and pushed the start of its duties and private suits from May 6, 2026 to **May 6, 2027**. From the enrolled texts, as amended:
 
@@ -129,14 +136,14 @@ Since 2025, several US states have passed laws moving age checks to the app stor
 
 ### What the Platforms Give You
 
-- **Apple** shares age categories through the **Declared Age Range API**, available worldwide on iOS 26 and later, which returns the age band or the category the law defines, with the verification method and whether parental controls are on. The **Significant Change API** in PermissionKit asks a parent for renewed consent; until the parent consents, "the child must be prevented from accessing the significant update." When a parent revokes consent, Apple stops the app launching and sends a `RESCIND_CONSENT` App Store Server Notification. Apple is explicit that "developers are responsible for their own age restrictions" and that deciding what counts as a significant change is the developer's call. Since February 24, 2026, Apple also blocks downloads of 18+ apps in Australia, Brazil and Singapore unless the user is confirmed as an adult.
+- **Apple** shares age categories through the **Declared Age Range API**, available worldwide on iOS 26 and later, which returns the age band or the category the law defines, with the verification method and whether parental controls are on. The **Significant Change API** in PermissionKit asks a parent for renewed consent; until the parent consents, "the child must be prevented from accessing the significant update." When a parent revokes consent, Apple stops the app launching and sends a `RESCIND_CONSENT` App Store Server Notification. Apple says "developers are responsible for their own age restrictions" and that what counts as a significant change is the developer's call. Since February 24, 2026, Apple also blocks downloads of 18+ apps in Australia, Brazil and Singapore unless the user is confirmed as an adult.
 - **Google** offers the **Play Age Signals API** (beta as of its July 2026 documentation), returning signals in Brazil since March 17, 2026 and in Texas as above. Its terms limit use to providing "age-appropriate content and experiences in compliance with laws" and prohibit using it for "advertising, marketing, user profiling, or analytics."
 
-Both are signals you consume, not compliance you inherit. Build to read them, store what they said and when, and act on them.
+Both are signals you consume, not compliance you inherit: read them, store what they said and when, and act on them.
 
 ## Designing Age Assurance
 
-Age assurance is the umbrella for every way of establishing age, with different certainty, cost and intrusion:
+Age assurance covers every way of establishing age, with different certainty, cost and intrusion:
 
 | Method | Certainty | Cost to the user | Data it creates |
 | --- | --- | --- | --- |
@@ -146,33 +153,33 @@ Age assurance is the umbrella for every way of establishing age, with different 
 | Facial age estimation | Moderate to high; error grows near the threshold | A selfie or short video | An estimate; the image should be deleted |
 | Document or database verification | High | An ID and often a selfie | Identity data, which should be deleted |
 
-Vendors publish error figures for estimation, and they're worth reading closely. Roblox, which requires a facial age check before chat, reported in January 2026 that its vendor's models reached a "Mean Absolute Error of 1.4 years for users younger than 18" in testing under the UK's Age Check Certification Scheme, that images and video are deleted immediately after processing, and that users who dispute the result can verify by ID or have a parent set their age. An average error of 1.4 years means a check at 13 or 16 can't rely on estimation alone close to the line: build a buffer, or a fallback to a stronger method for anyone estimated near the threshold.
+Read vendors' published estimation error figures closely. Roblox, which requires a facial age check before chat, reported in January 2026 that its vendor's models reached a "Mean Absolute Error of 1.4 years for users younger than 18" in testing under the UK's Age Check Certification Scheme, that images and video are deleted immediately after processing, and that users who dispute the result can verify by ID or have a parent set their age. With an average error of 1.4 years, a check at 13 or 16 can't rely on estimation alone near the line: build a buffer, or fall back to a stronger method for anyone estimated near the threshold.
 
-My rule: **pick the method per feature, not per product.** A neutral age screen is enough to route a new user to the right consent flow. Open chat with strangers, purchases, or adult content need a stronger signal. Nothing at all is needed for features you've made safe for everyone. How general-audience platforms apply that rule (to unblurring adult content, age-restricted communities, messages from strangers and broadcasting), and where US state age-verification laws stand in court, is in [Minors, Age Assurance & US State Law](/books/user-generated-platforms/minors-and-age-assurance#age-assurance-on-a-general-audience-platform).
+My rule: **pick the method per feature, not per product.** A neutral age screen is enough to route a new user to the right consent flow. Open chat with strangers, purchases or adult content need a stronger signal. Features made safe for everyone need nothing. How general-audience platforms apply this (to unblurring adult content, age-restricted communities, messages from strangers and broadcasting), and where US state age-verification laws stand in court, is in [Minors, Age Assurance & US State Law](/books/user-generated-platforms/minors-and-age-assurance#age-assurance-on-a-general-audience-platform).
 
 ### The Age Screen
 
 The neutral age screen is the most common gate and the easiest to get wrong. COPPA and the ICO agree on its shape:
 
-- **Ask neutrally.** Ask for a birth date or year with no default value and no hint about which answers unlock the product. "You must be 13 or older" next to the field invites a lie, and COPPA's mixed-audience definition requires a screen that doesn't "encourage visitors to falsify age information."
-- **Don't allow an immediate retry.** If a user enters an age under the threshold, don't let them go back and enter a different one (the ICO names this as a technical measure). A cookie or device flag works; it doesn't have to be perfect.
-- **Route, don't reject.** An under-13 answer should lead to a child experience or a parental consent flow, not a dead end that teaches the child to lie next time.
+- **Ask neutrally.** Ask for a birth date or year with no default and no hint about which answers unlock the product. "You must be 13 or older" next to the field invites a lie, and COPPA's mixed-audience definition requires a screen that doesn't "encourage visitors to falsify age information."
+- **Don't allow an immediate retry.** After an under-threshold age, don't let the user go back and enter another (an ICO technical measure). A cookie or device flag works; it needn't be perfect.
+- **Route, don't reject.** An under-13 answer leads to a child experience or parental consent flow, not a dead end that teaches the child to lie next time.
 - **Collect nothing first.** On a mixed-audience service, no personal information beyond the 312.5(c) exceptions, and data used only to check age under the FTC's 2026 policy statement, before the age is known.
 
 ### Age as a Record, Not a Field
 
-Age assurance produces signals over time: a self-declared birth year at sign-up, a band from the app store in Utah, an estimate from a check before chat, a parent's correction, a behavioral flag that suggests the user is younger than they said. Store them as records with their method and time, and derive the age band the rules use from the strongest current signal, applying Utah's rule as a general one: when signals disagree, **protect to the lowest**.
+Age signals arrive over time: a self-declared birth year at sign-up, a band from the app store in Utah, an estimate before chat, a parent's correction, a behavioral flag suggesting the user is younger than claimed. Store each as a record with method and time, and derive the age band from the strongest current signal, applying Utah's rule generally: when signals disagree, **protect to the lowest**.
 
 ## Data Minimization for Minors
 
-Children's data is a liability with a clock on it. The rules converge on the same practice:
+Children's data is a liability with a clock on it. The rules converge on one practice:
 
-- **Collect for a feature, not in case.** A child account needs a credential and settings; it rarely needs a real name, an email (a parent's is enough), a precise location or a photo. Display names should be chosen from safe lists or filtered, because a screen name that works as contact information is personal information under COPPA.
-- **Defaults off.** Profiling, precise geolocation, public profiles and open chat with strangers start off for children (the Children's Code; the DSA guidelines' "private by default"). The FTC's orders in games went further and required chat to be off by default for children and teens ([Ratings, Age & Children](/books/gaming/ratings-and-age)).
-- **No behavioral ads.** Contextual ads and frequency capping fall within COPPA's internal operations; behavioral ads to a known child need separate consent, and the DSA bars profiling-based ads to known minors. In practice, ad stacks for child users should be contextual only, configured per user, not per app.
-- **Keep the outcome, delete the evidence.** COPPA's ID and photo-ID consent methods require deleting the ID and images promptly after verification. Apply that to every age check: keep the band, method, vendor reference and date; delete the selfie, the document image and the raw birth date if you only need a band.
+- **Collect for a feature, not in case.** A child account needs a credential and settings; it rarely needs a real name, an email (a parent's is enough), a precise location or a photo. Pick display names from safe lists or filter them: a screen name that works as contact information is personal information under COPPA.
+- **Defaults off.** Profiling, precise geolocation, public profiles and open chat with strangers start off for children (the Children's Code; the DSA guidelines' "private by default"). The FTC's orders in games went further, requiring chat off by default for children and teens ([Ratings, Age & Children](/books/gaming/ratings-and-age)).
+- **No behavioral ads.** Contextual ads and frequency capping fall within COPPA's internal operations; behavioral ads to a known child need separate consent, and the DSA bars profiling-based ads to known minors. Ad stacks for child users should be contextual only, configured per user, not per app.
+- **Keep the outcome, delete the evidence.** COPPA's ID and photo-ID consent methods require prompt deletion of the ID and images. Apply that to every age check: keep the band, method, vendor reference and date; delete the selfie, the document image and the raw birth date if you only need a band.
 - **A retention schedule per data type,** published, with automatic deletion ([Data Retention & Deletion](/docs/building-blocks/data-retention#retention-schedules-by-record-type)). "Until the account is closed" is not a schedule for a child who stops playing at nine and never closes the account; inactive child accounts need their own clock.
-- **Third parties under contract.** COPPA requires written assurances from service providers that receive children's data (312.8(c)); an SDK you embed is a service provider or a third party, and you need to know which.
+- **Third parties under contract.** COPPA requires written assurances from service providers that receive children's data (312.8(c)); an embedded SDK is a service provider or a third party, and you need to know which.
 
 ## How to Build It
 
@@ -211,12 +218,12 @@ CREATE TABLE parental_consents (            -- one row per scope; revocation end
 
 Decisions behind it:
 
-- **Consent is per scope.** COPPA separates collection from third-party disclosure; Utah separates downloads and purchases from significant changes; products separate chat. A single "parent approved" flag can't express "yes to the account, no to advertisers," and that's the combination the 2025 amendments are built around.
-- **The method is recorded** so you can show the consent was verifiable, and so a method that loses its eligibility (email plus, once you start disclosing data) can be found and re-consented.
-- **Revocation ends the range, it doesn't delete the row.** Apple's `RESCIND_CONSENT`, a parent's request through support and an operator's own decision all close `valid_during` with who did it. The consent record itself is evidence you'll need later ([Audit Trails](/docs/building-blocks/audit-trails)).
+- **Consent is per scope.** COPPA separates collection from third-party disclosure; Utah separates downloads and purchases from significant changes; products separate chat. A single "parent approved" flag can't say yes to the account and no to advertisers, the combination the 2025 amendments are built around.
+- **The method is recorded** to show the consent was verifiable, and so consents whose method loses eligibility (email plus, once you disclose data) can be found and renewed.
+- **Revocation ends the range, it doesn't delete the row.** Apple's `RESCIND_CONSENT`, a parent's request through support and an operator's own decision all close `valid_during` with who did it. The record is evidence you'll need later ([Audit Trails](/docs/building-blocks/audit-trails)).
 - **The band is derived, not stored on the account.** A view or service computes the effective band from the latest signals with the lowest-wins rule, and every decision records which signals it used.
 
-The policy is data, not code: a table of rules keyed by jurisdiction and band, effective-dated, that say what each feature does (off, on with consent, on), because the dates in this chapter will keep moving ([Rules as Data](/docs/building-blocks/rules-as-data#effective-dates-and-versions)). A sketch of the evaluation:
+The policy is data, not code: effective-dated rules keyed by jurisdiction and band that say what each feature does (off, on with consent, on), because these dates will keep moving ([Rules as Data](/docs/building-blocks/rules-as-data#effective-dates-and-versions)). A sketch of the evaluation:
 
 ```text
 can_use(account, feature, now):
@@ -229,13 +236,13 @@ can_use(account, feature, now):
     return ask_parent(rules.consent_scope)        -- the flow, not a dead end
 ```
 
-Treating "unknown" as the youngest band is what makes the gate fail safe: a missing signal never unlocks a feature.
+Treating "unknown" as the youngest band makes the gate fail safe: a missing signal never unlocks a feature.
 
 Three flows need care:
 
-1. **Significant changes.** Adding purchases, ads or new categories of data is a significant change under Utah's definition, and new collection, such as chat, is a material change requiring fresh consent under COPPA. Make it a release checklist item that creates a consent requirement, so the feature stays off for child accounts until consent arrives, rather than a legal review after launch.
-2. **Revocation and deletion.** When consent is revoked, stop the processing it covered, and if the parent asks, delete the child's data, including in analytics, backups on their schedule and any third party you disclosed to ([Data Retention & Deletion](/docs/building-blocks/data-retention#erasure-requests)).
-3. **Aging up.** A child turns 13, 16 or 18. Re-evaluate on the date, offer the new choices to the user (and in some regimes the parent), and don't silently switch on what was off: the defaults that protected them are now their own settings to change.
+1. **Significant changes.** Adding purchases, ads or new categories of data is a significant change under Utah's definition, and new collection, such as chat, is a material change requiring fresh consent under COPPA. Make it a release checklist item that creates a consent requirement, keeping the feature off for child accounts until consent arrives, not a legal review after launch.
+2. **Revocation and deletion.** On revocation, stop the processing it covered, and if the parent asks, delete the child's data, including in analytics, backups on their schedule and any third party you disclosed to ([Data Retention & Deletion](/docs/building-blocks/data-retention#erasure-requests)).
+3. **Aging up.** A child turns 13, 16 or 18. Re-evaluate on the date, offer the new choices to the user (and in some regimes the parent), and don't silently switch on what was off: the protective defaults become their own settings to change.
 
 ## Checklist
 

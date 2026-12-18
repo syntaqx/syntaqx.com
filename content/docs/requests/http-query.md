@@ -7,7 +7,7 @@ tags = ["api", "http", "query", "rfc10008", "standards"]
 aliases = ["http-query"]
 +++
 
-[RFC 10008](https://www.rfc-editor.org/rfc/rfc10008.html), published June 2026, adds the `QUERY` method: a request that carries its query in the body like `POST`, but is **safe and idempotent** like `GET`. It closes the gap [Filtering & Sorting](/docs/requests/filtering-and-sorting) runs into: either a complex search goes in the URL and fights length limits, encoding and logged filters, or it goes in `POST /search` and loses caching, automatic retries, and the meaning of "this is a read". The ecosystem is still catching up, so this is how I support `QUERY` now without leaving clients behind.
+[RFC 10008](https://www.rfc-editor.org/rfc/rfc10008.html), published June 2026, adds the `QUERY` method: the query goes in the body like `POST`, but the request is **safe and idempotent** like `GET`. That closes a gap [Filtering & Sorting](/docs/requests/filtering-and-sorting) runs into. A complex search in the URL fights length limits, encoding and filters showing up in logs, while `POST /search` loses caching, automatic retries, and the meaning of "this is a read". The ecosystem is still catching up, so this is how I support `QUERY` now without leaving clients behind.
 
 ## What QUERY Is
 
@@ -24,7 +24,7 @@ Accept: application/json
 }
 ```
 
-Field names, operator suffixes and `sort` are exactly the filtering parameters, and a comma list in the query string is an array in the body. The body can also express what a query string can't, such as nested `any` and `all` groups for `(a AND b) OR c`.
+The body uses the same field names, operator suffixes and `sort` as the query-string filters, with a comma list becoming an array. It can also express what a query string can't, such as nested `any` and `all` groups for `(a AND b) OR c`.
 
 ```http
 HTTP/1.1 200 OK
@@ -45,7 +45,7 @@ Link: <https://api.example.com/payments?query_id=8c2e51d0-4b7a-8f13-9d2e-6a1b3c4
 
 ## One Query Model, Three Doors
 
-Every searchable collection has **one** query model, and three ways to send it that all reach the same handler:
+Every searchable collection has **one** query model and three ways to send it, all reaching the same handler:
 
 | Door | When | Example |
 | ---- | ---- | ------- |
@@ -57,7 +57,7 @@ Every searchable collection has **one** query model, and three ways to send it t
 
 ### The POST Fallback
 
-The polyfill: a `POST` to the collection with `X-HTTP-Method-Override: QUERY` is handled **exactly** as a `QUERY`:
+A `POST` to the collection with `X-HTTP-Method-Override: QUERY` is handled **exactly** as a `QUERY`. I don't add a separate `POST /payments/search`, which would be a second URL for the same read, with its own docs and drift.
 
 ```http
 POST /payments
@@ -67,16 +67,14 @@ Content-Type: application/json
 { "status": ["captured"] }
 ```
 
-- **The only allowed override is `POST` to `QUERY`.** Any other is rejected with `400`, because an override that can turn a request into `DELETE` is a security hole.
-- **No side effects, ever.** The handler is the read-only `QUERY` handler. An `Idempotency-Key` isn't needed and is ignored.
-- **The header keeps its `X-` prefix.** Everywhere else these docs drop `X-` ([RFC 6648](https://datatracker.ietf.org/doc/html/rfc6648)), but `X-HTTP-Method-Override` is what gateways, SDKs and Google's APIs already send, and renaming it would break the clients it exists for.
-- **Responses tell caches the truth.** Intermediaries see a `POST`, so they won't cache it, and the response says `Cache-Control: private, no-store`. Clients that want caching use the stored query (below).
-
-A separate `POST /payments/search` would be a second URL for the same read, with its own docs and its own drift.
+- **The only allowed override is `POST` to `QUERY`.** Any other gets `400`: an override that can turn a request into `DELETE` is a security hole.
+- **No side effects, ever.** It runs the read-only `QUERY` handler; an `Idempotency-Key` is ignored.
+- **The header keeps its `X-` prefix.** These docs otherwise drop `X-` ([RFC 6648](https://datatracker.ietf.org/doc/html/rfc6648)), but gateways, SDKs and Google's APIs already send `X-HTTP-Method-Override`, and renaming it would break the clients it exists for.
+- **Responses tell caches the truth.** Intermediaries see a `POST` and won't cache it, and the response says `Cache-Control: private, no-store`. Clients that want caching use the stored query (below).
 
 ## Discovery
 
-A client shouldn't have to try `QUERY` and see what breaks. Resources that support it say so, with the headers RFC 10008 defines:
+A client shouldn't have to try `QUERY` and see what breaks. Resources that support it say so with RFC 10008's headers:
 
 ```http
 HTTP/1.1 200 OK
@@ -85,8 +83,8 @@ Accept-Query: application/json
 ```
 
 - `Allow` on `OPTIONS` responses, and on any `405 Method Not Allowed`.
-- `Accept-Query` lists the query formats the resource understands. It's a [Structured Field](https://www.rfc-editor.org/rfc/rfc9651.html) list, and it applies to every URL with the same path.
-- Clients can also just send `QUERY` and fall back to the override on `405` or `501`.
+- `Accept-Query` lists the query formats the resource understands, as a [Structured Field](https://www.rfc-editor.org/rfc/rfc9651.html) list that applies to every URL with the same path.
+- Clients can also send `QUERY` and fall back to the override on `405` or `501`.
 
 ## Status Codes
 
@@ -98,11 +96,11 @@ Accept-Query: application/json
 | Valid JSON, but the query can't run (unknown field, bad operator) | `422`, with field-level `errors` |
 | `Accept` asks for a format the resource can't produce | `406` |
 
-The server never sniffs the body to guess its type. The RFC forbids it, and it's how parsers get confused into doing the wrong thing.
+The server never sniffs the body to guess its type: the RFC forbids it, and it's how parsers get confused into doing the wrong thing.
 
 ## Stored Queries
 
-A `QUERY` body can't be bookmarked, linked to, or cached by most of today's infrastructure. RFC 10008's answer is the **equivalent resource**: a URL that stands for "this query, against this collection", which anyone can `GET`.
+A `QUERY` body can't be bookmarked, linked, or cached by most of today's infrastructure. RFC 10008's answer is the **equivalent resource**: a URL meaning "this query, against this collection", which anyone can `GET`.
 
 ```http
 HTTP/1.1 200 OK
@@ -110,29 +108,31 @@ Location: /payments?query_id=8c2e51d0-4b7a-8f13-9d2e-6a1b3c4d5e6f
 ETag: "a3f9c1"
 ```
 
-- `Location` points to the stored query: the collection's own `GET` with its ID in `query_id`. That `GET` runs the query again, with current results, without resending the body, and refuses any other filter or sort beside it (`422`): the stored query carries its own.
-- It's a parameter of the collection, not a path beneath it (`/payments/queries/{id}`), because a path there collides with every item's sub-resources: `/payments/{id}/refunds` and `/payments/queries/{id}` both match `/payments/queries/refunds`, and routers refuse or misroute the pair.
-- That `GET` works with everything `GET` already works with: [conditional requests](/docs/requests/caching) (`If-None-Match` and `304`), CDNs, browser caches, pagination links.
-- The stored query ID is derived from a hash of the normalized query, so the same query always gets the same URL. The body is untrusted input, so it's a [name-based UUID v8](/docs/fundamentals/identifier-conventions) over SHA-256 rather than v5's SHA-1.
+- `Location` points to the stored query: the collection's own `GET` with its ID in `query_id`. That `GET` reruns the query for current results without resending the body, and refuses any other filter or sort beside it (`422`): the stored query carries its own.
+- It's a collection parameter, not a path beneath it (`/payments/queries/{id}`), because such a path collides with item sub-resources: `/payments/{id}/refunds` and `/payments/queries/{id}` both match `/payments/queries/refunds`, and routers refuse or misroute the pair.
+- That `GET` works with everything `GET` does: [conditional requests](/docs/requests/caching) (`If-None-Match` and `304`), CDNs, browser caches, pagination links.
+- The ID comes from a hash of the normalized query, so the same query always gets the same URL. The body is untrusted input, so it's a [name-based UUID v8](/docs/fundamentals/identifier-conventions) over SHA-256 rather than v5's SHA-1.
 - Stored queries expire after 24 hours without use. A `GET` after that returns `404`, and the client re-sends the original `QUERY`.
-- The URL never contains the query's contents, so nothing sensitive ends up in logs, as the RFC requires.
+- The URL never contains the query's contents, so nothing sensitive reaches logs, as the RFC requires.
 
 Pagination links on `QUERY` responses point at the stored query, so following `rel="next"` is a plain `GET`.
 
 ## Caching
 
-`QUERY` responses are cacheable, and the cache key **includes the body**. Caches may normalize it (key order, whitespace, content encoding) for the key only.
+`QUERY` responses are cacheable, and the cache key **includes the body**, which caches may normalize (key order, whitespace, content encoding) for the key only.
 
-In practice: assume no shared cache understands `QUERY` yet. Send `Cache-Control` on `QUERY` responses as you would for the equivalent `GET`, and rely on the stored-query `GET` URL for CDN caching. A pure computation (hashing the body, say) is the exception: the same input always gives the same answer, so it needs no stored query and its native responses can be `public` and `immutable`; requests that arrive through the `POST` override still get `private, no-store`.
+Assume no shared cache understands `QUERY` yet: send `Cache-Control` as you would for the equivalent `GET`, and rely on the stored-query `GET` URL for CDN caching.
+
+The exception is a pure computation (hashing the body, say). The same input always gives the same answer, so it needs no stored query and its native responses can be `public` and `immutable`; requests through the `POST` override still get `private, no-store`.
 
 ## Limitations
 
-The method is standardized. Support isn't. Each of these has a workaround, and that's why the fallback exists.
+The method is standardized; support isn't. Each gap has a workaround, which is why the fallback exists.
 
 | Layer | Limitation | Workaround |
 | ----- | ---------- | ---------- |
 | Browsers | `fetch()` can send `QUERY`, but it isn't [CORS-safelisted](https://fetch.spec.whatwg.org/#cors-safelisted-method), so every cross-origin call needs a preflight. HTML forms can't send it at all. | List `QUERY` in `Access-Control-Allow-Methods` and cache preflights with `Access-Control-Max-Age` |
-| Frameworks | Many routers only dispatch the classic methods. Next.js route handlers, for example, only export `GET`, `HEAD`, `OPTIONS`, `POST`, `PUT`, `DELETE` and `PATCH`, and a native `QUERY` to a route handler is rejected (Next.js 16 answers with an empty `400`). | Route `QUERY` at the server or proxy layer where possible, and the `POST` override always works |
+| Frameworks | Many routers dispatch only the classic methods. Next.js route handlers export only `GET`, `HEAD`, `OPTIONS`, `POST`, `PUT`, `DELETE` and `PATCH`, and reject a native `QUERY` (Next.js 16 answers with an empty `400`). | Route `QUERY` at the server or proxy layer where possible; the `POST` override always works |
 | CDNs, WAFs, load balancers | Some reject unknown methods outright, and most don't cache `QUERY` with a body-aware key yet | Allow `QUERY` explicitly in edge rules, and cache through stored-query `GET` URLs |
 | Runtimes | Older HTTP parsers reject the method. Node.js parses it in current releases (`http.METHODS` includes `QUERY` in Node 24 and later). | Check the runtime before relying on native support |
 | API descriptions | [OpenAPI 3.2](https://spec.openapis.org/oas/v3.2.0.html) has a `query` operation. 3.1 and older tooling doesn't. | Describe `QUERY` in 3.2 where tooling supports it, and document the `POST` override alongside it |

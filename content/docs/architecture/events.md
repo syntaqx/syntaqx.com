@@ -8,7 +8,7 @@ tags = ["architecture", "events", "messaging", "cloudevents"]
 aliases = ["events"]
 +++
 
-[Service Boundaries](/docs/architecture/service-boundaries) prefers asynchronous communication between services; this is how to do it safely. Events decouple services in time: the producer says what happened and moves on, and consumers react when they can, even if they were down when it happened. That's only resilient if publishing is reliable and consuming is safe to repeat. Get either wrong and the system silently loses facts or applies them twice, which is worse than a synchronous call that at least fails loudly.
+[Service Boundaries](/docs/architecture/service-boundaries) prefers asynchronous communication between services; this is how to do it safely. Events decouple services in time: the producer states what happened and moves on; consumers react when they can, even after downtime. That needs reliable publishing and consumption that's safe to repeat. Get either wrong and the system silently loses facts or applies them twice, worse than a synchronous call that fails loudly.
 
 ## Commands vs Events
 
@@ -19,11 +19,11 @@ aliases = ["events"]
 | Receivers | Exactly one handler | Zero or more subscribers |
 | Can be rejected | Yes | No, it already happened |
 
-The failure modes differ. A command that can't be executed fails loudly to its sender. An event has no sender waiting; a subscriber that can't handle it retries on its own. Disguising a command as an event ("`invoice.should_be_sent`") hides the failure: the producer believes the work is in hand, and nothing tells it otherwise.
+A command that can't run fails loudly to its sender. An event has no sender waiting; a subscriber that can't handle it retries on its own. A command disguised as an event ("`invoice.should_be_sent`") hides failure: the producer believes the work is in hand, and nothing says otherwise.
 
 ## The Transactional Outbox
 
-The classic bug is the dual write: update the database, then publish to the broker. If the process dies between the two, the payment is captured and no other service ever hears about it. Reverse the order and you announce a capture that was then rolled back. No retry logic fixes this, because the two writes go to two systems that can't commit together.
+The classic bug is the dual write: update the database, then publish to the broker. If the process dies in between, the payment is captured and no other service hears. Reverse the order and you announce a capture that then rolled back. No retry fixes this: two systems can't commit together.
 
 The [transactional outbox](https://microservices.io/patterns/data/transactional-outbox.html) turns two writes into one:
 
@@ -39,37 +39,37 @@ VALUES ($2, 'payment.captured', $1, $3, NOW());
 COMMIT;
 ```
 
-Now the event exists if and only if the capture committed. The relay can crash after publishing and before marking the row, so an event is occasionally published twice. That's the trade: "sometimes lost" becomes "sometimes duplicated", and duplicates are a problem consumers can solve.
+The event exists if and only if the capture committed. A relay can crash between publishing and marking, so an event is occasionally published twice: "sometimes lost" becomes "sometimes duplicated", which consumers can solve.
 
 ![Transactional outbox: the service writes the payments row and the outbox_events row in one transaction and one commit. A relay, polling or using CDC, reads unpublished rows in order, publishes them to the broker, and marks them published after the broker acknowledges. The broker delivers at least once to consumers, which dedupe by event ID. A crash after publishing and before marking publishes the event twice. The event's path is accented; the mark-published step is dashed.](/diagrams/outbox.svg "One commit for the state and the event. The event can't be lost, only duplicated, and consumers that dedupe by event ID absorb the duplicates.")
 
-A change-data-capture stream (Debezium reading the write-ahead log) is an equivalent relay, with no polling, at the cost of operating the CDC pipeline; [Data Pipelines](/docs/data/data-pipelines) covers its risks.
+A change-data-capture stream (Debezium reading the write-ahead log) is an equivalent relay without polling, at the cost of operating the CDC pipeline; [Data Pipelines](/docs/data/data-pipelines) covers its risks.
 
-The outbox is a delivery queue, not an audit log: its rows are relayed and pruned, and it only holds what's worth announcing. Proof of who did what goes in a separate audit store, often written in the same transaction ([Audit Trails](/docs/building-blocks/audit-trails#not-logs-not-events)).
+The outbox is a delivery queue, not an audit log: rows are relayed and pruned, and it holds only what's worth announcing. Proof of who did what goes in a separate audit store, often in the same transaction ([Audit Trails](/docs/building-blocks/audit-trails#not-logs-not-events)).
 
 ## Consumers Are Idempotent
 
-Every broker worth using delivers **at least once**, because the only way to guarantee delivery over a network is to resend when unsure. Exactly-once delivery doesn't exist across a network; exactly-once **processing** does, and it's the consumer's job.
+Every broker worth using delivers **at least once**: guaranteed delivery over a network means resending when unsure. Exactly-once delivery doesn't exist across a network; exactly-once **processing** does, and it's the consumer's job.
 
-- **Dedupe by event ID.** Record processed IDs in the same transaction as the side effect, with a unique constraint. If the side effect commits, so does the record of it.
-- **Or make the handler naturally idempotent.** "Set status to captured" is safe to repeat. "Add 100 to the balance" looks fine in testing and double-credits in production.
-- **Acknowledge after the work commits,** never before. Acknowledging first turns a crash mid-handler into a lost event.
+- **Dedupe by event ID.** Record processed IDs in the same transaction as the side effect, with a unique constraint, so they commit together.
+- **Or make the handler naturally idempotent.** "Set status to captured" is safe to repeat. "Add 100 to the balance" passes testing and double-credits in production.
+- **Acknowledge after the work commits,** never before; acknowledging first turns a mid-handler crash into a lost event.
 
-See [Idempotency](/docs/requests/idempotency) for the same rule at the API boundary, and [Webhooks](/docs/api-design/webhooks) for it across organizations.
+The same rule applies at the API boundary ([Idempotency](/docs/requests/idempotency)) and across organizations ([Webhooks](/docs/api-design/webhooks)).
 
 ## Ordering
 
-Global ordering means a single consumer at a time: no parallelism, and one slow message blocks everything. It's almost never what you need. Order **per entity** instead.
+Global ordering means one consumer at a time: no parallelism, and one slow message blocks everything. You almost never need it; order **per entity** instead.
 
-- **Partition by the entity ID.** All events for one payment go to the same partition (Kafka) or message group (SQS FIFO), so they're consumed in order, while different payments are processed in parallel.
-- **Don't assume order across entities.** Events for different payments interleave any way they like.
-- **Carry a version.** Each event includes the entity's version number, and a consumer ignores anything older than what it already applied. Partitioning makes reordering rare; versions make it harmless, including after a replay.
+- **Partition by the entity ID.** All events for one payment go to the same partition (Kafka) or message group (SQS FIFO), consumed in order while different payments run in parallel.
+- **Don't assume order across entities.** Different payments' events interleave freely.
+- **Carry a version.** Each event includes the entity's version, and consumers ignore anything older than what they applied. Partitioning makes reordering rare; versions make it harmless, including after a replay.
 
 ## Envelope: CloudEvents, Binary Mode
 
-Event metadata follows [CloudEvents 1.0](https://cloudevents.io/), using **binary content mode**: attributes travel as headers, and the body is the event payload itself.
+Event metadata follows [CloudEvents 1.0](https://cloudevents.io/) in **binary content mode**: attributes travel as headers; the body is the payload.
 
-A standard envelope lets brokers and tooling route on `type` or `source` without understanding every payload, and a consumer written against one producer understands the next. Binary mode keeps the body as the resource itself, with no `data` wrapper, the same rule as [JSON Field Conventions](/docs/requests/json-conventions); CloudEvents' structured mode would nest it under `data`.
+A standard envelope lets brokers and tooling route on `type` or `source` without understanding every payload, and a consumer written for one producer understands the next. Binary mode keeps the body as the resource, with no `data` wrapper, per [JSON Field Conventions](/docs/requests/json-conventions); structured mode would nest it under `data`.
 
 ```http
 POST /events HTTP/1.1
@@ -94,34 +94,34 @@ Kafka and AMQP bindings map the same attributes to message headers. Event IDs ar
 
 ## Schema Evolution
 
-Events outlive the code that produced them. They're replayed, archived and read by consumers you've never met, sometimes years later: an API response is consumed once, an event is a record.
+Events outlive their producers' code. They're replayed, archived and read by consumers you've never met, sometimes years later: an API response is consumed once; an event is a record.
 
-- **Every event type has a schema** (JSON Schema, Avro or Protobuf) in a registry or the repository, checked in CI so a breaking change fails a build instead of a consumer.
-- **Additive changes only.** New optional fields are fine. Removing, renaming or retyping a field is a new event type (`payment.captured.v2`), published alongside the old one until every consumer has moved.
-- **Consumers ignore unknown fields.** That's the other half of the bargain, and what makes additive changes safe.
+- **Every event type has a schema** (JSON Schema, Avro or Protobuf) in a registry or the repository, checked in CI so a breaking change fails a build, not a consumer.
+- **Additive changes only.** New optional fields are fine. Removing, renaming or retyping a field makes a new event type (`payment.captured.v2`), published alongside the old until every consumer has moved.
+- **Consumers ignore unknown fields,** the other half of the bargain and what makes additive changes safe.
 
-It's the same breaking-change discipline as [Versioning & Deprecation](/docs/api-design/versioning), applied to messages, with less room for error because you can't see who's listening.
+It's the discipline of [Versioning & Deprecation](/docs/api-design/versioning) applied to messages, with less room for error because you can't see who's listening.
 
 ## When Processing Fails
 
 - **Retry with backoff** for transient failures. See [Retries & Timeouts](/docs/architecture/retries-and-timeouts).
-- **Dead-letter after a limit.** A message that fails every time (a "poison message") would otherwise block its partition forever, and every event behind it for that entity. Move it to a [dead-letter queue](https://www.enterpriseintegrationpatterns.com/patterns/messaging/DeadLetterChannel.html) with the error attached, and let the rest flow.
-- **Alert on dead letters, then replay deliberately** once the bug is fixed. A dead-letter queue nobody watches is just a slower way to lose data.
-- **Watch consumer lag.** How far behind a consumer is matters more than how fast it is: a consumer an hour behind means customers see hour-old state. Lag belongs on the dashboard next to the [SLOs](/docs/operations/slos).
+- **Dead-letter after a limit.** An always-failing "poison message" would block its partition forever, and every later event for that entity. Move it to a [dead-letter queue](https://www.enterpriseintegrationpatterns.com/patterns/messaging/DeadLetterChannel.html) with the error attached, and let the rest flow.
+- **Alert on dead letters, then replay deliberately** once the bug is fixed. An unwatched dead-letter queue is a slower way to lose data.
+- **Watch consumer lag.** How far behind matters more than how fast: an hour behind means customers see hour-old state. Lag belongs on the dashboard beside the [SLOs](/docs/operations/slos).
 
 ## Event Sourcing and CQRS: When Not To
 
-Publishing events is not the same as storing state as events. **Event sourcing** makes the event log the source of truth: Fowler's definition is to "capture all changes to an application state as a sequence of events," and current state is whatever replaying them produces. **CQRS** (Command Query Responsibility Segregation) splits the model that handles writes from the models that serve reads, often read models built from those events.
+Publishing events is not storing state as events. **Event sourcing** makes the event log the source of truth: Fowler's definition is to "capture all changes to an application state as a sequence of events," and current state is whatever replaying them produces. **CQRS** (Command Query Responsibility Segregation) separates the write model from read models, often built from those events.
 
 They earn their cost where the history is the product:
 
-- **Audit-heavy domains,** where every change needs its intent and its actor, and "what happened" matters more than "what is": a [ledger](/docs/money/payment-states#append-only-records), consent, agreements.
-- **Temporal queries,** "what did the system believe on March 1," asked often enough that rebuilding past state is a feature, not a forensic exercise ([Temporal Data](/docs/database/temporal-data) covers lighter ways to answer it).
-- **Read shapes that genuinely diverge** from the write model, at volumes where one schema can't serve both.
+- **Audit-heavy domains,** where every change needs its intent and actor, and "what happened" matters more than "what is": a [ledger](/docs/money/payment-states#append-only-records), consent, agreements.
+- **Temporal queries,** "what did the system believe on March 1," asked often enough that rebuilding past state is a feature, not forensics ([Temporal Data](/docs/database/temporal-data) covers lighter options).
+- **Read shapes that truly diverge** from the write model, at volumes where one schema can't serve both.
 
-The costs are permanent. Every event schema ever written has to stay readable, because replay reads all of them; replaying events that once triggered emails or charges needs gateways that know a replay from the real thing; and a bug fix changes what a replay produces. Fowler's own verdict on CQRS is that "for most systems CQRS adds risky complexity" and that it belongs on "specific portions of a system," not the whole.
+The costs are permanent. Every event schema ever written must stay readable, because replay reads them all; replaying events that once triggered emails or charges needs gateways that tell a replay from the real thing; and a bug fix changes what a replay produces. Fowler's verdict is that "for most systems CQRS adds risky complexity" and that it belongs on "specific portions of a system," not the whole.
 
-My default is a state table, the [transactional outbox](#the-transactional-outbox) for what other services need to hear, and an [audit trail](/docs/building-blocks/audit-trails#capturing-it) written in the same transaction for proof of who did what. That gets most of the history at a fraction of the commitment, and one bounded part of the system can move to event sourcing later if its history turns out to be the product.
+My default is a state table, the [transactional outbox](#the-transactional-outbox) for what other services need to hear, and an [audit trail](/docs/building-blocks/audit-trails#capturing-it) in the same transaction for proof of who did what. That gets most of the history at a fraction of the commitment, and one bounded part can move to event sourcing later if its history turns out to be the product.
 
 ## References
 

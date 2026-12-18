@@ -6,29 +6,27 @@ order = 257
 tags = ["database", "postgres", "schema", "constraints", "jsonb"]
 +++
 
-A schema outlives every service that talks to it. Code gets rewritten, frameworks come and go, a second service starts writing to the same tables, and an analyst connects with a SQL console. The schema is the one part that all of them share, so it's the one place a rule holds for all of them. Most schema problems aren't exotic; they're a fact stored in two places, a rule enforced only in one code path, or a column whose `NULL` means three different things. This page is about shaping tables for a transactional Postgres database. The pieces other pages own are linked, not repeated: names and column types in [Database Naming Conventions](/docs/database/naming-conventions), keys in [Identifier Conventions](/docs/fundamentals/identifier-conventions), history in [Effective Dating & History](/docs/database/temporal-data), money columns in [Money & Amounts](/docs/money/amounts#storage), and `tenant_id` in [Multi-Tenancy](/docs/architecture/multi-tenancy#enforce-it-in-the-database).
+A schema outlives every service that talks to it, so it's the one place a rule holds for all of them: rewritten code, a second service, an analyst's SQL console. Most schema problems are mundane: a fact stored twice, a rule enforced in one code path, a `NULL` that means three things. This page covers tables in a transactional Postgres database. Other pages own names and column types ([Database Naming Conventions](/docs/database/naming-conventions)), keys ([Identifier Conventions](/docs/fundamentals/identifier-conventions)), history ([Effective Dating & History](/docs/database/temporal-data)), money columns ([Money & Amounts](/docs/money/amounts#storage)) and `tenant_id` ([Multi-Tenancy](/docs/architecture/multi-tenancy#enforce-it-in-the-database)).
 
 ## Normalize by Default
 
-Each fact lives in one place. A customer's email is a column on `customers`, not copied onto every order; an order's status is a column on `orders`, not derived differently in three reports. When the fact changes, one row changes, and no query can read a stale copy because there isn't one. In normal-form terms, that's roughly third normal form, which William Kent summed up as "a non-key field must provide a fact about the key, the whole key, and nothing but the key" ([Third normal form](https://en.wikipedia.org/wiki/Third_normal_form)). I don't name normal forms in design reviews; I ask "if this value changes, how many rows change?" and expect the answer to be one.
+Each fact lives in one place: a customer's email on `customers`, not copied onto every order. When it changes, one row changes, and no query can read a stale copy. That's roughly third normal form: "a non-key field must provide a fact about the key, the whole key, and nothing but the key" (William Kent, [Third normal form](https://en.wikipedia.org/wiki/Third_normal_form)). In design reviews I ask "if this value changes, how many rows change?" and expect one.
 
 Denormalizing is a decision with a cost, made for a reason I can name:
 
-- **A measured read path needs it.** A counter (`comment_count` on `posts`) or a copied column that saves a join on the hottest query, after [Database Performance](/docs/database/performance) shows the join is the cost. The copy is maintained in the same transaction as the source, or it's derived and allowed to lag, and the page says which.
-- **It isn't a copy, it's a different fact.** The price on an order line is what the customer agreed to at checkout, not the product's current price. Storing it is correct modeling, not denormalization ([Snapshots](/docs/database/temporal-data#snapshots)).
+- **A measured read path needs it.** A counter (`comment_count` on `posts`) or a copied column that saves a join on the hottest query, after [Database Performance](/docs/database/performance) shows the join is the cost. The copy is updated in the source's transaction, or derived and allowed to lag, and the page says which.
+- **It's a different fact, not a copy.** The price on an order line is what the customer agreed to at checkout, not the product's current price. Storing it is correct modeling ([Snapshots](/docs/database/temporal-data#snapshots)).
 - **It's for analytics.** Wide, denormalized tables belong in the warehouse, built from the normalized source ([Modeling Analytical Data](/docs/data/data-modeling)), not in the database that takes writes.
 
-"Joins are slow" isn't a reason. Joins on indexed keys are what Postgres is built for; measure the query before reshaping the schema around it.
+"Joins are slow" isn't a reason. Postgres is built for joins on indexed keys; measure the query before reshaping the schema around it.
 
 ## Constraints Are the Last Line of Defense
 
-Application validation is for good error messages. Constraints are for correctness. I write both, and I never let the first stand in for the second, because application checks can't see everything that writes:
+Application validation is for good error messages; constraints are for correctness. I write both, because application checks can't see every writer:
 
-- **Concurrent requests.** Two signups check that `alice@example.com` is free, both see no row, both insert. Only a unique constraint makes the second one fail. The same race breaks any check-then-write rule ([Transactions & Concurrency](/docs/database/transactions-and-concurrency)).
-- **Other writers.** Backfill jobs, one-off scripts, a second service, an import, someone in a console during an incident. None of them run the validation code in the API handler.
+- **Concurrent requests.** Two signups check that `alice@example.com` is free, both see no row, both insert. Only a unique constraint fails the second. The same race breaks any check-then-write rule ([Transactions & Concurrency](/docs/database/transactions-and-concurrency)).
+- **Other writers.** Backfills, scripts, a second service, an import, someone in a console during an incident. None run the API's validation.
 - **Bugs.** A code path added next year that forgets the check. The database doesn't forget.
-
-The constraint types, and what each is for:
 
 | Constraint | Enforces | Use it for |
 | --- | --- | --- |
@@ -54,55 +52,53 @@ CREATE TABLE payments (
 );
 ```
 
-The last check is the kind application code gets wrong: a captured payment always has a capture time, and nothing else does. One line in the schema replaces a rule every writer would otherwise have to remember.
+The last check is the kind application code gets wrong: a captured payment always has a capture time, and nothing else does. One line replaces a rule every writer must remember.
 
-Postgres reports a constraint violation with an SQLSTATE in class 23 (`23505` unique_violation, `23503` foreign_key_violation, `23514` check_violation, `23P01` exclusion_violation) and the constraint's name in its own field, so code can map it without parsing the message ([Error codes](https://www.postgresql.org/docs/current/errcodes-appendix.html)). That's one more reason to name constraints explicitly ([Naming Conventions](/docs/database/naming-conventions#constraints-and-indexes-have-predictable-names)): `payments_amount_check` maps to a clear `422`, and a unique violation on a natural key maps to a `409` ([Error Responses](/docs/requests/error-responses)).
+Postgres reports a violation with an SQLSTATE in class 23 (`23505` unique_violation, `23503` foreign_key_violation, `23514` check_violation, `23P01` exclusion_violation) and the constraint's name in its own field, so code can map it without parsing the message ([Error codes](https://www.postgresql.org/docs/current/errcodes-appendix.html)). Another reason to name constraints ([Naming Conventions](/docs/database/naming-conventions#constraints-and-indexes-have-predictable-names)): `payments_amount_check` maps to a clear `422`, a unique violation on a natural key to a `409` ([Error Responses](/docs/requests/error-responses)).
 
 ### What Each One Doesn't Do
 
-- **`CHECK` sees only the current row.** "PostgreSQL does not support `CHECK` constraints that reference table data other than the new or updated row being checked." A check that calls your own function isn't rechecked when the function changes: Postgres "will not notice if there are rows in the table that now violate the `CHECK` constraint" ([Constraints](https://www.postgresql.org/docs/current/ddl-constraints.html)). Rules across rows are unique or exclusion constraints, or a serializable transaction.
-- **`UNIQUE` lets nulls through.** By default "two null values are not considered equal," so a unique constraint allows any number of rows with a null in a constrained column. Add `NULLS NOT DISTINCT` when one null should be the limit ([Constraints](https://www.postgresql.org/docs/current/ddl-constraints.html)).
-- **Foreign keys don't index the child.** The declaration "does not automatically create an index on the referencing columns," and deleting a parent scans the child table without one ([Constraints](https://www.postgresql.org/docs/current/ddl-constraints.html)). Index every foreign key column ([Naming Conventions](/docs/database/naming-conventions#keys)).
-- **Exclusion constraints need GiST.** GIN can't back one, and B-tree or hash add nothing a unique constraint doesn't, "so in practice the access method will always be GiST or SP-GiST" ([CREATE TABLE](https://www.postgresql.org/docs/current/sql-createtable.html)). Equality on a plain column inside one needs the `btree_gist` extension; the worked examples are effective-dated rows ([Effective Dating & History](/docs/database/temporal-data)) and bookings ([Exclusion Constraints for Time](/docs/building-blocks/reservations-and-holds#exclusion-constraints-for-time)).
+- **`CHECK` sees only the current row.** It can't reference other rows, and a check that calls your own function isn't rechecked when the function changes, so existing rows can quietly violate it ([Constraints](https://www.postgresql.org/docs/current/ddl-constraints.html)). Rules across rows need unique or exclusion constraints, or a serializable transaction.
+- **`UNIQUE` lets nulls through.** By default "two null values are not considered equal," so any number of rows can have a null in a constrained column. Add `NULLS NOT DISTINCT` when one null should be the limit ([Constraints](https://www.postgresql.org/docs/current/ddl-constraints.html)).
+- **Foreign keys don't index the child.** Postgres doesn't index the referencing columns for you, and deleting a parent without that index scans the child table ([Constraints](https://www.postgresql.org/docs/current/ddl-constraints.html)). Index every foreign key column ([Naming Conventions](/docs/database/naming-conventions#keys)).
+- **Exclusion constraints need GiST.** GIN can't back one, and B-tree or hash add nothing over a unique constraint, so in practice it's GiST or SP-GiST ([CREATE TABLE](https://www.postgresql.org/docs/current/sql-createtable.html)). Equality on a plain column inside one needs `btree_gist`; worked examples are effective-dated rows ([Effective Dating & History](/docs/database/temporal-data)) and bookings ([Exclusion Constraints for Time](/docs/building-blocks/reservations-and-holds#exclusion-constraints-for-time)).
 
 ### What a Delete Does to Children
 
-The foreign key's `ON DELETE` action is a design decision, not a default to leave alone. The default is `NO ACTION`, which fails a delete that leaves children dangling, unless the check is deferred and later commands in the transaction fix the references; `RESTRICT` prevents the delete and can't be deferred; `CASCADE` deletes the children; `SET NULL` and `SET DEFAULT` detach them ([Constraints](https://www.postgresql.org/docs/current/ddl-constraints.html)).
+The foreign key's `ON DELETE` action is a design decision. The default, `NO ACTION`, fails a delete that leaves children dangling, unless the check is deferred and later commands in the transaction fix the references; `RESTRICT` prevents the delete and can't be deferred; `CASCADE` deletes the children; `SET NULL` and `SET DEFAULT` detach them ([Constraints](https://www.postgresql.org/docs/current/ddl-constraints.html)).
 
-My default is `NO ACTION`. `CASCADE` is for rows that are part of the parent and mean nothing without it: the line items of a draft cart, a user's notification preferences. It never reaches financial or audited records, which are kept on purpose ([Data Retention & Deletion](/docs/building-blocks/data-retention#erasure-vs-append-only-records)). A cascade three tables deep is a delete nobody reviewed.
+My default is `NO ACTION`. `CASCADE` is for rows that mean nothing without the parent: a draft cart's line items, a user's notification preferences. It never reaches financial or audited records, which are kept on purpose ([Data Retention & Deletion](/docs/building-blocks/data-retention#erasure-vs-append-only-records)). A cascade three tables deep is a delete nobody reviewed.
 
 ## Enums, Lookup Tables and CHECK
 
-A column with a fixed set of values has three homes, and [Naming Conventions](/docs/database/naming-conventions#enumerations) sets the default: `TEXT` with a `CHECK` constraint. The reasons are in the Postgres docs for the alternative.
-
-A native `ENUM` type can gain values (`ALTER TYPE ... ADD VALUE`) and rename them (`RENAME VALUE`), but "Existing values cannot be removed from an enum type, nor can the sort ordering of such values be changed, short of dropping and re-creating the enum type" ([Enumerated types](https://www.postgresql.org/docs/current/datatype-enum.html)). An added value also can't be used inside the transaction that added it: "the new value cannot be used until after the transaction has been committed" ([ALTER TYPE](https://www.postgresql.org/docs/current/sql-altertype.html)), which trips migration tools that run each migration in one transaction alongside a data change. Status sets shrink as often as they grow (a payment method you stop supporting, a state you merge into another), and a `CHECK` constraint is replaced like any other, with `NOT VALID` on a live table ([Lock-Aware DDL](/docs/database/zero-downtime-migrations#lock-aware-ddl)).
+For a fixed value set, [Naming Conventions](/docs/database/naming-conventions#enumerations) defaults to `TEXT` with a `CHECK` constraint, because a native `ENUM` is hard to change. It can add values (`ALTER TYPE ... ADD VALUE`) and rename them (`RENAME VALUE`), but removing a value or changing the sort order means dropping and re-creating the type ([Enumerated types](https://www.postgresql.org/docs/current/datatype-enum.html)). An added value also can't be used until the transaction that added it commits ([ALTER TYPE](https://www.postgresql.org/docs/current/sql-altertype.html)), which trips migration tools that run a migration and its data change in one transaction. Status sets shrink as often as they grow, and a `CHECK` is replaced like any constraint, with `NOT VALID` on a live table ([Lock-Aware DDL](/docs/database/zero-downtime-migrations#lock-aware-ddl)).
 
 | Choose | When |
 | --- | --- |
 | `TEXT` + `CHECK` | The values are code: the application branches on them, and a new value ships with a deploy |
-| Lookup table + foreign key | The values are data: they carry a label, an ordering, an active flag or per-tenant variants, and change without a deploy |
-| Native `ENUM` | Rarely. A value set that genuinely never shrinks, where the ordering of the type itself is useful |
+| Lookup table + foreign key | The values are data: a label, ordering, active flag or per-tenant variants, changed without a deploy |
+| Native `ENUM` | Rarely. A value set that never shrinks, where the type's own ordering is useful |
 
-A lookup table keyed by a readable text code (`country_code TEXT REFERENCES countries (code)`) keeps rows legible without a join; it doesn't need a UUID.
+A lookup table keyed by a readable code (`country_code TEXT REFERENCES countries (code)`) keeps rows legible without a join; it doesn't need a UUID.
 
 ## JSONB: Where It Fits
 
-Postgres's guidance is that "most applications should prefer to store JSON data as `jsonb`" over `json`, and that even flexible documents should "have a somewhat fixed structure" ([JSON types](https://www.postgresql.org/docs/current/datatype-json.html)). A `jsonb` column earns its place when the database stores a structure it doesn't need to reason about:
+Postgres says "most applications should prefer to store JSON data as `jsonb`" over `json`, and that even flexible documents should "have a somewhat fixed structure" ([JSON types](https://www.postgresql.org/docs/current/datatype-json.html)). A `jsonb` column earns its place when the database stores a structure it doesn't need to reason about:
 
 - **Payloads kept as received:** webhook bodies, a vendor's API response, a request snapshot for an [audit trail](/docs/building-blocks/audit-trails).
-- **Sparse, per-tenant or per-type attributes,** with a definitions table that validates them ([Custom Fields](/docs/building-blocks/custom-fields)).
-- **Settings or preferences** read and written as a whole by one part of the code.
+- **Sparse, per-tenant or per-type attributes,** validated against a definitions table ([Custom Fields](/docs/building-blocks/custom-fields)).
+- **Settings or preferences** read and written whole by one part of the code.
 
-It's a schema in disguise when any of these is true:
+It's a schema in disguise when any of these holds:
 
 - **Every row has the key.** Then it's a column, with a type and `NOT NULL`.
-- **You join on a value inside it,** or it holds an ID of another row. A foreign key can't reach into JSON, so the reference can dangle.
-- **You filter, sort or aggregate on it in most queries.** Typed columns get statistics, B-tree indexes and constraints; extracted JSON values need a cast in every query and an expression index for each.
-- **Different parts of the code update different keys concurrently.** "Any update acquires a row-level lock on the whole row," and the docs suggest each document be "an atomic datum" that can't "reasonably be further subdivided into smaller datums that could be modified independently" ([JSON types](https://www.postgresql.org/docs/current/datatype-json.html)).
+- **You join on a value inside it,** or it holds another row's ID. A foreign key can't reach into JSON, so the reference can dangle.
+- **Most queries filter, sort or aggregate on it.** Typed columns get statistics, B-tree indexes and constraints; extracted JSON values need a cast in every query and an expression index each.
+- **Different code updates different keys concurrently.** "Any update acquires a row-level lock on the whole row," so the docs suggest each document be "an atomic datum" whose parts aren't modified independently ([JSON types](https://www.postgresql.org/docs/current/datatype-json.html)).
 
 Constraints still apply: `CHECK (jsonb_typeof(settings) = 'object')` keeps a scalar or array out of a column the code treats as an object.
 
-**Indexing.** A GIN index makes containment queries fast across every key. The default `jsonb_ops` class supports containment (`@>`), key-exists (`?`, `?|`, `?&`) and jsonpath operators; `jsonb_path_ops` drops key-exists but is "usually much smaller" and often faster ([JSON types](https://www.postgresql.org/docs/current/datatype-json.html)). A key queried by range or sorted on gets a B-tree expression index on the extracted, cast value instead. [Indexing and Querying](/docs/building-blocks/custom-fields#indexing-and-querying) has the worked examples.
+**Indexing.** A GIN index makes containment queries fast across every key. The default `jsonb_ops` supports containment (`@>`), key-exists (`?`, `?|`, `?&`) and jsonpath operators; `jsonb_path_ops` drops key-exists but is "usually much smaller" and often faster ([JSON types](https://www.postgresql.org/docs/current/datatype-json.html)). A key queried by range or sorted on gets a B-tree expression index on the extracted, cast value. Worked examples: [Indexing and Querying](/docs/building-blocks/custom-fields#indexing-and-querying).
 
 ## Deleting: Soft, Hard or Archived
 
@@ -114,9 +110,9 @@ Constraints still apply: `CHECK (jsonb_typeof(settings) = 'object')` keeps a sca
 | Personal data | Still held | Gone | Still held |
 | Use for | A short undo window | Past retention, erasure | Rows kept for record but rarely read |
 
-[Data Retention & Deletion](/docs/building-blocks/data-retention#soft-vs-hard-delete) owns the policy: soft delete is a timestamp, it's followed by a purge on a schedule, and it isn't deletion for privacy purposes. The schema problems are the ones `deleted_at` brings with it:
+[Data Retention & Deletion](/docs/building-blocks/data-retention#soft-vs-hard-delete) owns the policy: soft delete is a timestamp followed by a scheduled purge, and it isn't deletion for privacy purposes. The schema problems `deleted_at` brings:
 
-- **Uniqueness.** `UNIQUE (tenant_id, email)` blocks a user who deleted their account from signing up again, because the soft-deleted row still holds the email. Enforce uniqueness only over live rows with a partial unique index, which "enforces uniqueness among the rows that satisfy the index predicate, without constraining those that do not" ([Partial indexes](https://www.postgresql.org/docs/current/indexes-partial.html)). A foreign key can't point at that index, since referenced columns must be a unique or primary key constraint "or be the columns of a non-partial unique index" ([CREATE TABLE](https://www.postgresql.org/docs/current/sql-createtable.html)), so foreign keys reference `id`, never the natural key.
+- **Uniqueness.** `UNIQUE (tenant_id, email)` blocks a user who deleted their account from signing up again, because the soft-deleted row still holds the email. Enforce uniqueness over live rows with a partial unique index, which constrains only the rows matching its `WHERE` ([Partial indexes](https://www.postgresql.org/docs/current/indexes-partial.html)). A foreign key can't point at a partial index, only at a unique or primary key constraint or a non-partial unique index ([CREATE TABLE](https://www.postgresql.org/docs/current/sql-createtable.html)), so foreign keys reference `id`, never the natural key.
 
 ```sql
 CREATE UNIQUE INDEX CONCURRENTLY customers_tenant_id_email_key
@@ -124,11 +120,11 @@ CREATE UNIQUE INDEX CONCURRENTLY customers_tenant_id_email_key
   WHERE deleted_at IS NULL;
 ```
 
-- **Foreign keys don't know.** A new order can reference a soft-deleted customer, and `ON DELETE` never fires because nothing was deleted. The application decides what a soft-deleted parent means for its children, and enforces it in the same transaction that sets `deleted_at`.
+- **Foreign keys don't know.** A new order can reference a soft-deleted customer, and `ON DELETE` never fires. The application decides what a soft-deleted parent means for its children and enforces it in the transaction that sets `deleted_at`.
 - **Every query carries the filter.** One forgotten `WHERE deleted_at IS NULL` shows deleted data. A view over live rows, or row-level security that hides them, takes the filter out of individual queries.
-- **Privacy.** The row still holds personal data until the purge runs, so the purge is part of the design, not a follow-up ([Erasure Requests](/docs/building-blocks/data-retention#erasure-requests)).
+- **Privacy.** The row holds personal data until the purge runs, so the purge is part of the design ([Erasure Requests](/docs/building-blocks/data-retention#erasure-requests)).
 
-My default is a hard delete, with soft delete only where users get an undo, and an archive table where rows have to be kept but leave the hot path: closed tickets after a year, completed jobs. An archive move is one statement in one transaction ([WITH queries](https://www.postgresql.org/docs/current/queries-with.html)):
+My default is a hard delete, soft delete only where users get an undo, and an archive table for rows that must be kept but leave the hot path: closed tickets after a year, completed jobs. An archive move is one statement in one transaction ([WITH queries](https://www.postgresql.org/docs/current/queries-with.html)):
 
 ```sql
 WITH moved AS (
@@ -140,35 +136,35 @@ INSERT INTO jobs_archive
 SELECT * FROM moved;
 ```
 
-Run it in batches like any backfill ([Backfills](/docs/database/zero-downtime-migrations#backfills)). For very large, time-ordered tables, dropping or detaching old partitions does the same job without row-by-row deletes ([Partitioning](/docs/database/postgres-operations#partitioning)).
+Run it in batches like any backfill ([Backfills](/docs/database/zero-downtime-migrations#backfills)). For very large, time-ordered tables, dropping or detaching old partitions does the job without row-by-row deletes ([Partitioning](/docs/database/postgres-operations#partitioning)).
 
 ## Null or a Default
 
-`NULL` means "no value": unknown, or not applicable. A column is nullable only when that state is real and the code handles it; otherwise it's `NOT NULL`, with a default when there's a natural starting value.
+`NULL` means no value: unknown, or not applicable. A column is nullable only when that state is real and the code handles it; otherwise it's `NOT NULL`, with a default when there's a natural starting value.
 
 - **Counts and flags start somewhere.** `retry_count INTEGER NOT NULL DEFAULT 0`, `is_archived BOOLEAN NOT NULL DEFAULT false`. A nullable count makes every sum handle a third case ([Naming Conventions](/docs/database/naming-conventions#types-follow-from-the-name) on booleans).
-- **No sentinel values.** An empty string for "no middle name", `0` for "no limit", `1970-01-01` for "never" all look like real values to every query that doesn't know the convention. Use `NULL` for absence and give it one meaning.
-- **One null, one meaning.** When a column's `NULL` could mean "not asked yet" or "asked and declined", that's a status column plus the value, not a nullable value.
-- **Nullable timestamps are states.** `captured_at` is null until capture; the `CHECK` above ties it to the status so the two can't disagree.
+- **No sentinel values.** An empty string for "no middle name", `0` for "no limit", `1970-01-01` for "never" look like real values to any query that doesn't know the convention. Use `NULL` for absence, with one meaning.
+- **One null, one meaning.** If `NULL` could mean "not asked yet" or "asked and declined", use a status column plus the value.
+- **Nullable timestamps are states.** `captured_at` is null until capture; the `CHECK` above ties it to the status.
 
-Nulls also behave differently in SQL: an ordinary comparison with a null yields null, not true or false, so `WHERE status <> 'failed'` silently skips rows whose status is null, and `IS DISTINCT FROM` is the comparison that treats null as a value ([Comparison operators](https://www.postgresql.org/docs/current/functions-comparison.html)). Fewer nullable columns means fewer of those surprises.
+A comparison with a null yields null, so `WHERE status <> 'failed'` silently skips rows whose status is null; `IS DISTINCT FROM` treats null as a value ([Comparison operators](https://www.postgresql.org/docs/current/functions-comparison.html)).
 
-Adding a `NOT NULL` column with a constant default to a large table is cheap on current Postgres; adding a constraint to an existing column takes steps ([Lock-Aware DDL](/docs/database/zero-downtime-migrations#lock-aware-ddl)).
+Adding a `NOT NULL` column with a constant default to a large table is cheap on current Postgres; adding the constraint to an existing column takes steps ([Lock-Aware DDL](/docs/database/zero-downtime-migrations#lock-aware-ddl)).
 
 ## Text and Timestamps
 
-**Text is `TEXT`.** The Postgres docs say "There is no performance difference among these three types" (`text`, `varchar(n)` and `char(n)`), apart from padding and a length check, and that `char(n)` "is usually the slowest of the three" ([Character types](https://www.postgresql.org/docs/current/datatype-character.html)). `varchar(n)` also has an inconsistency worth knowing: an over-length insert errors, but an explicit cast to `varchar(n)` truncates "without raising an error." A real limit is a named `CHECK` on `char_length`, which can be replaced without changing the column's type ([Naming Conventions](/docs/database/naming-conventions#types-follow-from-the-name)); what to count, bytes or characters, is in [Limits and Truncation](/docs/fundamentals/text-and-unicode#limits-and-truncation). The PostgreSQL wiki's [Don't Do This](https://wiki.postgresql.org/wiki/Don%27t_Do_This) list makes the same calls on `varchar(n)` by default, `char(n)` and the `money` type.
+**Text is `TEXT`.** The Postgres docs say `text`, `varchar(n)` and `char(n)` perform the same apart from padding and a length check, and `char(n)` is usually the slowest ([Character types](https://www.postgresql.org/docs/current/datatype-character.html)). `varchar(n)` is also inconsistent: an over-length insert errors, but an explicit cast to `varchar(n)` truncates silently. A real limit is a named `CHECK` on `char_length`, replaceable without changing the column type ([Naming Conventions](/docs/database/naming-conventions#types-follow-from-the-name)); whether to count bytes or characters is in [Limits and Truncation](/docs/fundamentals/text-and-unicode#limits-and-truncation). The PostgreSQL wiki's [Don't Do This](https://wiki.postgresql.org/wiki/Don%27t_Do_This) makes the same calls on default `varchar(n)`, `char(n)` and the `money` type.
 
-**Instants are `TIMESTAMPTZ`.** Postgres stores them "internally in UTC" and converts to the session's time zone on output, and "the originally stated or assumed time zone is not retained." A plain `timestamp` column "will silently ignore any time zone indication" in its input ([Date/time types](https://www.postgresql.org/docs/current/datatype-datetime.html)). So when the zone matters (a future appointment in local time, a store's business day), store it in its own column next to the value; [Time & Date Formats](/docs/fundamentals/time) covers which kind of time each case needs.
+**Instants are `TIMESTAMPTZ`.** Postgres stores them in UTC and converts to the session's time zone on output, without keeping the original zone. A plain `timestamp` column silently ignores any zone in its input ([Date/time types](https://www.postgresql.org/docs/current/datatype-datetime.html)). When the zone matters (a future appointment in local time, a store's business day), store it in its own column; [Time & Date Formats](/docs/fundamentals/time) covers which kind of time each case needs.
 
 ## Polymorphic Associations: Avoid Them
 
-A polymorphic association is one pair of columns that points at different tables depending on a type column: `comments.commentable_type = 'Post'` and `commentable_id`. Frameworks make it a one-liner (Rails stores "the name of the associated model's class" in the type column ([Rails: Polymorphic associations](https://guides.rubyonrails.org/association_basics.html#polymorphic-associations))), and the database can't help with any of it:
+A polymorphic association is one pair of columns pointing at different tables depending on a type column: `comments.commentable_type = 'Post'` and `commentable_id`. Frameworks make it a one-liner (Rails stores the model's class name in the type column, per its [polymorphic associations guide](https://guides.rubyonrails.org/association_basics.html#polymorphic-associations)), and the database can't help with any of it:
 
-- **No foreign key.** A foreign key references one table, so `commentable_id` can point at a post that was deleted, or at nothing. Orphans accumulate silently.
-- **No cascade, no join.** Every query against the parent is a `CASE` or a union over every possible type, and a type name stored as a class name breaks when the class is renamed.
+- **No foreign key.** A foreign key references one table, so `commentable_id` can point at a deleted post, or at nothing. Orphans accumulate silently.
+- **No cascade, no join.** Every query against the parent is a `CASE` or a union over every type, and a type stored as a class name breaks when the class is renamed.
 
-Three shapes keep the integrity:
+Three shapes keep integrity:
 
 1. **One foreign key per parent, exactly one set.** An "exclusive arc": nullable columns per type and a check that one is filled, using `num_nonnulls`, which "returns the number of non-null arguments" ([Comparison functions](https://www.postgresql.org/docs/current/functions-comparison.html)). Good for two to four parent types.
 
@@ -184,13 +180,13 @@ CREATE TABLE comments (
 ```
 
 2. **A table per relationship:** `post_comments` and `ticket_comments`, each with a real foreign key. Best when the relationships carry different columns.
-3. **A shared parent table:** posts and tickets each reference a row in a `threads` table, and comments reference `threads`. Best when many types need the same feature (comments, attachments, tags).
+3. **A shared parent table:** posts and tickets each reference a `threads` row, and comments reference `threads`. Best when many types need the same feature (comments, attachments, tags).
 
 My default is the exclusive arc for a few parent types and a shared parent table past that. Each keeps every reference a real foreign key.
 
 ## Many-to-Many: Join Tables
 
-A many-to-many relationship is a table with a foreign key to each side. Name it for the relationship ([Tables Are Plural](/docs/database/naming-conventions#tables-are-plural)), and give it a composite primary key unless the link is a resource of its own:
+A many-to-many relationship is a table with a foreign key to each side. Name it for the relationship ([Tables Are Plural](/docs/database/naming-conventions#tables-are-plural)) and give it a composite primary key unless the link is a resource of its own:
 
 ```sql
 CREATE TABLE project_members (
@@ -205,14 +201,14 @@ CREATE TABLE project_members (
 CREATE INDEX project_members_user_id_idx ON project_members (user_id);
 ```
 
-- **The primary key prevents duplicate links** and serves lookups from the first column. The reverse direction ("which projects is this user in?") needs its own index on the second.
-- **Links grow columns.** A role, who added it, when; the relationship is usually a domain concept, which is why it gets a domain name.
-- **Give it an `id`** when the API exposes the link as its own resource or other rows reference it ([Resource Relationships](/docs/api-design/resource-relationships)), and keep a unique constraint on the pair.
-- **Cascade from the owning side only.** Deleting a project removes its memberships; deleting a user is a decision about each project they're in, so it isn't silent.
+- **The primary key prevents duplicate links** and serves lookups from the first column. The reverse ("which projects is this user in?") needs its own index on the second.
+- **Links grow columns:** a role, who added it, when. The link is usually a domain concept, which is why it gets a domain name.
+- **Give it an `id`** when the API exposes the link as a resource or other rows reference it ([Resource Relationships](/docs/api-design/resource-relationships)), and keep a unique constraint on the pair.
+- **Cascade from the owning side only.** Deleting a project removes its memberships; deleting a user is a decision about each of their projects, so it isn't silent.
 
 ## Generated Columns
 
-A generated column is computed from other columns of the same row, so it can never disagree with them. Since PostgreSQL 18 they come in two kinds, virtual (computed on read, the default) and stored (computed on write) ([PostgreSQL 18 release notes](https://www.postgresql.org/docs/release/18.0/)). The expression "can only use immutable functions and cannot use subqueries or reference anything other than the current row," can't reference another generated column, and the column "cannot be written to directly" ([Generated columns](https://www.postgresql.org/docs/current/ddl-generated-columns.html)).
+A generated column is computed from other columns of the same row, so it can't disagree with them. Since PostgreSQL 18 there are two kinds: virtual (computed on read, the default) and stored (computed on write) ([PostgreSQL 18 release notes](https://www.postgresql.org/docs/release/18.0/)). The expression can use only immutable functions and the current row (no subqueries, no other generated column), and the column can't be written directly ([Generated columns](https://www.postgresql.org/docs/current/ddl-generated-columns.html)).
 
 ```sql
 ALTER TABLE order_lines
@@ -220,32 +216,32 @@ ALTER TABLE order_lines
   GENERATED ALWAYS AS (unit_amount * quantity) STORED;
 ```
 
-- **Good uses:** derived values queries filter or sort on (a normalized email for lookups, a `tsvector` for [search](/docs/building-blocks/search#start-in-postgres)), and totals that must match their parts.
-- **Stored or virtual.** I use `STORED` when the column is indexed or read far more often than it's written, and virtual for cheap expressions read occasionally. Virtual columns can only use built-in functions and types ([Generated columns](https://www.postgresql.org/docs/current/ddl-generated-columns.html)).
-- **Adding one to a big table.** Adding a stored generated column rewrites the table and its indexes; "Adding a virtual generated column never requires a rewrite" ([ALTER TABLE](https://www.postgresql.org/docs/current/sql-altertable.html)). On a large live table, a stored one goes in through expand and contract like any other column.
-- **Not for anything that involves time or other rows.** `NOW()` isn't immutable, and a value derived from another table is a query or a maintained column, not a generated one.
+- **Good uses:** derived values queries filter or sort on (a normalized email, a `tsvector` for [search](/docs/building-blocks/search#start-in-postgres)), and totals that must match their parts.
+- **Stored or virtual.** `STORED` when the column is indexed or read far more than written; virtual for cheap expressions read occasionally. Virtual columns can only use built-in functions and types ([Generated columns](https://www.postgresql.org/docs/current/ddl-generated-columns.html)).
+- **Adding one to a big table.** A stored generated column rewrites the table and its indexes; "Adding a virtual generated column never requires a rewrite" ([ALTER TABLE](https://www.postgresql.org/docs/current/sql-altertable.html)). On a large live table, a stored one goes in through expand and contract.
+- **Not for time or other rows.** `NOW()` isn't immutable, and a value derived from another table is a query or a maintained column.
 
 ## Designing for Migrations
 
-Every table will change, with old and new code running against it at once ([Zero-Downtime Migrations](/docs/database/zero-downtime-migrations)). Some choices make that cheap and some make it a project:
+Every table will change while old and new code run against it ([Zero-Downtime Migrations](/docs/database/zero-downtime-migrations)):
 
-- **Easy later:** adding a nullable column or one with a constant default, adding a table, adding an index concurrently, replacing a named `CHECK`, adding a lookup value.
-- **Hard later:** a primary key's type, a missing `tenant_id` ([Multi-Tenancy](/docs/architecture/multi-tenancy)), splitting one table into two, removing a native enum value, a `TIMESTAMP` that should have been `TIMESTAMPTZ`, a column type change on a big table. Get these right on day one.
-- **Constraints from the start.** Adding `NOT NULL` or a foreign key to an empty table is instant; adding it later means finding and fixing every row that violates it first.
-- **Name every constraint and index** so a migration can drop or replace it by name on every environment.
+- **Easy later:** a nullable column or one with a constant default, a table, an index added concurrently, a replaced named `CHECK`, a lookup value.
+- **Hard later:** a primary key's type, a missing `tenant_id` ([Multi-Tenancy](/docs/architecture/multi-tenancy)), splitting a table, removing a native enum value, a `TIMESTAMP` that should have been `TIMESTAMPTZ`, a column type change on a big table. Get these right on day one.
+- **Constraints from the start.** `NOT NULL` or a foreign key on an empty table is instant; later, every violating row must be found and fixed first.
+- **Name every constraint and index** so a migration can drop or replace it by name in every environment.
 - **Additive by default.** New behavior arrives as new columns and tables; old ones are dropped only after nothing reads them.
 
 ## Checklist
 
-- **Normalized by default,** with each denormalized copy justified by a measured query and maintained in the same transaction or documented as lagging.
-- **`NOT NULL` on most columns,** a default where there's a natural starting value, and no sentinel values.
-- **Every rule that can live in a constraint lives there:** `CHECK` for row rules, `UNIQUE` for natural keys, foreign keys for every relationship, exclusion constraints for overlaps. Application validation on top, for messages.
+- **Normalized by default,** each denormalized copy justified by a measured query and maintained in the same transaction or documented as lagging.
+- **`NOT NULL` on most columns,** a default where there's a natural starting value, no sentinel values.
+- **Every rule that can be a constraint is one:** `CHECK` for row rules, `UNIQUE` for natural keys, foreign keys for every relationship, exclusion constraints for overlaps. Application validation on top, for messages.
 - **Named constraints,** mapped from SQLSTATE class 23 to API errors.
-- **An `ON DELETE` action chosen per foreign key,** `CASCADE` only for rows that are part of their parent, and an index on every foreign key column.
+- **An `ON DELETE` action chosen per foreign key,** `CASCADE` only for rows that are part of their parent, and every foreign key column indexed.
 - **`TEXT` + `CHECK` for value sets,** lookup tables when the values are data, native enums rarely.
-- **`jsonb` for payloads and sparse attributes only,** with a GIN index for containment and expression indexes for ranges; anything every row has is a column.
+- **`jsonb` for payloads and sparse attributes only,** GIN for containment and expression indexes for ranges; anything every row has is a column.
 - **Hard delete by default;** soft deletes with partial unique indexes, a live-rows view or policy, and a purge job; archive tables for kept-but-cold rows.
-- **`TEXT` and `TIMESTAMPTZ`,** with length limits as `CHECK` constraints and zones in their own column when they matter.
+- **`TEXT` and `TIMESTAMPTZ`,** length limits as `CHECK` constraints, zones in their own column when they matter.
 - **No polymorphic associations:** exclusive arcs, a table per relationship, or a shared parent table.
 - **Join tables with a composite key** and an index on the reverse direction.
 - **Generated columns** for values derived from the same row.

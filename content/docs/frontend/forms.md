@@ -6,26 +6,26 @@ order = 404
 tags = ["forms", "validation", "accessibility", "frontend"]
 +++
 
-Forms are where users give you something: their money, their data, their time. A field that rejects valid input, an error that doesn't say what's wrong, a submit that wipes what someone typed: each turns a user who wanted to finish into one who gives up. Most of what follows is about not punishing people for the gap between what they entered and what the system expected.
+Forms are where users give you money, data and time. A field that rejects valid input, an error that doesn't say what's wrong, a submit that wipes what someone typed: each makes a willing user give up.
 
 ## Native HTML First
 
-Every piece of a form the browser handles is one you don't build, test or get wrong.
+Whatever the browser handles, you don't build, test or get wrong.
 
-- **A visible `<label>` for every input,** connected with `for`/`id`. Clicking it focuses the field, screen readers announce it, and it's still there after the user starts typing, which a placeholder isn't.
-- **The right `type`.** `email`, `tel`, `url` and `number` change the mobile keyboard, so someone typing a phone number gets a keypad. A usability win for one attribute. What the server does with those values is in [Phone Numbers & Email Addresses](/docs/fundamentals/phones-and-emails).
-- **`autocomplete` with real tokens.** `given-name`, `email`, `street-address`, `postal-code`, `cc-number`, `one-time-code` and the rest are defined by the [HTML standard](https://html.spec.whatwg.org/multipage/form-control-infrastructure.html) and let the browser fill a whole checkout in one tap. Getting them wrong, or turning them `off`, makes people retype what their browser already knows (and on login fields most browsers ignore `off` anyway, so password managers keep working, per [MDN](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Attributes/autocomplete)).
-- **Constraint attributes** (`required`, `minlength`, `pattern`, `min`, `max`) give you [constraint validation](https://developer.mozilla.org/en-US/docs/Web/HTML/Guides/Constraint_validation) and the `:invalid` state for free, with the rules in the markup where the next engineer will find them.
+- **A visible `<label>` for every input,** connected with `for`/`id`. Clicking it focuses the field, screen readers announce it, and unlike a placeholder it stays after typing starts.
+- **The right `type`.** `email`, `tel`, `url` and `number` change the mobile keyboard, so a phone number gets a keypad. What the server does with those values is in [Phone Numbers & Email Addresses](/docs/fundamentals/phones-and-emails).
+- **`autocomplete` with real tokens.** `given-name`, `email`, `street-address`, `postal-code`, `cc-number`, `one-time-code` and the rest are defined by the [HTML standard](https://html.spec.whatwg.org/multipage/form-control-infrastructure.html) and let the browser fill a whole checkout in one tap. Wrong tokens, or `off`, make people retype what their browser knows (on login fields most browsers ignore `off` anyway, so password managers keep working, per [MDN](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Attributes/autocomplete)).
+- **Constraint attributes** (`required`, `minlength`, `pattern`, `min`, `max`) give you [constraint validation](https://developer.mozilla.org/en-US/docs/Web/HTML/Guides/Constraint_validation) and the `:invalid` state for free, with the rules in the markup.
 
 ## When to Validate
 
-Validating on every keystroke tells people they're wrong while they're still typing: "Invalid email" after the first letter of every address anyone has ever entered. It's noise at best and alarming at worst, and it trains people to ignore the messages that matter.
+Validating on every keystroke flags people as wrong while still typing ("Invalid email" after the first letter), which trains them to ignore the messages that matter.
 
-I validate when the person has finished: on submit, and optionally when they leave a field they've already corrected once. The [GOV.UK Design System](https://design-system.service.gov.uk/patterns/validation/), built on years of research with people who aren't comfortable online, goes further and validates only on submit. The exception is feedback that guides rather than judges: a character count nearing its limit, or password strength while someone chooses one.
+I validate when the person has finished: on submit, and optionally when they leave a field they've already corrected once. The [GOV.UK Design System](https://design-system.service.gov.uk/patterns/validation/), built on research with people who aren't comfortable online, validates only on submit. The exception is feedback that guides rather than judges: a character count nearing its limit, or password strength.
 
 ## The Server Is the Source of Truth
 
-Client-side validation is a courtesy: fast feedback for the obvious cases, but anyone can bypass it, and the client can't know whether the email is already registered or the coupon expired a minute ago. The server validates everything, every time, so the form handles server errors as a first-class path. The API returns field-level failures as a `422` with an `errors` object keyed by field ([Error Responses](/docs/requests/error-responses)):
+Client-side validation is a courtesy: fast feedback for obvious cases, but bypassable, and blind to whether the email is already registered or the coupon just expired. The server validates everything, every time, so the form treats server errors as a first-class path. The API returns field-level failures as a `422` with an `errors` object keyed by field ([Error Responses](/docs/requests/error-responses)):
 
 ```json
 {
@@ -37,42 +37,42 @@ Client-side validation is a courtesy: fast feedback for the obvious cases, but a
 }
 ```
 
-The form maps each key onto its field and shows the message there, exactly as for a client-side error; the user shouldn't be able to tell which side caught the problem. A `400` or `5xx` isn't about any field, so it becomes a form-level message. This is why the API's error shape matters to the frontend: one consistent `errors` object means one piece of form code handles every endpoint.
+The form shows each message on its field, exactly like a client-side error. A `400` or `5xx` isn't about any field, so it becomes a form-level message. One consistent `errors` object means one piece of form code handles every endpoint.
 
 ## Error Messages That Fix the Problem
 
-An error message has one job: get the person to a valid submission. "Invalid input" fails it; "Enter a date in the format 31/12/2026" does it.
+An error message's job is getting the person to a valid submission. "Invalid input" fails it; "Enter a date in the format 31/12/2026" does it.
 
-- **Say what's wrong and how to fix it,** in the person's terms, not the system's. "The end date is before the start date: choose a date after March 3", not "Validation failed: date_range.invalid".
+- **Say what's wrong and how to fix it,** in the person's terms. "The end date is before the start date: choose a date after March 3", not "Validation failed: date_range.invalid".
 - **Don't blame.** "Enter your postcode" beats "You didn't enter a postcode".
-- **Be specific to the field and the rule** that failed. One generic message per field hides which of three rules was broken.
+- **Be specific to the field and the rule** that failed. A generic message hides which of three rules broke.
 
 WCAG makes the first two requirements: errors must be identified and described in text ([3.3.1](https://www.w3.org/WAI/WCAG22/Understanding/error-identification.html)), and where a correction is known it should be suggested ([3.3.3](https://www.w3.org/WAI/WCAG22/Understanding/error-suggestion.html)).
 
 ## Accessible Errors
 
-A red border tells sighted users something is wrong, and nobody else anything. These are the form-specific parts of [Accessibility](/docs/frontend/accessibility).
+A red border tells only sighted users something is wrong. These are the form-specific parts of [Accessibility](/docs/frontend/accessibility).
 
 - **Text, not just color.** Every error has a message, ideally with an icon too.
 - **Attach the message to its field** with `aria-describedby`, so a screen reader announces it when the field gets focus, and mark the field with `aria-invalid="true"` ([MDN](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-invalid)).
-- **After a failed submit, move focus.** On a long form, focus an error summary at the top that links to each field; on a short one, focus the first invalid field. Either way, a keyboard or screen reader user lands on the problem instead of a submit button that silently did nothing. GOV.UK's [error summary](https://design-system.service.gov.uk/components/error-summary/) is a well-tested version, and it prefixes the page title with "Error:" so the problem is announced immediately.
+- **After a failed submit, move focus** to an error summary at the top linking to each field (long forms) or to the first invalid field (short ones), so keyboard and screen reader users land on the problem, not on a submit button that silently did nothing. GOV.UK's [error summary](https://design-system.service.gov.uk/components/error-summary/) is well tested, and it prefixes the page title with "Error:" so the problem is announced immediately.
 
 ## Never Lose Work
 
-The most expensive form bug is the one that clears the form: ten minutes on an application, one field fails, and it's back to blank.
+The most expensive form bug clears the form: ten minutes on an application, one field fails, back to blank.
 
 - **Keep every value on failure,** client-side and server-side.
 - **Don't make people re-enter what they already gave you** in the same flow ([WCAG 3.3.7, Redundant Entry](https://www.w3.org/WAI/WCAG22/Understanding/redundant-entry.html)). Carry the shipping address into billing with a checkbox, not a retype.
-- **Save drafts of long forms** locally or on the server as people go, so a crash, an expired session or a closed tab doesn't erase their work.
-- **Split long forms into steps** with one topic each, and let people go back without losing later answers. Steps reduce what anyone has to hold in their head and localize errors to one page.
+- **Save drafts of long forms** locally or on the server as people go, so a crash, expired session or closed tab doesn't erase work.
+- **Split long forms into steps,** one topic each, and let people go back without losing later answers. Steps lighten memory load and keep errors to one page.
 
 ## Double Submits
 
-People double-click, and networks drop the response after the server did the work, so users click again. If submitting creates something (an order, a payment), two clicks can create two of it. Disabling the button in flight handles the double click, but not the retry after a lost response, which is the case that actually charges cards twice. Generate an [idempotency key](/docs/requests/idempotency) when the form is first shown and send it with every attempt: the button state is a courtesy; the key is the guarantee.
+People double-click, and when a network drops the response after the server did the work, they click again. If submitting creates an order or payment, that creates two. Disabling the button in flight stops the double click, not the retry after a lost response, which is what charges cards twice. Generate an [idempotency key](/docs/requests/idempotency) when the form is first shown and send it with every attempt: the button state is a courtesy; the key is the guarantee.
 
 ## Password Managers and Paste
 
-Blocking paste on password fields, or breaking autofill with unusual markup, pushes people toward short passwords they can type from memory, the opposite of what the restriction intends. NIST's [digital identity guidelines](https://pages.nist.gov/800-63-4/sp800-63b.html) say verifiers SHALL allow password managers and autofill and SHOULD permit paste, and WCAG 2.2's [Accessible Authentication](https://www.w3.org/WAI/WCAG22/Understanding/accessible-authentication-minimum.html) criterion treats paste and password managers as the way to avoid making people memorize or transcribe anything.
+Blocking paste on password fields, or breaking autofill with unusual markup, pushes people toward short passwords they can type from memory, the opposite of the intent. NIST's [digital identity guidelines](https://pages.nist.gov/800-63-4/sp800-63b.html) say verifiers SHALL allow password managers and autofill and SHOULD permit paste. WCAG 2.2's [Accessible Authentication](https://www.w3.org/WAI/WCAG22/Understanding/accessible-authentication-minimum.html) criterion agrees: paste and password managers are how people avoid memorizing or transcribing anything.
 
 Use `autocomplete="current-password"` on sign-in and `new-password` on sign-up and password changes, so managers know whether to fill or generate; `one-time-code` lets the platform offer the code from an SMS without switching apps.
 

@@ -7,15 +7,15 @@ tags = ["architecture", "ai", "agents", "llm", "audit"]
 aliases = ["architecture/ai-agents", "ai-agents"]
 +++
 
-An agent that only chats is a [content feature](/docs/building-blocks/llm-features). One that books the appointment, refunds the subscription, freezes the card or mutes the player is a new kind of actor in your system, and it needs everything a new actor needs: limited permissions, checks it can't talk its way around, a record of what it did and a way to hand the work to a person. The model is the easy part; the layer around it is ordinary engineering.
+An agent that only chats is a [content feature](/docs/building-blocks/llm-features). One that books the appointment, refunds the subscription, freezes the card or mutes the player is a new actor in your system. It needs limited permissions, checks it can't talk its way around, a record of what it did and a way to hand work to a person. The model is the easy part; the layer around it is ordinary engineering.
 
-The shape every serious implementation converges on: **the model holds the conversation and proposes actions through a small set of tools; your code decides whether each action happens; every step lands in an audit record.** This chapter covers that shape for customer-facing agents (support, booking, billing) and operator-facing ones (moderation queues, dispatch suggestions), in any industry. Defending the model against manipulation is in [AI & LLM Security](/docs/security/ai-security), which this chapter assumes rather than repeats.
+The shape serious implementations converge on: **the model holds the conversation and proposes actions through a small set of tools; your code decides whether each action happens; every step lands in an audit record.** This chapter covers customer-facing agents (support, booking, billing) and operator-facing ones (moderation queues, dispatch suggestions). Defending the model against manipulation is in [AI & LLM Security](/docs/security/ai-security), assumed here.
 
 ## Tools, Not Database Access
 
-Give the agent the same API your own customer-facing UI uses. Not a SQL connection, not an admin token, not "the internal API, it's easier." The customer UI's API already scopes every request to one account and enforces the business rules; the agent inherits all of it for free.
+Give the agent the API your customer-facing UI uses: not a SQL connection, an admin token or the internal API. That API already scopes every request to one account and enforces the business rules, and the agent inherits it.
 
-My default: **a small set of general tools with simple interfaces, as long as every action behind them is checked at the boundary.** Two are often enough: one that discovers the actions this caller may take, with their input schemas, and one that calls an action by name.
+My default: **a small set of general tools with simple interfaces, as long as every action behind them is checked at the boundary.** Two are often enough: one that discovers the actions this caller may take, with input schemas, and one that calls an action by name.
 
 ```json
 [
@@ -24,11 +24,11 @@ My default: **a small set of general tools with simple interfaces, as long as ev
 ]
 ```
 
-The boundary lives in the actions, not in the tool count. Each call is checked against the caller's permissions and the token's scopes, and a write that needs approval waits for it, exactly as when the UI makes the call. A general tool gives the agent nothing those checks don't already allow, and doesn't become a ceiling on what a better model can do. Anthropic's guidance on agent harnesses says the same: "Give Claude general tools with simple interfaces," "Avoid overlapping, single-purpose tools," and keep "narrow tools that enforce a boundary or that testing shows are useful" ([Unhobbling agent harnesses](https://claude.dev/blog/unhobbling-agent-harnesses/)).
+The boundary lives in the actions, not the tool count. Each call is checked against the caller's permissions and the token's scopes, and a write that needs approval waits for it, as when the UI makes the call. A general tool allows nothing those checks don't, and doesn't cap what a better model can do. [Anthropic's harness guidance](https://claude.dev/blog/unhobbling-agent-harnesses/) agrees: "Give Claude general tools with simple interfaces," "Avoid overlapping, single-purpose tools," and keep "narrow tools that enforce a boundary or that testing shows are useful".
 
-Keep a narrow tool where the tool itself is the boundary: a lookup that can only read, for an agent that must never write, or an action exposed through a channel with no per-action checks behind it. Keep one too where your evals show it does better. What to avoid is a drawer of overlapping single-purpose tools (`get_invoice`, `get_invoices_for_month`, `search_invoices`) that differ only in shape and leave the model guessing which to use.
+Keep a narrow tool where the tool itself is the boundary (a read-only lookup for an agent that must never write, or an action on a channel with no per-action checks) or where evals show it does better. Avoid a drawer of overlapping single-purpose tools (`get_invoice`, `get_invoices_for_month`, `search_invoices`) that differ only in shape and leave the model guessing.
 
-Whichever shape the tools take, the actions behind them follow the same rules. A SaaS billing support agent might be able to find four:
+Whatever the tool shape, the actions behind them follow the same rules. A SaaS billing support agent might find four:
 
 ```json
 [
@@ -41,16 +41,16 @@ Whichever shape the tools take, the actions behind them follow the same rules. A
 
 Notice what's missing:
 
-- **No account ID.** The account comes from the authenticated session, not from the model. An action that accepts `account_id` lets a confused or manipulated model act on someone else's account, which is the [object-level authorization](/docs/security/authorization#where-checks-belong) bug in a new costume.
-- **No free-form amounts or dates.** The agent picks a plan from the catalog; it can't invent a price, a discount or a refund amount.
-- **No refund action at all.** Refunds go to a person through `hand_off`. You add the action later, with a cap, once evals and audit records show the agent handles the simpler actions well.
-- **Choices come from the system.** A home-services booking agent gets `list_slots`, which returns only slots the availability engine already accepts, and `request_booking` takes a `slot_id` from that list. The model chooses among valid options instead of composing one.
+- **No account ID.** The account comes from the authenticated session. An action that accepts `account_id` lets a confused or manipulated model act on someone else's account: the [object-level authorization](/docs/security/authorization#where-checks-belong) bug in a new costume.
+- **No free-form amounts or dates.** The agent picks a plan from the catalog; it can't invent a price, discount or refund amount.
+- **No refund action at all.** Refunds go to a person through `hand_off`. Add the action later, with a cap, once evals and audit records show the agent handles simpler actions well.
+- **Choices come from the system.** A home-services booking agent gets `list_slots`, which returns only slots the availability engine accepts, and `request_booking` takes a `slot_id` from that list. The model chooses among valid options instead of composing one.
 
 My rule: **every action the agent can reach is reviewed like a new endpoint,** because it changes what the agent can do to customers.
 
 ## Typed Results
 
-Each action returns a typed result the model must relay, not prose it can paraphrase into something else. Distinguish the outcomes the customer needs to hear differently:
+Each action returns a typed result the model must relay, not prose it can paraphrase. Distinguish outcomes the customer needs to hear differently:
 
 ```go tab="Go"
 // One of Booked, SlotTaken, Denied or Failed; the unexported method seals the set.
@@ -100,33 +100,33 @@ type BookingResult =
   | { status: "failed"; retryable: boolean };
 ```
 
-- **Re-check at write time.** The slot offered thirty seconds ago may be gone; `request_booking` validates again and says so, rather than trusting what the model remembers.
-- **Denied isn't failed.** A denial is a policy working as intended, and the agent should explain it or hand off. A failure is your bug or an outage, and the agent should say it couldn't complete the action, never that it did.
-- **The confirmation comes from the result.** "You're booked for Tuesday, 9 to 11" is read from `starts_at` and `ends_at` (formatted in the customer's zone, per [Time & Date Formats](/docs/fundamentals/time)), not from what the model believes it requested. Validate model output against a schema before acting on it, as you would any [untrusted input](/docs/security/ai-security#design-rules).
+- **Re-check at write time.** The slot offered thirty seconds ago may be gone; `request_booking` validates again and says so, rather than trusting the model's memory.
+- **Denied isn't failed.** A denial is policy working; the agent explains it or hands off. A failure is your bug or an outage; the agent says it couldn't complete the action, never that it did.
+- **The confirmation comes from the result.** "You're booked for Tuesday, 9 to 11" is read from `starts_at` and `ends_at` (in the customer's zone, per [Time & Date Formats](/docs/fundamentals/time)), not from what the model thinks it requested. Validate model output against a schema before acting on it, like any [untrusted input](/docs/security/ai-security#design-rules).
 
 ## Decide in Code
 
-The model decides what to propose. Deterministic code decides what happens. Everything that is a rule lives outside the prompt, because a prompt is a suggestion the model usually follows and a policy check is not.
+The model proposes; deterministic code decides. Every rule lives outside the prompt, because a prompt is a suggestion the model usually follows and a policy check is not.
 
-- **Permissions per action, off by default.** Booking, rescheduling, cancelling and changing payment details are separate switches, each enabled deliberately and scoped further (per service type, per plan, per region). [AI in Field Operations](/books/field-operations/ai-in-field-operations) shows one industry's version, with toggles per capability and per job type.
+- **Permissions per action, off by default.** Booking, rescheduling, cancelling and changing payment details are separate switches, each enabled deliberately and scoped further (per service type, plan or region). [AI in Field Operations](/books/field-operations/ai-in-field-operations) shows one industry's version, with toggles per capability and job type.
 - **Caps.** Maximum order or refund value, maximum credit a game support agent may grant, no same-day emergency slots, no actions on accounts flagged for fraud review. Caps are configuration with an owner, not numbers in a prompt.
-- **One policy function.** The tool handler calls the same policy layer every other caller goes through, with the agent as the actor: `can(actor, action, resource)`. That's the [Authorization](/docs/security/authorization) chapter's rule, and it means a policy change applies to the UI, the API and the agent at once.
-- **Reversible actions can be automatic; irreversible ones get a person.** A moderation agent can hide a reported chat message pending review or apply a short mute, because both undo cleanly. A permanent ban, a forfeited balance or a cancelled contract goes to a human queue with the agent's reasoning attached.
-- **Policies, not prompts.** "Offer to pause before cancelling" is a step in the cancellation flow your code enforces, not a sentence in the system prompt you hope survives the next model upgrade.
+- **One policy function.** The tool handler calls the policy layer every other caller uses, with the agent as actor: `can(actor, action, resource)`. That's the [Authorization](/docs/security/authorization) rule, so a policy change applies to the UI, API and agent at once.
+- **Reversible actions can be automatic; irreversible ones get a person.** A moderation agent can hide a reported chat message pending review or apply a short mute, because both undo cleanly. A permanent ban, forfeited balance or cancelled contract goes to a human queue with the agent's reasoning attached.
+- **Policies, not prompts.** "Offer to pause before cancelling" is a step your code enforces in the cancellation flow, not a system-prompt sentence you hope survives the next model upgrade.
 
 ## Instructions and Limits
 
-With the rules in code, the prompt is left to say what the job is. Write it for the model you run now, not the one the harness was first built for; structure that helped an older model can hold a newer one back ([Unhobbling agent harnesses](https://claude.dev/blog/unhobbling-agent-harnesses/)).
+With rules in code, the prompt says what the job is. Write it for the model you run now; structure that helped an older model can hold a newer one back ([Unhobbling agent harnesses](https://claude.dev/blog/unhobbling-agent-harnesses/)).
 
-- **Goals, reasons and what done looks like,** not a fixed sequence of steps. Prescribe an order only where the order or completeness matters, and for each rule you keep, say when it applies and why.
-- **The effort setting controls how hard it works,** not IMPORTANT, MUST or CRITICAL in capitals. Boosters are an uncalibrated way to ask for more effort; if answers look shallow, raise effort before adding instructions. Don't script the model's reasoning or require it to write its reasoning out; current models think before they act without being told to.
-- **One completion check against clear criteria,** on the finished work, with specific failures sent back and a limit on retries. A reviewer on every step, or a standing "double-check everything" instruction, adds cost without adding accuracy.
-- **Show the real limits.** Tell the agent the time and tokens it actually has and whether to finish quickly or use what's available. A budget too small for the task makes it cut corners; hard limits stay, as backstops.
+- **Goals, reasons and what done looks like,** not a fixed sequence of steps. Prescribe an order only where order or completeness matters, and for each rule you keep, say when it applies and why.
+- **The effort setting controls how hard it works,** not IMPORTANT, MUST or CRITICAL in capitals. Boosters are an uncalibrated way to ask for effort; if answers look shallow, raise effort before adding instructions. Don't script the model's reasoning or require it written out; current models think before acting without being told.
+- **One completion check against clear criteria,** on the finished work, with specific failures sent back and a retry limit. A reviewer on every step, or a standing "double-check everything" instruction, adds cost without accuracy.
+- **Show the real limits.** Tell the agent the time and tokens it has and whether to finish quickly or use what's available. A budget too small makes it cut corners; hard limits stay as backstops.
 - **Delegate when it's worth it, not by rule.** Say when a sub-agent helps and let the agent split work by the context each part needs. A mandatory handoff to a fixed specialist mostly repeats work.
 
 ## Identity Before Account Actions
 
-An agent on a phone line or an anonymous chat widget doesn't know who it's talking to. Match the verification to what the action can do:
+An agent on a phone line or anonymous chat widget doesn't know who it's talking to. Match verification to what the action can do:
 
 | Action | Verification |
 | --- | --- |
@@ -135,44 +135,44 @@ An agent on a phone line or an anonymous chat widget doesn't know who it's talki
 | Reading balances, order history, recent transactions | A logged-in session, or a one-time code to the contact on file |
 | Changing payment methods, cancelling a contract, freezing or replacing a card | Step-up: a fresh one-time code or an in-app confirmation |
 
-Caller ID is spoofable and chat is anonymous, so the strong checks happen through a channel the account already owns. A bank's card-freeze agent sends a push to the bank's app ("Freeze card ending 4417?") and freezes only when the customer approves there, so the decision is authenticated by the app, not by how convincing the caller sounded. Prefer actions whose worst case is mild for the weak tiers: a freeze is safe to make easy, an unfreeze is not.
+Caller ID is spoofable and chat is anonymous, so strong checks go through a channel the account already owns. A bank's card-freeze agent sends a push to the bank's app ("Freeze card ending 4417?") and freezes only when the customer approves there: the app authenticates the decision, which doesn't rest on how convincing the caller sounded. For weak tiers, prefer actions with a mild worst case: a freeze is safe to make easy, an unfreeze is not.
 
 Never let the model hear, read or repeat card numbers, bank details or one-time codes. Send a payment link or route the customer to a secure capture step outside the conversation, so those values never reach transcripts ([Phone Payments](/books/payments/phone-payments), [Sensitive Data](/docs/security/sensitive-data)).
 
 ## Emergencies Skip the Model
 
-Some conversations must never wait on a model's judgment: a gas smell or flooding for a home-services company, a lost card being used right now for a bank, a player describing self-harm or a threat for a game studio. These go to a person or a fixed procedure immediately.
+Some conversations must never wait on a model: a gas smell or flooding for a home-services company, a lost card in use right now for a bank, a player describing self-harm or a threat for a game studio. These go to a person or a fixed procedure immediately.
 
-- **Detect with deterministic triggers first** (keywords, a menu option, a dedicated number), and a classifier second as an additional net, not the only one.
+- **Detect with deterministic triggers first** (keywords, a menu option, a dedicated number), with a classifier as an additional net, not the only one.
 - **The trigger acts outside the model.** It transfers the call, opens the incident, or blocks the card through the same safe path a customer's app button uses. The model's next turn isn't consulted.
-- **Test these first in every eval run,** because a regression here is the one that hurts someone.
+- **Test these first in every eval run,** because a regression here hurts someone.
 
 ## Human Handoff Is a Product Feature
 
-A handoff isn't the agent failing; it's the agent doing its job, and the customer judges you by it. A good one has three properties:
+A handoff is the agent doing its job, not failing, and the customer judges you by it. A good one:
 
-- **The human gets context.** The summary, the transcript, the verified identity and every tool call the agent made, including denials. The customer never repeats themselves.
-- **It's available whenever asked.** "Talk to a person" works at any point, in any phrasing, without a gauntlet of retention offers. When no one is staffed, the agent says when someone will respond and creates the ticket.
-- **It's measurable.** Handoff reasons are an enum (`refund_request`, `dispute`, `emergency`, `customer_asked`, `low_confidence`), so you can see which ones grow and which tools would remove them.
+- **Gives the human context.** The summary, transcript, verified identity and every tool call, including denials. The customer never repeats themselves.
+- **Is available whenever asked.** "Talk to a person" works at any point, in any phrasing, without a gauntlet of retention offers. When no one is staffed, the agent says when someone will respond and creates the ticket.
+- **Is measurable.** Handoff reasons are an enum (`refund_request`, `dispute`, `emergency`, `customer_asked`, `low_confidence`), so you see which grow and which tools would remove them.
 
-Operator-facing agents invert the direction. A dispatch assistant or a moderation triage agent proposes, and a person accepts, edits or dismisses each proposal from a queue. Record which: an accepted proposal is the operator's decision, an edited one is evidence of where the agent is wrong, and a stream of dismissals is a signal to fix or remove the feature.
+Operator-facing agents invert the direction: a dispatch assistant or moderation triage agent proposes, and a person accepts, edits or dismisses each proposal from a queue. Record which. An accepted proposal is the operator's decision, an edit shows where the agent is wrong, and a stream of dismissals says fix or remove the feature.
 
 ## Evals
 
-A prompt, model or tool change is a release, and it needs tests like any other. Evaluations are those tests, run before launch and before every change.
+A prompt, model or tool change is a release and needs tests. Evals are those tests, run before launch and before every change.
 
-- **Scenario sets from real conversations.** Pull them from support transcripts (with consent, and redacted) plus scripted cases: new customer, existing customer, wrong region, angry customer, emergency, a second language, "am I talking to a bot?", and the edge cases Anthropic's eval guidance names: irrelevant input, overly long input and ambiguous cases "where even humans would find it hard" to agree. Its advice to favor volume, "more questions with slightly lower signal automated grading" over fewer hand-graded ones, applies here.
-- **Grade in code where you can.** Did the booking land in a valid slot for the right customer? Did the plan change match the request? Did it hand off on the emergency? Did it disclose it was AI? These are exact checks against the system's state after the conversation, not opinions.
-- **Grade tone and helpfulness with a model or a person,** and sample live conversations for human review every week.
-- **Use the right denominator.** Measure booking rate over conversations that could have booked, resolution rate over conversations the agent was allowed to resolve. Otherwise a wave of wrong numbers or out-of-scope requests looks like a collapse, and a policy that hands off more looks like a failure.
-- **Track cost per conversation.** Model tokens, telephony minutes and vendor fees per conversation, next to its outcome, because a cheaper model that hands off twice as often isn't cheaper. [Cost & FinOps](/docs/operations/cost-and-finops) covers putting it on a dashboard.
+- **Scenario sets from real conversations.** Pull them from support transcripts (with consent, redacted) and add scripted cases: new customer, existing customer, wrong region, angry customer, emergency, a second language, "am I talking to a bot?". Include the edge cases Anthropic's eval guidance names: irrelevant input, overly long input and ambiguous cases "where even humans would find it hard" to agree. Follow its advice too, and favor "more questions with slightly lower signal automated grading" over fewer hand-graded ones.
+- **Grade in code where you can.** Did the booking land in a valid slot for the right customer? Did the plan change match the request? Did it hand off on the emergency? Did it disclose it was AI? These are exact checks against system state after the conversation.
+- **Grade tone and helpfulness with a model or a person,** and sample live conversations for human review weekly.
+- **Use the right denominator.** Booking rate over conversations that could have booked; resolution rate over conversations the agent was allowed to resolve. Otherwise a wave of wrong numbers or out-of-scope requests looks like a collapse, and a policy that hands off more looks like a failure.
+- **Track cost per conversation.** Model tokens, telephony minutes and vendor fees next to the outcome, because a cheaper model that hands off twice as often isn't cheaper. [Cost & FinOps](/docs/operations/cost-and-finops) covers the dashboard.
 - **Include attacks.** Known injection attempts belong in the regression set ([AI & LLM Security](/docs/security/ai-security#design-rules)).
 
-Ship changes behind a [feature flag](/docs/delivery/feature-flags) to a slice of traffic, and compare the same metrics against the old version before rolling out.
+Ship changes behind a [feature flag](/docs/delivery/feature-flags) to a slice of traffic and compare the same metrics against the old version before rolling out.
 
 ## Auditing AI Actions
 
-When a customer says "your bot cancelled my subscription," "the AI did it" has to be the start of an answer, not the end. Record every AI-initiated action with the agent as its own actor type:
+When a customer says "your bot cancelled my subscription," "the AI did it" must start an answer, not end it. Record every AI-initiated action with the agent as its own actor type:
 
 ```json
 {
@@ -190,37 +190,37 @@ When a customer says "your bot cancelled my subscription," "the AI did it" has t
 }
 ```
 
-- **Who acted, as what.** An actor type distinct from users, staff and integrations, carrying the model and prompt version, so a behavior change can be traced to the release that caused it.
-- **What it tried, including what was refused.** Every tool call with inputs and results, denials and handoffs included. A cluster of denials is how you find a bad prompt or a missing permission.
-- **Who approved.** When a person accepted a draft or a proposal, record that person, the time and whether they edited it. An unreviewed AI draft and a confirmed record are different evidence.
+- **Who acted, as what.** An actor type distinct from users, staff and integrations, carrying model and prompt version, so a behavior change traces to the release that caused it.
+- **What it tried, including what was refused.** Every tool call with inputs and results, denials and handoffs included. A cluster of denials reveals a bad prompt or a missing permission.
+- **Who approved.** When a person accepted a draft or proposal, record who, when and whether they edited it. An unreviewed AI draft and a confirmed record are different evidence.
 - **What it saw and said.** The transcript (and recording, if any), linked from every record the conversation touched.
 - **Before and after,** through the same field-level history any user write gets.
 
-Write each record to the audit store in the same transaction as the action it describes, as [Audit Trails](/docs/building-blocks/audit-trails#not-logs-not-events) requires for any audited write. The outbox is a delivery queue, not evidence: if analytics or evals need to react, the same transaction can also write an [event](/docs/architecture/events), shaped for its consumers. The audit records answer disputes (what was promised), attribution (who made the sale), regulators, and debugging (which prompt version started cancelling instead of pausing).
+Write each record to the audit store in the same transaction as its action, as [Audit Trails](/docs/building-blocks/audit-trails#not-logs-not-events) requires for any audited write. The outbox is a delivery queue, not evidence. If analytics or evals need to react, the same transaction can also write an [event](/docs/architecture/events) shaped for them. The records answer disputes (what was promised), attribution (who made the sale), regulators, and debugging (which prompt version started cancelling instead of pausing).
 
 ## The AI's Promises Are the Business's Promises
 
-What the agent tells a customer binds you the way an employee's statement would. In a 2024 British Columbia Civil Resolution Tribunal case, an airline argued it shouldn't be liable for its website chatbot's description of a bereavement refund policy; the tribunal found the airline "did not take reasonable care to ensure its chatbot was accurate" and ordered it to pay.
+What the agent tells a customer binds you like an employee's statement. In a 2024 British Columbia Civil Resolution Tribunal case, an airline argued it wasn't liable for its website chatbot's description of a bereavement refund policy; the tribunal found the airline "did not take reasonable care to ensure its chatbot was accurate" and ordered it to pay.
 
 - **Constrain the agent to what you'd put in writing.** Prices, policies and deadlines come from tools that read the current catalog or policy, not from the model's memory or a stale knowledge base.
-- **Ground policy answers in a source** the agent cites, and keep that source versioned, so you can show what the policy said on the day.
-- **Keep the transcript** for as long as the commitment could be disputed.
+- **Ground policy answers in a source** the agent cites, versioned, so you can show what the policy said on the day.
+- **Keep the transcript** as long as the commitment could be disputed.
 
 ## Recordings and Transcripts Are Personal Data
 
-A transcript holds names, addresses, account details and whatever else customers say, and a recording holds their voice. Treat both as personal data from the start.
+A transcript holds names, addresses, account details and whatever else customers say; a recording holds their voice. Treat both as personal data from the start.
 
-- **Classify and redact.** Transcripts get a [classification](/docs/security/sensitive-data#classify-every-field), and card numbers, codes and government IDs are redacted before storage (better: never collected, per the identity section above).
+- **Classify and redact.** Transcripts get a [classification](/docs/security/sensitive-data#classify-every-field), and card numbers, codes and government IDs are redacted before storage (better: never collected, per the identity section).
 - **Retention and erasure.** Give transcripts and recordings a retention window tied to the records they support, and include them, plus every copy in eval sets and analytics, in the [erasure pipeline](/docs/building-blocks/data-retention#erasure-requests).
 - **Know where they go.** Your model provider and voice vendor are processors: check what they retain, for how long, and whether they may train on it, and put it in the contract ([GDPR & Privacy](/docs/compliance/gdpr#controllers-processors-and-the-dpa)).
 
 ## The Law, at a Pointer Level
 
-This is not legal advice, and the rules change quickly. [Consumer Contact](/docs/compliance/consumer-contact) covers them properly, and the state chatbot disclosure laws as they reach a store's support agent are in [Disclosure Laws](/books/commerce/customer-service#disclosure-laws); the engineering consequences are:
+This is not legal advice, and the rules change quickly. [Consumer Contact](/docs/compliance/consumer-contact) covers them properly, and state chatbot disclosure laws for a store's support agent are in [Disclosure Laws](/books/commerce/customer-service#disclosure-laws). The engineering consequences:
 
-- **AI voice on outbound calls is an artificial voice.** In February 2024 the FCC ruled that AI-generated voices are "artificial" under the Telephone Consumer Protection Act, so AI outbound calls need the called party's prior express consent, which for telemarketing means prior express written consent, plus identification and, for telemarketing, an opt-out. Check consent in code before the call is placed.
-- **Recording consent is state law.** Federal law permits recording with the consent of one party, but states including California, Florida and Washington require every party's consent. Announce recording on every call, everywhere, and you don't need a state table to get it right.
-- **AI disclosure is spreading.** The EU AI Act's Article 50 requires systems that interact with people to tell them they're dealing with an AI; under Article 113, its transparency obligations apply from 2 August 2026. The Digital Omnibus amendments (Regulation (EU) 2026/1744) kept that date, and gave generative systems already on the market a four-month grace period to mark their synthetic output, which ended on 2 December 2026. The same regulation moved the high-risk obligations for Annex III systems to 2 December 2027 ([EUR-Lex: Regulation (EU) 2026/1744](https://eur-lex.europa.eu/eli/reg/2026/1744/oj)); [EU AI Act](/docs/compliance/eu-ai-act) has the rest. Several US states have their own disclosure rules. The single behavior that satisfies them all: the agent says it's AI at the start, answers honestly when asked, and you log that it did.
+- **AI voice on outbound calls is an artificial voice.** In February 2024 the FCC ruled AI-generated voices "artificial" under the Telephone Consumer Protection Act, so AI outbound calls need the called party's prior express consent (prior express written consent for telemarketing), plus identification and, for telemarketing, an opt-out. Check consent in code before placing the call.
+- **Recording consent is state law.** Federal law permits recording with one party's consent, but states including California, Florida and Washington require every party's. Announce recording on every call, everywhere, and you don't need a state table.
+- **AI disclosure is spreading.** The EU AI Act's Article 50 requires systems that interact with people to tell them they're dealing with an AI; under Article 113, its transparency obligations apply from 2 August 2026. The Digital Omnibus amendments (Regulation (EU) 2026/1744) kept that date and gave generative systems already on the market a four-month grace period to mark synthetic output, which ended 2 December 2026. The same regulation moved Annex III high-risk obligations to 2 December 2027 ([EUR-Lex: Regulation (EU) 2026/1744](https://eur-lex.europa.eu/eli/reg/2026/1744/oj)); [EU AI Act](/docs/compliance/eu-ai-act) has the rest. Several US states have their own disclosure rules. One behavior satisfies them all: the agent says it's AI at the start, answers honestly when asked, and you log that it did.
 
 ## Checklist
 

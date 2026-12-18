@@ -7,7 +7,7 @@ order = 725
 tags = ["security", "penetration-testing", "bug-bounty", "tabletop", "testing"]
 +++
 
-Automated scanning finds what's already known. People find the rest: the authorization check that only fails for a deleted user, the password reset that trusts a header, the incident plan that assumes the person on vacation will answer. This page covers the three ways to put people on it: hire testers (pen tests), invite the public (disclosure programs and bounties), and rehearse your own response (tabletop exercises). Which kind of exercise fits which stage is in [Red, Blue & Purple Teams](/docs/security/security-teams).
+Scanners find what's already known. People find the rest: the authorization check that only fails for a deleted user, the password reset that trusts a header, the incident plan that assumes the person on vacation will answer. There are three ways to put people on it: hire testers (pen tests), invite the public (disclosure programs and bounties), and rehearse your response (tabletop exercises). Which exercise fits which stage is in [Red, Blue & Purple Teams](/docs/security/security-teams).
 
 ## Penetration Tests
 
@@ -15,39 +15,48 @@ A pen test is a time-boxed, scoped attempt by specialists to find exploitable we
 
 ### When
 
-- **Before launching something risky:** a new public API, a payments flow, multi-tenant data access, an AI agent with tools. Early enough that findings can still change the design.
-- **Yearly, for customers and compliance.** Enterprise security questionnaires ask for a recent third-party test; [SOC 2](/docs/compliance/soc-2) auditors look for one as evidence of testing.
+- **Before launching something risky:** a new public API, a payments flow, multi-tenant data access, an AI agent with tools, early enough that findings can still change the design.
+- **Yearly, for customers and compliance.** Enterprise questionnaires ask for a recent third-party test; [SOC 2](/docs/compliance/soc-2) auditors look for one as evidence of testing.
 - **After a major change:** a re-architecture, a new identity provider, moving clouds.
 
-[PCI DSS](/docs/compliance/pci-dss) makes it a requirement in the card data environment. Requirement 11.4.1 asks for a documented methodology covering the whole CDE perimeter, testing from inside and outside the network, application-layer testing for at least the vulnerabilities in 6.2.4, and retention of results for at least 12 months. Internal and external tests run "at least once every 12 months" and "after any significant infrastructure or application upgrade or change," by a qualified internal resource or third party with "organizational independence of the tester" (11.4.2, 11.4.3). Exploitable findings are fixed by risk and "penetration testing is repeated to verify the corrections" (11.4.4). If segmentation keeps systems out of scope, it's tested too: at least every 12 months for merchants and every six months for service providers (11.4.5, 11.4.6). v4.0.1 is the current version as I write; the PCI SSC [took comments on it](https://blog.pcisecuritystandards.org/request-for-comments-pci-data-security-standard-pci-dss-v4.0.1) from June 3 to July 20, 2026 to shape the next one, so check the document library.
+[PCI DSS](/docs/compliance/pci-dss) requires it in the card data environment:
+
+- **Methodology (11.4.1):** documented, covering the whole CDE perimeter, testing from inside and outside the network, application-layer testing for at least the vulnerabilities in 6.2.4, and results kept for at least 12 months.
+- **Frequency and tester (11.4.2, 11.4.3):** internal and external tests run "at least once every 12 months" and "after any significant infrastructure or application upgrade or change," by a qualified internal resource or third party with "organizational independence of the tester".
+- **Fixes (11.4.4):** exploitable findings are fixed by risk and "penetration testing is repeated to verify the corrections".
+- **Segmentation (11.4.5, 11.4.6):** segmentation that keeps systems out of scope is tested at least every 12 months for merchants, every six months for service providers.
+
+v4.0.1 is current as I write; the PCI SSC [took comments on it](https://blog.pcisecuritystandards.org/request-for-comments-pci-data-security-standard-pci-dss-v4.0.1) from June 3 to July 20, 2026 for the next version, so check the document library.
 
 ### Black, Grey or White Box
 
 | Approach | The tester gets | Good for |
 | -------- | --------------- | -------- |
-| **Black box** | A URL and nothing else | Seeing what an outsider finds in the first days; a weak use of paid hours |
+| **Black box** | A URL and nothing else | What an outsider finds in the first days; a weak use of paid hours |
 | **Grey box** | Accounts at each role, API docs | Most web and API tests; realistic for an authenticated attacker |
 | **White box** | Source code, architecture docs, accounts, an engineer to ask | The most findings per dollar |
 
-My default: **white box. Give them the code.** A real attacker has months; your tester has two weeks. Every day spent reverse-engineering your API from the outside is a day not spent on the authorization logic that matters. Hiding the source tests your obscurity, not your security, and source is one leaked laptop or contractor away from public anyway.
+My default: **white box. Give them the code.** A real attacker has months; your tester has two weeks, and every day spent reverse-engineering your API is a day not spent on the authorization logic that matters. Hiding the source tests your obscurity, not your security, and source is one leaked laptop or contractor from public anyway.
 
 ### Scoping
 
-A good scope names the targets, the roles to test as, the environment, what's off-limits and the dates, and says what you're worried about: "can tenant A read tenant B's invoices?" focuses a test far better than "test the app." Test against a production-like environment with production configuration; a staging stack with debug flags on produces findings you'll argue about. If you test production, agree rate limits and avoid destructive actions. Cloud providers publish testing policies; check that what's planned is allowed on their platform. For a web application or API, the [OWASP ASVS](https://asvs.owasp.org/) (5.0, May 2025) makes a good standard to test against: "verify ASVS L2, with source access" is a scope two vendors can quote the same way, and OWASP itself steers testers toward source-led rather than black-box testing ([Web Application Security](/docs/security/web-app-security)).
+A good scope names the targets, roles to test as, environment, what's off-limits and dates, and says what worries you: "can tenant A read tenant B's invoices?" focuses a test far better than "test the app."
+
+Test a production-like environment with production configuration; a staging stack with debug flags on produces findings you'll argue about. If you test production, agree rate limits and avoid destructive actions, and check the plan against your cloud providers' published testing policies. For a web application or API, test against the [OWASP ASVS](https://asvs.owasp.org/) (5.0, May 2025): "verify ASVS L2, with source access" is a scope two vendors quote the same way, and OWASP itself steers testers toward source-led over black-box testing ([Web Application Security](/docs/security/web-app-security)).
 
 ### Choosing a Vendor
 
 - **Credentials of the people, not the logo.** Ask who will do the work and what they've tested. Accreditations such as [CREST](https://www.crest-approved.org/), whose members "undergo rigorous audit and accreditation processes," are a floor, and some regulators and customers ask for them.
-- **A redacted sample report.** If the sample is scanner output with a cover page, that's what you'll get.
-- **Retest included** in the price, within a window long enough to fix things.
+- **A redacted sample report.** If it's scanner output with a cover page, that's what you'll get.
+- **Retest included** in the price, with a window long enough to fix things.
 - **Manual testing time** stated in the proposal. A cheap test is often an automated scan plus a day of review.
-- **Rotate firms every few years** so fresh eyes see the system, but not every year, or you lose the context a returning firm brings.
+- **Rotate firms every few years** for fresh eyes, not every year, or you lose a returning firm's context.
 
 ### Reading the Report
 
-Read the attack narratives before the severity table. The chain of three "medium" findings that reaches another tenant's data matters more than an isolated "high" in a debug endpoint. For each finding:
+Read the attack narratives before the severity table: a chain of three "medium" findings that reaches another tenant's data matters more than an isolated "high" in a debug endpoint. For each finding:
 
-1. **Reproduce it,** or ask the tester to, so the fix is verified against the real issue.
+1. **Reproduce it,** or have the tester do so, so the fix is verified against the real issue.
 2. **Ask what class of bug it is.** One missing authorization check usually means more; fix the pattern (a shared middleware, a lint rule) and the instance.
 3. **Put it on the normal remediation clock** from [Vulnerability Management](/docs/security/vulnerability-management), and track exceptions there.
 4. **Retest,** and keep the retest letter. Customers ask for "the pen test summary and evidence the findings were fixed," not the raw report.
@@ -56,22 +65,22 @@ Read the attack narratives before the severity table. The chain of three "medium
 
 ### A Disclosure Policy First
 
-Before paying anyone, make it safe and easy to report. A vulnerability disclosure program (VDP) is the published channel, scope and safe-harbor promise from [Receiving Reports](/docs/security/vulnerability-management#receiving-reports): a `security.txt`, a policy page, and a response commitment. HackerOne's definition is that a VDP "solely gives clear guidelines for how an organization would like to be notified," while a bounty "incentivizes external third parties" with money ([HackerOne: Vulnerability Disclosure Program](https://docs.hackerone.com/en/articles/8368965-vulnerability-disclosure-program-vdp)).
+Before paying anyone, make reporting safe and easy. Every company with a public surface needs a VDP; not every company needs a bounty.
 
-Every company with a public surface needs a VDP. Not every company needs a bounty.
+A vulnerability disclosure program (VDP) is the published channel, scope and safe-harbor promise from [Receiving Reports](/docs/security/vulnerability-management#receiving-reports): a `security.txt`, a policy page and a response commitment. Per HackerOne, a VDP "solely gives clear guidelines for how an organization would like to be notified," while a bounty "incentivizes external third parties" with money ([HackerOne: Vulnerability Disclosure Program](https://docs.hackerone.com/en/articles/8368965-vulnerability-disclosure-program-vdp)).
 
 ### Then a Bounty, Private Before Public
 
 A bounty buys continuous testing by many people, paid only for valid findings. It's worth it once you can **triage and fix quickly**: a bounty that sits on reports for weeks loses its best researchers and teaches the rest to disclose publicly.
 
-1. **Private program:** invite a small group of vetted researchers through a platform. You learn your report volume, duplicate rate and fix speed while the stakes are low.
-2. **Public program:** open it once you triage within days, fix on your published targets, and the private program has stopped finding easy bugs. Opening early buys you a flood of duplicates of what the private program already found.
+1. **Private program:** invite a small group of vetted researchers through a platform, and learn your report volume, duplicate rate and fix speed while stakes are low.
+2. **Public program:** open it once you triage within days, fix on your published targets, and the private program has stopped finding easy bugs. Opening early buys a flood of duplicates.
 
-Platforms such as [HackerOne](https://www.hackerone.com/), [Bugcrowd](https://www.bugcrowd.com/) and [Intigriti](https://www.intigriti.com/) (which emphasizes hosting data in Europe) run the payouts, researcher vetting, and usually a first-line triage service. Paying for triage is usually worth it; the platform filters out the obvious noise before your engineers see it.
+Platforms such as [HackerOne](https://www.hackerone.com/), [Bugcrowd](https://www.bugcrowd.com/) and [Intigriti](https://www.intigriti.com/) (which emphasizes hosting data in Europe) handle payouts, researcher vetting and usually first-line triage. Paying for triage is usually worth it: it filters obvious noise before your engineers see it.
 
 ### Payout Tables
 
-Publish a table so researchers know what a finding is worth before they invest the time, and so you don't negotiate every report:
+Publish a table so researchers know a finding's worth before investing time, and you don't negotiate every report:
 
 | Severity | Example | Payout |
 | -------- | ------- | ------ |
@@ -80,41 +89,41 @@ Publish a table so researchers know what a finding is worth before they invest t
 | Medium | CSRF on a sensitive action, IDOR on low-value data | |
 | Low | Information disclosure with limited impact | Lowest tier, or thanks only |
 
-The amounts are yours to set, and the platform can tell you what comparable programs pay. Set them so the critical tier is meaningful next to what the bug would cost you, and list what's out of scope (missing headers without impact, self-XSS, rate limits on marketing forms, scanner output) to keep the queue clean.
+You set the amounts; the platform knows what comparable programs pay. Make the critical tier meaningful next to what the bug would cost you, and list what's out of scope (missing headers without impact, self-XSS, rate limits on marketing forms, scanner output) to keep the queue clean.
 
 ### The Triage Load and AI Slop
 
-Budget engineering time for a bounty, not just payouts. Every report needs reading, reproducing, a severity call and a response, valid or not.
+Budget engineering time, not just payouts: every report needs reading, reproducing, a severity call and a response, valid or not.
 
-AI-generated reports have made that worse. The curl project ended its bug bounty on January 31, 2026: its confirmed-vulnerability rate had been above 15 percent and fell "to below 5%" from 2025 as AI-written reports arrived, and its maintainer wrote that "the never-ending slop submissions take a serious mental toll to manage" ([Daniel Stenberg: The end of the curl bug bounty](https://daniel.haxx.se/blog/2026/01/26/the-end-of-the-curl-bug-bounty/)). Ending the money didn't end the channel: curl still takes security reports, back on HackerOne from March 1, 2026, just without rewards ([Daniel Stenberg: curl security moves again](https://daniel.haxx.se/blog/2026/02/25/curl-security-moves-again/)). The problem was never AI-assisted research as such; it was the volume of confident, unverified reports that a cash reward invites. Defenses that work:
+AI-generated reports made that worse. The curl project ended its bug bounty on January 31, 2026. Its confirmed-vulnerability rate had been above 15 percent and fell "to below 5%" from 2025 as AI-written reports arrived, and its maintainer wrote that "the never-ending slop submissions take a serious mental toll to manage" ([Daniel Stenberg: The end of the curl bug bounty](https://daniel.haxx.se/blog/2026/01/26/the-end-of-the-curl-bug-bounty/)). curl still takes security reports, back on HackerOne from March 1, 2026, without rewards ([Daniel Stenberg: curl security moves again](https://daniel.haxx.se/blog/2026/02/25/curl-security-moves-again/)). The problem was never AI-assisted research; it was the volume of confident, unverified reports a cash reward invites. Defenses that work:
 
 - **Require a working proof of concept** against your system, not a description of what might happen.
 - **Close fast and consistently** with a template; rate-limit or ban repeat senders.
-- **Use the platform's triage and reputation filters,** or keep the program private longer.
+- **Use the platform's triage and reputation filters,** or stay private longer.
 - **Use AI on your side for the first pass** (deduping, checking whether a cited function exists), with a person deciding.
 
 ## Tabletop Exercises
 
-A tabletop is a discussion-based rehearsal of an incident: the people who'd respond sit together, a facilitator describes a scenario as it unfolds, and they talk through what they'd do. Nothing in production is touched. It finds the gaps a real incident would find (who can revoke that key? who approves the customer notice? where is the vendor's contact?) at the cost of an afternoon.
+A tabletop is a discussion-based incident rehearsal: the responders sit together, a facilitator describes a scenario as it unfolds, and they talk through what they'd do, touching nothing in production. For an afternoon's cost it finds the gaps a real incident would: who can revoke that key? who approves the customer notice? where is the vendor's contact?
 
 ### How to Run One
 
 - **Pick a scenario** that's plausible for you and exercises a decision, not just a technical fix.
-- **Write injects:** three to six updates released on a timeline ("09:40: a customer emails that their data is on a paste site"). Each forces a decision or escalation.
-- **Assign roles** as in [Incidents & Postmortems](/docs/operations/incident-response): incident commander, operations, communications, plus legal, leadership or support as the scenario needs. Include the actual people, not their managers.
-- **Timebox it:** 60 to 90 minutes. A facilitator keeps it moving and a note-taker records decisions and gaps.
+- **Write injects:** three to six updates released on a timeline ("09:40: a customer emails that their data is on a paste site"), each forcing a decision or escalation.
+- **Assign roles** as in [Incidents & Postmortems](/docs/operations/incident-response): incident commander, operations, communications, plus legal, leadership or support as needed. Include the actual people, not their managers.
+- **Timebox it:** 60 to 90 minutes, with a facilitator keeping pace and a note-taker recording decisions and gaps.
 - **Hotwash** right after: what worked, what didn't, what nobody knew.
 - **Action items** with owners and dates, tracked like postmortem actions. A tabletop with no actions either found nothing or wasn't honest.
 
-My default: a tabletop at least once a year, and quarterly once there's a security team or a regulator expects it, rotating scenarios and participants, with leadership in at least one a year. [CISA's Tabletop Exercise Packages](https://www.cisa.gov/resources-tools/services/cisa-tabletop-exercise-packages) are a free starting point: customizable scenarios, discussion questions, facilitator and participant roles, slide decks and an after-action report template, including ransomware and insider threat scenarios.
+My default: a tabletop at least yearly, quarterly once there's a security team or a regulator expects it, rotating scenarios and participants, with leadership in at least one a year. [CISA's Tabletop Exercise Packages](https://www.cisa.gov/resources-tools/services/cisa-tabletop-exercise-packages) are a free start: customizable scenarios, discussion questions, facilitator and participant roles, slide decks and an after-action report template, including ransomware and insider threat scenarios.
 
 ### Scenarios Worth Running
 
 - **A leaked cloud key.** A long-lived access key appears in a public repository; GitHub's secret scanning or the cloud provider emails you, and the key was used from an unfamiliar network an hour ago. Who revokes it, what did it reach, how do you find out? ([Secrets Management](/docs/security/secrets-management), [Cloud Account Hardening](/docs/security/cloud-hardening))
-- **Ransomware.** Laptops are encrypted and a ransom note arrives; the attacker claims to have copied a customer database. Are backups out of reach of the same credentials, and who decides on paying? ([Disaster Recovery](/docs/operations/disaster-recovery))
-- **A compromised AI agent.** An internal agent with access to the ticketing system and a code repository opens pull requests and sends messages after reading a poisoned document. How do you see what it did, revoke its access and review its changes? ([AI & LLM Security](/docs/security/ai-security))
-- **A vendor breach.** A SaaS vendor holding your customer data announces a breach, with few details. What data did they have, which contracts require notification, what do you tell customers before the vendor does? ([Vendor Security Reviews](/docs/security/vendor-security))
-- **A deepfake executive call.** Finance gets a video call from the "CFO" approving an urgent wire to a new supplier, voice and face convincing. Which control stops it, and who's allowed to say no to the CFO? ([Social Engineering](/docs/security/social-engineering))
+- **Ransomware.** Laptops are encrypted and a ransom note claims the attacker copied a customer database. Are backups out of reach of the same credentials, and who decides on paying? ([Disaster Recovery](/docs/operations/disaster-recovery))
+- **A compromised AI agent.** An internal agent with access to the ticketing system and a code repository reads a poisoned document, then opens pull requests and sends messages. How do you see what it did, revoke its access and review its changes? ([AI & LLM Security](/docs/security/ai-security))
+- **A vendor breach.** A SaaS vendor holding your customer data announces a breach with few details. What data did they have, which contracts require notification, what do you tell customers before the vendor does? ([Vendor Security Reviews](/docs/security/vendor-security))
+- **A deepfake executive call.** Finance gets a convincing video call from the "CFO" approving an urgent wire to a new supplier. Which control stops it, and who may say no to the CFO? ([Social Engineering](/docs/security/social-engineering))
 
 ### Template
 
@@ -148,15 +157,15 @@ Two or three sentences of starting state.
 
 ## Automated Testing in CI
 
-People are expensive; keep them for what tools can't find. The automated layer runs on every change:
+People are expensive; save them for what tools can't find. The automated layer runs on every change:
 
 - **Dependency and image scanning:** known vulnerabilities in what you ship. See [Dependencies & Upgrades](/docs/development/dependencies#supply-chain) and [Vulnerability Management](/docs/security/vulnerability-management).
-- **SAST** (static analysis), such as GitHub's CodeQL or Semgrep, on every pull request. OWASP is candid about the limits: tools "can automatically identify only a relatively small percentage of application security flaws" and produce "high numbers of false positives," and they're weak on authentication, access control and cryptography misuse ([OWASP: Source Code Analysis Tools](https://community.owasp.org/Source_Code_Analysis_Tools)). Tune the rules until findings are worth reading, and block only on the rules you trust.
-- **DAST** (dynamic scanning), such as [ZAP](https://www.zaproxy.org/), against a preview or staging deployment on a schedule. It finds missing headers and injection points; it rarely finds broken authorization.
+- **SAST** (static analysis), such as GitHub's CodeQL or Semgrep, on every pull request. OWASP is candid: tools "can automatically identify only a relatively small percentage of application security flaws" and produce "high numbers of false positives," and they're weak on authentication, access control and cryptography misuse ([OWASP: Source Code Analysis Tools](https://community.owasp.org/Source_Code_Analysis_Tools)). Tune rules until findings are worth reading, and block only on rules you trust.
+- **DAST** (dynamic scanning), such as [ZAP](https://www.zaproxy.org/), against a preview or staging deployment on a schedule. It finds missing headers and injection points, rarely broken authorization.
 - **Secret scanning** with push protection, so keys don't land in history. See [Secrets Management](/docs/security/secrets-management).
-- **Authorization tests** you write yourself: a test per endpoint that a user of tenant A gets a 404 for tenant B's object. No scanner knows your tenancy model; this is the test that catches what pen testers find most. See [API Security](/docs/security/api-security).
+- **Authorization tests** you write yourself: per endpoint, a tenant A user gets a 404 for tenant B's object. No scanner knows your tenancy model, and this catches what pen testers find most. See [API Security](/docs/security/api-security).
 
-Wire these into required checks as described in [CI Pipelines](/docs/delivery/ci-pipelines). A pen test that finds what CI could have found was money spent on the wrong layer.
+Wire these into required checks per [CI Pipelines](/docs/delivery/ci-pipelines). A pen test that finds what CI could have found was money spent on the wrong layer.
 
 ## References
 

@@ -7,13 +7,13 @@ tags = ["architecture", "audit", "compliance", "security", "records"]
 aliases = ["architecture/audit-trails", "audit-trails", "audit-log"]
 +++
 
-Sooner or later someone asks a question about the past and won't take your word for the answer. A player says support took back the gems he paid for. An enterprise customer's security team asks who exported their user list last Tuesday. A bank examiner asks who reversed a fee and why. A homeowner says nobody came, and the card issuer deciding her dispute wants proof. Current state can't answer any of these: "the balance is 120" says nothing about how it got there, or who made it so. An audit trail can, if it was written at the time, by the system, in a form nobody could quietly change afterwards.
+Someone will ask about the past and won't take your word for it. A player says support took back gems he paid for. An enterprise customer's security team asks who exported their user list last Tuesday. A bank examiner asks who reversed a fee and why. A homeowner says nobody came, and the card issuer deciding her dispute wants proof. Current state can't answer: "the balance is 120" says nothing about how it got there or who did it. An audit trail can, if the system wrote it at the time in a form nobody could quietly change.
 
-This chapter is how to build one: what each record holds, how to capture it so nothing slips past, how to make it tamper-evident, and how to hand it over. How long to keep it is in [Data Retention & Deletion](/docs/building-blocks/data-retention#retention-schedules-by-record-type).
+This chapter covers what each record holds, capturing it so nothing slips past, making it tamper-evident, and handing it over. Retention is in [Data Retention & Deletion](/docs/building-blocks/data-retention#retention-schedules-by-record-type).
 
 ## Not Logs, Not Events
 
-Three things get called "the log", and they have different jobs.
+Three things get called "the log", with different jobs.
 
 | | Application logs | Events | Audit trail |
 | --- | --- | --- | --- |
@@ -23,20 +23,20 @@ Three things get called "the log", and they have different jobs.
 | Kept | Days or weeks | Until delivered, then pruned | Years, by record type |
 | Changeable | Rotated and deleted freely | Relayed and pruned | Never, short of a governed purge |
 
-[Structured logs](/docs/observability/logs) are for diagnosis: they're sampled, rotated and deliberately free of sensitive data, which is exactly what an auditor can't accept. [Events](/docs/architecture/events) tell other systems what happened. The same transaction that changes a subscription may write `subscription.updated` to the [transactional outbox](/docs/architecture/events#the-transactional-outbox), but the outbox is a delivery queue: its rows are relayed and pruned, the relay can publish twice, and the event is shaped for consumers, often without before values or personal data. An audit trail built from the outbox has gaps exactly when delivery fails, and misses everything that isn't worth an event: a denied attempt, a read, an edit no other service cares about.
+[Structured logs](/docs/observability/logs) are for diagnosis: sampled, rotated and deliberately free of sensitive data, which an auditor can't accept. [Events](/docs/architecture/events) tell other systems what happened. The transaction that changes a subscription may write `subscription.updated` to the [transactional outbox](/docs/architecture/events#the-transactional-outbox), but the outbox is a delivery queue. Rows are relayed and pruned, the relay can publish twice, and events are shaped for consumers, often without before values or personal data. So an audit trail built from it has gaps exactly when delivery fails, and it misses whatever isn't worth an event: a denied attempt, a read, an edit no other service cares about.
 
-My rule: **events tell other systems what happened; the audit store proves it.** They can be written in the same transaction, and usually are, but they're separate tables with separate owners.
+My rule: **events tell other systems what happened; the audit store proves it.** They're usually written in the same transaction, but they're separate tables with separate owners.
 
 ## What a Record Holds
 
-The [OWASP Logging Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html) organizes event attributes as when, where, who and what. An audit record needs those and two more:
+The [OWASP Logging Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html) organizes event attributes as when, where, who and what. An audit record needs two more:
 
 - **Who:** the actor, typed (below).
 - **What:** the action, the entity and its ID, and the **before and after** value of each changed field.
-- **When:** when it happened and when the server recorded it. They differ for offline clients and queued work, and both matter.
-- **Where:** the app and its version, the IP address, and for physical work the device and its location.
-- **Why:** a reason code where the action needs one (a manual credit, a ban, a time edit, a price override), the ticket or case it came from, and the [request ID](/docs/observability/overview#request-ids) that ties it to every other record from the same action.
-- **Under which rules:** the version of the policy, price list, terms or model that applied, because a decision is only explainable against the rules that made it.
+- **When:** when it happened and when the server recorded it. Both matter; they differ for offline clients and queued work.
+- **Where:** the app and version, the IP address, and for physical work the device and location.
+- **Why:** a reason code where the action needs one (a manual credit, a ban, a time edit, a price override), the source ticket or case, and the [request ID](/docs/observability/overview#request-ids) tying it to every other record from the same action.
+- **Under which rules:** the policy, price list, terms or model version that applied, because a decision is only explainable against the rules that made it.
 
 A support agent compensating a player for a purchase that never arrived:
 
@@ -64,7 +64,7 @@ A support agent compensating a player for a purchase that never arrived:
 }
 ```
 
-IDs are [UUID v7](/docs/fundamentals/identifier-conventions), times are UTC [RFC 3339](/docs/fundamentals/time), field names follow the [JSON conventions](/docs/requests/json-conventions). Store `changes` as a structured diff, not a sentence, because you'll query it: "every grant over 1,000 gems by this agent this month" is a filter, not a regex. Never put secrets, tokens or card numbers in it ([Sensitive Data](/docs/security/sensitive-data)), and keep personal data out where an ID will do, which matters again under [erasure](#privacy-erasure-and-the-audit-store).
+IDs are [UUID v7](/docs/fundamentals/identifier-conventions), times are UTC [RFC 3339](/docs/fundamentals/time), field names follow the [JSON conventions](/docs/requests/json-conventions). Store `changes` as a structured diff, not a sentence, because you'll query it: "every grant over 1,000 gems by this agent this month" is a filter, not a regex. Never put secrets, tokens or card numbers in it ([Sensitive Data](/docs/security/sensitive-data)), and use an ID instead of personal data where you can, which matters under [erasure](#privacy-erasure-and-the-audit-store).
 
 ### Typed Actors
 
@@ -78,7 +78,7 @@ IDs are [UUID v7](/docs/fundamentals/identifier-conventions), times are UTC [RFC
 | `service` | A scheduled job, a trigger rule, another internal service | Job name and run ID |
 | `ai_agent` | A model acting through tools | Agent name, model version, prompt version, and the human who approved, if any |
 
-Two cases need both identities. **Support acting for someone** ("log in as this customer") records the staff member as the actor and the customer in `on_behalf_of`, never the customer alone; [Support Access](/docs/security/support-access) covers the access rules around it. **Automation started by a person** (a bulk import, an approved AI draft) records the job or agent as the actor and the person who started or approved it. When a SaaS admin's bulk role change goes wrong, "service changed 4,000 users" is useless; "the import job run by this admin changed them" is an answer.
+Two cases need both identities. **Support acting for someone** ("log in as this customer") records the staff member as actor and the customer in `on_behalf_of`, never the customer alone; [Support Access](/docs/security/support-access) covers the access rules. **Automation started by a person** (a bulk import, an approved AI draft) records the job or agent as actor plus the person who started or approved it. When a SaaS admin's bulk role change goes wrong, "service changed 4,000 users" is useless; "the import job run by this admin changed them" is an answer.
 
 ## Capturing It
 
@@ -89,7 +89,7 @@ Two cases need both identities. **Support acting for someone** ("log in as this 
 | **Change data capture** | A reader such as [Debezium](https://debezium.io/documentation/reference/stable/features.html) streams the database's log, including deletes and, depending on configuration, prior row state and the transaction ID | No application changes; can feed a separate audit store | Same blind spot on intent; another system to run ([Data Pipelines](/docs/data/data-pipelines#change-data-capture)) |
 | **Event sourcing** | The [event log is the source of truth](https://martinfowler.com/eaaDev/EventSourcing.html) and current state is derived from it | The history is the system, intent in every event, any past state rebuildable | A large architectural commitment, with old event schemas to carry forever |
 
-I default to two layers. **Application entries** are inserted in the **same transaction** as the change, so the change and its record commit together or not at all. Underneath, **row-level capture** (triggers or CDC) on the tables that matter catches anything the application forgot, including the direct database fix at 2 a.m. The two join on transaction ID, and a row change with no matching application entry is itself worth an alert.
+I default to two layers. **Application entries** are inserted in the **same transaction** as the change, so both commit or neither does. Underneath, **row-level capture** (triggers or CDC) on the tables that matter catches anything the application forgot, including the direct database fix at 2 a.m. The two join on transaction ID; a row change with no matching application entry is worth an alert.
 
 ```sql
 BEGIN;
@@ -104,39 +104,39 @@ VALUES ($5, 'subscription.updated', $1, $6, NOW());
 COMMIT;
 ```
 
-`SET LOCAL` scopes the actor to the transaction, the same technique [Multi-Tenancy](/docs/architecture/multi-tenancy#enforce-it-in-the-database) uses for the tenant, so a pooled connection can't leak one request's actor into the next.
+`SET LOCAL` scopes the actor to the transaction, as [Multi-Tenancy](/docs/architecture/multi-tenancy#enforce-it-in-the-database) does for the tenant, so a pooled connection can't leak one request's actor into the next.
 
-Never write the audit entry after the commit from a background job. It works in testing and fails exactly when the system is struggling, which is when the history matters most.
+Never write the audit entry after the commit from a background job. It works in testing and fails when the system is struggling, which is when the history matters most.
 
 Event sourcing pays for itself where the history *is* the product: the money [ledger](/docs/money/payment-states#append-only-records), consent, agreements. Not everywhere.
 
-**Offline clients** record their own audit entries with device time, a monotonic sequence number and, where it matters, location, and upload them as they happened, rather than the server inventing them at sync time. When the server rejects or merges a stale offline edit, that resolution is an audit entry too.
+**Offline clients** record their own audit entries with device time, a monotonic sequence number and, where it matters, location, and upload them as they happened; the server doesn't invent them at sync time. When the server rejects or merges a stale offline edit, that resolution is an audit entry too.
 
 ## Amend, Don't Overwrite
 
-Records get corrected: a bank fee charged in error, a wrong ban, an order shipped to the wrong address. The question is how the change is kept.
+Records get corrected: a bank fee charged in error, a wrong ban, an order shipped to the wrong address. What matters is how the change is kept.
 
 - **Corrections are new versions or new entries.** The [ledger rule](/docs/money/payment-states#append-only-records) generalizes: a reversed fee is a reversal plus a correct entry, not an edited amount. A lifted ban is an `unban` with its own actor and reason, not a deleted `ban`.
-- **A decision that's reviewed gets a second decision.** A fraud reviewer approving a held payment adds a decision rather than overwriting the model's; a manager overturning a moderator does the same.
+- **A reviewed decision gets a second decision.** A fraud reviewer approving a held payment adds a decision rather than overwriting the model's; so does a manager overturning a moderator.
 - **Seal what's final.** When a record reaches a final state (an order fulfilled, a claim settled, a month closed), store a hash over its canonical form. Later edits are amendments with a required reason, and the original stays readable.
-- **Restrict who can amend what,** and make the restriction tighter as the record ages and matters more: a same-day note is easy, an edit on a billed or disputed record needs a manager.
+- **Restrict who can amend what,** tighter as the record ages and matters more: a same-day note is easy; an edit on a billed or disputed record needs a manager.
 
 ## Snapshot What Changes Underneath You
 
-A record that points at mutable data changes when the data does. An invoice line with a foreign key to the current price shows this year's price on last year's invoice. Snapshot at the moment of the fact:
+A record pointing at mutable data changes when the data does: an invoice line with a foreign key to the current price shows this year's price on last year's invoice. Snapshot at the moment of the fact:
 
 - **Prices and rates:** the amount, discount and tax rate used, and the price list version.
 - **Terms and documents:** the exact version a customer accepted, stored as the rendered file with a content hash.
-- **Credentials and assignments:** the license, role or team in effect that day, so a renewal or a reorganization doesn't rewrite history.
+- **Credentials and assignments:** the license, role or team in effect that day, so a renewal or reorganization doesn't rewrite history.
 - **Rules:** the policy or model version that made a decision.
 
-Snapshots cost storage. Store each immutable version once, addressed by its hash, and reference the hash.
+To limit storage, store each immutable version once, addressed by its hash, and reference the hash.
 
 ## Automated and AI Decisions
 
-A decision made by code needs a better record than one made by a person, because nobody can be asked afterwards what they were thinking. A fraud decision records its score, the rules that matched and the model version ([Fraud & Risk](/books/payments/fraud-and-risk#auditable-decisions) has an example). A rate-limit block, an automatic account suspension or a matchmaking ban records the signal and threshold that triggered it.
+A decision made by code needs a better record than a person's, because nobody can be asked afterwards what they were thinking. A fraud decision records its score, matched rules and model version ([Fraud & Risk](/books/payments/fraud-and-risk#auditable-decisions) has an example). A rate-limit block, automatic account suspension or matchmaking ban records the signal and threshold that triggered it.
 
-AI agents add more, because they act through tools on a user's or the business's behalf:
+AI agents need more, because they act through tools on a user's or the business's behalf:
 
 ```json
 {
@@ -156,38 +156,38 @@ AI agents add more, because they act through tools on a user's or the business's
 ```
 
 - **Which version acted,** so a behavior change traces to a prompt or model release.
-- **Every tool call, including refusals.** A pattern of denials is how you find a bad prompt or a gap in what the tools allow.
+- **Every tool call, including refusals.** A pattern of denials reveals a bad prompt or a gap in what the tools allow.
 - **Who approved,** and whether they edited the draft. An unreviewed AI draft and a human-confirmed record are different evidence.
 - **The transcript,** linked from every record the conversation touched, kept as long as those records.
 
-[AI & LLM Security](/docs/security/ai-security#agents-tools-and-mcp) covers keeping those tools narrow in the first place.
+[AI & LLM Security](/docs/security/ai-security#agents-tools-and-mcp) covers keeping those tools narrow.
 
 ## Make It Tamper-Evident
 
 An audit trail the business can edit is evidence of nothing. OWASP calls for tamper detection, copying logs to read-only media and monitoring access to them. Layer it:
 
 1. **Append-only by permission.** The application's role can `INSERT` into audit tables, never `UPDATE` or `DELETE`. Only a separate retention job can purge, and only expired records under no hold.
-2. **Hash chaining.** Each record stores the hash of the previous record in its partition (per tenant, per day), so altering or removing one breaks every hash after it. Publish each day's chain head somewhere the database's operators can't rewrite. When third parties must verify the log themselves, a Merkle-tree log in the style of [Certificate Transparency (RFC 6962)](https://www.rfc-editor.org/rfc/rfc6962) adds inclusion proofs (this record is in the log) and consistency proofs (the log has only been appended to).
-3. **Write-once storage.** Ship sealed partitions to WORM storage. [S3 Object Lock](https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lock.html) has *compliance* mode, where no user, including the account's root user, can delete a locked version or shorten its retention, *governance* mode, which users with a bypass permission can override, and legal holds that last until removed.
-4. **Alert when logging stops.** OWASP asks you to detect whether logging has stopped. Alert when a tenant's audit volume drops to zero, when a chain fails to verify, and when anyone changes retention settings. The same rule for cloud and identity logs, and the other alerts worth a page, are in [Security Logging & Detection](/docs/security/detection).
+2. **Hash chaining.** Each record stores the hash of the previous record in its partition (per tenant, per day), so altering or removing one breaks every later hash. Publish each day's chain head where the database's operators can't rewrite it. When third parties must verify the log themselves, a Merkle-tree log like [Certificate Transparency (RFC 6962)](https://www.rfc-editor.org/rfc/rfc6962) adds inclusion proofs (this record is in the log) and consistency proofs (the log has only been appended to).
+3. **Write-once storage.** Ship sealed partitions to WORM storage. [S3 Object Lock](https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lock.html) has *compliance* mode, where no user, including the account's root user, can delete a locked version or shorten its retention; *governance* mode, which users with a bypass permission can override; and legal holds that last until removed.
+4. **Alert when logging stops.** OWASP asks you to detect stopped logging. Alert when a tenant's audit volume drops to zero, a chain fails to verify, or anyone changes retention settings. The same rule for cloud and identity logs, and other alerts worth a page, are in [Security Logging & Detection](/docs/security/detection).
 
 ## Log Access, Not Just Changes
 
-Who *looked* matters as much as who changed: a departing salesperson exporting the customer list, a support agent browsing a celebrity's account, a contractor reading payroll. At minimum, log every export and bulk download, every view of sensitive fields, every impersonation, every permission change and every authentication event ([Authentication](/docs/security/authentication#audit-every-auth-event)). OWASP's list of events worth logging includes data import and export, access to sensitive data and user administration.
+Who *looked* matters as much as who changed: a departing salesperson exporting the customer list, a support agent browsing a celebrity's account, a contractor reading payroll. At minimum, log every export and bulk download, view of sensitive fields, impersonation, permission change and authentication event ([Authentication](/docs/security/authentication#audit-every-auth-event)); OWASP's list of events worth logging likewise includes data import and export, access to sensitive data and user administration.
 
-At the database, PostgreSQL's [pgAudit](https://github.com/pgaudit/pgaudit) logs statements by class (`READ`, `WRITE`, `ROLE`, `DDL` and others) or per table, which catches the read nobody routed through the application. Access logs are large; keep them on a shorter schedule than business records unless a rule says otherwise, but not shorter than the security log default in [Security Logging & Detection](/docs/security/detection#retention-longer-than-dwell-time) (a year searchable, 18 months archived) for data-access logs on sensitive stores.
+At the database, PostgreSQL's [pgAudit](https://github.com/pgaudit/pgaudit) logs statements by class (`READ`, `WRITE`, `ROLE`, `DDL` and others) or per table, catching reads nobody routed through the application. Access logs are large, so keep them on a shorter schedule than business records unless a rule says otherwise. The exception is data-access logs on sensitive stores: keep those no shorter than the security log default in [Security Logging & Detection](/docs/security/detection#retention-longer-than-dwell-time) (a year searchable, 18 months archived).
 
 ## Privacy Erasure and the Audit Store
 
-A deletion request and a multi-year retention rule meet in the audit store. Keep identity out of audit records (an ID, never a name or email), so erasing the person's profile leaves facts without identity, and crypto-shred personal fields that can't be separated. [Data Retention & Deletion](/docs/building-blocks/data-retention#erasure-vs-append-only-records) has the patterns and the GDPR exceptions that allow it. Record the erasure itself as an audit entry: what was removed, what was kept, and under which exception.
+Deletion requests and multi-year retention meet in the audit store. Keep identity out of audit records (an ID, never a name or email), so erasing the profile leaves facts without identity, and crypto-shred personal fields that can't be separated. [Data Retention & Deletion](/docs/building-blocks/data-retention#erasure-vs-append-only-records) has the patterns and the GDPR exceptions that allow it. Record the erasure as an audit entry: what was removed, what was kept, and under which exception.
 
 ## Producing Records
 
-When a regulator, an auditor or opposing counsel asks, three things have to already work.
+When a regulator, auditor or opposing counsel asks, three things must already work.
 
-- **Legal holds.** A hold stops every purge for the matching people, accounts, date ranges and record types, and placing and releasing it are audited. The cost of getting this wrong is in [Data Retention](/docs/building-blocks/data-retention#retention-schedules-by-record-type).
-- **Scoped exports.** Requests come by person, account, agent, date range or record type. Build those cuts ahead of time, in readable formats, with times rendered in the relevant local zone and the zone stated: a reader shown UTC will conclude the 7 p.m. call happened at 2 a.m.
-- **A manifest.** Every export carries who requested it, the query, the record count and a hash of each file, so you can later show exactly what you produced and that it hasn't changed. The export is an audit entry too.
+- **Legal holds.** A hold stops every purge for the matching people, accounts, date ranges and record types; placing and releasing it are audited. The cost of getting this wrong is in [Data Retention](/docs/building-blocks/data-retention#retention-schedules-by-record-type).
+- **Scoped exports.** Requests come by person, account, agent, date range or record type. Build those cuts ahead of time, in readable formats, with times in the relevant local zone and the zone stated: a reader shown UTC will conclude the 7 p.m. call happened at 2 a.m.
+- **A manifest.** Every export carries the requester, the query, the record count and a hash of each file, so you can show exactly what you produced and that it hasn't changed. The export is an audit entry too.
 
 ## What Goes Wrong
 
@@ -199,7 +199,7 @@ When a regulator, an auditor or opposing counsel asks, three things have to alre
 
 ## Auditing the Audit Trail
 
-The audit system needs its own record: changes to retention schedules and who approved them, holds placed and released, exports and who ran them, chain verification results, every privileged read of the raw store, and every purge with its counts. Review them on a schedule, as a [SOC 2](/docs/compliance/soc-2#what-auditors-test) auditor will.
+The audit system needs its own record: retention schedule changes and their approvers, holds placed and released, exports and who ran them, chain verification results, every privileged read of the raw store, and every purge with its counts. Review them on a schedule, as a [SOC 2](/docs/compliance/soc-2#what-auditors-test) auditor will.
 
 ## Checklist
 
@@ -214,7 +214,7 @@ The audit system needs its own record: changes to retention schedules and who ap
 - **Access logging** for exports, sensitive reads, impersonation and permission changes.
 - **Retention by record type with legal holds,** and scoped exports with manifests.
 
-For one industry's application of all this, with the regulators and record types involved, see [Audit Trails & Records](/books/field-operations/audit-trails-and-records) in the field operations volume.
+For one industry's version, with its regulators and record types, see [Audit Trails & Records](/books/field-operations/audit-trails-and-records) in the field operations volume.
 
 ## References
 

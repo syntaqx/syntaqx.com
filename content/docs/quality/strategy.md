@@ -6,31 +6,31 @@ order = 1051
 tags = ["quality", "testing", "process", "risk"]
 +++
 
-Quality isn't the absence of bugs. It's fitness for purpose: the software does what the people relying on it need, reliably enough, fast enough, safely enough, and keeps doing it as it changes. Jerry Weinberg put it as "value to some person", and the useful part of that definition is the question it forces: which person, and what do they value? A payments ledger and a marketing page have different answers, so they get different amounts of testing.
+Quality isn't the absence of bugs. It's fitness for purpose: the software does what the people relying on it need, reliably enough, fast enough and safely enough, and keeps doing it as it changes. Jerry Weinberg called it "value to some person", which forces the question: which person, and what do they value? A payments ledger and a marketing page answer differently, so they get different amounts of testing.
 
-A quality strategy is the set of decisions about where to spend effort so the answer stays true. This doc is the map; the rest of the section has the detail.
+A quality strategy decides where to spend effort to keep that answer true. This doc is the map; the rest of the section has the detail.
 
 ## Whole Team, Not a Gate
 
-The traditional model puts quality at the end: developers build, a QA team tests, and a release ships when QA signs off. It fails in predictable ways.
+The traditional model puts quality at the end: developers build, QA tests and signs off, the release ships. It fails predictably.
 
-- **Feedback arrives late.** A defect found a week after the code was written costs a context switch, a re-read and a re-test. Found in review or by a unit test, it costs minutes.
-- **Responsibility moves.** When someone downstream is paid to find bugs, the people writing the code stop looking for them. "QA will catch it" is a design decision nobody admits to making.
-- **The gate becomes the bottleneck.** Testing a batch of changes at the end means batching changes, which means bigger releases, which means more to test. It's the opposite of [deploying every merge](/docs/delivery/ci-pipelines#delivery-vs-deployment).
-- **Testers can only check what they can see.** A tester at the end sees the UI. They can't see the missing database constraint, the retry without an [idempotency key](/docs/requests/idempotency), or the race that shows up once in fifty runs.
+- **Feedback arrives late.** A defect found a week after it was written costs a context switch, a re-read and a re-test; found in review or by a unit test, minutes.
+- **Responsibility moves.** When someone downstream is paid to find bugs, the people writing the code stop looking. "QA will catch it" is a design decision nobody admits to making.
+- **The gate becomes the bottleneck.** Testing at the end means batching changes, so bigger releases, so more to test: the opposite of [deploying every merge](/docs/delivery/ci-pipelines#delivery-vs-deployment).
+- **Testers can only check what they can see.** A tester at the end sees the UI, not the missing database constraint, the retry without an [idempotency key](/docs/requests/idempotency), or the race that shows up once in fifty runs.
 
 My rule: **the team that writes the code owns its quality**, including the tests, the release decision and what happens in production. Nobody downstream signs off. Quality specialists, where they exist, make the team better at it; they don't do it for them.
 
 ## What Quality Engineers Are For
 
-Dedicated QA engineers, SDETs and quality engineers earn their place when they do the things a feature team doesn't do well on its own:
+QA engineers, SDETs and quality engineers earn their place doing what a feature team doesn't do well on its own:
 
-- **Risk analysis.** Looking at a design and asking what breaks: the edge cases, the failure modes, the user who does it in the wrong order. This is most valuable before the code exists.
+- **Risk analysis.** Looking at a design and asking what breaks: edge cases, failure modes, the user who does it in the wrong order. Most valuable before the code exists.
 - **Exploratory testing.** Skilled, structured investigation of a running system to find what nobody wrote a test for. See [Manual & Exploratory Testing](/docs/quality/exploratory-testing).
 - **Tooling and infrastructure.** Test harnesses, [test data and environments](/docs/quality/test-data), device labs, visual diffing, flake tracking: shared things every team needs and no single team builds well.
-- **Coaching.** Teaching developers to write tests that catch bugs rather than tests that execute lines, and reviewing test plans the way a senior engineer reviews code.
+- **Coaching.** Teaching developers to write tests that catch bugs rather than execute lines, and reviewing test plans the way a senior engineer reviews code.
 
-What they shouldn't be is the team's manual regression suite. A person re-running the same checklist every release is a script that hasn't been written yet.
+They shouldn't be the team's manual regression suite. A person re-running the same checklist every release is a script that hasn't been written yet.
 
 | Shape | How it works | Good at | Watch for |
 | ----- | ------------ | ------- | --------- |
@@ -38,11 +38,11 @@ What they shouldn't be is the team's manual regression suite. A person re-runnin
 | **Central** | A quality team serves many product teams | Shared tooling, consistent practice, platform work | Becoming a gate; distance from the code |
 | **None** | Developers own all of it | No handoffs, full ownership | Nobody with exploratory or tooling depth; testing only what's easy |
 
-My default: **embedded quality engineers with a small central group for shared tooling**, and a ratio low enough that the embedded engineer can't become the tester for everyone. With no specialists at all, make exploratory testing and test tooling someone's named, scheduled responsibility, or neither will happen.
+My default: **embedded quality engineers with a small central group for shared tooling**, at a ratio low enough that the embedded engineer can't become everyone's tester. With no specialists, make exploratory testing and test tooling someone's named, scheduled responsibility, or neither will happen.
 
 ## Shift Left and Shift Right
 
-Both terms describe moving quality work away from the single gate before release. They're complements, not rivals.
+Both move quality work away from a single gate before release. They're complements, not rivals.
 
 **Shift left** catches defects earlier, where they're cheaper:
 
@@ -51,21 +51,21 @@ Both terms describe moving quality work away from the single gate before release
 - **Review.** A [reviewer](/docs/development/commits-and-reviews#reviewing) checks that the tests cover the risk, not just that tests exist.
 - **Tests with the code.** In the same pull request, never "in a follow-up".
 
-**Shift right** accepts that production is the only environment that's really production, and tests there safely:
+**Shift right** accepts that only production is production, and tests there safely:
 
 - **Observability.** Errors, latency and business events watched per release. See [Observability](/docs/observability/overview).
 - **Canaries.** A small slice of traffic on the new version, [judged automatically](/docs/delivery/deployment-strategies#let-the-canary-be-judged-automatically).
 - **Feature flags.** Code deployed dark, released gradually, and turned off in seconds. See [Feature Flags](/docs/delivery/feature-flags).
 - **Experiments.** Measuring whether a change made things better, with [guardrail metrics](/docs/telemetry/experimentation#guardrail-metrics) that catch the ones that made things worse.
 
-Shift left finds the defects you can anticipate. Shift right finds the ones you can't, and limits how many users meet them. A team doing only the first ships surprises to everyone at once; a team doing only the second uses customers as its test suite.
+Shift left finds the defects you can anticipate; shift right finds the ones you can't and limits how many users meet them. A team doing only the first ships surprises to everyone at once; one doing only the second uses customers as its test suite.
 
 ## Risk-Based Testing
 
-Not everything deserves the same depth. Testing effort should follow risk: how likely a change is to break something, times how bad it is if it does.
+Testing effort should follow risk: how likely a change is to break something, times how bad it is if it does.
 
-- **Likelihood** goes up with complexity, churn, new technology, unclear requirements, many integrations, and code nobody on the team wrote.
-- **Impact** goes up with money, data loss or corruption, security and privacy, legal exposure, the number of users affected, and how hard the damage is to undo.
+- **Likelihood** rises with complexity, churn, new technology, unclear requirements, many integrations, and code nobody on the team wrote.
+- **Impact** rises with money, data loss or corruption, security and privacy, legal exposure, the number of users affected, and how hard the damage is to undo.
 
 My tiers, decided per feature or component and written down where the team can see them (the [service catalog](/docs/development/code-ownership#the-service-catalog) is a good home):
 
@@ -74,20 +74,20 @@ My tiers, decided per feature or component and written down where the team can s
 | **Critical** | Money movement, auth, data deletion, anything irreversible | Unit tests on every rule and transition, integration tests on every failure path, contract tests, exploratory session before release, canary with automatic rollback, a named reviewer who knows the domain |
 | **High** | Core user journeys, public APIs, data migrations | Unit and integration tests, an end-to-end test of the journey, contract tests at boundaries, progressive rollout behind a flag |
 | **Medium** | Most product features | Unit and integration tests at the lowest level that catches the bug, standard review, standard rollout |
-| **Low** | Internal tools, copy changes, easily reverted UI | Static checks and the tests that are cheap to write; rely on review and fast rollback |
+| **Low** | Internal tools, copy changes, easily reverted UI | Static checks and cheap tests; rely on review and fast rollback |
 
-Two rules keep this honest. **Tiers are about impact, not effort**: a change being small doesn't make it low risk if it touches money. And **a change takes the tier of the riskiest thing it touches**, so a "simple" refactor of a payment path is critical.
+Two rules. **Tiers are about impact, not effort:** a small change isn't low risk if it touches money. And **a change takes the tier of the riskiest thing it touches**, so a "simple" refactor of a payment path is critical.
 
 ## The Testing Quadrants
 
-Brian Marick's agile testing matrix, later refined into four quadrants by Lisa Crispin and Janet Gregory, sorts tests on two axes: whether a test faces the business or the technology, and whether it supports the team while building or critiques the finished product. It's useful as a checklist for gaps, because most teams over-invest in one quadrant and forget another exists. Crispin is explicit that the numbering implies no order.
+The testing quadrants are a checklist for gaps, because most teams over-invest in one quadrant and forget another. They sort tests on two axes: business or technology facing, and supporting the team while building or critiquing the finished product. They come from Brian Marick's agile testing matrix, refined by Lisa Crispin and Janet Gregory; Crispin is explicit that the numbering implies no order.
 
 | | Supports the team | Critiques the product |
 | --- | --- | --- |
 | **Business facing** | Q2: examples and acceptance tests for stories, functional tests, prototypes | Q3: [exploratory testing](/docs/quality/exploratory-testing), usability, user acceptance, betas |
 | **Technology facing** | Q1: [unit, integration and contract tests](/docs/quality/testing#test-types) | Q4: [load and performance](/docs/quality/load-testing), security ([scanning](/docs/security/vulnerability-management) and [pen tests](/docs/security/security-testing)), [accessibility](/docs/frontend/accessibility#testing), other "-ilities" |
 
-The left column is mostly automated and runs on every change. The right column needs judgment and usually a running system. A suite that's all Q1 is fast and green while users struggle; a team that's all Q3 finds bugs but can't change code safely.
+The left column is mostly automated and runs on every change; the right needs judgment and usually a running system. A suite that's all Q1 is fast and green while users struggle; a team that's all Q3 finds bugs but can't change code safely.
 
 ## Where It's Covered
 

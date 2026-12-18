@@ -6,9 +6,9 @@ order = 707
 tags = ["security", "csp", "headers", "browser"]
 +++
 
-Your code will eventually have a bug that lets an attacker inject something: a script through an unescaped field, or a compromised third-party library. Security headers decide how much that bug can do. They tell the browser what your site may load, run and share, so the browser refuses the rest even when your code doesn't.
+Eventually your code will let an attacker inject something: a script through an unescaped field, or a compromised third-party library. Security headers limit what that bug can do by telling the browser what your site may load, run and share; the browser refuses the rest even when your code doesn't.
 
-They're cheap: a handful of headers set once at the edge. The one that matters most, Content Security Policy, is the one most sites skip, because it's the only one that can break things.
+They're a handful of headers set once at the edge. The one that matters most, Content Security Policy, is the one most sites skip, because it's the only one that can break things.
 
 ## The Baseline
 
@@ -26,13 +26,13 @@ Every HTML response carries these:
 
 ## HSTS and Preload
 
-`Strict-Transport-Security` tells the browser to use HTTPS for your domain for `max-age` seconds, even if someone types `http://` or follows an old link. Without it, the first request on a coffee-shop network can be intercepted and kept on plain HTTP.
+`Strict-Transport-Security` makes the browser use HTTPS for your domain for `max-age` seconds, even for a typed `http://` or an old link. Without it, the first request on a coffee-shop network can be intercepted and kept on plain HTTP.
 
-HSTS only protects visits after the browser has seen the header once. The [HSTS preload list](https://hstspreload.org/) closes that gap by shipping your domain inside browsers as HTTPS-only, and requires a `max-age` of at least one year (`31536000`), `includeSubDomains` and `preload`. It's hard to undo: removal takes a browser release cycle, and every subdomain is forced onto HTTPS, so confirm every one, including forgotten internal ones, serves HTTPS before you submit.
+HSTS only protects visits after the browser has seen the header once. The [HSTS preload list](https://hstspreload.org/) closes that gap by shipping your domain inside browsers as HTTPS-only; it requires a `max-age` of at least one year (`31536000`), `includeSubDomains` and `preload`. It's hard to undo: removal takes a browser release cycle, and every subdomain is forced onto HTTPS, so confirm every one (including forgotten internal ones) serves HTTPS before you submit.
 
 ## Content Security Policy
 
-CSP is an allowlist of where scripts, styles, frames and connections may come from. If an attacker injects a `<script>`, the browser refuses to run it, so a cross-site scripting bug stops being an account takeover. Escaping output is still the first line; CSP is what holds when escaping is missed once.
+CSP allowlists where scripts, styles, frames and connections may come from. The browser refuses an injected `<script>`, so a cross-site scripting bug stops being an account takeover. Escaping output is still the first line; CSP holds when escaping is missed once.
 
 ```http
 Content-Security-Policy:
@@ -59,26 +59,26 @@ Content-Security-Policy:
 
 The question is how the browser tells your scripts from injected ones.
 
-- **Nonces** are a fresh random value per response on each `<script>` tag you render. An attacker can't guess this response's nonce, so injected scripts don't run, and with `'strict-dynamic'` a trusted script can load others without listing every CDN. This is the default for server-rendered pages; the cost is rendering per request, since a cached page would reuse its nonce.
+- **Nonces** are a fresh random value per response on each `<script>` tag you render. An attacker can't guess it, so injected scripts don't run, and with `'strict-dynamic'` a trusted script can load others without listing every CDN. This is the default for server-rendered pages; the cost is rendering per request, since a cached page would reuse its nonce.
 - **Hashes** list the exact contents of allowed inline scripts. They suit static pages whose scripts never change, and survive caching.
 - **Host allowlists** (`script-src cdn.example.com`) are weakest: they allow *any* script on that host, including an old vulnerable library or a JSONP endpoint an attacker can turn into script execution. Big shared CDNs make it worse.
 
-`'unsafe-inline'` allows any inline script, which is exactly what an injection produces, so it gives up most of what CSP is for. Listed alongside a nonce and `'strict-dynamic'` as a fallback for old browsers it's harmless, since browsers that understand the nonce ignore it. On its own it's a deliberate departure, and should be recorded as one.
+`'unsafe-inline'` allows any inline script, which is exactly what an injection produces. As an old-browser fallback beside a nonce and `'strict-dynamic'` it's harmless, since browsers that understand the nonce ignore it. On its own it's a deliberate departure, and should be recorded as one.
 
 ## Rolling Out CSP
 
-A wrong policy breaks your own site: analytics stop loading, the payment widget can't connect, a page goes blank. That's why most sites never ship CSP. The way through is to observe before enforcing:
+A wrong policy breaks your own site: analytics stop loading, the payment widget can't connect, a page goes blank. That's why most sites never ship CSP. Observe before enforcing:
 
-1. **Report-Only.** Send the policy as `Content-Security-Policy-Report-Only` with a reporting endpoint. Browsers enforce nothing, but report every request the policy would have blocked.
-2. **Fix and tune.** Real violations are your own inline scripts and third parties you forgot. Move scripts to nonces, add the origins you need, remove the rest, and filter out browser-extension noise.
-3. **Enforce.** Once reports are clean across a release or two, send the same policy as `Content-Security-Policy`. Keep reporting on, so a regression shows up in your error tracker instead of as a support ticket.
+1. **Report-Only.** Send the policy as `Content-Security-Policy-Report-Only` with a reporting endpoint. Browsers enforce nothing but report every request it would have blocked.
+2. **Fix and tune.** Real violations are your own inline scripts and forgotten third parties. Move scripts to nonces, add the origins you need, remove the rest, and filter out browser-extension noise.
+3. **Enforce.** Once reports are clean across a release or two, send the same policy as `Content-Security-Policy`. Keep reporting on, so a regression shows up in your error tracker, not as a support ticket.
 4. **Tighten over time.** Every new third-party script is a policy change, reviewed like code, because it is code running with your origin's privileges.
 
 ## CORS Is Not a Security Boundary
 
 CORS relaxes the browser's same-origin policy; it doesn't protect your server. `curl`, scripts and other servers ignore it, so every request is still [authorized](/docs/security/authorization) on its own merits. CORS only controls which browser origins can *read* your responses.
 
-Keep `Access-Control-Allow-Origin` to the origins that need it, and never reflect the request's origin together with `Access-Control-Allow-Credentials: true`: that lets any website make authenticated requests as your logged-in users and read the answers.
+Keep `Access-Control-Allow-Origin` to the origins that need it, and never reflect the request's origin with `Access-Control-Allow-Credentials: true`: that lets any website make authenticated requests as your logged-in users and read the answers.
 
 ## References
 

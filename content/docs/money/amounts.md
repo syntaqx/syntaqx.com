@@ -7,7 +7,7 @@ tags = ["payments", "money", "currency", "standards"]
 aliases = ["payments/money", "payments"]
 +++
 
-Any system that handles money, whether it charges cards, pays invoices or just keeps a balance, rests on how it writes down an amount, so that's where Money starts. Money is never a float: every amount is an integer count of the currency's smallest unit, and every amount travels with its currency. It's the one decision you can't cheaply change later, because by the time it's wrong it's wrong in every row, every API response, every report and every client that ever parsed one.
+Any system that handles money, whether it charges cards, pays invoices or keeps a balance, rests on how it writes down an amount. Money is never a float: every amount is an integer count of the currency's smallest unit, and travels with its currency. You can't cheaply change this later: by the time it's wrong, it's wrong in every row, API response, report and client that ever parsed one.
 
 ## Integer Minor Units
 
@@ -24,15 +24,15 @@ That's $19.99. Not `19.99`, not `"19.99"`, not `1999.0`.
 
 ### Why Not Floats
 
-Binary floating point can't represent most decimal fractions. `0.1 + 0.2` is `0.30000000000000004` in every language that uses IEEE 754 doubles, which is nearly all of them. One line item off by a billionth of a cent is invisible. A million of them summed into a settlement report is a reconciliation break nobody can explain, because every individual number "looks right". Nothing crashes; totals are just occasionally a cent off, and the cause is spread across the whole codebase.
+Binary floating point can't represent most decimal fractions. `0.1 + 0.2` is `0.30000000000000004` in every language using IEEE 754 doubles, nearly all of them. One line item off by a billionth of a cent is invisible; a million summed into a settlement report is a reconciliation break nobody can explain. Nothing crashes, every number "looks right", totals are occasionally a cent off, and the cause is spread across the codebase.
 
 ### Why Not Decimal Strings
 
-`"19.99"` as a string is exact, and some well-known APIs use it. It's a reasonable choice, and I still don't make it:
+`"19.99"` as a string is exact, and some well-known APIs use it. It's reasonable; I still don't:
 
-- **It invites the bug it avoids.** The first client that writes `parseFloat(amount)` is back to floats, and JSON makes that the path of least resistance. [RFC 8259](https://datatracker.ietf.org/doc/html/rfc8259#section-6) leaves number precision to each parser, so a bare JSON number with a decimal point has the same problem.
-- **It hides the exponent.** `"1000"` could mean ¥1,000 or $1,000.00 depending on who wrote it. An integer in minor units forces everyone to look up the currency's exponent, once, in one place.
-- **Integers compare exactly.** Reconciliation becomes equality, sums are exact in any language with 64-bit integers, and there's no question about trailing zeros.
+- **It invites the bug it avoids.** The first client to write `parseFloat(amount)` is back to floats, and JSON makes that the easy path. [RFC 8259](https://datatracker.ietf.org/doc/html/rfc8259#section-6) leaves number precision to each parser, so a bare JSON number with a decimal point has the same problem.
+- **It hides the exponent.** `"1000"` could mean ¥1,000 or $1,000.00 depending on who wrote it. Minor units force everyone to look up the currency's exponent, once, in one place.
+- **Integers compare exactly.** Reconciliation is equality, sums are exact in any language with 64-bit integers, and trailing zeros don't arise.
 
 ## Currency Is Always Explicit
 
@@ -46,7 +46,7 @@ Every amount has a `currency` next to it, as an uppercase [ISO 4217](https://www
 }
 ```
 
-A default currency works right up until the first non-default customer, and then every amount stored without one is ambiguous. Pairing the two also stops the other classic bug, adding amounts in different currencies: a function that receives two amounts with different currencies fails instead of returning a number that means nothing. [Fowler's Money pattern](https://martinfowler.com/eaaCatalog/money.html) is the same idea in code: amount and currency are one value, never two loose fields.
+A default currency works until the first non-default customer; then every amount stored without one is ambiguous. Pairing them also stops the other classic bug, adding amounts in different currencies: the function fails instead of returning a meaningless number. [Fowler's Money pattern](https://martinfowler.com/eaaCatalog/money.html) makes amount and currency one value, never two loose fields.
 
 ## Exponents Come From a Table
 
@@ -61,23 +61,23 @@ Not every currency has two decimal places, and `1000` means very different thing
 | `KWD` | 3 | 1.000 KWD |
 | `BHD` | 3 | 1.000 BHD |
 
-Keep the exponent table in one place in code, and convert to a display value only at the edges: UI, receipts, exports.
+Keep the exponent table in one place, and convert to display values only at the edges: UI, receipts, exports.
 
-The table has to be per integration, not just ISO, because processors sometimes disagree with the standard. [Stripe](https://docs.stripe.com/currencies) represents Icelandic króna and Ugandan shilling as two-decimal amounts for backward compatibility, though ISO 4217 gives both an exponent of 0. Code that assumes "ISO says 0, so send whole units" charges a hundredth of the intended amount. Map internal amounts to each provider's representation at the boundary, and test the conversion for every currency you enable.
+The table must be per integration, not just ISO, because processors sometimes disagree with the standard. [Stripe](https://docs.stripe.com/currencies) represents Icelandic króna and Ugandan shilling as two-decimal amounts for backward compatibility, though ISO 4217 gives both an exponent of 0. Code that sends whole units because ISO says 0 charges a hundredth of the intended amount. Map to each provider's representation at the boundary, and test the conversion for every currency you enable.
 
 ## Rounding
 
-Rounding happens once, at a defined point, with a defined rule. Rounding at every step is how 3 × 33.33 becomes 99.99 in one place and 100.00 in another.
+Round once, at a defined point, with a defined rule. Rounding at every step is how 3 × 33.33 becomes 99.99 in one place and 100.00 in another.
 
 - **Calculate in higher precision, round once.** Fees, tax and FX are computed with an exact decimal type (never a float) and rounded to minor units only at the end.
-- **Use banker's rounding (half-even)** unless a regulation or network rule says otherwise. Half-up rounds every `.5` the same way, so over millions of transactions the error accumulates in one direction; half-even sends half of them each way and the bias cancels out.
-- **Allocate remainders explicitly.** Splitting $10.00 three ways is `334 + 333 + 333`, never three times `333` with a cent quietly lost. The remainder goes to a deterministic recipient, so the same split always produces the same result.
+- **Use banker's rounding (half-even)** unless a regulation or network rule says otherwise. Half-up rounds every `.5` the same way, so over millions of transactions the error accumulates in one direction; half-even sends half each way and the bias cancels.
+- **Allocate remainders explicitly.** Splitting $10.00 three ways is `334 + 333 + 333`, never three times `333` with a cent quietly lost. The remainder goes to a deterministic recipient, so the same split always gives the same result.
 
 ```text
 split(1000, 3) = [334, 333, 333]   # sums to 1000
 ```
 
-The test for any money calculation: do the parts sum exactly to the whole? If not, a cent went somewhere, and an auditor will eventually ask where.
+The test for any money calculation: do the parts sum exactly to the whole? If not, an auditor will eventually ask where the cent went.
 
 ## Storage
 
@@ -87,11 +87,11 @@ The test for any money calculation: do the parts sum exactly to the whole? If no
 | Currency | `CHAR(3)` |
 | Intermediate rates (FX, percentages) | `NUMERIC` with explicit precision |
 
-`BIGINT` because `INTEGER` tops out around 21 million dollars in cents, which a single large invoice or a platform's daily volume will exceed. Name columns in pairs for what they hold: `amount` and `currency`, or `fee_amount` and `fee_currency` (see [Database Naming Conventions](/docs/database/naming-conventions)).
+`BIGINT` because `INTEGER` tops out around 21 million dollars in cents, which one large invoice or a platform's daily volume will exceed. Name columns in pairs: `amount` and `currency`, or `fee_amount` and `fee_currency` (see [Database Naming Conventions](/docs/database/naming-conventions)).
 
 ## Negative Amounts
 
-Amounts in requests are always positive; direction comes from the operation: a refund, a payout, a fee. A `POST /refunds` with `"amount": -500` is ambiguous (refund 500, or reverse a refund?), and a sign is easy to drop or double. Signed amounts appear in exactly one place, ledger entries, where every debit and credit has to balance to zero. That ledger is where amounts go once they start moving, in [Payment States & Ledgers](/docs/money/payment-states); before that, the next problem is making sure an amount moves only once, which is [Idempotency](/docs/requests/idempotency).
+Amounts in requests are always positive; the operation gives direction: a refund, a payout, a fee. A `POST /refunds` with `"amount": -500` is ambiguous (refund 500, or reverse a refund?), and a sign is easy to drop or double. Signed amounts appear only in ledger entries, where debits and credits must balance to zero. [Payment States & Ledgers](/docs/money/payment-states) covers that ledger, where amounts go once they start moving; [Idempotency](/docs/requests/idempotency) covers making sure an amount moves only once.
 
 ## References
 

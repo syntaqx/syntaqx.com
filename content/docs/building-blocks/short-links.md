@@ -6,22 +6,22 @@ order = 474
 tags = ["architecture", "links", "sms", "security", "redirects"]
 +++
 
-Sooner or later every organization wants short links: a link that fits in a text message, a code on a printed flyer, a QR code on a box, a share link that reads well in a chat. The service itself is a table and a redirect, small enough to build in an afternoon. What makes it hard is everything around the redirect. The status code decides whether you can ever change where a link goes. The domain decides whether carriers deliver the text at all. If anyone can create a link, you're running a phishing relay. The codes can be guessed. And every click count includes the robots that open links before people do.
+Every organization eventually wants short links: one that fits in a text message, a code on a flyer, a QR code on a box, a share link that reads well in chat. The service is a table and a redirect, an afternoon to build; the hard part is everything around it. The status code decides whether you can ever change where a link goes. The domain decides whether carriers deliver the text. If anyone can create a link, you're running a phishing relay. Codes can be guessed. And every click count includes robots that open links before people do.
 
 ## Your Own Domain, Never a Shared Shortener
 
-A short link lives on someone's domain, and that someone decides how long it works.
+Whoever owns the domain decides how long a short link works.
 
-- **Carriers expect it.** CTIA's Messaging Principles and Best Practices, the US wireless industry's guidance for business texting, says that where a URL shortener is used, the sender "should use a shortener with a web address and IP address(es) dedicated to the exclusive use of the Message Sender" (section 5.3.2, [CTIA: Messaging Principles and Best Practices](https://api.ctia.org/wp-content/uploads/2023/05/230523-CTIA-Messaging-Principles-and-Best-Practices-FINAL.pdf)). A shared public shortener puts your texts on the same domain as everyone else's spam. The same section asks that links and the sites they redirect to identify who owns the site.
-- **Someone else's shortener shuts down on its own schedule.** Google deprecated goo.gl in 2018, stopped accepting new links and kept serving existing ones. In July 2024 it announced they would "no longer return a response after August 25th, 2025," then in August 2025 changed course to keep actively used links and deactivate the rest ([Google for Developers: Google URL Shortener links will no longer be available](https://developers.googleblog.com/en/google-url-shortener-links-will-no-longer-be-available/)). Every printed goo.gl link depended on that decision.
-- **Messaging providers support this.** Twilio's link shortening rewrites links in outgoing messages onto "your own company-branded domain," and "You must own the domain you use" ([Twilio: Link Shortening](https://www.twilio.com/docs/messaging/features/link-shortening)). A provider's shortener on your domain is a reasonable way to start, as long as the codes and destinations can be exported if you leave.
-- **One domain teaches people one thing.** Short links should be on a domain people can tell is yours: a short registration of your brand, or a subdomain like `go.example.com`. The same rule for email links is in [Links in Email](/docs/building-blocks/transactional-email#links-in-email).
+- **Carriers expect it.** A shared public shortener puts your texts on the same domain as everyone's spam. CTIA's Messaging Principles and Best Practices, the US wireless industry's business texting guidance, says a sender using a shortener "should use a shortener with a web address and IP address(es) dedicated to the exclusive use of the Message Sender" (section 5.3.2, [CTIA: Messaging Principles and Best Practices](https://api.ctia.org/wp-content/uploads/2023/05/230523-CTIA-Messaging-Principles-and-Best-Practices-FINAL.pdf)). The same section asks that links and their redirect targets identify the site's owner.
+- **Someone else's shortener shuts down on its schedule.** Google deprecated goo.gl in 2018, stopped accepting new links and kept serving existing ones. In July 2024 it announced they would "no longer return a response after August 25th, 2025," then in August 2025 changed course to keep actively used links and deactivate the rest ([Google for Developers: Google URL Shortener links will no longer be available](https://developers.googleblog.com/en/google-url-shortener-links-will-no-longer-be-available/)). Every printed goo.gl link depended on that decision.
+- **Messaging providers support this.** Twilio's link shortening rewrites outgoing links onto "your own company-branded domain," and "You must own the domain you use" ([Twilio: Link Shortening](https://www.twilio.com/docs/messaging/features/link-shortening)). A provider's shortener on your domain is a fine start, as long as codes and destinations can be exported if you leave.
+- **One domain teaches people one thing.** Use a domain people can tell is yours: a short registration of your brand, or a subdomain like `go.example.com`. The same rule for email is in [Links in Email](/docs/building-blocks/transactional-email#links-in-email).
 
-Treat the short domain like the main one: it's on the same registrar account with the same transfer lock, auto-renew and monitoring ([The Registrar Account Is the Root](/docs/security/dns-and-email#the-registrar-account-is-the-root)). A short domain that lapses takes every link ever printed with it, and someone else can register it and serve whatever they like at your old links.
+Treat the short domain like the main one: same registrar account, transfer lock, auto-renew and monitoring ([The Registrar Account Is the Root](/docs/security/dns-and-email#the-registrar-account-is-the-root)). A lapsed short domain takes every printed link with it, and whoever registers it next can serve anything at your old links.
 
 ## The Link Record
 
-A short link is a row, not a string mapping. The code is a public identifier beside the real key, as [Short Random Strings](/docs/fundamentals/identifier-conventions#short-random-strings) describes.
+A short link is a row, not a string mapping. The code is a public identifier beside the real key ([Short Random Strings](/docs/fundamentals/identifier-conventions#short-random-strings)).
 
 ```sql
 CREATE TABLE short_links (
@@ -37,30 +37,30 @@ CREATE TABLE short_links (
 );
 ```
 
-- **Random codes, not counters.** A sequential code (or a counter encoded in Base62) tells anyone how many links exist and lets them walk all of them. Generate codes randomly, insert under the unique constraint, and retry with a new code on a conflict.
-- **Pick the alphabet for how the code is used.** Links people only click can use case-sensitive Base62. Codes people type, read aloud or copy from paper should be case-insensitive and drop the letters that look like digits: [Crockford's Base32](https://www.crockford.com/base32.html) omits I, L, O and U, and decodes I and L as 1 and O as 0. Eight Crockford characters give 32⁸, about 1.1 trillion codes; seven Base62 characters give 62⁷, about 3.5 trillion.
-- **A code is never reused.** Once issued, a code belongs to that link forever, including after it expires or is disabled. A recycled code sends old texts, old emails and old flyers to whatever was created next.
-- **Destinations are absolute `https` URLs,** parsed and normalized at creation, not strings passed through. Reject other schemes (`javascript:`, `data:`, `file:`) and URLs with credentials in them.
-- **Editing a destination is an audited change.** Fixing a typo in a printed campaign is the reason to allow edits at all; record who changed what and when ([Audit Trails](/docs/building-blocks/audit-trails)).
+- **Random codes, not counters.** A sequential code (or a Base62-encoded counter) reveals how many links exist and lets anyone walk them all. Generate codes randomly, insert under the unique constraint, and retry on conflict.
+- **Pick the alphabet for how the code is used.** Click-only links can use case-sensitive Base62. Codes people type, read aloud or copy from paper should be case-insensitive without letters that look like digits: [Crockford's Base32](https://www.crockford.com/base32.html) omits I, L, O and U, and decodes I and L as 1 and O as 0. Eight Crockford characters give 32⁸, about 1.1 trillion codes; seven Base62 characters give 62⁷, about 3.5 trillion.
+- **A code is never reused,** even after it expires or is disabled. A recycled code sends old texts, emails and flyers to whatever was created next.
+- **Destinations are absolute `https` URLs,** parsed and normalized at creation, not passed through. Reject other schemes (`javascript:`, `data:`, `file:`) and URLs with credentials.
+- **Editing a destination is an audited change.** Fixing a typo in a printed campaign is why edits exist; record who changed what and when ([Audit Trails](/docs/building-blocks/audit-trails)).
 
 ## Redirect Status and Caching
 
-The status code is the one decision that's hard to take back. HTTP defines 301 and 308 as permanent and 302 and 307 as temporary, and the difference that matters for a shortener is caching: 301 and 308 are "heuristically cacheable," while 302 and 307 are not ([RFC 9110, section 15.1](https://www.rfc-editor.org/rfc/rfc9110.html#section-15.1)). A heuristically cacheable response with no explicit lifetime can be stored by a browser or a CDN for as long as that cache estimates it's fresh ([RFC 9111, section 4.2.2](https://www.rfc-editor.org/rfc/rfc9111.html#section-4.2.2)). A permanent redirect you later need to point somewhere else, because the destination moved or the link was abused, keeps sending people to the old place from caches you don't control.
+The status code is the decision that's hard to take back. HTTP defines 301 and 308 as permanent and 302 and 307 as temporary, but what matters for a shortener is that 301 and 308 are "heuristically cacheable," while 302 and 307 are not ([RFC 9110, section 15.1](https://www.rfc-editor.org/rfc/rfc9110.html#section-15.1)). With no explicit lifetime, a browser or CDN can store such a response for as long as it estimates it's fresh ([RFC 9111, section 4.2.2](https://www.rfc-editor.org/rfc/rfc9111.html#section-4.2.2)). So when you need to repoint a permanent redirect, because the destination moved or the link was abused, caches you don't control keep sending people to the old place.
 
 | Status | Permanent | Heuristically cacheable | Method kept on redirect | For short links |
 | --- | --- | --- | --- | --- |
 | 301 Moved Permanently | Yes | Yes | A client may change POST to GET | Avoid |
 | 302 Found | No | No | A client may change POST to GET | **The default** |
-| 307 Temporary Redirect | No | No | Yes | Same as 302 for a link someone clicks |
+| 307 Temporary Redirect | No | No | Yes | Same as 302 for a clicked link |
 | 308 Permanent Redirect | Yes | Yes | Yes | Avoid |
 
-The method column comes from RFC 9110's sections on each code ([15.4.2](https://www.rfc-editor.org/rfc/rfc9110.html#section-15.4.2), [15.4.3](https://www.rfc-editor.org/rfc/rfc9110.html#section-15.4.3), [15.4.8](https://www.rfc-editor.org/rfc/rfc9110.html#section-15.4.8), [15.4.9](https://www.rfc-editor.org/rfc/rfc9110.html#section-15.4.9)). A short link is always followed with GET, so 302 and 307 behave the same; 302 is the conventional choice.
+The method column is from RFC 9110 ([15.4.2](https://www.rfc-editor.org/rfc/rfc9110.html#section-15.4.2), [15.4.3](https://www.rfc-editor.org/rfc/rfc9110.html#section-15.4.3), [15.4.8](https://www.rfc-editor.org/rfc/rfc9110.html#section-15.4.8), [15.4.9](https://www.rfc-editor.org/rfc/rfc9110.html#section-15.4.9)). Short links are always followed with GET, so 302 and 307 behave the same; 302 is conventional.
 
-My rule: **302 with an explicit `Cache-Control`,** so caching is a decision rather than an estimate. `private, max-age=300` lets a person's own browser skip the lookup for five minutes and keeps shared caches out, so a changed or disabled link takes effect within minutes. The lookup itself is a single-row read by a unique key; put it behind a Redis cache if traffic calls for it ([Application Caching](/docs/architecture/application-caching)).
+My rule: **302 with an explicit `Cache-Control`,** so caching is a decision, not an estimate. `private, max-age=300` lets a person's browser skip the lookup for five minutes and keeps shared caches out, so a changed or disabled link takes effect within minutes. The lookup is a single-row read by unique key; add a Redis cache if traffic calls for it ([Application Caching](/docs/architecture/application-caching)).
 
-Two more statuses come up:
+Two more statuses:
 
-- **410 Gone for a link that expired or was disabled on purpose.** RFC 9110 defines 410 as unavailable with the condition "likely to be permanent," and says to use 404 instead when the server can't tell ([RFC 9110, section 15.5.11](https://www.rfc-editor.org/rfc/rfc9110.html#section-15.5.11)). Serve a real page with it: what the link was for if that's safe to say, and where to go instead.
+- **410 Gone for a link expired or disabled on purpose.** RFC 9110 defines 410 as unavailable with the condition "likely to be permanent," and says to use 404 when the server can't tell ([RFC 9110, section 15.5.11](https://www.rfc-editor.org/rfc/rfc9110.html#section-15.5.11)). Serve a real page: what the link was for, if safe to say, and where to go instead.
 - **Never a 404 for a failed lookup.** A 404 is heuristically cacheable too. If the database is down, answer 503, so no cache stores "this link doesn't exist" for a link that does.
 
 ```go tab="Go"
@@ -124,45 +124,45 @@ async fn follow(State(app): State<App>, Path(raw): Path<String>, headers: Header
 
 ## Who Can Create Links
 
-A shortener that only your own systems write to is a convenience. One that customers, partners or anyone with an account can write to is a redirect service on your domain, and OWASP spells out what that buys an attacker: because "the server name in the modified link is identical to the original site, phishing attempts may have a more trustworthy appearance" ([OWASP: Unvalidated Redirects and Forwards Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Unvalidated_Redirects_and_Forwards_Cheat_Sheet.html)). The same cheat sheet's defenses map onto a shortener directly.
+A shortener only your own systems write to is a convenience. One that customers, partners or any account holder can write to is a redirect service on your domain. As [OWASP](https://cheatsheetseries.owasp.org/cheatsheets/Unvalidated_Redirects_and_Forwards_Cheat_Sheet.html) puts it, because "the server name in the modified link is identical to the original site, phishing attempts may have a more trustworthy appearance". Its defenses map directly onto a shortener.
 
-- **Internal only, if you can.** Most organizations need links created by their own campaigns, notifications and support tools, not by the public. Creating a link is then an authenticated, authorized action like any other write.
-- **Allowlist destinations where the set is known.** Links your notifications create point at your own domains; enforce that on the parsed host, not with a prefix or suffix match on the string, which `https://example.com.attacker.net` passes.
-- **Check open destinations against a threat list,** at creation and again on a schedule, because a destination that was clean on Monday can serve malware on Friday. Google's Safe Browsing API "is for non-commercial use only"; Google points commercial use to its Web Risk API, which checks URLs against lists of social engineering, malware and unwanted software sites ([Google: Safe Browsing](https://developers.google.com/safe-browsing), [Google Cloud: Web Risk overview](https://docs.cloud.google.com/web-risk/docs/overview)).
-- **Show an interstitial for links you didn't vet.** OWASP's own recommendation for redirects that leave your site is a page "notifying users that they are going off of your site." For user-created links, show the destination's domain and make the person click through.
-- **Rate-limit creation and take reports.** Limits per account and per IP on creating links ([Rate Limiting](/docs/requests/rate-limiting)), a way to report a link, and a disable path that takes effect at once and records why ([Reports and Queues](/docs/building-blocks/trust-and-safety#reports-and-queues)).
+- **Internal only, if you can.** Most organizations need links from their own campaigns, notifications and support tools, not the public. Creating a link is then an authenticated, authorized write like any other.
+- **Allowlist destinations where the set is known.** Notification links point at your own domains; enforce that on the parsed host, not a prefix or suffix string match, which `https://example.com.attacker.net` passes.
+- **Check open destinations against a threat list,** at creation and on a schedule, because a destination clean on Monday can serve malware on Friday. Google's Safe Browsing API "is for non-commercial use only"; for commercial use Google points to its Web Risk API, which checks URLs against lists of social engineering, malware and unwanted software sites ([Google: Safe Browsing](https://developers.google.com/safe-browsing), [Google Cloud: Web Risk overview](https://docs.cloud.google.com/web-risk/docs/overview)).
+- **Show an interstitial for links you didn't vet.** OWASP recommends a page "notifying users that they are going off of your site." For user-created links, show the destination's domain and make the person click through.
+- **Rate-limit creation and take reports.** Per-account and per-IP limits on creation ([Rate Limiting](/docs/requests/rate-limiting)), a way to report a link, and a disable path that takes effect at once and records why ([Reports and Queues](/docs/building-blocks/trust-and-safety#reports-and-queues)).
 
 ## Short Links Are Public
 
-A short code is short so people can type it, and that also makes it guessable. In 2016, Georgiev and Shmatikov showed that the space of 5- and 6-character tokens used by the big public shorteners was "so small that it can be scanned using brute-force search." Scanning bit.ly links turned up shared OneDrive files, and 7% of the OneDrive accounts exposed that way let anyone write to them. Scanning goo.gl links revealed the driving directions people had shared ([Georgiev and Shmatikov: Gone in Six Characters](https://arxiv.org/abs/1604.02734)).
+A code short enough to type is short enough to guess. In 2016, Georgiev and Shmatikov showed the 5- and 6-character token space of the big public shorteners was "so small that it can be scanned using brute-force search." Scanning bit.ly links turned up shared OneDrive files, and 7% of the OneDrive accounts exposed that way were writable by anyone. Scanning goo.gl links revealed people's shared driving directions ([Georgiev and Shmatikov: Gone in Six Characters](https://arxiv.org/abs/1604.02734)).
 
-The arithmetic for your own service: with ten million live links in a space of 32⁸ codes, a random guess hits a real link about once in 110,000 tries. Per-IP rate limits slow one scanner down, but not a scanner spread across many machines (the paper's sampling ran from 189), and so the rule is about destinations, not codes:
+For your own service: with ten million live links among 32⁸ codes, a random guess hits a real link about once in 110,000 tries. Per-IP rate limits slow one scanner, not one spread across many machines (the paper's sampling ran from 189), so the rule is about destinations, not codes:
 
-- **A short link is never the only thing protecting what it points at.** If the destination is private, the destination checks who's asking. A short link to a signed, unauthenticated download URL makes the short code itself a bearer credential, only shorter.
-- **Longer codes for links that carry anything sensitive,** like a share link to a document. A 21-character Nano ID carries about 126 random bits ([Short Random Strings](/docs/fundamentals/identifier-conventions#short-random-strings)); nobody types those, and nobody guesses them either.
-- **Don't publish a listing.** No endpoint that enumerates links, and lookups that answer a missing code and a disabled one the same way to anyone but the owner.
+- **A short link is never the only thing protecting its destination.** If the destination is private, it checks who's asking. A short link to a signed, unauthenticated download URL makes the code a bearer credential, only shorter.
+- **Longer codes for links that carry anything sensitive,** like a document share link. A 21-character Nano ID carries about 126 random bits ([Short Random Strings](/docs/fundamentals/identifier-conventions#short-random-strings)); nobody types those or guesses them.
+- **Don't publish a listing.** No endpoint enumerates links, and lookups answer a missing code and a disabled one the same way to anyone but the owner.
 
 ## Lifecycle
 
-- **Expiry by purpose.** A link in a delivery text is dead weight after the delivery; a share link lasts as long as the share; a link on a printed flyer or a QR code on packaging can never expire, because the paper doesn't know you changed your mind. Set `expires_at` from the purpose, and allow no expiry only for purposes that can be printed.
-- **Printed links are forever.** A printed code outlives the campaign, the landing page and sometimes the product. Point it at a page you control that you can keep up to date, not at a third-party page, and plan for that page to say "this offer ended" for years.
-- **Disabled means disabled everywhere.** Disabling a link writes `disabled_at` and evicts the cache entry. The explicit short `Cache-Control` above is what bounds how long a browser can still follow it.
-- **An expired link explains itself.** The 410 page says the link has expired and offers the obvious next step (sign in, open the app, visit the home page) instead of a bare error.
+- **Expiry by purpose.** A delivery text's link is dead weight after the delivery; a share link lasts as long as the share; a flyer link or packaging QR code can never expire, because paper doesn't know you changed your mind. Set `expires_at` from the purpose, and allow no expiry only for printable purposes.
+- **Printed links are forever.** A printed code outlives the campaign, the landing page and sometimes the product. Point it at a page you control and can update, not a third-party page, and plan for it to say "this offer ended" for years.
+- **Disabled means disabled everywhere.** Disabling writes `disabled_at` and evicts the cache entry; the short explicit `Cache-Control` bounds how long a browser can still follow it.
+- **An expired link explains itself.** The 410 page says the link expired and offers the obvious next step (sign in, open the app, visit the home page), not a bare error.
 
 ## Counting Clicks
 
-Clicks are the reason marketing asks for a shortener, and they need two cautions.
+Clicks are why marketing wants a shortener. Two cautions.
 
-**Robots open links first.** Slack fetches links posted in messages to build previews ("Our servers must fetch every URL in a message") as `Slackbot-LinkExpanding`, and doesn't honor `robots.txt` ([Slack: Unfurling links](https://docs.slack.dev/messaging/unfurling-links-in-messages/), [Slack: Robots](https://api.slack.com/robots)). Microsoft Defender's Safe Links scans URLs in email "prior to message delivery" and checks them again at the time of click ([Microsoft: Safe Links](https://learn.microsoft.com/en-us/defender-office-365/safe-links-about)). Meta's crawler announces itself as `facebookexternalhit` ([Meta: Web crawlers](https://developers.facebook.com/docs/sharing/webmasters/web-crawlers)). A link sent to a company inbox can show clicks before anyone has read the message. So:
+**Robots open links first.** Slack fetches posted links to build previews ("Our servers must fetch every URL in a message") as `Slackbot-LinkExpanding`, ignoring `robots.txt` ([Slack: Unfurling links](https://docs.slack.dev/messaging/unfurling-links-in-messages/), [Slack: Robots](https://api.slack.com/robots)). Microsoft Defender's Safe Links scans email URLs "prior to message delivery" and again at click time ([Microsoft: Safe Links](https://learn.microsoft.com/en-us/defender-office-365/safe-links-about)). Meta's crawler announces itself as `facebookexternalhit` ([Meta: Web crawlers](https://developers.facebook.com/docs/sharing/webmasters/web-crawlers)). A link sent to a company inbox can show clicks before anyone reads the message. So:
 
-- **Count fetches, label the known bots,** and report people-clicks as an estimate. Matching known crawler user agents catches the honest robots; security scanners that run a full browser look like people.
-- **A redirect never does anything else.** Following a short link never confirms, unsubscribes, signs in or spends a token. The rule and its reasons are in [Links in Email](/docs/building-blocks/transactional-email#links-in-email).
+- **Count fetches, label known bots,** and report people-clicks as an estimate. Matching crawler user agents catches honest robots; security scanners running a full browser look like people.
+- **A redirect never does anything else.** Following a short link never confirms, unsubscribes, signs in or spends a token ([Links in Email](/docs/building-blocks/transactional-email#links-in-email) has the reasons).
 
-**Count without collecting.** A click counter needs the link, the time, and coarse context (country from the IP, device class from the user agent, the referring site's domain). It doesn't need the full IP address or a cookie, and keeping them turns a counter into personal data you then have to justify, retain and disclose ([Product Analytics](/docs/telemetry/product-analytics)). Record the click from a queue, off the request path, so a slow analytics store never slows the redirect.
+**Count without collecting.** A click counter needs the link, the time, and coarse context (country from IP, device class from user agent, referring domain). It doesn't need the full IP or a cookie; keeping them turns a counter into personal data you must justify, retain and disclose ([Product Analytics](/docs/telemetry/product-analytics)). Record clicks from a queue, off the request path, so a slow analytics store never slows the redirect.
 
 ## Deep Links
 
-A short link on your own domain can open your app directly. Associate the short domain with the app the same way as the main one, with `apple-app-site-association` and `assetlinks.json` under `/.well-known/`, and the redirect target is a universal link or App Link that opens the right screen, or the web page if the app isn't installed ([Deep Links](/docs/frontend/mobile-apps#deep-links)).
+A short link on your domain can open your app directly. Associate the short domain with the app like the main one, with `apple-app-site-association` and `assetlinks.json` under `/.well-known/`; the redirect target is then a universal link or App Link that opens the right screen, or the web page if the app isn't installed ([Deep Links](/docs/frontend/mobile-apps#deep-links)).
 
 ## Checklist
 

@@ -7,7 +7,7 @@ tags = ["api", "errors", "standards"]
 aliases = ["error-responses"]
 +++
 
-An error response has two readers: a program deciding what to do next, and a person trying to fix the request. The status code serves the program. The body serves the person. Get those two jobs right and clients can handle failures without a lookup table per endpoint.
+An error response has two readers: a program deciding what to do next, and a person fixing the request. The status code serves the program; the body serves the person. Get both right and clients handle failures without a lookup table per endpoint.
 
 ## One Shape, Every Time
 
@@ -26,20 +26,25 @@ Every error, from every endpoint, at every status code, has the same JSON shape:
 }
 ```
 
-The consistency is the point: one error handler works for a `404` from one endpoint and a `422` from another. If every team invents its own shape (`error`, `error_message`, `detail`), every client grows a special case per endpoint, and the special cases are where error handling quietly breaks.
+One error handler then works for a `404` from one endpoint and a `422` from another. If every team invents its own shape (`error`, `error_message`, `detail`), clients grow a special case per endpoint, and the special cases are where error handling quietly breaks.
 
-- **Nested fields use dot paths** (`items.0.quantity`), so a form can attach each message to the input that caused it.
-- **Messages are for humans, codes are for programs.** Clients branch on the status code, never by matching message text, so messages can be reworded without breaking anyone.
+- **Nested fields use dot paths** (`items.0.quantity`), so a form can attach each message to its input.
+- **Messages are for humans, codes are for programs.** Clients branch on the status code, never on message text, so messages can be reworded safely.
 - **Never echo the input back.** `"The card number is invalid."`, not `"4242 4242 4242 4241 is invalid."` Error bodies end up in logs, support tickets and screenshots. See [Sensitive Data](/docs/security/sensitive-data).
-- **Every error carries a `Request-Id` header,** which clients log and paste into support tickets, and which ties the response to the server's logs. See [Request IDs](/docs/observability/overview#request-ids).
+- **Every error carries a `Request-Id` header,** which clients log and paste into support tickets, tying the response to the server's logs. See [Request IDs](/docs/observability/overview#request-ids).
 
 ### Why Not RFC 9457 Problem Details?
 
-[RFC 9457](https://datatracker.ietf.org/doc/html/rfc9457) defines a standard error format (`application/problem+json` with `type`, `title`, `status`, `detail`, `instance`). It's a good standard, and for an API many teams contribute error types to, its `type` URIs give each kind of error a stable, documented identity. I keep the simpler shape for two reasons. Field-level validation is the most common error a client actually has to render, and Problem Details has no standard member for it, so every implementation adds its own extension anyway. And `type` URIs are only valuable if someone writes and maintains the page behind each one; an unmaintained `type` is noise. If an API outgrows `message` and `errors`, Problem Details is where it should go, with `errors` carried as an extension member.
+[RFC 9457](https://datatracker.ietf.org/doc/html/rfc9457) defines a standard error format (`application/problem+json` with `type`, `title`, `status`, `detail`, `instance`). It's a good standard, and for an API many teams contribute error types to, its `type` URIs give each kind of error a stable, documented identity. I still keep the simpler shape, for two reasons:
+
+- **Field-level validation** is the error clients most often render, and Problem Details has no standard member for it, so every implementation adds its own extension anyway.
+- **`type` URIs are only valuable if someone maintains the page behind each one;** an unmaintained `type` is noise.
+
+If an API outgrows `message` and `errors`, Problem Details is where it should go, with `errors` as an extension member.
 
 ## The Status Code Is the Outcome
 
-There's no `success` boolean in the body and no `200 OK` wrapping an error. Everything between client and server reads the status code: retry logic, load balancers, CDNs, uptime monitors and error-rate dashboards. A `200` with `"success": false` is invisible to all of them, so the error rate looks perfect while clients fail. Clients branch on the code, and treat one they don't know by its class: a `4xx` won't succeed if repeated as-is, a `5xx` might.
+No `success` boolean in the body, no `200 OK` wrapping an error. Retry logic, load balancers, CDNs, uptime monitors and error-rate dashboards all read the status code. A `200` with `"success": false` is invisible to them, so the error rate looks perfect while clients fail. Clients branch on the code and treat an unknown one by its class: a `4xx` won't succeed if repeated as-is, a `5xx` might.
 
 | Code | Meaning | When |
 | ---- | ------- | ---- |
@@ -63,20 +68,20 @@ There's no `success` boolean in the body and no `200 OK` wrapping an error. Ever
 
 ### 400 or 422?
 
-- **`400`: the request can't be read.** The JSON doesn't parse, a required header is missing, the version doesn't exist. Nothing about the values was checked, because the server never got that far.
-- **`422`: the request was read, and the values are wrong.** The JSON is fine, but `email` isn't an email and `count` is out of range. This is where `errors` lives.
+- **`400`: the request can't be read.** The JSON doesn't parse, a required header is missing, the version doesn't exist. The server never got as far as the values.
+- **`422`: the request was read, and the values are wrong.** `email` isn't an email, `count` is out of range. This is where `errors` lives.
 
-The split is worth keeping because the fixes differ. A `400` is usually a bug in the client's code; a `422` is usually bad user input, and the client shows the messages next to the fields.
+The fixes differ: a `400` is usually a client bug; a `422` is usually bad user input, shown next to the fields.
 
 ### 401, 403 or 404?
 
 - **`401`** means "I don't know who you are." The client should authenticate or refresh its token.
 - **`403`** means "I know who you are, and you can't do this." Retrying won't help; the caller needs different permissions.
-- **`404` for things the caller can't see at all.** If a resource belongs to another account, answering `403` confirms it exists, which leaks information (an attacker can enumerate IDs). Answer `404`, exactly as if it didn't exist. See [API Authentication](/docs/api-design/authentication) and [Multi-Tenancy](/docs/architecture/multi-tenancy).
+- **`404` for things the caller can't see at all.** For a resource in another account, `403` confirms it exists, which lets an attacker enumerate IDs. Answer `404`, exactly as if it didn't exist. See [API Authentication](/docs/api-design/authentication) and [Multi-Tenancy](/docs/architecture/multi-tenancy).
 
 ### 5xx and Retries
 
-A `5xx` means the outcome is unknown or the server is struggling, and the right response differs: `503` with `Retry-After` is an invitation to come back, while a `500` on a request with side effects may have half happened. [Retries & Timeouts](/docs/architecture/retries-and-timeouts) covers which are safe to retry and how.
+A `5xx` means the outcome is unknown or the server is struggling, and the right response differs: `503` with `Retry-After` invites the client back, while a `500` on a request with side effects may have half happened. [Retries & Timeouts](/docs/architecture/retries-and-timeouts) covers which are safe to retry and how.
 
 ## References
 

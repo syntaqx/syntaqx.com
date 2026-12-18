@@ -6,15 +6,15 @@ order = 401
 tags = ["accessibility", "a11y", "wcag", "frontend"]
 +++
 
-About [1 in 6 people](https://www.who.int/news-room/fact-sheets/detail/disability-and-health) worldwide live with a significant disability, and far more are situationally impaired at any moment: a broken arm, a phone in direct sunlight, a noisy train. Accessibility isn't a feature for a niche audience; it's whether a large share of your users can use the product at all.
+About [1 in 6 people](https://www.who.int/news-room/fact-sheets/detail/disability-and-health) worldwide live with a significant disability, and far more are situationally impaired at any moment: a broken arm, a phone in sunlight, a noisy train. Accessibility decides whether a large share of your users can use the product at all.
 
-It's part of "done", not a later pass. Retrofitting means redesigning components people already depend on, while building it in mostly means using the platform the way it was designed, so most of what follows costs nothing if it's done first. This page is about the web; native apps follow the same criteria through platform APIs, covered in [Accessibility on Mobile](/docs/frontend/mobile-apps#accessibility-on-mobile).
+It's part of "done", not a later pass. Retrofitting means redesigning components people depend on; building it in mostly means using the platform as designed, so most of what follows is free if done first. This page covers the web; native apps meet the same criteria through platform APIs ([Accessibility on Mobile](/docs/frontend/mobile-apps#accessibility-on-mobile)).
 
 ## The Baseline: WCAG 2.2 AA
 
-I target [WCAG 2.2](https://www.w3.org/TR/WCAG22/) at level AA for everything I ship. Level A alone leaves real barriers, like insufficient contrast, in place. AAA can't be met by all content, so it's an aspiration for specific pages, not a baseline. AA is achievable everywhere without compromising design, and it's the level regulators, procurement teams and courts reference.
+I target [WCAG 2.2](https://www.w3.org/TR/WCAG22/) AA for everything I ship. Level A alone leaves real barriers, like poor contrast, in place. AAA can't be met by all content, so it's an aspiration for specific pages. AA is achievable everywhere without compromising design, and it's the level regulators, procurement teams and courts reference.
 
-WCAG 2.2 added criteria worth knowing by name ([what's new](https://www.w3.org/WAI/standards-guidelines/wcag/new-in-22/)):
+Criteria new in 2.2 worth knowing by name ([what's new](https://www.w3.org/WAI/standards-guidelines/wcag/new-in-22/)):
 
 | Criterion | Level | In practice |
 | --- | --- | --- |
@@ -27,23 +27,23 @@ WCAG 2.2 added criteria worth knowing by name ([what's new](https://www.w3.org/W
 
 ## Semantic HTML First
 
-The browser already knows how to make a `<button>` focusable, keyboard-operable and announced correctly. A `<div>` with a click handler knows none of that.
+A `<button>` is focusable, keyboard-operable and announced correctly for free. A `<div>` with a click handler is none of those.
 
 - **Use the element that means what you're building:** `<button>` for actions, `<a href>` for navigation, `<nav>`, `<main>`, `<label>`, `<table>` for tabular data, headings in order.
-- **ARIA only when HTML can't do it.** ARIA changes what's announced, not how anything behaves. `role="button"` on a `<div>` makes a screen reader say "button", but the div still ignores Enter and Space and can't receive focus: a broken button that claims to work. That's why the W3C's [first rule of ARIA](https://www.w3.org/TR/using-aria/) is to use a native element whenever one exists.
+- **ARIA only when HTML can't do it.** ARIA changes what's announced, not behavior. `role="button"` on a `<div>` makes a screen reader say "button", but the div still ignores Enter and Space and can't take focus: a broken button that claims to work. Hence the W3C's [first rule of ARIA](https://www.w3.org/TR/using-aria/): use a native element whenever one exists.
 - **Custom widgets** (tabs, comboboxes, dialogs) follow the [ARIA Authoring Practices Guide](https://www.w3.org/WAI/ARIA/apg/) patterns, including their keyboard behavior.
-- **The visible text is the name.** Someone using voice control says what they see ("click preview"), so an accessible name has to contain the visible label, ideally starting with it ([2.5.3 Label in Name](https://www.w3.org/WAI/WCAG22/Understanding/label-in-name.html)). An `aria-label` that rephrases the text breaks that; add context as visually hidden text after the visible text instead. Watch for adjacent spans with no space between them: "Download" and "PDF" side by side read as "DownloadPDF".
+- **The visible text is the name.** Voice control users say what they see ("click preview"), so an accessible name has to contain the visible label, ideally starting with it ([2.5.3 Label in Name](https://www.w3.org/WAI/WCAG22/Understanding/label-in-name.html)). An `aria-label` that rephrases the text breaks that; add context as visually hidden text after the visible text instead. Watch for adjacent spans with no space between them: "Download" and "PDF" side by side read as "DownloadPDF".
 
 ## Keyboard and Focus
 
 Everything usable with a mouse is usable with a keyboard alone.
 
 - **Logical tab order,** following the visual order. No positive `tabindex`.
-- **Visible focus, always.** Never remove outlines without a replacement. `:focus-visible` shows focus for keyboard users without flashing it on every mouse click.
+- **Visible focus, always.** Never remove outlines without a replacement. `:focus-visible` shows focus for keyboard users without flashing it on mouse clicks.
 - **Dialogs trap focus** while open and return it to the trigger when closed. `Escape` closes them.
 - **A skip link** to the main content on pages with long navigation.
-- **Clear the sticky header.** A sticky header covers whatever scrolls to the top of the viewport: the focused element, and every `#anchor` a heading link jumps to ([2.4.11 Focus Not Obscured](https://www.w3.org/WAI/WCAG22/Understanding/focus-not-obscured-minimum.html)). `scroll-padding-top` on `html`, a little taller than the header, fixes both at once.
-- **Scrollable regions take focus.** A wide table or code block that scrolls sideways has to be reachable by keyboard, or its hidden columns are mouse-only. Give it `tabindex="0"`, `role="region"` and a label, but only while it actually overflows: a tab stop on every table that fits costs keyboard users more than it helps.
+- **Clear the sticky header.** It covers whatever scrolls to the top: the focused element and every `#anchor` a heading link jumps to ([2.4.11 Focus Not Obscured](https://www.w3.org/WAI/WCAG22/Understanding/focus-not-obscured-minimum.html)). `scroll-padding-top` on `html`, a little taller than the header, fixes both.
+- **Scrollable regions take focus.** A table or code block that scrolls sideways must be keyboard-reachable, or its hidden columns are mouse-only. Give it `tabindex="0"`, `role="region"` and a label, but only while it overflows: a tab stop on every table that fits costs keyboard users more than it helps.
 
 ## Color and Contrast
 
@@ -51,17 +51,17 @@ Everything usable with a mouse is usable with a keyboard alone.
 - **UI components and graphics:** at least 3:1 for borders of inputs, focus indicators, icons and chart marks that carry meaning.
 - **Never color alone.** Errors get an icon and text, links get an underline or another cue, charts get labels or patterns.
 - **Check every theme.** A palette that passes in dark mode can fail in light mode. See [Design Tokens & Theming](/docs/frontend/design-tokens).
-- **Check every surface.** A token is checked against each surface it sits on, not only the page background: cards, hover rows, selected rows and tinted badges are all darker (or lighter) than the page, and that's where a borderline color fails.
-- **Opacity is a contrast trap.** Muted text made with opacity (`text-muted/70`), and text set in a color meant for borders, usually lands under 4.5:1. Dim with a text token that's checked, not with transparency.
-- **Syntax highlighting themes fail out of the box.** Popular code themes set comments and punctuation well under 4.5:1. Remap just the failing token colors per theme (Shiki's `colorReplacements` does this), and test the colors the highlighter actually emits against each code background, so a theme upgrade can't quietly bring them back.
+- **Check every surface,** not only the page background. Cards, hover rows, selected rows and tinted badges differ from the page, and that's where a borderline color fails.
+- **Opacity is a contrast trap.** Muted text made with opacity (`text-muted/70`), or set in a border color, usually lands under 4.5:1. Dim with a checked text token, not transparency.
+- **Syntax highlighting themes fail out of the box.** Popular code themes set comments and punctuation well under 4.5:1. Remap just the failing token colors per theme (Shiki's `colorReplacements`), and test the colors the highlighter emits against each code background, so a theme upgrade can't bring them back.
 
 ## Motion
 
-Respect [`prefers-reduced-motion`](https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-reduced-motion). Animations that move, zoom or parallax get a reduced or static alternative. Nothing flashes more than three times a second.
+Respect [`prefers-reduced-motion`](https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-reduced-motion): animations that move, zoom or parallax get a reduced or static alternative. Nothing flashes more than three times a second.
 
 ## Forms
 
-Forms are where most accessibility failures cost someone a task: unlabeled inputs, errors only shown in red, a form cleared on failure. [Forms & Validation](/docs/frontend/forms) covers labels, attached error messages and `autocomplete` in full.
+Forms are where most accessibility failures cost someone a task: unlabeled inputs, errors shown only in red, a form cleared on failure. [Forms & Validation](/docs/frontend/forms) covers labels, attached error messages and `autocomplete`.
 
 ## Images and Media
 
@@ -71,9 +71,12 @@ Forms are where most accessibility failures cost someone a task: unlabeled input
 
 ## Testing
 
-Automated tools are necessary and nowhere near sufficient. They can tell that an image has `alt` text, not whether it describes the image; that a button has a name, not whether the name makes sense. [axe-core](https://github.com/dequelabs/axe-core), the engine behind most of them, reports finding about 57% of WCAG issues on average, so a clean report means the easy half is done. The rest takes a person:
+Automated tools are necessary and nowhere near sufficient. They can tell that an image has `alt` text, not whether it describes the image; that a button has a name, not whether it makes sense. [axe-core](https://github.com/dequelabs/axe-core), the engine behind most of them, reports finding about 57% of WCAG issues on average, so a clean report means the easy half is done. The rest takes a person:
 
-1. **Automated checks in CI** with axe, failing the build on new violations ([wiring it into the suite](/docs/quality/cross-platform-testing#automated-accessibility-checks)). Pick one page per route pattern from the sitemap, so a new kind of page is covered the day it ships, and run it in every theme and at 320px width: most contrast failures only show in one theme, and most overflow and target-size failures only at the narrow width. Once, when you adopt it, crawl every URL: content-driven pages (a table, a code block, a long word) fail in ways their template doesn't. Block your error reporter's ingestion while it runs, or the crawl files its own issues.
+1. **Automated checks in CI** with axe, failing the build on new violations ([wiring it into the suite](/docs/quality/cross-platform-testing#automated-accessibility-checks)).
+   - Check one page per route pattern from the sitemap, so a new kind of page is covered the day it ships.
+   - Check those pages in every theme and at 320px width: most contrast failures show in only one theme, and most overflow and target-size failures only at the narrow width.
+   - Crawl every URL once, at adoption, because content-driven pages (a table, a code block, a long word) fail in ways their template doesn't. Block your error reporter's ingestion during the crawl, or it files its own issues.
 2. **A keyboard pass** on every new flow: unplug the mouse and finish the task.
 3. **A screen reader pass** on new components: VoiceOver on macOS and iOS, NVDA on Windows.
 4. **Zoom to 200%** and check at 320px width: content reflows, nothing overlaps or gets cut off.

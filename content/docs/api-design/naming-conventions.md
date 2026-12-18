@@ -7,7 +7,7 @@ tags = ["api", "naming", "rest"]
 aliases = ["naming-conventions"]
 +++
 
-A URL outlives the code behind it. It ends up in client code, bookmarks, logs, docs and other teams' configs, and renaming one is a breaking change. So paths are named once, carefully, by rules simple enough that nobody has to look them up.
+A URL outlives the code behind it: it lands in client code, bookmarks, logs, docs and other teams' configs, and renaming it is a breaking change. Name paths once, by rules simple enough that nobody looks them up.
 
 ## The Rules
 
@@ -23,10 +23,10 @@ A URL outlives the code behind it. It ends up in client code, bookmarks, logs, d
 
 The less obvious ones:
 
-- **Plural, always.** `/invoices` is the collection and `/invoices/{id}` one member of it. Mix singular and plural and every integrator guesses wrong half the time.
-- **kebab-case paths, snake_case everywhere else.** URLs are case-sensitive and read by humans; hyphens are the conventional word separator in them. Query parameters and JSON fields use snake_case to match the [JSON fields](/docs/requests/json-conventions) and [database columns](/docs/database/naming-conventions) they map to, so nothing is renamed between layers.
+- **Plural, always.** `/invoices` is the collection, `/invoices/{id}` one member. Mix singular and plural and integrators guess wrong half the time.
+- **kebab-case paths, snake_case everywhere else.** URLs are case-sensitive and human-read, and hyphens are their conventional separator. Query parameters use snake_case to match the [JSON fields](/docs/requests/json-conventions) and [database columns](/docs/database/naming-conventions) they map to, so nothing is renamed between layers.
 - **IDs, not names.** A user renames themselves and every stored URL breaks; an opaque, permanent [ID](/docs/fundamentals/identifier-conventions) never changes. If a human-readable URL matters (a public profile), make the slug a separate, redirectable field.
-- **No extensions or versions in the path.** Both describe a representation or a revision of the resource, not the resource. They belong in `Accept` and `Api-Version`, so the URL stays one stable name ([Versioning](/docs/api-design/versioning)).
+- **No extensions or versions in the path.** They describe a representation or revision, not the resource, so they go in `Accept` and `Api-Version` and the URL stays stable ([Versioning](/docs/api-design/versioning)).
 
 ## Flat or Nested
 
@@ -44,8 +44,8 @@ GET /users/{userId}                   # not /teams/{teamId}/users/{userId}
 GET /comment-statuses                 # a global list, not a child of anything
 ```
 
-- **One level of nesting, at most.** `/orgs/{orgId}/projects/{projectId}/tasks/{taskId}` makes every task URL depend on two parents. Move a project to another org and every task URL changes. If a task has its own ID, it gets its own top-level URL: `/tasks/{taskId}`.
-- **A nested path needs a real parent ID.** `/posts/comments` reads like "comments of posts" but has no post. It's either `/comments` (all of them) or `/posts/{postId}/comments` (one post's).
+- **One level of nesting, at most.** `/orgs/{orgId}/projects/{projectId}/tasks/{taskId}` ties every task URL to two parents, so moving a project to another org changes every task URL. A task with its own ID gets its own top-level URL: `/tasks/{taskId}`.
+- **A nested path needs a real parent ID.** `/posts/comments` has no post. Use `/comments` (all of them) or `/posts/{postId}/comments` (one post's).
 - **Relationships between independent resources** (a user on a team) are their own topic: [Resource Relationships](/docs/api-design/resource-relationships).
 
 ## Lookup Lists
@@ -57,22 +57,22 @@ GET /comment-statuses
 GET /subscription-tiers
 ```
 
-Don't nest them under a resource (`/comments/statuses` collides with `/comments/{commentId}` and implies a parent that doesn't exist), and don't group them under `/enums/`: that names endpoints by how they're implemented, and the day a "tier" gains a price and a description, it isn't an enum anymore.
+Don't nest them under a resource (`/comments/statuses` collides with `/comments/{commentId}` and implies a nonexistent parent), and don't group them under `/enums/`: that names endpoints by implementation, and once a "tier" gains a price and description, it isn't an enum.
 
 ## Actions
 
-Some operations aren't a field update: approving, cancelling, refunding. Model them as a sub-resource that records the action, and `POST` to it:
+Operations like approving, cancelling or refunding aren't field updates. Model them as a sub-resource recording the action, and `POST` to it:
 
 ```http
 POST /invoices/{invoiceId}/approvals
 POST /payments/{paymentId}/refunds
 ```
 
-The noun is the record the action creates, with its own ID, timestamps and history. A bare verb (`POST /invoices/{id}/approve`) is a reasonable fallback when nothing is worth recording, but it's the exception.
+The noun is the record the action creates, with its own ID, timestamps and history. A bare verb (`POST /invoices/{id}/approve`) is the exception, for when nothing is worth recording.
 
 ## Documentation Placeholders
 
-In docs and OpenAPI, path parameters are written as `{orderId}`, `{userId}`: the resource name plus `Id`. The braces are documentation only; the value is always the resource's opaque ID.
+In docs and OpenAPI, write path parameters as the resource name plus `Id`: `{orderId}`, `{userId}`. The value is always the resource's opaque ID.
 
 ## References
 

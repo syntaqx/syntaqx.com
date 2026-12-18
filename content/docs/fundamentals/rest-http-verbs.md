@@ -7,15 +7,15 @@ tags = ["api", "rest", "http"]
 aliases = ["rest-http-verbs"]
 +++
 
-An HTTP method isn't a naming style. It's a promise, and software you don't control acts on it. Caches store the responses to `GET`. Browsers, link previewers and crawlers follow `GET` links on their own. HTTP clients and proxies retry idempotent requests after a dropped connection without asking you. If an endpoint's method lies about what it does, that machinery does the wrong thing on your behalf.
+An HTTP method is a promise, and software you don't control acts on it. Caches store `GET` responses. Browsers, link previewers and crawlers follow `GET` links on their own. Clients and proxies retry idempotent requests after a dropped connection without asking. If a method lies about what an endpoint does, that machinery does the wrong thing.
 
-That's the practical case for REST ([Fielding's dissertation](https://ics.uci.edu/~fielding/pubs/dissertation/rest_arch_style.htm) is the theory): resources have URLs, methods say what you're doing to them, and status codes say how it went. The rest of the playbook builds on those promises.
+That's the practical case for REST ([Fielding's dissertation](https://ics.uci.edu/~fielding/pubs/dissertation/rest_arch_style.htm) is the theory): resources have URLs, methods say what you're doing to them, status codes say how it went. The rest of the playbook builds on those promises.
 
 ## The Two Properties That Matter
 
 **Safe** means the client isn't asking for any change. A safe request can be repeated, prefetched, cached and crawled.
 
-**Idempotent** means sending the request twice has the same effect on the server as sending it once. The response may differ (a second `DELETE` finds nothing to delete), but the state ends up the same. Idempotent requests are the ones it's safe to retry after a timeout, when you don't know whether the first one landed.
+**Idempotent** means sending the request twice has the same effect on the server as sending it once. The response may differ (a second `DELETE` finds nothing to delete), but the state is the same. These are the requests you can retry after a timeout without knowing whether the first landed.
 
 | Method | Safe | Idempotent | Body has meaning |
 | ------ | ---- | ---------- | ---------------- |
@@ -26,11 +26,11 @@ That's the practical case for REST ([Fielding's dissertation](https://ics.uci.ed
 | `PATCH` | No | Only if the patch format makes it so | Yes |
 | `POST` | No | No | Yes |
 
-The definitions come from [RFC 9110](https://datatracker.ietf.org/doc/html/rfc9110#section-9.2) and [RFC 5789](https://datatracker.ietf.org/doc/html/rfc5789). The practical consequence: everything in the idempotent "No" column needs its own retry story ([Idempotency](/docs/requests/idempotency)), and everything in the "Yes" column gets one for free.
+The definitions come from [RFC 9110](https://datatracker.ietf.org/doc/html/rfc9110#section-9.2) and [RFC 5789](https://datatracker.ietf.org/doc/html/rfc5789). Anything not idempotent needs its own retry story ([Idempotency](/docs/requests/idempotency)); the rest gets one for free.
 
 ## GET: Read
 
-Retrieve a resource or a collection, and never change anything, not even "harmless" things like marking a notification read. A `GET /emails/{id}/unsubscribe` link gets fired by mail scanners and link previewers before a human ever sees it.
+Retrieve a resource or a collection, and never change anything, not even "harmless" things like marking a notification read. Mail scanners and link previewers fire a `GET /emails/{id}/unsubscribe` link before a human sees it.
 
 ```http
 GET /users/01932c6c-7616-7590-a8db-cb4b0e4d1c8a
@@ -44,7 +44,7 @@ GET /users/01932c6c-7616-7590-a8db-cb4b0e4d1c8a
 }
 ```
 
-Collections return an array, even with one item. A client that has to check whether it got an object or a list has been handed a bug.
+Collections return an array, even with one item. Making a client check for object or list hands it a bug.
 
 ```json
 [
@@ -55,7 +55,7 @@ Collections return an array, even with one item. A client that has to check whet
 
 ## QUERY: Read With a Body
 
-A search whose criteria travel in the body, safe and idempotent like `GET` ([RFC 10008](https://datatracker.ietf.org/doc/html/rfc10008)). Use it when filters are too long, too structured, or too sensitive for a URL that ends up in logs.
+A search with its criteria in the body, safe and idempotent like `GET` ([RFC 10008](https://datatracker.ietf.org/doc/html/rfc10008)). Use it when filters are too long, structured or sensitive for a URL that ends up in logs.
 
 ```http
 QUERY /users
@@ -64,11 +64,11 @@ Content-Type: application/json
 { "email_domain": "example.com", "sort": "-created_at" }
 ```
 
-The alternative, `POST /users/search`, works but lies: caches won't store it, and clients won't retry it, because `POST` says "this might change something". See [HTTP QUERY](/docs/requests/http-query) for discovery and the fallback for clients that can't send it yet.
+`POST /users/search` works but lies: caches won't store it and clients won't retry it, because `POST` says "this might change something". [HTTP QUERY](/docs/requests/http-query) covers discovery and the fallback for clients that can't send it yet.
 
 ## POST: Create, or Do Something
 
-`POST` is for operations whose result isn't fully described by a URL the client already knows: creating a resource where the server assigns the ID, or triggering a process.
+`POST` is for operations a URL the client already knows doesn't fully describe: creating a resource whose ID the server assigns, or triggering a process.
 
 ```http
 POST /users
@@ -82,7 +82,7 @@ HTTP/1.1 201 Created
 Location: /users/01932c6c-7616-7590-a8db-cb4b0e4d1c8a
 ```
 
-Return `201`, a `Location` for the new resource, and the resource itself in the body so the client doesn't need a second request. Actions that aren't naturally a field update get their own noun-like sub-resource:
+Return `201`, a `Location`, and the resource in the body so the client skips a second request. Actions that aren't a field update get a noun-like sub-resource:
 
 ```http
 POST /users/01932c6c-7616-7590-a8db-cb4b0e4d1c8a/password-resets
@@ -92,13 +92,13 @@ POST /users/01932c6c-7616-7590-a8db-cb4b0e4d1c8a/password-resets
 HTTP/1.1 202 Accepted
 ```
 
-`202` says the work was accepted, not finished; a client that needs to follow it gets a status resource ([Long-Running Operations](/docs/requests/long-running-operations)).
+`202` means accepted, not finished; a client that needs to follow it gets a status resource ([Long-Running Operations](/docs/requests/long-running-operations)).
 
-`POST` is the one method nobody can safely retry blind. A timed-out `POST /payments` might have charged the card, which is why every `POST` accepts an `Idempotency-Key`.
+`POST` is the one method nobody can retry blind. A timed-out `POST /payments` might have charged the card, so every `POST` accepts an `Idempotency-Key`.
 
 ## PUT: Replace at a Known URL
 
-`PUT` replaces the whole resource at a URL the client already knows. Send it five times and the result is the same as once, so it's retry-safe.
+`PUT` replaces the whole resource at a URL the client already knows. Five sends equal one, so it's retry-safe.
 
 ```http
 PUT /users/01932c6c-7616-7590-a8db-cb4b0e4d1c8a/preferences
@@ -107,13 +107,13 @@ Content-Type: application/json
 { "theme": "dark", "locale": "en-US" }
 ```
 
-"Whole" is the part people get wrong. A field missing from a `PUT` body is cleared, not left alone. That makes `PUT` a poor fit for large resources edited by more than one client: two clients each sending their own full copy will overwrite each other's changes. Use it for small, self-contained documents (settings, a configuration blob) and for creating a resource at a client-chosen ID.
+"Whole" is the part people get wrong: a field missing from a `PUT` body is cleared, not left alone. Two clients each sending their full copy of a large resource overwrite each other's changes. Use it for small, self-contained documents (settings, a configuration blob) and for creating a resource at a client-chosen ID.
 
 ## PATCH: Change Some Fields
 
-`PATCH` changes only what you send. [RFC 5789](https://datatracker.ietf.org/doc/html/rfc5789) says plainly that it's "neither safe nor idempotent" by definition, because a patch can say "append this to the list" and appending twice isn't appending once.
+`PATCH` changes only what you send. [RFC 5789](https://datatracker.ietf.org/doc/html/rfc5789) defines it as "neither safe nor idempotent", because a patch can say "append this to the list" and appending twice isn't appending once.
 
-The patch format decides. I use [JSON Merge Patch](https://datatracker.ietf.org/doc/html/rfc7396): the body is the fields to set, `null` clears a field, and absent fields are untouched. Setting a field to a value is idempotent, so merge-patch requests are safe to retry in practice.
+The patch format decides. I use [JSON Merge Patch](https://datatracker.ietf.org/doc/html/rfc7396): the body is the fields to set, `null` clears a field, absent fields are untouched. Setting a field is idempotent, so merge-patch requests are safe to retry in practice.
 
 ```http
 PATCH /users/01932c6c-7616-7590-a8db-cb4b0e4d1c8a
@@ -134,11 +134,11 @@ DELETE /users/01932c6c-7616-7590-a8db-cb4b0e4d1c8a
 HTTP/1.1 204 No Content
 ```
 
-Deleting something that's already gone returns `204` again, not `404`. A client sends `DELETE`, the connection drops, and it retries; the first request did the work. A `404` on the retry reports a failure for a delete that succeeded. The state the client asked for, "this doesn't exist", is true, so say so.
+Deleting something already gone returns `204` again, not `404`. A client sends `DELETE`, the connection drops, and it retries after the first request did the work; a `404` would report failure for a delete that succeeded. The state the client asked for (the resource gone) is true, so say so.
 
 ## When No Method Fits
 
-When none of the methods fits, it's usually a sign the resource is wrong, not the method. "Approve this invoice" isn't a missing verb; it's `POST /invoices/{id}/approvals`, a record that the approval happened.
+When no method fits, the resource is usually wrong, not the method. "Approve this invoice" isn't a missing verb; it's `POST /invoices/{id}/approvals`, a record that the approval happened.
 
 ## References
 

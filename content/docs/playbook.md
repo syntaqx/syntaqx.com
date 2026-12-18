@@ -6,26 +6,26 @@ order = 1
 tags = ["architecture", "standards", "principles"]
 +++
 
-This is the playbook I bring to every team: the decisions I've already made, written down so they don't get re-argued in every new codebase. Little of it is novel. Most of it is a published standard (an RFC, a spec, a practice from Stripe, GitHub or Google) applied consistently, and the consistency is the value.
+This is the playbook I bring to every team: decisions already made, written down so they aren't re-argued in every codebase. Little of it is novel. Most is a published standard (an RFC, a spec, a practice from Stripe, GitHub or Google) applied consistently; the consistency is the value.
 
-Each doc makes its own case: the problem, the default, why it beats the alternatives, and what it costs. The sources at the bottom are evidence and further reading, not the argument. If a default can't be defended without "because Stripe does it", it doesn't belong here.
+Each doc makes its own case: the problem, the default, why it beats the alternatives, and what it costs. The sources are evidence and further reading, not the argument. A default that can't be defended without "because Stripe does it" doesn't belong here.
 
-Defaults can be overridden, but an override is a decision, and it gets written down ([Decisions & Design Docs](/docs/development/design-docs)). CI fails any doc that drops its references, links to a doc that doesn't exist, or wraps JSON in an envelope.
+Defaults can be overridden, but an override is a decision and gets written down ([Decisions & Design Docs](/docs/development/design-docs)). CI fails any doc that drops its references, links to a doc that doesn't exist, or wraps JSON in an envelope.
 
 ## How to Read It
 
-It reads front to back. The sections run from the shared vocabulary and how the work is decided and written, through designing, building and protecting the system and the money it moves, to how it is tested, shipped and run, what its data teaches you, and how the team behind it grows. Every doc links to the one before and after it.
+It reads front to back: from shared vocabulary and how work is decided and written, through designing, building and protecting the system and the money it moves, to testing, shipping and running it, what its data teaches you, and growing the team behind it. Every doc links to the one before and after.
 
-It also reads by chapter. Each doc stands on its own and links back to anything it builds on, so you can start wherever your problem is.
+It also reads by chapter: each doc stands alone and links back to what it builds on, so start wherever your problem is.
 
 ## Principles
 
 The rest of the playbook is built from these.
 
-1. **Standards before inventions.** If an RFC, a spec or a widely adopted practice already solves it, use that: `Link` for pagination, RFC 3339 for time, `Idempotency-Key`, `RateLimit`, `Deprecation` and `Sunset`, `QUERY`. A standard arrives with documentation, client libraries and engineers who already know it. An invention has to earn its place.
+1. **Standards before inventions.** If an RFC, a spec or a widely adopted practice already solves it, use that: `Link` for pagination, RFC 3339 for time, `Idempotency-Key`, `RateLimit`, `Deprecation` and `Sunset`, `QUERY`. A standard comes with documentation, client libraries and engineers who know it; an invention has to earn its place.
 2. **HTTP means what it says.** Methods carry intent, status codes carry outcome, headers carry metadata. Bodies carry resources: a list is an array, a single resource is an object, and there are no `data` envelopes.
 3. **Make the wrong thing hard.** Money is an integer, so it can't drift. State transitions are guarded in the database. Method overrides can only become `QUERY`. A guardrail beats a guideline.
-4. **Everything retries, so everything is idempotent.** Networks fail after the work is done. Keys, dedupe and at-least-once handling are designed in from the start, not added after the first double charge.
+4. **Everything retries, so everything is idempotent.** Networks fail after the work is done. Keys, dedupe and at-least-once handling are designed in, not added after the first double charge.
 5. **Nothing is rewritten.** Financial records, events, decisions and incidents are appended, corrected with new entries, and kept explainable.
 6. **Change is additive.** APIs, schemas and events grow without breaking anyone. Breaking changes ship as new versions with a dated, announced sunset.
 7. **Observable by default.** Every request has an ID, every log line is structured, every service has an SLO. If you can't see it, you can't own it.
@@ -57,7 +57,7 @@ The rest of the playbook is built from these.
 
 ### Books
 
-The playbook applies anywhere. When one subject needs more than a chapter, like an industry's networks, rules and economics, I write it as a book instead: see [Books](/books), fifteen so far: [Commerce](/books/commerce), [Payments](/books/payments), [Hosting & Cloud](/books/hosting-and-cloud), [Gaming](/books/gaming), [User-Generated Platforms](/books/user-generated-platforms), [Banking & Lending](/books/banking-and-lending), [Property Tech](/books/property-tech), [Workplace & Collaboration](/books/workplace-and-collaboration), [Field Operations](/books/field-operations), [Health Tech](/books/health-tech), [Investing & Digital Assets](/books/investing-and-digital-assets), [Insurance](/books/insurance), [Workforce](/books/workforce), [Logistics & Supply Chain](/books/logistics) and [Advertising](/books/advertising).
+The playbook applies anywhere. When a subject needs more than a chapter, like an industry's networks, rules and economics, I write a book instead: [Books](/books), fifteen so far: [Commerce](/books/commerce), [Payments](/books/payments), [Hosting & Cloud](/books/hosting-and-cloud), [Gaming](/books/gaming), [User-Generated Platforms](/books/user-generated-platforms), [Banking & Lending](/books/banking-and-lending), [Property Tech](/books/property-tech), [Workplace & Collaboration](/books/workplace-and-collaboration), [Field Operations](/books/field-operations), [Health Tech](/books/health-tech), [Investing & Digital Assets](/books/investing-and-digital-assets), [Insurance](/books/insurance), [Workforce](/books/workforce), [Logistics & Supply Chain](/books/logistics) and [Advertising](/books/advertising).
 
 ## Where to Start
 
@@ -65,7 +65,7 @@ The playbook applies anywhere. When one subject needs more than a chapter, like 
 - **Moving money?** [Money](/docs/money/amounts) and [Idempotency](/docs/requests/idempotency) before writing a line of code.
 - **Building payments into a product?** [How Card Payments Work](/books/payments/card-payments), [Interchange & Pricing](/books/payments/interchange-and-pricing) and [Payments for Software Platforms](/books/payments/software-platforms).
 - **Running a business that sends people to customers?** [The Field Operations Business](/books/field-operations/field-operations-business), then [Route Optimization](/books/field-operations/route-optimization) and [Billing Recurring Service](/books/field-operations/billing-recurring-service).
-- **Building for any industry?** [Audit Trails](/docs/building-blocks/audit-trails), [Notifications & Consent](/docs/building-blocks/notifications) and [Rules as Data](/docs/building-blocks/rules-as-data) come up in every industry.
+- **Building for any industry?** [Audit Trails](/docs/building-blocks/audit-trails), [Notifications & Consent](/docs/building-blocks/notifications) and [Rules as Data](/docs/building-blocks/rules-as-data) come up everywhere.
 - **Starting a new codebase?** [Repositories & Local Development](/docs/development/repositories), [Documentation](/docs/development/documentation) and [Where to Run It](/docs/delivery/where-to-run).
 - **Splitting a system?** [Service Boundaries](/docs/architecture/service-boundaries) and [Events](/docs/architecture/events).
 - **Running it in production?** [Observability](/docs/observability/overview) and [Instrumenting with OpenTelemetry](/docs/observability/opentelemetry), then [SLOs](/docs/operations/slos) and [Incidents & Postmortems](/docs/operations/incident-response).

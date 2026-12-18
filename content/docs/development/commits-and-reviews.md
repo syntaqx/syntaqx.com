@@ -8,11 +8,11 @@ tags = ["process", "git", "code-review", "commits"]
 aliases = ["engineering/commits-and-reviews", "commits-and-reviews"]
 +++
 
-History is documentation. Six months from now, `git blame` is how someone finds out why a line exists, and the commit message is the only answer they'll get. Reviews keep that history good, but a slow review process costs more than the bugs it catches. The goal is both: a log that explains itself, and reviews that keep pace with the work.
+History is documentation. In six months, `git blame` is how someone learns why a line exists, and the commit message is their only answer. Reviews keep that history good, but slow review costs more than the bugs it catches. The goal: a log that explains itself, and reviews that keep pace.
 
 ## Conventional Commits
 
-Commit messages, and so PR titles since PRs are squash merged, follow [Conventional Commits 1.0.0](https://www.conventionalcommits.org/en/v1.0.0/):
+Commit messages, and so PR titles (PRs are squash merged), follow [Conventional Commits 1.0.0](https://www.conventionalcommits.org/en/v1.0.0/):
 
 ```text
 <type>(<optional scope>): <description>
@@ -22,7 +22,7 @@ Commit messages, and so PR titles since PRs are squash merged, follow [Conventio
 <optional footer(s)>
 ```
 
-The format is a small tax that pays three ways: a reader scanning the log can skip every `docs` and `chore` line to find the behavior change that broke something, release tooling derives the version and changelog from the types, and a `!` makes a breaking change impossible to miss in review.
+The small tax pays three ways: a reader can skip every `docs` and `chore` line to find the behavior change that broke something, release tooling derives the version and changelog from the types, and a `!` makes a breaking change impossible to miss in review.
 
 | Type | Use for |
 | ---- | ------- |
@@ -46,19 +46,19 @@ BREAKING CHANGE: `amount` is now an integer, see /docs/money/amounts.
 ```
 
 - **Imperative, lowercase, no period.** "add", not "added" or "Adds": what the commit does when applied.
-- **The body says why.** The diff already says what. "Retry on 503 because the processor sheds load during settlement" is worth more than any amount of "update retry logic".
-- **`!` or a `BREAKING CHANGE:` footer** for anything that breaks consumers. It maps straight onto a major version bump under [SemVer](/docs/development/dependencies), and onto a new version under [Versioning & Deprecation](/docs/api-design/versioning).
+- **The body says why.** The diff says what. "Retry on 503 because the processor sheds load during settlement" beats any amount of "update retry logic".
+- **`!` or a `BREAKING CHANGE:` footer** for anything that breaks consumers. It maps onto a major version bump under [SemVer](/docs/development/dependencies), and a new version under [Versioning & Deprecation](/docs/api-design/versioning).
 
 ## Pull Requests
 
-- **Small.** My limit is about 400 changed lines. Past that, reviewers stop reading and start skimming, and approval becomes a formality. Big changes ship as a stack of small PRs on [a short-lived branch](/docs/development/repositories#trunk-based-development), or land dark behind a [feature flag](/docs/delivery/feature-flags) so each step is reviewable and deployable on its own.
-- **One concern per PR.** A refactor and a behavior change in one diff means nobody can tell which lines change behavior, so neither gets a real review. Land the refactor first, then the change on top of it.
-- **Squash merge.** One PR becomes one commit on `main`, with the PR title as its message, so `git bisect` lands on a change reviewed as a unit rather than a "fix typo" halfway through someone's branch. Small PRs make the lost intermediate commits cheap.
-- **Green before review.** A reviewer's attention is the scarcest thing in the process; spending it on something [CI](/docs/delivery/ci-pipelines) would have flagged wastes it twice.
+- **Small.** My limit is about 400 changed lines. Past that, reviewers skim and approval becomes a formality. Big changes ship as a stack of small PRs on [a short-lived branch](/docs/development/repositories#trunk-based-development), or land dark behind a [feature flag](/docs/delivery/feature-flags), so each step is reviewable and deployable alone.
+- **One concern per PR.** Mix a refactor and a behavior change and nobody can tell which lines change behavior, so neither gets a real review. Land the refactor first, then the change.
+- **Squash merge.** One PR becomes one commit on `main`, with the PR title as its message, so `git bisect` lands on a reviewed unit rather than a "fix typo" mid-branch. Small PRs make the lost intermediate commits cheap.
+- **Green before review.** Reviewer attention is the scarcest resource; spending it on something [CI](/docs/delivery/ci-pipelines) would have flagged wastes it twice.
 
 ### Description Template
 
-The [PR template](https://docs.github.com/en/communities/using-templates-to-encourage-useful-issues-and-pull-requests/creating-a-pull-request-template-for-your-repository) asks four questions, because a reviewer who knows why the change exists and how it was checked reviews it much faster:
+The [PR template](https://docs.github.com/en/communities/using-templates-to-encourage-useful-issues-and-pull-requests/creating-a-pull-request-template-for-your-repository) asks four questions, because a reviewer who knows why the change exists and how it was checked reviews much faster:
 
 ```markdown
 ## Why
@@ -74,18 +74,18 @@ Tests added, manual steps, screenshots for UI.
 Migrations, flags, how to roll back.
 ```
 
-Link the [design doc](/docs/development/design-docs) for anything significant, and if the change departs from the playbook, say why in the PR and in the docs the next engineer will read. The PR explains the change; the doc explains the decision.
+Link the [design doc](/docs/development/design-docs) for anything significant; if the change departs from the playbook, say why in the PR and in the docs the next engineer will read. The PR explains the change; the doc explains the decision.
 
 ## Reviewing
 
-- **First response within one business day.** A PR waiting on review is work that can't ship, and its author has moved on and must page it back in. Most of the delay in review is waiting, not reviewing. One business day is the maximum [Google uses](https://google.github.io/eng-practices/review/reviewer/speed.html), for the first response, not final approval.
-- **Design first,** then correctness, tests and readability. If the approach is wrong, line comments are wasted effort. Style is the linter's job; a human arguing about formatting is a missing lint rule ([Code Style & Conventions](/docs/development/code-style)).
-- **Approve when it improves the codebase,** not when it's how you'd have written it. Holding out for perfection teaches authors to batch changes, which makes reviews worse. Approving with small comments the author will address is fine.
+- **First response within one business day.** A waiting PR is work that can't ship, and its author has moved on and must page it back in. Most review delay is waiting, not reviewing. One business day is the maximum [Google uses](https://google.github.io/eng-practices/review/reviewer/speed.html), for the first response, not final approval.
+- **Design first,** then correctness, tests and readability. If the approach is wrong, line comments are wasted. Style is the linter's job; a human arguing about formatting is a missing lint rule ([Code Style & Conventions](/docs/development/code-style)).
+- **Approve when it improves the codebase,** not when it's how you'd have written it. Holding out for perfection teaches authors to batch changes, which makes reviews worse. Approving with small comments for the author to address is fine.
 - **Ask for a split** rather than reviewing a 2,000-line PR badly. A rubber-stamped big PR is worse than no review, because everyone believes it was reviewed.
 
 ### Conventional Comments
 
-Unlabeled comments leave the author guessing which ones block the merge, so they treat all of them as blocking and the review drags. Label them with [Conventional Comments](https://conventionalcomments.org/):
+Unlabeled comments leave the author guessing which block the merge, so they treat all as blocking and the review drags. Label them with [Conventional Comments](https://conventionalcomments.org/):
 
 ```text
 issue (blocking): this retries a POST without an idempotency key.
@@ -108,7 +108,7 @@ praise: the migration plan in the description is excellent.
 | `nitpick` | Trivial and preference-based. Never blocking |
 | `thought` | An idea worth considering. Never blocking |
 
-The `(blocking)` and `(non-blocking)` decorations remove the remaining guesswork. Anything unlabeled is non-blocking.
+The `(blocking)` and `(non-blocking)` decorations remove the rest of the guesswork. Anything unlabeled is non-blocking.
 
 ## References
 

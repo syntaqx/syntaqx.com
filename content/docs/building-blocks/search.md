@@ -6,15 +6,15 @@ order = 457
 tags = ["architecture", "search", "postgres", "full-text", "relevance", "vector-search"]
 +++
 
-Every product grows a search box: customers by name, orders by number, products by what they look like, help articles by the question someone typed. The box looks like one feature and is several: matching words despite their endings, forgiving typos, ranking the right result first, narrowing by facets, suggesting as people type, and never, under any circumstances, showing one tenant's records to another.
+Every product grows a search box: customers by name, orders by number, products by description, help articles by question. It looks like one feature and is several: matching words despite their endings, forgiving typos, ranking the right result first, facets, suggestions while typing, and never showing one tenant's records to another.
 
-The common mistakes are at both ends. One team ships `ILIKE '%term%'` on a large table and wonders why search is slow and ranks nothing. Another stands up a search cluster on day one, then spends a year keeping it in sync with the database and explaining why a record created a second ago doesn't show up. My default: **start with PostgreSQL full-text search and trigrams, move to a dedicated engine when you can name the feature or the load that Postgres can't give you, and treat the index as a derived copy you can rebuild at any time.**
+Teams fail at both ends. One team ships `ILIKE '%term%'` on a large table and gets slow, unranked search. Another stands up a search cluster on day one, then spends a year keeping it in sync and explaining why a record created a second ago doesn't show up. My default: **start with PostgreSQL full-text search and trigrams, move to a dedicated engine when you can name the feature or load Postgres can't give you, and treat the index as a derived copy you can rebuild any time.**
 
-This chapter is the backend side. The API shape of a search parameter (`q`, kept apart from exact filters) is in [Filtering & Sorting](/docs/requests/filtering-and-sorting#search).
+This chapter is the backend; the API shape of a search parameter (`q`, kept apart from exact filters) is in [Filtering & Sorting](/docs/requests/filtering-and-sorting#search).
 
 ## Start in Postgres
 
-PostgreSQL's full-text search parses text into normalized lexemes (a `tsvector`), parses the query into a `tsquery`, and matches the two with `@@`. It stems words by language, drops stop words, supports phrases and prefixes, ranks results, and indexes all of it with GIN. For a product's own records, that covers most search boxes.
+PostgreSQL full-text search parses text into normalized lexemes (a `tsvector`) and the query into a `tsquery`, and matches them with `@@`. It stems by language, drops stop words, supports phrases and prefixes, ranks, and indexes it all with GIN. That covers most search boxes over a product's own records.
 
 ```sql
 ALTER TABLE articles ADD COLUMN search_vector tsvector
@@ -34,18 +34,18 @@ SELECT id, title, ts_rank_cd(search_vector, query, 32) AS rank
  LIMIT 20;
 ```
 
-- **A stored generated column** keeps the vector in step with the row with no application code. The PostgreSQL docs list its advantages over an expression index: queries don't have to repeat the text search configuration to use the index, and matches don't need `to_tsvector` recomputed. The expression index is simpler and smaller; either works.
-- **Name the configuration** (`'english'`) everywhere. An expression index can only use the two-argument `to_tsvector`, and a query that relies on `default_text_search_config` won't use it.
-- **Weights carry field importance.** `setweight` labels lexemes `A` to `D` (the docs' example is "title versus body"), and the ranking functions weight them `{0.1, 0.2, 0.4, 1.0}` for `D` to `A` by default.
-- **`websearch_to_tsquery` for user input.** It takes search-engine syntax (quoted phrases, `or`, `-` to exclude) and "will never raise syntax errors," so raw input from the box can go straight in.
-- **`ts_rank_cd` rewards terms that appear near each other;** `ts_rank` counts frequency. The docs warn that ranking "can be expensive since it requires consulting the `tsvector` of each matching document," so rank inside a filtered set (one tenant, one record type), not across the table.
-- **Snippets cost more than search.** `ts_headline` "uses the original document, not a `tsvector` summary, so it can be slow," and its output isn't safe to put in a page unescaped. Generate snippets for the 20 results shown, never for the match set, and escape them.
+- **A stored generated column** keeps the vector in step with the row without application code. Queries needn't repeat the text search configuration to use its index, and matches don't recompute `to_tsvector`. An expression index is simpler and smaller; either works.
+- **Name the configuration** (`'english'`) everywhere. An expression index can only use two-argument `to_tsvector`, and a query relying on `default_text_search_config` won't use it.
+- **Weights carry field importance.** `setweight` labels lexemes `A` to `D` (the docs' example is "title versus body"), and ranking weights them `{0.1, 0.2, 0.4, 1.0}` for `D` to `A` by default.
+- **`websearch_to_tsquery` for user input.** It takes search-engine syntax (quoted phrases, `or`, `-` to exclude) and "will never raise syntax errors," so raw input can go straight in.
+- **`ts_rank_cd` rewards terms near each other;** `ts_rank` counts frequency. Ranking "can be expensive since it requires consulting the `tsvector` of each matching document," so rank inside a filtered set (one tenant, one record type), not the whole table.
+- **Snippets cost more than search.** `ts_headline` "uses the original document, not a `tsvector` summary, so it can be slow," and its output isn't safe unescaped. Generate snippets only for the 20 results shown, and escape them.
 
-**Language is a per-field decision.** Stemming English rules over German text produces nonsense lexemes. Store the language with the record and index with a configuration per language (Postgres can take the configuration from a column, as long as queries use the same column), or use the `simple` configuration, which lowercases without stemming, for fields that aren't prose: names, codes, tags.
+**Language is per field.** English stemming over German text produces nonsense lexemes. Store the language with the record and index with a configuration per language (Postgres can take it from a column, if queries use the same column), or use `simple`, which lowercases without stemming, for non-prose fields: names, codes, tags.
 
 ## Fuzzy Matching With Trigrams
 
-Full-text search matches words. It won't find "Jonh" for "John," "acme" inside "acmecorp," or an order number from its middle digits. Those are the searches people type into admin tools and pickers most, and `pg_trgm` covers them.
+Full-text search matches words. It won't find "Jonh" for "John," "acme" inside "acmecorp," or an order number from its middle digits, which are the searches people type most into admin tools and pickers. `pg_trgm` covers them.
 
 ```sql
 CREATE EXTENSION IF NOT EXISTS pg_trgm;
@@ -63,88 +63,88 @@ SELECT id, name, similarity(name, $2) AS score
 SELECT id, name FROM customers WHERE tenant_id = $1 AND name ILIKE '%' || $2 || '%';
 ```
 
-A trigram is three consecutive characters; similarity is the share of trigrams two strings have in common, from 0 to 1, and `%` matches above `pg_trgm.similarity_threshold`, which defaults to 0.3. The same GIN or GiST index serves `LIKE`, `ILIKE` and regular expressions without a left anchor. For matching a short query against part of a longer string, `word_similarity` and its operators (default threshold 0.6) fit better than whole-string similarity.
+A trigram is three consecutive characters; similarity is the share of trigrams two strings share, 0 to 1, and `%` matches above `pg_trgm.similarity_threshold` (default 0.3). The same GIN or GiST index serves unanchored `LIKE`, `ILIKE` and regular expressions. For a short query against part of a longer string, `word_similarity` and its operators (default threshold 0.6) fit better.
 
-My split: full-text search for prose (articles, descriptions, notes), trigrams for short identifying strings (names, emails, SKUs, addresses, reference numbers), and both combined when a box searches both. Exact identifiers (an email, an order number typed in full) get their own B-tree lookup first, because an exact match should always be the top result.
+My split: full-text for prose (articles, descriptions, notes), trigrams for short identifying strings (names, emails, SKUs, addresses, reference numbers), both when a box searches both. Exact identifiers (a full email or order number) get a B-tree lookup first, because an exact match should always rank top.
 
 ## When to Move to a Search Engine
 
 A dedicated engine earns its place when you can point to one of these:
 
-- **Relevance features Postgres doesn't have:** typo tolerance across prose, synonyms managed by non-engineers, per-language analyzers beyond stemming, custom scoring with popularity or recency, "did you mean," learning to rank.
-- **Facets at volume.** Counts per brand, size, price band and color over millions of matches on every keystroke are expensive in SQL and a core operation in an engine.
-- **Search load that competes with transactions.** Measured, not guessed ([Performance](/docs/database/performance#measure-first)). A read replica for search queries comes before a new system.
-- **Search across sources** that don't share a database: records from several services, documents, help content.
+- **Relevance features Postgres lacks:** typo tolerance across prose, synonyms managed by non-engineers, analyzers beyond stemming, scoring with popularity or recency, "did you mean," learning to rank.
+- **Facets at volume.** Counts per brand, size, price band and color over millions of matches on every keystroke are expensive in SQL and core to an engine.
+- **Search load that competes with transactions,** measured, not guessed ([Performance](/docs/database/performance#measure-first)). A read replica for search comes before a new system.
+- **Search across sources** that don't share a database: several services, documents, help content.
 
 | Engine | Shape | Fits |
 | --- | --- | --- |
-| **OpenSearch / Elasticsearch** | Distributed Lucene indexes, BM25 scoring by default, analyzers, aggregations, vector search, aliases | Large corpora, complex relevance, logs and analytics on the same cluster, teams who'll tune it |
+| **OpenSearch / Elasticsearch** | Distributed Lucene indexes, BM25 by default, analyzers, aggregations, vector search, aliases | Large corpora, complex relevance, logs and analytics on the same cluster, teams who'll tune it |
 | **Typesense** | Single binary that "stores the entire search index in-memory and a copy of the raw data on disk" | Product and catalog search with typo tolerance by default, sized by RAM |
 | **Meilisearch** | Single binary with typo tolerance, facets and ranking rules configured, not coded | Instant search for apps and sites, small teams |
 
-My default when Postgres runs out is a managed OpenSearch or Elasticsearch for anything large or relevance-heavy, and Typesense or Meilisearch when the need is fast, typo-tolerant search over a catalog that fits comfortably in memory. Either way, the database stays the source of truth.
+When Postgres runs out, my default is managed OpenSearch or Elasticsearch for anything large or relevance-heavy, and Typesense or Meilisearch for fast, typo-tolerant search over a catalog that fits comfortably in memory. Either way, the database stays the source of truth.
 
 ## Keeping the Index in Sync
 
-An external index is a derived copy, like a cache, and every hard problem is about keeping it honest.
+An external index is a derived copy, like a cache; the hard problems are all about keeping it honest.
 
-- **Changes reach the index through the outbox or change data capture,** never a second write in the request handler. A dual write (database, then index) loses updates whenever the second call fails, and orders them wrongly when two requests race. Write an outbox row in the same transaction as the change, or stream the database's change log, and let an indexer apply them ([Events & Messaging](/docs/architecture/events#the-transactional-outbox)).
-- **The indexer reads current state, not the event's payload.** On any change to a record, reload it (with its joins, custom fields and permissions) and write the whole document. Events that arrive twice or out of order then converge on the latest state, and the indexing code is the only place that knows the document's shape. Use the row's `version` as the engine's external version where supported, so a stale write can't overwrite a newer one.
-- **Deletes are changes too.** A soft-deleted, merged or tenant-erased record must leave the index, and a document still searchable after an erasure request is a privacy incident, not a sync lag ([Data Retention](/docs/building-blocks/data-retention#erasure-requests)).
-- **Full reindex is routine, not a crisis.** Mapping changes, analyzer changes and recovering from drift all mean rebuilding. Build a new index (`articles_v8`) from the database while the old one serves, replay the changes that arrived during the build, then point the alias at it. Elasticsearch's aliases API performs a remove and an add "in a single atomic operation," so the application only ever queries `articles` and never sees a half-built index.
-- **Reconcile.** A nightly job compares counts and a sample of versions per tenant between the database and the index, and alerts on drift. Drift means some write path skipped the outbox.
+- **Changes reach the index through the outbox or change data capture,** never a second write in the request handler. A dual write loses updates when the second call fails and misorders them when requests race. Write an outbox row in the same transaction, or stream the change log, and let an indexer apply it ([Events & Messaging](/docs/architecture/events#the-transactional-outbox)).
+- **The indexer reads current state, not the event payload.** On any change, reload the record (with joins, custom fields and permissions) and write the whole document. Duplicate or out-of-order events then converge on the latest state, and only the indexer knows the document's shape. Use the row's `version` as the engine's external version where supported, so a stale write can't overwrite a newer one.
+- **Deletes are changes too.** Soft-deleted, merged or tenant-erased records must leave the index; a document still searchable after an erasure request is a privacy incident, not sync lag ([Data Retention](/docs/building-blocks/data-retention#erasure-requests)).
+- **Full reindex is routine.** Mapping changes, analyzer changes and drift recovery all mean rebuilding. Build a new index (`articles_v8`) from the database while the old one serves, replay changes that arrived meanwhile, then point the alias at it. Elasticsearch's aliases API does the remove and add "in a single atomic operation," so the application only queries `articles` and never sees a half-built index.
+- **Reconcile.** A nightly job compares counts and a sample of versions per tenant between database and index, and alerts on drift. Drift means some write path skipped the outbox.
 
-**Consistency is eventual, so design the screens for it.** Elasticsearch refreshes indexes every second by default (only for indexes searched in the last 30 seconds), so a document is searchable "within 1 second" in the best case, and the indexer's own lag adds to that. A user who creates a record and lands on a list should see it: render that list from the database, or insert the new record into the results on the client, rather than forcing a refresh on every write.
+**Consistency is eventual, so design screens for it.** Elasticsearch refreshes every second by default (only for indexes searched in the last 30 seconds), so a document is searchable "within 1 second" at best, plus the indexer's lag. A user who creates a record and lands on a list should see it: render that list from the database, or insert the record into results on the client, rather than forcing a refresh on every write.
 
 ## Relevance
 
-Relevance is the order of the results, and it's the part users judge search by. The defaults are good; the work is in the fields and the words.
+Users judge search by result order. The defaults are good; the work is in fields and words.
 
-- **BM25 is the baseline.** It's the default similarity in Elasticsearch and OpenSearch: term frequency that saturates (parameter `k1`, default 1.2) and length normalization (`b`, default 0.75), so ten mentions aren't ten times better and a match in a short field counts for more. Leave the parameters alone until you have judgments to tune against (below).
-- **Boost fields, not documents.** A match in the title or SKU outranks one in the body; a name match outranks a match in notes. Exact matches on identifiers rank above everything.
-- **Analyzers per field and language.** An analyzer is character filters, one tokenizer and token filters (lowercasing, stop words, stemming, synonyms). Prose fields get a language analyzer; names, codes and emails get a keyword or lightly normalized analyzer, because stemming "Waters" to "water" is a bug in a name field. Normalize Unicode consistently at index and query time, so accented and unaccented spellings meet.
-- **Synonyms at search time.** Elastic recommends search-time synonyms "because you can update your synonym sets without reindexing." Keep synonym sets as data owned by whoever owns the catalog, with one-way rules (`i-pod, i pod => ipod`) for spellings and equivalence rules for true synonyms.
-- **Typo tolerance with limits.** Meilisearch's defaults are a useful model: one typo for terms of five or more characters, two for nine or more, and none on words or attributes you exclude. Turn it off for identifiers, where a near miss is a different order.
-- **Business signals last.** Popularity, stock, recency or margin can break ties among relevant results. Mixed in too strongly, they bury the thing the person actually typed.
+- **BM25 is the baseline,** the default similarity in Elasticsearch and OpenSearch: saturating term frequency (`k1`, default 1.2) and length normalization (`b`, default 0.75), so ten mentions aren't ten times better and a match in a short field counts more. Leave the parameters alone until you have judgments to tune against (below).
+- **Boost fields, not documents.** A title or SKU match outranks a body match; a name match outranks a notes match. Exact identifier matches rank above everything.
+- **Analyzers per field and language.** An analyzer is character filters, one tokenizer and token filters (lowercasing, stop words, stemming, synonyms). Prose gets a language analyzer; names, codes and emails get a keyword or lightly normalized analyzer, because stemming "Waters" to "water" is a bug in a name. Normalize Unicode the same way at index and query time so accented and unaccented spellings meet.
+- **Synonyms at search time.** Elastic recommends search-time synonyms "because you can update your synonym sets without reindexing." Keep synonym sets as data owned by the catalog owner, with one-way rules (`i-pod, i pod => ipod`) for spellings and equivalence rules for true synonyms.
+- **Typo tolerance with limits.** Meilisearch's defaults are a good model: one typo from five characters, two from nine, none on excluded words or attributes. Turn it off for identifiers, where a near miss is a different order.
+- **Business signals last.** Popularity, stock, recency or margin can break ties among relevant results. Mixed in too strongly, they bury what the person typed.
 
 ## Facets and Filters
 
-Filters narrow; facets show how the matches distribute so a person can narrow further. Both are exact, not scored: a filter on `status = open` is a yes or no, applied before ranking, and an engine caches it separately from the scored query ([Filtering & Sorting](/docs/requests/filtering-and-sorting#filtering) for the parameter shape).
+Filters narrow; facets show how matches distribute so a person can narrow further. Both are exact, not scored: `status = open` is yes or no, applied before ranking, and an engine caches it apart from the scored query ([Filtering & Sorting](/docs/requests/filtering-and-sorting#filtering) for the parameter shape).
 
-- **Index facet fields as keywords,** with stable values (option keys, not display labels), and map them to labels for display, the same rule as custom-field options ([Custom Fields](/docs/building-blocks/custom-fields#types-and-option-lists)).
-- **Counts reflect the other selected filters,** not their own facet: choosing "red" shouldn't make "blue" show zero. Engines call these post filters or disjunctive facets; in SQL it's one count query per facet with that facet's own filter removed.
-- **Price and date facets are ranges,** defined as buckets in configuration, not computed from the result set, so they don't jump around between queries.
-- **Results paginate with a cursor or a capped depth.** Search results are a ranked list that shifts as data changes, and engines limit deep paging; offer the first few hundred results and better filters, not page 400 ([Pagination](/docs/requests/pagination#cursors-by-default)).
+- **Index facet fields as keywords** with stable values (option keys, not display labels), mapped to labels for display, as with custom-field options ([Custom Fields](/docs/building-blocks/custom-fields#types-and-option-lists)).
+- **Counts reflect the other selected filters,** not their own facet: choosing "red" shouldn't make "blue" show zero. Engines call these post filters or disjunctive facets; in SQL it's one count query per facet with its own filter removed.
+- **Price and date facets are ranges** defined as buckets in configuration, not computed from results, so they don't jump between queries.
+- **Results paginate with a cursor or capped depth.** Ranked results shift as data changes, and engines limit deep paging; offer the first few hundred and better filters, not page 400 ([Pagination](/docs/requests/pagination#cursors-by-default)).
 
 ## Autocomplete
 
-Suggestions as someone types are a different query from search: prefix matching on a few short fields, under a tight latency budget, many times per search.
+Suggestions while typing are a different query: prefix matching on a few short fields, on a tight latency budget, many times per search.
 
 - **A separate endpoint with its own index or fields,** built for prefixes: edge n-grams or a completion structure in an engine, `tsquery` prefix matching (`'acm':*`) or trigrams in Postgres.
-- **Suggest things, not just strings.** "Acme Corp (customer)" and "ACME-1042 (order)" go straight to the record; plain query completions go to the results page.
-- **Debounce on the client and cancel stale requests,** so a fast typist doesn't render the suggestions for "ac" after those for "acme."
+- **Suggest things, not just strings.** "Acme Corp (customer)" and "ACME-1042 (order)" go straight to the record; plain completions go to the results page.
+- **Debounce on the client and cancel stale requests,** so a fast typist doesn't see suggestions for "ac" after those for "acme."
 - **Same tenant and permission filters as search.** Autocomplete leaks as readily as full search, faster.
 
 ## Tenants and Permissions in Results
 
-A search index is a second copy of every tenant's data, outside the database's row-level security. Isolation has to be rebuilt there deliberately ([Multi-Tenancy](/docs/architecture/multi-tenancy#tenant-id-everywhere)).
+A search index copies every tenant's data outside row-level security, so isolation must be rebuilt there ([Multi-Tenancy](/docs/architecture/multi-tenancy#tenant-id-everywhere)).
 
-- **The tenant filter is added by the search layer, never by the caller.** One function builds every query, and it adds `tenant_id` from the authenticated context the way the database layer does. A test sends a query with no tenant context and expects a refusal, not every tenant's results.
-- **Shared index with a tenant field by default;** an index per tenant only for a few very large tenants or contractual isolation. Thousands of small indexes cost more in cluster overhead than they buy in isolation.
-- **Authorization filters go into the query, before ranking.** Index the fields that decide visibility (owner, team, region, a restricted flag, a list of groups allowed to read) and filter on them in the query ([Authorization](/docs/security/authorization#where-checks-belong)). Filtering after the engine returns results breaks counts and pagination, and the facet counts themselves disclose what exists: "3 results in Legal" is a leak if the user can't open any of them.
-- **Recheck on open.** The index is seconds or minutes behind permission changes. The record page checks authorization against the database, so a stale index can at most show a title, never the record.
-- **Permission changes reindex.** Moving a record to a restricted team, or removing someone from a group whose access is indexed on documents, triggers reindexing of what it affects; group-based visibility is cheaper to index as group IDs on the document than as user IDs.
+- **The search layer adds the tenant filter, never the caller.** One function builds every query and adds `tenant_id` from the authenticated context, as the database layer does. A test sends a query with no tenant context and expects a refusal, not every tenant's results.
+- **Shared index with a tenant field by default;** per-tenant indexes only for a few very large tenants or contractual isolation. Thousands of small indexes cost more in cluster overhead than they buy.
+- **Authorization filters go into the query, before ranking.** Index the fields that decide visibility (owner, team, region, a restricted flag, allowed groups) and filter on them ([Authorization](/docs/security/authorization#where-checks-belong)). Filtering after the engine returns breaks counts and pagination, and facet counts themselves disclose what exists: "3 results in Legal" is a leak if the user can open none of them.
+- **Recheck on open.** The index lags permission changes by seconds or minutes. The record page checks authorization against the database, so a stale index can at most show a title.
+- **Permission changes reindex** what they affect: moving a record to a restricted team, or removing someone from a group whose access is indexed. Group-based visibility is cheaper to index as group IDs than user IDs.
 
 ## Semantic and Hybrid Search
 
-Keyword search finds what was typed; vector search finds what was meant. An embedding model turns text into a vector, and nearest neighbors in that space are semantically similar even with no word in common: "laptop won't turn on" finds "notebook doesn't power up." It's weak at exactly what keyword search is good at: names, codes, rare terms and exact phrases. So the strong default is both.
+Keyword search finds what was typed; vector search finds what was meant. An embedding model turns text into a vector, and nearest neighbors are semantically similar even with no word in common: "laptop won't turn on" finds "notebook doesn't power up." It's weak exactly where keyword search is strong: names, codes, rare terms, exact phrases. So the strong default is both.
 
-**pgvector keeps it in Postgres.** It adds a `vector` type and two approximate indexes. HNSW "has better query performance than IVFFlat (in terms of speed-recall tradeoff)" but builds slower and uses more memory; IVFFlat builds faster and needs data in the table before the index is created. Indexes cover vectors up to 2,000 dimensions (`halfvec` up to 4,000). Two traps:
+**pgvector keeps it in Postgres.** It adds a `vector` type and two approximate indexes. HNSW "has better query performance than IVFFlat (in terms of speed-recall tradeoff)" but builds slower and uses more memory; IVFFlat builds faster and needs data in the table first. Indexes cover up to 2,000 dimensions (`halfvec` up to 4,000). Two traps:
 
-- **Filters apply after the approximate scan.** With the default `hnsw.ef_search` of 40, a filter that matches 10% of rows leaves about 4 matches from a plain approximate scan. Iterative index scans keep scanning until enough rows match; pgvector 1.0 (December 2026) turns them on by default for HNSW, and earlier versions need them turned on ([pgvector changelog](https://github.com/pgvector/pgvector/blob/master/CHANGELOG.md)). For many tenants, partition and index per tenant so tenant and permission filters don't starve the results ([Retrieval & Embeddings](/docs/building-blocks/retrieval-and-embeddings)).
-- **Embeddings are derived data with a model version.** Changing the embedding model means re-embedding everything into a new column or index and switching over, exactly like a reindex.
+- **Filters apply after the approximate scan.** With the default `hnsw.ef_search` of 40, a filter matching 10% of rows leaves about 4 matches from a plain approximate scan. Iterative index scans keep scanning until enough rows match; pgvector 1.0 (December 2026) enables them by default for HNSW, and earlier versions need them turned on ([pgvector changelog](https://github.com/pgvector/pgvector/blob/master/CHANGELOG.md)). For many tenants, partition and index per tenant so filters don't starve results ([Retrieval & Embeddings](/docs/building-blocks/retrieval-and-embeddings)).
+- **Embeddings are derived data with a model version.** A new embedding model means re-embedding everything into a new column or index and switching over, like a reindex.
 
-**Hybrid search runs both queries and fuses the rankings.** Scores from BM25 and cosine distance aren't comparable, so fuse by rank, not score. Reciprocal rank fusion gives each document the sum of `1 / (k + rank)` over the lists it appears in, with `k` defaulting to 60 in Elasticsearch, and pgvector's docs recommend it (or a cross-encoder) for combining its results with full-text search:
+**Hybrid search runs both queries and fuses the rankings.** BM25 scores and cosine distances aren't comparable, so fuse by rank. Reciprocal rank fusion gives each document the sum of `1 / (k + rank)` over the lists it appears in, `k` defaulting to 60 in Elasticsearch; pgvector's docs recommend it (or a cross-encoder) for combining with full-text search:
 
 ```go tab="Go"
 // Fuse merges ranked lists of IDs by reciprocal rank fusion. Each list is best
@@ -186,14 +186,14 @@ pub fn fuse(k: f64, lists: &[Vec<String>]) -> Vec<String> {
 }
 ```
 
-Fetch more candidates from each side than you'll show (100 each for a page of 20), apply tenant and permission filters inside both queries, and fuse. Measure before and after: hybrid search is a relevance change like any other.
+Fetch more candidates from each side than you'll show (100 each for a page of 20), apply tenant and permission filters inside both queries, then fuse. Measure before and after: hybrid search is a relevance change like any other.
 
 ## Measuring Search Quality
 
-Search quality that isn't measured drifts, and complaints arrive as "search is bad," which nobody can act on. Two kinds of measurement, both needed:
+Unmeasured search quality drifts, and complaints arrive as unactionable "search is bad." Measure both ways:
 
-- **Online, from real queries.** Log each search (query text, filters, result count, the IDs shown, latency) and each click with its position. Track the **zero-result rate**, the **click-through rate** and the **click position**, the same metrics Algolia's analytics report: the share of searches with no results, the share with at least one click, and where in the list people click. Lower positions are better. Read the top zero-result queries every week; they're a list of missing synonyms, missing content and typos you don't tolerate.
-- **Offline, from judgments.** Keep a set of real queries with graded judgments of which results are relevant, and score every relevance change against it before it ships. Elasticsearch's ranking evaluation API computes the standard metrics over such a set: precision and recall at k, mean reciprocal rank, discounted cumulative gain (normalized as nDCG) and expected reciprocal rank. A small set of a few hundred queries, refreshed from the logs, catches most regressions.
+- **Online, from real queries.** Log each search (query, filters, result count, IDs shown, latency) and each click with its position. Track three numbers, as Algolia's analytics do: the **zero-result rate** (searches with no results), **click-through rate** (searches with at least one click) and **click position** (where people click; lower is better). Read the top zero-result queries weekly; they list missing synonyms, missing content and typos you don't tolerate.
+- **Offline, from judgments.** Keep real queries with graded relevance judgments, and score every relevance change against them before it ships. Elasticsearch's ranking evaluation API computes the standard metrics: precision and recall at k, mean reciprocal rank, discounted cumulative gain (normalized as nDCG) and expected reciprocal rank. A few hundred queries, refreshed from the logs, catch most regressions.
 - **Search logs are personal data.** People type names, emails and worse into search boxes. Retain query logs on a schedule, keep them out of general analytics, and aggregate before sharing ([Data Retention](/docs/building-blocks/data-retention#retention-windows)).
 
 ## Checklist

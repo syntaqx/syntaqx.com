@@ -7,11 +7,11 @@ order = 910
 tags = ["compliance", "privacy", "ccpa", "state-law", "gpc", "health-data"]
 +++
 
-The United States has no comprehensive federal privacy law. In its place is a patchwork: as of December 10, 2026, nineteen states have comprehensive consumer privacy laws in force, three more take effect in 2027, a fourth in 2028, and a separate set of consumer health data laws sits on top. The laws were written from a handful of templates, so they agree on most things and disagree on exactly the details that change code: who is covered, whether sensitive data needs consent, which opt-out signals must be honored, how teenagers are treated, and how long you get to fix a violation before you're sued.
+The US has no comprehensive federal privacy law. As of December 10, 2026, nineteen states have comprehensive consumer privacy laws in force, three more take effect in 2027, a fourth in 2028, and consumer health data laws sit on top. Built from a handful of templates, they agree on most things and disagree on the details that change code: who is covered, whether sensitive data needs consent, which opt-out signals to honor, how teenagers are treated, and how long you get to cure a violation.
 
-This chapter covers the landscape, the common shape, the differences that matter for engineering, California's newer rules, and health data laws. California basics (the CCPA, the CPRA amendments, the rights it grants) are in [GDPR & Privacy](/docs/compliance/gdpr); honoring Global Privacy Control in a telemetry pipeline is [Consent & Privacy](/docs/telemetry/consent-and-privacy); children under 13 and age assurance are [Children's Privacy & Age Assurance](/docs/compliance/childrens-privacy). For an ad system's view of the same laws, see [US State Privacy Law for Advertising](/books/advertising/us-state-privacy-law).
+California basics (the CCPA, the CPRA amendments, its rights) are in [GDPR & Privacy](/docs/compliance/gdpr); honoring Global Privacy Control in a telemetry pipeline is [Consent & Privacy](/docs/telemetry/consent-and-privacy); children under 13 and age assurance are [Children's Privacy & Age Assurance](/docs/compliance/childrens-privacy). For an ad system's view, see [US State Privacy Law for Advertising](/books/advertising/us-state-privacy-law).
 
-I'm not a lawyer, and this describes how the laws shape a system. It isn't legal advice; which laws reach you depends on where your users are, what you collect and what you do with it, which is a question for counsel. Dates and thresholds change every legislative session, which is the strongest argument for keeping them as data rather than code.
+I'm not a lawyer, and this isn't legal advice: which laws reach you depends on where your users are and what you collect and do with it, which is a question for counsel. Dates and thresholds change every session, so keep them as data, not code.
 
 ## The Landscape
 
@@ -48,27 +48,27 @@ Enacted and taking effect later:
 | Alabama | HB 351 (2026), Personal Data Protection Act | May 1, 2027 |
 | Vermont | S.71 (2026), Act 145, signed June 16, 2026 | January 1, 2028 |
 
-Alabama's enrolled text fixes the May 1, 2027 date; the Legislature's bill page shows the bill delivered to the governor on April 8, 2026 and enacted on April 17, 2026 as Act No. 2026-552.
+Alabama's enrolled text fixes the May 1, 2027 date; the Legislature's bill page shows it went to the governor on April 8, 2026 and was enacted April 17, 2026 as Act No. 2026-552.
 
-Two narrower laws are often counted alongside these. **Florida's** Digital Bill of Rights (Fla. Stat. 501.701 et seq., in force July 1, 2024) reaches only controllers with more than $1 billion in global revenue that also run a smart speaker service, an app store with at least 250,000 apps, or make at least half their revenue from online ads, though its consent rule for selling sensitive data applies more widely. **Nevada** has an online privacy notice and sale opt-out law (NRS 603A) and a consumer health data law, covered below. Other states keep trying: Massachusetts and Pennsylvania both had comprehensive bills move in 2026 without enactment as of this writing.
+Two narrower laws are often counted too. **Florida's** Digital Bill of Rights (Fla. Stat. 501.701 et seq., in force July 1, 2024) reaches only controllers with over $1 billion in global revenue that also run a smart speaker service, an app store with at least 250,000 apps, or make at least half their revenue from online ads; its consent rule for selling sensitive data applies more widely. **Nevada** has an online privacy notice and sale opt-out law (NRS 603A) and a consumer health data law, covered below. Massachusetts and Pennsylvania both advanced comprehensive bills in 2026 that had not been enacted as of this writing.
 
-Amendments are continuous. In 2026 alone, New Jersey banned the sale of sensitive data, New Hampshire barred selling a child's data from January 1, 2027, Kentucky added consent for smart TV content recognition data from July 1, 2027, and Utah extended coverage to motor vehicle makers from January 1, 2027. A table that's right today is wrong next July.
+Amendments never stop. In 2026 alone, New Jersey banned the sale of sensitive data, New Hampshire barred selling a child's data from January 1, 2027, Kentucky added consent for smart TV content recognition data from July 1, 2027, and Utah extended coverage to motor vehicle makers from January 1, 2027. A table that's right today is wrong next July.
 
 ## The Common Shape
 
-Almost every state law after California follows the Virginia and Connecticut template, so the core is close to uniform. Virginia's text is representative:
+Almost every state law after California follows the Virginia and Connecticut template. Virginia's text is representative:
 
-- **Rights.** Access, correction, deletion, a portable copy, and opt-outs of "targeted advertising," "the sale of personal data," and profiling that produces legal or similarly significant effects. The controller responds within 45 days, extendable once by 45 more with notice, and must run an appeal process for refusals, answered within 60 days, that points the consumer to the attorney general if denied.
-- **Sensitive data.** Most states require opt-in consent to process it (racial or ethnic origin, religion, health diagnosis, sexual orientation, citizenship or immigration status, genetic or biometric data, precise geolocation, and a known child's data, in Virginia's list).
-- **Data protection assessments.** Documented assessments before targeted advertising, selling data, high-risk profiling, processing sensitive data, or anything else with a heightened risk of harm. Regulators can ask for them in an investigation.
-- **Processor contracts.** A written contract with each processor setting instructions, the data and duration, confidentiality, deletion or return at the end, cooperation with assessments, and flow-down to subprocessors. If you already sign GDPR data processing agreements, these are the same idea ([GDPR & Privacy](/docs/compliance/gdpr)).
-- **Enforcement by the attorney general,** with civil penalties (up to $7,500 per violation in Virginia) and **no private right of action.** California is the exception that proves the rule: consumers can sue only over breaches of unencrypted personal information caused by a failure to keep reasonable security; everything else is the Attorney General or the California Privacy Protection Agency (CPPA).
+- **Rights.** Access, correction, deletion, a portable copy, and opt-outs of "targeted advertising," "the sale of personal data," and profiling with legal or similarly significant effects. Responses are due within 45 days, extendable once by 45 with notice; refusals get an appeal, answered within 60 days, that points the consumer to the attorney general if denied.
+- **Sensitive data.** Most states require opt-in consent to process it (in Virginia: racial or ethnic origin, religion, health diagnosis, sexual orientation, citizenship or immigration status, genetic or biometric data, precise geolocation, and a known child's data).
+- **Data protection assessments.** Documented before targeted advertising, selling data, high-risk profiling, processing sensitive data, or anything else with heightened risk of harm. Regulators can request them in an investigation.
+- **Processor contracts.** A written contract with each processor covering instructions, data and duration, confidentiality, deletion or return at the end, cooperation with assessments, and flow-down to subprocessors: the same idea as GDPR data processing agreements ([GDPR & Privacy](/docs/compliance/gdpr)).
+- **Enforcement by the attorney general,** with civil penalties (up to $7,500 per violation in Virginia) and **no private right of action.** California's exception is narrow: consumers can sue only over breaches of unencrypted personal information caused by unreasonable security; everything else is the Attorney General or the California Privacy Protection Agency (CPPA).
 
-The exemptions follow a pattern too. Virginia exempts whole entities (HIPAA covered entities and business associates, GLBA financial institutions, nonprofits, higher education) and, separately, data (protected health information, FCRA-regulated consumer reports, FERPA records); other states draw the lines in different places, Oregon and Delaware for instance covering nonprofits. Check the carve-out precisely; "the data is exempt" and "the company is exempt" lead to very different systems.
+Exemptions follow a pattern too. Virginia exempts whole entities (HIPAA covered entities and business associates, GLBA financial institutions, nonprofits, higher education) and, separately, data (protected health information, FCRA consumer reports, FERPA records); other states differ, Oregon and Delaware for instance covering nonprofits. Check the carve-out precisely: "the data is exempt" and "the company is exempt" lead to very different systems.
 
 ## Build to the Strictest Common Denominator
 
-The per-state differences tempt teams into per-state logic: a resolver that looks up the user's state and branches. I'd avoid it. Location is unreliable (VPNs, travel, users who move), the rules change every session, and a branch per state is a branch per state to test. **My default: one behavior everywhere in the US, set to the strictest rule that applies to you, with state data only where a rule genuinely can't be generalized.** In practice that means:
+The differences tempt teams into a resolver that looks up the user's state and branches. I'd avoid it: location is unreliable (VPNs, travel, moves), the rules change every session, and every branch needs testing. **My default: one behavior everywhere in the US, set to the strictest rule that applies to you, with state data only where a rule can't be generalized.** That means:
 
 - Honor GPC and other opt-out preference signals for every US visitor, as an opt-out of sale, sharing and targeted advertising.
 - Treat sensitive data as opt-in everywhere, and don't sell it at all.
@@ -76,7 +76,7 @@ The per-state differences tempt teams into per-state logic: a resolver that look
 - Run data protection assessments for the activities that trigger them anywhere, and keep them current.
 - Give every user the same rights, regardless of state; it's cheaper than verifying residency.
 
-What's left as data is what can't be flattened: thresholds (whether you're covered at all), effective dates, cure periods, and the regulator to notify. The table below is the subset that changes engineering.
+What stays as data is what can't be flattened: thresholds (whether you're covered), effective dates, cure periods, and the regulator to notify. The differences that change engineering:
 
 | Difference | The range | Strictest case to build to |
 | --- | --- | --- |
@@ -88,7 +88,7 @@ What's left as data is what can't be flattened: thresholds (whether you're cover
 
 ### Opt-Out Preference Signals
 
-A universal opt-out mechanism is a signal a browser or device sends on the user's behalf, in practice **Global Privacy Control** (`Sec-GPC: 1` and `navigator.globalPrivacyControl`). The states that require controllers to honor one, and from when:
+A universal opt-out mechanism is a signal a browser or device sends for the user, usually **Global Privacy Control** (`Sec-GPC: 1` and `navigator.globalPrivacyControl`). States that require honoring one, and from when:
 
 | From | States |
 | --- | --- |
@@ -102,13 +102,13 @@ A universal opt-out mechanism is a signal a browser or device sends on the user'
 | January 1, 2027 | Louisiana, qualified: honored "if the controller is able to verify" the agent |
 | January 1, 2028 | Vermont |
 
-Alabama's law contains a clause about what happens when a signal conflicts with a loyalty program, but nothing that requires honoring the signal in the first place; Indiana's attorney general lists no signal duty in its guide to the law.
+Alabama's law covers a signal conflicting with a loyalty program but never requires honoring the signal; Indiana's attorney general lists no signal duty in its guide.
 
-On the browser side, California's **AB 566, the Opt Me Out Act**, signed October 8, 2025, "requires browsers operating in California to offer easy-to-use opt-out preference signals," taking effect in January 2027, by the CPPA's announcement. Until now GPC came mostly from privacy-focused browsers and extensions; from 2027 mainstream browsers must offer the setting, so the share of traffic carrying the signal will grow, and any gap in honoring it grows with it. How to read the signal at the edge and apply it to pseudonymous profiles and the linked account is in [Consent & Privacy](/docs/telemetry/consent-and-privacy); carrying it through an ad chain is [GPP, GPC & US Opt-Outs](/books/advertising/gpp-gpc-and-us-opt-outs).
+On the browser side, California's **AB 566, the Opt Me Out Act**, signed October 8, 2025, "requires browsers operating in California to offer easy-to-use opt-out preference signals," from January 2027, per the CPPA. GPC has come mostly from privacy-focused browsers and extensions; once mainstream browsers offer it, more traffic carries the signal, and any gap in honoring it grows. Reading the signal at the edge and applying it to pseudonymous profiles and the linked account is in [Consent & Privacy](/docs/telemetry/consent-and-privacy); carrying it through an ad chain is [GPP, GPC & US Opt-Outs](/books/advertising/gpp-gpc-and-us-opt-outs).
 
 ### Teens
 
-COPPA covers children under 13 ([Children's Privacy & Age Assurance](/docs/compliance/childrens-privacy)). The state laws add rules for teenagers, and they diverge more than anything else:
+COPPA covers children under 13 ([Children's Privacy & Age Assurance](/docs/compliance/childrens-privacy)). State teen rules diverge more than anything else:
 
 | State | Rule |
 | --- | --- |
@@ -124,39 +124,39 @@ COPPA covers children under 13 ([Children's Privacy & Age Assurance](/docs/compl
 | Virginia | Social media platforms must limit users under 16 to one hour a day unless a parent changes it (2025 amendment) |
 | Vermont (2028), Alabama (2027) | Vermont: no targeted ads or sale for 13 to 17; Alabama: consent for 13 to 15 |
 
-Maryland's "should have known" is the one that bites: inferring a teen-shaped interest profile and then targeting ads to it is exactly what the standard reaches. The strictest-denominator rule (no targeted ads or sale for any known or likely minor, restricted mode driven by the age signal) satisfies all of them, and is the same restricted mode [Consent & Privacy](/docs/telemetry/consent-and-privacy) describes for analytics.
+Maryland's "should have known" bites hardest: inferring a teen-shaped interest profile and targeting ads to it is exactly what it reaches. The strictest-denominator rule (no targeted ads or sale for any known or likely minor, a restricted mode driven by the age signal) satisfies all of them, and matches the restricted mode [Consent & Privacy](/docs/telemetry/consent-and-privacy) describes for analytics.
 
 ## California's Newer Rules
 
-California keeps moving ahead of the other states. Three developments since the CPRA change what a system has to do.
+Three California developments since the CPRA change what a system has to do.
 
-**Automated decisionmaking, risk assessments and cybersecurity audits.** The CPPA's regulations on these were approved by the Office of Administrative Law on September 22, 2025 and took effect January 1, 2026, with phase-ins:
+**Automated decisionmaking, risk assessments and cybersecurity audits.** The CPPA's regulations were approved by the Office of Administrative Law on September 22, 2025 and took effect January 1, 2026, with phase-ins:
 
-- **ADMT.** The rules define automated decisionmaking technology as "any technology that processes personal information and uses computation to replace human decisionmaking or substantially replace human decisionmaking," and a **significant decision** as one that provides or denies financial or lending services, housing, education, employment or compensation, or healthcare services. A business using ADMT for a significant decision owes a pre-use notice, an opt-out (with an exception when it offers an appeal to a human reviewer with authority to overturn the decision), and a right to access information about the ADMT's use. Compliance is required from **January 1, 2027**, including for ADMT already in use before then.
-- **Risk assessments,** before starting processing that presents significant risk: selling or sharing personal information, processing sensitive personal information, using ADMT for a significant decision, certain automated inferences about applicants, workers or people at sensitive locations, and training ADMT or identification technology on personal information. Processing that began before 2026 and continues needs an assessment by **December 31, 2027**; for assessments conducted in 2026 and 2027, an executive's attestation and summary are due to the CPPA by **April 1, 2028**, then annually.
-- **Cybersecurity audits,** for businesses whose processing presents significant security risk: those making half their revenue from selling or sharing personal information, or over the revenue threshold and processing personal information of 250,000 or more consumers or sensitive personal information of 50,000 or more. First certifications are due **April 1, 2028** for businesses with revenue over $100 million, **April 1, 2029** for $50 million to $100 million, and **April 1, 2030** below $50 million.
+- **ADMT.** Automated decisionmaking technology is "any technology that processes personal information and uses computation to replace human decisionmaking or substantially replace human decisionmaking"; a **significant decision** provides or denies financial or lending services, housing, education, employment or compensation, or healthcare services. ADMT used for a significant decision needs a pre-use notice, an opt-out (except when the business offers an appeal to a human reviewer with authority to overturn), and a right to access information about its use. Compliance is required from **January 1, 2027**, including for ADMT already in use.
+- **Risk assessments,** before processing that presents significant risk: selling or sharing personal information, processing sensitive personal information, ADMT for a significant decision, certain automated inferences about applicants, workers or people at sensitive locations, and training ADMT or identification technology on personal information. Processing begun before 2026 and continuing needs an assessment by **December 31, 2027**; for assessments in 2026 and 2027, an executive's attestation and summary are due to the CPPA by **April 1, 2028**, then annually.
+- **Cybersecurity audits,** for businesses whose processing presents significant security risk: half their revenue from selling or sharing personal information, or over the revenue threshold and processing personal information of 250,000 or more consumers or sensitive personal information of 50,000 or more. First certifications are due **April 1, 2028** for revenue over $100 million, **April 1, 2029** for $50 million to $100 million, and **April 1, 2030** below $50 million.
 
-For engineering, the ADMT rules mean every automated decision about lending, housing, jobs, education or care needs a record of what was decided and how, an explanation path, and either an opt-out or a working human appeal. The risk assessment triggers overlap heavily with the other states' data protection assessments, so one assessment process serves both. The EU's equivalent for high-risk AI is [EU AI Act](/docs/compliance/eu-ai-act).
+For engineering: every automated decision about lending, housing, jobs, education or care needs a record of what was decided and how, an explanation path, and either an opt-out or a working human appeal. The risk assessment triggers overlap heavily with other states' data protection assessments, so one process serves both. The EU's equivalent for high-risk AI is [EU AI Act](/docs/compliance/eu-ai-act).
 
-**The Delete Act and DROP.** California's Delete Act built a single deletion mechanism for data brokers. The CPPA launched the **Delete Request and Opt-out Platform (DROP)** on January 1, 2026, and "consumers immediately began submitting deletion requests"; by November 1, 2026, more than half a million consumers had submitted requests to 680 data brokers with active accounts. Registered data brokers must access DROP "at least once every 45 days" and process the requests, **beginning August 1, 2026**, and from January 1, 2028, and every three years after, undergo an independent audit. If you're a data broker under California's definition, deletion is a recurring batch job against DROP's list, matched against your records and suppressed so the person doesn't come back on the next import ([Data Retention & Deletion](/docs/building-blocks/data-retention)). How brokers and buyers handle this is covered in [Data Brokers](/books/advertising/data-brokers).
+**The Delete Act and DROP.** The Delete Act built a single deletion mechanism for data brokers. The CPPA launched the **Delete Request and Opt-out Platform (DROP)** on January 1, 2026, and "consumers immediately began submitting deletion requests"; by November 1, 2026, more than half a million consumers had sent requests to 680 data brokers with active accounts. Registered brokers must access DROP "at least once every 45 days" and process the requests **beginning August 1, 2026**. From January 1, 2028, they also undergo an independent audit every three years. For a data broker under California's definition, deletion is a recurring batch job against DROP's list, matched to your records and suppressed so the person doesn't return on the next import ([Data Retention & Deletion](/docs/building-blocks/data-retention)). How brokers and buyers handle this: [Data Brokers](/books/advertising/data-brokers).
 
 **AB 566.** Covered above: browsers must offer an opt-out preference signal from January 2027.
 
 ## Consumer Health Data Laws
 
-Health data outside HIPAA (a fitness app, a period tracker, a pharmacy search, an inference from purchases) has its own laws, and they are stricter than the comprehensive ones. HIPAA applies only to covered entities and their business associates ([HIPAA](/docs/compliance/hipaa)); these laws reach everyone else.
+Health data outside HIPAA (a fitness app, a period tracker, a pharmacy search, an inference from purchases) has its own laws, stricter than the comprehensive ones. HIPAA applies only to covered entities and their business associates ([HIPAA](/docs/compliance/hipaa)); these laws reach everyone else.
 
 **Washington's My Health My Data Act** (RCW 19.373) is the strictest:
 
-- **Scope.** Its core duties applied to regulated entities from March 31, 2024, and small businesses from June 30, 2024. A "consumer" is anyone "whose consumer health data is collected in Washington," not just residents. Consumer health data includes inferences: the attorney general's guidance says data from nonhealth sources, including purchases, counts when used to associate a person with a health status.
-- **Consent.** Collecting needs consent for a specified purpose (or necessity for a requested product or service), and sharing needs a second consent "separate and distinct" from the first.
+- **Scope.** Core duties applied to regulated entities from March 31, 2024, and small businesses from June 30, 2024. A "consumer" is anyone "whose consumer health data is collected in Washington," not just residents. Inferences count: per the attorney general, data from nonhealth sources, including purchases, is health data when used to associate a person with a health status.
+- **Consent.** Collecting needs consent for a specified purpose (or necessity for a requested product or service); sharing needs a second consent "separate and distinct" from the first.
 - **Sale.** Only with a signed authorization that expires after one year; seller and buyer keep it for six years.
 - **Geofencing.** No geofence within 2,000 feet of an in-person health care provider to track people, collect their health data or send them ads.
-- **Enforcement.** A violation is a violation of the Consumer Protection Act, enforced by the attorney general "as well as through private action." That private right is what sets it apart from the comprehensive laws.
+- **Enforcement.** A violation is a Consumer Protection Act violation, enforced by the attorney general "as well as through private action." That private right sets it apart from the comprehensive laws.
 
-**Nevada** (NRS 603A.400 to 603A.550) follows the same pattern: affirmative consent to collect and a separate one to share, written authorization to sell, and no geofence within 1,750 feet of a medical facility, but with no private right of action. **Connecticut** folded consumer health data into its comprehensive law, and its consumer health data duties apply with no revenue or volume threshold. New York's legislature passed a health information privacy act (S.929) that the governor vetoed.
+**Nevada** (NRS 603A.400 to 603A.550) is similar: affirmative consent to collect and a separate one to share, written authorization to sell, no geofence within 1,750 feet of a medical facility, but no private right of action. **Connecticut** folded consumer health data into its comprehensive law, with those duties applying regardless of revenue or volume. New York's legislature passed a health information privacy act (S.929) that the governor vetoed.
 
-The engineering consequence: classify health-adjacent data, including inferences, as its own category ([Sensitive Data Handling](/docs/security/sensitive-data)); keep a separate consent record for collection and for sharing; keep ad pixels and analytics SDKs off pages and screens that reveal a health interest unless that sharing is consented; and keep location-based ad targeting away from health facilities. The Health Tech volume's [State Health Privacy](/books/health-tech/state-health-privacy) goes deeper.
+For engineering: classify health-adjacent data, including inferences, as its own category ([Sensitive Data Handling](/docs/security/sensitive-data)); record consent for collection and sharing separately; keep ad pixels and analytics SDKs off pages and screens that reveal a health interest unless that sharing is consented; and keep location-based ad targeting away from health facilities. The Health Tech volume's [State Health Privacy](/books/health-tech/state-health-privacy) goes deeper.
 
 ## No Federal Law Yet
 
