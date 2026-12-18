@@ -2,7 +2,7 @@
 title = "AI Agents in the Product"
 description = "Agents that act for customers and operators: checked actions, typed results, decisions in code, identity checks, handoff, evals, auditing and the law."
 category = "Building Blocks"
-order = 476
+order = 477
 tags = ["architecture", "ai", "agents", "llm", "audit"]
 aliases = ["architecture/ai-agents", "ai-agents"]
 +++
