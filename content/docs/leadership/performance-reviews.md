@@ -10,11 +10,11 @@ A performance review should be the least surprising document someone reads all y
 
 ## What Reviews Are For
 
-Reviews do three jobs: calibrated feedback, growth planning, and pay and promotion decisions. They pull against each other; once a conversation decides money, people stop listening for growth and defend their rating. They can't be fully separated, because people deserve to know how feedback connects to pay, so I separate them in time. Growth happens in 1:1s and a mid-cycle check-in where nothing is decided. The review summarizes the period and states the outcome plainly; pretending it isn't about compensation makes it feel dishonest.
+Reviews do three jobs: calibrated feedback, growth planning, and pay and promotion decisions. They pull against each other: once a conversation decides money, people stop listening for growth and start defending their rating. People also deserve to know how feedback connects to pay, so I can't split the jobs apart entirely; I separate them in time instead. Growth happens in 1:1s and a mid-cycle check-in where nothing is decided. The review summarizes the period and states the outcome plainly; pretending it isn't about compensation makes it feel dishonest.
 
 ## No Surprises
 
-Nothing in a review should be news. Corrective feedback and praise go in a 1:1 when the thing happens, so the review is a summary. That's fairness as much as kindness: feedback six months late is feedback the person never could act on. An issue a manager discovers while writing the review goes into the next 1:1 as a conversation, and into the review only as context.
+Corrective feedback and praise go in a 1:1 when the thing happens, so the review only summarizes. That's fairness as much as kindness: feedback six months late is feedback the person never could act on. An issue a manager discovers while writing the review goes into the next 1:1 as a conversation, and into the review only as context.
 
 ## Write From Evidence, Against the Ladder
 

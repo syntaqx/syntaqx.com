@@ -9,7 +9,7 @@ aliases = ["payments/idempotency", "idempotency"]
 
 Networks fail after the server has done the work: a client sends `POST /payments`, the connection drops, and it can't know whether the card was charged. Retry, and the customer may pay twice; don't, and the order may never be paid. Every write with a side effect has this problem: an email sent twice, an order shipped twice, a job queued twice.
 
-An idempotency key removes the dilemma. The client attaches a key to the operation, and the server promises the same key always produces the same result, with the side effect happening at most once. Retrying is always safe, so clients can retry freely.
+An idempotency key removes the dilemma. The client attaches a key to the operation, and the server promises the same key always produces the same result, with the side effect happening at most once, so clients can always retry safely.
 
 ## The Header
 
@@ -67,7 +67,7 @@ HTTP/1.1 201 Created
 Idempotent-Replayed: true
 ```
 
-A mismatch is a client bug: one key attached to two operations. The IETF draft suggests `422`; I return `400`, as Stripe does. In these docs `422` means field-level validation failed, with an `errors` object pointing at the fields ([Error Responses](/docs/requests/error-responses)). A key mismatch has no field to point at: the body may be valid, and it's the pairing with the key that's wrong.
+A mismatch is a client bug: one key attached to two operations. The IETF draft suggests `422`, but I return `400`, as Stripe does, because in these docs `422` means field-level validation failed, with an `errors` object pointing at the fields ([Error Responses](/docs/requests/error-responses)). A key mismatch has no field to point at: the body may be valid, and it's the pairing with the key that's wrong.
 
 ### What Gets Stored, and Why Errors Count
 

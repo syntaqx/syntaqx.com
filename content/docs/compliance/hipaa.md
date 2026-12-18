@@ -6,7 +6,7 @@ order = 905
 tags = ["compliance", "hipaa", "privacy", "security", "healthcare"]
 +++
 
-A leaked card number is reissued in a week; a leaked diagnosis follows a person for life. HIPAA, passed as US health care moved to electronic records and claims, sets a federal floor for how US health information is used, disclosed and protected, with civil penalties and, for knowing misuse, criminal ones.
+A leaked card number is reissued in a week; a leaked diagnosis follows a person for life. HIPAA sets a federal floor for how US health information is used, disclosed and protected, with civil penalties and, for knowing misuse, criminal ones.
 
 HIPAA is **technology neutral and risk based**. It rarely says "use this algorithm" or "rotate keys every 90 days". It says: assess what could go wrong with the health data you hold, put reasonable safeguards in place, and document why they're reasonable. That frustrates teams who want a checklist, but an honest risk analysis makes most answers obvious.
 

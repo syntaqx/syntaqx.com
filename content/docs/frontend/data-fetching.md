@@ -14,7 +14,7 @@ Most frontend bugs that reach users are data bugs, not rendering bugs: a list th
 Most data-fetching pain comes from treating two kinds of state as one.
 
 - **Client state** belongs to the browser: an open menu, an unsubmitted field, the selected tab. The UI owns it; it's synchronous and never out of date.
-- **Server state** is a copy of something the server owns: the order list, the account's plan, the unread count. Per TanStack Query's [overview](https://tanstack.com/query/latest/docs/framework/react/overview), it's "persisted remotely in a location you may not control or own," needs asynchronous APIs, "can be changed by other people without your knowledge," and "can potentially become 'out of date'."
+- **Server state** is a copy of something the server owns: the order list, the account's plan, the unread count. It arrives asynchronously, "can be changed by other people without your knowledge," and can go out of date ([TanStack Query overview](https://tanstack.com/query/latest/docs/framework/react/overview)).
 
 Copying API responses into a global client store (Redux or a context) and updating them by hand rebuilds a cache badly: no expiry, no deduplication, no refetch when the user returns, and invalidation by memory. A server-state cache does those jobs, leaving little for a client store.
 
@@ -29,7 +29,7 @@ For GraphQL, the normalized clients (Apollo Client, Relay) are the cache. Apollo
 
 ### Why Not a Fetch in an Effect
 
-React's docs walk through the bug: a search box that fetches in an Effect on every keystroke starts several requests with "no guarantee about which order the responses will arrive in," so the results for `"hell"` can overwrite the results for `"hello"` ([You Might Not Need an Effect](https://react.dev/learn/you-might-not-need-an-effect#fetching-data)). The fix there is an `ignore` flag in the cleanup, and the page then lists what's still missing: caching responses for the back button, fetching on the server, and avoiding waterfalls. Its conclusion is that frameworks "provide more efficient built-in data fetching mechanisms than fetching data in Effects." A cache library cancels or ignores superseded requests for you when the query key changes.
+A search box that fetches in an Effect on every keystroke starts several requests with "no guarantee about which order the responses will arrive in," so the results for `"hell"` can overwrite the results for `"hello"` ([React: You Might Not Need an Effect](https://react.dev/learn/you-might-not-need-an-effect#fetching-data)). React's fix is an `ignore` flag in the cleanup, but that still leaves caching for the back button, fetching on the server and avoiding waterfalls unsolved, which is why the same page points you to your framework's built-in data fetching instead. A cache library cancels or ignores superseded requests for you when the query key changes.
 
 ## One Fetch Function
 
@@ -82,7 +82,9 @@ A server-state cache is stale-while-revalidate for the UI: show the cached value
 
 ### Query Keys
 
-The key must contain every input that changes the result. A list filtered by status and sorted by date is `["payments", { status, sort }]`, not `["payments"]`; leave the filter out and two different lists share one cache entry. A key factory per resource (`paymentKeys.list(filters)`, `paymentKeys.detail(id)`) keeps the shapes consistent, which matters because invalidation matches by prefix: invalidating `["payments"]` also covers `["payments", { status: "failed" }]`, and `exact: true` narrows it to the one key ([query invalidation](https://tanstack.com/query/latest/docs/framework/react/guides/query-invalidation)).
+The key must contain every input that changes the result. A list filtered by status and sorted by date is `["payments", { status, sort }]`, not `["payments"]`; leave the filter out and two different lists share one cache entry.
+
+A key factory per resource (`paymentKeys.list(filters)`, `paymentKeys.detail(id)`) keeps the shapes consistent. That matters because invalidation matches by prefix: invalidating `["payments"]` also covers `["payments", { status: "failed" }]`, and `exact: true` narrows it to the one key ([query invalidation](https://tanstack.com/query/latest/docs/framework/react/guides/query-invalidation)).
 
 ### Freshness Defaults
 

@@ -30,7 +30,13 @@ DORA's research is the best-evidenced start for delivery performance. Its guide 
 | Change fail rate | "The ratio of deployments that require immediate intervention following a deployment." | Instability |
 | Deployment rework rate | "The ratio of deployments that are unplanned but happen as a result of an incident in production." | Instability |
 
-The model has changed ([A history of DORA's software delivery metrics](https://dora.dev/guides/dora-metrics/history/)). The original four were deployment frequency, lead time, mean time to recover and change fail rate. DORA added availability as an operational measure in 2018 and broadened it to reliability (latency, performance and scalability too) in 2021; in 2023 MTTR became failed deployment recovery time, counting only change-caused failures; and in 2024 deployment rework rate became the fifth delivery metric, capturing the unplanned work change fail rate had stood in for. The instability side and how to read it belong to [Quality Metrics](/docs/quality/metrics#delivery-stability-dora).
+If you learned the original four (deployment frequency, lead time, mean time to recover and change fail rate), the model has changed since ([A history of DORA's software delivery metrics](https://dora.dev/guides/dora-metrics/history/)):
+
+- **2018:** availability added as an operational measure, broadened in 2021 to reliability (latency, performance and scalability too).
+- **2023:** MTTR became failed deployment recovery time, counting only change-caused failures.
+- **2024:** deployment rework rate became the fifth delivery metric, capturing the unplanned work change fail rate had stood in for.
+
+The instability side and how to read it belong to [Quality Metrics](/docs/quality/metrics#delivery-stability-dora).
 
 How I use them:
 
@@ -71,7 +77,11 @@ A DevEx measurement set for one team might look like:
 
 ## Developer Surveys
 
-A regular developer survey is the cheapest perceptual measure, and most teams skip it. The DevEx paper's guidance, from hundreds of organizations: questions "should be based on well-defined constructs and be rigorously tested in interviews for consistent interpretation"; break results down "by team and persona (e.g., role, tenure, seniority)" because company-wide averages hide problems affecting small groups; and add short transactional surveys at specific moments (after a failed CLI install, after an on-call shift) alongside the periodic one.
+A regular developer survey is the cheapest perceptual measure, and most teams skip it. The DevEx paper's guidance, from hundreds of organizations:
+
+- Questions "should be based on well-defined constructs and be rigorously tested in interviews for consistent interpretation".
+- Break results down "by team and persona (e.g., role, tenure, seniority)", because company-wide averages hide problems affecting small groups.
+- Add short transactional surveys at specific moments (after a failed CLI install, after an on-call shift) alongside the periodic one.
 
 My defaults:
 

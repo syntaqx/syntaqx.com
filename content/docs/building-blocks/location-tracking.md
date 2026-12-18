@@ -46,7 +46,7 @@ At volume, raw positions are time-series data: partition by time, keep them out 
 
 Phones are designed to stop apps from doing this. What you can collect depends on foreground state, what the user granted, and the OS version:
 
-- **iOS suspends background apps.** Per Apple, the system suspends most apps "shortly after they move to the background," and suspended apps get no location updates until they run again; continuous background updates need the Location updates background mode and, for Always authorization, telling the user updates arrive in the background. The low-power significant-change service notifies an app "as soon as the device moves 500 meters or more from its previous notification," and apps "should not expect notifications more frequently than once every five minutes." It relaunches a terminated app when a new event arrives.
+- **iOS suspends background apps.** Per Apple, the system suspends most apps "shortly after they move to the background," and suspended apps get no location updates until they run again. Continuous background updates need the Location updates background mode, and to get Always authorization the app must tell the user that updates arrive in the background. The low-power significant-change service notifies an app "as soon as the device moves 500 meters or more from its previous notification," and apps "should not expect notifications more frequently than once every five minutes." It relaunches a terminated app when a new event arrives.
 - **Android throttles background location.** Since Android 8.0, background apps "can receive location updates only a few times each hour." A foreground service (with its ongoing notification) gets more, and on Android 11 and later a foreground service started from the background can't access location unless the user granted background location permission.
 
 So:
@@ -122,7 +122,7 @@ A customer-facing ETA is a promise, recomputed many times.
 
 - **The link is a bearer token.** Anyone holding it sees a moving vehicle. Make it long and random (not a sequential ID), scoped to one job or stop, and dead when that job completes or at a maximum lifetime, whichever comes first. Samsara's live share links, for example, need no authorization, and each belongs to one route stop.
 - **Share only while en route to that recipient.** Location starts when the worker heads toward this customer and stops at arrival. Never show them between other customers' stops, or before they're on the way.
-- **Reveal the minimum.** Stop location, status and ETA, plus enough to identify the arriving person for safety (a first name, a photo, a vehicle description), and nothing else: no full name, phone number or next address. Samsara's links show only the stop location, status and ETA and expose no personal information about the carrier, driver or vehicle.
+- **Reveal the minimum.** Stop location, status and ETA, plus enough to identify the arriving person for safety (a first name, a photo, a vehicle description), and nothing else: no full name, phone number or next address. Samsara's links show just the stop location, status and ETA, with no personal information about the carrier, driver or vehicle.
 - **Treat it like any public endpoint.** Rate-limit it, set `Referrer-Policy` and `noindex`, keep the token out of analytics, and let staff revoke a link (a customer forwarded it, or a dispute turned hostile).
 
 ## Consent, Law and Retention

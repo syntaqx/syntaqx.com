@@ -30,7 +30,7 @@ The balance I use is Shape Up's: "the roughness leaves room for the team to reso
 
 Acceptance criteria say how everyone will know the work is done, as behavior the user can observe, not implementation.
 
-The oldest description is still the best, Ron Jeffries' [Card, Conversation, Confirmation](https://ronjeffries.com/xprog/articles/expcardconversationconfirmation/): the card is "a token representing the requirement", the requirement "is communicated from customer to programmers through conversation", and the customer "defines the acceptance tests that will be used to show that the story has been implemented correctly." Bill Wake's [INVEST](https://xp123.com/invest-in-good-stories-and-smart-tasks/) comes at it from the other side: a good story is negotiable, "not an explicit contract for features", and "A good story captures the essence, not the details."
+The oldest description is still the best, Ron Jeffries' [Card, Conversation, Confirmation](https://ronjeffries.com/xprog/articles/expcardconversationconfirmation/): the card is a token for the requirement, the requirement is worked out in conversation, and the customer "defines the acceptance tests that will be used to show that the story has been implemented correctly." Bill Wake's [INVEST](https://xp123.com/invest-in-good-stories-and-smart-tasks/) adds that a good story is negotiable: "A good story captures the essence, not the details."
 
 Given/When/Then, from [Dan North's BDD](https://dannorth.net/blog/introducing-bdd/), is a good shape because it forces a starting state, an event and an outcome: "A story's behaviour is simply its acceptance criteria." Write them so a test can check them ([GivenWhenThen](https://martinfowler.com/bliki/GivenWhenThen.html)) and they become the change's regression tests.
 
@@ -60,9 +60,9 @@ Leaving room isn't leaving a void. Details are welcome (what it looks like, whic
 
 ## Customers Name Problems, Not Solutions
 
-Ship every feature players ask for and you ship a worse game. Mark Rosewater's lesson from twenty years of designing Magic: The Gathering is "Your audience is good at recognizing problems and bad at solving them" ([Twenty Years, Twenty Lessons, Part 3](https://magic.wizards.com/en/news/making-magic/twenty-years-twenty-lessons-part-3-2016-06-13)). His metaphor is a doctor's appointment: you know where it hurts, but the doctor doesn't ask you to write the prescription. Players "are excellent at identifying problems, but they're not as equipped to solve the problems", because "They don't know the restrictions you're under or what needs you have to fulfill." His conclusion: "use your audience as a resource to help figure out what is wrong with your game, but take it with a grain of salt when they offer you solutions."
+Ship every feature players ask for and you ship a worse game. Mark Rosewater's lesson from twenty years of designing Magic: The Gathering is "Your audience is good at recognizing problems and bad at solving them" ([Twenty Years, Twenty Lessons, Part 3](https://magic.wizards.com/en/news/making-magic/twenty-years-twenty-lessons-part-3-2016-06-13)). Like a patient, they know where it hurts, but they shouldn't write the prescription, because "They don't know the restrictions you're under or what needs you have to fulfill."
 
-Every feature request bundles a pain, which is real and valuable, with a proposed solution, which is usually too narrow or wrong. The work is pulling them apart.
+So every feature request bundles a pain, which is real and valuable, with a proposed solution, which is usually too narrow or wrong. The work is pulling them apart.
 
 - **Ask about the moment it hurt.** What were they trying to do, how often, and what do they do instead today? The workaround is the best evidence: it shows the real job and what the solution has to beat.
 - **Count the pain, not the votes.** Ten customers asking for ten different buttons may be one problem. Link each request to the problem it's evidence for, so the count goes on the problem.

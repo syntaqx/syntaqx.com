@@ -6,9 +6,9 @@ order = 125
 tags = ["documentation", "process", "openapi", "diataxis", "agents"]
 +++
 
-Documentation fails in two ways. Missing docs are obvious: a question gets answered in chat and the answer disappears. Wrong docs are worse because they look authoritative: a setup guide that skips a step, a reference for a parameter renamed a year ago, a diagram of an architecture that no longer exists. Readers can't tell stale from current, so after being burned once they stop trusting all of it and go back to asking. The fix for both: docs live with the code, change with it, are checked like it, and have an owner who deletes them when they stop being true.
+Documentation fails in two ways. Missing docs are obvious: a question gets answered in chat and the answer disappears. Wrong docs are worse because they look authoritative, like a setup guide that skips a step or a reference for a parameter renamed a year ago. Readers can't tell stale from current, so after being burned once they stop trusting all of it and go back to asking. The fix for both: docs live with the code, change with it, are checked like it, and have an owner who deletes them when they stop being true.
 
-[DORA's research](https://dora.dev/capabilities/documentation-quality/) links documentation quality to organizational performance, and found good documentation amplified every technical practice it studied: trunk-based development showed a far larger lift for teams with above-average documentation than for teams below it.
+Good documentation pays off. [DORA's research](https://dora.dev/capabilities/documentation-quality/) links its quality to organizational performance and found it amplified every technical practice studied: trunk-based development, for example, showed a far larger lift for teams with above-average documentation than for teams below it.
 
 ## Docs as Code
 
@@ -36,8 +36,6 @@ Most bad documentation is a good document of the wrong kind: a tutorial that kee
 
 My rule is **one kind per page**, with links between them. When a how-to needs explanation, link to the explanation page; when a tutorial needs every option, link to the reference. To fix an existing pile of docs, [Diátaxis](https://diataxis.fr/start-here/) says improve one thing at a time, not restructure everything at once.
 
-This playbook is mostly explanation with opinions; the runbooks, READMEs and API reference around it cover the other three.
-
 ## READMEs
 
 The README is a landing page, not a manual. It [typically covers](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-readmes) what the project does, why it's useful, how to get started, where to get help and who maintains it. Google's [README guide](https://google.github.io/styleguide/docguide/READMEs.html) adds the status (is it deprecated?) and at least a link to the fuller docs.
@@ -51,7 +49,7 @@ API reference should never be written by hand. The [OpenAPI Specification](https
 - **The description lives in the service's repository,** reviewed in the same pull request as the handler change. Writing it first or generating it from annotated code matters less than CI failing when implementation and description disagree.
 - **Lint it.** [Spectral](https://github.com/stoplightio/spectral) validates OpenAPI 2 and 3 documents against its built-in `spectral:oas` ruleset, plus custom rules for house style: naming, required descriptions, error shapes and the headers the [API principles](/docs/api-design/principles) require. A style guide a linter enforces holds.
 - **Every operation has a description and an example.** A schema alone gives the shape, not the meaning.
-- **Examples are tested.** Spectral's recommended rules [`oas3-valid-media-example` and `oas3-valid-schema-example`](https://raw.githubusercontent.com/stoplightio/spectral/develop/docs/reference/openapi-rules.md) fail when an example doesn't match its schema. Matching the schema doesn't prove it works against the server, so a contract test sends the examples to a running instance too: [Schemathesis](https://schemathesis.readthedocs.io/en/stable/explanations/examples/) has an examples phase that builds requests from them (skipping any that fail their own schema, which is why the lint runs first).
+- **Examples are tested.** Spectral's recommended rules [`oas3-valid-media-example` and `oas3-valid-schema-example`](https://raw.githubusercontent.com/stoplightio/spectral/develop/docs/reference/openapi-rules.md) fail when an example doesn't match its schema. Matching the schema doesn't prove the example works against the server, so a contract test also sends the examples to a running instance. [Schemathesis](https://schemathesis.readthedocs.io/en/stable/explanations/examples/) has an examples phase for this; it skips examples that fail their own schema, which is why the lint runs first.
 
 ```yaml
 # .spectral.yaml
@@ -140,7 +138,7 @@ When to write a design doc, what goes in it and why a formal ADR is rarely neede
 From Software Engineering at Google: ["Documents without owners become stale and difficult to maintain."](https://abseil.io/resources/swe-book/html/ch10.html) Ownership turns "someone should update this" into a name.
 
 - **Every doc has an owning team,** through `CODEOWNERS` for its paths, so docs changes route to the people who know whether they're true. See [Code Ownership](/docs/development/code-ownership).
-- **A reviewed date on every page that can drift.** How-to guides, runbooks, architecture docs and onboarding pages carry an owner and last-reviewed date in frontmatter (the same chapter's freshness metadata that triggers reminders). A scheduled job opens an issue for the owner when a page passes its window: my default is six months for how-to and runbooks, a year for explanation. Reference generated from code needs no date; it can't drift.
+- **A reviewed date on every page that can drift.** How-to guides, runbooks, architecture docs and onboarding pages carry an owner and last-reviewed date in frontmatter. A scheduled job reads that date and opens an issue for the owner when a page passes its window: my default is six months for how-to and runbooks, a year for explanation. Reference generated from code needs no date; it can't drift.
 - **Review means re-verify.** Bumping the date without following the steps launders a stale page into a trusted one, which is worse than leaving it.
 - **Delete dead docs.** ["Dead docs are bad."](https://google.github.io/styleguide/docguide/best_practices.html) A wrong page costs more than a missing one, which at least sends people to ask. Delete an obsolete page or replace it with a pointer to its successor; Git keeps the history.
 - **Link, don't duplicate.** Two pages explaining the same thing will disagree within months. ["Do not write your own guide to a common Google technology or process. Link to it instead."](https://google.github.io/styleguide/docguide/best_practices.html) Each fact has one home.

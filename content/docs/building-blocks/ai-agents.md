@@ -161,7 +161,7 @@ Operator-facing agents invert the direction: a dispatch assistant or moderation 
 
 A prompt, model or tool change is a release and needs tests. Evals are those tests, run before launch and before every change.
 
-- **Scenario sets from real conversations.** Pull them from support transcripts (with consent, redacted) plus scripted cases: new customer, existing customer, wrong region, angry customer, emergency, a second language, "am I talking to a bot?", and the edge cases Anthropic's eval guidance names: irrelevant input, overly long input and ambiguous cases "where even humans would find it hard" to agree. Its advice to favor "more questions with slightly lower signal automated grading" over fewer hand-graded ones applies.
+- **Scenario sets from real conversations.** Pull them from support transcripts (with consent, redacted) and add scripted cases: new customer, existing customer, wrong region, angry customer, emergency, a second language, "am I talking to a bot?". Include the edge cases Anthropic's eval guidance names: irrelevant input, overly long input and ambiguous cases "where even humans would find it hard" to agree. Follow its advice too, and favor "more questions with slightly lower signal automated grading" over fewer hand-graded ones.
 - **Grade in code where you can.** Did the booking land in a valid slot for the right customer? Did the plan change match the request? Did it hand off on the emergency? Did it disclose it was AI? These are exact checks against system state after the conversation.
 - **Grade tone and helpfulness with a model or a person,** and sample live conversations for human review weekly.
 - **Use the right denominator.** Booking rate over conversations that could have booked; resolution rate over conversations the agent was allowed to resolve. Otherwise a wave of wrong numbers or out-of-scope requests looks like a collapse, and a policy that hands off more looks like a failure.
@@ -196,7 +196,7 @@ When a customer says "your bot cancelled my subscription," "the AI did it" must 
 - **What it saw and said.** The transcript (and recording, if any), linked from every record the conversation touched.
 - **Before and after,** through the same field-level history any user write gets.
 
-Write each record to the audit store in the same transaction as its action, as [Audit Trails](/docs/building-blocks/audit-trails#not-logs-not-events) requires for any audited write. The outbox is a delivery queue, not evidence; if analytics or evals need to react, the same transaction can also write an [event](/docs/architecture/events) shaped for them. The records answer disputes (what was promised), attribution (who made the sale), regulators, and debugging (which prompt version started cancelling instead of pausing).
+Write each record to the audit store in the same transaction as its action, as [Audit Trails](/docs/building-blocks/audit-trails#not-logs-not-events) requires for any audited write. The outbox is a delivery queue, not evidence. If analytics or evals need to react, the same transaction can also write an [event](/docs/architecture/events) shaped for them. The records answer disputes (what was promised), attribution (who made the sale), regulators, and debugging (which prompt version started cancelling instead of pausing).
 
 ## The AI's Promises Are the Business's Promises
 

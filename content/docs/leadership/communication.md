@@ -45,7 +45,7 @@ When something is urgent, say so in words ("blocking the release, need an answer
 
 ## Meetings That Earn Their Place
 
-A meeting is the most expensive way to communicate. Basecamp: "Five people in a room for an hour isn't a one hour meeting, it's a five hour meeting," and "Meetings are the last resort, not the first option." Microsoft's 2023 Work Trend Index found people rank "inefficient meetings" as their top productivity disruptor, the average employee spends 57% of their time communicating (meetings, email and chat combined), and only 35% think they'd be missed in most of their meetings ([Will AI Fix Work?](https://www.microsoft.com/en-us/worklab/work-trend-index/will-ai-fix-work)).
+A meeting is the most expensive way to communicate. Basecamp: "Five people in a room for an hour isn't a one hour meeting, it's a five hour meeting," and "Meetings are the last resort, not the first option." In Microsoft's 2023 Work Trend Index, people ranked "inefficient meetings" as their top productivity disruptor. The average employee spends 57% of their time communicating (meetings, email and chat combined), and only 35% think they'd be missed in most of their meetings ([Will AI Fix Work?](https://www.microsoft.com/en-us/worklab/work-trend-index/will-ai-fix-work)).
 
 A meeting earns its place when the conversation needs real-time back and forth, or the relationship matters as much as the content. The ones I keep:
 

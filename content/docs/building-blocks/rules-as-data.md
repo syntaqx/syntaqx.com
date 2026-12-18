@@ -24,9 +24,9 @@ The test: same shape everywhere, different parameters by context.
 | Required license | Jurisdiction, activity, date | An electrical job needs a specific license category in one state |
 | Days past due before service is held | Tenant, date | 60 in one business's policy, 90 in another's |
 
-The legal values are verified: the US federal window is [47 CFR 64.1200(c)(1)](https://www.law.cornell.edu/cfr/text/47/64.1200); Florida's tighter window and its limit of three calls in 24 hours on the same subject are [Fla. Stat. 501.616(6)](http://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0500-0599/0501/Sections/0501.616.html); the consent age is [GDPR Article 8](https://gdpr-info.eu/art-8-gdpr/); and Apple's [App Review Guideline 3.1.1](https://developer.apple.com/app-store/review/guidelines/) requires loot box apps to "disclose the odds of receiving each type of item to customers prior to purchase". Every row has the same parts: a scope (where, which channel, what purpose), a value, a period, and a source someone can open.
+Sources for the legal values: the US federal window is [47 CFR 64.1200(c)(1)](https://www.law.cornell.edu/cfr/text/47/64.1200); Florida's tighter window, and its limit of three calls in 24 hours on the same subject, are in [Fla. Stat. 501.616(6)](http://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0500-0599/0501/Sections/0501.616.html); the consent age is [GDPR Article 8](https://gdpr-info.eu/art-8-gdpr/); and Apple's [App Review Guideline 3.1.1](https://developer.apple.com/app-store/review/guidelines/) requires loot box apps to "disclose the odds of receiving each type of item to customers prior to purchase".
 
-The mechanism stays in code: how a window is checked against a recipient's local time, how a price waterfall runs. A new *kind* of condition is a code change; a new value for an existing condition is a row.
+Every row has the same parts: a scope (where, which channel, what purpose), a value, a period, and a source someone can open. The mechanism stays in code: how a window is checked against a recipient's local time, how a price waterfall runs. A new *kind* of condition is a code change; a new value for an existing condition is a row.
 
 ## The Shape of a Rule
 
@@ -77,11 +77,13 @@ A decision usually matches several rows: federal and state, country default and 
 | **Strictest wins** | Rules limit the same dimension | Calling window: the intersection of federal and state windows; attempt cap: the lowest |
 | **Most specific wins** | A narrower rule replaces a broader one | A member state's consent age replaces the GDPR default of 16, even when lower; a country price replaces the regional one |
 
-Strictest-wins is the safe default for limits on contact, collection and anything a regulator could cite. The subtlety: you may not know which rules apply. An area code suggests one state and the service address another, so evaluate both, take the strictest, and record that you did. Most-specific-wins is right for values that *replace* rather than *limit*, and wrong wherever a broad rule is a floor: a city rule never relaxes a state requirement unless the law says so. When precedence is ambiguous, the rule kind gets an explicit `priority` set by the policy owner, not an ordering accident in code.
+Strictest-wins is the safe default for limits on contact, collection and anything a regulator could cite. It also handles not knowing which rules apply: when an area code suggests one state and the service address another, evaluate both, take the strictest, and record that you did.
+
+Most-specific-wins is for values that *replace* rather than *limit*. It's wrong wherever a broad rule is a floor: a city rule never relaxes a state requirement unless the law says so. When precedence is ambiguous, the policy owner sets an explicit `priority` on the rule kind, so the order isn't an accident of the code.
 
 ## Stages and Ordered Rules
 
-Some decisions are a sequence, each rule reading the last one's result. Pricing is the canonical case: list price, contract or member price, promotions, a rep's discount, tax. Salesforce CPQ has four evaluation events (On Initialization, Before Calculate, On Calculate, After Calculate) with an order within each, and documents the trap every rule system hits: "Every condition is evaluated before any actions are taken in a given evaluation event", so a rule whose condition depends on a value set in the same event may never fire ([Salesforce Trailhead: Sequence Price Rules](https://trailhead.salesforce.com/content/learn/modules/price-rules-in-salesforce-cpq/sequence-price-rules-for-correct-calculations)).
+Some decisions are a sequence, each rule reading the last one's result. Pricing is the canonical case: list price, contract or member price, promotions, a rep's discount, tax. The trap every rule system hits is a rule whose condition depends on a value set in the same step: it may never fire. Salesforce CPQ runs price rules in four evaluation events (On Initialization, Before Calculate, On Calculate, After Calculate) with an order within each, and documents why: "Every condition is evaluated before any actions are taken in a given evaluation event" ([Salesforce Trailhead: Sequence Price Rules](https://trailhead.salesforce.com/content/learn/modules/price-rules-in-salesforce-cpq/sequence-price-rules-for-correct-calculations)).
 
 The design that holds up:
 
@@ -139,7 +141,9 @@ Many rules produce a date: a cancellation deadline, a renewal reminder, a creden
 }
 ```
 
-The FTC's door-to-door rule shows why: the buyer may cancel "at any time prior to midnight of the third business day after the date of this transaction" ([16 CFR 429.1](https://www.law.cornell.edu/cfr/text/16/429.1)). That's a sale date, a business-day definition, a holiday calendar, a time zone and a midnight. Store them all. A deadline recomputed on every read silently moves when a holiday calendar is corrected or a rule edited, and a customer told one date gets held to another. If a rule change should affect computed deadlines, that's a deliberate migration with a record, not a side effect. A [workflow timer](/docs/building-blocks/workflows#timers-deadlines-and-escalations) waits on the stored date; [Signing the Agreement](/books/field-operations/signing-the-agreement) walks through one such calculation.
+The FTC's door-to-door rule shows why: the buyer may cancel "at any time prior to midnight of the third business day after the date of this transaction" ([16 CFR 429.1](https://www.law.cornell.edu/cfr/text/16/429.1)). That's a sale date, a business-day definition, a holiday calendar, a time zone and a midnight, so store them all.
+
+A deadline recomputed on every read silently moves when a holiday calendar is corrected or a rule edited, and a customer told one date gets held to another. If a rule change should affect computed deadlines, that's a deliberate migration with a record, not a side effect. A [workflow timer](/docs/building-blocks/workflows#timers-deadlines-and-escalations) waits on the stored date; [Signing the Agreement](/books/field-operations/signing-the-agreement) walks through one such calculation.
 
 ## Record Which Rule Decided
 

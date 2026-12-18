@@ -18,7 +18,7 @@ The [FinOps Foundation](https://www.finops.org/framework/capabilities/unit-econo
 
 Unowned spend never goes down: when everything is "infrastructure", every team assumes the cost is someone else's. Tag every resource with its owning team and service, enforced at creation by policy as code ([Infrastructure as Code](/docs/delivery/infrastructure-as-code)), and show each team its costs on a dashboard they see. Teams don't need chargeback to change behavior; they need the number next to their name. Drive untagged spend down: that's where waste hides.
 
-Attribution across vendors needs a common format. [FOCUS](https://focus.finops.org/), the FinOps Open Cost and Usage Specification, is "an open specification that normalizes billing datasets across AI, cloud, SaaS, data center, and other technology vendors"; [version 1.5](https://focus.finops.org/focus-specification/) is current, and AWS, Microsoft, Google Cloud, Oracle Cloud, Snowflake and others publish FOCUS exports, each at the version it supports. My default: build cost reporting on a provider's FOCUS export where one exists, so adding a vendor is a new data source, not new mapping code.
+Attribution across vendors needs a common format. My default: build cost reporting on a provider's FOCUS export where one exists, so adding a vendor is a new data source, not new mapping code. [FOCUS](https://focus.finops.org/), the FinOps Open Cost and Usage Specification, normalizes billing data across AI, cloud, SaaS, data center and other vendors; [version 1.5](https://focus.finops.org/focus-specification/) is current, and AWS, Microsoft, Google Cloud, Oracle Cloud, Snowflake and others publish FOCUS exports, each at the version it supports.
 
 ## Budgets and Anomaly Alerts
 

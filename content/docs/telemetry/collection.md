@@ -8,7 +8,7 @@ tags = ["telemetry", "analytics", "sdk", "ingestion", "sampling", "data-pipeline
 
 A well-designed event ([Event Design & Instrumentation](/docs/telemetry/event-design)) still has to reach a queryable table, and the path is hostile. A tab closes mid-request. A phone enters a tunnel, or the OS suspends the app before it sends. An ad blocker drops requests to known analytics hosts. A clock is three hours wrong. A collector deploy errors for ninety seconds and ten thousand clients retry at once. A game client sends a thousand position updates a minute and the bill arrives.
 
-None of these is rare, and each quietly biases the numbers unless collection is designed for it, whether events come from a SaaS dashboard, a checkout, a game, a technician's app or a banking app.
+None of these is rare, and each quietly biases the numbers unless collection is designed for it.
 
 ## The SDK Is a Queue
 
@@ -57,7 +57,7 @@ Sampling at collection saves pipeline and storage cost. Sampling in a query (rea
 
 ## Web and Mobile Constraints
 
-Browsers don't promise to run your code when a page goes away. Chrome's Page Lifecycle guide says the transition to hidden "is also often the last state change that's reliably observable by developers," that relying on `unload` is "extremely unreliable, especially on mobile," and "Never use the `unload` event on modern browsers"; it also blocks the back/forward cache. So:
+Browsers don't promise to run your code when a page goes away. Chrome's Page Lifecycle guide says the transition to hidden "is also often the last state change that's reliably observable by developers," and "Never use the `unload` event on modern browsers": it's unreliable, especially on mobile, and it blocks the back/forward cache. So:
 
 - **Flush when the page becomes hidden,** on `visibilitychange` with `document.visibilityState === "hidden"`, and on `pagehide` as a fallback. MDN calls `visibilitychange` "the most reliable way" to send end-of-session analytics.
 - **Use `navigator.sendBeacon()`** (or `fetch()` with `keepalive: true`) for that final flush. It queues a small POST that outlives the page; queued data is limited to 64 KiB, so keep the final batch small. A `true` return means the browser queued it, not that the server got it. Performance beacons follow the same rules ([Real-User Monitoring](/docs/observability/frontend-and-synthetic#real-user-monitoring)).
@@ -67,13 +67,13 @@ Mobile is stricter. iOS and Android suspend backgrounded apps and ration backgro
 
 ## Ad Blockers and First-Party Collection
 
-Many web users run blockers that drop requests to well-known analytics hosts and scripts. Since blocker use varies by audience, device and country, the loss biases the data. Collecting through your own domain reduces the bias. Snowplow's guidance is to "set up your collector to be on the same domain as the website," to change the tracker's default request path because "many ad blockers will block this path," and to rename the tracker script. It also notes Safari can limit server-set cookie lifetimes "to a maximum of 7 days under some circumstances," even first-party ones, shortening how long an anonymous visitor is recognized.
+Many web users run blockers that drop requests to well-known analytics hosts and scripts, and because blocker use varies by audience, device and country, the loss biases the data. Collecting through your own domain reduces the bias. Snowplow advises putting the collector "on the same domain as the website," changing the tracker's default request path ("many ad blockers will block this path") and renaming the tracker script. Snowplow also notes Safari can limit server-set cookie lifetimes "to a maximum of 7 days under some circumstances," even first-party ones, shortening how long an anonymous visitor is recognized.
 
 My line is firm: **first-party collection is for reliability, never for getting around a person's choice.** A blocker is not a consent signal, and routing around one removes no obligation; an SDK that needs consent needs it on your domain too ([Consent & Privacy in Telemetry](/docs/telemetry/consent-and-privacy)). For numbers that matter, the sturdier fix is from [Event Design & Instrumentation](/docs/telemetry/event-design#server-side-or-client-side): record them on the server.
 
 ## Server-Side Tracking and CDPs
 
-A customer data platform sits between your sources and the tools that want events. Segment, RudderStack and Snowplow take events from client and server SDKs and deliver them elsewhere; RudderStack describes collecting with "client and server-side SDKs" and sending events to "200+ third-party tools," and Snowplow loads "your data off the real-time streams into the various destinations." What matters is where the fan-out happens:
+A customer data platform sits between your sources and the tools that want events. Segment, RudderStack and Snowplow take events from client and server SDKs and deliver them to other tools (RudderStack lists "200+ third-party tools"). What matters is where the fan-out happens:
 
 - **Device mode:** the client loads each vendor's SDK and sends to each directly. Every tool adds script weight ([Web Performance](/docs/frontend/web-performance)) and its own identifiers, and server-side controls don't apply: Segment notes device-mode destinations bypass its suppression point.
 - **Cloud mode:** the client sends one stream to one collector, and the CDP or your pipeline forwards server-side. One SDK, one place to validate, one place to enforce consent and deletion.

@@ -7,9 +7,9 @@ order = 1274
 tags = ["data", "olap", "clickhouse", "analytics", "observability"]
 +++
 
-A warehouse answers employees' questions and may take a few seconds and cost a few cents per query. Some questions can't wait that long or run that often: a merchant's dashboard showing today's sales by the minute, a game's live operations team watching concurrency during a launch, an on-call engineer filtering a billion log lines by customer ID, a field service dispatcher tracking every technician against plan, refreshed every few seconds, for every branch.
+A warehouse answers employees' questions, and a query may take a few seconds and cost a few cents. Some questions can't wait that long or run that often: a merchant's dashboard showing today's sales by the minute, or an on-call engineer filtering a billion log lines by customer ID. These workloads need fresh data, sub-second answers and high concurrency, and often serve an end customer. That is the job of a real-time analytical database.
 
-These workloads need fresh data, sub-second answers and high concurrency, and often serve an end customer. That is the job of a real-time analytical database. This chapter covers the two ideas underneath (columnar storage and vectorized execution), the main systems, and the price of their speed: hard updates and deletes.
+This chapter covers the two ideas underneath (columnar storage and vectorized execution), the main systems, and the price of their speed: hard updates and deletes.
 
 ## Columnar Storage
 
@@ -31,7 +31,7 @@ The sort key is the table's most important decision. Put the columns every query
 
 A classic executor pulls one row at a time through a tree of operators, paying a function call and a branch per row per operator. Over billions of rows, that overhead dominates.
 
-Vectorized engines pass batches. In ClickHouse, operators "pass intermediate result rows in batches instead of single rows," which keeps CPU caches warm and "allows operators to apply SIMD instructions to process multiple values at once"; the plan is split into lanes, "typically one per core," so one query uses the whole machine. DuckDB is "a columnar-vectorized query execution engine": queries are still interpreted, but each operation works on a vector of values ([DuckDB: Why DuckDB](https://duckdb.org/why_duckdb)). Every system here works this way, so a report that struggles row-at-a-time runs interactively on the same hardware.
+Vectorized engines pass batches. In ClickHouse, operators "pass intermediate result rows in batches instead of single rows," which keeps CPU caches warm and "allows operators to apply SIMD instructions to process multiple values at once". The plan is also split into lanes, "typically one per core," so one query uses the whole machine. DuckDB is "a columnar-vectorized query execution engine": queries are still interpreted, but each operation works on a vector of values ([DuckDB: Why DuckDB](https://duckdb.org/why_duckdb)). Every system here works this way, so a report that struggles row-at-a-time runs interactively on the same hardware.
 
 ## ClickHouse
 
@@ -102,7 +102,7 @@ It's a single-process database, not a shared server; many writers or concurrent 
 
 ## What They're Used For
 
-**User-facing analytics.** Cloudflare serves customers' HTTP analytics dashboards from ClickHouse. Its 2018 write-up describes ingesting an average of 6 million HTTP requests per second, peaking at 8 million, on 36 ClickHouse nodes with threefold replication, replacing a PostgreSQL rollup database and a Citus cluster; the schema used materialized views and `SummingMergeTree` aggregates instead of raw logs, and the API rate limits the old system needed were removed ([Cloudflare: HTTP Analytics for 6M requests per second using ClickHouse](https://blog.cloudflare.com/http-analytics-for-6m-requests-per-second-using-clickhouse/)). The same pattern fits a payments platform's merchant dashboard, a marketplace's seller analytics or a game's player match history.
+**User-facing analytics.** Cloudflare serves customers' HTTP analytics dashboards from ClickHouse. Its 2018 write-up describes ingesting an average of 6 million HTTP requests per second, peaking at 8 million, on 36 ClickHouse nodes with threefold replication. That replaced a PostgreSQL rollup database and a Citus cluster. The schema used materialized views and `SummingMergeTree` aggregates instead of raw logs, and the API rate limits the old system needed were removed ([Cloudflare: HTTP Analytics for 6M requests per second using ClickHouse](https://blog.cloudflare.com/http-analytics-for-6m-requests-per-second-using-clickhouse/)). The same pattern fits a payments platform's merchant dashboard, a marketplace's seller analytics or a game's player match history.
 
 **Observability.** Logs and traces are the purest real-time OLAP workload: append-only, huge, queried by filters and aggregations. Uber moved log analytics from Elasticsearch to ClickHouse after finding over 80% of queries were aggregations; one ClickHouse node ingested 300K logs per second, about ten times an Elasticsearch node, and hardware cost fell by more than half ([Uber: Fast and Reliable Schema-Agnostic Log Analytics Platform](https://www.uber.com/blog/logging/)). [Logs](/docs/observability/logs) puts per-request detail in logs and traces; a columnar store is a strong place to keep them.
 

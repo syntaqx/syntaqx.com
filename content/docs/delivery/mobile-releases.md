@@ -6,9 +6,7 @@ order = 1107
 tags = ["mobile", "ios", "android", "release", "delivery"]
 +++
 
-[Continuous deployment](/docs/delivery/ci-pipelines) assumes a fix reaches every user within minutes. [Mobile apps](/docs/frontend/mobile-apps) break that: releases pass store review, users install when they like, and a build on a phone can't be taken back. The version you shipped two years ago is still calling your API.
-
-So mobile is the clearest case for continuous *delivery*: CI, automated tests and a releasable main branch, with a deliberate, gated release to users. The practices here make that release boring and win back as much rollback ability as possible.
+[Continuous deployment](/docs/delivery/ci-pipelines) assumes a fix reaches every user within minutes. [Mobile apps](/docs/frontend/mobile-apps) break that: releases pass store review, users install when they like, and a build on a phone can't be taken back. The version you shipped two years ago is still calling your API. So mobile is the clearest case for continuous *delivery*: CI, automated tests and a releasable main branch, with a deliberate, gated release to users. The practices here make that release boring and win back as much rollback ability as possible.
 
 ## What's Different
 
@@ -119,11 +117,11 @@ A bad release gets the train's process, compressed:
 
 ## Over-the-Air Updates, Within the Rules
 
-Frameworks running JavaScript or other interpreted code (such as React Native with Expo's EAS Update) can download new code and assets without a store release, within store rules.
+Frameworks running JavaScript or other interpreted code (such as React Native with Expo's EAS Update) can download new code and assets without a store release. My rule: OTA updates fix bugs and store releases ship features, because changing what the app does beyond what reviewers saw belongs in a reviewed binary.
 
-Apple's App Review Guideline 2.5.2 says apps may not download or execute code that introduces or changes features or functionality. Guideline 4.7 carves out specific cases like HTML5 and JavaScript mini apps and games, each with its own requirements. Google Play's policies are similar in spirit. Expo's documentation says updates must follow the App Store and Play Store guidelines.
+That's what the stores require. Apple's App Review Guideline 2.5.2 says apps may not download or execute code that introduces or changes features or functionality; Guideline 4.7 carves out specific cases like HTML5 and JavaScript mini apps and games, each with its own requirements. Google Play's policies are similar in spirit, and Expo's documentation says updates must follow the App Store and Play Store guidelines.
 
-So OTA updates fix bugs and store releases ship features: changing what the app does beyond what reviewers saw belongs in a reviewed binary. Native code changes always need a binary, so tie each update to the native runtime version it was built for. OTA updates get the same staging and health gates; they're the one part of mobile you can roll back.
+Native code changes always need a binary, so tie each update to the native runtime version it was built for. OTA updates get the same staging and health gates; they're the one part of mobile you can roll back.
 
 ## References
 

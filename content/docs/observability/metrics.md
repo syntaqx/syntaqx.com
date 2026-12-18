@@ -88,7 +88,7 @@ Units are part of the name's contract. Prometheus wants base units (seconds, byt
 
 ## Temporality: Cumulative or Delta
 
-A counter can be reported two ways. The [data model](https://opentelemetry.io/docs/specs/otel/metrics/data-model/) defines them by start time: with **cumulative** temporality "successive data points repeat the starting timestamp" (the count since the process started); with **delta** temporality "successive data points advance the starting timestamp" (the count since the last report). Cumulative is "exemplified by Prometheus," delta "exemplified by Statsd."
+A counter can be reported two ways, which the [data model](https://opentelemetry.io/docs/specs/otel/metrics/data-model/) defines by start time. With **cumulative** temporality, the model Prometheus uses, "successive data points repeat the starting timestamp": each report is the count since the process started. With **delta** temporality, the model StatsD uses, "successive data points advance the starting timestamp": each report is the count since the last one.
 
 | | Cumulative | Delta |
 | --- | --- | --- |
@@ -97,7 +97,7 @@ A counter can be reported two ways. The [data model](https://opentelemetry.io/do
 | Memory in the SDK | Keeps every series it has seen | Can forget series after each export |
 | Native to | Prometheus, OpenMetrics | StatsD, several commercial backends |
 
-Pick the one your backend wants and set it once on the exporter. Prometheus states that "cumulative temporality is the default in Prometheus," and its OTLP receiver can convert delta to cumulative behind an experimental flag (`otlp-deltatocumulative`); its docs warn that `rate()` and `increase()` "are designed for cumulative metrics." Converting in the [Collector](/docs/observability/collector) also works, as long as every delta stream for a series reaches the same converter.
+Pick the one your backend wants and set it once on the exporter. Prometheus states that "cumulative temporality is the default in Prometheus," and warns that `rate()` and `increase()` "are designed for cumulative metrics." Its OTLP receiver can convert delta to cumulative behind an experimental flag (`otlp-deltatocumulative`). Converting in the [Collector](/docs/observability/collector) also works, as long as every delta stream for a series reaches the same converter.
 
 ## Histograms, Summaries and Percentiles
 
@@ -114,7 +114,7 @@ My rule: **histograms everywhere, summaries never**, unless one process's exact 
 
 A classic histogram has fixed boundaries chosen up front; choose badly and the interesting latencies land in one wide bucket. The OpenTelemetry SDK's default boundaries are `[0, 5, 10, 25, 50, 75, 100, 250, 500, 750, 1000, 2500, 5000, 7500, 10000]`, shaped for milliseconds and wrong for seconds; the HTTP semantic conventions advise `[0.005, 0.01, 0.025, 0.05, 0.075, 0.1, 0.25, 0.5, 0.75, 1, 2.5, 5, 7.5, 10]` for `http.server.request.duration`. Changing boundaries later breaks aggregation across the change.
 
-An **exponential histogram** removes the choice. OpenTelemetry's version places boundaries at powers of a base set by a `scale` parameter, "suitable for conveying high dynamic range data with small relative error," and the SDK fits the scale to the data within 160 buckets by default. Prometheus's **native histograms** are the same idea ("The Prom _schema_ is equal to the _scale_ in OTel"), with sparse buckets so empty ones cost almost nothing. They became stable in Prometheus v3.8.0, need `scrape_native_histograms` enabled and protobuf scraping negotiated, and Prometheus now advises "If you can, use native histograms and prefer them over both classic histograms and summaries."
+An **exponential histogram** removes the choice. OpenTelemetry's version places boundaries at powers of a base set by a `scale` parameter, "suitable for conveying high dynamic range data with small relative error," and the SDK fits the scale to the data within 160 buckets by default. Prometheus's **native histograms** are the same idea ("The Prom _schema_ is equal to the _scale_ in OTel"), with sparse buckets so empty ones cost almost nothing. They became stable in Prometheus v3.8.0 and need `scrape_native_histograms` enabled and protobuf scraping negotiated. Prometheus now advises: "If you can, use native histograms and prefer them over both classic histograms and summaries."
 
 My default for new services is exponential histograms end to end, falling back to explicit buckets with semantic-convention boundaries where a backend can't store them.
 

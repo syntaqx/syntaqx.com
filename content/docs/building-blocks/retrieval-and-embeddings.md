@@ -7,7 +7,7 @@ order = 473
 tags = ["architecture", "ai", "llm", "rag", "embeddings", "vector-search", "postgres"]
 +++
 
-Retrieval-augmented generation puts the right pieces of your data into a model's context when it answers. The 2020 paper that named it paired a model's "parametric memory" with "a dense vector index of Wikipedia" as non-parametric memory, and named "providing provenance for their decisions and updating their world knowledge" as open problems a retriever helps with. Those are still the reasons: answers that cite sources, over data that changed this morning.
+Retrieval-augmented generation puts the right pieces of your data into a model's context when it answers, so it can cite sources and use data that changed this morning. The 2020 paper that named it gave the same reasons, listing "providing provenance for their decisions and updating their world knowledge" as open problems a retriever helps with.
 
 [LLM Features](/docs/building-blocks/llm-features#retrieval) covers the feature side: skip retrieval for small corpora, chunk on structure, search hybrid, put permissions in the query, verify citations. [Search](/docs/building-blocks/search#semantic-and-hybrid-search) covers vector search in product search and rank fusion. This chapter is the store and pipeline under both: where vectors live, which model made them, how good the index is, who may see results, and how it forgets.
 
@@ -113,7 +113,7 @@ Without an index, pgvector "performs exact nearest neighbor search, which provid
 My default is HNSW: retrieval is read-heavy and recall per millisecond is what users feel.
 
 - **Raise `ef_search` per query, not globally.** `SET LOCAL hnsw.ef_search = 100` in the transaction trades latency for recall where needed.
-- **Filters apply to what the scan finds.** Approximate indexes filter after the scan, so a tenant filter matching a small share of rows can starve results. Iterative index scans keep scanning until enough rows pass; added in 0.8.0, and pgvector 1.0 (December 8, 2026) "enables iterative index scans by default for HNSW," in `strict_order` mode. Scans stop at `hnsw.max_scan_tuples` (20,000 by default) or a memory limit, so a heavily filtered query can still return fewer than `LIMIT` rows. Before 1.0, turn it on.
+- **Filters apply to what the scan finds.** Approximate indexes filter after the scan, so a tenant filter matching a small share of rows can starve results. Iterative index scans, added in 0.8.0, keep scanning until enough rows pass; pgvector 1.0 (December 8, 2026) "enables iterative index scans by default for HNSW," in `strict_order` mode; on earlier versions, turn them on. Either way, scans still stop at `hnsw.max_scan_tuples` (20,000 by default) or a memory limit, so a heavily filtered query can return fewer than `LIMIT` rows.
 - **Isolate large tenants physically.** pgvector: "If filtering by only a few distinct values, consider partial indexing," and "For tenant isolation, use list partitioning or separate tables." A partition per large tenant gets its own index, so its scan never wades through other tenants' vectors.
 - **Distance thresholds go outside the scan.** The 1.0 upgrade notes warn iterative scans "can cause a performance regression for queries with a distance filter," and recommend a materialized CTE with the distance filter outside it.
 - **Measure index recall directly.** Run sample real queries with the index and with an exact scan (`SET LOCAL enable_indexscan = off`), and compare the top k. That separates what the index loses from what the model and chunking lose.

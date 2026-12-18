@@ -33,7 +33,7 @@ The Children's Online Privacy Protection Rule (16 CFR Part 312) is the US baseli
 
 ### The 2025 Amendments
 
-The FTC finalized changes in January 2025 by a 5-0 vote, published in the Federal Register on April 22, 2025: "The amended Rule is effective June 23, 2025," and regulated entities had **until April 22, 2026 to comply**, except for three safe-harbor reporting provisions (312.11(d)(1), (d)(4) and (g)) on their own schedule. As of December 2026 the amended rule is fully in force. What changed for builders:
+The FTC finalized changes in January 2025 by a 5-0 vote and published them in the Federal Register on April 22, 2025. The amended rule took effect June 23, 2025, and regulated entities had **until April 22, 2026 to comply**, except for three safe-harbor reporting provisions (312.11(d)(1), (d)(4) and (g)) on their own schedule. As of December 2026 it is fully in force. What changed for builders:
 
 - **Separate consent for third-party disclosure.** An operator must let the parent consent to collection and use without consenting to disclosure to third parties, "unless such disclosure is integral to the website or online service," and must "obtain separate verifiable parental consent to such disclosure." The FTC's announcement names targeted advertising as the main target.
 - **A broader definition of personal information.** It now includes "a government-issued identifier" and "a biometric identifier that can be used for the automated or semi-automated recognition of an individual," such as fingerprints, voiceprints, gait patterns, facial templates or faceprints.
@@ -42,15 +42,13 @@ The FTC finalized changes in January 2025 by a 5-0 vote, published in the Federa
 - **Mixed audience services** get a definition: directed to children but not primarily, and not collecting personal information "prior to collecting age information or using another means that is reasonably calculated... to determine whether the visitor is a child." The age screen "must be done in a neutral manner that does not default to a set age or encourage visitors to falsify age information."
 - **New consent methods,** covered below.
 
-The FTC dropped a proposal to restrict push notifications to children, and declined to require age verification beyond self-declaration.
-
-It has since encouraged age checks instead. A February 25, 2026 enforcement policy statement, adopted 2-0, says the FTC won't bring COPPA actions against operators of general audience and mixed audience services that collect, use or disclose personal information **solely to determine a user's age** without first getting parental consent, provided they use it for nothing else, delete it promptly, share it only with third parties that will protect it, give parents and children clear notice, secure it, and take reasonable steps to confirm the method or vendor is reasonably accurate. It holds until the FTC withdraws it or amends the rule on age verification, a review it intends to start.
+The FTC dropped a proposal to restrict push notifications to children, and declined to require age verification beyond self-declaration. It has since encouraged age checks instead: a February 25, 2026 enforcement policy statement, adopted 2-0, says the FTC won't bring COPPA actions against operators of general audience and mixed audience services that collect, use or disclose personal information **solely to determine a user's age** without first getting parental consent. To qualify, an operator must use the information for nothing else, delete it promptly, share it only with third parties that will protect it, give parents and children clear notice, secure it, and take reasonable steps to confirm the method or vendor is reasonably accurate. The statement holds until the FTC withdraws it or amends the rule on age verification, a review it intends to start.
 
 ### What Counts as Personal Information
 
 The list is longer than most teams expect: name, address, online contact information, a screen or user name "where it functions in the same manner as online contact information", phone number, government identifier, a **persistent identifier** that can recognize a user over time and across services (a cookie ID, an IP address, a device serial or unique device identifier), a photo, video or audio file with the child's image or voice, geolocation precise enough to identify a street and city, biometric identifiers, and anything collected from the child and combined with one of those.
 
-The persistent identifier catches products: any analytics SDK, crash reporter or ad network collects one. COPPA's way out is **support for the internal operations** of the service: maintaining and analyzing how it functions, network communications, authentication, personalizing content, serving contextual ads or capping ad frequency, security and integrity, legal compliance, and fulfilling a child's request. An identifier collected only for those purposes needs no parental consent (312.5(c)(7)), but it "cannot be used or disclosed to contact a specific individual, including through behavioral advertising, to amass a profile on a specific individual, or for any other purpose," and the privacy notice must say which internal operations it serves. Analytics that build a per-child profile for marketing are outside the exception.
+The persistent identifier is what catches most products, because any analytics SDK, crash reporter or ad network collects one. COPPA's way out is **support for the internal operations** of the service: maintaining and analyzing how it functions, network communications, authentication, personalizing content, serving contextual ads or capping ad frequency, security and integrity, legal compliance, and fulfilling a child's request. An identifier collected only for those purposes needs no parental consent (312.5(c)(7)). It still "cannot be used or disclosed to contact a specific individual, including through behavioral advertising, to amass a profile on a specific individual, or for any other purpose," and the privacy notice must say which internal operations it serves, so analytics that build a per-child profile for marketing are outside the exception.
 
 ### What the Operator Owes
 
@@ -97,7 +95,16 @@ It sets fifteen standards: best interests of the child, data protection impact a
 - **Nudge techniques:** don't use them to lead children to provide unnecessary data or weaken privacy settings.
 - **Profiling and parental controls** have their own standards; read them before building recommendation, ad or monitoring features for children.
 
-**Age appropriate application** is the code's age assurance standard: "Take a risk-based approach to recognising the age of individual users," establishing age "with a level of certainty that is appropriate to the risks," or applying the code's standards to all users instead. Its approaches: self-declaration (for low-risk processing or alongside other methods), artificial intelligence that estimates age from how users interact (with users told up front and minimal data collected), third-party age verification returning a yes or no on an age attribute, account holder confirmation (an adult account confirming a child's age range), technical measures such as neutral age screens and blocking an immediate resubmission after a denial, and hard identifiers such as a passport, to avoid unless the risks clearly justify them. It describes development in five bands: 0-5, 6-9, 10-12, 13-15 and 16-17.
+**Age appropriate application** is the code's age assurance standard: "Take a risk-based approach to recognising the age of individual users," establishing age "with a level of certainty that is appropriate to the risks," or applying the code's standards to all users instead. The approaches it lists:
+
+- Self-declaration, for low-risk processing or alongside other methods.
+- Artificial intelligence that estimates age from how users interact, with users told up front and minimal data collected.
+- Third-party age verification returning a yes or no on an age attribute.
+- Account holder confirmation: an adult account confirming a child's age range.
+- Technical measures, such as neutral age screens and blocking an immediate resubmission after a denial.
+- Hard identifiers such as a passport, to avoid unless the risks clearly justify them.
+
+It describes development in five bands: 0-5, 6-9, 10-12, 13-15 and 16-17.
 
 The design lever is the alternative: applying child-appropriate defaults to everyone is a legitimate way to comply, and often cheaper than knowing ages precisely.
 

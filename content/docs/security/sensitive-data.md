@@ -51,7 +51,7 @@ Logs are copied, shipped to vendors, kept for months and widely searched. Sensit
 - **Redact by default, with allow-lists.** Logging goes through a serializer that drops classified fields. A deny-list ("never log `card_number`") fails the first time someone adds `cardNumber` or `pan`. With an allow-list, a new field isn't logged until it's marked safe, so the mistake is a missing log line, not a leak.
 - **No request bodies in logs** for endpoints that accept sensitive data. Log the [request ID](/docs/observability/overview#request-ids), the route and the outcome; the request ID finds everything else.
 - **Errors never echo input.** `"The card number is invalid."`, not `"4242 4242 4242 4241 is invalid."` Errors end up in client logs, support tickets and screenshots; the [error format](/docs/requests/error-responses) keys `errors` by field name partly so it can name the wrong field without repeating it.
-- **Scan for leaks.** CI and the log pipeline run a card-number detector ([Luhn](https://en.wikipedia.org/wiki/Luhn_algorithm)-valid runs of 13 to 19 digits, allowing spaces and dashes between groups, not a list of brand prefixes that misses newer ranges like Mastercard's 2-series) and alert on a match. Redaction is the control; scanning tells you it failed.
+- **Scan for leaks.** CI and the log pipeline run a card-number detector and alert on a match. Look for [Luhn](https://en.wikipedia.org/wiki/Luhn_algorithm)-valid runs of 13 to 19 digits, allowing spaces and dashes between groups, rather than a list of brand prefixes, which misses newer ranges like Mastercard's 2-series. Redaction is the control; scanning tells you it failed.
 
 ## Secrets
 

@@ -7,9 +7,9 @@ order = 710
 tags = ["security", "authorization", "support", "internal-tools", "audit"]
 +++
 
-Every product grows a back door: the support tool. A player's items vanished, an admin can't find a setting they changed, a merchant can't find a payout, a homeowner's technician didn't come. Answering means seeing what the customer sees and sometimes acting for them, so staff get the broadest access in the company through the least-reviewed code. The customer's [authorization](/docs/security/authorization) model protects customers from each other; this chapter protects them from you, and keeps your staff from being the easiest account to phish.
+Every product grows a back door: the support tool. When a merchant can't find a payout or a player's items have vanished, answering means seeing what the customer sees and sometimes acting for them, so staff get the broadest access in the company through the least-reviewed code. The customer's [authorization](/docs/security/authorization) model protects customers from each other; this chapter protects them from you, and keeps your staff from being the easiest account to phish.
 
-The big cloud providers set the bar. Google's Access Transparency logs record the resource, action, time and reason whenever Google personnel access customer data, and "all access to Customer Data requires a valid justification"; Access Approval lets the customer authorize the request first ([Google Cloud: Access Transparency](https://docs.cloud.google.com/assured-workloads/access-transparency/docs/overview)). Microsoft's Customer Lockbox sends the customer's approvers a request that expires after four days if nobody acts, and approval grants access only for the duration stated in the request ([Customer Lockbox](https://learn.microsoft.com/en-us/azure/security/fundamentals/customer-lockbox-overview)). Every product can have their properties without their machinery: a reason, a time limit, a record and a customer who can find out.
+The big cloud providers set the bar, and every product can match it without their machinery: a reason, a time limit, a record and a customer who can find out. Google's Access Transparency logs record the resource, action, time and reason whenever Google personnel access customer data, and "all access to Customer Data requires a valid justification"; Access Approval lets the customer authorize the request first ([Google Cloud: Access Transparency](https://docs.cloud.google.com/assured-workloads/access-transparency/docs/overview)). Microsoft's Customer Lockbox sends the customer's approvers a request that expires after four days if nobody acts, and approval grants access only for the duration stated in the request ([Customer Lockbox](https://learn.microsoft.com/en-us/azure/security/fundamentals/customer-lockbox-overview)).
 
 The people side, help desk resets and callers posing as staff, is in [Social Engineering](/docs/security/social-engineering).
 
@@ -112,7 +112,7 @@ OWASP's higher-risk events include "use of systems administrative privileges or 
 - **Every action,** with before and after values, the approval used, and the domain operation called.
 - **Into the tamper-evident audit store,** which the people being audited can't edit, not the console's own tables.
 
-Then read it. Alert on sessions without a ticket, an agent opening far more accounts than peers, access to staff members' own accounts or accounts flagged high-profile, and break-glass use. Sample sessions weekly and check the reason matched the activity. A log nobody reads catches nothing; a log someone samples weekly changes behavior.
+Then read it. Alert on sessions without a ticket, an agent opening far more accounts than peers, access to staff members' own accounts or accounts flagged high-profile, and break-glass use. Sample sessions weekly and check the reason matched the activity: a log nobody reads catches nothing, and one someone samples changes behavior.
 
 ## Checklist
 

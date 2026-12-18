@@ -35,7 +35,7 @@ The question isn't "did it fail?" but "if I send this again, can it happen twice
 
 `GET`, [`QUERY`](/docs/requests/http-query), `PUT` and `DELETE` are idempotent by definition, and `PATCH` is when written that way ([REST & HTTP Verbs](/docs/fundamentals/rest-http-verbs)). A `POST` is only safe to retry with an idempotency key, so every client should send one.
 
-A `500` on a write needs care: an idempotent server stores and replays a keyed result, `500` included, so the same key returns the same `500`. A *new* key is worse: if the first attempt succeeded before failing, the work happens twice. Fetch the object, check events, then decide.
+A `500` on a write needs care. Retrying with the same key returns the same `500`, because an idempotent server stores and replays keyed results, errors included. A *new* key is worse: if the first attempt succeeded before failing, the work happens twice. Fetch the object, check events, then decide.
 
 ## Exponential Backoff With Jitter
 

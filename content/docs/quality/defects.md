@@ -92,7 +92,9 @@ An unexamined bug isn't in the backlog, it's in a pile. Triage turns the pile in
 
 A backlog that only grows becomes a record of guilt: nobody reads it, new reports get lost, and duplicates multiply because search returns forty near-matches.
 
-My default: **a scheduled bug untouched for 90 days gets a stale warning, and closes 14 days later** unless someone comments with a reason to keep it. Closing isn't deleting; a real bug gets reported again, with fresh evidence from the current version, and the new ticket beats the stale one. S1 and S2 bugs are exempt; they should never get that old. GitHub's [stale action](https://github.com/actions/stale) labels and closes inactive issues on your schedule. If open bugs rise quarter over quarter, triage schedules more than the team fixes, and "schedule" has come to mean "won't fix." [Backlogs](/docs/product/backlogs) applies the same rule to features and tech debt.
+My default: **a scheduled bug untouched for 90 days gets a stale warning, and closes 14 days later** unless someone comments with a reason to keep it. S1 and S2 bugs are exempt; they should never get that old. Closing isn't deleting: a real bug gets reported again, with fresh evidence from the current version, and the new ticket beats the stale one. GitHub's [stale action](https://github.com/actions/stale) labels and closes inactive issues on your schedule.
+
+If open bugs rise quarter over quarter, triage schedules more than the team fixes, and "schedule" has come to mean "won't fix." [Backlogs](/docs/product/backlogs) applies the same rule to features and tech debt.
 
 ## Where Bugs Come From
 

@@ -100,7 +100,7 @@ Requirements 6.4.3 and 11.6.1 are the technical bar for SAQ A-EP, SAQ D and prov
 
 ## Shrink the Scope
 
-PCI DSS applies to the **cardholder data environment** (CDE): every system that stores, processes or transmits card data, and every system connected to it or able to affect it. Scope drives cost, so the most valuable PCI work is shrinking the CDE.
+PCI DSS applies to the CDE, including every system connected to it or able to affect it. Scope drives cost, so the most valuable PCI work is shrinking the CDE.
 
 - **Tokenize at the edge,** so your servers only see a token. [Sensitive Data](/docs/security/sensitive-data) covers the pattern, and [Running a Card Vault](/books/payments/card-vault) the small vault behind it.
 - **Segment the network.** It isn't required, but without it the whole network is in scope. If you rely on it, penetration-test it at least every 12 months as a merchant, every six months as a service provider, and after any change (11.4.5, 11.4.6).
@@ -129,7 +129,7 @@ Most of this is what a good platform team does anyway. PCI adds **evidence**: th
 
 ## Operating the Cardholder Data Environment
 
-What's left in scope must meet the standard every day, not just in assessment week. Most of it is ordinary good platform engineering, written down:
+What's left in scope must meet the standard every day, not just in assessment week:
 
 - **Segmentation as code.** The CDE gets its own cloud account or network, defined in [infrastructure as code](/docs/delivery/infrastructure-as-code). Inbound traffic is restricted to what's necessary (the load balancer and named callers) and everything else denied (1.3.1). Outbound likewise (1.3.2): deny by default, with processor and KMS endpoints allowlisted through an egress proxy. Systems storing card data aren't directly reachable from untrusted networks (1.4.4). A rule allowing all outbound traffic is the finding that undoes the rest. The network patterns are in [Zero Trust & Segmentation](/docs/security/zero-trust).
 - **Images built, never hand-tuned.** Configuration standards cover every component and address known vulnerabilities (2.2.1): harden images to a recognized baseline such as the CIS Benchmarks in a pipeline, and replace hosts instead of patching in place ([Containers](/docs/delivery/containers), [Host & Container Hardening](/docs/security/host-and-container-hardening)). Critical patches go in within a month of release (6.3.3), which a weekly rebuild meets without anyone logging in. File integrity monitoring compares critical files at least weekly (11.5.2), and each system runs anti-malware or has a documented, periodically re-evaluated reason not to (5.2.3).

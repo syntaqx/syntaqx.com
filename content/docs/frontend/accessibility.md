@@ -51,7 +51,7 @@ Everything usable with a mouse is usable with a keyboard alone.
 - **UI components and graphics:** at least 3:1 for borders of inputs, focus indicators, icons and chart marks that carry meaning.
 - **Never color alone.** Errors get an icon and text, links get an underline or another cue, charts get labels or patterns.
 - **Check every theme.** A palette that passes in dark mode can fail in light mode. See [Design Tokens & Theming](/docs/frontend/design-tokens).
-- **Check every surface.** Check a token against each surface it sits on, not only the page background: cards, hover rows, selected rows and tinted badges differ from the page, and that's where a borderline color fails.
+- **Check every surface,** not only the page background. Cards, hover rows, selected rows and tinted badges differ from the page, and that's where a borderline color fails.
 - **Opacity is a contrast trap.** Muted text made with opacity (`text-muted/70`), or set in a border color, usually lands under 4.5:1. Dim with a checked text token, not transparency.
 - **Syntax highlighting themes fail out of the box.** Popular code themes set comments and punctuation well under 4.5:1. Remap just the failing token colors per theme (Shiki's `colorReplacements`), and test the colors the highlighter emits against each code background, so a theme upgrade can't bring them back.
 
@@ -73,7 +73,10 @@ Forms are where most accessibility failures cost someone a task: unlabeled input
 
 Automated tools are necessary and nowhere near sufficient. They can tell that an image has `alt` text, not whether it describes the image; that a button has a name, not whether it makes sense. [axe-core](https://github.com/dequelabs/axe-core), the engine behind most of them, reports finding about 57% of WCAG issues on average, so a clean report means the easy half is done. The rest takes a person:
 
-1. **Automated checks in CI** with axe, failing the build on new violations ([wiring it into the suite](/docs/quality/cross-platform-testing#automated-accessibility-checks)). Check one page per route pattern from the sitemap, so a new kind of page is covered the day it ships, in every theme and at 320px width: most contrast failures show in only one theme, and most overflow and target-size failures only at the narrow width. Once, at adoption, crawl every URL: content-driven pages (a table, a code block, a long word) fail in ways their template doesn't. Block your error reporter's ingestion during the crawl, or it files its own issues.
+1. **Automated checks in CI** with axe, failing the build on new violations ([wiring it into the suite](/docs/quality/cross-platform-testing#automated-accessibility-checks)).
+   - Check one page per route pattern from the sitemap, so a new kind of page is covered the day it ships.
+   - Check those pages in every theme and at 320px width: most contrast failures show in only one theme, and most overflow and target-size failures only at the narrow width.
+   - Crawl every URL once, at adoption, because content-driven pages (a table, a code block, a long word) fail in ways their template doesn't. Block your error reporter's ingestion during the crawl, or it files its own issues.
 2. **A keyboard pass** on every new flow: unplug the mouse and finish the task.
 3. **A screen reader pass** on new components: VoiceOver on macOS and iOS, NVDA on Windows.
 4. **Zoom to 200%** and check at 320px width: content reflows, nothing overlaps or gets cut off.

@@ -72,7 +72,7 @@ People double-click, and when a network drops the response after the server did 
 
 ## Password Managers and Paste
 
-Blocking paste on password fields, or breaking autofill with unusual markup, pushes people toward short passwords they can type from memory, the opposite of the intent. NIST's [digital identity guidelines](https://pages.nist.gov/800-63-4/sp800-63b.html) say verifiers SHALL allow password managers and autofill and SHOULD permit paste, and WCAG 2.2's [Accessible Authentication](https://www.w3.org/WAI/WCAG22/Understanding/accessible-authentication-minimum.html) criterion treats paste and password managers as the way to avoid making people memorize or transcribe anything.
+Blocking paste on password fields, or breaking autofill with unusual markup, pushes people toward short passwords they can type from memory, the opposite of the intent. NIST's [digital identity guidelines](https://pages.nist.gov/800-63-4/sp800-63b.html) say verifiers SHALL allow password managers and autofill and SHOULD permit paste. WCAG 2.2's [Accessible Authentication](https://www.w3.org/WAI/WCAG22/Understanding/accessible-authentication-minimum.html) criterion agrees: paste and password managers are how people avoid memorizing or transcribing anything.
 
 Use `autocomplete="current-password"` on sign-in and `new-password` on sign-up and password changes, so managers know whether to fill or generate; `one-time-code` lets the platform offer the code from an SMS without switching apps.
 

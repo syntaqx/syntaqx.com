@@ -8,7 +8,7 @@ order = 456
 tags = ["architecture", "data-modeling", "record-linkage", "deduplication", "data-quality"]
 +++
 
-Long-lived systems learn about the same real thing from several places. A player signs in with Steam on Monday and a console account on Friday. A home for sale arrives in two listing feeds with different keys. A supplier and a marketplace seller describe one product with different titles. A customer exists in the CRM, billing, the support desk and the acquired company's spreadsheet. Three geocoders return three slightly different answers for one address.
+Long-lived systems learn about the same real thing from several places. A player signs in with Steam on Monday and a console account on Friday. A home for sale arrives in two listing feeds with different keys. A customer exists in the CRM, billing, the support desk and an acquired company's spreadsheet. Three geocoders return three slightly different answers for one address.
 
 The shortcut, one row per thing overwritten by whichever source wrote last, fails both ways: the same customer exists twice because nothing matched, two people are fused because something matched too eagerly, and nobody can say why a field holds its value. This chapter covers holding many sources' views of one thing and deriving a record you can explain. [Addresses & Geocoding](/docs/fundamentals/addresses) applies it to addresses, the most common case.
 
@@ -104,7 +104,7 @@ Every incoming record, including every [import](/docs/building-blocks/imports-an
 
 1. **Exact key.** The source key is already in the crosswalk. Link and stop.
 2. **Standardized key.** The same [normalized email, phone in E.164](/docs/fundamentals/phones-and-emails), standardized address plus unit, or product GTIN. Normalize both sides with the same library version, or identical things won't compare equal.
-3. **Fuzzy match plus gates.** Similar names or titles, close coordinates, overlapping attributes. PostgreSQL's [pg_trgm](https://www.postgresql.org/docs/current/pgtrgm.html) gives a 0 to 1 `similarity()` score with GIN and GiST index support, enough for many systems. Then apply **gates**: hard disagreements that veto a match whatever the score. "123 Main St" and "123 Main St Apt 4" are different homes; same display name with different dates of birth are different people; same title with different pack sizes are different products.
+3. **Fuzzy match plus gates.** Similar names or titles, close coordinates, overlapping attributes. PostgreSQL's [pg_trgm](https://www.postgresql.org/docs/current/pgtrgm.html) gives a 0 to 1 `similarity()` score with GIN and GiST index support, enough for many systems. Then apply **gates**: hard disagreements that veto a match whatever the score. "123 Main St" and "123 Main St Apt 4" are different homes, however similar the strings; the same name with different dates of birth means different people, and the same title with different pack sizes means different products.
 
 Fuzzy matching a whole table is quadratic, so compare only within **blocks**: candidates sharing a postal code, name prefix or brand. Pick blocking keys true matches almost always share, and check block sizes: one giant block (everyone with no postal code) is a full comparison again.
 

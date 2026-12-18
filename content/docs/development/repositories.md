@@ -13,16 +13,16 @@ Repository friction is paid on every change. A day-long setup costs a day per ne
 
 My default is **one repository**: every service, library, job, frontend and piece of infrastructure code in one place, with one history. Not one per service, and not a new one per project.
 
-It mirrors the architecture default: a system starts as a [modular monolith](/docs/architecture/service-boundaries#start-with-a-modular-monolith), one deployable with real module boundaries, and a service is extracted only for a [concrete reason](/docs/architecture/service-boundaries#when-to-split). A module is a directory; an extracted service is a new directory and deployable, not a new repository. The boundary moves at runtime; the code stays where every caller can see and change it in the same pull request.
+It mirrors the architecture default: a system starts as a [modular monolith](/docs/architecture/service-boundaries#start-with-a-modular-monolith), one deployable with real module boundaries, and a service is extracted only for a [concrete reason](/docs/architecture/service-boundaries#when-to-split). An extracted service is a new directory and deployable, not a new repository, so its code stays where every caller can see and change it in the same pull request.
 
-The case for keeping things together:
+Why keep things together:
 
 - **Atomic changes.** A shared library and every caller change in one pull request, reviewed and tested as a unit. Across repositories, that's a release, a version bump and a series of follow-up PRs, and things break in between.
 - **One version of everything.** One lockfile per language means two services can't quietly depend on different versions of a library and disagree about its behavior. Upgrades happen once ([Dependencies & Upgrades](/docs/development/dependencies)).
 - **Refactoring is cheap.** Renaming a function across the codebase is a search and a PR, not a migration plan.
 - **One place to look.** Search, onboarding, CI configuration and conventions exist once; a new engineer clones one thing.
 
-Google's account of its single repository ([Potvin and Levenberg, 2016](https://research.google/pubs/why-google-stores-billions-of-lines-of-code-in-a-single-repository/)) calls it a "common source of truth" for tens of thousands of developers, and weighs the trade-offs too. They're real; the tooling and split rules below address them.
+Google's account of its single repository ([Potvin and Levenberg, 2016](https://research.google/pubs/why-google-stores-billions-of-lines-of-code-in-a-single-repository/)) calls it a "common source of truth" for tens of thousands of developers, and weighs real trade-offs, which the tooling and split rules below address.
 
 ### What Makes One Repository Work
 
@@ -79,9 +79,9 @@ Go follows the official [module layout guide](https://go.dev/doc/modules/layout)
 
 ## Trunk-Based Development
 
-Everyone integrates into one branch, `main`, at least daily. [trunkbaseddevelopment.com](https://trunkbaseddevelopment.com/) defines it as developers collaborating "in a single branch called 'trunk'", avoiding other long-lived branches. Short-lived branches exist for review and CI, but each is one person's or pair's work and lives hours to a day or two.
+Everyone integrates into one branch, `main`, at least daily, with no other long-lived branches ([trunkbaseddevelopment.com](https://trunkbaseddevelopment.com/)). Short-lived branches exist for review and CI, but each is one person's or pair's work and lives hours to a day or two.
 
-[DORA](https://dora.dev/capabilities/trunk-based-development/) states three rules: three or fewer active branches, merges to trunk at least daily, and no code freezes or integration phases. Its research associates them with higher delivery and operational performance. Merge pain grows faster than branch age. [Martin Fowler](https://martinfowler.com/articles/branching-patterns.html): "the problem with big merges is not so much the work involved with them, it's the uncertainty of that work". Teams burned by bad merges integrate less often, which makes the next merge worse.
+[DORA](https://dora.dev/capabilities/trunk-based-development/) states three rules: three or fewer active branches, merges to trunk at least daily, and no code freezes or integration phases. Its research associates them with higher delivery and operational performance. Merge pain grows faster than branch age, and as [Martin Fowler](https://martinfowler.com/articles/branching-patterns.html) puts it, the problem with big merges is not so much the work itself as "the uncertainty of that work". Teams burned by bad merges integrate less often, which makes the next merge worse.
 
 What makes daily integration possible when features take weeks:
 
@@ -189,7 +189,7 @@ The inner loop (edit, see the result) should take seconds:
 
 ## Formatting and Linting
 
-Style is settled once, by a tool, and never discussed again. Prettier's docs: "By far the biggest reason for adopting Prettier is to stop all the on-going debates over styles." The [Go proverb](https://go-proverbs.github.io/) makes the same point: "Gofmt's style is no one's favorite, yet gofmt is everyone's favorite."
+Style is settled once, by a tool, and never discussed again. As the [Go proverb](https://go-proverbs.github.io/) says: "Gofmt's style is no one's favorite, yet gofmt is everyone's favorite."
 
 | Language | Format | Lint |
 | -------- | ------ | ---- |
@@ -250,7 +250,9 @@ jobs:
 - **Ignoring doesn't untrack.** `.gitignore` doesn't affect tracked files; `git rm --cached` removes one from the index first.
 - **Commit the example, not the file.** Commit `.env.example` with every variable and safe placeholders; ignore `.env`.
 
-Secrets never enter the repository, even briefly, because history keeps them. [Push protection](https://docs.github.com/en/code-security/secret-scanning/introduction/about-push-protection) blocks pushes with recognizable credentials, and every bypass leaves an alert and an audit entry. [Secret scanning](https://docs.github.com/en/code-security/secret-scanning/introduction/about-secret-scanning) catches what got through, across the full history of every branch. Both run on every repository. When a secret lands, revoke and rotate it first; rewriting history is optional once the credential is dead. Where secrets live is covered in [Environments & Configuration](/docs/operations/environments#secrets); pre-commit hooks, bypass rules and the leak runbook are in [Secrets Management](/docs/security/secrets-management).
+Secrets never enter the repository, even briefly, because history keeps them. Both of these run on every repository: [push protection](https://docs.github.com/en/code-security/secret-scanning/introduction/about-push-protection) blocks pushes with recognizable credentials (every bypass leaves an alert and an audit entry), and [secret scanning](https://docs.github.com/en/code-security/secret-scanning/introduction/about-secret-scanning) catches what got through, across the full history of every branch.
+
+When a secret lands, revoke and rotate it first; rewriting history is optional once the credential is dead. Where secrets live is covered in [Environments & Configuration](/docs/operations/environments#secrets); pre-commit hooks, bypass rules and the leak runbook are in [Secrets Management](/docs/security/secrets-management).
 
 ## The README Is the Front Door
 

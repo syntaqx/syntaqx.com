@@ -56,7 +56,7 @@ Sending inside the request ties the click to a third party's latency and uptime,
 3. **Retry only what's transient** (timeouts, 429s, provider 5xx) with backoff and jitter, cap attempts, and park the rest in a dead-letter queue someone owns ([Retries and Dead Letters](/docs/architecture/background-jobs#retries-and-dead-letters)). A 4xx validation error, like a malformed address, fails the same way every time.
 4. **Go through the outbound gate.** Even transactional mail checks the suppression list before it reaches the provider ([One Outbound Gate](/docs/building-blocks/notifications#one-outbound-gate)).
 
-Some retries aren't yours. A provider's 202 means accepted, not delivered; the provider retries mailbox deferrals (SMTP 4yz), and SES retries a soft bounce for a period and notifies you only when it gives up ([Amazon SES: Notification contents](https://docs.aws.amazon.com/ses/latest/dg/notification-contents.html)). Resending on a soft-bounce event duplicates that work and, eventually, the email.
+Some retries aren't yours. A provider's 202 means accepted, not delivered: the provider retries mailbox deferrals (SMTP 4yz), and SES retries a soft bounce for a period and notifies you only when it gives up ([Amazon SES: Notification contents](https://docs.aws.amazon.com/ses/latest/dg/notification-contents.html)). Resending on a soft-bounce event duplicates that work and, eventually, the email.
 
 A sign-in code four minutes late is a failed sign-in. Put codes, resets and security alerts on their own queue or priority so a 40,000-recipient digest doesn't block them.
 

@@ -18,7 +18,7 @@ A structured interview asks every candidate for the role the same planned questi
 
 Schmidt and Hunter's 1998 meta-analysis put the validity of structured interviews at .51 and unstructured at .38. Sackett and colleagues' 2022 re-analysis found both inflated by overcorrection and revised them to .42 and .19, making [structured interviews the best single predictor of job performance](https://www.siop.org/tip-article/is-cognitive-ability-the-best-predictor-of-job-performance) of the methods covered. The gap roughly doubled: [an unstructured conversation predicts less than half as well](https://master-hr.com/insights/new-study-providing-updated-validity-estimates/) as a structured one.
 
-It works because you can't compare candidates asked different things, a rubric written in advance makes "good" mean the same to every interviewer, and interviewers who reuse a question see the range of answers and drift less. Structure isn't a script: follow-ups carry the signal, and they probe the same competency the same way for everyone.
+It works for three reasons. You can't compare candidates asked different things. A rubric written in advance makes "good" mean the same to every interviewer. And interviewers who reuse a question see the range of answers, so their judgment drifts less. Structure isn't a script: follow-ups carry the signal, and they probe the same competency the same way for everyone.
 
 ## Work Samples Over Puzzles
 

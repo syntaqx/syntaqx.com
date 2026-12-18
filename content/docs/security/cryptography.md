@@ -8,14 +8,25 @@ tags = ["security", "cryptography", "tls", "certificates", "pki", "post-quantum"
 
 Almost every cryptographic failure in a product team's code is a composition failure, not a broken cipher: a nonce reused with AES-GCM, an unauthenticated mode, a timing-leaky comparison, a key derived from a password with a fast hash, a certificate check turned off "for now." The primitives are fine; the assembly isn't, and no test suite notices.
 
-My rule: **don't build cryptography; configure it.** Use the platform's encryption (TLS at the edge and the load balancer, KMS for keys, the database's storage encryption) or a vetted library's high-level API: [libsodium](https://libsodium.gitbook.io/doc), whose design choices emphasize "security and ease of use"; Google's [Tink](https://developers.google.com/tink), "secure and easy-to-use cryptographic APIs" across languages; [age](https://github.com/FiloSottile/age) for files, with "no config options"; or your language's standard library at its highest level (Go's `crypto/tls`, for example). Code that names a block cipher mode, picks a nonce or pads a message is one layer too low, and so is an AI-generated encryption helper on raw AES, just faster to produce. What remains is configuration and lifecycle: allowed protocol versions and algorithms, certificate renewal, where keys live, and how you'll change any of it when an algorithm falls.
+My rule: **don't build cryptography; configure it.** Use the platform's encryption (TLS at the edge and the load balancer, KMS for keys, the database's storage encryption) or a vetted library's high-level API:
+
+- [libsodium](https://libsodium.gitbook.io/doc), whose design choices emphasize "security and ease of use".
+- Google's [Tink](https://developers.google.com/tink), which offers "secure and easy-to-use cryptographic APIs" across languages.
+- [age](https://github.com/FiloSottile/age) for files, with "no config options."
+- Your language's standard library at its highest level (Go's `crypto/tls`, for example).
+
+Code that names a block cipher mode, picks a nonce or pads a message is one layer too low, and so is an AI-generated encryption helper on raw AES, just faster to produce. What remains for you is configuration and lifecycle: allowed protocol versions and algorithms, certificate renewal, where keys live, and how you'll change any of it when an algorithm falls.
 
 ## TLS Configuration
 
 My default: **TLS 1.3 preferred, TLS 1.2 as the minimum, the intermediate profile as the starting configuration.**
 
 - **The protocol floor.** RFC 9325 (BCP 195, 2022) says implementations "MUST support TLS 1.2" and "MUST prefer to negotiate TLS 1.3 over earlier versions of TLS." RFC 8996 (2021) "formally deprecates" TLS 1.0 and 1.1. Go's `crypto/tls` already defaults to a TLS 1.2 minimum for clients and servers.
-- **The intermediate profile.** Mozilla's Server Side TLS guidelines, the long-standing server reference, have moved to a community working group as [TLSRef](https://docs.tlsref.org/). Version 6.0 has two profiles: modern (TLS 1.3 only) and intermediate, "General-purpose servers with a variety of clients, recommended for almost all systems." Intermediate allows TLS 1.2 and 1.3; six TLS 1.2 suites (ECDHE with AES-GCM or ChaCha20-Poly1305, all forward secret and authenticated); the key exchange groups X25519MLKEM768, X25519, P-256 and P-384; an ECDSA P-256 certificate preferred, RSA 2048 acceptable; and two-year HSTS. Version 6.0 dropped the old profile.
+- **The intermediate profile.** Mozilla's Server Side TLS guidelines, the long-standing server reference, are now maintained by a community working group as [TLSRef](https://docs.tlsref.org/). Version 6.0 dropped the old profile and keeps two: modern (TLS 1.3 only) and intermediate, "recommended for almost all systems." Intermediate allows:
+  - TLS 1.2 and 1.3, with six TLS 1.2 suites (ECDHE with AES-GCM or ChaCha20-Poly1305, all forward secret and authenticated).
+  - The key exchange groups X25519MLKEM768, X25519, P-256 and P-384.
+  - An ECDSA P-256 certificate preferred, RSA 2048 acceptable.
+  - Two-year HSTS.
 - **Generate, don't hand-write.** The [TLSRef Configurator](https://configurator.tlsref.org/) (formerly Mozilla's SSL Config Generator) emits the profile for nginx, Apache, HAProxy and others. On a managed load balancer or CDN, pick the provider policy that matches instead of listing ciphers.
 - **HSTS** once every hostname serves HTTPS, with the preload caveats in [HSTS and Preload](/docs/security/security-headers#hsts-and-preload).
 
@@ -111,7 +122,7 @@ What decides whether you can change cryptography later:
 
 A large enough quantum computer would break RSA, elliptic-curve signatures, and elliptic-curve and finite-field key exchange; NIST describes symmetric primitives (block ciphers, AEADs, hashes, KDFs) as "significantly less vulnerable to known quantum attacks." NIST published the replacements on August 13, 2024: **FIPS 203** (ML-KEM, key encapsulation, from CRYSTALS-Kyber), **FIPS 204** (ML-DSA, signatures, from CRYSTALS-Dilithium) and **FIPS 205** (SLH-DSA, stateless hash-based signatures, from SPHINCS+).
 
-**Key exchange comes first because of "harvest now, decrypt later":** NIST describes adversaries who "collect encrypted data now with the goal of decrypting it once quantum technology matures." Traffic recorded today is exposed the day a quantum computer exists; a signature only has to hold until verified. The deployed answer is hybrid key exchange, **X25519MLKEM768**: classical X25519 plus ML-KEM-768, at least as strong as X25519 even if ML-KEM disappoints. It's standardized in RFC 10024 (August 2026) and already default across much of the stack:
+**Key exchange comes first because of "harvest now, decrypt later":** NIST describes adversaries who "collect encrypted data now with the goal of decrypting it once quantum technology matures." Traffic recorded today is exposed the day a quantum computer exists, while a signature only has to hold until it's verified. The deployed answer is hybrid key exchange, **X25519MLKEM768**: classical X25519 plus ML-KEM-768, so it's at least as strong as X25519 even if ML-KEM disappoints. It's standardized in RFC 10024 (August 2026) and already default across much of the stack:
 
 - **Browsers:** Cloudflare's October 2025 review lists X25519MLKEM768 on by default in Chrome on desktop and Android, Firefox on desktop, and Apple's iOS, iPadOS and macOS 26, and reports that over half of human traffic to Cloudflare is post-quantum encrypted.
 - **Edges:** every Cloudflare site served over TLS 1.3 supports the hybrid, and Cloudflare supports it toward origins, though in 2025 only 3.7% of origins did.

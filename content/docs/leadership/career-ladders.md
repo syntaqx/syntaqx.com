@@ -6,7 +6,9 @@ order = 1304
 tags = ["leadership", "careers", "promotion", "management"]
 +++
 
-Growth conversations in [1:1s](/docs/leadership/one-on-ones) and every decision about level and pay need a shared language. Without a written ladder, levels go to whoever argues best in calibration, and promotions to whoever's work is most visible to the deciders. A ladder doesn't remove judgment; it makes it explicit, discussable and the same for everyone. Two engineers doing the same work land at the same level whoever their manager is, "what do I need to do to get promoted?" gets a better answer than "keep doing great work", and the same descriptions set the bar for [interviews](/docs/leadership/hiring) and offer levels.
+Growth conversations in [1:1s](/docs/leadership/one-on-ones) and every decision about level and pay need a shared language. Without a written ladder, levels go to whoever argues best in calibration, and promotions to whoever's work is most visible to the deciders.
+
+A ladder doesn't remove judgment; it makes it explicit, discussable and the same for everyone. Two engineers doing the same work land at the same level whoever their manager is, "what do I need to do to get promoted?" gets a better answer than "keep doing great work", and the same descriptions set the bar for [interviews](/docs/leadership/hiring) and offer levels.
 
 ## Describe Scope and Impact, Not Tasks
 

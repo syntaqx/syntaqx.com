@@ -42,11 +42,11 @@ Go developers expect `context.Context` and errors as values; Python developers, 
 
 ## Versioning
 
-An SDK has two versions: its own and the API's. It follows [SemVer](https://semver.org/) on its own surface, so a renamed method is a major release. Each release also pins the dated API version current when it shipped and sends it as `Api-Version` on every call, so upgrading the SDK is how a customer opts into newer API behavior ([Versioning & Deprecation](/docs/api-design/versioning)), as with Stripe. Let callers override the API version per client, and note in the changelog which version each release pins.
+An SDK has two versions: its own and the API's. It follows [SemVer](https://semver.org/) on its own surface, so a renamed method is a major release. Each release also pins the dated API version current when it shipped and sends it as `Api-Version` on every call. Upgrading the SDK is then how a customer opts into newer API behavior, as with Stripe ([Versioning & Deprecation](/docs/api-design/versioning)). Let callers override the API version per client, and note in the changelog which version each release pins.
 
 ## Testing
 
-Test the hand-written layer against behavior, not mocks of your own code: a real test environment or recorded responses (vcrpy records real HTTP interactions once and replays them) for each scenario that matters. A retry after a timeout reuses the key, a `429` honors `Retry-After`, pagination reaches the end, every error type maps. Contract tests from the OpenAPI document run in CI, so a spec change that breaks generation fails before release ([Testing Strategy](/docs/quality/testing)).
+Test the hand-written layer against behavior, not mocks of your own code: a real test environment or recorded responses (vcrpy records real HTTP interactions once and replays them) for each scenario that matters: a retry after a timeout reuses the key, a `429` honors `Retry-After`, pagination reaches the end, every error type maps. Contract tests from the OpenAPI document run in CI, so a spec change that breaks generation fails before release ([Testing Strategy](/docs/quality/testing)).
 
 ## Deprecation
 

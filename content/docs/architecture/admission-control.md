@@ -10,7 +10,7 @@ aliases = ["admission-control", "waiting-rooms"]
 
 Some demand arrives all at once, on purpose: a game launch, a ticket on-sale, a sneaker drop, a vaccine appointment window, open enrollment, a flash sale, the first morning after a long outage. Capacity planning can't fix it; the peak is many times anything worth provisioning and lasts an hour. Either admit everyone and fail for everyone, or admit people at the rate the system can serve and tell the rest, honestly, how long they'll wait. A store's peak sales and limited drops are the Commerce volume's [Waiting Rooms and Queues](/books/commerce/peak-season#waiting-rooms-and-queues).
 
-The second choice is admission control; a waiting room or login queue is admission control with a UI. This chapter covers what to admit, where the queue lives, what it tells people, how admission is proven downstream, and fairness.
+The second choice is admission control; a waiting room or login queue is admission control with a UI.
 
 ## Admission, Rate Limiting and Load Shedding
 
@@ -28,7 +28,7 @@ A rate limit is per client and fair to well-behaved ones, but useless when a mil
 
 Admission needs a number, set from load tests rather than discovered by a database falling over ([Load Testing](/docs/quality/load-testing#capacity-planning)).
 
-- **Two limits:** maximum concurrent active sessions and maximum rate of new admissions. Cloudflare's Waiting Room uses exactly these: total active users ("how many simultaneous users you want to allow") and new users per minute, and "a sharp spike in either of these values might result in queuing." The rate matters as much as the total: new sessions are expensive (login, loading state, warming caches), so a burst hurts more than the same number of settled users.
+- **Two limits:** maximum concurrent active sessions and maximum rate of new admissions. Cloudflare's Waiting Room uses exactly these, total active users and new users per minute, and a sharp spike in either can start queuing. The rate matters as much as the total: new sessions are expensive (login, loading state, warming caches), so a burst hurts more than the same number of settled users.
 - **Per scope:** per shard or data center for a game, per event for ticketing, per drop for a store. A global number lets one hot scope starve the rest.
 - **Define "active."** Cloudflare counts a user as active for a configurable session duration after their last request; a game counts a logged-in character. It's what frees room for the next person.
 
@@ -36,7 +36,7 @@ Admission needs a number, set from load tests rather than discovered by a databa
 
 **A token bucket** admits at a steady rate: each admission takes a token, tokens refill at the admission rate, and the bucket size allows a small burst. Anyone without a token retries. It's simple, stateless per user and fine under mild contention, but it's a lottery won by retry timing, which favors scripts and tells humans nothing about their wait.
 
-**A queue** gives each arrival a position and admits from the front as room frees. The AWS Virtual Waiting Room is a public reference design: a visitor "requests a number in line," the browser "polls regularly for updates" showing the number being served, and when their number comes up they exchange it and a device ID for a session token. Admission advances one serving counter, so admitting the next 100 people is one increment. (AWS deprecated the solution and archived its repository on November 4, 2025, so it gets no updates, but it's the clearest public write-up of the pattern.)
+**A queue** gives each arrival a position and admits from the front as room frees. Admission advances one serving counter, so admitting the next 100 people is one increment. The AWS Virtual Waiting Room is the clearest public write-up of the pattern: a visitor "requests a number in line," the browser "polls regularly for updates" showing the number being served, and when their number comes up they exchange it and a device ID for a session token. (AWS deprecated the solution and archived its repository on November 4, 2025, so it gets no updates.)
 
 My default is the queue whenever waits exceed a few seconds, with the bucket behind it as the inlet: the queue decides order, the bucket how fast the front moves.
 
@@ -51,9 +51,9 @@ For a scheduled event, combine them: a pre-queue opens early and is shuffled onc
 
 ## The Queue Has a Ceiling
 
-An unbounded queue fills memory and promises waits nobody will sit through. Set a limit and decide what happens past it. Square Enix's notes on the *Final Fantasy XIV: Endwalker* launch (December 2021) are a public example: every World hit its login cap for long periods, and error 2002 appeared when logging into a logical data center with "more than 17,000 players in the login queue," so new players couldn't even join the line. A ceiling working as designed, with an error message that didn't say so.
+An unbounded queue fills memory and promises waits nobody will sit through. Set a limit, and past it say plainly that the queue is full and when to retry (with jitter in the suggestion), not a generic error that invites refreshing.
 
-Past the ceiling, say plainly the queue is full and when to retry (with jitter in the suggestion), not a generic error that invites refreshing.
+Square Enix's notes on the *Final Fantasy XIV: Endwalker* launch (December 2021) show what happens otherwise: every World hit its login cap for long periods, and error 2002 appeared when logging into a logical data center with "more than 17,000 players in the login queue," so new players couldn't even join the line. A ceiling working as designed, with an error message that didn't say so.
 
 ## Position and Wait Messages
 
@@ -100,7 +100,7 @@ During a spike, every idle admitted session is someone in the queue not served. 
 The capacity number stands in for what actually breaks: a database, a payment provider, a matchmaker, an inventory service. Tie admission to their health, not only a fixed count.
 
 - **Slow the inlet when dependencies degrade.** If database latency or errors climb, lower the admission rate automatically; raise it slowly on recovery. Last week's load-test rate is a guess about today.
-- **Let clients back off on their own.** Google's SRE book describes adaptive client-side throttling: each client tracks requests and accepts over two minutes, and once requests reach K times accepts (K typically 2) it rejects locally with rising probability, so an overloaded backend stops receiving traffic it would only reject.
+- **Let clients back off on their own.** Google's SRE book describes adaptive client-side throttling. Each client tracks its requests and the backend's accepts over two minutes; once requests reach K times accepts (K is typically 2), it rejects locally with rising probability. An overloaded backend then stops receiving traffic it would only reject.
 - **Make rejection cheap.** Per the SRE book, rejecting only protects when it costs much less than serving. A CDN-served waiting page is cheap; a rejection that first loads the user's profile isn't.
 - **Shed by criticality behind the gate.** Admitted users' requests still carry priority, so under pressure recommendations and analytics drop before checkout ([Retries & Timeouts](/docs/architecture/retries-and-timeouts#retry-budgets) covers keeping retries from becoming the overload).
 

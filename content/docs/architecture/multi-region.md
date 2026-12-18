@@ -26,7 +26,7 @@ Three things justify the second region:
 
 ## Patterns in Order of Cost
 
-Names are AWS's ([Disaster recovery options in the cloud](https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/disaster-recovery-options-in-the-cloud.html)); [Disaster Recovery](/docs/operations/disaster-recovery#strategies) has what runs where and how long recovery takes. Google Cloud says "cold, warm, or hot" ([Google Cloud: DR planning guide](https://docs.cloud.google.com/architecture/dr-scenarios-planning-guide)); Azure splits active-passive into *warm spare* and *cold spare* and active-active into *at capacity* and *overprovisioned* ([Azure: Designing for redundancy](https://learn.microsoft.com/en-us/azure/well-architected/reliability/redundancy)).
+Climb one rung at a time, only as far as the RTO and RPO require:
 
 | Pattern | What the second region costs you | What it asks of the application |
 | --- | --- | --- |
@@ -35,9 +35,11 @@ Names are AWS's ([Disaster recovery options in the cloud](https://docs.aws.amazo
 | **Warm standby** | A scaled-down working copy | The same, plus deploying to two regions every release |
 | **Active-active** | Full capacity in each region, serving traffic | Routing, conflict handling, idempotency and reconciliation everywhere |
 
-AWS: "most workloads that use a multi-Region approach for resilience won't require an active-active approach," because the workload "has to be rewritten to handle intelligent routing to Regions, establish session affinity, ensure idempotent transactions, and handle potential conflicts" ([AWS: Multi-Region fundamental 2](https://docs.aws.amazon.com/prescriptive-guidance/latest/aws-multi-region-fundamentals/fundamental-2.html)). Climb one rung at a time, only as far as the RTO and RPO require.
+AWS: "most workloads that use a multi-Region approach for resilience won't require an active-active approach," because the workload "has to be rewritten to handle intelligent routing to Regions, establish session affinity, ensure idempotent transactions, and handle potential conflicts" ([AWS: Multi-Region fundamental 2](https://docs.aws.amazon.com/prescriptive-guidance/latest/aws-multi-region-fundamentals/fundamental-2.html)).
 
 Read-only traffic is the exception: static pages, catalogs and public content can be active-active cheaply because nothing conflicts. Serve them from a CDN with origin failover, or stateless compute per region behind latency routing.
+
+The pattern names are AWS's ([Disaster recovery options in the cloud](https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/disaster-recovery-options-in-the-cloud.html)), and [Disaster Recovery](/docs/operations/disaster-recovery#strategies) has what runs where and how long recovery takes. Google Cloud says "cold, warm, or hot" ([Google Cloud: DR planning guide](https://docs.cloud.google.com/architecture/dr-scenarios-planning-guide)); Azure splits active-passive into *warm spare* and *cold spare* and active-active into *at capacity* and *overprovisioned* ([Azure: Designing for redundancy](https://learn.microsoft.com/en-us/azure/well-architected/reliability/redundancy)).
 
 ## Data Is the Hard Part
 
@@ -66,7 +68,9 @@ Every region accepts writes. These databases split into two families by what hap
 
 Sources: [DynamoDB: How global tables work](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/V2globaltables_HowItWorks.html), [Cosmos DB: Conflict resolution policies](https://learn.microsoft.com/en-us/azure/cosmos-db/conflict-resolution-policies).
 
-Consensus databases (Spanner, CockroachDB, DynamoDB MRSC) give one logical database and charge in write latency; asynchronous multi-writer stores give fast local writes and charge in conflicts. Last writer wins decides which write to throw away. It's fine where the later value is the right one (a display name, a last-seen timestamp) and wrong for a counter, balance, inventory level or anything computed from its previous value, because two concurrent `balance = balance - 10` updates converge to one decrement. AWS advises avoiding "non-idempotent updates such as Bookmark = Bookmark + 1, in favor of static updates such as Bookmark=25" ([DynamoDB global tables, legacy version](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/globaltables_HowItWorks.html)).
+Consensus databases (Spanner, CockroachDB, DynamoDB MRSC) give one logical database and charge in write latency; asynchronous multi-writer stores give fast local writes and charge in conflicts.
+
+Last writer wins decides which write to throw away. That's fine where the later value is the right one (a display name, a last-seen timestamp), but wrong for a counter, balance, inventory level or anything computed from its previous value, because two concurrent `balance = balance - 10` updates converge to one decrement. AWS advises avoiding "non-idempotent updates such as Bookmark = Bookmark + 1, in favor of static updates such as Bookmark=25" ([DynamoDB global tables, legacy version](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/globaltables_HowItWorks.html)).
 
 ### Avoiding Conflicts Instead of Resolving Them
 

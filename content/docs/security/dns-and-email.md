@@ -6,7 +6,7 @@ order = 716
 tags = ["security", "dns", "domains", "email", "dmarc"]
 +++
 
-Whoever controls your DNS controls your website, your email and your certificates: they can point the web at their server, route your mail through theirs, and, since certificate authorities validate domain control through DNS, get a valid certificate for your name. In January 2019 CISA ordered federal agencies to act on exactly this: attackers had compromised credentials for accounts that could change DNS records, altered A, MX and NS records to redirect web and mail traffic, and obtained valid certificates for the hijacked domains ([CISA: Emergency Directive 19-01](https://www.cisa.gov/news-events/directives/ed-19-01-mitigate-dns-infrastructure-tampering)). No server was broken into.
+Whoever controls your DNS controls your website, your email and your certificates. They can point the web at their server, route your mail through theirs, and get a valid certificate for your name, because certificate authorities validate domain control through DNS. In January 2019 CISA ordered federal agencies to act on exactly this: attackers had compromised credentials for accounts that could change DNS records, altered A, MX and NS records to redirect web and mail traffic, and obtained valid certificates for the hijacked domains ([CISA: Emergency Directive 19-01](https://www.cisa.gov/news-events/directives/ed-19-01-mitigate-dns-infrastructure-tampering)). No server was broken into.
 
 This page is the defensive baseline for your names: the registrar account, the DNS zone and its email authentication records. How registrars, registries and mailbox providers work inside is in the Hosting & Cloud volume ([Transfers & Locks](/books/hosting-and-cloud/transfers-and-locks), [Domain Lifecycle](/books/hosting-and-cloud/domain-lifecycle), [DNS Hosting & DNSSEC](/books/hosting-and-cloud/dns-hosting-and-dnssec), [Inbox Rules](/books/hosting-and-cloud/inbox-rules)); sending mail from an application is [Email: Authentication and Streams](/docs/building-blocks/notifications#email-authentication-and-streams).
 
@@ -78,7 +78,7 @@ Three records tell receivers how to judge mail claiming to be from your domain; 
 
 **DKIM** signs each message with a key published under a selector. Gmail requires "a DKIM key of 1024 bits or longer" ([Google: Email sender guidelines](https://support.google.com/a/answer/81126)); I use 2048-bit keys, one selector per sending service so each can be rotated and revoked on its own.
 
-**DMARC** ties them to the visible From address: a message passes if SPF or DKIM passes *and* that domain aligns with the From domain; the policy tells receivers what to do with failures. DMARC is now RFC 9989 (May 2026, Proposed Standard), which obsoletes RFC 7489 and the experimental PSD extension in RFC 9091, removes the `pct` tag in favor of a `t` (testing) flag, and moves aggregate and failure reporting to RFC 9990 and RFC 9991 ([RFC 9989](https://datatracker.ietf.org/doc/rfc9989/)). Receivers will read both generations for a while, so a record limited to `v`, `p`, `sp`, `rua` and the alignment tags works everywhere.
+**DMARC** ties them to the visible From address: a message passes if SPF or DKIM passes *and* that domain aligns with the From domain; the policy tells receivers what to do with failures. DMARC is now RFC 9989 (May 2026, Proposed Standard). It obsoletes RFC 7489 and the experimental PSD extension in RFC 9091, replaces the `pct` tag with a `t` (testing) flag, and moves aggregate and failure reporting to RFC 9990 and RFC 9991 ([RFC 9989](https://datatracker.ietf.org/doc/rfc9989/)). Receivers will read both generations for a while, so a record limited to `v`, `p`, `sp`, `rua` and the alignment tags works everywhere.
 
 ### Rolling DMARC Out to Reject
 
@@ -86,7 +86,7 @@ Order matters: `p=reject` with an unaligned legitimate sender drops that sender'
 
 1. **Inventory senders.** Every system that sends as your domain: mailbox provider, transactional email service, marketing, support desk, billing, HR, CRM. Each gets DKIM signing with your domain and, where it uses your envelope domain, a place in SPF.
 2. **Monitor.** Publish `p=none` with aggregate reports to a mailbox or report-processing service and read them for two to four weeks. Every unknown source is a sender you forgot or someone spoofing you.
-3. **Quarantine.** Move to `p=quarantine` once reports show only aligned, known sources. RFC 9989's `t=y` asks receivers not to apply the policy as published (they treat `quarantine` as `none` and `reject` as `quarantine`), the old `pct=0` trick; receivers still on RFC 7489 ignore the tag and apply the policy, so it's no safety net.
+3. **Quarantine.** Move to `p=quarantine` once reports show only aligned, known sources. RFC 9989's `t=y` replaces the old `pct=0` trick: it asks receivers not to apply the policy as published (they treat `quarantine` as `none` and `reject` as `quarantine`). Receivers still on RFC 7489 ignore the tag and apply the policy, so it's no safety net.
 4. **Reject.** Move to `p=reject` and keep reading the reports; a new SaaS tool someone signs up for shows up there before it shows up as a complaint.
 
 The records, start to finish:
@@ -112,7 +112,7 @@ Use strict alignment (`adkim=s; aspf=s`) once every sender signs with the exact 
 
 ### What Gmail and Yahoo Require
 
-Gmail and Yahoo make authentication a condition of delivery (Yahoo's enforcement dates from February 2024). Both require every sender to authenticate with SPF or DKIM, keep spam complaint rates below 0.3% and have valid forward and reverse DNS for sending IPs (Google also requires TLS), and both define bulk senders (Google: more than 5,000 messages a day to personal Gmail accounts) who must also:
+Gmail and Yahoo make authentication a condition of delivery (Yahoo's enforcement dates from February 2024). Both require every sender to authenticate with SPF or DKIM, keep spam complaint rates below 0.3% and have valid forward and reverse DNS for sending IPs (Google also requires TLS). Bulk senders (Google: more than 5,000 messages a day to personal Gmail accounts) must also:
 
 - publish SPF *and* DKIM, and a DMARC record of at least `p=none`;
 - align the From domain with the SPF or DKIM domain;

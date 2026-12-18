@@ -66,7 +66,7 @@ In Kubernetes, NetworkPolicies with default-deny per namespace do the job ([Kube
 
 Private-subnet workloads still call the cloud's APIs (object storage, queues, secrets, the database service). Without private endpoints, that traffic goes through a NAT gateway to public endpoints, so the subnet needs an internet path. AWS PrivateLink connects a VPC to services "as if they were in your VPC," without "an internet gateway, NAT device, public IP address" ([AWS: What is PrivateLink?](https://docs.aws.amazon.com/vpc/latest/privatelink/what-is-privatelink.html)); Google's Private Service Connect and Azure Private Link do the same.
 
-Private endpoints make isolated subnets practical. They also allow endpoint policies (only your buckets, only your account) and, on Google Cloud, VPC Service Controls perimeters that block "reading data from or copying data to a resource outside the perimeter" even with valid credentials ([Google Cloud: VPC Service Controls](https://docs.cloud.google.com/vpc-service-controls/docs/overview)). A stolen key used outside the perimeter gets nothing.
+That's what makes isolated subnets practical. Private endpoints also allow endpoint policies (only your buckets, only your account) and, on Google Cloud, VPC Service Controls perimeters that block "reading data from or copying data to a resource outside the perimeter" even with valid credentials ([Google Cloud: VPC Service Controls](https://docs.cloud.google.com/vpc-service-controls/docs/overview)). A stolen key used outside the perimeter gets nothing.
 
 ## Service Identity and East-West mTLS
 
@@ -88,7 +88,7 @@ A mesh is real operational weight: a control plane to upgrade, certificates to w
 
 ## Egress Control: The Most Skipped Control
 
-Almost every serious intrusion needs to talk out. Stolen data has to leave (MITRE ATT&CK's [Exfiltration](https://attack.mitre.org/tactics/TA0010/) tactic: "The adversary is trying to steal data," often over the command-and-control channel or a web service), and remote control needs a channel back. Malware that can't reach its server is stuck; a web shell that can't call out is far less useful. Yet most networks allow all outbound traffic, and most teams never change it.
+Almost every serious intrusion needs to talk out. Stolen data has to leave (MITRE ATT&CK's [Exfiltration](https://attack.mitre.org/tactics/TA0010/) tactic: "The adversary is trying to steal data," often over the command-and-control channel or a web service), and remote control needs a channel back. Yet most networks allow all outbound traffic, and most teams never change it.
 
 In the September 2025 npm worm, malware in compromised packages "scanned the environment for sensitive credentials" and sent them to an attacker-controlled endpoint; CISA advised blocking outbound connections to the webhook service it used ([CISA: Widespread supply chain compromise impacting npm ecosystem](https://www.cisa.gov/news-events/alerts/2025/09/23/widespread-supply-chain-compromise-impacting-npm-ecosystem)). An egress allowlist on the build or production network would have stopped the send, whatever the package did.
 

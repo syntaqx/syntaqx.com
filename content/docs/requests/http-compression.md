@@ -35,7 +35,7 @@ Vary: Accept-Encoding
 A compressed response is a different representation of the same URL. Without `Vary: Accept-Encoding`, a shared cache can hand a stored Brotli variant to a gzip-only client. Per RFC 9110, `Vary` expands the cache key: a stored response serves a later request only if the listed headers match. Every response negotiated on encoding carries `Vary: Accept-Encoding`, including the uncompressed one ([Caching & Conditional Requests](/docs/requests/caching#vary)).
 
 - **Raw `Accept-Encoding` values fragment the cache.** A cache keyed on the literal header stores one copy per distinct string. Normalize it to the few codings the origin produces before keying.
-- **Validators differ per encoding.** RFC 9110's weak-validator example is one an origin sends unchanged for the gzip and uncompressed representations: the bytes differ, so a strong `ETag` can't be shared. Give each encoding its own strong `ETag`, or make the shared one weak ([weak ETags](/docs/requests/caching#validators-etag-and-last-modified)). On-the-fly middleware typically weakens it for you, as Django's `GZipMiddleware` does. A weak `ETag` is fine for `If-None-Match`, but `If-Match` compares strongly, so an endpoint taking conditional writes needs a strong validator computed on the uncompressed representation and carried through.
+- **Validators differ per encoding.** The gzip and uncompressed bytes differ, so they can't share a strong `ETag` (this is RFC 9110's own weak-validator example). Give each encoding its own strong `ETag`, or make the shared one weak ([weak ETags](/docs/requests/caching#validators-etag-and-last-modified)); on-the-fly middleware such as Django's `GZipMiddleware` typically weakens it for you. A weak `ETag` is fine for `If-None-Match`, but `If-Match` compares strongly, so an endpoint taking conditional writes needs a strong validator computed on the uncompressed representation and carried through.
 
 ## Choosing an Algorithm
 
@@ -107,7 +107,7 @@ Dictionaries pay off for large, frequently updated bundles fetched by repeat vis
 
 ## BREACH and Secrets in Compressed Responses
 
-Compression leaks information through size. If a response contains a secret and reflects attacker-controlled input, a guess matching part of the secret compresses better, and an attacker watching encrypted response lengths extracts the secret a character at a time. CRIME (2012) did this to TLS-level compression and ended it. BREACH (Black Hat USA 2013) does the same to HTTP body compression, and [RFC 7457](https://www.rfc-editor.org/rfc/rfc7457) notes there is no TLS-level mitigation. A response is exposed when all three hold:
+Compression leaks information through size. If a response contains a secret and reflects attacker-controlled input, a guess matching part of the secret compresses better, and an attacker watching encrypted response lengths extracts the secret a character at a time. CRIME (2012) did this to TLS-level compression and ended its use. BREACH (Black Hat USA 2013) does the same to HTTP body compression, and [RFC 7457](https://www.rfc-editor.org/rfc/rfc7457) notes there is no TLS-level mitigation. A response is exposed when all three hold:
 
 1. It is compressed.
 2. It reflects user input (a query parameter, a form field, a search term).
@@ -141,7 +141,7 @@ Compress in exactly one layer, as close to the client as possible: the CDN or re
 
 ## Measuring It
 
-Compare transfer size with resource size. In Chrome DevTools' Network panel, with big request rows enabled, the Size column shows bytes transferred (headers plus encoded body) on top and the decoded size below, and the status bar totals each. In the field, the Resource Timing API exposes `encodedBodySize` (before decoding) and `decodedBodySize` (after); equal and nonzero means the resource arrived uncompressed. `curl --compressed -v` shows the `Content-Encoding` a server chose. Set JavaScript budgets on the compressed size, the one users pay for ([Budgets in CI](/docs/frontend/web-performance#budgets-in-ci)).
+Compare transfer size with resource size. In Chrome DevTools' Network panel, enable big request rows and the Size column shows bytes transferred (headers plus encoded body) on top and the decoded size below, and the status bar totals each. In the field, the Resource Timing API exposes `encodedBodySize` (before decoding) and `decodedBodySize` (after); equal and nonzero means the resource arrived uncompressed. `curl --compressed -v` shows the `Content-Encoding` a server chose. Set JavaScript budgets on the compressed size, the one users pay for ([Budgets in CI](/docs/frontend/web-performance#budgets-in-ci)).
 
 ## APIs
 

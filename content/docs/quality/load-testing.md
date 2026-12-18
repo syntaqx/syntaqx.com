@@ -55,7 +55,9 @@ Vegeta and oha suit a single endpoint or a recorded request list; for multi-step
 
 ## Distributed Load Generation
 
-One machine runs out before a big system does: the generator's CPU, sockets or bandwidth cap the test, and the results then describe the generator. Grafana's k6 docs give the reasons to distribute: a fully optimized node "cannot produce the load required," the system needs traffic from several source IPs, or you already run on Kubernetes. The [k6 Operator](https://grafana.com/docs/k6/latest/testing-guides/running-distributed-tests/) splits one script across pods using execution segments. Vegeta documents distributed attacks orchestrated with `pdsh`; Goose's distributed mode was removed in 0.17.0 and is planned to return in 0.20 ([Goose book](https://www.goose.rs/)).
+One machine runs out before a big system does: the generator's CPU, sockets or bandwidth cap the test, and the results then describe the generator. Grafana's k6 docs give three reasons to distribute: a fully optimized node "cannot produce the load required," the system needs traffic from several source IPs, or you already run on Kubernetes.
+
+The [k6 Operator](https://grafana.com/docs/k6/latest/testing-guides/running-distributed-tests/) splits one script across pods using execution segments. Vegeta documents distributed attacks orchestrated with `pdsh`; Goose's distributed mode was removed in 0.17.0 and is planned to return in 0.20 ([Goose book](https://www.goose.rs/)).
 
 Whatever runs it:
 

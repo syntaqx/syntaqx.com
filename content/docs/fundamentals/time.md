@@ -28,7 +28,7 @@ Store instants as `TIMESTAMPTZ` in Postgres (UTC internally) and convert to loca
 
 "UTC everywhere" is right for instants and wrong for one case: a future event defined by a local clock. A meeting at 9:00 in Denver next July is not a fixed UTC instant today. If Colorado changes its daylight saving rules first (governments do, sometimes with weeks of notice), the meeting is still at 9:00 local, and a stored UTC value is an hour off.
 
-So store what the user meant: the local time and the [IANA time zone](https://www.iana.org/time-zones), not an offset.
+So store what the user meant: the local time and the [IANA time zone](https://www.iana.org/time-zones), not an offset. An offset like `-06:00` isn't a time zone; it's the zone's offset at one moment, and it changes twice a year.
 
 ```json
 {
@@ -40,8 +40,6 @@ So store what the user meant: the local time and the [IANA time zone](https://ww
 Compute the UTC instant when you need it (to schedule a job, to show it in another zone) using current zone rules. [RFC 9557](https://datatracker.ietf.org/doc/html/rfc9557) extends RFC 3339 with a bracketed zone suffix (`2027-07-14T09:00:00-06:00[America/Denver]`) for systems that want both in one string, and JavaScript's `Temporal` API speaks it natively.
 
 Near-term bookings (a delivery window tomorrow, a service visit next week) work the same: local time and zone are the source of truth, and any stored instant for sorting and queries gets recomputed whenever the time zone database updates.
-
-An offset like `-06:00` is not a time zone. It's the zone's offset at one moment, and it changes twice a year.
 
 ## Dates Without Times
 

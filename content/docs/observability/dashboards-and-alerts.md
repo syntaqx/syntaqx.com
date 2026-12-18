@@ -133,7 +133,7 @@ Two severities cover most needs; more tend to blur:
 
 Everything else (informational, "warning") goes on a dashboard, not a notification channel. A Slack channel of warnings is a log nobody reads.
 
-Alertmanager routes through "a routing tree in the configuration file" whose top-level route "must match all alerts," then branches on labels such as `team` and `severity`. Two features keep a large outage to one page: **grouping**, which "categorizes alerts of similar nature into a single notification," and **inhibition**, "suppressing notifications for certain alerts if certain other alerts are already firing" (a datacenter-down alert inhibiting every per-service alert inside it). Defaults: 30 seconds to group, 5 minutes between group updates, 4 hours before repeating.
+Alertmanager routes through a routing tree whose top-level route "must match all alerts," then branches on labels such as `team` and `severity`. Two features keep a large outage to one page. **Grouping** "categorizes alerts of similar nature into a single notification". **Inhibition** suppresses alerts while a related one is firing, so a datacenter-down alert silences every per-service alert inside it. Defaults: 30 seconds to group, 5 minutes between group updates, 4 hours before repeating.
 
 Paging tools map severities too. In PagerDuty, `critical` and `error` use "high-urgency notification rules" and escalate, `warning` and `info` use low urgency and "cannot escalate," and "Any incoming event without a severity defaults to high urgency," so set severity on every event or everything pages.
 

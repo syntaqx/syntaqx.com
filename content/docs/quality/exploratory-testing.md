@@ -29,7 +29,7 @@ My rule: **if it can be written as steps and an expected result, automate it.** 
 
 ## Exploratory Testing
 
-Cem Kaner coined the term in the 1980s; James Bach's working definition is "performing tests while learning things that may influence the testing." The short form is simultaneous learning, test design and execution: the tester picks the next test from what the last one showed, not from a plan written before anyone saw the software.
+Exploratory testing is simultaneous learning, test design and execution: the tester picks the next test from what the last one showed, not from a plan written before anyone saw the software. James Bach's working definition is "performing tests while learning things that may influence the testing"; Cem Kaner coined the term in the 1980s.
 
 It isn't ad hoc clicking: it has a goal, a time box, notes and a report, and takes skill (where bugs hide, which variations matter, when an oddity is worth an hour). Elisabeth Hendrickson's *Explore It!* is the practical guide; the structure below comes from it and from the Bachs.
 
@@ -43,7 +43,7 @@ Session-based test management (SBTM), from Jonathan and James Bach, makes explor
 - **Reviewable:** a session sheet records the charter, tester, time, notes, bugs, and issues (questions about the process or project, not the product).
 - **Debriefed.** A short conversation after each session, whose first goal, in Bach's words, is to "understand and accept the session report": what was covered, what wasn't, what deserves another session.
 
-SBTM also splits session time into test design and execution, bug investigation and reporting, and setup (the TBS metrics), and tracks time "on charter" versus on opportunity (following something off-charter that looked important). Going off charter is allowed; if a whole session drifts, the debrief rewrites the charter. Ratios matter more than numbers: a team spending most of a session on setup has an environment problem, not a testing problem ([Test Data & Environments](/docs/quality/test-data)).
+SBTM also measures where session time goes: test design and execution, bug investigation and reporting, and setup (the TBS metrics), plus time "on charter" versus on opportunity (following something off-charter that looked important). The ratios matter more than the numbers: a team spending most of a session on setup has an environment problem, not a testing problem ([Test Data & Environments](/docs/quality/test-data)). Going off charter is allowed; if a whole session drifts, the debrief rewrites the charter.
 
 ### Writing Charters
 

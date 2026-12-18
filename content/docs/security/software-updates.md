@@ -104,7 +104,7 @@ Verification decides what's safe to install; the install decides whether a failu
 
 ## Key Rotation and Compromise Recovery
 
-Assume a key will be lost or stolen, and make either a procedure, not an emergency.
+Assume a key will be lost or stolen, and make recovering from either a procedure, not an emergency.
 
 - **Root rotation is a chain.** TUF clients walk root versions one at a time (N+1, then N+2) until none is newer, and each new root must carry a threshold of signatures from the previous root's keys and from its own. A client offline for a year still reaches the current keys, and an attacker can't skip the chain without the old keys.
 - **Rotating any other key is a root update.** Publish new root metadata listing the new key and dropping the old; clients stop trusting the old key as soon as they see it.
@@ -134,7 +134,7 @@ Chunks make publishing cheap; exposure should still be slow.
 
 ## When One Repository Is Not Enough
 
-Uptane, "a secure software update framework for ground vehicles," extends TUF for fleets where devices need different images. It uses two repositories: an **Image repository** "primarily controlled by human actors, and updated relatively infrequently," holding the signed images, and a **Director repository** "mostly controlled by automated, online processes" that tells each vehicle's controllers which images to install. A device installs an image only when both agree, so an attacker must compromise both. The split works for any fleet with automated per-device targeting: keep deciding *what is a valid release* offline and human, and let the online service choose only *which valid release* a device gets.
+Uptane, "a secure software update framework for ground vehicles," extends TUF for fleets where devices need different images. It uses two repositories. The **Image repository**, "primarily controlled by human actors, and updated relatively infrequently," holds the signed images. The **Director repository** is "mostly controlled by automated, online processes" and tells each vehicle's controllers which images to install. A device installs an image only when both agree, so an attacker must compromise both. The split works for any fleet with automated per-device targeting: keep deciding *what is a valid release* offline and human, and let the online service choose only *which valid release* a device gets.
 
 ## Checklist
 

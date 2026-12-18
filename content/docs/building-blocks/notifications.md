@@ -7,7 +7,7 @@ tags = ["architecture", "notifications", "consent", "email", "sms", "push"]
 aliases = ["architecture/notifications", "notifications"]
 +++
 
-Every product messages users outside the product: a game tells a player their energy refilled, a SaaS app emails an admin about a seat limit, a marketplace texts that the seller shipped, a bank pushes a fraud alert, a field service business texts that the technician is ten minutes out. Each starts as one line of code in whichever service noticed the event: five services, five ways of deciding whether someone wants a message, and an opt-out that reaches only one.
+Every product messages users outside the product: a marketplace texts that the seller shipped, a SaaS app emails an admin about a seat limit, a bank pushes a fraud alert. Each starts as one line of code in whichever service noticed the event, so five services end up with five ways of deciding whether someone wants a message, and an opt-out that reaches only one.
 
 Messages can't be taken back: a text at 3 a.m., a reminder for a cancelled appointment, a marketing email after an unsubscribe. This page covers recording consent, passing every message through one gate, and proving what happened from the log. [Calls, Texts & Email](/docs/compliance/consumer-contact) covers the law, and [Customer Communications](/books/field-operations/customer-communications) is a worked example in one industry.
 

@@ -63,7 +63,7 @@ A vendor that won't share a SOC 2 report under NDA, or can't name its subprocess
 
 ## Plan the Exit Before Signing
 
-Every vendor is a future migration, and the time to make it cheap is before the contract, while you have leverage. [Plan the Exit Before You Enter](/docs/architecture/replacing-systems#plan-the-exit-before-you-enter) covers the engineering (your own primary keys, one boundary per vendor, a tested export, your own copy of business-critical records), and [Vendor Exports and Lock-In](/docs/architecture/replacing-systems#vendor-exports-and-lock-in) the credentials that don't export through ordinary APIs. Before signing, I want answers to:
+Every vendor is a future migration, and the time to make it cheap is before the contract, while you have leverage. The engineering is in [Plan the Exit Before You Enter](/docs/architecture/replacing-systems#plan-the-exit-before-you-enter): your own primary keys, one boundary per vendor, a tested export, your own copy of business-critical records. [Vendor Exports and Lock-In](/docs/architecture/replacing-systems#vendor-exports-and-lock-in) covers the credentials that don't export through ordinary APIs. Before signing, I want answers to:
 
 - **What can we export, in what format, and how fast?** Every object, with history and files, through an API or bulk export, at no extra charge. Run the export during the proof of concept.
 - **What doesn't export at all?** Card data, password hashes, signing keys, trained models, computed scores. Each needs a contractual path or a plan to regenerate it.

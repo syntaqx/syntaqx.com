@@ -26,7 +26,7 @@ The cost: an hour or two a week from people who'd otherwise be building, plus so
 
 ## Interviews: Past Behavior Over Hypotheticals
 
-Interviewees try to be helpful: ask "would you use a feature that did X?" and they say yes, because it's polite and free. Rob Fitzpatrick's *The Mom Test* is built on this: "The world's most deadly fluff is: 'I would definitely buy that'", because "folks are wildly optimistic about what they would do in the future" ([quotes](https://www.goodreads.com/work/quotes/26235307-the-mom-test-is-a-quick-practical-guide-that-will-save-you-time-money)). His three rules are the core of every interview I run:
+Interviewees try to be helpful: ask "would you use a feature that did X?" and they say yes, because it's polite and free. Rob Fitzpatrick's *The Mom Test* is built on this, because "folks are wildly optimistic about what they would do in the future" ([quotes](https://www.goodreads.com/work/quotes/26235307-the-mom-test-is-a-quick-practical-guide-that-will-save-you-time-money)). His three rules are the core of every interview I run:
 
 - "Talk about their life instead of your idea"
 - "Ask about specifics in the past instead of generics or opinions about the future"
@@ -96,9 +96,9 @@ It lives in a shared doc or whiteboard, changes weekly, and is a thinking tool, 
 
 ## Test Assumptions, Not Whole Ideas
 
-An idea fails for one of a handful of reasons. Marty Cagan's four big risks: value ("whether customers will buy it or users will choose to use it"), usability ("whether users can figure out how to use it"), feasibility ("whether our engineers can build what we need with the time, skills and technology we have") and business viability ("whether this solution also works for the various aspects of our business") ([SVPG](https://www.svpg.com/four-big-risks/)). Torres adds a fifth, ethical: "whether building the solution could cause harm."
+An idea fails for one of a handful of reasons. Marty Cagan's [four big risks](https://www.svpg.com/four-big-risks/) are value (will customers buy it or choose to use it?), usability (can they figure it out?), feasibility (can engineers build it with the time, skills and technology available?) and business viability (does it work for the rest of the business?). Torres adds a fifth, ethical: "whether building the solution could cause harm."
 
-Her key point: "stop testing whole ideas, and to start testing the underlying assumptions that your ideas depend upon" ([Assumption Testing](https://www.producttalk.org/2023/10/assumption-testing/)). A failed idea tells you almost nothing about why; a failed assumption tells you exactly which part to change.
+Her key point is to stop testing whole ideas and test the assumptions they depend on ([Assumption Testing](https://www.producttalk.org/2023/10/assumption-testing/)). A failed idea tells you almost nothing about why; a failed assumption tells you exactly which part to change.
 
 So for each candidate solution I list its assumptions by type, pick the ones that are most important and least known, and test those first:
 

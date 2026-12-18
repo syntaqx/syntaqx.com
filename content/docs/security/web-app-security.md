@@ -7,7 +7,7 @@ order = 700
 tags = ["security", "owasp", "asvs", "appsec", "web"]
 +++
 
-The OWASP Top 10 is what most teams reach for first when someone asks "is the app secure?", and it's the wrong tool for that question. OWASP calls it "primarily an awareness document" and "the bare minimum and just a starting point," and it "discourages any claims of full coverage of the OWASP Top 10, because it's simply untrue" ([OWASP: Establishing a Modern Application Security Program](https://top10.owasp.org/2025/0x03_2025-Establishing_a_Modern_Application_Security_Program/)). Its categories are broad risk groups, not testable requirements. Use it as a map of where breaches come from, and the [Application Security Verification Standard](#asvs-the-standard-to-verify-against) (ASVS) to define what "secure" means and check it.
+The OWASP Top 10 is what most teams reach for first when someone asks "is the app secure?", and it's the wrong tool for that question. OWASP calls it "primarily an awareness document" and "the bare minimum and just a starting point," and discourages any claim of full coverage ([OWASP: Establishing a Modern Application Security Program](https://top10.owasp.org/2025/0x03_2025-Establishing_a_Modern_Application_Security_Program/)). Its categories are broad risk groups, not testable requirements. Use it as a map of where breaches come from, and the [Application Security Verification Standard](#asvs-the-standard-to-verify-against) (ASVS) to define what "secure" means and check it.
 
 This page maps each Top 10 category to my default fix and the page that owns it.
 
@@ -28,7 +28,7 @@ The 2025 edition ranks 12 categories from data on over 2.8 million applications,
 | A09:2025 | [Security Logging and Alerting Failures](https://top10.owasp.org/2025/A09_2025-Security_Logging_and_Alerting_Failures/) | Log every auth and access failure, out of the attacker's reach, with a few alerts that page | [Security Logging & Detection](/docs/security/detection), [Logs](/docs/observability/logs) |
 | A10:2025 | [Mishandling of Exceptional Conditions](https://top10.owasp.org/2025/A10_2025-Mishandling_of_Exceptional_Conditions/) | Fail closed, one global error handler, roll back whole transactions | [Below](#exceptional-conditions) |
 
-Most rows point at a page because ordinary conventions applied everywhere prevent most of these risks, not security tooling. The sections below cover what a table cell can't.
+Most rows point at a page rather than a tool, because ordinary conventions applied everywhere prevent most of these risks. The sections below cover what a table cell can't.
 
 ### Access Control Includes SSRF Now
 
@@ -36,7 +36,9 @@ A01 now includes Server-Side Request Forgery as a mapped weakness. Both share a 
 
 ### Supply Chain Is More Than Known CVEs
 
-A03 ranked first in the community survey and has the highest average incidence rate in the data, yet few mapped CVEs, because these failures are hard to see from outside ([OWASP: A03:2025](https://top10.owasp.org/2025/A03_2025-Software_Supply_Chain_Failures/)). Its scope now includes developer tooling, IDE extensions, CI/CD pipelines and registries, not just lockfile libraries. It overlaps A08, trusting what arrives: a pipeline that pulls unverified artifacts, an auto-updater that doesn't check signatures, serialized data from a client. My split: A03 is what you choose to depend on ([Dependencies](/docs/development/dependencies)), A08 is proving that what you received is what was published ([Securing Software Updates](/docs/security/software-updates), [CI Pipelines](/docs/delivery/ci-pipelines)).
+A03 ranked first in the community survey and has the highest average incidence rate in the data, yet few mapped CVEs, because these failures are hard to see from outside ([OWASP: A03:2025](https://top10.owasp.org/2025/A03_2025-Software_Supply_Chain_Failures/)). Its scope now includes developer tooling, IDE extensions, CI/CD pipelines and registries, not just lockfile libraries.
+
+It overlaps A08, trusting what arrives: a pipeline that pulls unverified artifacts, an auto-updater that doesn't check signatures, serialized data from a client. My split: A03 is what you choose to depend on ([Dependencies](/docs/development/dependencies)), A08 is proving that what you received is what was published ([Securing Software Updates](/docs/security/software-updates), [CI Pipelines](/docs/delivery/ci-pipelines)).
 
 ### Injection
 

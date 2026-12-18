@@ -8,7 +8,7 @@ tags = ["security", "api", "owasp", "authorization"]
 
 Most API breaches aren't clever: change an ID in the URL and get another customer's record. APIs are built for programs, so an attacker needs only the client's network traffic and patience.
 
-The [OWASP API Security Top 10](https://api-security.owasp.org/editions/2023/en/0x11-t10) catalogs the mistakes behind these breaches. Almost none need security tooling; ordinary conventions applied everywhere prevent them, so most fixes below point at other chapters. Security that depends on each engineer remembering is fragile; security built into the default way you write an endpoint holds.
+The [OWASP API Security Top 10](https://api-security.owasp.org/editions/2023/en/0x11-t10) catalogs the mistakes behind these breaches. Almost none need security tooling. Ordinary conventions prevent them, as long as they're built into the default way you write an endpoint rather than left to each engineer to remember. That's why most fixes below point at other chapters.
 
 ## API1:2023 Broken Object Level Authorization
 
@@ -33,7 +33,7 @@ Weak tokens, credentials in URLs, and unlimited login or token endpoints where a
 
 ## API3:2023 Broken Object Property Level Authorization
 
-The API returns fields the caller shouldn't see, or accepts fields they shouldn't set (`"role": "admin"` in a profile update). Serializing the whole row or binding the whole body works until someone adds a sensitive column, which every such shortcut then leaks or lets callers write.
+The API returns fields the caller shouldn't see, or accepts fields they shouldn't set (`"role": "admin"` in a profile update). Serializing the whole row or binding the whole body works until someone adds a sensitive column; then the shortcut leaks it or lets callers write it.
 
 - **Allowlist output.** Serialize explicit fields, never the whole database row. See [JSON Field Conventions](/docs/requests/json-conventions).
 - **Allowlist input.** Unknown and read-only fields are rejected with `422`, not ignored or, worse, saved.
@@ -90,7 +90,7 @@ Trusting a third-party API more than user input because it's a "partner". A part
 
 - Validate third-party responses against a schema, like user input.
 - Verify signatures on everything inbound: [webhooks](/docs/api-design/webhooks) are rejected unless the HMAC and timestamp check out.
-- Time out every third-party call ([Retries & Timeouts](/docs/architecture/retries-and-timeouts)), and decide per call what a failure means: fail closed for authorization and for high-value or irreversible actions, degrade with fallback rules for low-value, reversible ones. [Risk Scoring](/docs/building-blocks/risk-scoring#when-the-scorer-is-down) sets out that split by risk, and [Admission Control](/docs/architecture/admission-control#protecting-what-s-downstream) covers slowing intake when a dependency degrades.
+- Time out every third-party call ([Retries & Timeouts](/docs/architecture/retries-and-timeouts)), and decide per call what a failure means. Fail closed for authorization and for high-value or irreversible actions; degrade with fallback rules for low-value, reversible ones ([Risk Scoring](/docs/building-blocks/risk-scoring#when-the-scorer-is-down) sets out that split). [Admission Control](/docs/architecture/admission-control#protecting-what-s-downstream) covers slowing intake when a dependency degrades.
 - Model output is third-party data too. See [AI & LLM Security](/docs/security/ai-security).
 
 ## Where to Start

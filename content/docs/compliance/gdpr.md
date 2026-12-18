@@ -6,7 +6,7 @@ order = 904
 tags = ["compliance", "gdpr", "privacy", "data"]
 +++
 
-The GDPR treats information about a person as, in a meaningful sense, theirs, and frames its protection as a fundamental right, not consumer protection, so it reaches far: it applies to any organization in the EU, and to any organization anywhere that offers goods or services to people in the EU or monitors their behavior. If Europeans use your product, it applies to you.
+The GDPR treats information about a person as theirs in a meaningful sense, and its protection as a fundamental right rather than consumer protection. So it reaches far: it applies to any organization in the EU, and to any organization anywhere that offers goods or services to people in the EU or monitors their behavior. If Europeans use your product, it applies to you.
 
 For engineering it comes down to four ideas: a **reason** for every piece of personal data you process; the ability to **find** a person's data and act on it when they ask; **protection** in proportion to the risk; and the ability to **show your work**. Most of the cost is finding: it requires knowing where data lives, and most systems don't.
 
@@ -85,7 +85,13 @@ A **data protection officer** is mandatory for public authorities and for organi
 
 California's Consumer Privacy Act, amended by the California Privacy Rights Act, is the most significant US state law. It applies to for-profit businesses past revenue or data-volume thresholds for Californians, and gives consumers rights to know, delete and correct their information, opt out of its sale or sharing, and limit use of sensitive data, enforced by a dedicated agency. It rests on notice and opt-out, not lawful bases, but the engineering is nearly identical: a system that can find, export and delete a person's data and honor an opt-out flag everywhere satisfies most of both. More states have followed, so build the capability once, not per jurisdiction.
 
-California's privacy agency has added duties beyond rights requests. Regulations on cybersecurity audits, risk assessments and automated decisionmaking technology (ADMT), approved September 22, 2025, took effect January 1, 2026: risk assessments are required from that date, with an attestation and a summary due to the agency by April 1, 2028; businesses using ADMT for significant decisions must comply from January 1, 2027; and cybersecurity audit certifications are due April 1, 2028, 2029 or 2030 for businesses making over $100 million, $50 million to $100 million, or under $50 million. [US State Privacy Laws](/docs/compliance/us-state-privacy) covers other states and these rules in depth.
+California's privacy agency has added duties beyond rights requests. Its regulations on cybersecurity audits, risk assessments and automated decisionmaking technology (ADMT), approved September 22, 2025, took effect January 1, 2026:
+
+- **Risk assessments** are required from that date, with an attestation and a summary due to the agency by April 1, 2028.
+- **Businesses using ADMT** for significant decisions must comply from January 1, 2027.
+- **Cybersecurity audit** certifications are due April 1, 2028, 2029 or 2030 for businesses making over $100 million, $50 million to $100 million, or under $50 million.
+
+[US State Privacy Laws](/docs/compliance/us-state-privacy) covers other states and these rules in depth.
 
 ## References
 

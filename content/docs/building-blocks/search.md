@@ -34,7 +34,7 @@ SELECT id, title, ts_rank_cd(search_vector, query, 32) AS rank
  LIMIT 20;
 ```
 
-- **A stored generated column** keeps the vector in step with the row, no application code. Per the PostgreSQL docs, queries needn't repeat the text search configuration to use the index, and matches don't recompute `to_tsvector`. An expression index is simpler and smaller; either works.
+- **A stored generated column** keeps the vector in step with the row without application code. Queries needn't repeat the text search configuration to use its index, and matches don't recompute `to_tsvector`. An expression index is simpler and smaller; either works.
 - **Name the configuration** (`'english'`) everywhere. An expression index can only use two-argument `to_tsvector`, and a query relying on `default_text_search_config` won't use it.
 - **Weights carry field importance.** `setweight` labels lexemes `A` to `D` (the docs' example is "title versus body"), and ranking weights them `{0.1, 0.2, 0.4, 1.0}` for `D` to `A` by default.
 - **`websearch_to_tsquery` for user input.** It takes search-engine syntax (quoted phrases, `or`, `-` to exclude) and "will never raise syntax errors," so raw input can go straight in.
@@ -192,7 +192,7 @@ Fetch more candidates from each side than you'll show (100 each for a page of 20
 
 Unmeasured search quality drifts, and complaints arrive as unactionable "search is bad." Measure both ways:
 
-- **Online, from real queries.** Log each search (query, filters, result count, IDs shown, latency) and each click with its position. Track the **zero-result rate**, **click-through rate** and **click position**, as Algolia's analytics do: the share of searches with no results, the share with at least one click, and where people click (lower is better). Read the top zero-result queries weekly; they list missing synonyms, missing content and typos you don't tolerate.
+- **Online, from real queries.** Log each search (query, filters, result count, IDs shown, latency) and each click with its position. Track three numbers, as Algolia's analytics do: the **zero-result rate** (searches with no results), **click-through rate** (searches with at least one click) and **click position** (where people click; lower is better). Read the top zero-result queries weekly; they list missing synonyms, missing content and typos you don't tolerate.
 - **Offline, from judgments.** Keep real queries with graded relevance judgments, and score every relevance change against them before it ships. Elasticsearch's ranking evaluation API computes the standard metrics: precision and recall at k, mean reciprocal rank, discounted cumulative gain (normalized as nDCG) and expected reciprocal rank. A few hundred queries, refreshed from the logs, catch most regressions.
 - **Search logs are personal data.** People type names, emails and worse into search boxes. Retain query logs on a schedule, keep them out of general analytics, and aggregate before sharing ([Data Retention](/docs/building-blocks/data-retention#retention-windows)).
 

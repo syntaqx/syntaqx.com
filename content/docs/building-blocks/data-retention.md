@@ -44,7 +44,7 @@ Business records and [audit trails](/docs/building-blocks/audit-trails) are the 
 - **Schedules are data, not code.** Legal owns and changes the numbers; each change is versioned and audited, and the purge job reads the current schedule.
 - **Longer than the minimum is a choice.** Many businesses keep core records past every regulatory minimum to cover limitation periods for contract and consumer claims. That's counsel's call, so make it configurable per type.
 
-**Legal holds** override every schedule. Once litigation is reasonably anticipated, the duty to preserve applies. Under [Federal Rule of Civil Procedure 37(e)](https://www.law.cornell.edu/rules/frcp/rule_37), if electronically stored information is lost because a party failed to take reasonable steps to preserve it, a court can order measures to cure the prejudice; on finding intent to deprive the other party of it, the court can presume the information was unfavorable, instruct the jury to, or dismiss the case or enter a default judgment. A hold is its own record (matter, scope by person, account, date range and record type, who placed it, when) that the purge job checks before every delete, in the database, the archive and the backups. Placing and releasing a hold are audit entries. [Audit Trails](/docs/building-blocks/audit-trails#producing-records) covers exporting what a hold preserves.
+**Legal holds** override every schedule. Once litigation is reasonably anticipated, the duty to preserve applies. Under [Federal Rule of Civil Procedure 37(e)](https://www.law.cornell.edu/rules/frcp/rule_37), if electronically stored information is lost because a party failed to take reasonable steps to preserve it, a court can order measures to cure the prejudice. If it finds intent to deprive the other party of the information, it can presume the information was unfavorable, instruct the jury that it may or must presume so, or dismiss the case or enter a default judgment. A hold is its own record (matter, scope by person, account, date range and record type, who placed it, when) that the purge job checks before every delete, in the database, the archive and the backups. Placing and releasing a hold are audit entries. [Audit Trails](/docs/building-blocks/audit-trails#producing-records) covers exporting what a hold preserves.
 
 ## Erasure Requests
 
@@ -62,7 +62,7 @@ Financial records are [append-only](/docs/money/payment-states) and usually lega
 - **Keep personal data out of ledger rows.** A ledger entry references `customer_id`, never a name or email, so the rows you can't delete hold nothing personal.
 - **Pseudonymize on erasure.** Scrub the customer record (name, email and address removed or replaced) and keep the ID, so the ledger still balances and the books reconcile.
 - **Crypto-shredding** for personal data stored alongside retained records: encrypt each person's sensitive fields with a per-person key, and delete the key on erasure. The remaining ciphertext, in the database and every copy, is unreadable ([Encryption at Rest](/docs/security/encryption-at-rest#crypto-shredding) covers key scope and destruction).
-- **Legal holds override retention.** Data under a hold isn't purged or erased until the hold is released, and the hold is recorded. A purge job that ignores holds can destroy evidence, which is its own legal problem.
+- **Legal holds override erasure too.** Data under a hold isn't purged or erased until the hold is released. A purge job that ignores holds can destroy evidence, which is its own legal problem.
 
 ## Backups
 

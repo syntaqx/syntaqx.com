@@ -23,7 +23,7 @@ GET /payments?status=captured&currency=USD
 
 ### Ranges
 
-Range filters put an operator suffix on the field name, so each stays a plain `key=value`. For a field with a type suffix ([JSON Field Conventions](/docs/requests/json-conventions#types)), the operator replaces it: `created_at` becomes `created_after`, `published_on` becomes `published_before`. Other fields just take the operator: `amount_gte`. The same names are the keys of a [QUERY](/docs/requests/http-query) body.
+Range filters put an operator suffix on the field name, so each stays a plain `key=value`; bracket syntaxes like `created[gt]=` need custom parsing everywhere, and frameworks parse brackets differently. For a field with a type suffix ([JSON Field Conventions](/docs/requests/json-conventions#types)), the operator replaces it: `created_at` becomes `created_after`, `published_on` becomes `published_before`. Other fields just take the operator: `amount_gte`. The same names are the keys of a [QUERY](/docs/requests/http-query) body.
 
 | Suffix | Meaning | Example |
 | ------ | ------- | ------- |
@@ -32,7 +32,7 @@ Range filters put an operator suffix on the field name, so each stays a plain `k
 | `_gte` | Greater than or equal | `amount_gte=1000` |
 | `_lte` | Less than or equal | `amount_lte=5000` |
 
-Bracket syntaxes like `created[gt]=` need custom parsing everywhere, and frameworks parse brackets differently. Strict and inclusive forms both exist because they answer different questions:
+Strict and inclusive forms both exist because they answer different questions:
 
 - **Time windows pair an inclusive start with an exclusive end:** `created_gte=2026-10-01T00:00:00Z&created_before=2026-11-01T00:00:00Z` is exactly October. Consecutive windows line up, so a payment at exactly midnight lands in one month, never both and never neither.
 - **`_after` is for "since":** `created_after=` a timestamp fetches only what came later. To walk a whole list without gaps, prefer a [cursor](/docs/requests/pagination): two items can share a timestamp, and a cursor breaks the tie by `id`.

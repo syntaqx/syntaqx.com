@@ -87,7 +87,12 @@ My rule: **metrics guide, eyes decide.** Build a test set representative of the 
 
 ## Rate Control for Video
 
-A video encoder spends bits to hold a quality or to hit a size. **Constant quality** (CRF in x264, x265 and the AV1 encoders) keeps the quantizer roughly steady and lets bitrate follow content: static scenes are cheap, action expensive, and file size unknown until the encode ends. libaom's CRF runs 0 to 63, higher meaning lower quality and smaller files; with a bitrate target it becomes constrained quality, which caps the peaks. **Target bitrate** (constant or variable, often two-pass) hits a known size or cap and lets quality float, wasting bits on easy content and starving hard content. Streaming needs both (a quality goal and a ceiling a connection can sustain), which is why capped constant-quality modes exist and why a fixed bitrate ladder for every video is wasteful: a cartoon and a football match need very different bitrates for the same quality. Per-title encoding computes each video's ladder from trial encodes and a perceptual metric ([Encoding Ladders and Per-Title Encoding](/books/user-generated-platforms/video-on-demand#encoding-ladders-and-per-title-encoding)).
+A video encoder spends bits either to hold a quality or to hit a size.
+
+- **Constant quality** (CRF in x264, x265 and the AV1 encoders) keeps the quantizer roughly steady and lets bitrate follow content: static scenes are cheap, action expensive, and file size unknown until the encode ends. libaom's CRF runs 0 to 63, higher meaning lower quality and smaller files; with a bitrate target it becomes constrained quality, which caps the peaks.
+- **Target bitrate** (constant or variable, often two-pass) hits a known size or cap and lets quality float, wasting bits on easy content and starving hard content.
+
+Streaming needs both, a quality goal and a ceiling a connection can sustain, which is why capped constant-quality modes exist. It's also why one fixed bitrate ladder for every video is wasteful: a cartoon and a football match need very different bitrates for the same quality. Per-title encoding computes each video's ladder from trial encodes and a perceptual metric ([Encoding Ladders and Per-Title Encoding](/books/user-generated-platforms/video-on-demand#encoding-ladders-and-per-title-encoding)).
 
 ## Metadata and Orientation
 

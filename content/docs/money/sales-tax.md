@@ -24,7 +24,9 @@ The first three change; the fourth never does. Most tax bugs come from recomputi
 
 ## A Tax Code Per Item
 
-Every sellable item carries a **tax code**, not an `is_taxable` boolean. A boolean asks "taxable or not?" with no location, and the honest answer is always "depends where". A code says what the item *is* (software as a service, a downloadable game, a pair of shoes, a repair service, shipping), and the engine decides what that means in each place. Stripe Tax's model is the clearest reference: its product tax codes "are always the same across different jurisdictions" while treatment differs by location, and a price separately carries a **tax behavior**: exclusive (added on top) or inclusive (already in the price).
+Every sellable item carries a **tax code**, not an `is_taxable` boolean. A boolean asks "taxable or not?" with no location, and the honest answer is always "depends where". A code says what the item *is* (software as a service, a downloadable game, a pair of shoes, a repair service, shipping), and the engine decides what that means in each place.
+
+Stripe Tax's model is the clearest reference: its product tax codes "are always the same across different jurisdictions" while treatment differs by location. A price separately carries a **tax behavior**: exclusive (added on top) or inclusive (already in the price).
 
 - **One code per line, not per order.** A taxable item and a non-taxable one are two lines with two codes. Lumping them can make the whole charge taxable (Texas, below, is a worked example).
 - **Codes come from the engine's catalog,** chosen by someone who understands the product, never inferred from a product name. A product that fits two codes (SaaS sold to consumers and to businesses) is two products.
@@ -33,7 +35,7 @@ Every sellable item carries a **tax code**, not an `is_taxable` boolean. A boole
 
 ## Tax Is a Quote Until the Invoice Finalizes
 
-Tax shown on a cart, estimate or draft invoice is a **quote**: the rate, address or item mix can change before the sale completes. Avalara builds this into the API: a `SalesOrder` transaction estimates and records nothing; when the customer completes the purchase you call again as a `SalesInvoice` with `commit` set, which records it for filing, because "the customer may have waited long enough that the tax rates might have changed, or their address may have changed" ([Avalara: Should I Commit?](https://developer.avalara.com/avatax/dev-guide/transactions/should-i-commit/)). Stripe calculates invoice tax "at the published rate at the time of invoice finalization", so a draft created December 20 and finalized January 15 uses a rate that took effect January 1.
+Tax shown on a cart, estimate or draft invoice is a **quote**: the rate, address or item mix can change before the sale completes. Avalara builds this into the API. A `SalesOrder` transaction estimates and records nothing; when the customer completes the purchase, you call again as a `SalesInvoice` with `commit` set, which records it for filing, because "the customer may have waited long enough that the tax rates might have changed, or their address may have changed" ([Avalara: Should I Commit?](https://developer.avalara.com/avatax/dev-guide/transactions/should-i-commit/)). Stripe calculates invoice tax "at the published rate at the time of invoice finalization", so a draft created December 20 and finalized January 15 uses a rate that took effect January 1.
 
 At finalization, tax becomes a **fact**, and the invoice keeps the engine's whole answer, not just a total:
 
@@ -75,7 +77,7 @@ What stays yours, whichever you choose:
 - **An adapter.** Call the engine through one interface of your own, so it can change (or a second can cover a country the first doesn't) without touching invoicing.
 - **A fallback.** Engines go down. Decide in advance whether checkout waits, uses a cached estimate and reconciles later, or refuses, as a chosen policy rather than whatever the timeout does ([Retries & Timeouts](/docs/architecture/retries-and-timeouts)).
 
-The alternative is a **merchant of record**, such as Paddle: a reseller that sells to your customer in its own name and takes on tax calculation, collection and remittance. If you sell through an app store or another marketplace, check what its terms already make it responsible for before building your own. A merchant of record trades margin and control of the customer relationship for not needing a tax function, often the right trade for a small SaaS or game studio selling worldwide.
+The alternative is a **merchant of record**, such as Paddle: a reseller that sells to your customer in its own name and takes on tax calculation, collection and remittance. It trades margin and control of the customer relationship for not needing a tax function, often the right trade for a small SaaS or game studio selling worldwide. If you sell through an app store or another marketplace, check what its terms already make it responsible for before building your own.
 
 ## Sourcing Is Data
 
@@ -89,7 +91,7 @@ Texas pest control isn't destination-based: the Comptroller's publication says "
 
 ## US Economic Nexus
 
-Until 2018, a US state could require a seller to collect sales tax only with a physical presence there. In *South Dakota v. Wayfair* the Supreme Court held that rule "unsound and incorrect" and overruled it, upholding a South Dakota law covering sellers delivering more than $100,000 of goods or services into the state, or 200 or more separate transactions, a year ([Cornell LII: South Dakota v. Wayfair](https://www.law.cornell.edu/supremecourt/text/17-494)). States now set their own thresholds, so an obligation can arise "from a physical presence in the jurisdiction or from reaching a threshold of sales into the jurisdiction", in Stripe's words.
+Until 2018, a US state could require a seller to collect sales tax only with a physical presence there. In *South Dakota v. Wayfair* the Supreme Court held that rule "unsound and incorrect" and overruled it. It upheld a South Dakota law covering sellers that, in a year, deliver more than $100,000 of goods or services into the state or make 200 or more separate transactions there ([Cornell LII: South Dakota v. Wayfair](https://www.law.cornell.edu/supremecourt/text/17-494)). States now set their own thresholds, so an obligation can arise "from a physical presence in the jurisdiction or from reaching a threshold of sales into the jurisdiction", in Stripe's words.
 
 For the system:
 

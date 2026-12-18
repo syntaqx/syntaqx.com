@@ -7,9 +7,9 @@ order = 1205
 tags = ["observability", "opentelemetry", "instrumentation", "tracing", "kubernetes"]
 +++
 
-OpenTelemetry is the standard way to get traces, metrics and logs out of a service: an API to record telemetry, SDKs implementing it per language, instrumentation for common libraries and frameworks, a wire protocol (OTLP), and a [Collector](/docs/observability/collector) to receive, process and forward it. It is "not an observability backend itself": "the backend (storage) and the frontend (visualization) of telemetry data are intentionally left to other tools," open source or commercial.
+OpenTelemetry is the standard way to get traces, metrics and logs out of a service: an API to record telemetry, per-language SDKs that implement it, instrumentation for common libraries and frameworks, a wire protocol (OTLP), and a [Collector](/docs/observability/collector) that receives, processes and forwards it. It is "not an observability backend itself": storage and visualization are intentionally left to other tools, open source or commercial.
 
-That split is why I default to it. Instrumentation is the expensive part to write and the hardest to change; with OpenTelemetry it's written once against a vendor-neutral API, and where the data goes is configuration. This page covers how a service produces telemetry, with agents or code, and what every service must configure. What goes in spans is [Tracing & Sampling](/docs/observability/tracing); what goes in log records is [Logs](/docs/observability/logs).
+That split is why I default to it. Instrumentation is the expensive part to write and the hardest to change, so I write it once against a vendor-neutral API, and where the data goes becomes configuration. This page covers how a service produces telemetry, with agents or code, and what every service must configure. What goes in spans is [Tracing & Sampling](/docs/observability/tracing); what goes in log records is [Logs](/docs/observability/logs).
 
 ## API and SDK
 
@@ -18,18 +18,18 @@ The [specification overview](https://opentelemetry.io/docs/specs/otel/overview/)
 - **The API** "consist[s] of the cross-cutting public interfaces used for instrumentation": get a tracer, start a span, record a metric, emit a log record.
 - **The SDK** "is the implementation of the API provided by the OpenTelemetry project": samplers, processors, exporters, resource detection.
 
-The rule that follows: "Instrumentation authors MUST NOT directly reference any SDK package of any kind, only the API." A library depends on the API alone, and "when the SDK is not installed, the API calls should be no-ops which generate minimal overhead" ([library guidelines](https://opentelemetry.io/docs/specs/otel/library-guidelines/)). A shared library can be instrumented without forcing a pipeline on every application using it; the application decides at startup whether and where telemetry goes.
+The rule that follows: "Instrumentation authors MUST NOT directly reference any SDK package of any kind, only the API." A library depends on the API alone, and "when the SDK is not installed, the API calls should be no-ops which generate minimal overhead" ([library guidelines](https://opentelemetry.io/docs/specs/otel/library-guidelines/)). So a shared library can be instrumented without forcing a pipeline on the applications that use it; each application decides at startup whether and where telemetry goes.
 
 My rules for a codebase: shared libraries import only the API; each deployable service configures the SDK in one place (its entry point, or an agent); nobody constructs exporters in business code.
 
 ## Zero-Code and Code-Based Instrumentation
 
-There are two ways in, and "you can use both solutions simultaneously":
+There are two ways in, and you can use both at once:
 
-- **Zero-code** instrumentation "adds the OpenTelemetry API and SDK capabilities to your application," typically "as an agent or agent-like installation," using "bytecode manipulation, monkey patching, or eBPF." It captures the application's edges: "requests and responses, database calls, message queue calls."
-- **Code-based** instrumentation uses the API directly and gives "deeper insight and rich telemetry from your application itself": the business decisions, the IDs, the steps that matter.
+- **Zero-code** instrumentation adds the API and SDK to an application from outside its code, typically as an agent, using "bytecode manipulation, monkey patching, or eBPF." It captures the application's edges: requests and responses, database calls, message queue calls.
+- **Code-based** instrumentation calls the API directly for what only the code knows: the business decisions, the IDs, the steps that matter.
 
-"Zero-code solutions are great for getting started, or when you can't modify the application." My default for a new service is the agent for the edges plus a handful of manual spans and attributes for what only the code knows.
+Zero-code is great for getting started, or when you can't modify the application. My default for a new service is both: the agent for the edges plus a handful of manual spans and attributes.
 
 ### Zero-Code Agents by Language
 
@@ -125,7 +125,7 @@ The Operator also manages Collectors through an `OpenTelemetryCollector` resourc
 
 [OpenTelemetry eBPF Instrumentation](https://opentelemetry.io/docs/zero-code/obi/) (OBI) watches processes from the kernel and produces spans and RED metrics (rate, errors, duration) for any language without touching the application. It started from Beyla, which Grafana Labs donated to OpenTelemetry in 2025. It reads protocols on the wire, not code: HTTP and HTTP/2, gRPC, Kafka, NATS, MQTT, PostgreSQL, MySQL, MSSQL and Redis on both sides, and several more as a client only. It needs Linux 5.8 or later with BTF (or a RHEL-family 4.18 kernel with the backports), and either root or a set of capabilities including `CAP_BPF`, `CAP_PERFMON` and `CAP_SYS_PTRACE`.
 
-On 30 October 2026 it shipped [v1.0.0](https://github.com/open-telemetry/opentelemetry-ebpf-instrumentation/releases/tag/v1.0.0), "the project's first stable release": breaking changes to configuration, CLI flags and stable telemetry now need a new major version, though "telemetry and attributes not marked `stable` can still change" and the Collector receiver stays on a separate v0 line. I use it for what has no agent (a Go or Rust service nobody can change this quarter, a third-party binary) and to see the whole cluster's traffic on day one; its own docs point to "language agents or manual instrumentation when you need custom spans." Its privilege is a security decision, like any privileged DaemonSet ([Kubernetes](/docs/operations/kubernetes)).
+[v1.0.0](https://github.com/open-telemetry/opentelemetry-ebpf-instrumentation/releases/tag/v1.0.0) shipped on 30 October 2026 as "the project's first stable release". Breaking changes to configuration, CLI flags and stable telemetry now need a new major version, though "telemetry and attributes not marked `stable` can still change" and the Collector receiver stays on a separate v0 line. I use OBI for what has no agent (a Go or Rust service nobody can change this quarter, a third-party binary) and to see the whole cluster's traffic on day one; for anything more, its own docs point to "language agents or manual instrumentation when you need custom spans." Its privilege is a security decision, like any privileged DaemonSet ([Kubernetes](/docs/operations/kubernetes)).
 
 ### When an Agent Isn't Enough
 
@@ -221,7 +221,7 @@ OTEL_TRACES_SAMPLER_ARG=0.25
 ```
 
 - `OTEL_SERVICE_NAME` "takes precedence" over a `service.name` in `OTEL_RESOURCE_ATTRIBUTES`.
-- `OTEL_EXPORTER_OTLP_ENDPOINT` defaults to `http://localhost:4318` for HTTP and `http://localhost:4317` for gRPC, and the [exporter spec](https://opentelemetry.io/docs/specs/otel/protocol/exporter/) says the default protocol "SHOULD be `http/protobuf`" unless an SDK has strong reasons (such as backward compatibility) to keep another, so set it explicitly. With this general variable the SDK appends `/v1/traces`, `/v1/metrics` and `/v1/logs`; per-signal variables take the full URL.
+- `OTEL_EXPORTER_OTLP_ENDPOINT` defaults to `http://localhost:4318` for HTTP and `http://localhost:4317` for gRPC, and the [exporter spec](https://opentelemetry.io/docs/specs/otel/protocol/exporter/) says the default protocol "SHOULD be `http/protobuf`" but lets an SDK keep another for strong reasons such as backward compatibility, so set it explicitly. With this general variable the SDK appends `/v1/traces`, `/v1/metrics` and `/v1/logs`; per-signal variables take the full URL.
 - `OTEL_TRACES_SAMPLER` defaults to `parentbased_always_on`; `OTEL_TRACES_SAMPLER_ARG` is the ratio for the ratio samplers ([Head or Tail Sampling](/docs/observability/tracing#head-or-tail-sampling)).
 - `OTEL_EXPORTER_OTLP_HEADERS` (`key1=value1,key2=value2`) carries a backend's API key when exporting directly. It's a secret: from the secret store, never a committed file ([Environments & Configuration](/docs/operations/environments)).
 - `OTEL_PROPAGATORS` defaults to `tracecontext,baggage`.
@@ -250,11 +250,11 @@ tracer_provider:
             endpoint: ${OTEL_EXPORTER_OTLP_ENDPOINT:-http://localhost:4318}/v1/traces
 ```
 
-Its [data model](https://opentelemetry.io/docs/specs/otel/configuration/data-model/) is Stable, and the docs say "the declarative configuration schema is stable," with anything still experimental carrying a `/development` suffix; but "support for declarative configuration in various implementations is still experimental," and Java is the one SDK the page lists. When the file is set, the SDK ignores other `OTEL_*` variables except those substituted into it with `${...}`. My default as of December 2026: environment variables everywhere, and the file only where an SDK supports it and the variables fall short.
+Its [data model](https://opentelemetry.io/docs/specs/otel/configuration/data-model/) is Stable and "the declarative configuration schema is stable" (anything still experimental carries a `/development` suffix), but "support for declarative configuration in various implementations is still experimental," and Java is the one SDK the page lists. When the file is set, the SDK ignores other `OTEL_*` variables except those substituted into it with `${...}`. My default as of December 2026: environment variables everywhere, and the file only where an SDK supports it and the variables fall short.
 
 ## Failing Open
 
-Telemetry runs inside every request, so a telemetry outage must never become an application outage. Per the [error handling principles](https://opentelemetry.io/docs/specs/otel/error-handling/), implementations "MUST NOT throw unhandled exceptions at runtime," the API or SDK "MAY _fail fast_ and cause the application to fail on initialization" but "MUST NOT cause the application to fail later at runtime," and "users would prefer to lose telemetry data rather than have the library significantly change the behavior of the instrumented application." The spec guarantees that much; configuration and deployment decide whether an outage costs minutes of data or your latency and memory.
+Telemetry runs inside every request, so a telemetry outage must never become an application outage. The [error handling principles](https://opentelemetry.io/docs/specs/otel/error-handling/) guarantee part of that: implementations "MUST NOT throw unhandled exceptions at runtime," and the API or SDK may fail fast at initialization but "MUST NOT cause the application to fail later at runtime," because "users would prefer to lose telemetry data rather than have the library significantly change the behavior of the instrumented application." Whether an outage then costs minutes of data or your latency and memory is down to configuration and deployment.
 
 My rule: every hop between a request and the backend is bounded in time and memory, and drops what it can't hold. Then each failure costs this:
 
@@ -269,7 +269,7 @@ My rule: every hop between a request and the backend is bounded in time and memo
 
 ### Bounding the SDK
 
-**Use the batch processor, never the simple one, in production.** The [trace SDK spec](https://opentelemetry.io/docs/specs/otel/trace/sdk/) has a simple processor that passes spans to the exporter "as soon as they are finished" and a batching processor that "create[s] batches of finished spans." A processor's `OnEnd` "MUST be called synchronously within the" `Span.End()` call, so the simple processor exports on every span's end; the batch processor queues and exports later, off the request path. Getting-started examples sometimes wire the simple processor or a console exporter; neither belongs in production. The declarative file above uses `batch`. The [logs SDK](https://opentelemetry.io/docs/specs/otel/logs/sdk/) has the same pair, and its `OnEmit` runs "synchronously on the thread that emitted the `LogRecord`," so the same rule applies.
+**Use the batch processor, never the simple one, in production.** The [trace SDK spec](https://opentelemetry.io/docs/specs/otel/trace/sdk/) defines both. The simple processor passes spans to the exporter "as soon as they are finished". Since a processor's `OnEnd` "MUST be called synchronously within the" `Span.End()` call, that export happens on the request path. The batch processor queues finished spans and exports them later, off the request path. Getting-started examples sometimes wire the simple processor or a console exporter; neither belongs in production (the declarative file above uses `batch`). The [logs SDK](https://opentelemetry.io/docs/specs/otel/logs/sdk/) has the same pair, and its `OnEmit` runs "synchronously on the thread that emitted the `LogRecord`," so the same rule applies.
 
 **Know the bounds and set them deliberately.** Batch processor queues are bounded and drop when full ("After the size is reached, spans are dropped"), and every export has a timeout ([SDK environment variables](https://opentelemetry.io/docs/specs/otel/configuration/sdk-environment-variables/), [OTLP exporter](https://opentelemetry.io/docs/specs/otel/protocol/exporter/)):
 
@@ -292,11 +292,11 @@ The exporter must retry transient errors with "an exponential back-off with jitt
 
 **A down node agent** fails the SDK's exports quickly (connection refused), and the bounds above take over. If services reach the DaemonSet through a Service with [`internalTrafficPolicy: Local`](https://kubernetes.io/docs/concepts/services-networking/service-traffic-policy/), "the Service behaves as if it has zero endpoints (for Pods on this node)" when that node's agent is down: that node's data is lost until it's back, and nothing else is affected.
 
-**A sidecar Collector is in the pod's fate.** Declare it as a [native sidecar](https://kubernetes.io/docs/concepts/workloads/pods/sidecar-containers/) (an init container with `restartPolicy: Always`, stable since Kubernetes 1.33): "the kubelet postpones terminating sidecar containers until the main application container has fully stopped," so the final flush has somewhere to go. But "if a `readinessProbe` is specified for this init container, its result will be used to determine the `ready` state of the Pod." A readiness probe on a telemetry sidecar pulls the application from the load balancer when telemetry breaks. Give it a liveness probe instead.
+**A sidecar Collector is in the pod's fate.** Declare it as a [native sidecar](https://kubernetes.io/docs/concepts/workloads/pods/sidecar-containers/) (an init container with `restartPolicy: Always`, stable since Kubernetes 1.33): "the kubelet postpones terminating sidecar containers until the main application container has fully stopped," so the final flush has somewhere to go. Give it a liveness probe, not a readiness probe, because "if a `readinessProbe` is specified for this init container, its result will be used to determine the `ready` state of the Pod." A broken telemetry sidecar would pull the application from the load balancer.
 
 ### The Operator's Webhook
 
-Agent injection runs through a mutating admission webhook on the path of every pod creation in the namespaces it covers. The Operator's [Helm chart](https://github.com/open-telemetry/opentelemetry-helm-charts/blob/main/charts/opentelemetry-operator/values.yaml) sets the pod webhook to `failurePolicy: Ignore` and explains both options: "Ignore, the injection is fail-open. The pod will be created, but the sidecar won't be injected," and "Fail, the injection is fail-close. If the webhook pod is not ready, pods cannot be created." Keep it `Ignore`. With `Fail`, an Operator outage or an expired cert-manager certificate stops deploys, scale-ups and rescheduled pods across the cluster. If you install the Operator another way, check the `failurePolicy` on its `MutatingWebhookConfiguration`. The cost of `Ignore`: pods started during the outage run uninstrumented until their next restart, showing up as a service going quiet in traces.
+Agent injection runs through a mutating admission webhook on the path of every pod creation in the namespaces it covers. Keep its pod webhook at `failurePolicy: Ignore`, which the Operator's [Helm chart](https://github.com/open-telemetry/opentelemetry-helm-charts/blob/main/charts/opentelemetry-operator/values.yaml) sets and explains as "Ignore, the injection is fail-open. The pod will be created, but the sidecar won't be injected," while the other option is "Fail, the injection is fail-close. If the webhook pod is not ready, pods cannot be created." With `Fail`, an Operator outage or an expired cert-manager certificate stops deploys, scale-ups and rescheduled pods across the cluster. The cost of `Ignore`: pods started during the outage run uninstrumented until their next restart, showing up as a service going quiet in traces. If you install the Operator another way, check the `failurePolicy` on its `MutatingWebhookConfiguration`.
 
 ### A Kill Switch
 
@@ -382,7 +382,13 @@ The attributes that matter, from that repository:
 | `gen_ai.request.model` / `gen_ai.response.model` | The model asked for, and the model that answered |
 | `gen_ai.usage.input_tokens` / `gen_ai.usage.output_tokens` | Tokens consumed, which is the cost |
 
-Span names "SHOULD be `{gen_ai.operation.name} {gen_ai.request.model}`," and the conventions define duration and token-usage metrics beside the spans. Metric names changed in the move: the new repository's first release, v0.1.0 (November 2026), lists as breaking changes the replacement of the `gen_ai.client.token.usage` histogram and its `gen_ai.token.type` attribute "with the `gen_ai.client.inference.operation.input_tokens` and `gen_ai.client.inference.operation.output_tokens` histograms," the new `gen_ai.client.inference.duration`, and the renaming of the time-to-first-chunk and time-per-output-chunk metrics to `gen_ai.client.inference.*`. A 0.x release with every span and attribute marked "Development" promises no stability, so I pin the instrumentation version and treat names as unstable. For streaming responses, record both full-response latency and time to first token.
+Span names "SHOULD be `{gen_ai.operation.name} {gen_ai.request.model}`," and the conventions define duration and token-usage metrics beside the spans. Metric names changed in the move. The new repository's first release, v0.1.0 (November 2026), lists these breaking changes:
+
+- The `gen_ai.client.token.usage` histogram and its `gen_ai.token.type` attribute are replaced "with the `gen_ai.client.inference.operation.input_tokens` and `gen_ai.client.inference.operation.output_tokens` histograms".
+- A new `gen_ai.client.inference.duration` metric.
+- The time-to-first-chunk and time-per-output-chunk metrics are renamed to `gen_ai.client.inference.*`.
+
+A 0.x release with every span and attribute marked "Development" promises no stability, so I pin the instrumentation version and treat names as unstable. For streaming responses, record both full-response latency and time to first token.
 
 **Prompts and completions are opt-in.** The conventions say instrumentations "SHOULD NOT capture them by default, but SHOULD provide an option for users to opt in," because message content "is likely to contain sensitive information including user/PII data," and they recommend storing content externally with a reference on the span. My default is off, with token counts, model and outcome always on; content capture is a reviewed decision with its own retention, like any personal data ([AI & LLM Security](/docs/security/ai-security), [AI Agents in the Product](/docs/building-blocks/ai-agents)).
 

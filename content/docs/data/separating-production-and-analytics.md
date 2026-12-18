@@ -7,7 +7,7 @@ order = 1271
 tags = ["data", "analytics", "cdc", "data-contracts", "security"]
 +++
 
-A successful product grows a second workload. The first is the product: checkouts, matches, bookings, ledger entries, thousands of small transactions a second. The second is everyone who wants to understand it: finance closing the month, a designer checking whether a level is too hard, a data scientist training a churn model, a support lead asking which customers had a bad week. Both want the same data. They should never get it from the same place.
+A successful product grows a second workload. The first is the product itself: checkouts, matches, bookings, thousands of small transactions a second. The second is everyone who wants to understand it: finance closing the month, a data scientist training a churn model, a support lead asking which customers had a bad week. Both want the same data, and they should never get it from the same place.
 
 This chapter covers the line between them: why it exists, what crosses it, and who stands on which side. [Data Pipelines & Analytics](/docs/data/data-pipelines) covers the pipeline across it (CDC mechanics, ELT layers, tests, replayability). The rest of this section covers the far side: [warehouses and lakes](/docs/data/warehouses-and-lakes), [running a cloud warehouse](/docs/data/cloud-warehouses), [real-time analytical databases](/docs/data/analytical-databases), [streaming](/docs/data/streaming), [modeling](/docs/data/data-modeling), [data science platforms](/docs/data/data-science-platforms) and [governance](/docs/data/data-governance).
 
@@ -34,7 +34,7 @@ My rule, with no exceptions for people: analysts, data scientists, BI tools, not
 - **Coupling.** A dashboard reading `orders.status` directly turns a column rename into an outage for a team never consulted. Production schemas belong to the people who ship the product, and they change them weekly.
 - **Exposure.** Production holds everything: emails, addresses, tokens, free-text notes. A credential that reads production for analytics reads all of it.
 
-Everyone starts here. Uber's history of its data platform begins with data in "a few" MySQL and PostgreSQL databases, where "our engineers had to access each database or table individually," before a columnar warehouse and later a Hadoop lake ([Uber: Uber's Big Data Platform](https://www.uber.com/blog/uber-big-data-platform/)). The mistake is staying.
+Everyone starts here. Uber's data once sat in "a few" MySQL and PostgreSQL databases that engineers had to query one at a time; a columnar warehouse came next, and later a Hadoop lake ([Uber: Uber's Big Data Platform](https://www.uber.com/blog/uber-big-data-platform/)). The mistake is staying.
 
 Production debugging is different. An on-call engineer reading one customer's rows for one incident uses the [support access](/docs/security/support-access) path: time-boxed, reasoned, logged. That's an operational read with a ticket, not analytics.
 
@@ -165,7 +165,7 @@ For a small company, the contract can be a reviewed list of the tables and event
 
 ## Feeding Analytics Back into Production
 
-Eventually analytics produces something the product wants: a churn risk for the support queue, a lead score for sales, a recommended bundle in a game's store, a fraud feature for a payment decision, a predicted job duration for a scheduler. Crossing back is where teams quietly undo everything above by letting the product query the warehouse.
+Eventually analytics produces something the product wants: a churn risk for the support queue, a lead score for sales, a fraud feature for a payment decision. Crossing back is where teams quietly undo everything above, by letting the product query the warehouse.
 
 **Reverse ETL** syncs modeled warehouse data into operational tools: Hightouch defines its pieces as a source (the warehouse), a model (the query), a sync (how and when data lands) and a destination (a CRM, ad platform or support desk) ([Hightouch: Core concepts](https://hightouch.com/docs/getting-started/concepts)). Into SaaS tools, that's fine and usually worth buying. Into your own product, I hold it to the rules of any dependency:
 

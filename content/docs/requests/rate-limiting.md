@@ -41,7 +41,7 @@ Clients shouldn't discover the limit by hitting it. Every response says where th
 | `X-RateLimit-Reset` | UTC epoch seconds when the window resets (legacy) |
 | `Retry-After` | Seconds until retry is allowed (only on `429` responses) |
 
-`RateLimit-Policy` and `RateLimit` come from the [IETF RateLimit header fields draft](https://datatracker.ietf.org/doc/draft-ietf-httpapi-ratelimit-headers/). It's still a draft, and its parameters have changed between revisions (draft 12, November 20, 2026, uses `a` for available quota and `w` for window where earlier ones had `r` and `t`), but it's the only attempt at a standard, and its structured fields can describe several policies at once, which the `X-` headers can't. It has no reset timestamp: `w` is the time within which the client can use no more than `a`, and on a `429` `Retry-After` takes precedence. The `X-RateLimit-*` trio carries the same state for the clients that already parse what most APIs have shipped for a decade.
+`RateLimit-Policy` and `RateLimit` come from the [IETF RateLimit header fields draft](https://datatracker.ietf.org/doc/draft-ietf-httpapi-ratelimit-headers/). It's still a draft, and its parameters have changed between revisions: draft 12 (November 20, 2026) uses `a` for available quota and `w` for window, where earlier ones had `r` and `t`. But it's the only attempt at a standard, and its structured fields can describe several policies at once, which the `X-` headers can't. It has no reset timestamp: `w` is the time within which the client can use no more than `a`, and on a `429`, `Retry-After` takes precedence. The `X-RateLimit-*` trio carries the same state for clients that already parse what most APIs have shipped for a decade.
 
 ### Example Headers
 
@@ -103,7 +103,7 @@ The rate limiter must never be the reason the API is down. If Redis errors or ta
 
 The exception is a limit that guards guessing rather than capacity: login, password reset and OTP verification. A per-instance fallback multiplies the guess budget by the instance count, so those fail closed (a `503` with `Retry-After` while the store is down) unless an edge rule caps them independently. See [Auth Endpoints](#auth-endpoints).
 
-Also remember over-limit clients in memory. A blocked client keeps sending, and checking Redis each time spends store capacity, and on a metered plan money, on traffic you've already refused.
+Also remember over-limit clients in memory. A blocked client keeps sending, and checking Redis each time spends store capacity (and, on a metered plan, money) on traffic you've already refused.
 
 ## Auth Endpoints
 

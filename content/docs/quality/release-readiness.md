@@ -6,7 +6,7 @@ order = 1060
 tags = ["quality", "releases", "delivery", "process"]
 +++
 
-"Is it ready to ship?" usually gets answered in a meeting that, most of the time, adds nothing the pipeline didn't know. With continuous delivery, the ordinary change needs no ceremony: readiness is automatic checks every change passes on its way to production, and human judgment goes where it's needed.
+"Is it ready to ship?" usually gets answered in a meeting that adds nothing the pipeline didn't know. With continuous delivery, the ordinary change needs no ceremony: readiness is the automatic checks every change passes on its way to production, and human judgment goes where it's needed.
 
 ## Readiness Is Mostly Gates
 

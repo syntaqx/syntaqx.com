@@ -6,7 +6,7 @@ order = 701
 tags = ["security", "threat-modeling", "stride", "design"]
 +++
 
-A threat model is a design review with an attacker in the room, and its value is timing. A flaw costs a sentence to fix on a whiteboard and a migration in production: a webhook receiver missing signature verification is a one-line change in the design doc, and a breaking change, possibly an incident, once partners integrate it and it moves money.
+A threat model is a design review with an attacker in the room, and its value is timing. A flaw costs a sentence to fix on a whiteboard and a migration in production. A webhook receiver missing signature verification is a one-line change in the design doc; once partners integrate it and it moves money, it's a breaking change, possibly an incident.
 
 It needs no specialist or week, just an hour with the people building the thing while the design is cheap to change.
 
@@ -105,7 +105,7 @@ A threat model that ends as a document has failed. It ends as work:
 
 ## Keep It Alive
 
-Revisit the model when the design changes, after a [security incident](/docs/security/breach-response), and whenever an [AI system](/docs/security/ai-security) gains a new tool or data source. A stale model is worse than none because people trust it, though it handled risks for a design that no longer exists.
+Revisit the model when the design changes, after a [security incident](/docs/security/breach-response), and whenever an [AI system](/docs/security/ai-security) gains a new tool or data source. A stale model is worse than none: people trust it, but it covers a design that no longer exists.
 
 ## References
 

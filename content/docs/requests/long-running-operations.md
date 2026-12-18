@@ -84,7 +84,7 @@ Polling is the fallback. Clients with a [webhook](/docs/api-design/webhooks) end
 POST /operations/019a0b70-1e2f-7a3b-8c4d-5e6f7a8b9c0d/cancel
 ```
 
-The bare verb is the documented exception to the [noun rule for actions](/docs/api-design/naming-conventions#actions). A cancellation isn't a record worth its own ID, since the operation's state and history carry it, and `cancel` on an operation is the convention of Google's long-running operations service (`POST /v1/{name=operations/**}:cancel`), so clients that know one operation API recognize it.
+The bare verb is the documented exception to the [noun rule for actions](/docs/api-design/naming-conventions#actions). A cancellation isn't a record worth its own ID, since the operation's state and history carry it. And `cancel` on an operation is the convention of Google's long-running operations service (`POST /v1/{name=operations/**}:cancel`), so clients that know one operation API recognize it.
 
 - Cancellation is a request, not a guarantee: the response is `202`, and the operation moves to `canceled` once the worker stops.
 - Canceling a finished operation returns `409` with the current state.

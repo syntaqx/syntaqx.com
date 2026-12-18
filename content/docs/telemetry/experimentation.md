@@ -24,7 +24,9 @@ The **randomization unit** is what gets assigned: a user, account, device, sessi
 - **Session or request** only for changes nobody would notice switching (a ranking tweak), never for anything a user can see twice.
 - **Cluster** (a region, a market, a match, a team) when users affect each other; see [Interference](#interference-and-network-effects).
 
-Assignment must be **deterministic and sticky**: the same unit gets the same variant on every call, device and server, without a lookup. Hash the unit's ID with an experiment-specific seed into a fixed number of buckets. GrowthBook's SDK specification shows a production version: fnv32a; version 2 hashes "seed + value" and divides by 10,000, and it notes that version 1 "had a flaw that caused bias when running experiments in parallel." The choice of hash matters: in Kohavi, Henne and Sommerfield's 2007 tests of hash functions for assignment, "only the cryptographic hash function MD5 generated no correlations between experiments," while the .NET string hash "failed to pass even a two-way interaction test."
+Assignment must be **deterministic and sticky**: the same unit gets the same variant on every call, device and server, without a lookup. Hash the unit's ID with an experiment-specific seed into a fixed number of buckets.
+
+GrowthBook's SDK specification shows a production version using fnv32a: version 2 hashes "seed + value" and divides by 10,000, and it notes that version 1 "had a flaw that caused bias when running experiments in parallel." The choice of hash matters: in Kohavi, Henne and Sommerfield's 2007 tests of hash functions for assignment, "only the cryptographic hash function MD5 generated no correlations between experiments," while the .NET string hash "failed to pass even a two-way interaction test."
 
 ```go tab="Go"
 // Same experiment seed and unit id always give the same bucket, on any machine.
@@ -102,7 +104,9 @@ Every later analytics event from the unit joins to this row, so analysis never r
 
 ## Sample Size and Power
 
-Fix the sample size before the start from three inputs: the metric's variance, the smallest effect worth detecting, and the error rates you accept (commonly 5% false positives and 80% to 90% power). The 2007 practical guide gives a rule of thumb for 95% confidence and 90% power: n = (4rσ/Δ)², where r is the number of variants, σ the metric's standard deviation and Δ the smallest difference to detect. Its example: a store where 5% of visitors buy, spending $75, so revenue per visitor averages $3.75 with a standard deviation of $30. Detecting a 5% change in revenue needs "over 1.6 million users"; detecting a 5% change in conversion needs "less than 500,000"; relaxing to a 20% change in conversion drops it "by a factor of 16 to 30,400."
+Fix the sample size before the start from three inputs: the metric's variance, the smallest effect worth detecting, and the error rates you accept (commonly 5% false positives and 80% to 90% power). The 2007 practical guide gives a rule of thumb for 95% confidence and 90% power: n = (4rσ/Δ)², where r is the number of variants, σ the metric's standard deviation and Δ the smallest difference to detect.
+
+The guide's example shows how much the metric choice matters: a store where 5% of visitors buy, spending $75, so revenue per visitor averages $3.75 with a standard deviation of $30. Detecting a 5% change in revenue needs "over 1.6 million users"; detecting a 5% change in conversion needs "less than 500,000"; relaxing to a 20% change in conversion drops it "by a factor of 16 to 30,400."
 
 So:
 
@@ -118,7 +122,9 @@ A fixed-horizon test is valid for one look, at the planned sample size. Checking
 Two honest options:
 
 - **Fixed horizon, no peeking at the decision metric.** Watch guardrails and health daily to stop a harmful test, but read the primary result once, at the planned size.
-- **Sequential testing,** designed for continuous monitoring. Johari, Pekelis and Walsh's "always valid" p-values and confidence intervals let users act "as fast as it becomes available" while staying valid, and the authors report the method in use on hundreds of thousands of experiments in a commercial platform. Statsig uses a mixture sequential probability ratio test (mSPRT), in which "each metric's confidence interval widens by an amount that shrinks as data accumulates." Optimizely's Stats Engine combines sequential testing with false discovery rate control across metrics. GrowthBook offers sequential testing in its frequentist engine to "mitigate concerns with peeking."
+- **Sequential testing,** designed for continuous monitoring. Johari, Pekelis and Walsh's "always valid" p-values and confidence intervals let users act "as fast as it becomes available" while staying valid, and the authors report the method in use on hundreds of thousands of experiments in a commercial platform.
+
+The major platforms ship it. Statsig uses a mixture sequential probability ratio test (mSPRT), in which "each metric's confidence interval widens by an amount that shrinks as data accumulates." Optimizely's Stats Engine combines sequential testing with false discovery rate control across metrics. GrowthBook offers sequential testing in its frequentist engine to "mitigate concerns with peeking."
 
 Sequential methods pay with wider early intervals, so if you can wait, a fixed-horizon test reaches the same power with fewer units. Statsig itself "discourages peeking in general" and recommends sequential tests mainly to catch regressions early. My default: sequential for guardrails (stop fast if harm appears), fixed horizon for the decision metric.
 
@@ -178,7 +184,7 @@ A **holdout** keeps a small share of users on the old experience across many lau
 | --- | --- |
 | Statsig | Sequential testing with mSPRT, holdouts, switchback tests for marketplaces, CUPED |
 | GrowthBook | Deterministic fnv32a hashing with sticky bucketing, Bayesian and frequentist engines, sequential testing, CUPED, SRM checks; data "remains securely stored in your data warehouse" |
-| Eppo (Eppo by Datadog since Datadog acquired it in May 2025) | A "warehouse-native analysis engine" that "processes experiment data within your data warehouse," CUPED and CUPED++ |
+| Eppo (now Eppo by Datadog) | A "warehouse-native analysis engine" that "processes experiment data within your data warehouse," CUPED and CUPED++ |
 | Optimizely | Stats Engine: sequential testing with false discovery rate control |
 | LaunchDarkly | Experiments attached to feature flags, "frequentist confidence intervals or Bayesian credible intervals," metrics from a warehouse such as Snowflake |
 
@@ -186,7 +192,7 @@ Games often use their backend's built-in experiments; PlayFab's are an example (
 
 Ownership in this market moves. OpenAI announced in September 2025 that it was acquiring Statsig, which it said would keep operating independently and serving its customers ([OpenAI: Statsig acquisition](https://openai.com/index/vijaye-raji-to-become-cto-of-applications-with-acquisition-of-statsig/)), and Datadog bought Eppo in May 2025 and runs it as "Eppo by Datadog" ([Datadog: Datadog acquires Eppo](https://www.datadoghq.com/blog/datadog-acquires-eppo/)). Before committing, I check a vendor's current owner and roadmap and keep metric definitions in the warehouse so the analysis can move.
 
-Buy or build, the split is the same as for product analytics. Assignment belongs in the product's existing flag system. Analysis belongs where the metric definitions live, for most companies past the first year the warehouse ([One Definition per Metric](/docs/data/data-pipelines#one-definition-per-metric)), so an experiment's "revenue" is finance's revenue. That's why warehouse-native tools exist.
+Buy or build, the split is the same as for product analytics. Assignment belongs in the product's existing flag system. Analysis belongs where the metric definitions live, which for most companies past their first year is the warehouse ([One Definition per Metric](/docs/data/data-pipelines#one-definition-per-metric)), so an experiment's "revenue" is finance's revenue. That's why warehouse-native tools exist.
 
 ## Ethics and Consent
 

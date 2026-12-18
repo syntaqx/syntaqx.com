@@ -33,7 +33,7 @@ The company pays the cost for as long as the language runs, not the adopting tea
 
 ## Choose Boring Technology
 
-Dan McKinley's [Choose Boring Technology](https://mcfunley.com/choose-boring-technology) (2015) is still the best framing I know: "Let's say every company gets about three innovation tokens." Spend one on a new database, language or framework, and it isn't available for what makes the product different. Boring tools are those whose "failure modes are well understood"; new ones bring unknown unknowns the team finds in production. And "adding technology to your company comes with a cost," because "the long-term costs of keeping a system working reliably vastly exceed" any inconvenience of building with the tools already in place.
+Dan McKinley's [Choose Boring Technology](https://mcfunley.com/choose-boring-technology) (2015) is still the best framing I know: "Let's say every company gets about three innovation tokens." Spend one on a new database, language or framework, and it isn't available for what makes the product different. Boring tools are those whose "failure modes are well understood"; new ones bring unknown unknowns the team finds in production. And "adding technology to your company comes with a cost": keeping a system working reliably over the years costs far more than any inconvenience of building with the tools already in place.
 
 Boring doesn't mean old or behind: Postgres is boring, Postgres three majors behind is a liability ([Dependencies](/docs/development/dependencies#adding-a-dependency)). It means known failure modes, documentation that answers the second question and not just the first, and someone on the team who has been paged by it. A [tech radar](https://www.thoughtworks.com/radar) (Adopt, Trial, Assess, Hold) publishes which tools are boring here, which are on trial and which are on their way out.
 
@@ -89,7 +89,7 @@ When the case is narrower than a language, scope it narrower: a Rust library beh
 
 ## Frameworks and Libraries
 
-The distinction decides how hard the choice is to undo. Martin Fowler: "Inversion of Control is a key part of what makes a framework different to a library." A library is "a set of functions that you can call"; a framework "embodies some abstract design," and "the framework's code then calls your code" ([Martin Fowler: InversionOfControl](https://martinfowler.com/bliki/InversionOfControl.html)). You can swap a library behind an interface. You live inside a framework, and leaving means moving out.
+The distinction decides how hard the choice is to undo. You call a library; a framework calls your code. Martin Fowler calls this inversion of control "a key part of what makes a framework different to a library" ([Martin Fowler: InversionOfControl](https://martinfowler.com/bliki/InversionOfControl.html)). You can swap a library behind an interface. You live inside a framework, and leaving means moving out.
 
 So I take frameworks where they earn the lock-in and libraries everywhere else:
 

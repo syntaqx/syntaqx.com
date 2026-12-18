@@ -7,7 +7,7 @@ order = 255
 tags = ["database", "postgres", "temporal", "history", "versioning"]
 +++
 
-Most tables store what's true now. Then someone asks what was true then: what a player paid for a skin before the holiday sale, which sales region an account was in last March, what rate applied the day a loan was drawn, which plan price a customer agreed to two years ago. A table that overwrites `price = 24.00` can't answer, so the business reconstructs it from emails and screenshots. The fix isn't keeping history of everything: it's finding the values that change on a schedule, giving them an effective range, and making every question about them carry a date.
+Most tables store what's true now. Then someone asks what was true then: what rate applied the day a loan was drawn, or which plan price a customer agreed to two years ago. A table that overwrites `price = 24.00` can't answer, so the business reconstructs it from emails and screenshots. The fix isn't keeping history of everything: it's finding the values that change on a schedule, giving them an effective range, and making every question about them carry a date.
 
 ## Two Kinds of Time
 

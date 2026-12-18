@@ -28,13 +28,13 @@ My default is **UUID v7**: a 128-bit ID that starts with a millisecond timestamp
 
 ### Why It Used to Be v4
 
-For most of UUIDs' history, my default was v4. [RFC 4122](https://datatracker.ietf.org/doc/html/rfc4122) (July 2005) defined versions 1 through 5. Of those that don't hash a name, v1 embedded the machine's MAC address and a timestamp laid out so it doesn't sort, which left v4: random, revealing nothing, available everywhere. PostgreSQL 13 [added `gen_random_uuid()`](https://www.postgresql.org/docs/release/13.0/) to core; before that, UUID generation needed the `uuid-ossp` or `pgcrypto` extension.
+For most of UUIDs' history, my default was v4. [RFC 4122](https://datatracker.ietf.org/doc/html/rfc4122) (July 2005) defined versions 1 through 5, and of the ones that don't hash a name, v1 embedded the machine's MAC address and a timestamp that doesn't sort. That left v4: random, revealing nothing, available everywhere. PostgreSQL 13 [added `gen_random_uuid()`](https://www.postgresql.org/docs/release/13.0/) to core; before that, UUID generation needed the `uuid-ossp` or `pgcrypto` extension.
 
 v4's cost was always the index. [RFC 9562](https://datatracker.ietf.org/doc/html/rfc9562#section-2.1) says versions that aren't time-ordered, "such as UUIDv4", have poor database-index locality. Teams built their own time-ordered formats outside the standard, and the RFC counts 16 of them, among them ULID, Twitter's Snowflake, Segment's KSUID and MongoDB's ObjectId. Each fixed the ordering with its own size, encoding and libraries.
 
 RFC 9562 (May 2024) folded that idea into the UUID layout as v7, and that moved my default. v7 keeps everything v4 gave me (generated anywhere, the same 16-byte type, columns and drivers) and fixes the index. [PostgreSQL 18](https://www.postgresql.org/docs/release/18.0/) (released September 25, 2025) generates it with `uuidv7()`, and Go 1.27 has it in the standard library. I still choose v4 when the ID must not reveal when it was created.
 
-Switching an existing table is cheap: the column takes either version without a migration. Rows created before the switch don't sort by time: paging by `id` still returns every row exactly once, but old ones come back in random order.
+Switching an existing table is cheap, because the column takes either version without a migration. Rows created before the switch just don't sort by time: paging by `id` still returns every row exactly once, but the old ones come back in random order.
 
 ## Choosing Something Else
 
@@ -112,13 +112,13 @@ A [UUID v7](https://datatracker.ietf.org/doc/html/rfc9562#section-5.7) puts the 
 ```
 
 - **Generated anywhere.** A client knows an object's ID before the insert, without asking anyone.
-- **Index-friendly.** A database index is a sorted tree. A new v7 sorts after everything before it, so inserts land on the last page; a random key lands anywhere, so the database splits full pages and keeps more of the index in memory. On large tables that's the biggest difference from v4.
+- **Index-friendly.** A database index is a sorted tree, and a new v7 sorts after everything before it, so inserts land on the last page. A random key lands anywhere, so the database splits full pages and keeps more of the index in memory. On large tables that's the biggest difference from v4.
 - **Sorted by creation.** Sorting by `id` is sorting by creation time, which makes cursor pagination simple ([Pagination](/docs/requests/pagination)).
 
 What it costs:
 
 - **It reveals when it was created,** to the millisecond. Usually fine, since `created_at` is in the response anyway. When creation time is sensitive (an anonymous report, a signup that shouldn't be correlated with an event), use v4, as [RFC 9562](https://datatracker.ietf.org/doc/html/rfc9562#section-8) recommends for security-sensitive uses.
-- **Order within a millisecond isn't guaranteed.** Two IDs from the same millisecond share a timestamp, so the random bits decide their order, unless the generator uses one of RFC 9562's monotonic methods (a counter or extra clock precision after the timestamp). If that order matters, use such a generator, or don't depend on it.
+- **Order within a millisecond isn't guaranteed.** Two IDs from the same millisecond share a timestamp, so the random bits decide their order. If that order matters, use a generator with one of RFC 9562's monotonic methods (a counter or extra clock precision after the timestamp), or don't depend on it.
 
 ```sql
 -- PostgreSQL 18+
@@ -274,7 +274,7 @@ The prefix belongs to the public form, not storage. Store the UUID in a `UUID` c
 
 Two encodings for UUIDs are worth knowing:
 
-- **[TypeID](https://github.com/jetify-com/typeid)** is a written [specification](https://github.com/jetify-com/typeid/tree/main/spec) (v0.3.0), "inspired by Stripe IDs": a lowercase prefix of up to 63 letters and underscores, an underscore, then a v7 UUID encoded as 26 characters of lowercase Crockford Base32, ULID's alphabet. The v7 `01932c6c-7616-7590-a8db-cb4b0e4d1c8a` from earlier becomes `user_01jcp6rxgpep8ahpyb9c74t74a`. The suffix is a v7, so TypeIDs still sort by creation time. Jetify maintains the Go and TypeScript implementations; the community maintains others, including Rust's [`type-safe-id`](https://github.com/conradludgate/type-safe-id).
+- **[TypeID](https://github.com/jetify-com/typeid)** is a written [specification](https://github.com/jetify-com/typeid/tree/main/spec) (v0.3.0), "inspired by Stripe IDs". It's a lowercase prefix of up to 63 letters and underscores, an underscore, then a v7 UUID as 26 characters of lowercase Crockford Base32 (ULID's alphabet), so the v7 `01932c6c-7616-7590-a8db-cb4b0e4d1c8a` from earlier becomes `user_01jcp6rxgpep8ahpyb9c74t74a`. Because the suffix is a v7, TypeIDs still sort by creation time. Jetify maintains the Go and TypeScript implementations; the community maintains others, including Rust's [`type-safe-id`](https://github.com/conradludgate/type-safe-id).
 - **[`prefixed_uuids`](https://github.com/minhajuddin/prefixed_uuids)** is a small Go package, also inspired by Stripe, that writes the UUID's 16 bytes in URL-safe base64 after a dot: `user.AZXje_k_dRiprKK-aEY8fg`. The dot is deliberate, since `_` and `-` belong to the base64url alphabet. Prefixes are registered up front, and decoding rejects an unknown prefix or one for the wrong entity.
 
 I use TypeID when IDs cross language boundaries, because a written spec makes a Go service and a TypeScript client produce and accept the same string. Either way the database keeps a plain `UUID` column and the encoding happens at the API boundary. TypeID's [SQL helpers](https://github.com/jetify-com/typeid-sql) can store a prefix and a native UUID side by side, but a column that only holds users doesn't need the word `user` on every row.

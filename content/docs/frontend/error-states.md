@@ -22,7 +22,7 @@ In design review, this checklist catches most problems before code exists. In th
 
 ## Loading Without Layout Shift
 
-The wait decides what to show. Below about a second people barely notice, and a spinner flashing for 200 ms is worse than nothing. NN/g puts the thresholds at 0.1 s (feels instant), 1 s (noticeable, flow kept) and 10 s (attention lost); past 10 s people need a progress indicator with some sense of how long ([response time limits](https://www.nngroup.com/articles/response-times-3-important-limits/)).
+The wait decides what to show. Below about a second people barely notice, so a spinner that flashes for 200 ms is worse than nothing. NN/g puts the thresholds at 0.1 s (feels instant), 1 s (noticeable, flow kept) and 10 s (attention lost); past 10 s people need a progress indicator with some sense of how long ([response time limits](https://www.nngroup.com/articles/response-times-3-important-limits/)).
 
 For page and section loads, I prefer **skeletons** over spinners: placeholder shapes in the layout's real dimensions that show what's coming and reserve the space, so the page doesn't jump when content arrives. That jump is [Cumulative Layout Shift](https://web.dev/articles/cls), a Core Web Vital ([Web Performance](/docs/frontend/web-performance)), and it makes people click the wrong thing. NN/g recommends skeletons for full-page loads under about 10 seconds and spinners for a single module ([skeleton screens](https://www.nngroup.com/articles/skeleton-screens/)).
 
@@ -30,9 +30,7 @@ Two rules prevent common bugs: don't show "No results" while the request is in f
 
 ## Error Messages People Can Act On
 
-Wording (tone, labels, buttons) is in [Interface Writing](/docs/frontend/interface-writing).
-
-"Something went wrong" is the most common error message and the least useful: it doesn't say whether to retry, wait, fix something or give up. Say what happened, plainly, and what to do now.
+"Something went wrong" is the most common error message and the least useful: it doesn't say whether to retry, wait, fix something or give up. Say what happened, plainly, and what to do now. (Tone, labels and buttons are in [Interface Writing](/docs/frontend/interface-writing).)
 
 - **Specific beats generic.** "We couldn't save your changes because the connection dropped. They're still here; try again" says the work is safe and what to do. "Error 500" says nothing.
 - **No blame, no codes in the headline.** NN/g's [error message guidelines](https://www.nngroup.com/articles/error-message-guidelines/) recommend plain language, no words like "invalid" and "illegal", and technical codes kept out of the main message.

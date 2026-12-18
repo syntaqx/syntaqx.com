@@ -104,9 +104,9 @@ Since so many caches key on the exact URL, my rule is that the image URL changes
       title="Product demo">
 ```
 
-The response always has `type` (`photo`, `video`, `link` or `rich`) and `version` (`"1.0"`); `photo` adds `url`, `width` and `height`, while `video` and `rich` add `html`, `width` and `height`. Optional fields include `title`, `author_name`, `provider_name`, `cache_age` and a thumbnail (all three of `thumbnail_url`, `thumbnail_width` and `thumbnail_height` together). Providers must honor the consumer's `maxwidth` and `maxheight`, and the spec says rich HTML should be served in an iframe on another domain to "avoid XSS." Slack, Discord and LinkedIn read oEmbed. The provider registry is [providers.json](https://oembed.com/providers.json).
+I add oEmbed only for things people embed (video, audio, interactive widgets); an ordinary page needs only Open Graph. Slack, Discord and LinkedIn read oEmbed.
 
-I add oEmbed only for things people embed (video, audio, interactive widgets); an ordinary page needs only Open Graph.
+The response always has `type` (`photo`, `video`, `link` or `rich`) and `version` (`"1.0"`); `photo` adds `url`, `width` and `height`, while `video` and `rich` add `html`, `width` and `height`. Optional fields include `title`, `author_name`, `provider_name`, `cache_age` and a thumbnail (all three of `thumbnail_url`, `thumbnail_width` and `thumbnail_height` together). Providers must honor the consumer's `maxwidth` and `maxheight`, and the spec says rich HTML should be served in an iframe on another domain to "avoid XSS." The provider registry is [providers.json](https://oembed.com/providers.json).
 
 ## Generating Images Dynamically
 
@@ -136,7 +136,7 @@ export default async function Image({ params }: { params: Promise<{ slug: string
 
 Constraints to know before designing the template, per the Next.js and [Vercel OG](https://vercel.com/docs/og-image-generation) docs as of October 2026:
 
-- **A CSS subset with flexbox layout.** `ImageResponse` supports "only flexbox and a subset of CSS"; `display: grid` "will not work." Satori, the renderer underneath, gained `display: grid` in 0.37.0 (October 8, 2026, replacing Yoga with Taffy) and WOFF2 fonts in 0.55.0 (October 13, 2026) ([Satori releases](https://github.com/vercel/satori/releases)). But the copy vendored in `next/og` was last bumped on August 14, 2026 ([next.js #97276](https://github.com/vercel/next.js/pull/97276)), so Next.js 16.5.1 (released December 10, 2026) still ships `@vercel/og` 1.0.1 on Satori 0.29.0, which maps `display` only to flex, block (laid out as flex), contents and none, though Satori itself is at 0.64.3 (December 1, 2026). The Next.js page is right for `next/og` today, and I design to it.
+- **A CSS subset with flexbox layout.** `ImageResponse` supports "only flexbox and a subset of CSS"; `display: grid` "will not work." That's still right for `next/og` today, and I design to it. Satori, the renderer underneath, has moved on: it gained `display: grid` in 0.37.0 (October 8, 2026, replacing Yoga with Taffy) and WOFF2 fonts in 0.55.0 (October 13, 2026), and is at 0.64.3 (December 1, 2026) ([Satori releases](https://github.com/vercel/satori/releases)). But `next/og` vendors its own copy, last bumped on August 14, 2026 ([next.js #97276](https://github.com/vercel/next.js/pull/97276)), so Next.js 16.5.1 (released December 10, 2026) still ships `@vercel/og` 1.0.1 on Satori 0.29.0, which maps `display` only to flex, block (laid out as flex), contents and none.
 - **Fonts in TTF, OTF or WOFF,** loaded explicitly; there are no system fonts.
 - **A 500 KB bundle limit,** including fonts and images.
 - **Size limits on the output:** Next.js fails the build for an `opengraph-image` over 8 MB or a `twitter-image` over 5 MB ([Next.js: opengraph-image](https://nextjs.org/docs/app/api-reference/file-conventions/metadata/opengraph-image)).

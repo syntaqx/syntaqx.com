@@ -14,7 +14,7 @@ Coding agents write plausible code fast. Plausible isn't correct. People err too
 Ownership never moves to the agent. A person owns every change as if they'd typed it: the engineer who merged it, or, for an automatic merge, the team whose policy let it through. "The AI wrote it" is not an explanation in a postmortem, any more than "the intern wrote it" would be. Owning doesn't mean reading every line; it means review depth matches risk, and risk is measured, not guessed:
 
 - **Read the diff where it matters.** The one-way-door list (billing, auth, data deletion, migrations, public APIs), and areas where agent changes often fail, get a teammate-grade review: read it, question it, reject what you don't understand.
-- **Let low-risk changes merge on green, once the numbers say so.** A patch or minor dependency update past a minimum release age can merge on required checks alone; a small fix with a test that failed before and passes after, on a green pipeline plus independent review by a different model in a different session. That permission is earned per area from the track record below; [Autonomous Engineering](/docs/development/autonomous-engineering) covers the tiers, policy and safety net.
+- **Let low-risk changes merge on green, once the numbers say so.** A patch or minor dependency update past a minimum release age can merge on required checks alone. A small fix can merge with a test that failed before and passes after, a green pipeline, and an independent review by a different model in a different session. That permission is earned per area from the track record below; [Autonomous Engineering](/docs/development/autonomous-engineering) covers the tiers, policy and safety net.
 - **Keep changes small enough to review.** An agent will happily produce a 3,000-line diff; ask for steps. See [Commits, PRs & Code Review](/docs/development/commits-and-reviews).
 - **Decisions stay human.** Agents can draft a [design doc](/docs/development/design-docs) and its tradeoffs; people choose. A customer-visible change needs a person twice: to approve the plan, and to turn it on after checking a [preview environment](/docs/operations/environments). In between it can merge dark, behind a flag that's off.
 
@@ -45,7 +45,7 @@ An agent only follows rules it can read. Write them where it looks:
 
 ## CI Enforces, Review Confirms
 
-Don't rely on agents remembering rules any more than engineers; that's why linters exist. Make the build fail when they break. Beyond tests, lint and typechecks as [required checks](/docs/delivery/ci-pipelines), add **checks for your own conventions**: every doc has references, links resolve, no response wraps data in an envelope. An agent can't drift from a tested rule.
+Don't rely on agents to remember rules, any more than you'd rely on engineers; that's why linters exist. Make the build fail when a rule breaks. Beyond tests, lint and typechecks as [required checks](/docs/delivery/ci-pipelines), add **checks for your own conventions**: every doc has references, links resolve, no response wraps data in an envelope. An agent can't drift from a tested rule.
 
 ## Run It Before You Believe It
 

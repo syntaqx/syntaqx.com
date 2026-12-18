@@ -7,9 +7,9 @@ tags = ["architecture", "reservations", "booking", "inventory", "concurrency", "
 aliases = ["architecture/reservations-and-holds", "reservations-and-holds"]
 +++
 
-Anything scarce that people pick before they pay works the same way: an appointment slot, a hotel room, a concert seat, a rental car, the last unit of a product, a court booking, a technician's Thursday morning. Between "I want that one" and "it's mine" come minutes of forms, card entry, a signature or a phone call. During them, nobody else can take the thing, and if the customer walks away, it goes back on sale without anyone noticing.
+Anything scarce that people pick before they pay works the same way, whether it's an appointment slot, a concert seat or the last unit of a product. Between "I want that one" and "it's mine" come minutes of forms, card entry, a signature or a phone call. During them, nobody else should be able to take the thing, and if the customer walks away, it should go back on sale without anyone noticing.
 
-That gap causes double-bookings, phantom sold-outs and angry customers. This chapter covers what a hold is, where it lives, how it expires, how it becomes a booking exactly once, and how the database (not the application) refuses a second claim.
+Getting that gap wrong causes double-bookings, phantom sold-outs and angry customers. This chapter covers what a hold is, where it lives, how it expires, how it becomes a booking exactly once, and how the database (not the application) refuses a second claim.
 
 ## Requests, Holds and Bookings
 
@@ -49,7 +49,7 @@ WHERE status = 'confirmed'
 
 A sweeper still marks expired holds `expired`, to declutter queries and record the release, but it's housekeeping. If it stalls for an hour, nothing is stuck: reads already show the slots free.
 
-A stale `held` row still matters to the conflict constraint, which doesn't know about `now()`. So expire conflicting holds in the same transaction as the new claim (below), and a dead hold never blocks a live customer.
+A stale `held` row still matters to the conflict constraint, which doesn't know about `now()`. So expire conflicting holds in the same transaction as the new claim (below), and a dead hold can never block a live customer.
 
 ## Hold Lifetimes Are Policy
 
@@ -155,7 +155,9 @@ A hotel night is one row per room per night; a multi-night stay inserts several 
 
 ### Optimistic Concurrency for Everything Else
 
-Some rules aren't constraints: "a customer may hold at most one slot per day," "a confirmed booking can only move to a slot of equal or greater length," a change that must also reach a vendor. Read the row with its `version`, decide, and write back only if the version hasn't moved (`UPDATE ... WHERE id = $1 AND version = $2`); zero rows means someone else changed it, so reload and decide again ([Transactions & Concurrency](/docs/database/transactions-and-concurrency#optimistic-concurrency)). When the authoritative calendar is someone else's (a channel manager, a vendor's scheduling API), your constraint only protects your copy: call their booking operation, which locks for itself, and treat their conflict response as a normal outcome.
+Some rules aren't constraints: "a customer may hold at most one slot per day," "a confirmed booking can only move to a slot of equal or greater length," a change that must also reach a vendor. Read the row with its `version`, decide, and write back only if the version hasn't moved (`UPDATE ... WHERE id = $1 AND version = $2`); zero rows means someone else changed it, so reload and decide again ([Transactions & Concurrency](/docs/database/transactions-and-concurrency#optimistic-concurrency)).
+
+When the authoritative calendar is someone else's (a channel manager, a vendor's scheduling API), your constraint only protects your copy: call their booking operation, which locks for itself, and treat their conflict response as a normal outcome.
 
 ## Confirming a Hold, Idempotently
 
@@ -173,7 +175,7 @@ UPDATE reservations
 RETURNING *;
 ```
 
-Zero rows has two meanings; the handler reads the row to tell them apart. Already `confirmed` by this request: return the stored result, which makes the retry harmless. `expired` or taken: try to claim the slot again (it may still be free), and if that fails, tell the customer plainly and offer alternatives.
+Zero rows has two meanings, so the handler reads the row to tell them apart. If it's already `confirmed` by this request, return the stored result, which makes the retry harmless. If it's `expired` or taken, try to claim the slot again (it may still be free), and if that fails, tell the customer plainly and offer alternatives.
 
 - **Order payment and confirmation deliberately.** The common sequence is hold, authorize, confirm, capture. If the hold lapsed before authorization succeeded and the slot is gone, void the authorization rather than capture for something you can't deliver. Provider webhooks arrive late and twice, so the handler confirming on `payment succeeded` is idempotent on the provider's event ID ([Webhooks](/docs/api-design/webhooks#consumer-expectations)).
 - **Rescheduling keeps the identity.** Claim the new slot and release the old one in one transaction, so the customer never has neither and history, payments and messages stay attached.

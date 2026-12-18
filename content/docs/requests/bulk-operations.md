@@ -74,18 +74,24 @@ The body is an object, not the bare array [JSON Field Conventions](/docs/request
 
 ### Why `/batch`
 
-`batch` is a reserved word in every collection's URL space, and it's safe for three reasons. Only `POST` is defined on it, and nothing else is a `POST` to `/customers/{customerId}`, so method and path never mean two things. IDs are opaque UUIDs ([Naming Conventions](/docs/api-design/naming-conventions#documentation-placeholders)), so no customer can be called `batch`. And routers match a fixed segment before a parameter, so a `GET /customers/batch` falls through to the single-customer route and gets an ordinary `404`. (Unlike `/comments/statuses`, which [Naming Conventions](/docs/api-design/naming-conventions#lookup-lists) rules out: that would be a `GET`, colliding with `GET /comments/{commentId}`.)
+`batch` is a reserved word in every collection's URL space, and it's safe to reserve:
+
+- **Only `POST` is defined on it,** and nothing else is a `POST` to `/customers/{customerId}`, so method and path never mean two things.
+- **IDs are opaque UUIDs** ([Naming Conventions](/docs/api-design/naming-conventions#documentation-placeholders)), so no customer can be called `batch`.
+- **Routers match a fixed segment before a parameter,** so a `GET /customers/batch` falls through to the single-customer route and gets an ordinary `404`.
+
+That's why it's allowed here and `/comments/statuses` isn't ([Naming Conventions](/docs/api-design/naming-conventions#lookup-lists)): that one would be a `GET`, colliding with `GET /comments/{commentId}`.
 
 Two alternatives look more obviously "not an ID", and both cost more than they buy:
 
-- **`$batch`**, from Microsoft Graph. The shell expands `$` in a URL: `curl https://api.example.com/customers/$batch` in bash or PowerShell silently posts to `/customers/`, the plain create endpoint. A copy-pasted command shouldn't change meaning. It's also a different design: Graph's `$batch` sits at the API root and wraps up to 20 arbitrary requests, each with its own method and URL, a transport envelope rather than a bulk write on one collection.
+- **`$batch`**, from Microsoft Graph. The shell expands `$` in a URL: `curl https://api.example.com/customers/$batch` in bash or PowerShell silently posts to `/customers/`, the plain create endpoint, and a copy-pasted command shouldn't change meaning. Graph's `$batch` is also a different design: it sits at the API root and wraps up to 20 arbitrary requests, each with its own method and URL: a transport envelope, not a bulk write on one collection.
 - **`:batchCreate`**, Google's custom-method syntax (AIP-136). It reads well, but `:` is the path-parameter marker in Express, Gin and httprouter, so the route needs escaping or special-casing in exactly the frameworks people reach for first.
 
 ## Partial Failure
 
 Items are **independent**: each succeeds or fails on its own, and the batch returns `200` as long as it was processed. The HTTP status describes the batch; the per-item `status` describes each item.
 
-Why `200` when some items failed? The batch did what it promised: processed every item and reported on each. A `4xx` for a partly successful batch tells retry logic and monitoring that nothing happened, and a client that retries the whole batch creates the successes twice. WebDAV's `207 Multi-Status` exists for this, but brings an XML body format most HTTP clients don't implement. Graph makes the same call: its batch returns `200` when the batch parses, and says plainly that this doesn't mean the requests inside succeeded.
+It's `200` even when some items failed, because the batch did what it promised: processed every item and reported on each. A `4xx` would tell retry logic and monitoring that nothing happened, and a client that retried the whole batch would create the successes twice. WebDAV's `207 Multi-Status` exists for this, but brings an XML body format most HTTP clients don't implement. Graph makes the same call: its batch returns `200` when the batch parses, and says plainly that this doesn't mean the requests inside succeeded.
 
 | Situation | Response |
 | --------- | -------- |
@@ -95,7 +101,7 @@ Why `200` when some items failed? The batch did what it promised: processed ever
 
 Google's API guidelines go the other way: a synchronous batch create, update or delete must be atomic, and only long-running batches may allow partial success (AIP-233 to AIP-235). That keeps the response simple, but one bad email address rejects the 99 good customers next to it, and the client must find it and resend everything. Bulk writes are mostly syncs and imports of unrelated records, where that's the wrong trade.
 
-Where items must succeed or fail together, the operation isn't a batch but a resource of its own. Moving money between accounts is a [ledger transaction](/docs/money/payment-states) with its entries inside it; an order is created with its lines. One invalid part fails the whole request with `422`, and nothing is written. So `/batch` is always independent, atomicity always has a name in the domain, and no endpoint switches between the two with a flag. Such a flag is the worst of both: the client that forgets it gets partial writes where it expected all-or-nothing, a bug that shows up as an unbalanced ledger, not an error.
+Where items must succeed or fail together, the operation isn't a batch but a resource of its own: moving money between accounts is a [ledger transaction](/docs/money/payment-states) with its entries inside it, and an order is created with its lines. One invalid part fails the whole request with `422`, and nothing is written. So `/batch` is always independent and atomicity always has a name in the domain. No endpoint switches between the two with a flag, because a client that forgets the flag gets partial writes where it expected all-or-nothing, a bug that shows up as an unbalanced ledger, not an error.
 
 ## Inside a Batch
 
@@ -184,7 +190,7 @@ async fn run_creates(db: &PgPool, key: &str, items: &[CustomerInput]) -> Vec<Ite
 
 A retry after a crash replays the finished items and runs only the rest. The batch-level key still goes `in_progress` first, as on any endpoint; give it a lease, so once the crashed attempt's lease expires, the next retry takes the key over instead of getting `409` forever.
 
-Here a batch can be more forgiving than a single request. The idempotency rules store even a `500`, because a single request's `500` means the outcome is unknown. A batch item that fails inside its transaction rolled back, so its outcome is known: nothing happened. Its `500` isn't stored, and a retry with the same key runs it again. An item with a side effect outside the database (a card charge, an email) doesn't get that shortcut; it follows the single endpoint's `in_progress` pattern.
+Here a batch can be more forgiving than a single request. The idempotency rules store even a `500`, because a single request's `500` means the outcome is unknown. A batch item that fails inside its transaction was rolled back, so its outcome is known: nothing happened. Its `500` isn't stored, and a retry with the same key runs it again. An item with a side effect outside the database (a card charge, an email) doesn't get that shortcut; it follows the single endpoint's `in_progress` pattern.
 
 ## Side Effects
 

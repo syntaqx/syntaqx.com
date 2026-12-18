@@ -36,7 +36,7 @@ The same verb means something different on each kind of URL, by design:
 
 ## Link With PUT, Not POST
 
-The two IDs name the link's URL before it exists, which is what `PUT` is for. Its idempotency matters: a retry after a dropped connection is a no-op, while a retried `POST` makes the server call the second link a duplicate or an error, and the client handle a `409` for something that succeeded. A sync job ensuring Alice is on the project is exactly a `PUT`.
+The two IDs name the link's URL before it exists, which is what `PUT` is for. It's also idempotent, which matters on retries: a retried `PUT` after a dropped connection is a no-op. A retried `POST` makes the server treat the second link as a duplicate or an error, so the client has to handle a `409` for something that succeeded. A sync job ensuring Alice is on the project is exactly a `PUT`.
 
 ```http
 PUT /projects/01932c6c-7616-7590-a8db-cb4b0e4d1c8a/collaborators/0194a7f3-2b11-7e80-9c3d-4e8f1a2b5c70
@@ -123,7 +123,7 @@ Expansion lets the client decide how much work the server does, so it gets limit
 - **Authorization applies to every expanded object.** Expanding `customer` on an order the caller can see must not reveal a customer they can't. Forgetting that check here is classic [broken object-level authorization](/docs/security/api-security); an expansion fails exactly as the direct request would.
 - **Expensive relationships stay out.** Anything that calls a slow third party or scans a large table is its own endpoint.
 
-Always embedding makes every response pay for every relationship. JSON:API-style side-loading needs an envelope, which [JSON Field Conventions](/docs/requests/json-conventions) rules out. Clients that need to choose every field want [GraphQL](/docs/api-design/graphql), not an ever-growing `expand`. Stripe popularized `expand`, and its long use there shows it holds up.
+The alternatives are worse. Always embedding makes every response pay for every relationship, and JSON:API-style side-loading needs an envelope, which [JSON Field Conventions](/docs/requests/json-conventions) rules out. Clients that need to choose every field want [GraphQL](/docs/api-design/graphql), not an ever-growing `expand`. Stripe popularized `expand`, and its long use there shows it holds up.
 
 ## Selecting Fields
 
@@ -139,7 +139,7 @@ GET /orders?fields=id,status,amount,currency
 - **Unknown fields are a `422`,** like an unknown expansion, so a typo doesn't silently return less.
 - **Caches key on it.** Each distinct `fields` value is a different response, so random ordering fragments the cache; document a canonical order or sort server-side.
 
-Google's [AIP-157](https://google.aip.dev/157) treats partial responses as optional and prefers a few named views (`BASIC` and `FULL`) over arbitrary field masks, with the rule that a field is never removed from a view. JSON:API's sparse fieldsets do the same per type (`fields[articles]=title,body`). My default is neither until a client measurably needs one, then a few named views if the need is "list" versus "detail"; `fields` is for when clients truly differ. Past that, it's the GraphQL case again.
+My default is neither views nor `fields` until a client measurably needs one. If the need is "list" versus "detail", a few named views are enough: Google's [AIP-157](https://google.aip.dev/157) treats partial responses as optional and prefers views like `BASIC` and `FULL` over arbitrary field masks, with the rule that a field is never removed from a view. `fields` is for when clients truly differ (JSON:API's sparse fieldsets do this per type, `fields[articles]=title,body`). Past that, it's the GraphQL case again.
 
 ## References
 

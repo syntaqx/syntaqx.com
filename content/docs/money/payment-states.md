@@ -8,7 +8,9 @@ tags = ["payments", "state-machines", "ledger", "database"]
 aliases = ["payments/payment-states", "payment-states"]
 +++
 
-With amounts exact and every write [idempotent](/docs/requests/idempotency), the next question is what a payment *is* over its life. This chapter uses card vocabulary (issuer, authorization, capture, clearing, settlement); [How Card Payments Work](/books/payments/card-payments) introduces it and the [Payments Glossary](/books/payments/glossary) defines it. Financial data has two rules: every change of state is explicit, and nothing that happened is ever rewritten. Mistakes are corrected with new entries, as accountants have always done, because the important question about money isn't "what is the balance?" but "why is that the balance?", and only an intact history answers it.
+With amounts exact and every write [idempotent](/docs/requests/idempotency), the next question is what a payment *is* over its life. Financial data has two rules: every change of state is explicit, and nothing that happened is ever rewritten. Mistakes are corrected with new entries, as accountants have always done, because the important question about money isn't "what is the balance?" but "why is that the balance?", and only an intact history answers it.
+
+This chapter uses card vocabulary (issuer, authorization, capture, clearing, settlement); [How Card Payments Work](/books/payments/card-payments) introduces it and the [Payments Glossary](/books/payments/glossary) defines it.
 
 ## Explicit State Machines
 
@@ -37,7 +39,9 @@ A status column any code path can set fails quietly. A late webhook marks a void
 
 ### In-Flight States
 
-A processor call can time out with the outcome unknown. With only before and after states, a retry can't tell which happened. So record the attempt before making it: `authorizing`, `capturing`, `voiding`, each with the idempotency key the request will carry ([Idempotency](/docs/requests/idempotency)). A worker that finds a payment stuck in `capturing` asks the processor about that key, or retries with it, and moves the payment to `captured` or back to `authorized` on the answer. A crash between request and response leaves a record that says so instead of a gap, so nothing is ever "probably captured". The diagram shows only where a payment rests; each arrow that calls a processor passes through one of these states. (A void is the merchant-facing name for an authorization reversal: it releases the issuer's hold.)
+A processor call can time out with the outcome unknown, and with only before and after states, a retry can't tell which happened. So record the attempt before making it: `authorizing`, `capturing`, `voiding`, each with the idempotency key the request will carry ([Idempotency](/docs/requests/idempotency)). The diagram shows only where a payment rests; each arrow that calls a processor passes through one of these states. (A void is the merchant-facing name for an authorization reversal: it releases the issuer's hold.)
+
+A worker that finds a payment stuck in `capturing` asks the processor about that key, or retries with it, and moves the payment to `captured` or back to `authorized` on the answer. A crash between request and response leaves a record that says so instead of a gap, so nothing is ever "probably captured".
 
 ### Settled Is Not Final
 
@@ -124,12 +128,12 @@ Money movement is a **transaction** of two or more **entries** that sum to zero,
 | 3 | `processing_costs` | `+110` |
 | 4 | `platform_revenue` | `+65` |
 
-Why not one `balance` column per merchant? It can be wrong silently. If a bug credits the merchant $48.25 but forgets the fee, a balance column holds the wrong number; in a double-entry ledger the transaction doesn't sum to zero, and the database refuses it. Errors become detectable imbalances instead of balances you have to trust.
+Why not one `balance` column per merchant? Because it can be wrong silently. If a bug credits the merchant $48.25 but forgets the fee, a balance column holds the wrong number; in a double-entry ledger the transaction doesn't sum to zero, and the database refuses it. Errors become detectable imbalances instead of balances you have to trust.
 
 - **Entries are written atomically,** and a constraint rejects any transaction that doesn't balance.
 - **Account balances are the sum of their entries.** A cached balance is fine for reads, but it's derived and can always be rebuilt.
 - **Postings are idempotent.** Each ledger transaction carries the ID of the event that caused it (a capture, a refund) under a unique constraint, so a retried event can't post twice. See [Idempotency](/docs/requests/idempotency).
-- **Entries have a lifecycle too.** In Modern Treasury's ledgers, a transaction is **pending** when expected but not certain (a capture awaiting settlement, a payout not yet confirmed) and **posted** when final enough to count; a pending transaction that never happens is archived, not deleted. That split gives a merchant's pending and available balances: the posted balance is the starting point for the available balance, what can safely be paid out, which [Payouts & Settlement](/books/payments/payouts-and-settlement) defines.
+- **Entries have a lifecycle too.** In Modern Treasury's ledgers, a transaction is **pending** when expected but not certain (a capture awaiting settlement, a payout not yet confirmed) and **posted** when final enough to count; a pending transaction that never happens is archived, not deleted. That split gives a merchant's pending and available balances. The available balance, what can safely be paid out, starts from the posted balance; [Payouts & Settlement](/books/payments/payouts-and-settlement) defines it.
 - **Amounts follow [Money & Amounts](/docs/money/amounts):** integer minor units, explicit currency. Signs live here and only here.
 
 ### A Chart of Accounts

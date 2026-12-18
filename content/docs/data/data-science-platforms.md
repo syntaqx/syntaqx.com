@@ -7,7 +7,7 @@ order = 1278
 tags = ["data", "machine-learning", "mlops", "feature-store", "data-science"]
 +++
 
-A churn model for a SaaS product, a fraud score on card authorizations, a demand forecast for a store, a no-show prediction for a field service schedule, a matchmaking quality model for a game: each starts as a notebook on a laptop and, if it works, ends up deciding things for customers. The platform is everything in between. Without one, every model is a one-off: trained on a CSV nobody can find, deployed by copying a pickle file, and monitored by nobody until a customer complains.
+A churn model, a fraud score on card authorizations, a demand forecast: each starts as a notebook on a laptop and, if it works, ends up deciding things for customers. The platform is everything in between. Without one, every model is a one-off: trained on a CSV nobody can find, deployed by copying a pickle file, and monitored by nobody until a customer complains.
 
 This chapter covers where data scientists work, how work becomes reproducible, how features and models reach production, and how you know they're still right. LLM-powered agents in a product have their own rules ([AI Agents in the Product](/docs/building-blocks/ai-agents)), but many pieces here (evaluation, versioning, monitoring) apply to them too.
 
@@ -22,7 +22,7 @@ Data science needs freedom: ad hoc queries, big joins, throwaway tables, librari
 
 ## Notebooks and Their Pitfalls
 
-Notebooks suit exploration (code, output and narrative together, fast iteration, inline plots) and not anything that must run the same way twice; reproducibility is a known weakness at scale. Pimentel and colleagues studied 1.4 million GitHub notebooks for the characteristics that affect reproducibility ([MSR 2019](https://2019.msrconf.org/details/msr-2019-papers/36/A-Large-scale-Study-about-Quality-and-Reproducibility-of-Jupyter-Notebooks)). In a team, the failures look like this:
+Notebooks suit exploration (code, output and narrative together, fast iteration, inline plots), not anything that must run the same way twice. Reproducibility is their known weakness at scale: Pimentel and colleagues studied 1.4 million GitHub notebooks for what affects it ([MSR 2019](https://2019.msrconf.org/details/msr-2019-papers/36/A-Large-scale-Study-about-Quality-and-Reproducibility-of-Jupyter-Notebooks)). In a team, the failures look like this:
 
 - **Hidden state.** A cell was edited after it ran, or a variable was set in a since-deleted cell. The notebook on disk no longer describes what produced the output on screen.
 - **Out-of-order execution.** Cells were run 1, 4, 2, 4 again. Run top to bottom, the result differs, or it doesn't run.
@@ -36,7 +36,7 @@ A model is reproducible when you can name the code, data and environment that pr
 
 - **Code:** a commit, recorded with every training run.
 - **Environment:** a lockfile and a container image, as in [Containers](/docs/delivery/containers). "It worked with the version I had" is not a version.
-- **Data:** a fixed snapshot of the training set, not a query against changing tables. DVC keeps small metafiles in Git "in lieu of large files" and the data in remote storage ([DVC: Versioning data and models](https://doc.dvc.org/use-cases/versioning-data-and-models)); Delta Lake time travel queries an older table version by number or timestamp ([Delta Lake: Table batch reads and writes](https://docs.delta.io/latest/delta-batch.html)). Time travel is not an archive: Delta keeps the log for 30 days by default, but time travel also needs the data files, and `VACUUM` removes files deleted more than 7 days ago by default, so the reliable window is about a week. Write a training set you need to keep as its own snapshot.
+- **Data:** a fixed snapshot of the training set, not a query against changing tables. DVC keeps small metafiles in Git "in lieu of large files" and the data in remote storage ([DVC: Versioning data and models](https://doc.dvc.org/use-cases/versioning-data-and-models)); Delta Lake time travel queries an older table version by number or timestamp ([Delta Lake: Table batch reads and writes](https://docs.delta.io/latest/delta-batch.html)). Time travel is not an archive, though: write a training set you need to keep as its own snapshot. Delta keeps the log for 30 days by default, but time travel also needs the data files, and `VACUUM` removes files deleted more than 7 days ago by default, so the reliable window is about a week.
 - **Randomness:** seeds recorded and the evaluation set fixed, so a "better" model is better on the same examples.
 
 Erasure applies to training data like any other copy. A training snapshot with personal data has a retention period and is in scope for deletion requests ([Data Retention](/docs/building-blocks/data-retention#erasure-requests)); key snapshots by pseudonymous IDs so they're cheap to filter, and record each model's snapshot so you know which models a deletion touches.

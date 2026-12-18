@@ -29,11 +29,11 @@ With randomizable changes and enough traffic, an experiment is the cleanest proo
 
 ## Cost of Delay
 
-Every prioritization method answers one question: what does it cost to do this later instead of now? Don Reinertsen, as SAFe quotes *The Principles of Product Development Flow*: "If you only quantify one thing, quantify the Cost of Delay" ([SAFe: WSJF](https://framework.scaledagile.com/wsjf)). Black Swan Farming defines it as "a way of communicating the impact of time on the outcomes we hope to achieve" ([Cost of Delay](https://blackswanfarming.com/cost-of-delay/)).
+Every prioritization method answers one question: what does it cost to do this later instead of now? Don Reinertsen's advice in *The Principles of Product Development Flow* is "If you only quantify one thing, quantify the Cost of Delay" (quoted by [SAFe](https://framework.scaledagile.com/wsjf)), and [Black Swan Farming](https://blackswanfarming.com/cost-of-delay/) describes it as a way of communicating how time affects outcomes.
 
-It puts urgency and value in one unit. A valuable feature worth the same next quarter can wait; a smaller one tied to a contract renewal, a regulation or a seasonal peak can't. Asking "what does a month's delay cost?" turns an argument about whose request matters into one about evidence.
+Cost of delay puts urgency and value in one unit. A valuable feature worth the same next quarter can wait; a smaller one tied to a contract renewal, a regulation or a seasonal peak can't. Asking "what does a month's delay cost?" turns an argument about whose request matters into one about evidence.
 
-**CD3 and WSJF** divide cost of delay by duration, so short, valuable jobs go first. Black Swan Farming's CD3, Cost of Delay Divided by Duration, is "a prioritisation/scheduling method that maximises the value delivered in a given time period" ([CD3](https://blackswanfarming.com/cost-of-delay-divided-by-duration/)). Its worked example: three features costing $1,000, $4,000 and $5,000 a week in delay, taking 5, 1 and 2 weeks. In arrival order they cost $69,000 in total delay; by CD3 score, $27,000. SAFe's WSJF is "relative cost of delay divided by the relative job duration", with cost of delay built from "relative user and business value, time criticality, risk reduction and/or opportunity enablement" ([SAFe: WSJF](https://framework.scaledagile.com/wsjf)).
+**CD3 and WSJF** divide cost of delay by duration, so short, valuable jobs go first. Black Swan Farming's [CD3](https://blackswanfarming.com/cost-of-delay-divided-by-duration/) (Cost of Delay Divided by Duration) "maximises the value delivered in a given time period". Its worked example has three features costing $1,000, $4,000 and $5,000 a week in delay, taking 5, 1 and 2 weeks: in arrival order they cost $69,000 in total delay, and by CD3 score $27,000. SAFe's [WSJF](https://framework.scaledagile.com/wsjf) is "relative cost of delay divided by the relative job duration", with cost of delay built from "relative user and business value, time criticality, risk reduction and/or opportunity enablement".
 
 The honest limits:
 
@@ -63,7 +63,7 @@ It's the only method here that starts from the customer's side, so it's a good i
 
 ## OKRs
 
-OKRs, Objectives and Key Results, are a goal-setting method John Doerr's What Matters credits to Andy Grove at Intel: an Objective is "simply what is to be achieved, no more and no less", and Key Results "benchmark and monitor how we get to the Objective" ([What Matters: OKR meaning](https://www.whatmatters.com/faqs/okr-meaning-definition-example)). Google's re:Work guide adds the rules most teams skip ([Set goals with OKRs](https://rework.withgoogle.com/en/guides/set-goals-with-okrs)):
+OKRs (Objectives and Key Results) are a goal-setting method that John Doerr's [What Matters](https://www.whatmatters.com/faqs/okr-meaning-definition-example) credits to Andy Grove at Intel. An Objective is "simply what is to be achieved, no more and no less"; Key Results "benchmark and monitor how we get to the Objective". Google's re:Work guide adds the rules most teams skip ([Set goals with OKRs](https://rework.withgoogle.com/en/guides/set-goals-with-okrs)):
 
 - "Key results should describe outcomes, not activities."
 - "Pick just three to five objectives - more can lead to over-extended teams and a diffusion of effort," with "around three key results per objective."
@@ -74,7 +74,7 @@ Used that way, an objective is the problem and its key results are outcome metri
 
 - **Too many.** Ten objectives per team is a renamed to-do list. Google's own ceiling is three to five.
 - **Output key results.** "Launch self-service rescheduling" is a deliverable that scores 1.0 the day it ships whether or not anyone uses it. If a key result can be completed without the outcome moving, rewrite it as the outcome.
-- **Cascading.** Each layer turns the key results above into its own objectives until the bottom team gets a feature list with percentages. Marty Cagan describes each manager creating "their own organizational objectives, which are then cascaded down to their employees", and says OKRs in companies still run as feature teams "almost certainly prove a waste of time and effort" ([Team Objectives, Overview](https://www.svpg.com/team-objectives-overview/), 2020). Re:Work's alternative is "a mix of top-down and bottom-up suggestions": leadership states the objectives, teams propose the key results they can move.
+- **Cascading.** Each layer turns the key results above into its own objectives until the bottom team gets a feature list with percentages. Marty Cagan says OKRs in companies still run as feature teams "almost certainly prove a waste of time and effort" ([Team Objectives, Overview](https://www.svpg.com/team-objectives-overview/), 2020). Re:Work's alternative is "a mix of top-down and bottom-up suggestions": leadership states the objectives, teams propose the key results they can move.
 - **KPIs relabeled.** A health metric the team already tracks, with no change targeted, isn't a key result. What Matters: OKRs are "measures for change, whereas KPIs are measures of health."
 - **Tied to pay.** Once key results feed performance reviews, everyone sandbags, and the 0.6 to 0.7 target stops meaning anything.
 

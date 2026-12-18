@@ -39,7 +39,7 @@ Per their documentation:
 - **ECS Express Mode** takes a container image and two IAM roles and provisions "a Fargate-based ECS service with a unique accessible URL, load balancer with SSL/TLS, auto scaling policies, monitoring, and networking components," all in your own account and visible there, at no charge beyond the resources ([Amazon ECS Express Mode](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/express-service-overview.html)). Underneath is plain ECS on Fargate, so you can take over any piece later.
 - **Azure Container Apps** is "a serverless platform for running containerized applications without managing the underlying infrastructure," scaling on HTTP traffic, events or any KEDA-supported scaler, and to zero for most apps ([Azure Container Apps overview](https://learn.microsoft.com/en-us/azure/container-apps/overview)).
 
-I'd expect most companies to spend most of their life here: long-lived services, workers and scheduled jobs in your own account, with private networking and your IAM, at provider prices, while the provider patches hosts, runs the orchestrator and collects basic logs and metrics. A few engineers can run dozens of services with nobody whose job is infrastructure.
+I'd expect most companies to spend most of their life here. Long-lived services, workers and scheduled jobs run in your own account, with private networking and your IAM, at provider prices, while the provider patches hosts, runs the orchestrator and collects basic logs and metrics. A few engineers can run dozens of services with nobody whose job is infrastructure.
 
 ## Rung Three: Kubernetes, With a Platform Team
 
@@ -65,7 +65,7 @@ Functions (AWS Lambda, Cloud Run functions, Azure Functions, frontend clouds' ed
 - **Spiky or low traffic:** an internal tool used twice a day, an API with a hundred requests one hour and none the next.
 - **Edge logic:** redirects, header rewrites, auth checks near the user.
 
-The limits are built in. Lambda "is designed for short-lived compute tasks that do not retain or rely upon state between invocations"; a function runs up to 15 minutes, with up to 10,240 MB of memory and synchronous requests and responses up to 6 MB each ([AWS Lambda quotas](https://docs.aws.amazon.com/lambda/latest/dg/gettingstarted-limits.html)). Cold starts slow the first request on a new instance. Connection-heavy work (a connection-limited database, WebSockets) needs a pooler or another home. Hundreds of event-wired functions are a distributed system whose behavior lives in configuration, hard to run locally and to trace without deliberate [tracing](/docs/observability/tracing).
+The limits are built in. Lambda "is designed for short-lived compute tasks that do not retain or rely upon state between invocations"; a function runs up to 15 minutes, with up to 10,240 MB of memory and synchronous requests and responses up to 6 MB each ([AWS Lambda quotas](https://docs.aws.amazon.com/lambda/latest/dg/gettingstarted-limits.html)). Cold starts slow the first request on a new instance. Connection-heavy work (a connection-limited database, WebSockets) needs a pooler or another home. Hundreds of event-wired functions are a distributed system whose behavior lives in configuration: hard to run locally, and hard to trace without deliberate [tracing](/docs/observability/tracing).
 
 My default: functions for glue and spiky edges, a container for the core service. When a web app grows to dozens of functions, one container on rung two is usually simpler, cheaper and faster to debug. [Functions, Isolates & Edge Compute](/books/hosting-and-cloud/functions-and-edge-compute) compares runtimes and meters.
 
@@ -93,7 +93,7 @@ Cloud bills compare easily and mislead badly; the largest cost is rarely on the 
 | **Infrastructure on-call** | Provider | Mostly provider | You | You | You |
 | **Hardware** | Provider | Provider | Provider | Provider | You or a remote-hands contract |
 
-No standards body or neutral survey publishes a headcount per platform, and I won't invent one. [Staffing by Platform](/books/hosting-and-cloud/total-cost-of-ownership#staffing-by-platform) estimates from the task list above, assumptions shown, if a budget needs a number. The shape decides: per-cluster work grows with clusters, per-host work with hosts until automated, and per-service work (alerts, dashboards, policy) on every rung. So Kubernetes looks expensive small and reasonable large, and managed containers stay cheapest in people at every size they fit. [Cost & FinOps](/docs/operations/cost-and-finops) covers the dollars once you've chosen.
+No standards body or neutral survey publishes a headcount per platform, and I won't invent one. If a budget needs a number, [Staffing by Platform](/books/hosting-and-cloud/total-cost-of-ownership#staffing-by-platform) estimates one from the task list above, with its assumptions shown. What decides it is how the work scales: per-cluster work grows with the number of clusters, per-host work with hosts until it's automated, and per-service work (alerts, dashboards, policy) exists on every rung. That's why Kubernetes looks expensive small and reasonable large, while managed containers stay cheapest in people at every size they fit. [Cost & FinOps](/docs/operations/cost-and-finops) covers the dollars once you've chosen.
 
 ## Lock-In and the Exit Path
 

@@ -51,7 +51,7 @@ Clients stop writing `response.data.data`, a resource from a `GET` is byte-for-b
 
 The suffixes and prefixes carry the type: `published_on` has no time component, and `is_active` can't be mistaken for a timestamp.
 
-They name a resource's own fields: what a response returns, and what a create or update request sends. Filters aren't fields. They follow [Filtering & Sorting](/docs/requests/filtering-and-sorting#ranges), where an operator suffix replaces the type suffix (`created_after`, not `created_at_after`), whether in a query string or a [QUERY](/docs/requests/http-query) body.
+These conventions name a resource's own fields: what a response returns, and what a create or update request sends. Filters aren't fields: they follow [Filtering & Sorting](/docs/requests/filtering-and-sorting#ranges), where an operator suffix replaces the type suffix (`created_after`, not `created_at_after`), whether in a query string or a [QUERY](/docs/requests/http-query) body.
 
 ### Enums Are Strings
 

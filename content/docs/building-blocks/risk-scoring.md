@@ -7,7 +7,7 @@ order = 467
 tags = ["architecture", "risk", "fraud", "machine-learning", "decisions", "rules"]
 +++
 
-A payment declined as likely fraud, an account suspended for cheating, a sign-up held for review as a probable bot, a message hidden as spam, a loan, refund or payout delayed for a second look: each is the same machine. Signals go in, rules and a model produce a judgment, and a real person feels the decision, often without being told why. Domains differ in signals and law; the machine and its failures are the same.
+A payment declined as likely fraud, an account suspended for cheating, a sign-up held for review as a probable bot, a message hidden as spam, a loan, refund or payout delayed for a second look: each is the same machine. Signals go in, rules and a model produce a judgment, and a real person feels the decision, often without being told why. Only the signals and the law change from one domain to the next.
 
 My rule: **a score is an input, never a decision; the decision is made by code against thresholds that live in data, recorded with everything that produced it, and measured against outcomes that arrive later.** This chapter is that machine. Domain specifics: payments fraud in [Fraud & Risk](/books/payments/fraud-and-risk), content and conduct in [Trust & Safety](/docs/building-blocks/trust-and-safety), cheating in [Anti-Cheat](/books/gaming/anti-cheat#detection).
 
@@ -58,7 +58,7 @@ A check that can only allow or block forces a choice between letting bad cases t
 | **Review** | Uncertain and valuable enough for a person | A human's time and a delay |
 | **Block** | High risk | A false positive whenever the model is wrong |
 
-A challenge is the most underused outcome: on an uncertain case with the person present, it passes most legitimate users and stops most attacks, where blocking loses the first group and allowing pays for the second. Run the check while the outcome is still possible: before authorization for payments, at sign-up or first action for accounts, plus a cheaper second check when new facts arrive (after the issuer responds, after the first session).
+A challenge is the most underused outcome. On an uncertain case with the person present, blocking loses the legitimate users and allowing pays for the attacks; a challenge passes most of the first and stops most of the second. Run the check while the outcome is still possible: before authorization for payments, at sign-up or first action for accounts, plus a cheaper second check when new facts arrive (after the issuer responds, after the first session).
 
 ## The Decision Record
 

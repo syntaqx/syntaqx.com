@@ -10,7 +10,7 @@ Every screen is mostly words: the button label decides whether someone clicks, t
 
 ## Words Are Design
 
-Content design starts from what someone needs to know or do: "Good content design helps people quickly find out what they need to know or do" ([GOV.UK: understand content design](https://guidance.publishing.service.gov.uk/writing-to-gov-uk-standards/plan-manage-content/understand-content-design)). A flow that needs a paragraph of explanation often needs redesigning. Apple says the same about errors: if language alone can't fix an error that affects many people, rethink the interaction ([Apple HIG: Writing](https://developer.apple.com/design/human-interface-guidelines/writing)).
+Content design starts from what someone needs to know or do ([GOV.UK: understand content design](https://guidance.publishing.service.gov.uk/writing-to-gov-uk-standards/plan-manage-content/understand-content-design)). A flow that needs a paragraph of explanation often needs redesigning. Apple says the same about errors: if language alone can't fix an error that affects many people, rethink the interaction ([Apple HIG: Writing](https://developer.apple.com/design/human-interface-guidelines/writing)).
 
 My default: copy is drafted with the design, in the real component and width, before code review. Lorem ipsum hides a label that wraps, a translation that overflows ([Text Expansion](/docs/frontend/internationalization#text-expansion)) or a step that needs words nobody planned room for.
 
@@ -18,10 +18,10 @@ My default: copy is drafted with the design, in the real component and width, be
 
 Write for someone tired, distracted, reading in a second language or using a screen reader at speed: everyone, sometimes.
 
-- **Short sentences, one idea each.** "Break up copy into short sentences. One idea per sentence" ([GOV.UK Service Manual: writing for user interfaces](https://www.gov.uk/service-manual/design/writing-for-user-interfaces)), and GOV.UK's publishing standards suggest splitting sentences over 25 words ([GOV.UK: clear language](https://guidance.publishing.service.gov.uk/writing-to-gov-uk-standards/writing-guidelines/clear-language/)).
-- **Common words.** "Do not use formal or long words when easy or short ones will do" (same page). "Buy", not "purchase"; "start", not "initiate".
-- **Experts too.** GOV.UK notes that "the more educated the person and the more specialist their knowledge, the greater their preference for plain English", and NN/g's study of domain experts found the same: "even highly educated online readers crave succinct information that is easy to scan" ([NN/g: plain language for experts](https://www.nngroup.com/articles/plain-language-experts/)). A developer tool doesn't get a pass.
-- **Front-load the point.** "Lead with what's most important. Front-load keywords for scanning" ([Microsoft Style Guide: top 10 tips](https://learn.microsoft.com/en-us/style-guide/top-10-tips-style-voice)). People decide from the first words.
+- **Short sentences, one idea each** ([GOV.UK Service Manual: writing for user interfaces](https://www.gov.uk/service-manual/design/writing-for-user-interfaces)). GOV.UK's publishing standards suggest splitting sentences over 25 words ([GOV.UK: clear language](https://guidance.publishing.service.gov.uk/writing-to-gov-uk-standards/writing-guidelines/clear-language/)).
+- **Common words,** not formal or long ones (same page): "Buy", not "purchase"; "start", not "initiate".
+- **Experts too.** GOV.UK notes that the more specialist someone's knowledge, the more they prefer plain English, and NN/g's study of domain experts found the same: highly educated readers want succinct text that's easy to scan ([NN/g: plain language for experts](https://www.nngroup.com/articles/plain-language-experts/)). A developer tool doesn't get a pass.
+- **Front-load the point** and the keywords people scan for ([Microsoft Style Guide: top 10 tips](https://learn.microsoft.com/en-us/style-guide/top-10-tips-style-voice)). People decide from the first words.
 
 WCAG's reading-level criterion, [3.1.5](https://www.w3.org/TR/WCAG22/#reading-level), is AAA: text needing reading ability beyond lower secondary education gets a simpler version or supplemental content. I treat it as a direction, not a gate. Readability formulas are a smoke test; reading aloud, which GOV.UK, Apple and Microsoft all recommend, catches more.
 
@@ -29,8 +29,8 @@ WCAG's reading-level criterion, [3.1.5](https://www.w3.org/TR/WCAG22/#reading-le
 
 Name the action with a verb, specific enough that someone reading only the button knows what they're agreeing to.
 
-- **Verbs, not acknowledgements.** Apple: "When labeling buttons and links, it's almost always best to use a verb", and "just saying 'Send' often works better than 'Let's do it!'" ([Apple HIG: Writing](https://developer.apple.com/design/human-interface-guidelines/writing)). GOV.UK writes button text "describing the action it performs" ([GOV.UK Design System: Button](https://design-system.service.gov.uk/components/button/)): "Save and continue", "Pay", "Sign out".
-- **"OK" only acknowledges.** It's fine for dismissing an informational message. Anywhere it commits something, it hides what's being committed. NN/g's advice is to "name a button to explain what it does", because "an explicit label serves as just-in-time help" ([NN/g: OK-Cancel or Cancel-OK?](https://www.nngroup.com/articles/ok-cancel-or-cancel-ok/)).
+- **Verbs, not acknowledgements.** Apple finds a verb almost always works best for buttons and links: "just saying 'Send' often works better than 'Let's do it!'" ([Apple HIG: Writing](https://developer.apple.com/design/human-interface-guidelines/writing)). GOV.UK writes button text "describing the action it performs" ([GOV.UK Design System: Button](https://design-system.service.gov.uk/components/button/)): "Save and continue", "Pay", "Sign out".
+- **"OK" only acknowledges.** It's fine for dismissing an informational message, but anywhere it commits something, it hides what's being committed. NN/g's advice is to name a button for what it does, because an explicit label works as just-in-time help ([NN/g: OK-Cancel or Cancel-OK?](https://www.nngroup.com/articles/ok-cancel-or-cancel-ok/)).
 - **The button matches the heading.** A dialog titled "Delete project?" has a "Delete project" button, not "Confirm". A "Create invoice" flow ends on a button that creates the invoice.
 - **Links say where they go.** "Learn more about billing", not "Click here". Apple stresses this for screen reader users, who often navigate a list of links out of context.
 - **The accessible name contains the visible text.** If a button reads "Send" on screen, its accessible name must include "Send", or a voice-control user saying "click Send" gets nothing ([WCAG 2.5.3, Label in Name](https://www.w3.org/TR/WCAG22/#label-in-name)). An `aria-label` that rephrases the visible label quietly breaks this.
@@ -41,7 +41,7 @@ Every input gets a visible label saying what to enter; WCAG requires labels or i
 
 - **The label is the question.** "Email address", "When did you move in?". Short, sentence case, no colon, no trailing punctuation ([GOV.UK Service Manual](https://www.gov.uk/service-manual/design/writing-for-user-interfaces)).
 - **Hint text carries format and examples,** below the label, attached with `aria-describedby`, visible while typing: "For example, 27 3 2007".
-- **Placeholders aren't labels.** The W3C says "placeholder text is not a replacement for labels" and notes assistive technologies don't treat it as one ([W3C WAI: Form instructions](https://www.w3.org/WAI/tutorials/forms/instructions/)). NN/g lists why: it disappears when typing starts, so people can't check their work; it's mistaken for a filled-in value; and its default light grey usually fails contrast ([NN/g: placeholders in form fields are harmful](https://www.nngroup.com/articles/form-design-placeholders/)). My default is no placeholder; if used, it holds nothing essential.
+- **Placeholders aren't labels,** and assistive technologies don't treat them as one ([W3C WAI: Form instructions](https://www.w3.org/WAI/tutorials/forms/instructions/)). They also disappear when typing starts, so people can't check their work; they're mistaken for filled-in values; and their default light grey usually fails contrast ([NN/g: placeholders in form fields are harmful](https://www.nngroup.com/articles/form-design-placeholders/)). My default is no placeholder; if used, it holds nothing essential.
 - **Say what's optional, not what's required.** If most fields are required, add "(optional)" to the label of the few that aren't, which works without color or an asterisk legend.
 
 ## Error Messages
@@ -50,7 +50,7 @@ Error structure (what happened, what to do, no blame, keep the input) is in [Err
 
 - **Mirror the question.** For a label of "How many hours do you work a week?", the error is "Enter how many hours you work a week".
 - **Instruction for empty, description for wrong.** An empty field gets an instruction ("Enter your name"); a field in the wrong shape gets a description of the rule ("Name must be 35 characters or less").
-- **Cut the filler.** GOV.UK avoids "please" (it implies a choice), "sorry" (it doesn't fix anything), "valid" and "invalid" (they add nothing) and "oops". Apple likewise finds interjections like "oops!" "can sound insincere".
+- **Cut the filler.** GOV.UK avoids "please" (it implies a choice), "sorry" (it doesn't fix anything), "valid" and "invalid" (they add nothing) and "oops". Apple adds that "oops!" and similar interjections can sound insincere.
 - **Say it positively.** Apple's example: "Use only letters for your name" beats "Don't use numbers or symbols", and "Choose a password with at least 8 characters" beats "That password is too short".
 - **Not every problem is an error message.** GOV.UK doesn't use error messages to say someone is ineligible, lacks permission or hit a service problem; those get a page explaining what happened and what to do next.
 
@@ -58,7 +58,7 @@ WCAG backs the core: an automatically detected error is identified and described
 
 ## Confirm or Undo
 
-A confirmation dialog interrupts everyone to protect the few who misclicked, and stops working once people learn to click through it. NN/g warns "if you cry wolf too many times, people will stop paying attention", and recommends confirmations only for actions with serious consequences, never for routine ones ([NN/g: confirmation dialogs](https://www.nngroup.com/articles/confirmation-dialog/)).
+A confirmation dialog interrupts everyone to protect the few who misclicked, and stops working once people learn to click through it. NN/g recommends confirmations only for actions with serious consequences, never for routine ones, because people stop paying attention to a dialog that cries wolf ([NN/g: confirmation dialogs](https://www.nngroup.com/articles/confirmation-dialog/)).
 
 My default:
 
@@ -76,13 +76,13 @@ For legal commitments or financial transactions, WCAG requires at least one of: 
 
 If the navigation says "Projects", settings says "Workspaces" and the API says `apps`, people assume those are three different things. Use one word per concept everywhere: UI, docs, emails, support macros, and as close as practical in the API.
 
-WCAG requires this for controls: components with the same function across a set of pages "are identified consistently" ([3.2.4, Consistent Identification](https://www.w3.org/TR/WCAG22/#consistent-identification)). Google's style guide asks for "that exact same term elsewhere, including the same capitalization" ([Google: writing for a global audience](https://developers.google.com/style/translation)), and Apple recommends you "create a list of common terms, and reference that list to keep your language consistent".
+WCAG requires this for controls: components with the same function across a set of pages are identified consistently ([3.2.4, Consistent Identification](https://www.w3.org/TR/WCAG22/#consistent-identification)). Google's style guide asks for the exact same term everywhere, capitalization included ([Google: writing for a global audience](https://developers.google.com/style/translation)), and Apple recommends keeping a list of common terms to check your language against.
 
 That list is a **glossary**: each product term, its definition, words not to use for it, and its capitalization. It's short, lives in the repository beside the message catalog, and is the first thing a translator asks for. A prose linter can enforce it: [Vale](https://docs.vale.sh/keys/vocabularies) vocabularies hold an `accept.txt` of terms in their exact case and a `reject.txt` of words to flag, and the same check runs over docs ([Documentation](/docs/development/documentation#docs-as-code)).
 
 ## Sentence Case
 
-Capitalize the first word and proper nouns, and nothing else: "Create project", "Billing settings", "Delete API key". Microsoft's guide makes sentence style the default for titles, headings and UI labels such as button and checkbox names ([Microsoft Style Guide: capitalization](https://learn.microsoft.com/en-us/style-guide/capitalization)); GOV.UK says "Use sentence case everywhere, except for proper nouns" ([GOV.UK Service Manual](https://www.gov.uk/service-manual/design/writing-for-user-interfaces)); Google uses it for headings ([Google: capitalization](https://developers.google.com/style/capitalization)).
+Capitalize the first word and proper nouns, and nothing else: "Create project", "Billing settings", "Delete API key". Microsoft makes sentence style the default for titles, headings and UI labels such as button and checkbox names ([Microsoft Style Guide: capitalization](https://learn.microsoft.com/en-us/style-guide/capitalization)), GOV.UK uses it everywhere except proper nouns ([GOV.UK Service Manual](https://www.gov.uk/service-manual/design/writing-for-user-interfaces)), and Google uses it for headings ([Google: capitalization](https://developers.google.com/style/capitalization)).
 
 Sentence case reads faster, keeps product names distinct from ordinary words, and ends arguments over which words in "Sign In With Your Account" get capitals. Apple is less prescriptive: pick a style per element type and apply it consistently. Either way, decide once in the style guide.
 
@@ -92,7 +92,7 @@ Microsoft says not to use all uppercase for emphasis. If a design wants uppercas
 
 Each kind of quantity has its own page; the writing rules:
 
-- **Numerals in the interface.** Microsoft spells out zero through nine in body text but allows numerals "when you have limited space, such as in tables and UI", and always uses numerals for measurements and percentages ([Microsoft Style Guide: numbers](https://learn.microsoft.com/en-us/style-guide/numbers)). "3 files" scans faster.
+- **Numerals in the interface.** Microsoft spells out zero through nine in body text but allows numerals where space is limited, such as tables and UI, and always uses numerals for measurements and percentages ([Microsoft Style Guide: numbers](https://learn.microsoft.com/en-us/style-guide/numbers)). "3 files" scans faster.
 - **Spell out the month.** "6/12/2017 might be June 12, 2017 or December 6, 2017" (same page). Format dates by locale ([Formatting](/docs/frontend/internationalization#formatting-use-intl-not-strings)), preferring a month name over an all-numeric date. For times ([Time & Date Formats](/docs/fundamentals/time)), name the zone whenever the reader might not be in it.
 - **Avoid K, M and B** in UI unless space forces it, as Microsoft does: machine translation can get them wrong, and the target language may lack the abbreviation.
 - **Money and units come from the data,** never typed into a string: amounts in [Money & Amounts](/docs/money/amounts), measurements in [Units & Quantities](/docs/fundamentals/units-and-quantities), and names and contact details in [Personal Names](/docs/fundamentals/personal-names) and [Phone Numbers & Email Addresses](/docs/fundamentals/phones-and-emails).
@@ -104,7 +104,7 @@ Write translatable copy even in English-only products: it helps everyone reading
 - **Whole sentences in one message.** No `"You have " + n + " items"`: word order differs by language ([Never Concatenate Sentences](/docs/frontend/internationalization#never-concatenate-sentences)). The same goes for building a sentence from a dropdown's value or reusing one fragment ("Delete") in two grammatical roles.
 - **Plurals in ICU MessageFormat,** never a ternary ([Plurals and Grammar](/docs/frontend/internationalization#plurals-and-grammar-icu-messageformat)).
 - **A description for every message:** where it appears and what the placeholders hold. "Open" as a verb on a button and "Open" as a ticket status are different words in most languages, and the translator only sees the string.
-- **No idioms.** "Avoid colloquialisms, idioms, or slang", and "The shorter the sentence, the easier it is to translate" ([Google: writing for a global audience](https://developers.google.com/style/translation)).
+- **No idioms, slang or colloquialisms,** and keep sentences short, since shorter ones are easier to translate ([Google: writing for a global audience](https://developers.google.com/style/translation)).
 - **Room to grow.** Translations usually run longer, short labels most; copy that fits only in English is a layout bug waiting for a locale ([Text Expansion](/docs/frontend/internationalization#text-expansion)).
 
 A catalog entry with its description, in the common message-library shape:
@@ -122,7 +122,7 @@ Lint rules enforce this in review: [eslint-plugin-formatjs](https://formatjs.git
 
 ## A Short Style Guide
 
-Voice is the constant personality; tone adjusts to the moment. Apple says to "determine your app's voice" from who you're talking to and then "match your tone to the context": direct for a serious problem, lighter for a celebration ([Apple HIG: Writing](https://developer.apple.com/design/human-interface-guidelines/writing)). Google asks for a conversational, friendly and respectful voice, and warns off both "super-entertaining" and "super-dry" ([Google: voice and tone](https://developers.google.com/style/tone)). Jokes belong nowhere near an error, a payment or a deletion.
+Voice is the constant personality; tone adjusts to the moment. Apple says to set your app's voice from who you're talking to, then match the tone to the context: direct for a serious problem, lighter for a celebration ([Apple HIG: Writing](https://developer.apple.com/design/human-interface-guidelines/writing)). Google asks for a conversational, friendly and respectful voice, neither super-entertaining nor super-dry ([Google: voice and tone](https://developers.google.com/style/tone)). Jokes belong nowhere near an error, a payment or a deletion.
 
 A style guide people use fits on one page. Mine covers:
 

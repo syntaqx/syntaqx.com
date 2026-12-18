@@ -23,7 +23,7 @@ Format at render time for the viewer: national when viewer and number share a co
 
 ### Parse With libphonenumber
 
-Google's libphonenumber is the standard parser, formatter and validator, in Java, C++ and JavaScript, with community ports listed in its README, including [nyaruka/phonenumbers](https://github.com/nyaruka/phonenumbers) for Go and [rust-phonenumber](https://github.com/1aim/rust-phonenumber) for Rust ([libphonenumber](https://github.com/google/libphonenumber)). It offers two checks:
+Google's [libphonenumber](https://github.com/google/libphonenumber) is the standard parser, formatter and validator. It ships in Java, C++ and JavaScript, and its README lists community ports such as [nyaruka/phonenumbers](https://github.com/nyaruka/phonenumbers) for Go and [rust-phonenumber](https://github.com/1aim/rust-phonenumber) for Rust. It offers two checks:
 
 - **Possible** "quickly guesses whether a number is a possible phone number by using only the length information." Use it while someone types.
 - **Valid** does "full validation of a phone number for a region using length and prefix information." Use it on submit.
@@ -123,7 +123,7 @@ So line type is a dated observation, from a live lookup when it matters. [Twilio
 
 A phone number belongs to whoever answers it today. Send a short-lived one-time code by SMS or voice and ask for it back. That proves control at that moment only; record `verified_at` and the method, and re-verify when the number changes or the use gets riskier.
 
-Keep the code's job narrow. NIST classes the phone network as a *restricted* authenticator: "Use of the PSTN for out-of-band verification is _restricted_," verifiers "SHOULD consider risk indicators (e.g., device swap, SIM change, number porting, other abnormal behavior) before using the PSTN," and "Setting or changing the pre-registered telephone number is considered to be the binding of a new authenticator" ([NIST SP 800-63B-4](https://pages.nist.gov/800-63-4/sp800-63b.html)). Verifying a number for contact is fine; as a sign-in factor it's a last resort ([Multi-Factor Authentication](/docs/security/authentication#multi-factor-authentication)).
+Keep the code's job narrow. Verifying a number for contact is fine; as a sign-in factor it's a last resort ([Multi-Factor Authentication](/docs/security/authentication#multi-factor-authentication)). NIST classes the phone network as a *restricted* authenticator, says verifiers "SHOULD consider risk indicators (e.g., device swap, SIM change, number porting, other abnormal behavior) before using the PSTN," and treats setting or changing the registered number as binding a new authenticator ([NIST SP 800-63B-4](https://pages.nist.gov/800-63-4/sp800-63b.html)).
 
 The verification endpoint is also an open door to your messaging bill. In SMS pumping, "fraudsters take advantage of a phone number input field to receive a one-time passcode" and share revenue from texts to ranges they control ([Twilio: Preventing toll fraud](https://www.twilio.com/docs/verify/preventing-toll-fraud)). Twilio's defenses are the ones I'd build with any provider:
 
@@ -137,7 +137,7 @@ The verification endpoint is also an open door to your messaging bill. In SMS pu
 
 [RFC 5322](https://datatracker.ietf.org/doc/html/rfc5322) defines the address grammar, including quoted local parts, comments and other forms almost nobody uses and many mail systems mishandle. The HTML standard's definition, used by `<input type="email">`, "is a willful violation of RFC 5322": letters, digits, some symbols and dots before the `@`, and dot-separated domain labels of up to 63 characters after it ([WHATWG: Valid email address](https://html.spec.whatwg.org/multipage/input.html#valid-e-mail-address)).
 
-SMTP sets the hard limits ([RFC 5321](https://datatracker.ietf.org/doc/html/rfc5321)): "The maximum total length of a user name or other local-part is 64 octets," a domain is at most 255 octets, and a path at most 256 octets "including the punctuation and element separators," which a verified erratum to RFC 3696 makes a practical address limit of 254 characters ([RFC Errata 1690](https://errata.rfc-editor.org/eid1690)).
+SMTP sets the hard limits ([RFC 5321](https://datatracker.ietf.org/doc/html/rfc5321)): 64 octets for the local part, 255 for the domain, and 256 for the whole path including punctuation. A verified erratum to RFC 3696 turns that into a practical limit of 254 characters per address ([RFC Errata 1690](https://errata.rfc-editor.org/eid1690)).
 
 My default for what to accept:
 
@@ -148,9 +148,14 @@ My default for what to accept:
 
 ### Case, Dots and Plus Tags
 
-Two addresses differing only in case may or may not be one mailbox, and the standards say who decides. RFC 5321: "The local-part of a mailbox MUST BE treated as case sensitive," and "the local-part MUST be interpreted and assigned semantics only by the host specified in the domain part of the address." It also says "exploiting the case sensitivity of mailbox local-parts impedes interoperability and is discouraged," and mail providers treat case as insignificant. Domains are case-insensitive under DNS.
+Two addresses differing only in case may or may not be one mailbox, and only the receiving host decides. RFC 5321 says the local part "MUST BE treated as case sensitive" and is interpreted only by the host in the domain part, but also that relying on that "impedes interoperability and is discouraged," and mail providers treat case as insignificant. Domains are case-insensitive under DNS.
 
-So I keep two values. **The address as entered** is what I send to, byte for byte, because only the receiving host interprets it. **The comparison key** is for uniqueness and lookup: the domain in ASCII form, lowercased, and the local part NFC-normalized, case-folded, then normalized again ([Case-Insensitive Matching](/docs/fundamentals/text-and-unicode#case-insensitive-matching)). For ASCII addresses folding equals lowercasing; for non-ASCII local parts, lowercasing misses matches such as *ß* and *ss*. Folding the local part deliberately departs from RFC 5321, because accounts for `Ana@example.com` and `ana@example.com` are far likelier one confused person than two people. Write the policy down, as OWASP asks: "Document the comparison policy and apply it consistently across registration, login, password reset, recovery, and account linking."
+So I keep two values:
+
+- **The address as entered** is what I send to, byte for byte, because only the receiving host interprets it.
+- **The comparison key** is for uniqueness and lookup: the domain in ASCII form, lowercased, and the local part NFC-normalized, case-folded, then normalized again ([Case-Insensitive Matching](/docs/fundamentals/text-and-unicode#case-insensitive-matching)). For ASCII addresses folding equals lowercasing; for non-ASCII local parts, lowercasing misses matches such as *ß* and *ss*.
+
+Folding the local part deliberately departs from RFC 5321, because accounts for `Ana@example.com` and `ana@example.com` are far likelier one confused person than two people. Write the policy down, as OWASP asks: "Document the comparison policy and apply it consistently across registration, login, password reset, recovery, and account linking."
 
 Dots and plus tags are where I stop normalizing:
 
@@ -215,7 +220,10 @@ Both turn ` Ana.Lima+news@Bücher.Example ` into `ana.lima+news@xn--bcher-kva.ex
 
 ### Internationalized Email
 
-An address can be non-ASCII in two places. An internationalized domain name has an ASCII form (the `xn--` A-label) every mail system can route; browsers "should convert punycode in the domain labels of the value to IDN in the display and vice versa" (WHATWG). The local part can be non-ASCII only under Email Address Internationalization (EAI): [RFC 6530](https://datatracker.ietf.org/doc/html/rfc6530) is the framework, [RFC 6532](https://datatracker.ietf.org/doc/html/rfc6532) allows UTF-8 in headers, and [RFC 6531](https://datatracker.ietf.org/doc/html/rfc6531) adds the `SMTPUTF8` extension so the envelope can carry them. A server that doesn't advertise `SMTPUTF8` can't receive such a message, and the sender must not send it there: a submission agent rewrites it to ASCII where possible, or it bounces.
+An address can be non-ASCII in two places:
+
+- **The domain.** An internationalized domain name has an ASCII form (the `xn--` A-label) every mail system can route; browsers "should convert punycode in the domain labels of the value to IDN in the display and vice versa" (WHATWG).
+- **The local part,** but only under Email Address Internationalization (EAI): [RFC 6530](https://datatracker.ietf.org/doc/html/rfc6530) is the framework, [RFC 6532](https://datatracker.ietf.org/doc/html/rfc6532) allows UTF-8 in headers, and [RFC 6531](https://datatracker.ietf.org/doc/html/rfc6531) adds the `SMTPUTF8` extension so the envelope can carry them. A server that doesn't advertise `SMTPUTF8` can't receive such a message, and the sender must not send it there: a submission agent rewrites it to ASCII where possible, or it bounces.
 
 Support is real and uneven. Gmail began sending to and receiving from addresses with accented and non-Latin characters in 2014, while not yet letting people create them ([Google: A first step toward more global email](https://blog.google/products-and-platforms/products/gmail/a-first-step-toward-more-global-email/)). On the receiving side, ICANN surveys the mail servers of second-level domains across generic TLDs each quarter, and reports that "between 2022 and 2026 the number of domains with UA-ready mail servers increased from approximately 20% to 29%" ([ICANN: Universal Acceptance evaluations](https://www.icann.org/ua-evaluations-en)). That leaves most domains unable to receive such an address, and it excludes country-code TLDs. I haven't found a public measurement of how many sending services and email APIs can submit `SMTPUTF8` mail, so I don't state one. <!-- source-gap: eai-support-share | missing | share of email APIs and sending services that support SMTPUTF8 end to end (receiving-side gTLD share is ICANN-measured) | closes with: a current published survey or measurement of SMTPUTF8 support across major ESPs and email APIs | checked: 2026-12-14 -->
 

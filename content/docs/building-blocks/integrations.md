@@ -9,7 +9,7 @@ tags = ["architecture", "integrations", "oauth", "webhooks", "sync"]
 
 Every product eventually connects to others: the CRM the sales team lives in, the accounting system, a technician's calendar, the storefront sending orders. Each starts as "pull their contacts in" and a weekend of code. A year later there are forty connected customers, tokens expiring at 3 a.m., a provider that changed a field's type in a new API version, and a sync that silently stopped for one tenant in March. Nobody can say which.
 
-The shape that holds up: **a connection is a record with a status, tokens are secrets with one refresher, changes arrive through one idempotent path whatever their source, and their API is a budget you spend deliberately.** This chapter is the client side. Sending webhooks: [Webhooks](/docs/api-design/webhooks). Being an OAuth provider: [API Authentication](/docs/api-design/authentication#oauth-2-0-for-delegated-access). Signing in through another identity provider: [SSO & Federation](/docs/security/sso-and-federation).
+The shape that holds up: **a connection is a record with a status, tokens are secrets with one refresher, changes arrive through one idempotent path whatever their source, and their API is a budget you spend deliberately.** This chapter is the client side; sending webhooks is in [Webhooks](/docs/api-design/webhooks), being an OAuth provider in [API Authentication](/docs/api-design/authentication#oauth-2-0-for-delegated-access), and signing in through another identity provider in [SSO & Federation](/docs/security/sso-and-federation).
 
 ## A Connection Is a Record
 
@@ -43,7 +43,7 @@ CREATE TABLE connections (
 
 ## OAuth: Authorization Code With PKCE
 
-Access to a customer's account elsewhere uses the OAuth 2.0 authorization code grant, and my default is PKCE every time. RFC 9700 (OAuth Security BCP) makes PKCE mandatory for public clients and says "for confidential clients, the use of PKCE is RECOMMENDED"; a server-side integration is a confidential client, and PKCE costs one hash. Use `S256`: RFC 7636 says a client that can use it "MUST use 'S256'". The flow is the one [SSO & Federation](/docs/security/sso-and-federation#openid-connect-is-the-default) draws for sign-in.
+Access to a customer's account elsewhere uses the OAuth 2.0 authorization code grant, and my default is PKCE every time, with `S256`. RFC 9700 (OAuth Security BCP) makes PKCE mandatory for public clients and says "for confidential clients, the use of PKCE is RECOMMENDED". A server-side integration is a confidential client, and PKCE costs one hash, so there's no reason to skip it. RFC 7636 says a client that can use `S256` "MUST use 'S256'". The flow is the one [SSO & Federation](/docs/security/sso-and-federation#openid-connect-is-the-default) draws for sign-in.
 
 What's specific to integrations:
 
@@ -67,7 +67,7 @@ Access and refresh tokens are credentials to your customers' accounts elsewhere.
 
 Refresh tokens renew short-lived access tokens. The trap is concurrency: ten workers syncing one connection all see an expired token and all refresh at once.
 
-That's worse than wasteful, because refresh tokens increasingly rotate. RFC 6749 says that when a new refresh token is issued, "the client MUST discard the old refresh token and replace it with the new refresh token," and RFC 9700 requires refresh tokens for public clients to be sender-constrained or rotated. Under rotation, a server seeing a reused refresh token can't tell your second worker from an attacker, so it "will revoke the active refresh token" (RFC 9700, section 4.14.2). Your own race logs the customer out. Even without rotation, providers cap outstanding refresh tokens: Google has "a limit of 100 refresh tokens per Google Account per OAuth 2.0 client ID," and past it, "creating a new refresh token automatically invalidates the oldest refresh token without warning."
+That's worse than wasteful, because refresh tokens increasingly rotate: each refresh returns a new one, and RFC 6749 says "the client MUST discard the old refresh token and replace it with the new refresh token". RFC 9700 requires refresh tokens for public clients to be sender-constrained or rotated. Under rotation, a server that sees a reused refresh token can't tell your second worker from an attacker, so it "will revoke the active refresh token" (RFC 9700, section 4.14.2), and your own race logs the customer out. Even without rotation, providers cap outstanding refresh tokens: Google has "a limit of 100 refresh tokens per Google Account per OAuth 2.0 client ID," and past it, "creating a new refresh token automatically invalidates the oldest refresh token without warning."
 
 So refresh is **single-flight per connection**: one refresher; everyone else waits and reuses its result. The simplest correct lock is the connection row:
 

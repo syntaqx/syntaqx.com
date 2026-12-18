@@ -8,7 +8,7 @@ tags = ["security", "phishing", "social-engineering", "mfa", "fraud"]
 
 Many breaches start with a person asked, politely or urgently, to do something they're allowed to do: sign in, approve a prompt, reset a password, update a vendor's bank details, install a tool. The attacker borrows someone who can pass the control. So social engineering is a design problem more than a training problem: if one convincing call can move money or reset an administrator's factor, the process is the vulnerability.
 
-AI made this cheaper, not different. Fluent, personalized messages cost nothing, and a voice or face on a video call no longer proves who's speaking. The defenses are unchanged: factors that can't be phished, and verification through a channel the attacker doesn't control. What changed: the old tells (bad grammar, a strange voice) are gone, so a policy that relied on spotting them no longer works.
+AI made this cheaper, not different. Fluent, personalized messages cost nothing, and a voice or face on a video call no longer proves who's speaking. The old tells (bad grammar, a strange voice) are gone, so a policy that relied on spotting them no longer works, but the defenses are unchanged: factors that can't be phished, and verification through a channel the attacker doesn't control.
 
 ## Training Alone Fails
 
@@ -48,7 +48,7 @@ Two attacks beat weaker second factors without a fake page.
 
 ## Business Email Compromise and Payment Fraud
 
-The FBI's IC3 recorded 24,768 business email compromise (BEC) complaints in 2025 with reported losses of $3,046,598,558, up from $2,770,151,146 in 2024 and second only to investment fraud among cyber-enabled fraud losses ([FBI IC3: 2025 Internet Crime Report](https://www.ic3.gov/AnnualReport/Reports/2025_IC3Report.pdf)). IC3 defines it as scams against businesses that regularly make wire transfers, carried out by compromising email, phone numbers or virtual meeting tools.
+The FBI's IC3 defines business email compromise (BEC) as scams against businesses that regularly make wire transfers, carried out by compromising email, phone numbers or virtual meeting tools. It recorded 24,768 BEC complaints in 2025 with reported losses of $3,046,598,558, up from $2,770,151,146 in 2024. Among cyber-enabled fraud, only investment fraud lost more ([FBI IC3: 2025 Internet Crime Report](https://www.ic3.gov/AnnualReport/Reports/2025_IC3Report.pdf)).
 
 The common forms:
 
@@ -83,7 +83,7 @@ My default: **block the device code flow for everyone except a named group that 
 
 A QR code in an email is a link email security can't read, opened on the victim's phone. The FBI's January 2026 FLASH on Kimsuky describes the pattern: QR codes "force victims to pivot from their corporate endpoint to a mobile device, bypassing traditional email security controls," lead to mobile-optimized credential pages impersonating Microsoft 365, Okta or VPN portals, and end in session token theft that bypasses MFA ([FBI FLASH AC-000001-MW](https://www.ic3.gov/CSA/2026/260108.pdf)). Codes also arrive on parking meters, posters and packages.
 
-The defense is the usual one: phishing-resistant MFA so a harvested password and code are useless, device trust so a token replayed from an unknown device fails, and a simple rule: a QR code is never the way to sign in to work. If a message says to scan to log in, go to the site directly.
+The defense is the usual one: phishing-resistant MFA so a harvested password and code are useless, and device trust so a token replayed from an unknown device fails. Add one simple rule: a QR code is never the way to sign in to work. If a message says to scan to log in, go to the site directly.
 
 ## Fake Candidates and Fake Employees
 

@@ -190,7 +190,7 @@ A few hundred rows can stream back in the response. Bigger exports are jobs: the
 
 ## Exporting for Data Portability
 
-Under GDPR Article 20, a person has the right to receive the personal data they provided "in a structured, commonly used and machine-readable format" and have it transmitted to another controller "where technically feasible," when processing is based on consent or a contract and "carried out by automated means." It must not adversely affect others' rights and freedoms. The other data subject rights and their deadlines are in [GDPR](/docs/compliance/gdpr#data-subject-rights).
+Under GDPR Article 20, a person has the right to receive the personal data they provided "in a structured, commonly used and machine-readable format" and have it transmitted to another controller "where technically feasible". The right applies when processing is based on consent or a contract and "carried out by automated means", and it must not adversely affect others' rights and freedoms. The other data subject rights and their deadlines are in [GDPR](/docs/compliance/gdpr#data-subject-rights).
 
 A portability export reuses the export machinery, with differences:
 

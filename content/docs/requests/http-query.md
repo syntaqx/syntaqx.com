@@ -7,7 +7,7 @@ tags = ["api", "http", "query", "rfc10008", "standards"]
 aliases = ["http-query"]
 +++
 
-[RFC 10008](https://www.rfc-editor.org/rfc/rfc10008.html), published June 2026, adds the `QUERY` method: the query goes in the body like `POST`, but the request is **safe and idempotent** like `GET`. It closes the gap [Filtering & Sorting](/docs/requests/filtering-and-sorting) hits: a complex search in the URL fights length limits, encoding and logged filters, and `POST /search` loses caching, automatic retries, and the meaning of "this is a read". The ecosystem is still catching up, so this is how I support `QUERY` now without leaving clients behind.
+[RFC 10008](https://www.rfc-editor.org/rfc/rfc10008.html), published June 2026, adds the `QUERY` method: the query goes in the body like `POST`, but the request is **safe and idempotent** like `GET`. That closes a gap [Filtering & Sorting](/docs/requests/filtering-and-sorting) runs into. A complex search in the URL fights length limits, encoding and filters showing up in logs, while `POST /search` loses caching, automatic retries, and the meaning of "this is a read". The ecosystem is still catching up, so this is how I support `QUERY` now without leaving clients behind.
 
 ## What QUERY Is
 
@@ -24,7 +24,7 @@ Accept: application/json
 }
 ```
 
-Field names, operator suffixes and `sort` are the filtering parameters; a query-string comma list becomes an array. The body can also express what a query string can't, such as nested `any` and `all` groups for `(a AND b) OR c`.
+The body uses the same field names, operator suffixes and `sort` as the query-string filters, with a comma list becoming an array. It can also express what a query string can't, such as nested `any` and `all` groups for `(a AND b) OR c`.
 
 ```http
 HTTP/1.1 200 OK
@@ -57,7 +57,7 @@ Every searchable collection has **one** query model and three ways to send it, a
 
 ### The POST Fallback
 
-A `POST` to the collection with `X-HTTP-Method-Override: QUERY` is handled **exactly** as a `QUERY`:
+A `POST` to the collection with `X-HTTP-Method-Override: QUERY` is handled **exactly** as a `QUERY`. I don't add a separate `POST /payments/search`, which would be a second URL for the same read, with its own docs and drift.
 
 ```http
 POST /payments
@@ -71,8 +71,6 @@ Content-Type: application/json
 - **No side effects, ever.** It runs the read-only `QUERY` handler; an `Idempotency-Key` is ignored.
 - **The header keeps its `X-` prefix.** These docs otherwise drop `X-` ([RFC 6648](https://datatracker.ietf.org/doc/html/rfc6648)), but gateways, SDKs and Google's APIs already send `X-HTTP-Method-Override`, and renaming it would break the clients it exists for.
 - **Responses tell caches the truth.** Intermediaries see a `POST` and won't cache it, and the response says `Cache-Control: private, no-store`. Clients that want caching use the stored query (below).
-
-A separate `POST /payments/search` would be a second URL for the same read, with its own docs and drift.
 
 ## Discovery
 
@@ -123,7 +121,9 @@ Pagination links on `QUERY` responses point at the stored query, so following `r
 
 `QUERY` responses are cacheable, and the cache key **includes the body**, which caches may normalize (key order, whitespace, content encoding) for the key only.
 
-Assume no shared cache understands `QUERY` yet. Send `Cache-Control` as you would for the equivalent `GET`, and rely on the stored-query `GET` URL for CDN caching. A pure computation (hashing the body, say) is the exception: the same input always gives the same answer, so it needs no stored query and its native responses can be `public` and `immutable`; requests through the `POST` override still get `private, no-store`.
+Assume no shared cache understands `QUERY` yet: send `Cache-Control` as you would for the equivalent `GET`, and rely on the stored-query `GET` URL for CDN caching.
+
+The exception is a pure computation (hashing the body, say). The same input always gives the same answer, so it needs no stored query and its native responses can be `public` and `immutable`; requests through the `POST` override still get `private, no-store`.
 
 ## Limitations
 

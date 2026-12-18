@@ -44,7 +44,7 @@ That's the same design as the [consent ledger for notifications](/docs/building-
 
 Consent is enforced in code, at two points.
 
-**On the device, nothing loads until the purpose is granted.** A consent management platform (CMP) shows and stores the choices; your SDK wrapper reads them before initializing any vendor SDK, setting any identifier or sending any event. Google's consent mode shows the two ways vendors handle it. You set a default state for each consent type (`analytics_storage`, `ad_storage`, `ad_user_data`, `ad_personalization`) before any measurement command, then update it when the user chooses. In basic mode Google's tags are prevented "from loading until a user interacts with a consent banner"; in advanced mode they load anyway and, while consent is denied, "send measurements without cookies." Whether cookieless traffic is acceptable is a legal question about your setup, not a vendor setting, so I default to basic: an ungranted SDK doesn't load.
+**On the device, nothing loads until the purpose is granted.** A consent management platform (CMP) shows and stores the choices; your SDK wrapper reads them before initializing any vendor SDK, setting any identifier or sending any event. Google's consent mode shows the two ways vendors handle it: you set a default state for each consent type (`analytics_storage`, `ad_storage`, `ad_user_data`, `ad_personalization`) before any measurement command, then update it when the user chooses. In basic mode Google's tags are prevented "from loading until a user interacts with a consent banner"; in advanced mode they load anyway and, while consent is denied, "send measurements without cookies." Whether cookieless traffic is acceptable is a legal question about your setup, not a vendor setting, so I default to basic: an ungranted SDK doesn't load.
 
 The gate lives in one place:
 
@@ -115,7 +115,7 @@ What follows for telemetry:
 
 The techniques (keyed hashing, generalization, aggregation thresholds, differential privacy) are in [De-identification & Anonymization](/docs/data/de-identification).
 
-Pseudonymization is still worth doing: the EDPB notes its risk reduction may help a controller rely on legitimate interests. And a warehouse breach that exposes behavior keyed by random IDs is far less harmful than one keyed by email.
+Pseudonymization is still worth doing: the EDPB notes its risk reduction may help a controller rely on legitimate interests, and a warehouse breach that exposes behavior keyed by random IDs is far less harmful than one keyed by email.
 
 ## Retention
 

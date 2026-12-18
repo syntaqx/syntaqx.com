@@ -35,7 +35,12 @@ One error handler then works for a `404` from one endpoint and a `422` from anot
 
 ### Why Not RFC 9457 Problem Details?
 
-[RFC 9457](https://datatracker.ietf.org/doc/html/rfc9457) defines a standard error format (`application/problem+json` with `type`, `title`, `status`, `detail`, `instance`). It's a good standard: for an API many teams contribute error types to, its `type` URIs give each kind of error a stable, documented identity. I keep the simpler shape for two reasons. Field-level validation is the error clients most often render, and Problem Details has no standard member for it, so every implementation adds its own extension anyway. And `type` URIs are only valuable if someone maintains the page behind each one; an unmaintained `type` is noise. If an API outgrows `message` and `errors`, Problem Details is where it should go, with `errors` as an extension member.
+[RFC 9457](https://datatracker.ietf.org/doc/html/rfc9457) defines a standard error format (`application/problem+json` with `type`, `title`, `status`, `detail`, `instance`). It's a good standard, and for an API many teams contribute error types to, its `type` URIs give each kind of error a stable, documented identity. I still keep the simpler shape, for two reasons:
+
+- **Field-level validation** is the error clients most often render, and Problem Details has no standard member for it, so every implementation adds its own extension anyway.
+- **`type` URIs are only valuable if someone maintains the page behind each one;** an unmaintained `type` is noise.
+
+If an API outgrows `message` and `errors`, Problem Details is where it should go, with `errors` as an extension member.
 
 ## The Status Code Is the Outcome
 

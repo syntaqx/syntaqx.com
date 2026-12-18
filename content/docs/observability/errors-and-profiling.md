@@ -16,7 +16,7 @@ An error tracker folds each exception, with its stack trace and context, into an
 
 ### Grouping and Fingerprints
 
-Everything depends on grouping. Sentry's model is representative: "A fingerprint is a way to uniquely identify an event, and all events have one," and "Events with the same fingerprint are grouped together into an issue." The default fingerprint comes from the stack trace, and "Sentry only groups by stack trace frames that the SDK reports and associates with your application," falling back to the exception's type and value, then the message. BugSnag groups by "the same error class, file and line number of the top in-project stack frame."
+Everything depends on grouping, and Sentry's model is representative: every event has a fingerprint, and "Events with the same fingerprint are grouped together into an issue." The default fingerprint comes from the application's own stack trace frames, falling back to the exception's type and value, then the message. BugSnag groups by "the same error class, file and line number of the top in-project stack frame."
 
 Default grouping fails both ways:
 
@@ -134,9 +134,9 @@ The CPU profile's blind spot bites: per Datadog, Go's CPU profile doesn't captur
 
 ### Sampling and Overhead
 
-Profilers sample stacks on a timer instead of tracing every call, which keeps them affordable. Go's CPU profiler hard-codes 100 Hz, chosen, per its source, as "frequent enough to produce useful data, rare enough not to bog down the system." Parca's eBPF agent samples stacks "19 times per second per logical CPU."
+Profilers sample stacks on a timer instead of tracing every call, which keeps them affordable: Go's CPU profiler hard-codes 100 Hz, and Parca's eBPF agent samples stacks "19 times per second per logical CPU."
 
-I quote only the specific overhead claims:
+Published overhead claims, where a vendor gives one:
 
 - **Google Cloud Profiler:** CPU and heap profiling overhead is "less than 5 percent" while collecting, and "commonly less than 0.5 percent" amortized, because it profiles one instance at a time for short periods.
 - **The OpenTelemetry eBPF profiler:** "1% CPU and 250MB memory are our upper limits in testing."

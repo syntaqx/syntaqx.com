@@ -7,7 +7,7 @@ order = 1251
 tags = ["telemetry", "analytics", "events", "tracking-plan", "schemas", "identity"]
 +++
 
-A SaaS app wants to know which teams finish onboarding, a store where checkout loses people, a game which level players quit on, a field service app how long a technician spends between arriving and starting work, and a bank how many people abandon an application at the identity check. Each starts as one `track()` call added by whoever needed the number that week. A few years later there are hundreds of event names, several spellings of "signed up", and a funnel nobody trusts.
+Instrumentation usually starts as one `track()` call, added by whoever needed a number that week: which teams finish onboarding in a SaaS app, where a store's checkout loses people, which level players quit on. A few years later there are hundreds of event names, several spellings of "signed up", and a funnel nobody trusts.
 
 Bad instrumentation doesn't break the product; it breaks decisions, and nobody notices until two dashboards disagree in a planning meeting. My approach: start from questions, name and shape events by one convention, hold every event to a versioned schema, keep the tracking plan in the repository, and get identity right before the first dashboard. [Collecting Events](/docs/telemetry/collection) covers getting events off the device reliably, and [Consent & Privacy in Telemetry](/docs/telemetry/consent-and-privacy) covers what you may collect at all.
 
@@ -90,7 +90,9 @@ Context also holds the product's own dimensions. A game adds the build, match an
 
 An event without a schema is a suggestion. Every event type gets a machine-readable schema, validated at collection, with a version that says whether old data still fits.
 
-Snowplow's pipeline is built on this. Its schemas are "self-describing JSON schemas, meaning that they contain metadata about themselves": a `self` block with vendor, name, format and version, referenced by a URI such as `iglu:com.snowplowanalytics.snowplow/page_view/jsonschema/1-0-0` and hosted in an Iglu registry. Events that fail validation go to a failed-events stream instead of being dropped, so they can be fixed and reprocessed. Its versioning is the clearest I know for analytics data: bump the first number for "a breaking change that prevents the new schema from validating historical data," the second for "a change that may prevent the new schema from validating some historical data," and the third for "a change that's compatible with all historical data," such as an optional field.
+Snowplow's pipeline is built on this. Its schemas are "self-describing JSON schemas, meaning that they contain metadata about themselves": a `self` block with vendor, name, format and version, referenced by a URI such as `iglu:com.snowplowanalytics.snowplow/page_view/jsonschema/1-0-0` and hosted in an Iglu registry. Events that fail validation go to a failed-events stream instead of being dropped, so they can be fixed and reprocessed.
+
+Snowplow's versioning is the clearest I know for analytics data: bump the first number for "a breaking change that prevents the new schema from validating historical data," the second for "a change that may prevent the new schema from validating some historical data," and the third for "a change that's compatible with all historical data," such as an optional field.
 
 ```json
 {
@@ -190,7 +192,7 @@ CI checks three things: every schema is valid and its version change matches its
 
 ## Identity
 
-Most analytics questions are about people, and most events arrive before the product knows who the person is. A visitor reads three pricing pages, a player plays a tutorial, a homeowner gets a field service quote, all before any account exists. Identity design decides whether those events attach to the person who later signs up.
+Most analytics questions are about people, and most events arrive before the product knows who the person is: a visitor reads three pricing pages before any account exists. Identity design decides whether those events attach to the person who later signs up.
 
 Three identifiers, with distinct jobs:
 
@@ -236,7 +238,9 @@ Teams often try to make one pipeline serve product events and operational teleme
 | **Metric** | Is something wrong, and how much? | Alerts, dashboards | A number aggregated over time | Months |
 | **Trace** | Where did this request spend its time? | Engineers | A tree of spans | Days, usually sampled |
 
-[Observability](/docs/observability/overview) covers the last three. OpenTelemetry has its own events, "named occurrences at a meaningful point in time" carried as log records with an event name; its naming rules (dot-separated namespaces, snake_case within a component, lowercase) suit operational events. My line: if a product manager or finance analyst will read it, it's a product event with a schema in the tracking plan; if only an engineer debugging the system will, it's operational telemetry with OpenTelemetry conventions. A crash is operational; "the user abandoned the upload after the third failure" is a product event the crash may have caused. Join them through IDs (`session_id`, `request_id`), not by sending one into the other's pipeline.
+My line: if a product manager or finance analyst will read it, it's a product event with a schema in the tracking plan; if only an engineer debugging the system will, it's operational telemetry with OpenTelemetry conventions. [Observability](/docs/observability/overview) covers logs, metrics and traces. OpenTelemetry has its own events, "named occurrences at a meaningful point in time" carried as log records with an event name, and its naming rules (dot-separated namespaces, snake_case within a component, lowercase) suit operational events.
+
+A crash is operational; "the user abandoned the upload after the third failure" is a product event the crash may have caused. Join them through IDs (`session_id`, `request_id`), not by sending one into the other's pipeline.
 
 ## Server Side or Client Side
 

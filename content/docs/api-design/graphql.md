@@ -23,11 +23,11 @@ My rule:
 - **Nullable** for anything resolved separately: a call to another service, a relationship that might be missing, anything behind its own authorization check.
 - **Arguments and input fields** are the opposite: Non-Null whenever required, so the client knows what to send. Relaxing a required argument later is safe; tightening one is breaking.
 
-On outputs it runs the other way: nullable to Non-Null is safe, the reverse breaks every client that assumed a value. Start nullable; tighten when you're sure.
+Output fields evolve the other way: going from nullable to Non-Null is safe, and the reverse breaks every client that assumed a value. So start nullable and tighten when you're sure.
 
 ### Global Object IDs
 
-Give every entity a client might refetch an `id: ID!` unique across the whole schema, not just its type, and a `node(id: ID!)` field that fetches any of them. This Global Object Identification convention lets a normalized client cache store each object once and update it everywhere it appears. The ID is opaque to clients; encoding the type in it (base64 of `Order:1234`, or a prefix like `ord_...`) lets the `node` resolver route without a lookup. A prefix is an option, not my default: these docs use bare UUIDs, and [Identifier Conventions](/docs/fundamentals/identifier-conventions#prefixed-public-ids) covers adding one with TypeID at the API boundary.
+Give every entity a client might refetch an `id: ID!` unique across the whole schema, not just its type, and a `node(id: ID!)` field that fetches any of them. This Global Object Identification convention lets a normalized client cache store each object once and update it everywhere it appears. The ID is opaque to clients. Encoding the type in it (base64 of `Order:1234`, or a prefix like `ord_...`) lets the `node` resolver route without a lookup, but a prefix is an option, not my default: these docs use bare UUIDs, and [Identifier Conventions](/docs/fundamentals/identifier-conventions#prefixed-public-ids) covers adding one with TypeID at the API boundary.
 
 ### Lists Are Connections
 
@@ -123,7 +123,9 @@ For a first-party API, only run queries you've seen before. At build time the cl
 
 ## Authorization at Every Node
 
-The classic GraphQL security bug: `order(id:)` checks that the caller owns the order, but `customer.orders`, `node(id:)` and `search` each return orders through a different path, and one doesn't check. The client picks the path. The fix is structural, as in [Authorization](/docs/security/authorization): check access where the object is loaded, not where the field is declared, so every path to an `Order` goes through one enforcing function. Field-level rules (an `email` only admins see) work the same way, with the field nullable so a denial returns `null` without failing the parent. Test `node` on its own: a universal lookup by ID is [broken object-level authorization](/docs/security/api-security) waiting to happen.
+The classic GraphQL security bug: `order(id:)` checks that the caller owns the order, but `customer.orders`, `node(id:)` and `search` each return orders through a different path, and one doesn't check. The client picks the path, not you.
+
+The fix is structural, as in [Authorization](/docs/security/authorization): check access where the object is loaded, not where the field is declared, so every path to an `Order` goes through one enforcing function. Field-level rules (an `email` only admins see) work the same way, with the field nullable so a denial returns `null` without failing the parent. Test `node` on its own: a universal lookup by ID is [broken object-level authorization](/docs/security/api-security) waiting to happen.
 
 ## Caching
 
@@ -135,7 +137,7 @@ HTTP caching mostly doesn't apply, GraphQL's biggest operational cost versus RES
 
 ## Federation, Carefully
 
-Federation splits one graph across teams: each owns a subgraph, and a router composes them into a supergraph clients query as one API. Apollo Federation is the most widely used implementation; the GraphQL Foundation's Composite Schemas spec is standardizing it, still at Stage 0 (Preliminary), the proposal stage before Draft. It solves a real problem, one server ten teams commit to, at real cost:
+Federation splits one graph across teams: each owns a subgraph, and a router composes them into a supergraph clients query as one API. Apollo Federation is the most widely used implementation. The GraphQL Foundation's Composite Schemas spec is standardizing it, but it's still at Stage 0 (Preliminary), the proposal stage before Draft. Federation solves a real problem (one server that ten teams commit to), but at real cost:
 
 - **A router in every request**, planning queries across subgraphs: critical infrastructure to run, upgrade and observe.
 - **Distributed N+1.** A query spanning three subgraphs makes sequential network hops, and cross-subgraph entity resolution needs DataLoader's batching discipline, now over the network.

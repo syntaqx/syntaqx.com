@@ -26,7 +26,9 @@ Before anyone moves, I give them a taste: run a project end to end, mentor a new
 
 ## What Changes
 
-Output now comes through other people. A new manager's best day used to be shipping something; now it's a week where the team shipped three things without them. That feels like doing nothing, so new managers stay on the critical path, writing release-blocking code or reviewing every PR, which caps the team at their throughput. The job is leverage: hiring well, clear direction, removing obstacles, growing people, a team that works while you're on vacation. Stay technical (design reviews, pairing, incident reports) but off the critical path.
+Output now comes through other people. A new manager's best day used to be shipping something; now it's a week where the team shipped three things without them. That feels like doing nothing, so new managers stay on the critical path, writing release-blocking code or reviewing every PR, and the team can only go as fast as they do.
+
+The job is leverage: hiring well, clear direction, removing obstacles, growing people, a team that works while you're on vacation. Stay technical (design reviews, pairing, incident reports) but off the critical path.
 
 The feedback loop changes too. Code compiles or doesn't, today; whether you handled a hard conversation well shows up months later. New managers need someone telling them how they're doing, because the job won't.
 

@@ -7,9 +7,9 @@ order = 1238
 tags = ["operations", "support", "customer-service", "automation", "tickets"]
 +++
 
-Every other system's failures show up in support. A charge that unlocked nothing, a taken-over account, a decision the customer thinks wrong, an outage at dinner: each becomes a contact from someone frustrated and sometimes not who they claim. Support has a consumer product's volume, the spikes of every launch and incident, and staff who can change accounts and move money. A store's version, where most contacts ask where an order is, is the Commerce volume's [Customer Service](/books/commerce/customer-service).
+Every other system's failures show up in support: a charge that unlocked nothing, a taken-over account, a decision the customer thinks wrong, an outage at dinner. Each becomes a contact from someone frustrated and sometimes not who they claim. Support has a consumer product's volume, the spikes of every launch and incident, and staff who can change accounts and move money, so this page treats it as an engineered system.
 
-This chapter treats support as an engineered system. The staff side of data access is [Support Access & Internal Tools](/docs/security/support-access); the rules for automated agents are in [AI Agents in the Product](/docs/building-blocks/ai-agents).
+The staff side of data access is [Support Access & Internal Tools](/docs/security/support-access), and the rules for automated agents are in [AI Agents in the Product](/docs/building-blocks/ai-agents). A store's version, where most contacts ask where an order is, is the Commerce volume's [Customer Service](/books/commerce/customer-service).
 
 ## Channels
 
@@ -159,14 +159,14 @@ A general-purpose "edit account" screen is an insider incident waiting to happen
 
 Some tickets are bugs; the path to engineering decides how fast they're fixed and whether the customer hears back.
 
-- **Tiers with criteria.** Frontline support answers and acts; a specialist tier handles hard cases and reproduces bugs; engineering gets a ticket only with a reproduction or clear trail ([what a good bug report contains](/docs/quality/defects#the-bug-report)) (account, time, request ID, steps, expected and actual). Write criteria for each hop, so escalation isn't a judgment call under pressure.
+- **Tiers with criteria.** Frontline support answers and acts; a specialist tier handles hard cases and reproduces bugs; engineering gets a ticket only with a reproduction or a clear trail: account, time, request ID, steps, expected and actual ([what a good bug report contains](/docs/quality/defects#the-bug-report)). Write criteria for each hop, so escalation isn't a judgment call under pressure.
 - **One engineering ticket, many customer tickets.** The bug lives in the engineering tracker; every affected customer ticket links to it and moves to `waiting_on_third_party`. When the fix ships, every linked customer gets a macro update the same day.
 - **A severity path to incidents.** When tickets reveal something widespread (many customers, money moving wrongly, data exposed), support declares or joins an incident instead of filing a ticket ([Declare Early](/docs/operations/incident-response#declare-early)), and the incident's communications lead owns customer updates.
 - **An agreed response clock.** Engineering commits to triage escalations within a stated time per priority, and support reports on it. Escalations that wait a week teach support to stop escalating.
 
 ## Complaints With Legal Clocks
 
-Some contacts are complaints a regulator, bank partner or card network expects handled on a deadline. For consumer electronic fund transfers in the US, Regulation E gives the consumer 60 days after the statement to report an error, and the institution must determine whether an error occurred within 10 business days, or up to 45 days if it provisionally credits the account within those 10 business days ([12 CFR 1005.11](https://www.law.cornell.edu/cfr/text/12/1005.11)). Card complaints often become disputes, with their own process; privacy requests, accessibility complaints and regulated-industry complaints have their own clocks.
+Some contacts are complaints a regulator, bank partner or card network expects handled on a deadline. For consumer electronic fund transfers in the US, Regulation E gives the consumer 60 days after the statement to report an error. The institution then has 10 business days to determine whether an error occurred, or up to 45 days if it provisionally credits the account within those 10 business days ([12 CFR 1005.11](https://www.law.cornell.edu/cfr/text/12/1005.11)). Card complaints often become disputes, with their own process; privacy requests, accessibility complaints and regulated-industry complaints have their own clocks.
 
 - **Tag complaints as complaints,** with a category, owner and outcome, so patterns surface and partner reports write themselves.
 - **Store the deadline on the ticket** at creation, computed from the rule and its inputs, not on read ([Deadlines Are Computed and Stored](/docs/building-blocks/rules-as-data#deadlines-are-computed-and-stored)).

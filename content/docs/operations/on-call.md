@@ -14,16 +14,15 @@ Every alert from [Observability](/docs/observability/overview) and every fast [S
 - **The team that ships the service carries its pager.** A team paged for its own bugs fixes them; a team that hands the pager to someone else ships them.
 - **One-week shifts,** primary and secondary, handed off on a weekday morning, never on a Friday evening. A week builds context on what's flaky and is short enough to recover from.
 - **Enough people.** Around the clock at one site takes about eight engineers; two sites splitting the day by time zone, about six each ([Google SRE Book](https://sre.google/sre-book/being-on-call/)). Fewer, and people can't recover between shifts, and tired engineers make slow, bad decisions at the worst time.
-- **Follow the sun when you can.** Nights are the exception, not the job.
 - **On-call is the shift's main work.** Feature work is a bonus; the rest goes to toil and alert hygiene.
 
 ## On-Call for Small Teams
 
-[Team Structure](/docs/leadership/team-structure) sizes a team at five to nine people, the team that ships a service carries its pager, and a 24/7 rotation at one site takes about eight. Most teams can't have both, so I pick from these, in order:
+[Team Structure](/docs/leadership/team-structure) sizes a team at five to nine people, but a 24/7 rotation at one site takes about eight, so most teams can't carry their own pager around the clock. I pick from these, in order:
 
 - **Page at night only for what can't wait.** Most services don't need a 3am response. Page around the clock only for SLOs whose burn hurts customers within hours; everything else becomes a business-hours ticket, best-effort outside them. The SRE Workbook's examples route a failing backup to a ticket during work hours and put lower priorities on "the next business day" ([Google SRE Workbook: On-Call](https://sre.google/workbook/on-call/)).
 - **Share one out-of-hours rotation across teams.** Two or three small teams that each keep their business-hours pager can pool nights and weekends. It works only if every service has a runbook another team can follow, and escalation reaches the owning team when the runbook runs out.
-- **Follow the sun when the company spans time zones.** Two sites each covering their own daytime remove night shifts; the SRE Book puts a reasonable minimum at six engineers per site.
+- **Follow the sun when the company spans time zones.** Two sites each covering their own daytime remove night shifts, so nights are the exception, not the job; the SRE Book puts a reasonable minimum at six engineers per site.
 - **Buy coverage for the first response.** A vendor, MSP or NOC can acknowledge, triage, run runbook steps and escalate to the team. It doesn't own the service, so it only works for well-documented alerts.
 
 Whichever you pick, pay for it. Out-of-hours on-call is work: Google offers "time-off-in-lieu or straight cash compensation, capped at some proportion of overall salary," and the cap also limits how much on-call any one person takes ([Google SRE Book: Being On-Call](https://sre.google/sre-book/being-on-call/)).

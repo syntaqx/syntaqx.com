@@ -16,7 +16,7 @@ Selling in the customer's own currency raises conversion and approval rates, and
 | **Presentment** | The customer's: what they see and are charged | €49.00 |
 | **Settlement** | Yours: what lands in your bank account | $53.12 |
 
-Often there's a third, the cardholder's billing currency. Charge in euros to a card billed in Swiss francs, and the issuer converts again, and that conversion and its fee are between the cardholder and their bank ([Stripe](https://docs.stripe.com/currencies) describes all three). Presenting in the card's billing currency avoids that second conversion and the statement surprise.
+Often there's a third, the cardholder's billing currency. Charge in euros to a card billed in Swiss francs and the issuer converts again; that conversion and its fee are between the cardholder and their bank ([Stripe](https://docs.stripe.com/currencies) describes all three). Presenting in the card's billing currency avoids that second conversion and the statement surprise.
 
 ## Who Takes the Exchange Risk
 
@@ -75,7 +75,9 @@ In the ledger, a conversion is a balanced transaction in each currency: entries 
 
 ## Refunds and FX Gains and Losses
 
-Refund in the **presentment** currency, for the original amount: the customer paid €49.00, so they get €49.00 back whatever the dollar did. "The equivalent of $53.12 at today's rate" differs from what they paid, reads as an error and invites a dispute. So the settlement side moves: if the euro strengthened, returning €49.00 costs more than the $53.12 you received, and the difference lands somewhere:
+Refund in the **presentment** currency, for the original amount: the customer paid €49.00, so they get €49.00 back whatever the dollar did. "The equivalent of $53.12 at today's rate" differs from what they paid, reads as an error and invites a dispute.
+
+So the settlement side moves instead: if the euro strengthened, returning €49.00 costs more than the $53.12 you received, and the difference lands somewhere:
 
 - **Record it explicitly** as an FX gain or loss entry in its own ledger account, not hidden in the refund amount.
 - **Store the refund's own rate and settlement amount,** like the payment, so it's as explainable as the charge.

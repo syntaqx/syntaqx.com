@@ -45,7 +45,7 @@ Measure what users feel, as close to them as you can (the load balancer or clien
 
 ## Error Budget Policy
 
-The budget matters only if spending it changes behavior. Write the policy before you need it:
+The budget matters only if spending it changes behavior. Without a policy it's just a dashboard: feature work continues while reliability burns, and the argument happens after the outage. Write the policy before you need it, so shipping versus stability is a rule agreed in advance, not whoever argues loudest:
 
 | Budget remaining | What happens |
 | ---------------- | ------------ |
@@ -54,8 +54,6 @@ The budget matters only if spending it changes behavior. Write the policy before
 | Exhausted | Feature releases freeze for that service. Work goes to reliability until the budget recovers |
 
 Exceptions (a security fix, a regulatory deadline) are allowed and written down. Any single incident burning more than 20% of the budget gets a [postmortem](/docs/operations/incident-response), even if nobody noticed.
-
-Without a policy, the budget is just a dashboard: feature work continues while reliability burns, and the conversation happens after the outage. With one, shipping versus stability is a rule agreed in advance, not whoever argues loudest.
 
 ## Alerting on Burn Rate
 

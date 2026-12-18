@@ -9,8 +9,6 @@ tags = ["observability", "opentelemetry", "collector", "kubernetes", "operations
 
 The OpenTelemetry Collector sits between your services and telemetry storage. It receives traces, metrics and logs, processes them (Kubernetes metadata, redaction, sampling, batching) and exports them to one or more backends. It makes [instrumentation](/docs/observability/opentelemetry) portable: services send OTLP to a nearby Collector, and backend choice, credentials, sampling and redaction live in its configuration instead of in every service.
 
-This page covers where Collectors run, an annotated configuration, which build to run, not losing data, monitoring, security and fleet management.
-
 ## The Pipeline Model
 
 A Collector configuration declares components and then wires them into pipelines, one per signal ([configuration](https://opentelemetry.io/docs/collector/configuration/)):
@@ -36,7 +34,7 @@ The [deployment docs](https://opentelemetry.io/docs/collector/deploy/) describe 
 | Gateway | Services or agents send to a central, load-balanced Collector tier | Credentials, redaction and policy in one place |
 | Agent and gateway | Agents on each host forward to a gateway tier | My default in production beyond a couple of hosts |
 
-The agent-to-gateway page gives the reasoning: "agent configurations stay small and focused, while central processors handle the heavier collection tasks"; "gateways can see the full picture, including complete traces, and can be independently scaled"; and "gateways become a stable egress point that can handle retries and manage credentials." The gateway docs list the cost: "one more thing to maintain and that can fail," "added latency in case of cascaded collectors" and "higher overall resource usage."
+Agent and gateway together keep agent configs small, while the gateway sees complete traces, scales on its own and becomes "a stable egress point that can handle retries and manage credentials." The cost, per the gateway docs, is "one more thing to maintain and that can fail," extra latency from cascading Collectors, and higher overall resource usage.
 
 **DaemonSet or sidecar.** On Kubernetes the agent is usually a DaemonSet: one per node, reading node and pod metrics and container log files, receiving OTLP from every pod on the node. A sidecar costs a Collector per replica and is for exceptions: a workload needing its own pipeline or credentials, or a serverless container platform with no node for a DaemonSet. The [Operator](/docs/observability/opentelemetry#the-kubernetes-operator) manages either through its `OpenTelemetryCollector` resource and `mode` field.
 
@@ -106,7 +104,7 @@ service:
 
 The lines that matter most:
 
-- **`memory_limiter` first.** Its README: "the best practice is to add it as the first processor in a pipeline," and recommends a `check_interval` of 1 second. Above its soft limit it starts "refusing the data," pushing back on the receiver (and the SDK, which retries); above the hard limit it also forces garbage collection. Without it, a traffic spike becomes an out-of-memory kill that loses everything in memory. Percentages track the container's memory limit; `limit_mib` and `spike_limit_mib` are the fixed alternative.
+- **`memory_limiter` first.** Its README says "the best practice is to add it as the first processor in a pipeline," with a `check_interval` of 1 second. Above its soft limit it starts "refusing the data," which pushes back on the receiver (and the SDK, which retries); above the hard limit it also forces garbage collection. Without it, a traffic spike becomes an out-of-memory kill that loses everything in memory. Percentages track the container's memory limit; `limit_mib` and `spike_limit_mib` are the fixed alternative.
 - **`batch` after it.** The batch processor "should be defined in the pipeline after the `memory_limiter` as well as any sampling processors," so it batches only what survives. Defaults: `send_batch_size` 8,192, `timeout` 200ms. Exporters can also batch in their sending queue (`sending_queue` with a `batch` block); a 2026 proposal to deprecate the batch processor for that was closed without merging, so both are supported and I use the processor until the project decides.
 - **Endpoints bound explicitly.** "From Collector v0.110.0, the default host for all servers in Collector components is localhost," so a containerized Collector receives nothing from other pods until you bind it to the pod IP.
 - **`k8sattributes` needs RBAC** to read pods and namespaces. Without it the processor runs and adds nothing.
@@ -216,7 +214,7 @@ The routing layer is stateless and scales freely; the sampling layer (a Stateful
 
 ## Distributions and Building Your Own
 
-The project ships several [distributions](https://opentelemetry.io/docs/collector/distributions/): `otelcol` (core), `otelcol-contrib` (nearly every component), `otelcol-k8s`, `otelcol-otlp` and an eBPF profiler build. Contrib is convenient but carries hundreds of unused components, each adding attack surface and binary size. OpenTelemetry's security guidance recommends "limiting the set of components in your Collector configuration to only those you need," and the contrib README encourages users "to build their own custom distributions" with only "the components they need."
+The project ships several [distributions](https://opentelemetry.io/docs/collector/distributions/): `otelcol` (core), `otelcol-contrib` (nearly every component), `otelcol-k8s`, `otelcol-otlp` and an eBPF profiler build. Contrib is convenient but carries hundreds of unused components, each adding attack surface and binary size, so OpenTelemetry's security guidance recommends "limiting the set of components in your Collector configuration to only those you need" (the contrib README likewise encourages custom distributions).
 
 The [OpenTelemetry Collector Builder](https://opentelemetry.io/docs/collector/extend/ocb/) (`ocb`) builds one from a manifest:
 

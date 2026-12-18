@@ -76,7 +76,7 @@ The three that bite interface work first ([Text & Unicode](/docs/fundamentals/te
 
 ## Pseudo-Localization in CI
 
-[Pseudo-localization](https://learn.microsoft.com/en-us/globalization/methodology/pseudolocalization) generates a fake locale from English: accented characters ("Ŝåṽé"), about 40% padding to simulate expansion, and brackets around each string, which can catch most i18n bugs before anything is translated. Unaccented text was never externalized; a missing closing bracket means truncation; a bracket pair mid-sentence reveals concatenation. The `en-XA` (accents) and `en-XB` (bidirectional) pseudo-locales exist for this. Run the UI in one in CI with screenshot or end-to-end tests, so these bugs fail the build instead of a release ([Localization Checks](/docs/quality/cross-platform-testing#localization-checks)).
+[Pseudo-localization](https://learn.microsoft.com/en-us/globalization/methodology/pseudolocalization) generates a fake locale from English: accented characters ("Ŝåṽé"), about 40% padding to simulate expansion, and brackets around each string. That can catch most i18n bugs before anything is translated: unaccented text was never externalized, a missing closing bracket means truncation, and a bracket pair mid-sentence reveals concatenation. The `en-XA` (accents) and `en-XB` (bidirectional) pseudo-locales exist for this. Run the UI in one in CI with screenshot or end-to-end tests, so these bugs fail the build instead of a release ([Localization Checks](/docs/quality/cross-platform-testing#localization-checks)).
 
 ## What Not to Translate
 

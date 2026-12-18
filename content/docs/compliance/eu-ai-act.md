@@ -46,7 +46,16 @@ Two routes lead to high-risk (Article 6):
 
 The Annex III entries a SaaS product is most likely to hit: recruitment or selection of candidates and decisions on promotion, termination or task allocation (point 4); admission, assessment and proctoring in education (point 3); and creditworthiness, credit scoring (fraud detection excepted) and risk pricing for life and health insurance (point 5). Article 6(3) exempts an Annex III system that doesn't pose a significant risk, such as one performing a narrow procedural task or preparing a human assessment, but a system that profiles natural persons is always high-risk.
 
-High-risk providers carry the heavy load: risk management, data governance, technical documentation, logging, human oversight, accuracy and robustness, conformity assessment and registration. Deployers of high-risk systems (Article 26) must follow the provider's instructions, assign human oversight to people with the competence and authority to exercise it, monitor operation and report risks and serious incidents, keep logs under their control for at least six months, tell workers' representatives and affected workers before using one at work, and tell people when an Annex III system makes or assists decisions about them. Public bodies, private entities providing public services, and deployers doing credit scoring or life and health insurance pricing also owe a fundamental rights impact assessment (Article 27).
+High-risk providers carry the heavy load: risk management, data governance, technical documentation, logging, human oversight, accuracy and robustness, conformity assessment and registration. Deployers of high-risk systems (Article 26) must:
+
+- Follow the provider's instructions.
+- Assign human oversight to people with the competence and authority to exercise it.
+- Monitor operation and report risks and serious incidents.
+- Keep logs under their control for at least six months.
+- Tell workers' representatives and affected workers before using one at work.
+- Tell people when an Annex III system makes or assists decisions about them.
+
+Public bodies, private entities providing public services, and deployers doing credit scoring or life and health insurance pricing also owe a fundamental rights impact assessment (Article 27).
 
 ### Transparency Obligations (Article 50)
 

@@ -33,7 +33,7 @@ When unsure, pick the higher one; downgrading is free. Anything touching money o
 
 ## Roles
 
-The structure descends from the [Incident Command System](https://training.fema.gov/emiweb/is/icsresource/) US emergency services built for wildfires: one person commands, others execute. [Google](https://sre.google/sre-book/managing-incidents/) and [PagerDuty](https://response.pagerduty.com/) base theirs on it.
+One person commands, others execute. The structure comes from the [Incident Command System](https://training.fema.gov/emiweb/is/icsresource/) of US emergency services, which [Google](https://sre.google/sre-book/managing-incidents/) and [PagerDuty](https://response.pagerduty.com/) also build on.
 
 | Role | Owns | Doesn't |
 | ---- | ---- | ------- |
@@ -48,13 +48,11 @@ The structure descends from the [Incident Command System](https://training.fema.
 
 ## Mitigate First, Diagnose Later
 
-Stop the impact first; understanding can wait.
+Stop the impact first; understanding can wait. If confirming a theory takes thirty minutes and rolling back takes two, roll back: if it didn't help, you lost two minutes and learned something.
 
 - **Roll back first if a deploy is plausibly involved.** A rollback is fast, practiced and reversible ([Deployment Strategies](/docs/delivery/deployment-strategies)); proving the deploy caused it takes longer than undoing it.
 - **Use the switches you built for this:** kill-switch [feature flags](/docs/delivery/feature-flags), shedding load, failing over, blocking an abusive client.
 - **Keep evidence cheaply:** note the time and action, grab logs if it's quick, then act.
-
-If confirming a theory takes thirty minutes and rolling back takes two, roll back. If it didn't help, you lost two minutes and learned something.
 
 ## One Channel, One Timeline
 
@@ -64,13 +62,15 @@ If confirming a theory takes thirty minutes and rolling back takes two, roll bac
 
 ## Communicate on a Clock
 
-Silence reads as "they don't know" or "they don't care", and both cost more trust than the outage. Post the first update fast, even if it only says "we're investigating elevated errors on checkout". Give every update a next-update time and keep it even when nothing changed: "no change; next update at 14:30 UTC" is a real update. [Write for the reader](/docs/leadership/communication): customers need impact and workaround, executives need exposure and expected duration, nobody outside needs your connection-pool hypothesis. The communications lead writes them so the fixers aren't interrupted.
+Silence reads as "they don't know" or "they don't care", and both cost more trust than the outage. Post the first update fast, even if it only says "we're investigating elevated errors on checkout". Give every update a next-update time and keep it even when nothing changed: "no change; next update at 14:30 UTC" is a real update.
+
+[Write for the reader](/docs/leadership/communication): customers need impact and workaround, executives need exposure and expected duration, nobody outside needs your connection-pool hypothesis. The communications lead writes them so the fixers aren't interrupted.
 
 ## Escalate Early
 
 Escalation costs another team some time; not escalating costs customers the outage. Page the owners when the cause looks like their system instead of debugging it for them. Escalate when there's no progress after a set time (30 minutes for a SEV1), when the blast radius grows or touches security, data or money, and when a decision is above the responders' authority, like taking a feature offline.
 
-A security incident adds its own steps: evidence to preserve, an attacker who may be watching, counsel, and notification clocks. Escalate into that playbook as soon as security looks involved: [Security Incidents & Breaches](/docs/security/breach-response).
+As soon as security looks involved, escalate into [Security Incidents & Breaches](/docs/security/breach-response), which adds evidence to preserve, an attacker who may be watching, counsel, and notification clocks.
 
 ## Closing
 

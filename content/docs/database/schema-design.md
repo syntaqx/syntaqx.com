@@ -58,10 +58,10 @@ Postgres reports a violation with an SQLSTATE in class 23 (`23505` unique_violat
 
 ### What Each One Doesn't Do
 
-- **`CHECK` sees only the current row.** "PostgreSQL does not support `CHECK` constraints that reference table data other than the new or updated row being checked." A check that calls your own function isn't rechecked when the function changes: Postgres "will not notice if there are rows in the table that now violate the `CHECK` constraint" ([Constraints](https://www.postgresql.org/docs/current/ddl-constraints.html)). Rules across rows need unique or exclusion constraints, or a serializable transaction.
+- **`CHECK` sees only the current row.** It can't reference other rows, and a check that calls your own function isn't rechecked when the function changes, so existing rows can quietly violate it ([Constraints](https://www.postgresql.org/docs/current/ddl-constraints.html)). Rules across rows need unique or exclusion constraints, or a serializable transaction.
 - **`UNIQUE` lets nulls through.** By default "two null values are not considered equal," so any number of rows can have a null in a constrained column. Add `NULLS NOT DISTINCT` when one null should be the limit ([Constraints](https://www.postgresql.org/docs/current/ddl-constraints.html)).
-- **Foreign keys don't index the child.** The declaration "does not automatically create an index on the referencing columns," and deleting a parent without one scans the child table ([Constraints](https://www.postgresql.org/docs/current/ddl-constraints.html)). Index every foreign key column ([Naming Conventions](/docs/database/naming-conventions#keys)).
-- **Exclusion constraints need GiST.** GIN can't back one, and B-tree or hash add nothing over a unique constraint, "so in practice the access method will always be GiST or SP-GiST" ([CREATE TABLE](https://www.postgresql.org/docs/current/sql-createtable.html)). Equality on a plain column inside one needs `btree_gist`; worked examples are effective-dated rows ([Effective Dating & History](/docs/database/temporal-data)) and bookings ([Exclusion Constraints for Time](/docs/building-blocks/reservations-and-holds#exclusion-constraints-for-time)).
+- **Foreign keys don't index the child.** Postgres doesn't index the referencing columns for you, and deleting a parent without that index scans the child table ([Constraints](https://www.postgresql.org/docs/current/ddl-constraints.html)). Index every foreign key column ([Naming Conventions](/docs/database/naming-conventions#keys)).
+- **Exclusion constraints need GiST.** GIN can't back one, and B-tree or hash add nothing over a unique constraint, so in practice it's GiST or SP-GiST ([CREATE TABLE](https://www.postgresql.org/docs/current/sql-createtable.html)). Equality on a plain column inside one needs `btree_gist`; worked examples are effective-dated rows ([Effective Dating & History](/docs/database/temporal-data)) and bookings ([Exclusion Constraints for Time](/docs/building-blocks/reservations-and-holds#exclusion-constraints-for-time)).
 
 ### What a Delete Does to Children
 
@@ -71,9 +71,7 @@ My default is `NO ACTION`. `CASCADE` is for rows that mean nothing without the p
 
 ## Enums, Lookup Tables and CHECK
 
-For a fixed value set, [Naming Conventions](/docs/database/naming-conventions#enumerations) defaults to `TEXT` with a `CHECK` constraint; the Postgres docs for the alternative show why.
-
-A native `ENUM` can add values (`ALTER TYPE ... ADD VALUE`) and rename them (`RENAME VALUE`), but "Existing values cannot be removed from an enum type, nor can the sort ordering of such values be changed, short of dropping and re-creating the enum type" ([Enumerated types](https://www.postgresql.org/docs/current/datatype-enum.html)). An added value also can't be used in the transaction that added it: "the new value cannot be used until after the transaction has been committed" ([ALTER TYPE](https://www.postgresql.org/docs/current/sql-altertype.html)), which trips migration tools that run a migration and its data change in one transaction. Status sets shrink as often as they grow, and a `CHECK` is replaced like any constraint, with `NOT VALID` on a live table ([Lock-Aware DDL](/docs/database/zero-downtime-migrations#lock-aware-ddl)).
+For a fixed value set, [Naming Conventions](/docs/database/naming-conventions#enumerations) defaults to `TEXT` with a `CHECK` constraint, because a native `ENUM` is hard to change. It can add values (`ALTER TYPE ... ADD VALUE`) and rename them (`RENAME VALUE`), but removing a value or changing the sort order means dropping and re-creating the type ([Enumerated types](https://www.postgresql.org/docs/current/datatype-enum.html)). An added value also can't be used until the transaction that added it commits ([ALTER TYPE](https://www.postgresql.org/docs/current/sql-altertype.html)), which trips migration tools that run a migration and its data change in one transaction. Status sets shrink as often as they grow, and a `CHECK` is replaced like any constraint, with `NOT VALID` on a live table ([Lock-Aware DDL](/docs/database/zero-downtime-migrations#lock-aware-ddl)).
 
 | Choose | When |
 | --- | --- |
@@ -96,7 +94,7 @@ It's a schema in disguise when any of these holds:
 - **Every row has the key.** Then it's a column, with a type and `NOT NULL`.
 - **You join on a value inside it,** or it holds another row's ID. A foreign key can't reach into JSON, so the reference can dangle.
 - **Most queries filter, sort or aggregate on it.** Typed columns get statistics, B-tree indexes and constraints; extracted JSON values need a cast in every query and an expression index each.
-- **Different code updates different keys concurrently.** "Any update acquires a row-level lock on the whole row," and the docs suggest each document be "an atomic datum" that can't "reasonably be further subdivided into smaller datums that could be modified independently" ([JSON types](https://www.postgresql.org/docs/current/datatype-json.html)).
+- **Different code updates different keys concurrently.** "Any update acquires a row-level lock on the whole row," so the docs suggest each document be "an atomic datum" whose parts aren't modified independently ([JSON types](https://www.postgresql.org/docs/current/datatype-json.html)).
 
 Constraints still apply: `CHECK (jsonb_typeof(settings) = 'object')` keeps a scalar or array out of a column the code treats as an object.
 
@@ -114,7 +112,7 @@ Constraints still apply: `CHECK (jsonb_typeof(settings) = 'object')` keeps a sca
 
 [Data Retention & Deletion](/docs/building-blocks/data-retention#soft-vs-hard-delete) owns the policy: soft delete is a timestamp followed by a scheduled purge, and it isn't deletion for privacy purposes. The schema problems `deleted_at` brings:
 
-- **Uniqueness.** `UNIQUE (tenant_id, email)` blocks a user who deleted their account from signing up again, because the soft-deleted row still holds the email. Enforce uniqueness over live rows with a partial unique index, which "enforces uniqueness among the rows that satisfy the index predicate, without constraining those that do not" ([Partial indexes](https://www.postgresql.org/docs/current/indexes-partial.html)). A foreign key can't point at that index (referenced columns must be a unique or primary key constraint "or be the columns of a non-partial unique index" ([CREATE TABLE](https://www.postgresql.org/docs/current/sql-createtable.html))), so foreign keys reference `id`, never the natural key.
+- **Uniqueness.** `UNIQUE (tenant_id, email)` blocks a user who deleted their account from signing up again, because the soft-deleted row still holds the email. Enforce uniqueness over live rows with a partial unique index, which constrains only the rows matching its `WHERE` ([Partial indexes](https://www.postgresql.org/docs/current/indexes-partial.html)). A foreign key can't point at a partial index, only at a unique or primary key constraint or a non-partial unique index ([CREATE TABLE](https://www.postgresql.org/docs/current/sql-createtable.html)), so foreign keys reference `id`, never the natural key.
 
 ```sql
 CREATE UNIQUE INDEX CONCURRENTLY customers_tenant_id_email_key
@@ -155,13 +153,13 @@ Adding a `NOT NULL` column with a constant default to a large table is cheap on 
 
 ## Text and Timestamps
 
-**Text is `TEXT`.** The Postgres docs say "There is no performance difference among these three types" (`text`, `varchar(n)` and `char(n)`), apart from padding and a length check, and that `char(n)` "is usually the slowest of the three" ([Character types](https://www.postgresql.org/docs/current/datatype-character.html)). `varchar(n)` is also inconsistent: an over-length insert errors, but an explicit cast to `varchar(n)` truncates "without raising an error." A real limit is a named `CHECK` on `char_length`, replaceable without changing the column type ([Naming Conventions](/docs/database/naming-conventions#types-follow-from-the-name)); whether to count bytes or characters is in [Limits and Truncation](/docs/fundamentals/text-and-unicode#limits-and-truncation). The PostgreSQL wiki's [Don't Do This](https://wiki.postgresql.org/wiki/Don%27t_Do_This) makes the same calls on default `varchar(n)`, `char(n)` and the `money` type.
+**Text is `TEXT`.** The Postgres docs say `text`, `varchar(n)` and `char(n)` perform the same apart from padding and a length check, and `char(n)` is usually the slowest ([Character types](https://www.postgresql.org/docs/current/datatype-character.html)). `varchar(n)` is also inconsistent: an over-length insert errors, but an explicit cast to `varchar(n)` truncates silently. A real limit is a named `CHECK` on `char_length`, replaceable without changing the column type ([Naming Conventions](/docs/database/naming-conventions#types-follow-from-the-name)); whether to count bytes or characters is in [Limits and Truncation](/docs/fundamentals/text-and-unicode#limits-and-truncation). The PostgreSQL wiki's [Don't Do This](https://wiki.postgresql.org/wiki/Don%27t_Do_This) makes the same calls on default `varchar(n)`, `char(n)` and the `money` type.
 
-**Instants are `TIMESTAMPTZ`.** Postgres stores them "internally in UTC" and converts to the session's time zone on output, and "the originally stated or assumed time zone is not retained." A plain `timestamp` column "will silently ignore any time zone indication" in its input ([Date/time types](https://www.postgresql.org/docs/current/datatype-datetime.html)). When the zone matters (a future appointment in local time, a store's business day), store it in its own column; [Time & Date Formats](/docs/fundamentals/time) covers which kind of time each case needs.
+**Instants are `TIMESTAMPTZ`.** Postgres stores them in UTC and converts to the session's time zone on output, without keeping the original zone. A plain `timestamp` column silently ignores any zone in its input ([Date/time types](https://www.postgresql.org/docs/current/datatype-datetime.html)). When the zone matters (a future appointment in local time, a store's business day), store it in its own column; [Time & Date Formats](/docs/fundamentals/time) covers which kind of time each case needs.
 
 ## Polymorphic Associations: Avoid Them
 
-A polymorphic association is one pair of columns pointing at different tables depending on a type column: `comments.commentable_type = 'Post'` and `commentable_id`. Frameworks make it a one-liner (Rails stores "the name of the associated model's class" in the type column ([Rails: Polymorphic associations](https://guides.rubyonrails.org/association_basics.html#polymorphic-associations))), and the database can't help with any of it:
+A polymorphic association is one pair of columns pointing at different tables depending on a type column: `comments.commentable_type = 'Post'` and `commentable_id`. Frameworks make it a one-liner (Rails stores the model's class name in the type column, per its [polymorphic associations guide](https://guides.rubyonrails.org/association_basics.html#polymorphic-associations)), and the database can't help with any of it:
 
 - **No foreign key.** A foreign key references one table, so `commentable_id` can point at a deleted post, or at nothing. Orphans accumulate silently.
 - **No cascade, no join.** Every query against the parent is a `CASE` or a union over every type, and a type stored as a class name breaks when the class is renamed.
@@ -210,7 +208,7 @@ CREATE INDEX project_members_user_id_idx ON project_members (user_id);
 
 ## Generated Columns
 
-A generated column is computed from other columns of the same row, so it can't disagree with them. Since PostgreSQL 18 there are two kinds: virtual (computed on read, the default) and stored (computed on write) ([PostgreSQL 18 release notes](https://www.postgresql.org/docs/release/18.0/)). The expression "can only use immutable functions and cannot use subqueries or reference anything other than the current row," can't reference another generated column, and the column "cannot be written to directly" ([Generated columns](https://www.postgresql.org/docs/current/ddl-generated-columns.html)).
+A generated column is computed from other columns of the same row, so it can't disagree with them. Since PostgreSQL 18 there are two kinds: virtual (computed on read, the default) and stored (computed on write) ([PostgreSQL 18 release notes](https://www.postgresql.org/docs/release/18.0/)). The expression can use only immutable functions and the current row (no subqueries, no other generated column), and the column can't be written directly ([Generated columns](https://www.postgresql.org/docs/current/ddl-generated-columns.html)).
 
 ```sql
 ALTER TABLE order_lines

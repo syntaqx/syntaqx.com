@@ -42,7 +42,9 @@ Three controls, often confused:
 | `<meta name="robots">` | Page `<head>` | Whether the page may be **indexed**, snippeted, followed | Anything if the page is blocked from crawling |
 | `X-Robots-Tag` | HTTP response header | Same rules as the meta tag, for any file type (PDFs, images) | Anything if the URL is blocked from crawling |
 
-**robots.txt** is standardized as [RFC 9309](https://www.rfc-editor.org/rfc/rfc9309.html) (September 2022). It lives at the top-level path of each host, protocol and port, so every subdomain needs its own. Crawlers must parse at least 500 KiB, should cache it no longer than 24 hours, follow at least five redirects to it, and use the most specific (longest) matching rule, with `Allow` winning a tie. A 4xx for the file means the crawler may access anything; a 5xx or network failure means "complete disallow." Google treats 4xx other than 429 as no restrictions, and on 5xx stops crawling for 12 hours, then uses the last good copy for up to 30 days ([Google's robots.txt spec](https://developers.google.com/search/docs/crawling-indexing/robots/robots_txt)). Field names are case-insensitive, paths case-sensitive, and Google ignores `crawl-delay`.
+**robots.txt** is standardized as [RFC 9309](https://www.rfc-editor.org/rfc/rfc9309.html) (September 2022). It lives at the top-level path of each host, protocol and port, so every subdomain needs its own. Crawlers must parse at least 500 KiB, should cache it no longer than 24 hours, follow at least five redirects to it, and use the most specific (longest) matching rule, with `Allow` winning a tie. Field names are case-insensitive, paths case-sensitive, and Google ignores `crawl-delay`.
+
+The status code of the file itself matters. A 4xx means the crawler may access anything; a 5xx or network failure means "complete disallow." Google treats 4xx other than 429 as no restrictions, and on 5xx stops crawling for 12 hours, then uses the last good copy for up to 30 days ([Google's robots.txt spec](https://developers.google.com/search/docs/crawling-indexing/robots/robots_txt)).
 
 ```text
 User-agent: *
@@ -115,7 +117,7 @@ A sitemap lists the canonical URLs you want indexed, without guaranteeing they'r
 </urlset>
 ```
 
-**lastmod must be honest.** Google uses it to schedule recrawls only when it's "consistently and verifiably" accurate, and says to update it for significant changes, not a footer edit ([Sitemaps ping endpoint is going away](https://developers.google.com/search/blog/2023/06/sitemaps-lastmod-ping)). Bing agrees: the content's real last change, never the generation time ([Bing: Sitemaps in AI-powered search](https://blogs.bing.com/webmaster/2025/7/Keeping-Content-Discoverable-with-Sitemaps-in-AI-Powered-Search/)). A generator that stamps every URL with "now" teaches crawlers to ignore the field. I take `lastmod` from the content's modification date, and omit it where I can't date a page reliably.
+**lastmod must be honest.** I take it from the content's modification date, and omit it where I can't date a page reliably. Google uses it to schedule recrawls only when it's "consistently and verifiably" accurate, and says to update it for significant changes, not a footer edit ([Sitemaps ping endpoint is going away](https://developers.google.com/search/blog/2023/06/sitemaps-lastmod-ping)). Bing agrees: the content's real last change, never the generation time ([Bing: Sitemaps in AI-powered search](https://blogs.bing.com/webmaster/2025/7/Keeping-Content-Discoverable-with-Sitemaps-in-AI-Powered-Search/)). A generator that stamps every URL with "now" teaches crawlers to ignore the field.
 
 Google and Bing ignore `<changefreq>` and `<priority>`, so I don't emit them. Google's sitemap ping endpoint was retired in 2023 and now returns 404; submit through the robots.txt `Sitemap:` line and Search Console. For Bing and other participating engines, [IndexNow](https://www.indexnow.org/documentation) announces changed URLs as they happen (up to 10,000 per request, shared among them), complementing sitemaps rather than replacing them.
 
@@ -280,7 +282,9 @@ Other vendors split search crawling, training crawling and user-initiated fetche
 | [Perplexity](https://docs.perplexity.ai/guides/bots) | `PerplexityBot` (not used for training) | none documented | `Perplexity-User` ("generally ignores robots.txt rules") |
 | [Apple](https://support.apple.com/en-us/119829) | `Applebot` | `Applebot-Extended` (a control token; it "does not crawl webpages") | none documented |
 
-OpenAI and Perplexity both say robots.txt changes take about 24 hours to apply. **Bing** uses page-level tags, not a separate crawler: `noarchive` keeps content out of its chat answers and out of training Microsoft's generative models, and `nocache` limits answers to the URL, title and snippet; with both present, Bing applies `nocache` ([Bing: Controlling content in Bing Chat](https://blogs.bing.com/webmaster/september-2023/Announcing-new-options-for-webmasters-to-control-usage-of-their-content-in-Bing-Chat)). Neither removes a page from regular Bing results.
+OpenAI and Perplexity both say robots.txt changes take about 24 hours to apply.
+
+**Bing** uses page-level tags, not a separate crawler: `noarchive` keeps content out of its chat answers and out of training Microsoft's generative models, and `nocache` limits answers to the URL, title and snippet; with both present, Bing applies `nocache` ([Bing: Controlling content in Bing Chat](https://blogs.bing.com/webmaster/september-2023/Announcing-new-options-for-webmasters-to-control-usage-of-their-content-in-Bing-Chat)). Neither removes a page from regular Bing results.
 
 My default for a public site that wants to be found: allow every search crawler, decide about training crawlers deliberately and record the decision in robots.txt with a comment, and use `nosnippet` or `data-nosnippet` only on content that shouldn't be quoted. Blocking a search bot to stop training usually removes you from that vendor's answers too, rarely the intended trade. User-initiated fetchers act for a person, and several vendors say they may not honor robots.txt; content that mustn't be read needs authentication.
 

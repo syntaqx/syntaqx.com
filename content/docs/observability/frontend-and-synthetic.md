@@ -87,7 +87,7 @@ new FetchInstrumentation({
 });
 ```
 
-- **CORS has to allow it.** `traceparent` isn't a CORS-safelisted request header (`Accept`, `Accept-Language`, `Content-Language`, `Content-Type`, `Range`), so a cross-origin request carrying it is preflighted, and the API must answer with `Access-Control-Allow-Headers: traceparent, tracestate`. Otherwise tracing breaks the request outright, which is why the instrumentation only adds the header to origins you list.
+- **CORS has to allow it.** `traceparent` isn't a CORS-safelisted request header (`Accept`, `Accept-Language`, `Content-Language`, `Content-Type`, `Range`), so a cross-origin request carrying it is preflighted. The API must answer with `Access-Control-Allow-Headers: traceparent, tracestate`, or tracing breaks the request outright, which is why the instrumentation only adds the header to origins you list.
 - **Only to your own APIs.** Trace headers sent to third parties leak your trace IDs and can break their CORS.
 - **The backend decides whether to trust the incoming sampling flag.** A client can claim `sampled` on every request; head sampling at the edge ([Tracing](/docs/observability/tracing)) should be free to override it.
 - **It's experimental.** OpenTelemetry says "Client instrumentation for the browser is **experimental** and mostly **unspecified**." I use it for request tracing into the backend and keep Web Vitals on `web-vitals`.

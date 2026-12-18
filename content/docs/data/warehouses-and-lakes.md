@@ -13,14 +13,14 @@ My short default: start with a managed warehouse, and move toward open table for
 
 ## The Hadoop Era
 
-In 2004, Google described MapReduce: a programming model where users write a `map` and a `reduce` function and the runtime "automatically parallelized and executed" them on a large cluster of commodity machines, handling partitioning, scheduling and machine failure ([Google: MapReduce](https://research.google/pubs/mapreduce-simplified-data-processing-on-large-clusters/)). Hadoop was the open-source answer, and for a decade it was what "big data" meant.
+In 2004, Google described MapReduce: you write a `map` and a `reduce` function, and the runtime runs them in parallel across a large cluster of commodity machines, handling partitioning, scheduling and machine failure ([Google: MapReduce](https://research.google/pubs/mapreduce-simplified-data-processing-on-large-clusters/)). Hadoop was the open-source answer, and for a decade it was what "big data" meant.
 
 Its four parts:
 
-- **HDFS**, the distributed file system. One NameNode holds the namespace and block map, DataNodes hold the blocks (typically 128 MB), each commonly replicated three times. Files are write-once-read-many, and the guiding principle is that "Moving Computation is Cheaper than Moving Data" ([Apache Hadoop: HDFS Architecture](https://hadoop.apache.org/docs/stable/hadoop-project-dist/hadoop-hdfs/HdfsDesign.html)).
+- **HDFS**, the distributed file system. One NameNode holds the namespace and block map; DataNodes hold the blocks (typically 128 MB), each commonly replicated three times. Files are write-once-read-many, and the guiding principle is that "Moving Computation is Cheaper than Moving Data" ([Apache Hadoop: HDFS Architecture](https://hadoop.apache.org/docs/stable/hadoop-project-dist/hadoop-hdfs/HdfsDesign.html)).
 - **MapReduce**, the execution model: jobs run where the data lives, writing every stage back to disk.
-- **YARN**, added later to "split up the functionalities of resource management and job scheduling/monitoring into separate daemons," so engines other than MapReduce could share the cluster ([Apache Hadoop: YARN](https://hadoop.apache.org/docs/stable/hadoop-yarn/hadoop-yarn-site/YARN.html)).
-- **Hive**, SQL over all of it, "reading, writing, and managing petabytes of data residing in distributed storage using SQL," with a metastore as "the central repository of metadata for Hive tables and partitions" ([Apache Hive](https://hive.apache.org/)).
+- **YARN**, added later to split resource management from job scheduling, so engines other than MapReduce could share the cluster ([Apache Hadoop: YARN](https://hadoop.apache.org/docs/stable/hadoop-yarn/hadoop-yarn-site/YARN.html)).
+- **Hive**, SQL over petabytes in distributed storage, with a metastore as the central catalog of tables and partitions ([Apache Hive](https://hive.apache.org/)).
 
 Hadoop got the important things right: storage cheap enough to keep raw data, schema on read, and work sent to the data. The Hive metastore outlived almost everything else and is still the catalog under many lakes.
 
@@ -28,8 +28,8 @@ Hadoop got the important things right: storage cheap enough to keep raw data, sc
 
 Hadoop didn't lose to a better Hadoop. Its central assumption, that compute and storage share machines, stopped paying off.
 
-- **Storage and compute grew together.** Adding disk meant adding servers, and vice versa. Riot Games, which said in December 2015 that it had collected 26 petabytes of player data since League of Legends launched in 2009, describes the moment in 2011 when "our existing data warehouse ran out of space," leading it to move the whole warehouse to AWS ([Riot Games: Moving Mountains of Data to AWS](https://www.riotgames.com/en/news/moving-mountains-data-aws)).
-- **The NameNode is a ceiling.** It "keeps an image of the entire file system namespace and file Blockmap in memory," so file count, not size, limits the cluster. Every team writing many small files hit it.
+- **Storage and compute grew together.** Adding disk meant adding servers, and vice versa. In 2011, Riot Games found that "our existing data warehouse ran out of space," so it moved the whole warehouse to AWS; by December 2015 the company had collected 26 petabytes of player data since League of Legends launched in 2009 ([Riot Games: Moving Mountains of Data to AWS](https://www.riotgames.com/en/news/moving-mountains-data-aws)).
+- **The NameNode is a ceiling.** It keeps the entire namespace and block map in memory, so file count, not size, limits the cluster. Every team writing many small files hit it.
 - **Batch was the only speed.** At Uber, the Hadoop-era lake made new data available "once every 24 hours, which was too slow to make real-time decisions," and the fixes (incremental ingestion, upserts on HDFS) became Apache Hudi ([Uber: Uber's Big Data Platform](https://www.uber.com/blog/uber-big-data-platform/)).
 - **Operating it was a job.** A cluster needed a team for upgrades, capacity, security and tuning before anyone answered a business question.
 
@@ -37,7 +37,7 @@ Object storage removed the reason to run HDFS, and later engines kept Hadoop's g
 
 ## Spark and the Query Engines
 
-**Apache Spark** replaced MapReduce as the general-purpose engine. Its core idea, resilient distributed datasets, is "a distributed memory abstraction that lets programmers perform in-memory computations on large clusters in a fault-tolerant manner," and keeping data in memory between steps can "improve performance by an order of magnitude" for iterative work ([USENIX: Resilient Distributed Datasets](https://www.usenix.org/conference/nsdi12/technical-sessions/presentation/zaharia)). Today Spark runs batch transformation, large joins and ML feature pipelines when warehouse SQL isn't enough ([Data Science & ML Platforms](/docs/data/data-science-platforms)).
+**Apache Spark** replaced MapReduce as the general-purpose engine. Its core idea, resilient distributed datasets, lets programs compute in memory across a large cluster while still tolerating failures, and keeping data in memory between steps can "improve performance by an order of magnitude" for iterative work ([USENIX: Resilient Distributed Datasets](https://www.usenix.org/conference/nsdi12/technical-sessions/presentation/zaharia)). Today Spark runs batch transformation, large joins and ML feature pipelines when warehouse SQL isn't enough ([Data Science & ML Platforms](/docs/data/data-science-platforms)).
 
 **Presto**, created at Facebook in 2012 "to support low-latency interactive analytics" on its Hadoop warehouse, separated the query engine from storage entirely: it owns no data and reads whatever its connectors point at. The original creators' fork was renamed **Trino** at the end of 2020 after a trademark dispute ([Trino: We're rebranding PrestoSQL as Trino](https://trino.io/blog/2020/12/27/announcing-trino.html)). Many companies use Trino or Presto to query a lake with SQL and to join a lake table to a production replica or warehouse in one query.
 
@@ -47,9 +47,9 @@ Both are engines, not places; the data lives elsewhere, the idea the next two de
 
 Cloud warehouses rebuilt the warehouse (SQL, managed storage, one product) on the separation Hadoop never had.
 
-- **Snowflake** has three layers: storage in "its internally optimized, compressed, columnar format," split into micro-partitions; compute in virtual warehouses, each "a cluster of compute resources" that runs independently of the others; and a cloud services layer for metadata, access control and optimization. It calls the design "a hybrid of traditional shared-disk and shared-nothing database architectures" ([Snowflake: Key concepts and architecture](https://docs.snowflake.com/en/user-guide/intro-key-concepts)).
-- **BigQuery** stores each column separately and names "the separation of storage and compute" as a key feature, letting it "scale both storage and compute independently, based on demand" ([Google Cloud: BigQuery storage overview](https://docs.cloud.google.com/bigquery/docs/storage_overview)).
-- **Redshift** started as a classic cluster (a leader node and compute nodes with local disks) and added managed storage: on RA3 and RG nodes you scale and pay "for compute and managed storage independently," with data offloaded to Amazon S3 as it grows past local SSDs ([AWS: Amazon Redshift provisioned clusters](https://docs.aws.amazon.com/redshift/latest/mgmt/working-with-clusters.html)).
+- **Snowflake** has three layers: compressed columnar storage split into micro-partitions; compute in virtual warehouses, each a cluster that runs independently of the others; and a cloud services layer for metadata, access control and optimization. It calls the design "a hybrid of traditional shared-disk and shared-nothing database architectures" ([Snowflake: Key concepts and architecture](https://docs.snowflake.com/en/user-guide/intro-key-concepts)).
+- **BigQuery** stores each column separately and scales storage and compute independently, based on demand ([Google Cloud: BigQuery storage overview](https://docs.cloud.google.com/bigquery/docs/storage_overview)).
+- **Redshift** started as a classic cluster (a leader node and compute nodes with local disks) and added managed storage: on RA3 and RG nodes you scale and pay for compute and storage independently, with data offloaded to Amazon S3 as it grows past local SSDs ([AWS: Amazon Redshift provisioned clusters](https://docs.aws.amazon.com/redshift/latest/mgmt/working-with-clusters.html)).
 
 Separation buys more than elasticity. Finance's month-end close runs on its own compute without slowing the data scientists. A backfill gets a large cluster for an hour and gives it back. Nobody plans disk a year ahead. The cost: compute is a meter, and one careless `SELECT *` on a wide table, or a dashboard refreshing every minute, is a line on the bill. Budgets, per-workload warehouses and query limits are part of running one; [Running a Cloud Warehouse](/docs/data/cloud-warehouses) covers how each product bills, isolates and caches.
 
@@ -74,7 +74,9 @@ A table format is a metadata layer that turns a directory of data files into a t
 
 The three formats differ in emphasis.
 
-**Apache Iceberg** is defined by a written specification for "a large, slow-changing collection of files." Its goals include serializable isolation ("reads will be isolated from concurrent writes and always use a committed snapshot"), planning a scan in O(1) remote calls, and full schema and partition evolution ([Apache Iceberg: Table spec](https://iceberg.apache.org/spec/)). Every commit writes a new metadata file pointing at a tree of manifest lists and manifests, and "an atomic swap of one table metadata file for another provides the basis for serializable isolation." Columns are tracked by field ID, so renames and reorders don't break old files. Partitioning derives from column transforms (hidden partitioning): queries filter on `occurred_at` and the engine prunes. Format version 2 added row-level deletes through delete files; version 3 adds deletion vectors, row lineage and new types such as `variant` and `geography`.
+**Apache Iceberg** is defined by a written specification for "a large, slow-changing collection of files." Its goals include serializable isolation (reads always use a committed snapshot, isolated from concurrent writes), planning a scan in O(1) remote calls, and full schema and partition evolution ([Apache Iceberg: Table spec](https://iceberg.apache.org/spec/)). Every commit writes a new metadata file pointing at a tree of manifest lists and manifests, and an atomic swap of that metadata file is what makes the commit serializable.
+
+Columns are tracked by field ID, so renames and reorders don't break old files. Partitioning derives from column transforms (hidden partitioning): queries filter on `occurred_at` and the engine prunes. Format version 2 added row-level deletes through delete files; version 3 adds deletion vectors, row lineage and new types such as `variant` and `geography`.
 
 ```sql dialect="Spark"
 CREATE TABLE lake.analytics.match_events (
@@ -95,7 +97,7 @@ Transforms (`days`, `bucket`) and partition evolution come from Iceberg's Spark 
 
 **Delta Lake** is defined by its transaction log protocol: each commit is a newline-delimited JSON file in `_delta_log`, applied atomically to the previous version, with periodic Parquet checkpoints holding the reconciled state. Its goals: serializable ACID writes with concurrent writers, snapshot isolation for readers, and self-describing tables without a separate metastore. Deletion vectors mark rows deleted without rewriting files, old versions support time travel, and removed files stay as tombstones until vacuum, with a default retention of 7 days ([Delta Lake: Transaction protocol](https://github.com/delta-io/delta/blob/master/PROTOCOL.md)).
 
-**Apache Hudi** came from Uber's need for upserts and incremental reads on its lake. Two table types: Copy on Write, "optimized for read-heavy workloads," which rewrites files on update, and Merge on Read, which writes changes to log files merged at query time and "reduces write latency and supports near real-time data availability." A timeline of commits gives snapshot, time travel and incremental queries, including change records with before and after images ([Apache Hudi: Table types](https://hudi.apache.org/docs/table_types)).
+**Apache Hudi** came from Uber's need for upserts and incremental reads on its lake. It has two table types: Copy on Write rewrites files on update and suits read-heavy workloads; Merge on Read writes changes to log files merged at query time, which lowers write latency and makes data available in near real time. A timeline of commits gives snapshot, time travel and incremental queries, including change records with before and after images ([Apache Hudi: Table types](https://hudi.apache.org/docs/table_types)).
 
 | | Iceberg | Delta Lake | Hudi |
 | --- | --- | --- | --- |
@@ -110,8 +112,8 @@ My default is Iceberg: its specification is the most engine-neutral and its cata
 
 Under every format above sits a columnar file.
 
-- **Apache Parquet** is "an open source, column-oriented data file format designed for efficient data storage and retrieval." A file splits into row groups, each holding one column chunk per column, and the footer stores every chunk's location so "readers are expected to first read the file metadata to find all the column chunks they are interested in" ([Apache Parquet: Overview](https://parquet.apache.org/docs/overview/), [File format](https://parquet.apache.org/docs/file-format/)).
-- **Apache ORC** came out of Hive. Its body is split into self-contained stripes, "typically ~200MB," with indexes holding "the minimum and maximum values for each column in each set of 10,000 rows," so readers skip what can't match ([Apache ORC: Specification v1](https://orc.apache.org/specification/ORCv1/)).
+- **Apache Parquet** is an open, column-oriented file format. A file splits into row groups, each holding one column chunk per column, and the footer stores every chunk's location, so readers read the footer first and then fetch only the chunks they need ([Apache Parquet: Overview](https://parquet.apache.org/docs/overview/), [File format](https://parquet.apache.org/docs/file-format/)).
+- **Apache ORC** came out of Hive. Its body is split into self-contained stripes, "typically ~200MB," with indexes holding each column's minimum and maximum for every 10,000 rows, so readers skip what can't match ([Apache ORC: Specification v1](https://orc.apache.org/specification/ORCv1/)).
 
 Both give the two wins that matter: read only the columns a query names, and skip blocks whose statistics rule them out. I default to Parquet because nearly every engine reads it well; ORC is reasonable in a Hive-heavy estate. Either way, watch file size. Thousands of tiny files from a streaming job make every query pay to list and open them, so compacting into files of a few hundred megabytes is part of operating a lake, not an optimization.
 

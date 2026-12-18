@@ -7,7 +7,7 @@ order = 461
 tags = ["architecture", "uploads", "storage", "security", "mobile"]
 +++
 
-An upload is the largest untrusted input most systems take. A phone on a train sends a 2 GB video over a connection that drops every few minutes; a script sends ten thousand files an hour; a 50 KB image declares itself 100,000 pixels square and takes down the worker that decodes it. Uploads must be fast and survive dropped connections, while keeping application servers out of the byte path, abandoned half-uploads off the storage bill, decoders isolated from hostile files, and a hard line between "received" and "usable" that no code path can skip.
+An upload is the largest untrusted input most systems take. A phone on a train sends a 2 GB video over a connection that drops every few minutes; a script sends ten thousand files an hour; a 50 KB image declares itself 100,000 pixels square and takes down the worker that decodes it. Uploads must be fast and survive dropped connections. They also have to keep application servers out of the byte path, abandoned half-uploads off the storage bill and decoders away from hostile files, and draw a hard line between "received" and "usable" that no code path can skip.
 
 ## Keep Bytes Off the Application
 
@@ -22,7 +22,7 @@ Proxying an upload through the application server ties up a request worker for m
 
 The credential is the security boundary:
 
-- **A presigned URL is a bearer token,** in Amazon's own words: anyone holding it can use it, and it "can be used multiple times, up to the expiration date and time," which the S3 SDKs allow up to 7 days. It also dies early if the temporary credentials that signed it expire. My default is minutes, not days: S3 checks expiry when a request starts, so a long upload that began in time still finishes, and a leaked URL is useless by the time anyone finds it.
+- **A presigned URL is a bearer token,** in Amazon's own words: anyone holding it can use it, and it "can be used multiple times, up to the expiration date and time". The S3 SDKs allow up to 7 days, and the URL dies early if the temporary credentials that signed it expire. My default is minutes, not days. S3 checks expiry when a request starts, so a long upload that began in time still finishes, while a leaked URL is useless by the time anyone finds it.
 - **The server names the key.** An upload to an existing key replaces the object, so a key built from the user's filename lets one user overwrite another's file. Generate the key from the record's ID; keep the original filename, if at all, as a display field, because it often carries personal data.
 - **Bound the size at the storage layer.** A size declared to the API means nothing if storage accepts whatever arrives. Google Cloud Storage accepts an `x-goog-content-length-range` header and rejects a body outside it with `400 Bad Request`; vendor upload URLs carry their own caps. With any provider, the confirm step compares the stored size with the grant.
 - **One-time and short-lived where the vendor allows it.** Cloudflare's Direct Creator Upload URL expires after 30 minutes unused by default, configurable from two minutes to six hours. Mux ties its direct upload URL to a CORS origin, set to the application's own.

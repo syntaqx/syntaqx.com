@@ -6,7 +6,7 @@ order = 1303
 tags = ["leadership", "management", "feedback", "one-on-ones"]
 +++
 
-Once someone is [onboarded](/docs/leadership/onboarding), the 1:1 is where the working relationship lives, and the one meeting your report sets the agenda for. Turned into a status update, both lose: the manager gets what a standup would give, and the report loses their only regular private time to raise what's on their mind.
+Once someone is [onboarded](/docs/leadership/onboarding), the 1:1 is where the working relationship lives, and the one meeting your report sets the agenda for. Turn it into a status update and you both lose: you get what a standup would give, and they lose their only regular private time to raise what's on their mind.
 
 ## Their Meeting, Not Yours
 

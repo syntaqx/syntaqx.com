@@ -12,9 +12,7 @@ The fix is structural: commit to problems instead of features, and give engineer
 
 ## Commit to Problems, Not Features
 
-The roadmap carries out a strategy; writing that strategy and planning the year are in [Engineering Strategy & Planning](/docs/leadership/engineering-strategy).
-
-A roadmap is a statement of intent whose job is alignment: which problems the team works on now, next, and later. A dated feature list does that badly: it commits to solutions before anyone has [learned enough](/docs/product/discovery) to pick them, and turns every change of plan into a missed promise.
+A roadmap is a statement of intent whose job is alignment: which problems the team works on now, next, and later. A dated feature list does that badly: it commits to solutions before anyone has [learned enough](/docs/product/discovery) to pick them, and turns every change of plan into a missed promise. (The roadmap carries out a strategy; writing that strategy and planning the year are in [Engineering Strategy & Planning](/docs/leadership/engineering-strategy).)
 
 - **Rows are problems.** Each points at a [problem statement](/docs/product/problem-statements): who has it, what better looks like, and what it's worth. Which goes in "now" is a [prioritization](/docs/product/prioritization) call, made on cost of delay and an outcome metric.
 - **Now, next, later.** Detail drops off with distance. "Now" is shaped and committed. "Later" is a direction, allowed to change.
@@ -23,9 +21,9 @@ A roadmap is a statement of intent whose job is alignment: which problems the te
 
 ## Engineering Gets a Share Off the Top
 
-Marty Cagan described the deal in 2007: "Product management takes 20% of the capacity right off the top and gives this to engineering to spend as they see fit", for what eBay called headroom, "to avoid slamming your head into ceilings" ([Engineering Wants to Rewrite!](https://www.svpg.com/engineering-wants-to-rewrite/)). On the floor: "I get nervous when I find teams that think they can get away with much less than 20%", and "If you're in really bad shape today, you might need to make this 30% or even more."
+Marty Cagan described the deal in 2007: product management takes "20% of the capacity right off the top" and gives it to engineering to spend as they see fit, on what eBay called headroom, "to avoid slamming your head into ceilings" ([Engineering Wants to Rewrite!](https://www.svpg.com/engineering-wants-to-rewrite/)). Much less than 20% makes him nervous, and a team "in really bad shape today" might need 30% or more.
 
-Others do the same. Google's SRE teams cap operational work at half of each engineer's time: "At least 50% of each SRE's time should be spent on engineering project work that will either reduce future toil or add service features" ([Eliminating Toil](https://sre.google/sre-book/eliminating-toil/)). Shape Up builds slack into the calendar: "after each six-week cycle, we schedule two weeks for cool-down", which teams "use to fix bugs, explore new ideas, or try out new technical possibilities" ([The Betting Table](https://basecamp.com/shapeup/2.2-chapter-08)).
+Others build in the same slack. Google's SRE teams cap operational work at half of each engineer's time, leaving at least 50% for engineering projects that reduce future toil or add features ([Eliminating Toil](https://sre.google/sre-book/eliminating-toil/)). Shape Up follows each six-week cycle with two weeks of cool-down, for fixing bugs, exploring ideas and trying new technical possibilities ([The Betting Table](https://basecamp.com/shapeup/2.2-chapter-08)).
 
 My default: **at least 20% of every team's capacity, every cycle, engineering's to spend.** It's the same budget [Tech Debt](/docs/development/tech-debt#budget-for-it-continuously) draws on. Three rules keep it real:
 

@@ -17,7 +17,9 @@ DORA's research splits software delivery performance into throughput and instabi
 - **Change fail rate:** the ratio of deployments that require immediate intervention after they ship (a rollback, a hotfix, a flag turned off). It's the most direct measure of broken work escaping to production.
 - **Deployment rework rate:** the share of deployments that are unplanned and caused by a production incident.
 
-A third belongs beside them though DORA files it under throughput: **failed deployment recovery time**, how long it takes to recover from a failed deployment that needs immediate intervention. It replaced MTTR in DORA's model. Read the three together, alongside lead time and deployment frequency: a change fail rate that drops because the team stopped deploying isn't an improvement. DORA says the metrics apply per application or service, and the goal is a team improving over time, not teams competing.
+A third belongs beside them though DORA files it under throughput: **failed deployment recovery time**, how long it takes to recover from a failed deployment that needs immediate intervention. It replaced MTTR in DORA's model.
+
+Read the three together, alongside lead time and deployment frequency: a change fail rate that drops because the team stopped deploying isn't an improvement. DORA says the metrics apply per application or service, and the goal is a team improving over time, not teams competing.
 
 ## What to Measure
 

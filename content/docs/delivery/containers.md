@@ -11,9 +11,9 @@ The key idea in modern operations isn't containers; it's never changing a runnin
 
 ## Rebuild, Don't Repair
 
-The old model was the long-lived server, patched, tweaked and hotfixed in place for years, each change reasonable on its own. Eventually nobody can say what's on the machine or build another like it: **the running system stops matching anything you can reproduce.** These are **pets**: named, nursed back to health, irreplaceable. The alternative is **cattle**: identical, numbered, replaced rather than repaired. ([Randy Bias](https://cloudscaling.com/blog/cloud-computing/the-history-of-pets-vs-cattle/) popularized the analogy for cloud, crediting Bill Baker.)
+The old model was the long-lived server, patched, tweaked and hotfixed in place for years, each change reasonable on its own. Eventually nobody can say what's on the machine or build another like it: **the running system stops matching anything you can reproduce.** These are **pets**: named, nursed back to health, irreplaceable. The alternative is **cattle**: identical, numbered, replaced rather than repaired (an analogy [Randy Bias](https://cloudscaling.com/blog/cloud-computing/the-history-of-pets-vs-cattle/) popularized for cloud, crediting Bill Baker).
 
-An [immutable server](https://martinfowler.com/bliki/ImmutableServer.html) is never modified after deployment. Every change, whether code, config, dependency or OS patch, produces a new artifact that replaces the running one.
+An [immutable server](https://martinfowler.com/bliki/ImmutableServer.html) is never modified after deployment: every change, whether code, config, dependency or OS patch, produces a new artifact that replaces the running one.
 
 ### What It Looks Like Under Pressure
 

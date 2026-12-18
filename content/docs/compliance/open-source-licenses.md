@@ -28,7 +28,7 @@ The first four meet the Open Source Definition, whose sixth criterion says a lic
 
 **MIT and BSD** ask only that the copyright and license text travel with copies, which is why they're the default for libraries.
 
-**Apache-2.0** adds two things. Section 3 grants a patent license from every contributor, and terminates it for anyone who sues: if you institute patent litigation "alleging that the Work or a Contribution incorporated within the Work constitutes direct or contributory patent infringement", your patent licenses for that work end "as of the date such litigation is filed". Section 4(d) says that if the work ships a `NOTICE` file, derivative works you distribute "must include a readable copy of the attribution notices contained within such NOTICE file". The patent grant is why many companies publish under Apache-2.0 rather than MIT.
+**Apache-2.0** adds two things. Section 3 grants a patent license from every contributor, and if you sue claiming the work infringes a patent, your patent licenses for that work end "as of the date such litigation is filed". Section 4(d) says that if the work ships a `NOTICE` file, derivative works you distribute "must include a readable copy of the attribution notices contained within such NOTICE file". The patent grant is why many companies publish under Apache-2.0 rather than MIT.
 
 Compatibility matters when permissive code flows into copyleft code. The Apache Software Foundation says Apache-2.0 code can go into GPLv3 projects, but the FSF "has never considered the Apache License to be compatible with GPL version 2", citing the patent termination and indemnification provisions.
 
@@ -36,7 +36,7 @@ Compatibility matters when permissive code flows into copyleft code. The Apache 
 
 Weak copyleft draws the line around the licensed component, not your program.
 
-- **MPL-2.0** is file-level. Per Mozilla's FAQ, modifications to MPL-licensed files "must be licensed under the MPL and made available to anyone to whom you distribute the Source Code", while new files with no MPL code aren't modifications, which lets MPL code be "statically linked to and distributed as part of a larger proprietary piece of software". Change an MPL file, publish that file; your other files stay yours.
+- **MPL-2.0** is file-level: if you change an MPL file, you must make that file available under the MPL to anyone you distribute it to. New files with no MPL code aren't modifications and stay yours, which, per Mozilla's FAQ, lets MPL code be "statically linked to and distributed as part of a larger proprietary piece of software".
 - **LGPL** is library-level, with a condition on how you combine. LGPL-3.0 section 4(d) requires that you either "Use a suitable shared library mechanism for linking with the Library" or convey what users need to relink against a modified version. Dynamic linking is the comfortable path; static linking (common in Go and Rust binaries, and mobile apps) needs care and usually counsel.
 
 ### Strong Copyleft

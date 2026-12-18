@@ -6,7 +6,9 @@ order = 108
 tags = ["names", "data-modeling", "unicode", "forms", "internationalization", "privacy"]
 +++
 
-Most systems model a personal name as two strings, first and last, joined for a greeting, split for a sort and compared for a match. Each operation is wrong for a large share of the world. The family name comes first in Chinese, Japanese, Korean, Vietnamese and Hungarian; many people have one name and no family name; Spanish speakers commonly have two family names; an Icelandic second name is a patronymic, not a surname ([W3C](https://www.w3.org/International/questions/qa-personal-names)); and people change their names, write them in scripts your font may lack, and spell them with apostrophes your validator rejects. Patrick McKenzie's 2010 list of falsehoods starts with "People have exactly one canonical full name" and ends with "People have names" ([Kalzumeus](https://www.kalzumeus.com/2010/06/17/falsehoods-programmers-believe-about-names/)). Every item on it is a bug report somebody filed.
+Most systems model a personal name as two strings, first and last, joined for a greeting, split for a sort and compared for a match. Each operation is wrong for a large share of the world. The family name comes first in Chinese, Japanese, Korean, Vietnamese and Hungarian. Many people have one name and no family name, Spanish speakers commonly have two family names, and an Icelandic second name is a patronymic, not a surname ([W3C](https://www.w3.org/International/questions/qa-personal-names)). People also change their names, write them in scripts your font may lack, and spell them with apostrophes your validator rejects.
+
+Patrick McKenzie's 2010 list of falsehoods starts with "People have exactly one canonical full name" and ends with "People have names" ([Kalzumeus](https://www.kalzumeus.com/2010/06/17/falsehoods-programmers-believe-about-names/)). Every item on it is a bug report somebody filed.
 
 One rule drives the defaults below: store the name as the person wrote it, and derive everything else (matching keys, Latin forms for search, parts for a document) as separate, labeled values. Encoding, normalization and collation are [Text & Unicode](/docs/fundamentals/text-and-unicode); the form around the field is [Forms & Validation](/docs/frontend/forms).
 
@@ -30,7 +32,7 @@ The call name drives greetings, notifications and the avatar label. The full nam
 
 ## When You Need Parts
 
-Some names must be in parts because a document or counterparty demands them: identity verification and the bank's customer identification program (name is the first required element, per [KYC & Account Opening](/books/banking-and-lending/kyc-and-account-opening#the-cip-rule)), airline bookings that must match a passport, payroll and tax forms, insurance and health records exchanged in structured formats. For those, collect a **legal name** as a separate record, labeled with which name you mean: GOV.UK says to "Make it clear whether you need someone's common name, or their name as it's written on official documents."
+Some names must be in parts because a document or counterparty demands them: identity verification and a bank's customer identification program (where name is the first required element, per [KYC & Account Opening](/books/banking-and-lending/kyc-and-account-opening#the-cip-rule)), airline bookings that must match a passport, payroll and tax forms, and insurance and health records exchanged in structured formats. For those, collect a **legal name** as a separate record, labeled with which name you mean: GOV.UK says to "Make it clear whether you need someone's common name, or their name as it's written on official documents."
 
 How to structure it:
 
@@ -119,7 +121,9 @@ The W3C: "Lists of names are not always sorted by family name around the world";
 
 ## Searching and Matching
 
-Searching for a person ("find the customer called José O'Brien") and deciding two records are the same person are different jobs; both start with a comparison key that's never stored as the name. The key below folds case, removes accents from Latin letters only, drops straight and curly apostrophes, and turns hyphens, commas and runs of spaces into one space. Accents are stripped only after a Latin base because in other scripts a combining mark can be a vowel: in Devanagari, removing marks would merge different names. That follows the Unicode Script property, under which a combining mark "should inherit the script property value of its base character" ([UAX #24](https://www.unicode.org/reports/tr24/)).
+Searching for a person ("find the customer called José O'Brien") and deciding two records are the same person are different jobs, but both start with a comparison key that's never stored as the name. The key below folds case, removes accents from Latin letters only, drops straight and curly apostrophes, and turns hyphens, commas and runs of spaces into one space.
+
+Accents come off only after a Latin base because in other scripts a combining mark can be a vowel, so in Devanagari, removing marks would merge different names. That follows the Unicode Script property, under which a combining mark "should inherit the script property value of its base character" ([UAX #24](https://www.unicode.org/reports/tr24/)).
 
 ```go tab="Go"
 import (
@@ -205,7 +209,7 @@ On top of the key:
 
 ## Sanctions and Watchlists
 
-Sanctions screening is name matching with legal consequences; the hard parts (list management, per-product thresholds, secondary identifiers, clearing hits, records) are in [Sanctions & Export Controls](/docs/compliance/sanctions-and-export-controls) and, for a bank, [Sanctions Screening](/books/banking-and-lending/sanctions-screening#matching-and-tuning). This page covers what to feed it: the legal name, every current and former name, and both native-script and Latin forms where you hold them, because screening normalizes names and transliterates non-Latin scripts "to the forms the list uses," and better input leaves that step less to guess. A screen that sees only the display name misses the passport name; one that sees only the current name misses the one on the list. I'm not a lawyer; whether and how your product must screen is a question for counsel.
+Sanctions screening is name matching with legal consequences; the hard parts (list management, per-product thresholds, secondary identifiers, clearing hits, records) are in [Sanctions & Export Controls](/docs/compliance/sanctions-and-export-controls) and, for a bank, [Sanctions Screening](/books/banking-and-lending/sanctions-screening#matching-and-tuning). This page covers what to feed it: the legal name, every current and former name, and both native-script and Latin forms where you hold them. Screening normalizes names and transliterates non-Latin scripts "to the forms the list uses," so better input leaves that step less to guess. A screen that sees only the display name misses the passport name, and one that sees only the current name misses the one on the list. I'm not a lawyer; whether and how your product must screen is a question for counsel.
 
 ## Checklist
 

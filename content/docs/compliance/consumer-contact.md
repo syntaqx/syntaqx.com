@@ -26,16 +26,14 @@ Third-party collection messages add the FDCPA and Regulation F; [Collections & R
 
 ## TCPA Consent
 
-The TCPA bars non-emergency calls to cell phones using an autodialer or an artificial or prerecorded voice without the called party's **prior express consent**. The FCC treats texts as calls, and its rules split consent by what the message is.
-
-Two Supreme Court decisions changed their reach. *Facebook v. Duguid* (2021) narrowed "autodialer" to equipment with the capacity to use a random or sequential number generator, but left the artificial or prerecorded voice rules and the FCC's regulations in place. *McLaughlin Chiropractic v. McKesson* (2025) held that the Hobbs Act doesn't bind district courts to the FCC's interpretation of the statute, so an FCC interpretation (such as its 2024 AI-voice ruling below) gets a court's respect rather than its obedience. That's a question for counsel, not a reason to send more.
-
-The consent split:
+The TCPA bars non-emergency calls to cell phones using an autodialer or an artificial or prerecorded voice without the called party's **prior express consent**. The FCC treats texts as calls, and its rules split consent by what the message is:
 
 - **Informational** messages (a receipt, a delivery update, an appointment reminder, a fraud alert) need **prior express consent**, usually meaning the person gave you the number for that kind of contact.
 - **Telemarketing and advertisements** need **prior express written consent**: a written agreement bearing the signature of the person called (an electronic signature counts where federal or state law recognizes it; see [Electronic Signatures & Records](/docs/compliance/electronic-signatures)), authorizing that seller to deliver such messages to that number, and disclosing that agreeing is not a condition of purchase.
 
 The split is about content, not intent: a reminder ending with a coupon is an advertisement. That's why the [consent ledger](/docs/building-blocks/notifications#the-consent-ledger) is keyed by purpose, set on the template rather than guessed at send time.
+
+Two Supreme Court decisions changed the TCPA's reach. *Facebook v. Duguid* (2021) narrowed "autodialer" to equipment with the capacity to use a random or sequential number generator, but left the artificial or prerecorded voice rules and the FCC's regulations in place. *McLaughlin Chiropractic v. McKesson* (2025) held that the Hobbs Act doesn't bind district courts to the FCC's interpretation of the statute, so an FCC interpretation (such as its 2024 AI-voice ruling below) gets a court's respect rather than its obedience. How much weight a court gives it is a question for counsel, not a reason to send more.
 
 ## Revoking Consent
 

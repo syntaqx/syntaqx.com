@@ -76,11 +76,11 @@ My tiers, decided per feature or component and written down where the team can s
 | **Medium** | Most product features | Unit and integration tests at the lowest level that catches the bug, standard review, standard rollout |
 | **Low** | Internal tools, copy changes, easily reverted UI | Static checks and cheap tests; rely on review and fast rollback |
 
-Two rules: **Tiers are about impact, not effort**: a small change isn't low risk if it touches money. And **a change takes the tier of the riskiest thing it touches**, so a "simple" refactor of a payment path is critical.
+Two rules. **Tiers are about impact, not effort:** a small change isn't low risk if it touches money. And **a change takes the tier of the riskiest thing it touches**, so a "simple" refactor of a payment path is critical.
 
 ## The Testing Quadrants
 
-Brian Marick's agile testing matrix, refined into four quadrants by Lisa Crispin and Janet Gregory, sorts tests on two axes: business or technology facing, and supporting the team while building or critiquing the finished product. It's useful as a checklist for gaps, because most teams over-invest in one quadrant and forget another. Crispin is explicit that the numbering implies no order.
+The testing quadrants are a checklist for gaps, because most teams over-invest in one quadrant and forget another. They sort tests on two axes: business or technology facing, and supporting the team while building or critiquing the finished product. They come from Brian Marick's agile testing matrix, refined by Lisa Crispin and Janet Gregory; Crispin is explicit that the numbering implies no order.
 
 | | Supports the team | Critiques the product |
 | --- | --- | --- |

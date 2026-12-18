@@ -6,7 +6,7 @@ order = 1202
 tags = ["observability", "logging", "opentelemetry", "security", "operations"]
 +++
 
-A log record is the most detailed thing a system says about itself: one event, with every field you attached. That's why investigations end in logs, and why logs cost the most to store, leak the most when careless, and drown the signal when everything writes to them. This page covers format, levels, trace correlation, OpenTelemetry's logs model, what never to log, cutting noise, and retention.
+A log record is the most detailed thing a system says about itself: one event, with every field you attached. That's why investigations end in logs, and why logs cost the most to store, leak the most when careless, and drown the signal when everything writes to them.
 
 ## Structured Logs
 
@@ -64,7 +64,7 @@ Exceptions are now logs too: OpenTelemetry is moving exception reporting from sp
 
 ## The OpenTelemetry Logs Model and Bridges
 
-OpenTelemetry defined new APIs for traces and metrics. "For logs we did not take the same path": its [logs specification](https://opentelemetry.io/docs/specs/otel/logs/) says "we embrace existing logging solutions and make sure OpenTelemetry works nicely with existing logging libraries." The pieces:
+Unlike traces and metrics, OpenTelemetry didn't define a new logging API for applications. Its [logs specification](https://opentelemetry.io/docs/specs/otel/logs/) says "we embrace existing logging solutions and make sure OpenTelemetry works nicely with existing logging libraries." The pieces:
 
 - **The data model** (Stable): `Timestamp` ("time when the event occurred"), `ObservedTimestamp` ("time when the event was observed"), the trace fields, `SeverityText` and `SeverityNumber`, `Body`, `Resource`, `InstrumentationScope`, `Attributes` and `EventName`. Any log maps onto it.
 - **The Logs API and bridges.** The API is "primarily designed for library authors to build log appenders," which "bridge logs from existing logging libraries to the OpenTelemetry data model." The [concepts page](https://opentelemetry.io/docs/concepts/signals/logs/) is blunter: "the Logs Bridge API should not be called by you directly." Application code keeps using Log4j, Logback, `logging`, Serilog, zap or `slog`; an appender or handler sends records to the SDK, which adds resource and trace context and exports OTLP.
@@ -104,7 +104,7 @@ The cheat sheet's remedy is to remove, mask, sanitize, hash or encrypt. My rules
 
 Most log volume comes from a few hot-path lines. Before sampling, fix the source: demote the line, aggregate it into a metric, or delete it. Sample what's left, with rules:
 
-- **Rate-limit repeats, don't drop at random.** Zap's sampler is the model: it logs "the first N entries with a given level and message each tick," then "every Mth message," and drops the rest; its production defaults are 100 and 100 per second. The first occurrences of a new error always get through, and a flood is capped. Its stated purpose is to cap "the global CPU and I/O load that logging puts on your process while attempting to preserve a representative subset of your logs."
+- **Rate-limit repeats, don't drop at random.** Zap's sampler is the model: it logs "the first N entries with a given level and message each tick," then "every Mth message," and drops the rest (production defaults: 100 and 100 per second). The first occurrences of a new error always get through, and a flood is capped, which bounds the CPU and I/O load logging puts on the process while trying to keep a representative subset.
 - **Count what you drop.** Silent drops hide the size of the problem; the dropped count is a metric.
 - **Never sample errors at the source** below a sane rate limit, and never sample an [audit](#debug-logs-are-not-audit-logs) or security event.
 - **Keep debug off, and switchable.** Debug logging for one request (a header honored only from inside the network), one tenant or one service for an hour, via [feature flags](/docs/delivery/feature-flags) or dynamic configuration, beats leaving it on everywhere.

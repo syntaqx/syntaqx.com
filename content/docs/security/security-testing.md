@@ -19,7 +19,14 @@ A pen test is a time-boxed, scoped attempt by specialists to find exploitable we
 - **Yearly, for customers and compliance.** Enterprise questionnaires ask for a recent third-party test; [SOC 2](/docs/compliance/soc-2) auditors look for one as evidence of testing.
 - **After a major change:** a re-architecture, a new identity provider, moving clouds.
 
-[PCI DSS](/docs/compliance/pci-dss) requires it in the card data environment. Requirement 11.4.1 asks for a documented methodology covering the whole CDE perimeter, testing from inside and outside the network, application-layer testing for at least the vulnerabilities in 6.2.4, and keeping results for at least 12 months. Internal and external tests run "at least once every 12 months" and "after any significant infrastructure or application upgrade or change," by a qualified internal resource or third party with "organizational independence of the tester" (11.4.2, 11.4.3). Exploitable findings are fixed by risk and "penetration testing is repeated to verify the corrections" (11.4.4). Segmentation that keeps systems out of scope is tested too: at least every 12 months for merchants, every six months for service providers (11.4.5, 11.4.6). v4.0.1 is current as I write; the PCI SSC [took comments on it](https://blog.pcisecuritystandards.org/request-for-comments-pci-data-security-standard-pci-dss-v4.0.1) from June 3 to July 20, 2026 for the next version, so check the document library.
+[PCI DSS](/docs/compliance/pci-dss) requires it in the card data environment:
+
+- **Methodology (11.4.1):** documented, covering the whole CDE perimeter, testing from inside and outside the network, application-layer testing for at least the vulnerabilities in 6.2.4, and results kept for at least 12 months.
+- **Frequency and tester (11.4.2, 11.4.3):** internal and external tests run "at least once every 12 months" and "after any significant infrastructure or application upgrade or change," by a qualified internal resource or third party with "organizational independence of the tester".
+- **Fixes (11.4.4):** exploitable findings are fixed by risk and "penetration testing is repeated to verify the corrections".
+- **Segmentation (11.4.5, 11.4.6):** segmentation that keeps systems out of scope is tested at least every 12 months for merchants, every six months for service providers.
+
+v4.0.1 is current as I write; the PCI SSC [took comments on it](https://blog.pcisecuritystandards.org/request-for-comments-pci-data-security-standard-pci-dss-v4.0.1) from June 3 to July 20, 2026 for the next version, so check the document library.
 
 ### Black, Grey or White Box
 
@@ -58,9 +65,9 @@ Read the attack narratives before the severity table: a chain of three "medium" 
 
 ### A Disclosure Policy First
 
-Before paying anyone, make reporting safe and easy. A vulnerability disclosure program (VDP) is the published channel, scope and safe-harbor promise from [Receiving Reports](/docs/security/vulnerability-management#receiving-reports): a `security.txt`, a policy page and a response commitment. Per HackerOne, a VDP "solely gives clear guidelines for how an organization would like to be notified," while a bounty "incentivizes external third parties" with money ([HackerOne: Vulnerability Disclosure Program](https://docs.hackerone.com/en/articles/8368965-vulnerability-disclosure-program-vdp)).
+Before paying anyone, make reporting safe and easy. Every company with a public surface needs a VDP; not every company needs a bounty.
 
-Every company with a public surface needs a VDP. Not every company needs a bounty.
+A vulnerability disclosure program (VDP) is the published channel, scope and safe-harbor promise from [Receiving Reports](/docs/security/vulnerability-management#receiving-reports): a `security.txt`, a policy page and a response commitment. Per HackerOne, a VDP "solely gives clear guidelines for how an organization would like to be notified," while a bounty "incentivizes external third parties" with money ([HackerOne: Vulnerability Disclosure Program](https://docs.hackerone.com/en/articles/8368965-vulnerability-disclosure-program-vdp)).
 
 ### Then a Bounty, Private Before Public
 
@@ -88,7 +95,7 @@ You set the amounts; the platform knows what comparable programs pay. Make the c
 
 Budget engineering time, not just payouts: every report needs reading, reproducing, a severity call and a response, valid or not.
 
-AI-generated reports made that worse. The curl project ended its bug bounty on January 31, 2026: its confirmed-vulnerability rate had been above 15 percent and fell "to below 5%" from 2025 as AI-written reports arrived, and its maintainer wrote that "the never-ending slop submissions take a serious mental toll to manage" ([Daniel Stenberg: The end of the curl bug bounty](https://daniel.haxx.se/blog/2026/01/26/the-end-of-the-curl-bug-bounty/)). curl still takes security reports, back on HackerOne from March 1, 2026, without rewards ([Daniel Stenberg: curl security moves again](https://daniel.haxx.se/blog/2026/02/25/curl-security-moves-again/)). The problem was never AI-assisted research; it was the volume of confident, unverified reports a cash reward invites. Defenses that work:
+AI-generated reports made that worse. The curl project ended its bug bounty on January 31, 2026. Its confirmed-vulnerability rate had been above 15 percent and fell "to below 5%" from 2025 as AI-written reports arrived, and its maintainer wrote that "the never-ending slop submissions take a serious mental toll to manage" ([Daniel Stenberg: The end of the curl bug bounty](https://daniel.haxx.se/blog/2026/01/26/the-end-of-the-curl-bug-bounty/)). curl still takes security reports, back on HackerOne from March 1, 2026, without rewards ([Daniel Stenberg: curl security moves again](https://daniel.haxx.se/blog/2026/02/25/curl-security-moves-again/)). The problem was never AI-assisted research; it was the volume of confident, unverified reports a cash reward invites. Defenses that work:
 
 - **Require a working proof of concept** against your system, not a description of what might happen.
 - **Close fast and consistently** with a template; rate-limit or ban repeat senders.

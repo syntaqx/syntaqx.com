@@ -6,7 +6,7 @@ order = 705
 tags = ["security", "authorization", "access-control", "api"]
 +++
 
-Authentication, [for people](/docs/security/authentication) or [for API callers](/docs/api-design/authentication), answers "who is this?", and it's mostly solved: a standard and a well-tested library. Authorization answers "may they do this, to this, right now?", and it's specific to your product and spread across every endpoint, so it's where the breaches are. Broken object-level authorization has led the OWASP API Security Top 10 in both editions ([API Security](/docs/security/api-security)), and the usual attack is unsophisticated: someone changes an ID in a URL and gets another customer's data.
+Authentication, [for people](/docs/security/authentication) or [for API callers](/docs/api-design/authentication), answers "who is this?", and it's mostly solved: a standard and a well-tested library. Authorization answers "may they do this, to this, right now?" That answer is specific to your product and spread across every endpoint, which is why it's where the breaches are. Broken object-level authorization has led the OWASP API Security Top 10 in both editions ([API Security](/docs/security/api-security)), and the usual attack is unsophisticated: someone changes an ID in a URL and gets another customer's data.
 
 ## Choosing a Model
 
@@ -16,7 +16,7 @@ Authentication, [for people](/docs/security/authentication) or [for API callers]
 | ABAC: attribute-based | Attributes of caller, resource and context ("owner of this record, during business hours, from this region") | Rules that depend on the data | Policies are hard to read and to list "who can access X" |
 | ReBAC: relationship-based | Relationships ("member of the team that owns this folder") | Sharing, hierarchies, documents, organizations | You need infrastructure for the relationship graph |
 
-Most products need a mix: roles for coarse feature access ("can this user manage billing at all?") and object-level rules for the data ("is this invoice in their account?"). RBAC alone can't do the second: a role says what kind of thing you can do, not to which records, and forcing it yields a role per customer. Google built Zanzibar for relationship-based access; its paper describes trillions of access-control lists and millions of checks per second at a 95th-percentile latency under 10 ms. You likely don't need that scale, but the model (check a relationship path from user to object) fits anything with sharing, and open-source implementations like OpenFGA follow it.
+Most products need a mix: roles for coarse feature access ("can this user manage billing at all?") and object-level rules for the data ("is this invoice in their account?"). RBAC alone can't do the second, because a role says what kind of thing you can do, not to which records; forcing it yields a role per customer. For anything with sharing, the relationship model fits: check a relationship path from user to object. Google built Zanzibar on it, and its paper describes trillions of access-control lists and millions of checks per second at a 95th-percentile latency under 10 ms. You likely don't need that scale, but open-source implementations like OpenFGA follow the same model.
 
 ## Where Checks Belong
 

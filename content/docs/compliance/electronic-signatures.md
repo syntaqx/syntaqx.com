@@ -7,7 +7,7 @@ order = 907
 tags = ["compliance", "e-signature", "esign", "contracts", "records"]
 +++
 
-Every product eventually asks someone to agree to something: a player accepts a game's EULA, a SaaS admin accepts terms of service on signup, a seller accepts a marketplace's fee policy, a homeowner signs a service agreement on a sales rep's tablet, a borrower signs loan documents on a phone. Months or years later someone asks: what exactly did this person agree to, and how do you know it was them? The answer is whatever the system captured around the click or signature. If it captured a boolean `has_accepted_terms`, the answer is "trust us".
+Every product eventually asks someone to agree to something, whether it's a SaaS admin accepting terms of service on signup or a homeowner signing a service agreement on a sales rep's tablet. Months or years later someone asks: what exactly did this person agree to, and how do you know it was them? The answer is whatever the system captured around the click or signature. If it captured a boolean `has_accepted_terms`, the answer is "trust us".
 
 This covers the US law behind electronic agreement, the consent step most products skip, the signer's device, what evidence to keep, versioning click-through terms, and storing records so they can be produced intact. It's what the law asks of a system's design, not legal advice: which documents need what is a question for counsel.
 
@@ -34,7 +34,10 @@ Products most often get **7001(c)** wrong. When a law requires that information 
 
 The last item rules out the common shortcut. If disclosures will arrive as emailed PDFs, a checkbox on a sales rep's screen doesn't show the consumer can open a PDF in their own inbox. A link sent to that inbox, opened and confirmed, does.
 
-Two more clauses matter for a long-lived product. If you later change the hardware or software needed in a way that creates a material risk the consumer can't access or keep later records, you must tell them the new requirements and their right to withdraw, and get the demonstrating consent again (7001(c)(1)(D)). And a missing demonstration doesn't by itself void a contract the consumer signed (7001(c)(3)): the contract can stand while its electronic disclosures don't count as "in writing". That's the worse outcome, because it surfaces years later as "the customer was never validly told they could cancel".
+Two more clauses matter for a long-lived product:
+
+- **Changed requirements need fresh consent.** If a change to the hardware or software needed creates a material risk the consumer can't access or keep later records, you must tell them the new requirements and their right to withdraw, and get the demonstrating consent again (7001(c)(1)(D)).
+- **A missing demonstration doesn't by itself void the contract** (7001(c)(3)). The contract can stand while its electronic disclosures don't count as "in writing". That's the worse outcome, because it surfaces years later as "the customer was never validly told they could cancel".
 
 My rule: **consent to electronic records is its own versioned record**, captured once per customer before anything relies on it, with the disclosure text version, the channel it was demonstrated on, and the time. Not a sentence buried in the terms of service.
 
@@ -54,15 +57,15 @@ In embedded mode, identity is your job. Your app already authenticated the user 
 
 ## Buy the Ceremony
 
-For contracts with real money or legal weight, I use an e-signature provider rather than building the signing ceremony. It produces a sealed document and an independently verifiable record that doesn't depend on trusting your database. The three major providers all support embedded and remote signing, and all leave the signer's identity to you when embedded.
+For contracts with real money or legal weight, I use an e-signature provider rather than building the signing ceremony. It produces a sealed document and an independently verifiable record that doesn't depend on trusting your database. A defensible ceremony takes intent, consent, a sealed document, an audit trail, retention and identity checks, kept current as the law and courts move. A provider spreads that cost over every customer; built for one internal workflow, it's a liability with no return.
+
+The three major providers all support embedded and remote signing, and all leave the signer's identity to you when embedded.
 
 - **DocuSign eSignature** marks an embedded signer with a sender-created `clientUserId` showing "the recipient is embedded (captive)", and records your `authenticationMethod`, "the convention used to authenticate the signer". When the session ends, the redirect to your `returnUrl` carries an event such as `signing_complete`, `decline` or `session_timeout` ([DocuSign SDK: RecipientViewRequest](https://javadoc.io/static/com.docusign/docusign-esign-java/6.7.0/com/docusign/esign/model/RecipientViewRequest.html)). The signing URL "works once and expires after 5 minutes" ([Workato: DocuSign recipient view](https://docs.workato.com/en/connectors/docusign/action-create-recipient-view)), so request it when the signer arrives, not at envelope creation. The documents API returns a `combined` PDF "containing the combined content of all documents and the certificate" ([DocuSign SDK: EnvelopesApi](https://javadoc.io/static/com.docusign/docusign-esign-java/6.7.0/com/docusign/esign/api/EnvelopesApi.html)).
 - **Dropbox Sign** gives each signer a `signature_id` you exchange for a `sign_url` when they're ready; URLs are "only valid for 60 minutes" and "expire as soon as they're accessed," a repeat request for a signer who already signed returns `409`, and the iFrame only loads on the API app's registered domain ([Dropbox Sign: Embedded signing walkthrough](https://developers.hellosign.com/docs/embedded-signing/walkthrough/)).
 - **Adobe Acrobat Sign** lists embedding a signing UI, receiving status updates in real time, retrieving signed agreements and downloading audit trails among its API's core uses ([Acrobat Sign developer guide](https://developer.adobe.com/acrobat-sign/docs/overview/developer_guide/)).
 
-A platform whose customers have their own customers sign (a quote, a service agreement, a waiver) offers both: its own ceremony by default, since most of those documents are everyday sales paperwork and a signer shouldn't need a third-party account, and a provider connector for customers who want a sealed document or already pay for one. The evidence below is the same either way, so the choice is the customer's, per document type, and never changes what a dispute can produce.
-
-If you don't offer signing to your own users, pay for a provider. A defensible ceremony takes intent, consent, a sealed document, an audit trail, retention and identity checks, kept current as the law and courts move. A provider spreads that cost over every customer; built for one internal workflow, it's a liability with no return. Build your own only when signing is part of what you sell, and even then keep the provider connector for customers who ask.
+If you don't offer signing to your own users, pay for a provider. Build your own only when signing is part of what you sell, and even then keep a provider connector. A platform whose customers have their own customers sign (a quote, a service agreement, a waiver) offers both: its own ceremony by default, since most of those documents are everyday sales paperwork and a signer shouldn't need a third-party account, and the connector for customers who want a sealed document or already pay for one. The evidence below is the same either way, so the choice is the customer's, per document type, and never changes what a dispute can produce.
 
 The browser redirect can be lost or forged, so confirm completion from the provider's API or a verified [webhook](/docs/api-design/webhooks), then download the signed document and certificate into your own storage straight away. When you leave a vendor, your agreements must not leave with it.
 
@@ -149,7 +152,7 @@ Content-Type: application/json
 
 Whether a change needs fresh agreement is a legal call made per version and recorded as data (`is_material` above), not a judgment in code at request time.
 
-For a material change, use a gate: on the next login, launch or API call that matters, the user sees the new version and accepts or can't continue. A game shows the updated EULA in the launcher before the next match; a marketplace lets sellers browse but blocks new listings until they accept the new fee policy; a SaaS app blocks the admin, not every end user, because the admin is bound by the contract. Send notice before the effective date, and record its delivery like a signed copy's.
+For a material change, use a gate: on the next login, launch or API call that matters, the user sees the new version and accepts or can't continue. A marketplace lets sellers browse but blocks new listings until they accept the new fee policy; a SaaS app blocks the admin, not every end user, because the admin is bound by the contract. Send notice before the effective date, and record its delivery like a signed copy's.
 
 The gate is a query: does this account have an acceptance for the current version of each required document? Index it, cache it per session, and fail closed for material versions. Users who never come back keep the version they accepted, and your records should say so rather than showing them on the latest terms.
 
@@ -167,7 +170,9 @@ ESIGN's retention rule is the storage spec. An electronic record satisfies a ret
 
 ## Outside the US: eIDAS
 
-The EU's eIDAS Regulation defines three levels. A **simple** electronic signature is data "attached to or logically associated with" other electronic data; an **advanced** one must be "uniquely linked to and capable of identifying the signatory" and under the signatory's control; a **qualified** one is an advanced signature "created by a qualified signature creation device" and "based on a qualified certificate." No electronic signature may be denied legal effect or admissibility just for being electronic or not qualified, and qualified signatures have "the equivalent legal effect of handwritten signatures across all EU Member States" ([European Commission: eSignature FAQ](https://ec.europa.eu/digital-building-blocks/sites/display/DIGITAL/eSignature+FAQ)). Click-through terms and most commercial contracts work at the simple or advanced level; when a counterparty or law asks for qualified, confirm your provider can produce it before you promise it. Vendor implementations are in [eIDAS: Three Levels and Qualified Providers](/books/workplace-and-collaboration/e-signatures-and-agreements#eidas-three-levels-and-qualified-providers).
+The EU's eIDAS Regulation defines three levels. A **simple** electronic signature is data "attached to or logically associated with" other electronic data; an **advanced** one must be "uniquely linked to and capable of identifying the signatory" and under the signatory's control; a **qualified** one is an advanced signature "created by a qualified signature creation device" and "based on a qualified certificate." No electronic signature may be denied legal effect or admissibility just for being electronic or not qualified, and qualified signatures have "the equivalent legal effect of handwritten signatures across all EU Member States" ([European Commission: eSignature FAQ](https://ec.europa.eu/digital-building-blocks/sites/display/DIGITAL/eSignature+FAQ)).
+
+Click-through terms and most commercial contracts work at the simple or advanced level; when a counterparty or law asks for qualified, confirm your provider can produce it before you promise it. Vendor implementations are in [eIDAS: Three Levels and Qualified Providers](/books/workplace-and-collaboration/e-signatures-and-agreements#eidas-three-levels-and-qualified-providers).
 
 ## Checklist
 

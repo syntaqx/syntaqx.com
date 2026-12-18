@@ -24,7 +24,7 @@ That's $19.99. Not `19.99`, not `"19.99"`, not `1999.0`.
 
 ### Why Not Floats
 
-Binary floating point can't represent most decimal fractions. `0.1 + 0.2` is `0.30000000000000004` in every language using IEEE 754 doubles, nearly all of them. One line item off by a billionth of a cent is invisible; a million summed into a settlement report is an unexplainable reconciliation break, because every number "looks right". Nothing crashes; totals are occasionally a cent off, with the cause spread across the codebase.
+Binary floating point can't represent most decimal fractions. `0.1 + 0.2` is `0.30000000000000004` in every language using IEEE 754 doubles, nearly all of them. One line item off by a billionth of a cent is invisible; a million summed into a settlement report is a reconciliation break nobody can explain. Nothing crashes, every number "looks right", totals are occasionally a cent off, and the cause is spread across the codebase.
 
 ### Why Not Decimal Strings
 
@@ -91,7 +91,7 @@ The test for any money calculation: do the parts sum exactly to the whole? If no
 
 ## Negative Amounts
 
-Amounts in requests are always positive; the operation gives direction: a refund, a payout, a fee. A `POST /refunds` with `"amount": -500` is ambiguous (refund 500, or reverse a refund?), and a sign is easy to drop or double. Signed amounts appear only in ledger entries, where debits and credits must balance to zero; that ledger, where amounts go once they start moving, is [Payment States & Ledgers](/docs/money/payment-states). Before that, an amount must move only once: [Idempotency](/docs/requests/idempotency).
+Amounts in requests are always positive; the operation gives direction: a refund, a payout, a fee. A `POST /refunds` with `"amount": -500` is ambiguous (refund 500, or reverse a refund?), and a sign is easy to drop or double. Signed amounts appear only in ledger entries, where debits and credits must balance to zero. [Payment States & Ledgers](/docs/money/payment-states) covers that ledger, where amounts go once they start moving; [Idempotency](/docs/requests/idempotency) covers making sure an amount moves only once.
 
 ## References
 

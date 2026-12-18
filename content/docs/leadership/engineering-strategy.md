@@ -51,14 +51,14 @@ An engineering strategy sits under the company's. It doesn't pick the market or 
 
 ## Writing One Short
 
-Larson: "To write an engineering strategy, write five design documents, and pull the similarities out" ([Write five, then synthesize](https://lethain.com/good-engineering-strategy-is-boring/), 2020). That starts from decisions already made, not a blank page, and he says a discussion rehashed three or four times is due a design document. And: "Specific statements create alignment; generic statements create the illusion of alignment."
+Larson's method starts from decisions already made, not a blank page: "To write an engineering strategy, write five design documents, and pull the similarities out" ([Write five, then synthesize](https://lethain.com/good-engineering-strategy-is-boring/), 2020). A discussion rehashed three or four times, he says, is due a design document. He adds: "Specific statements create alignment; generic statements create the illusion of alignment."
 
 What I hold a draft to:
 
 - **One or two pages.** If it needs more, the diagnosis hasn't picked the critical issues yet.
 - **Policies that decide real cases.** "Prefer managed services over self-hosting" applies to next week's design review. "Choose the right tool for the job" doesn't.
 - **Reasoning shown.** Each policy says why, so a team can tell when it's the exception. A rule without a reason gets followed too far, or ignored.
-- **Write down what's already true first.** Larson suggests starting by "simply documenting your existing, implicit strategies". The first draft is usually decisions already being made, written down.
+- **Write down what's already true first.** Larson suggests starting by "simply documenting your existing, implicit strategies".
 - **Feedback on a short clock.** His process workshops the draft with three to five people, then takes organization-wide feedback over "roughly a week or so." A strategy in review for a quarter is one nobody is following.
 - **A named owner and a review date,** like any decision ([A Decider and a Date](/docs/development/design-docs#a-decider-and-a-date)).
 
@@ -110,13 +110,20 @@ Engineering's budget is mostly people, then infrastructure and vendors. Larson l
 - **Plan against hiring capacity.** Larson suggests checking the hiring plan against historical recruiting capacity before debating headcount that won't be filled. Plan twenty hires from a process that has never closed more than ten, and you get ten hires and a year of plans built on the other ten. [Hiring](/docs/leadership/hiring) is the constraint, not the budget line.
 - **Headcount isn't the cure.** He warns against planning that "treats headcount as a universal cure". An overloaded team often needs less to own, not more people ([Cognitive Load Sets the Size](/docs/leadership/team-structure#cognitive-load-sets-the-size)); new people slow a team before they speed it up.
 
-**Infrastructure and vendors.** Forecast cloud spend from unit cost times expected volume, not last year's bill plus a percentage ([Measure Cost per Unit](/docs/operations/cost-and-finops#measure-cost-per-unit-not-just-in-total)), with load growth from [Capacity Planning](/docs/operations/capacity-planning). Vendor spend is a line per contract with its renewal date, assuming price increases at renewal ([Renewals and Price Increases](/docs/development/build-vs-buy#renewals-and-price-increases)). Build-vs-buy appears in both columns: the build's yearly people cost, never invoiced, and the buy's fees, integration and exit ([Total Cost of Ownership, Both Ways](/docs/development/build-vs-buy#total-cost-of-ownership-both-ways)). A policy like "buy utilities, build the pricing engine" shows up as headcount on one side and contracts on the other.
+**Infrastructure and vendors.** Forecast cloud spend from unit cost times expected volume, not last year's bill plus a percentage ([Measure Cost per Unit](/docs/operations/cost-and-finops#measure-cost-per-unit-not-just-in-total)), with load growth from [Capacity Planning](/docs/operations/capacity-planning). Vendor spend is a line per contract with its renewal date, assuming price increases at renewal ([Renewals and Price Increases](/docs/development/build-vs-buy#renewals-and-price-increases)).
+
+Build-vs-buy appears in both columns: the build's yearly people cost, which is never invoiced, and the buy's fees, integration and exit ([Total Cost of Ownership, Both Ways](/docs/development/build-vs-buy#total-cost-of-ownership-both-ways)). A policy like "buy utilities, build the pricing engine" shows up as headcount on one side and contracts on the other.
 
 ### Opex, Capex and Software Capitalization
 
 Finance splits spend into operating expense, hitting the income statement in the year spent, and capital expenditure, amortized from the balance sheet. Some software development cost can be capitalized, so Finance asks which work was new capability and which maintenance. I'm not an accountant: which costs qualify and how they're amortized is your finance team's and auditor's call. Engineering's job is the same as for revenue: [keep the facts, let finance pick the policy](/docs/money/accounting#the-product-keeps-facts-finance-picks-policy).
 
-The US GAAP rule for internal-use software just changed. FASB's ASU 2025-06, issued September 18, 2025, removes "all references to software development project stages" from Subtopic 350-40, because entities struggled to tell stages apart "particularly in an iterative development environment (for example, agile)". An entity now capitalizes software costs when both "Management has authorized and committed to funding the software project" and "It is probable that the project will be completed and the software will be used to perform the function intended", considering "whether there is significant uncertainty associated with the development activities." It's effective for annual periods beginning after December 15, 2027, with early adoption permitted as of the start of an annual period ([FASB news release](https://www.fasb.org/news-and-meetings/in-the-news/fasb-issues-standard-that-makes-targeted-improvements-to-internal-use-software-guidance-423046)). Other reporting frameworks and tax rules differ; ask finance which apply.
+The US GAAP rule for internal-use software just changed. FASB's ASU 2025-06, issued September 18, 2025, removes "all references to software development project stages" from Subtopic 350-40, because entities struggled to tell stages apart "particularly in an iterative development environment (for example, agile)". An entity now capitalizes software costs when both of these hold:
+
+- "Management has authorized and committed to funding the software project"
+- "It is probable that the project will be completed and the software will be used to perform the function intended", considering "whether there is significant uncertainty associated with the development activities."
+
+The standard is effective for annual periods beginning after December 15, 2027, with early adoption permitted as of the start of an annual period ([FASB news release](https://www.fasb.org/news-and-meetings/in-the-news/fasb-issues-standard-that-makes-targeted-improvements-to-internal-use-software-guidance-423046)). Other reporting frameworks and tax rules differ; ask finance which apply.
 
 What engineering supplies, whatever the policy:
 
