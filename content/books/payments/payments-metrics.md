@@ -11,7 +11,7 @@ A payments platform is run from a short list of numbers: how many attempts were 
 
 A store's numbers (conversion, AOV, contribution margin, return rate) get the same treatment in the Commerce volume's [Commerce Metrics](/books/commerce/commerce-metrics), and a bank's or lender's (deposits, margin, credit, servicing) in the Banking & Lending volume's [Banking & Lending Metrics](/books/banking-and-lending/banking-metrics).
 
-This chapter gives one definition per metric, with its formula, and says whether each definition is a network's, a vendor's or this book's. It covers how each number is computed; watching them in real time is in [Operating the Platform](/books/payments/operating-the-platform#watching-approval-rates-and-latency). The general practice of defining a metric once, versioning it and stamping its outputs is in [One Definition per Metric](/docs/data/data-pipelines#one-definition-per-metric); funnels, cohorts and segmentation are in [Product Analytics](/docs/telemetry/product-analytics); service level objectives are in [SLOs](/docs/operations/slos).
+This chapter gives one definition per metric, with its formula, and says whose definition it is: a network's, a vendor's or this book's. It covers how each number is computed; watching them in real time is in [Operating the Platform](/books/payments/operating-the-platform#watching-approval-rates-and-latency). The general practice of defining a metric once, versioning it and stamping its outputs is in [One Definition per Metric](/docs/data/data-pipelines#one-definition-per-metric); funnels, cohorts and segmentation are in [Product Analytics](/docs/telemetry/product-analytics); service level objectives are in [SLOs](/docs/operations/slos).
 
 ## Why the Same Metric Disagrees
 
@@ -116,7 +116,7 @@ Mastercard's Excessive Chargeback Program (ECP) starts at its Excessive Chargeba
 
 **Dispute win rate.** Won disputes over disputes challenged with evidence, by dispute date. Stripe notes its win rate excludes disputes never challenged and looks low for recent months while outcomes are pending, which can take 60 to 75 days. Report **evidence submission rate** (disputes challenged over disputes received) beside it, because a high win rate on few challenges says little.
 
-**Dispute loss** (this book's): disputed amount lost plus dispute fees, over the period's volume, in basis points. This is the money number, as opposed to the ratio the networks police.
+**Dispute loss** (this book's): disputed amount lost plus dispute fees, over the period's volume, in basis points. This is the money number, not the ratio the networks police.
 
 **Refund rate** (this book's):
 
@@ -144,7 +144,7 @@ net revenue = fees billed to merchants
 
 **Take rate:** net revenue over gross volume, in basis points. It's the single number investors ask about and the least useful one operationally, because it moves with mix: more debit, more domestic, more large merchants on negotiated pricing all lower it without anything going wrong. Always report it with its mix (by card type, region and pricing model).
 
-**Residuals.** A platform that sells payments on a processor's rails, rather than being the processor, doesn't compute net revenue alone: the processor computes it too and pays it as a residual or commission. The published definitions are all the same shape, merchant fees minus the processor's cost, times a revenue share where the contract has one:
+**Residuals.** A platform that sells payments on a processor's rails, rather than being the processor, doesn't compute net revenue alone: the processor computes it too and pays it as a residual or commission. The published definitions share one shape, merchant fees minus the processor's cost, times a revenue share where the contract has one:
 
 - **Finix** states it as "Merchant Fees - Finix Costs = Residuals", generated monthly as a billing settlement with a Residual by Merchant report, and negative when the fees didn't cover the costs.
 - **Moov** computes net income as merchant fees minus partner cost and the residual as net income times the revenue share, settled one business day after the billing period closes, with a residuals API and monthly partner statements.
@@ -231,7 +231,7 @@ Service level objectives follow the general method in [SLOs](/docs/operations/sl
 | **Payout on time** | As payout timeliness above | A reliability objective as much as a finance metric |
 | **File deadlines** | Outbound bank and network files transmitted before cutoff / files due | Per rail and cutoff ([The Banking Calendar](/books/payments/treasury#the-banking-calendar)) |
 
-Authorization availability is measured per processor and for the platform, because a processor outage that failover absorbs is invisible at the platform level and very visible in the processor's bill and its approval rates.
+Authorization availability is measured per processor and for the platform, because a processor outage that failover absorbs is invisible at the platform level but shows up in the processor's bill and its approval rates.
 
 ## Building the Pipeline
 

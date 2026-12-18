@@ -8,7 +8,7 @@ part = "Taking Payments"
 tags = ["payments", "api-design", "webhooks", "testing", "versioning", "sdk"]
 +++
 
-Merchants never see the networks, rails and rules behind a payment. They see an API, client libraries, a dashboard and a stream of events, and the quality of those decides whether a provider gets integrated at all. The playbook's [API design principles](/docs/api-design/principles) apply in full; this chapter is what's particular to an API that moves money, drawn from how Adyen, Braintree, Checkout.com and Stripe have solved the same problems.
+Merchants never see the networks, rails and rules behind a payment. They see an API, client libraries, a dashboard and a stream of events, and their quality decides whether a provider gets integrated at all. The playbook's [API design principles](/docs/api-design/principles) apply in full; this chapter is what's particular to an API that moves money, drawn from how Adyen, Braintree, Checkout.com and Stripe have solved the same problems.
 
 ## The Objects
 
@@ -61,7 +61,7 @@ The `next_action` types are an open list: Stripe's include redirects, SDK-driven
 
 ## Modifications Are Requests
 
-After a payment is authorized, everything else is a request against it: capture (all or part), cancel before capture, refund after capture, and adjust the authorization amount. Adyen makes each a separate call with its own reference, with the outcome reported by webhook, and offers a fifth, **reversal**, for when the merchant isn't sure whether the payment was captured: it cancels or refunds, whichever applies. That's the honest model for an API sitting on networks that answer late.
+After a payment is authorized, everything else is a request against it: capture (all or part), cancel before capture, refund after capture, and adjust the authorization amount. Adyen makes each a separate call with its own reference, reports the outcome by webhook, and offers a fifth, **reversal**, for when the merchant isn't sure whether the payment was captured: it cancels or refunds, whichever applies. That's the honest model for an API sitting on networks that answer late.
 
 **Void before capture, refund after.** Cancelling before capture (a void) releases the hold and never reaches the cardholder's statement; a refund after capture is a new credit, and most providers keep their fees on the original sale.
 
@@ -71,11 +71,11 @@ After a payment is authorized, everything else is a request against it: capture 
 
 A payments API has two kinds of caller, and they get different keys:
 
-- **Publishable keys** go in browsers and apps. They can create tokens and confirm a payment the server already created, and nothing else: Stripe's can't create charges or read account data. Adyen's equivalent, the client key, identifies one API credential to its Web Components and isn't used for API requests at all, and it only works from the domains listed as that credential's allowed origins. Payabli splits its tokens the same way, public for embedded components and private for API calls.
+- **Publishable keys** go in browsers and apps. They can create tokens and confirm a payment the server already created, and nothing else: Stripe's can't create charges or read account data. Adyen's equivalent, the client key, identifies one API credential to its Web Components and isn't used for API requests at all; it works only from the domains listed as that credential's allowed origins. Payabli splits its tokens the same way, public for embedded components and private for API calls.
 - **Secret keys** stay on servers. The safer default is a **restricted key** per service, scoped to the resources it needs, read or write; as of October 2026, Stripe's docs recommend against unrestricted secret keys for new uses and suggest migrating existing ones to restricted keys. Limiting where a key works helps too: Stripe attaches access policies (IP ranges, networks, countries) to keys, and Payabli tokens take an IP allowlist.
 - **A client secret** ties one browser session to one payment: the server creates the payment and hands the client a secret that lets it confirm that payment only, and it's never stored or logged.
 
-The card number goes from the customer's device straight to the provider, through hosted fields or an SDK, and the merchant's server only handles the token. That's what keeps the merchant's [PCI scope](/docs/compliance/pci-dss) small, and it's why the client-side libraries are part of the API, not a convenience.
+The card number goes from the customer's device straight to the provider, through hosted fields or an SDK, and the merchant's server only handles the token. That keeps the merchant's [PCI scope](/docs/compliance/pci-dss) small, and it's why the client-side libraries are part of the API, not a convenience.
 
 Key prefixes, show-once secrets and overlapping rotation follow [API Authentication](/docs/api-design/authentication#prefixes-say-what-a-key-is) and its [Rotation](/docs/api-design/authentication#rotation) section. The payments twist is the mode in the prefix (`pk_live_`, `sk_test_`), so a test key can never move money and a leaked live key is recognizable on sight.
 
@@ -86,7 +86,7 @@ Merchants build against a test environment for weeks before they process a real 
 - **Separate keys, separate data.** Test and live keys each see only their own objects, and nothing crosses between them. Card networks never see a test payment.
 - **Magic inputs for every outcome.** Test card numbers that succeed, decline generically, decline for insufficient funds, require 3-D Secure every time or only off-session, open a fraud dispute, or raise an early fraud warning (an issuer's fraud report, [Fraud & Risk](/books/payments/fraud-and-risk#the-two-costs)). Stripe's list is the model; Adyen and Braintree publish their own. Disputes in test mode resolve by evidence values that win or lose on purpose.
 - **Simulated time.** Subscriptions renew monthly and disputes take weeks, so test clocks advance a customer's time and run everything that would have happened.
-- **Simulated events.** A command-line tool that triggers any event type against a local endpoint, so merchants can build their webhook handlers before the events would naturally occur.
+- **Simulated events.** A command-line tool that triggers any event type against a local endpoint, so merchants can build webhook handlers before the real events occur.
 - **Many sandboxes.** One per developer and one for CI, so tests don't trip over each other's data.
 
 Build it as its own deployment of the same code: a separate ledger, processor adapters replaced by simulators that answer deterministically, and the same API, so a merchant switching keys changes nothing else. And tell merchants not to load-test against it; it isn't sized like production.
@@ -95,14 +95,14 @@ Build it as its own deployment of the same code: a separate ledger, processor ad
 
 A payments API can't break integrations, because a broken integration stops a business taking money. The general strategy is date-based versions pinned per account, with a per-request override ([Versioning](/docs/api-design/versioning#why-dates)). What payments adds: **webhook endpoints are pinned to a version too**, because an event shaped for the wrong version is a payment the merchant's handler can't read.
 
-Stripe ships monthly versions without breaking changes and two named major releases a year that carry them, and pins each webhook endpoint's payload to a version; Adyen versions in the URL path (`/v{version}/payments`). Either way, upgrades are something the merchant does deliberately, endpoint by endpoint, with old and new running side by side.
+Stripe ships monthly versions without breaking changes and two named major releases a year that carry them, and pins each webhook endpoint's payload to a version; Adyen versions in the URL path (`/v{version}/payments`). Either way, the merchant upgrades deliberately, endpoint by endpoint, with old and new running side by side.
 
 ## Errors, Lists and Limits
 
 The general rules for [errors](/docs/requests/error-responses), [pagination](/docs/requests/pagination#cursors-by-default) and [rate limits](/docs/requests/rate-limiting) apply unchanged: one error shape with a request ID, cursors because payments arrive constantly, and a `429` that says which limit was hit. What a payments API adds:
 
 - **A decline is not a bug.** Stripe returns HTTP 402 with a type (`card_error`), a code, the issuer's decline code, and advice on whether retrying could help. Merchants need all of it to decide between asking for another card and trying again tomorrow ([Stored Cards & Recurring Billing](/books/payments/stored-credentials#declines-and-the-rules-on-retrying)).
-- **Idempotency is mandatory, and its window matters.** Every write accepts an idempotency key, and the stored result replays for retries ([Idempotency](/docs/requests/idempotency)). The window has to outlast the longest retry a client will make, and a key reused with different parameters is an error (Stripe returns `idempotency_error`), not a silent replay. Providers keep keys for very different spans: 7 to 14 days on Adyen, 72 hours on Checkout.com, 2 minutes on Payabli, and at least 24 hours on Stripe's v1 API and 30 days on v2. Payabli's key is optional, set in an `idempotencyKey` header on POST requests, and a repeat within its window returns `409 Conflict` rather than the original response, so a client that timed out has to find the result by querying transactions. An IETF draft standardizes the `Idempotency-Key` header; as of October 2026 it is still an Internet-Draft, at revision 08.
+- **Idempotency is mandatory, and its window matters.** Every write accepts an idempotency key, and the stored result replays for retries ([Idempotency](/docs/requests/idempotency)). The window has to outlast the longest retry a client will make, and a key reused with different parameters is an error (Stripe returns `idempotency_error`), not a silent replay. Providers keep keys for different spans: 7 to 14 days on Adyen, 72 hours on Checkout.com, 2 minutes on Payabli, and at least 24 hours on Stripe's v1 API and 30 days on v2. Payabli's key is optional, set in an `idempotencyKey` header on POST requests, and a repeat within its window returns `409 Conflict` rather than the original response, so a client that timed out has to find the result by querying transactions. An IETF draft standardizes the `Idempotency-Key` header; as of October 2026 it is still an Internet-Draft, at revision 08.
 - **Metadata is the merchant's,** small and bounded (Stripe allows 50 keys, with names up to 40 characters and values up to 500), and never used for authorization decisions.
 - **Rate limits protect the money path first.** Stripe allows 100 requests a second globally in live mode and says in a header whether a `429` came from a global, endpoint, concurrency or resource-specific limit, so a reporting script can't starve checkout. Payabli limits each API token (200 requests a minute, 3,000 per 15 minutes, 10,000 an hour) and times out writes after 30 seconds and reads after 90. It keeps a second kind of limit apart from these: per-merchant transaction and decline limits that are fraud controls, not capacity ([Card Testing](/books/payments/fraud-and-risk#card-testing)).
 
@@ -135,7 +135,7 @@ Two newer choices are worth copying. **Thin events** carry only the event type a
 
 ## Acting for Platforms
 
-When a platform calls the API for one of its merchants, the request says so: Payabli names the merchant's paypoint entrypoint in the path (`/api/Query/{resource}/{entry}`), and Stripe takes the merchant's account ID in a header alongside the platform's own key, rather than handing the platform a credential per merchant. Embedded dashboard components run on short-lived, single-use account sessions, so the platform's frontend never holds a long-lived merchant credential. Events from every connected merchant arrive at the platform's one endpoint, tagged with the merchant they belong to, which is the routing [Payments for Software Platforms](/books/payments/software-platforms#events-to-the-platform) depends on.
+When a platform calls the API for one of its merchants, the request says so: Payabli names the merchant's paypoint entrypoint in the path (`/api/Query/{resource}/{entry}`), and Stripe takes the merchant's account ID in a header alongside the platform's own key, rather than handing the platform a credential per merchant. Embedded dashboard components run on short-lived, single-use account sessions, so the platform's frontend never holds a long-lived merchant credential. Events from every connected merchant arrive at the platform's one endpoint, tagged with the merchant they belong to: the routing [Payments for Software Platforms](/books/payments/software-platforms#events-to-the-platform) depends on.
 
 ## SDKs, the Spec and Reports
 

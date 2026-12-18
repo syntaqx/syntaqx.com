@@ -8,19 +8,19 @@ part = "Paying Out"
 tags = ["payments", "ledger", "reconciliation", "accounting", "treasury"]
 +++
 
-A merchant's ledger has one bank account and one processor. A provider's has every merchant's money in a handful of pooled accounts, a settlement file per processor and network per day, a statement per bank account, fees that are estimates until a file says otherwise, and a sponsor bank that wants to know, any morning it asks, whose money is in the pool. This chapter is what changes when the ledger is the system of record for other people's money, and reconciliation is how you prove it every day.
+A merchant's ledger has one bank account and one processor. A provider's has every merchant's money in a handful of pooled accounts, a settlement file per processor and network per day, a statement per bank account, fees that are estimates until a file says otherwise, and a sponsor bank that wants to know, any morning it asks, whose money is in the pool. This chapter covers what changes when the ledger is the system of record for other people's money, and reconciliation is how you prove it every day.
 
 [Payment States & Ledgers](/docs/money/payment-states#double-entry-ledger) covers double entry itself and [Money & Amounts](/docs/money/amounts) the amounts. [Payouts & Settlement](/books/payments/payouts-and-settlement) produces the entries, [Treasury & Bank Operations](/books/payments/treasury) runs the accounts they describe, and this chapter is where the two are made to agree. The merchant's side of the same match, deposits against orders, refunds and marketplace settlements, is the Commerce volume's [Payout and Marketplace Reconciliation](/books/commerce/commerce-accounting#payout-and-marketplace-reconciliation).
 
 ## How the Platforms Do It
 
-The public providers all expose the same idea from different ends: every movement is an itemized record, and every lump sum (a payout, a settlement batch, a bank deposit) decomposes into those records and sums back to the cent.
+The public providers expose the same idea from different ends: every movement is an itemized record, and every lump sum (a payout, a settlement batch, a bank deposit) decomposes into those records and sums back to the cent.
 
-**Adyen** reconciles at two levels. The batch-level report shows payout batches and their costs for matching to the bank statement; the transaction-level settlement details report lists every payment, refund and chargeback in a batch, with gross, net, commission, markup, scheme fees and interchange per row, keyed by Adyen's PSP reference and the merchant's own reference. Its stated rule is the one every provider's files obey: add up the net credits, subtract the net debits, and the result equals the batch's payout line.
+**Adyen** reconciles at two levels. The batch-level report shows payout batches and their costs for matching to the bank statement; the transaction-level settlement details report lists every payment, refund and chargeback in a batch, with gross, net, commission, markup, scheme fees and interchange per row, keyed by Adyen's PSP reference and the merchant's own reference. Its stated rule holds for every provider's files: add up the net credits, subtract the net debits, and the result equals the batch's payout line.
 
 **Modern Treasury** reconciles bank activity to **expected payments**: records created ahead of time for money you expect to move, matched by rules made of field, operator and value conditions run in order, specific rules first. Many transactions can reconcile to one expected payment (it's `partially_reconciled` until the total is reached), and one transaction can reconcile to a group of expected payments whose amounts sum to it.
 
-**Stripe** records every movement of funds in or out of an account as a **balance transaction**, and an automatic payout lists the balance transactions it contains: filter the list by payout ID and you get the charges, refunds, fees and the payout itself. Its payout reconciliation report groups them by reporting category, with an itemized export that carries the charge, payment and the bank's trace ID for the payout. Two details are worth copying. Instant and manual payouts can't be decomposed, because the merchant chose their timing and amount, so Stripe leaves those for the merchant to reconcile. And report data runs on its own schedule, so a payout can arrive before its reconciliation data does.
+**Stripe** records every movement of funds in or out of an account as a **balance transaction**, and an automatic payout lists the balance transactions it contains: filter the list by payout ID and you get the charges, refunds, fees and the payout itself. Its payout reconciliation report groups them by reporting category, with an itemized export that carries the charge, payment and the bank's trace ID for the payout. Two details are worth copying. Instant and manual payouts can't be decomposed, because the merchant chose their timing and amount, so Stripe leaves those to the merchant. And report data runs on its own schedule, so a payout can arrive before its reconciliation data does.
 
 **TigerBeetle**, a ledger database built for this workload, models a hold as a **two-phase transfer**: a pending transfer reserves its amount in `debits_pending` and `credits_pending` without touching the posted balances, and is later posted (in full or part), voided, or expired by timeout.
 
@@ -31,7 +31,7 @@ The public providers all expose the same idea from different ends: every movemen
 | Stripe | Balance transaction | Automatic payout into its transactions | Payout ID, charge ID, bank trace ID | Manual and instant payouts left to the merchant |
 | TigerBeetle | Transfer | Pending reserved, then posted or voided | Transfer ID (idempotent) | Pending expires on timeout |
 
-None of them reconciles for you across sources. A provider holds the processor's view, the bank's view and its own, and the work of this chapter is the join.
+None of them reconciles across sources for you. A provider holds the processor's view, the bank's view and its own, and this chapter's work is the join.
 
 ## A Provider's Chart of Accounts
 
@@ -56,7 +56,7 @@ None of them reconciles for you across sources. A provider holds the processor's
 
 Three rules make it work at scale.
 
-- **Merchant money and your money never share an account.** Every merchant liability is backed by the FBO cash accounts, and fees move to operating only by a ledger-computed sweep ([The Accounts You Run](/books/payments/treasury#the-accounts-you-run)). The daily identity is that the FBO cash equals merchant balances plus reserves plus held disputes plus unswept fees, adjusted for money in transit either way, and it's the first check the close runs.
+- **Merchant money and your money never share an account.** Every merchant liability is backed by the FBO cash accounts, and fees move to operating only by a ledger-computed sweep ([The Accounts You Run](/books/payments/treasury#the-accounts-you-run)). The daily identity: FBO cash equals merchant balances plus reserves plus held disputes plus unswept fees, adjusted for money in transit either way. It's the first check the close runs.
 - **Clearing accounts are zero by design.** `acquirer_settlement_clearing` rises at capture and falls when the deposit arrives; `payouts_in_transit` rises when a payout leaves and falls when the bank confirms it. A balance that doesn't drain on schedule is a list of specific items that didn't arrive, and the aging report on those accounts is half of break management.
 - **Accounts are dimensioned, not multiplied.** A provider has hundreds of thousands of merchants; the account is the pair of a type and its dimensions (merchant, currency, processor, bank account), so a report can sum `merchant_balance` across every merchant in EUR without a chart of accounts that lists each one.
 
@@ -64,10 +64,10 @@ Three rules make it work at scale.
 
 The rules don't change at scale: balanced transactions, append-only rows, idempotent postings, corrections as reversals ([Append-Only Records](/docs/money/payment-states#append-only-records)). What changes is what breaks first.
 
-- **Hot accounts.** Every payment credits `platform_revenue` and `processing_costs`, so those two rows take a write from every transaction on the platform. A ledger that locks a cached balance row per posting serializes the whole business on them. Post entries without locking the balance, compute balances from entries plus periodic snapshots, and reserve row-level locking for accounts where an overdraft check is the point (a merchant's available balance before a payout). [Hot Accounts](/books/payments/architecture-at-scale#hot-accounts) covers sharding, batching and deferred aggregation.
+- **Hot accounts.** Every payment credits `platform_revenue` and `processing_costs`, so those two rows take a write from every transaction. A ledger that locks a cached balance row per posting serializes the whole business on them. Post entries without locking the balance, compute balances from entries plus periodic snapshots, and reserve row-level locking for accounts where an overdraft check is the point (a merchant's available balance before a payout). [Hot Accounts](/books/payments/architecture-at-scale#hot-accounts) covers sharding, batching and deferred aggregation.
 - **Pending and posted are separate balances.** A capture is pending until settlement confirms it, a payout until the bank does. Track them as separate figures on the account, the way TigerBeetle keeps `debits_pending` beside `debits_posted`, so available balance is computed from posted entries and nothing pays out against money that might not come.
 - **Three dates per entry.** When it happened at the source (`effective_at`), when you recorded it (`created_at`), and which accounting period it belongs to. Settlement files describe yesterday and arrive today; a correction found in March belongs to February's activity but is posted in March once February is closed.
-- **Estimates are entries too.** The fee at capture is an estimate until the processor's file supplies the real interchange and network fees ([Fees Are Separate Entries](/books/payments/payouts-and-settlement#fees-are-separate-entries)). Post the estimate, then post the true-up as its own transaction linked to the first. Overwriting the estimate destroys the one number that tells you whether your pricing engine is right.
+- **Estimates are entries too.** The fee at capture is an estimate until the processor's file supplies the real interchange and network fees ([Fees Are Separate Entries](/books/payments/payouts-and-settlement#fees-are-separate-entries)). Post the estimate, then post the true-up as its own transaction linked to the first. Overwriting the estimate destroys the one number that shows whether your pricing engine is right.
 - **Postings come from events, never from people.** Every transaction carries the ID of the event that caused it (a capture, a file row, an approved adjustment), with a unique constraint. A person who needs to move money in the ledger raises an adjustment that someone else approves, and the adjustment posts; nobody inserts entries by hand.
 
 ## Three Sources of Truth
@@ -76,15 +76,15 @@ Every movement of money is described three times, by three systems that never co
 
 1. **Your ledger,** which says what should have happened.
 2. **The processor's and network's files,** which say what they did: settlement and fee files per processor, network settlement reports for a provider that clears directly ([Inside a Processor](/books/payments/inside-a-processor#settlement)), ACH return and NOC files, card payout confirmations.
-3. **The bank's statements,** which say what money actually moved: in the US mostly BAI2, elsewhere MT940, and increasingly ISO 20022's `camt.053` (the prior day's booked entries), `camt.052` (intraday) and `camt.054` (individual debit and credit notifications). Each bank populates them in "their own flavour", in the words of one practitioner guide: the detail record (BAI2 record 16, MT940 tag 61) carries references however the bank chose to. The formats, record by record, are in the Banking & Lending volume's [Bank Connectivity: BAI2 and camt](/books/banking-and-lending/treasury-management#bank-connectivity-bai2-and-camt).
+3. **The bank's statements,** which say what money moved: in the US mostly BAI2, elsewhere MT940, and increasingly ISO 20022's `camt.053` (the prior day's booked entries), `camt.052` (intraday) and `camt.054` (individual debit and credit notifications). Each bank populates them in "their own flavour", in the words of one practitioner guide: the detail record (BAI2 record 16, MT940 tag 61) carries references however the bank chose to. The formats, record by record, are in the Banking & Lending volume's [Bank Connectivity: BAI2 and camt](/books/banking-and-lending/treasury-management#bank-connectivity-bai2-and-camt).
 
-The ledger can balance perfectly while a wire you think you sent never left, which is why the ledger's own checks are not reconciliation. The general rules are in [Reconciliation](/docs/money/payment-states#reconciliation): breaks are records with owners, fixed by correcting entries, on a data path separate from the payment flow. A **three-way match** is two joins, at different grains, and a daily check of balances:
+The ledger can balance perfectly while a wire you think you sent never left, so the ledger's own checks aren't reconciliation. The general rules are in [Reconciliation](/docs/money/payment-states#reconciliation): breaks are records with owners, fixed by correcting entries, on a data path separate from the payment flow. A **three-way match** is two joins, at different grains, and a daily check of balances:
 
 - **Ledger to processor, per transaction.** Every capture, refund, dispute and fee in the ledger matches a row in the processor's file, and every row in the file matches the ledger. This is where fee true-ups happen and where a transaction the processor dropped, or one you never recorded, shows up.
 - **Processor to bank, per batch.** Each settlement batch's net amount matches one deposit on the bank statement. Adyen's rule (net credits minus net debits equals the payout) and Stripe's itemized payout are the processor side of this join.
-- **And the ledger's cash accounts to the bank's closing balance,** every day, account by account and currency by currency, which is the check that catches everything the first two miss: a wire that never left, a fee the bank took, a deposit nobody expected.
+- **And the ledger's cash accounts to the bank's closing balance,** every day, account by account and currency by currency. This check catches everything the first two miss: a wire that never left, a fee the bank took, a deposit nobody expected.
 
-A provider routing across several processors runs the first two joins per processor, and the third once per bank account ([Processor Routing](/books/payments/processor-routing) covers why there are several). Each rail adds its own source: an ACH payout reconciles against settlement and return files, a card payout against the push-to-card confirmations, a check against the bank's paid-items file, a wire against the bank's confirmation ([Vendor Payouts](/books/payments/vendor-payouts#remittance-and-reconciliation)). The pattern is the same for all of them; only the importer differs. An issuer reconciles the mirror image, authorizations to clearing to settlement ([The Ledger for an Issuer](/books/payments/issuer-processing#the-ledger-for-an-issuer)).
+A provider routing across several processors runs the first two joins per processor, and the third once per bank account ([Processor Routing](/books/payments/processor-routing) covers why there are several). Each rail adds its own source: an ACH payout reconciles against settlement and return files, a card payout against the push-to-card confirmations, a check against the bank's paid-items file, a wire against the bank's confirmation ([Vendor Payouts](/books/payments/vendor-payouts#remittance-and-reconciliation)). Only the importer differs. An issuer reconciles the mirror image, authorizations to clearing to settlement ([The Ledger for an Issuer](/books/payments/issuer-processing#the-ledger-for-an-issuer)).
 
 ### One Importer per Source
 
@@ -115,13 +115,13 @@ The cheapest reconciliation improvement is putting your own ID into every outbou
 
 **Date windows.** A card capture on Friday settles on Monday, an ACH debit on its settlement date, a wire the same day. Each match rule carries a window per rail, measured in banking days from the [banking calendar](/books/payments/treasury#the-banking-calendar), not calendar days.
 
-**Expected records.** Where you know in advance that money should arrive (a settlement deposit forecast from yesterday's captures, a sponsor bank's monthly fee, a merchant's wire to cure a negative balance), create the expectation before the money comes. Matching against expectations turns "what is this deposit?" into "which expectation does this satisfy?", and an expectation that's still open past its window is itself a break.
+**Expected records.** Where you know in advance that money should arrive (a settlement deposit forecast from yesterday's captures, a sponsor bank's monthly fee, a merchant's wire to cure a negative balance), create the expectation before the money comes. Matching against expectations turns "what is this deposit?" into "which expectation does this satisfy?", and an expectation still open past its window is itself a break.
 
 **Rerunnable by construction.** A match run reads both sides as of a point in time, writes matches with the rule version that produced them, and never edits a ledger entry to make something match. Unmatching is allowed, recorded, and reversible. When a rule changes, the next run applies it to open items only; closed periods stay as they were.
 
 ## Breaks
 
-A **break** is anything the engine couldn't match, or matched with a difference. Each one is a record with a type, an amount, an owner, an age and a deadline.
+A **break** is anything the engine couldn't match, or matched with a difference. Each is a record with a type, an amount, an owner, an age and a deadline.
 
 | Break | Typical cause | Usual resolution |
 | --- | --- | --- |
@@ -140,13 +140,13 @@ A **break** is anything the engine couldn't match, or matched with a difference.
 
 ## Suspense Accounts and Who Works Breaks
 
-A **suspense account** is where money goes when it has definitely arrived and nobody knows whose it is: a wire with no reference, an ACH credit to the FBO account from an unknown originator, a settlement deposit that doesn't match any forecast. It's a liability, because the money belongs to someone, and it is never revenue.
+A **suspense account** holds money that has definitely arrived but that nobody can yet attribute: a wire with no reference, an ACH credit to the FBO account from an unknown originator, a settlement deposit that doesn't match any forecast. It's a liability, because the money belongs to someone, and never revenue.
 
 - **One suspense account per bank account and currency,** so each item is traceable to where it landed.
 - **Every item in suspense is a break** with an owner and a deadline. Claimed items move to the right merchant or receivable by a transfer that cites the evidence. Unclaimed items go back to the sender after a fixed period, and what can't be returned follows the [unclaimed property](/books/payments/payouts-and-settlement#payout-failures) rules for dormant balances.
-- **Suspense is never a plug.** Posting a difference to suspense to make a reconciliation balance hides the break; only money that actually arrived goes in.
+- **Suspense is never a plug.** Posting a difference to suspense to make a reconciliation balance hides the break; only money that arrived goes in.
 
-Who works breaks depends on where they came from, and naming the owner is half of resolving them:
+Who works a break depends on where it came from, and naming the owner is half of resolving it:
 
 | Team | Owns | Because |
 | --- | --- | --- |
@@ -159,7 +159,7 @@ Write-offs and manual adjustments need two people: one to propose with evidence,
 
 ## Two Audiences for the Same Numbers
 
-A provider serving software platforms reconciles for two readers at once. A **merchant** reconciles payouts to sales: every payout traces to the payments, refunds, fees and disputes it nets, which is what Stripe's itemized payout and Adyen's settlement details deliver. A **platform** reconciles its revenue: every residual or fee traces to the merchants and transactions that produced it ([Pricing Per Merchant](/books/payments/software-platforms#pricing-per-merchant) has the two fee layers). A residual statement the platform can't recompute from its own records is one it can only take on trust. Both views are queries over the same entries, and both tie to the same settlement files. Build the payout-to-transactions link and the fee-to-transaction link into the ledger itself; a report that reconstructs them later will one day reconstruct them differently.
+A provider serving software platforms reconciles for two readers at once. A **merchant** reconciles payouts to sales: every payout traces to the payments, refunds, fees and disputes it nets, which is what Stripe's itemized payout and Adyen's settlement details deliver. A **platform** reconciles its revenue: every residual or fee traces to the merchants and transactions that produced it ([Pricing Per Merchant](/books/payments/software-platforms#pricing-per-merchant) has the two fee layers). A residual statement the platform can't recompute from its own records can only be taken on trust. Both views are queries over the same entries, and both tie to the same settlement files. Build the payout-to-transactions link and the fee-to-transaction link into the ledger itself; a report that reconstructs them later will one day reconstruct them differently.
 
 ## Multi-Currency Ledgers
 
@@ -180,7 +180,7 @@ Everything above runs per currency. A transaction balances in each currency it t
 4. **Breaks are aged and owned,** and any unexplained cash break has held the next payout run.
 5. **The per-owner balance file is produced,** summing exactly to the custodial balance (below).
 
-**The month-end close** adds the accounting layer, and the general mechanics (period locks, accruals, journals to the general ledger) are in [Accounting](/docs/money/accounting). For a provider, the payments-specific steps are:
+**The month-end close** adds the accounting layer; the general mechanics (period locks, accruals, journals to the general ledger) are in [Accounting](/docs/money/accounting). The payments-specific steps for a provider:
 
 - **Lock the period** so nothing posts into it, and post late-arriving corrections into the open period with the original effective date; a break found after the close is a correction in the next open period, never an edit to a closed one ([Closed Periods Stay Closed](/docs/money/accounting#closed-periods-stay-closed)).
 - **Reconcile the processor's and network's invoices** against the per-transaction costs you recorded. When they differ, the difference is either a fee you didn't know about or a transaction you didn't record ([Interchange & Pricing](/books/payments/interchange-and-pricing#a-pricing-engine) prices them; this is where you find out whether the prices were right).
@@ -192,9 +192,9 @@ Everything above runs per currency. A transaction balances in each currency it t
 
 Reconciliation is also evidence, and the people who ask for it want specific artifacts.
 
-- **The sponsor bank** wants to know that every dollar in the FBO account belongs to someone identifiable. The FDIC's 2024 proposal for custodial accounts would have banks keep each beneficial owner's balance and reconcile "no less frequently than at the close of business daily" ([FBO Accounts and Pass-Through Insurance](/books/payments/treasury#fbo-accounts-and-pass-through-insurance) has its status). Produce the file daily whether or not anyone asks: one row per owner, summing to the account's closing balance to the cent, with the reconciliation that proves the sum. The bank's side of that nightly check is in the Banking & Lending volume's [Daily Reconciliation](/books/banking-and-lending/program-ledgers#daily-reconciliation).
+- **The sponsor bank** wants to know that every dollar in the FBO account belongs to someone identifiable. The FDIC's 2024 proposal for custodial accounts would have banks keep each beneficial owner's balance and reconcile "no less frequently than at the close of business daily" ([FBO Accounts and Pass-Through Insurance](/books/payments/treasury#fbo-accounts-and-pass-through-insurance) has its status). Produce the file daily whether anyone asks or not: one row per owner, summing to the account's closing balance to the cent, with the reconciliation that proves the sum. The bank's side of that nightly check is in the Banking & Lending volume's [Daily Reconciliation](/books/banking-and-lending/program-ledgers#daily-reconciliation).
 - **UK and EU safeguarding** asks for the same thing in rules: the FCA's supplementary regime has payment and e-money firms reconcile safeguarded funds every reconciliation day and file a monthly safeguarding return ([Safeguarding Outside the US](/books/payments/treasury#safeguarding-outside-the-us)).
-- **Financial auditors** test by tracing: pick a payout and show the balance transactions it paid, the payments behind them, the settlement rows and the bank line; pick a bank line and walk it back. If each hop is a stored link, a sample takes minutes. Customers' auditors ask the same of you as a service organization, which is what a SOC 1 report covers ([Who Carries What](/books/payments/payments-rulebook#who-carries-what)).
+- **Financial auditors** test by tracing: pick a payout and show the balance transactions it paid, the payments behind them, the settlement rows and the bank line; pick a bank line and walk it back. If each hop is a stored link, a sample takes minutes. Customers' auditors ask the same of you as a service organization, which a SOC 1 report covers ([Who Carries What](/books/payments/payments-rulebook#who-carries-what)).
 - **Roll-forwards and break reports by period,** retained, so the state of reconciliation on any past day can be shown as it was then, not recomputed with today's rules.
 
 ## How to Build It
@@ -353,7 +353,7 @@ How it runs:
 
 ## Auditing
 
-Reconciliation records are what an examiner, an auditor or a sponsor bank reads to decide whether to trust everything else, so they need the properties [Audit Trails](/docs/building-blocks/audit-trails) describes, and a few specific to money:
+Reconciliation records are what an examiner, auditor or sponsor bank reads to decide whether to trust everything else, so they need the properties [Audit Trails](/docs/building-blocks/audit-trails) describes, and a few specific to money:
 
 - **Every match is explainable:** the rule and version that made it, the run, and the members on each side, with unmatching recorded rather than deleted.
 - **Every break's life is kept:** when it opened, who owned it, what was done, and the transaction that resolved it. A break closed without a resolving entry or a written reason is a finding.

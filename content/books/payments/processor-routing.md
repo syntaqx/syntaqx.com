@@ -23,12 +23,12 @@ I treat the second processor as something you earn. Start with one, build the ab
 
 ## What It Costs
 
-The bill is real, and it's paid forever, not once:
+The bill is paid forever, not once:
 
 - **Two integrations,** each with its own API, error model, webhooks, sandbox quirks and release schedule.
 - **Two settlement and reconciliation flows,** with different file formats, timing and fee structures, all landing in one ledger.
 - **Split operations.** [Disputes](/books/payments/disputes-and-chargebacks) arrive from each processor separately, against the processor that took the original payment. Refunds must go back through the processor that captured the charge, which is why every payment records its route.
-- **Tokens.** A card saved through one processor is often unusable through another. This is the constraint that decides how free you really are, below.
+- **Tokens.** A card saved through one processor is often unusable through another. That constraint decides how free you are, as the section below shows.
 - **Merchant boarding.** Each processor underwrites each merchant ([Merchant Onboarding](/books/payments/merchant-onboarding)), so "route this merchant's payments to processor B" can mean onboarding the merchant there first.
 
 ## Tokens Decide How Free You Are
@@ -40,7 +40,7 @@ The alternative is owning the credential layer:
 - **A processor-agnostic vault,** your own or a vault provider's, holding card numbers and handing your systems tokens that any route can use. It's the design that makes routing real, and it puts the vault in [PCI scope](/docs/compliance/pci-dss), as a service provider if it holds cards for other merchants, whoever runs it. [Sensitive Data](/docs/security/sensitive-data) is the case for keeping that vault small, and [Running a Card Vault](/books/payments/card-vault) is how to build and operate it.
 - **Network tokens** you provision as the token requestor, or through a vault that does, can travel with you between processors that support them. Provisioned by a processor on your behalf, they may stay with that processor.
 
-**Network-token portability in practice** comes down to who the [token requestor](/books/payments/stored-credentials#keeping-the-card-alive) is and who can get a cryptogram. What happens to tokens when you leave a processor is in [Network Tokens and Account Updater After the Move](/books/payments/switching-processors#network-tokens-and-account-updater-after-the-move). Every network-token payment carries a fresh cryptogram from the network's token service, so whoever holds the requestor relationship sits in the path of every charge, whichever processor receives it. Vault and orchestration providers sell exactly that. Gr4vy's vault forwarding provisions a network token on first use if none exists, generates a new cryptogram for each forwarded request, and can fall back to the card number when no token is available. The fallback matters, because not every route accepts a network token from a third-party requestor, and a router that assumes it does will decline cards it could have charged. Store the network token, its requestor and its status beside the vault token, and make "can this route take the platform's network token?" a routing input.
+**Network-token portability in practice** comes down to who the [token requestor](/books/payments/stored-credentials#keeping-the-card-alive) is and who can get a cryptogram. What happens to tokens when you leave a processor is in [Network Tokens and Account Updater After the Move](/books/payments/switching-processors#network-tokens-and-account-updater-after-the-move). Every network-token payment carries a fresh cryptogram from the network's token service, so whoever holds the requestor relationship sits in the path of every charge, whichever processor receives it. Vault and orchestration providers sell that. Gr4vy's vault forwarding provisions a network token on first use if none exists, generates a new cryptogram for each forwarded request, and can fall back to the card number when no token is available. The fallback matters, because not every route accepts a network token from a third-party requestor, and a router that assumes it does will decline cards it could have charged. Store the network token, its requestor and its status beside the vault token, and make "can this route take the platform's network token?" a routing input.
 
 Decide this before you have a million stored cards, not after. The cost of the decision grows with every card saved.
 
@@ -86,7 +86,7 @@ Make the router configuration data, versioned and reviewed like code, and record
 
 Debit cards in the US come with a routing right most platforms don't use. Regulation II, the Federal Reserve's rule implementing the Durbin Amendment, prohibits network exclusivity: an issuer must enable at least two unaffiliated networks on every debit card, and it protects the merchant's ability to direct which network a transaction goes over. In October 2022 the Fed clarified that this applies to card-not-present payments too, effective July 1, 2023, after finding that the market had built ways to route online debit across more than one network.
 
-In practice that means an online debit transaction on a Visa or Mastercard debit card can often go over an unaffiliated PINless debit network instead, at a different cost. Whether you can use that depends on your processor supporting those networks and on the networks the issuer enabled, so it's a routing rule like any other: identify debit by BIN, compare the routes available for it, choose. For a platform with real debit volume it's one of the largest cost levers there is, and it's the merchant's right, not the network's favor.
+So an online debit transaction on a Visa or Mastercard debit card can often go over an unaffiliated PINless debit network instead, at a different cost. Whether you can use that depends on your processor supporting those networks and on the networks the issuer enabled, so it's a routing rule like any other: identify debit by BIN, compare the routes available for it, choose. For a platform with real debit volume it's one of the largest cost levers there is, and it's the merchant's right, not the network's favor.
 
 ## Failover Without Double Charging
 

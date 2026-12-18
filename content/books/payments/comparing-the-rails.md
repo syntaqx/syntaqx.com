@@ -7,7 +7,7 @@ part = "How Money Moves"
 tags = ["payments", "rails", "settlement", "ledger", "treasury"]
 +++
 
-The chapters before this one take one way of paying at a time: [cards](/books/payments/card-payments) online and [in person](/books/payments/card-present), [ACH](/books/payments/ach), [checks](/books/payments/checks), [cash](/books/payments/cash-payments), and the [wallets and local methods](/books/payments/wallets-and-local-methods) the rest of the world uses, with [Cross-Border Payments & FX](/books/payments/cross-border-and-fx) for what changes when payer and merchant are in different countries. A provider runs all of them through one platform, and the platform has to treat each honestly: not as a card that happens to be slower, but as a rail with its own answers to the same few questions. This chapter puts those answers side by side, including two rails covered later (Canadian pre-authorized debits and pushes to a debit card) so the comparison is complete.
+The chapters before this one take one way of paying at a time: [cards](/books/payments/card-payments) online and [in person](/books/payments/card-present), [ACH](/books/payments/ach), [checks](/books/payments/checks), [cash](/books/payments/cash-payments), and the [wallets and local methods](/books/payments/wallets-and-local-methods) the rest of the world uses, with [Cross-Border Payments & FX](/books/payments/cross-border-and-fx) for what changes when payer and merchant are in different countries. A provider runs all of them through one platform, and the platform has to treat each honestly: not as a card that happens to be slower, but as a rail with its own answers to the same few questions. This chapter puts those answers side by side, including two rails covered later (Canadian pre-authorized debits and pushes to a debit card).
 
 ## The Questions Every Rail Answers
 
@@ -28,7 +28,7 @@ The chapters before this one take one way of paying at a time: [cards](/books/pa
 | **Buy now, pay later** | The merchant, via the lender | When the lender approves | Paid out by the lender | The lender's terms | The lender's dispute process |
 | **Push to card** (a payout, [Vendor Payouts](/books/payments/vendor-payouts#push-to-card)) | The platform, pushing to a debit card | Seconds to 30 minutes | Immediately, if the card's issuer is in Visa's Fast Funds program | Immediately; reversible only for processing errors | Nothing, in practice |
 
-Two columns matter more than the rest. **"You know it worked"** is when to tell the customer the payment went through. **"Final"** is when it's safe to release value you can't take back: ship the goods, pay out the merchant, credit the wallet. Most losses on a payments platform happen in the gap between those two moments, caused by a system that treated the first as the second. [Payment States & Ledgers](/docs/money/payment-states#settled-is-not-final) turns the gap into states, and [Payouts & Settlement](/books/payments/payouts-and-settlement#payout-schedules-holds-and-reserves) into holds.
+Two columns matter more than the rest. **"You know it worked"** is when to tell the customer the payment went through. **"Final"** is when it's safe to release value you can't take back: ship the goods, pay out the merchant, credit the wallet. Most losses on a payments platform happen in that gap, when a system treats the first as the second. [Payment States & Ledgers](/docs/money/payment-states#settled-is-not-final) turns the gap into states, and [Payouts & Settlement](/books/payments/payouts-and-settlement#payout-schedules-holds-and-reserves) into holds.
 
 ## How Refunds Differ
 
@@ -44,7 +44,7 @@ Every refund is its own object with its own failure states, never an edit to the
 
 ## Where the Money Actually Goes
 
-The tables describe timing. The money also physically crosses bank accounts, and for a provider those accounts are where the legal and treasury questions live:
+The tables describe timing. The money also crosses bank accounts, and for a provider those accounts are where the legal and treasury questions live:
 
 ![Funds flow for a payment provider: a card payment moves from the cardholder's issuer through the card network's settlement to the acquirer or sponsor bank, then into the provider's settlement (FBO) account held for merchants; an ACH debit moves from the payer's bank through the ACH operator to the provider's ODFI, the same sponsor bank, into the same account; from the FBO account, payouts go by ACH or instant rails to each merchant's bank account, and the provider's fees are swept to its operating account. Below, the account's ledger as a T-account: in, card settlement and ACH debits; out, payouts to merchants and earned fees to operating.](/diagrams/funds-flow.svg "Card and bank payments arrive by different roads into the same account held for merchants. Payouts leave it to merchants; only the provider's earned fees leave it for the provider.")
 

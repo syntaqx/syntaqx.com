@@ -31,7 +31,7 @@ The payer identifies the bill one of two ways: a **barcode** tied to their accou
 
 **Post the payment on confirmation.** Many billers notify in seconds and post days later; the DC child support agency tells payers to allow three to four business days. There's no reason for the gap. Cash, once handed over, doesn't bounce or get charged back, so the payer's balance should drop when the confirmation arrives, and the late fee shouldn't be charged to someone whose cash was taken on the due date.
 
-**Settlement is a separate, slower event.** The network holds the funds and settles them later, net of its fees, to the biller's bank account. Few networks publish the timing, so measure it, and reconcile in two steps: confirmations against your postings, then confirmations net of fees against the settlement deposits ([Treasury](/books/payments/treasury)). The confirmation payload usually tells you the gross amount, the fee, the net and the store, which is everything the reconciliation needs.
+**Settlement is a separate, slower event.** The network holds the funds and settles them later, net of its fees, to the biller's bank account. Few networks publish the timing, so measure it, and reconcile in two steps: confirmations against your postings, then confirmations net of fees against the settlement deposits ([Treasury](/books/payments/treasury)). The confirmation payload usually carries the gross amount, the fee, the net and the store: everything the reconciliation needs.
 
 **Fees and limits are per biller and per store.** The payer typically pays a fee of roughly $2 to $6 unless the biller absorbs it: one utility's retail partners charge $1.95, and Walmart's bill payment runs from $2.99 to $5.99. Limits vary: some retailers cap a payment at $500, others allow $1,500 a day; the IRS's retail cash program allows $500 a payment and $1,000 a day. A bill above the cap means more than one payment or another method, so the product should say so before the payer is at the counter.
 
@@ -58,7 +58,7 @@ Taking someone's money and passing it to someone else is money transmission, whi
 **Bank Secrecy Act reporting** follows the cash, and some of it reaches the biller directly:
 
 - **Form 8300.** Any trade or business that receives more than $10,000 in cash in one transaction, or in related transactions, must report it to the IRS within 15 days. Rental of property is a listed example, and payments within 24 hours are related. A platform that lets a payer pay a year's rent or a semester's tuition in cash at a counter is within reach of this rule.
-- **Structuring,** splitting cash to stay under $10,000, is a federal crime regardless of whether the money is clean. A payer making repeated $9,500 cash payments is a pattern to flag, not a convenience to offer.
+- **Structuring,** splitting cash to stay under $10,000, is a federal crime whether or not the money is clean. A payer making repeated $9,500 cash payments is a pattern to flag, not a convenience to offer.
 - **Networks and banks file the rest:** currency transaction reports for cash over $10,000, records of money order sales for cash between $3,000 and $10,000, and suspicious activity reports. [OFAC screening](/books/payments/payments-rulebook#the-financial-crime-layer) applies to everyone, at any amount.
 
 ## Where Cash Is Required
@@ -69,7 +69,7 @@ Some kinds of payment have their own rules, like California's for rent ([Accepti
 
 ## Cash Around the World
 
-In much of the world, cash vouchers are a mainstream way to pay online. The customer gets a reference or barcode at checkout and pays it at a store, bank or ATM, and the merchant learns the result asynchronously, which is the same asynchronous shape as the bank redirects in the [next chapter](/books/payments/wallets-and-local-methods#bank-push-and-bank-pull).
+In much of the world, cash vouchers are a mainstream way to pay online. The customer gets a reference or barcode at checkout and pays it at a store, bank or ATM, and the merchant learns the result asynchronously, the same shape as the bank redirects in the [next chapter](/books/payments/wallets-and-local-methods#bank-push-and-bank-pull).
 
 | Method | Where | Payer pays at | Expires | Confirmed | Refunds |
 | --- | --- | --- | --- | --- | --- |
@@ -79,7 +79,7 @@ In much of the world, cash vouchers are a mainstream way to pay online. The cust
 | **OXXO** | Mexico | An OXXO store, in cash | 1 to 7 days | Next business day | Separate process |
 | **Paysafecash** | Europe | Partner stores, by barcode | 72 hours by default | Minutes | Only to a Paysafecash account |
 
-They share a design: the payment is **pending with an expiry**, most customers who abandon it simply never pay, and the order can't ship until the confirmation arrives. They also shift: in Brazil, Pix has become the dominant way to pay, and Pix Automático, launched in June 2025, goes after boleto's recurring bills ([Wallets & Local Payment Methods](/books/payments/wallets-and-local-methods)). Offer vouchers where customers expect them, and expect the instant rails to take their place.
+They share a design: the payment is **pending with an expiry**, most customers who abandon it never pay, and the order can't ship until the confirmation arrives. They also shift: in Brazil, Pix has become the dominant way to pay, and Pix Automático, launched in June 2025, goes after boleto's recurring bills ([Wallets & Local Payment Methods](/books/payments/wallets-and-local-methods)). Offer vouchers where customers expect them, and expect the instant rails to take their place.
 
 ## What This Means for the System You Build
 

@@ -7,9 +7,9 @@ part = "Running a Provider"
 tags = ["payments", "migration", "processors", "tokens", "cutover", "data-portability"]
 +++
 
-[Processor Routing](/books/payments/processor-routing) is about running two processors at once; this chapter is about leaving one. A merchant, a platform or a payment provider that switches processors is moving the one asset it can't recreate: the customers' stored credentials, and the permission to charge them. The card numbers live in the old processor's vault, the network tokens may belong to the old processor's token requestor ID, the ACH authorizations name someone, the subscriptions have billing anchors and retry counters, and every issuer has learned to trust the old merchant ID (MID). None of that moves by API. It moves by an encrypted file between two PCI DSS compliant companies, on a timeline the old processor partly controls, followed by weeks of watching declines.
+[Processor Routing](/books/payments/processor-routing) is about running two processors at once; this chapter is about leaving one. A merchant, platform or payment provider that switches processors moves the one asset it can't recreate: the customers' stored credentials, and the permission to charge them. The card numbers live in the old processor's vault, the network tokens may belong to the old processor's token requestor ID, the ACH authorizations name someone, the subscriptions have billing anchors and retry counters, and every issuer has learned to trust the old merchant ID (MID). None of that moves by API. It moves by an encrypted file between two PCI DSS compliant companies, on a timeline the old processor partly controls, followed by weeks of watching declines.
 
-The generic patterns for replacing a live system (transitional architecture, dark launches, canary cohorts, rollback windows) are in [Replacing Systems](/docs/architecture/replacing-systems). What payments adds is the credential transfer itself, the network rules around it, the money that keeps moving through both processors during the overlap, and an exit plan written before the contract is signed. The same procedure serves a software platform moving its merchants' cards, which is why [Switching Platforms](/books/field-operations/switching-platforms) in the Field Operations volume points here.
+The generic patterns for replacing a live system (transitional architecture, dark launches, canary cohorts, rollback windows) are in [Replacing Systems](/docs/architecture/replacing-systems). Payments adds the credential transfer itself, the network rules around it, the money that keeps moving through both processors during the overlap, and an exit plan written before the contract is signed. The same procedure serves a software platform moving its merchants' cards, which is why [Switching Platforms](/books/field-operations/switching-platforms) in the Field Operations volume points here.
 
 ## Why Merchants and Providers Switch
 
@@ -23,13 +23,13 @@ A processor that changes under you is the most dangerous switch, because the tim
 
 ## Read the Contract First
 
-The contract decides how expensive leaving is, and the terms that matter are rarely on the pricing page.
+The contract decides what leaving costs, and the terms that matter are rarely on the pricing page.
 
 - **Term and termination fees.** Merchant processing agreements commonly run for a fixed term with a fee for leaving early, and the FTC has acted when that fee was hidden. In July 2022 it settled with First American Payment Systems for $4.9 million, alleging that salespeople promised no cancellation fee while the contract carried a three-year term and a $495 cancellation fee, and that withdrawals continued after merchants revoked consent; the order requires an easy-to-find cancellation procedure. Know your term, your notice period, whether renewal is automatic, and the fee formula.
 - **Equipment.** Leased terminals often carry their own lease, separate from the processing agreement, with its own term.
 - **Data release.** Stripe's import guide notes that a previous processor "might be contractually obligated to release your data on request," and that processors "differ in how they handle export requests: some charge a fee, and some require specific forms." The clause you want says the processor will export stored card data and network transaction IDs to a PCI DSS compliant recipient on request, within a stated time, at a stated price.
 - **Limits on exports.** Braintree allows a maximum of two exports (and two imports), so a bulk transfer plus one cutover delta; plan the migration around that count.
-- **Reserves and the dispute tail.** The old processor will keep a reserve against refunds and disputes on what it processed, and release it on its own schedule. The release terms decide how much cash is locked during the switch ([Payouts & Settlement](/books/payments/payouts-and-settlement#payout-schedules-holds-and-reserves)).
+- **Reserves and the dispute tail.** The old processor keeps a reserve against refunds and disputes on what it processed and releases it on its own schedule. The release terms decide how much cash is locked during the switch ([Payouts & Settlement](/books/payments/payouts-and-settlement#payout-schedules-holds-and-reserves)).
 - **No extra data agreements unless required.** Stripe says no separate Data Transfer Agreement is needed for an import, and that a previous processor insisting on one "significantly lengthens the migration timeline."
 
 ## How the Platforms Do It
@@ -46,39 +46,39 @@ Every large processor publishes an import procedure, and they mostly agree: the 
 | **Stripe** (export) | Encrypted JSON to a PCI DSS Level 1 processor, to a 4,096-bit or larger PGP key hosted on a domain in the recipient's AOC or Visa registry listing | Cards, emails and metadata | Not stated | No payment history, subscriptions or other objects |
 | **Stripe** (import) | Previous processor encrypts with Stripe's PGP key (RSA 4096) and uploads to a dedicated SFTP server per migration | Validation summary for the merchant to approve, then a mapping file (CSV or JSON) | Old processor's export "a few days to several months"; import "typically within 10 business days" | No CVC, subscriptions or invoices; Apple Pay device numbers on request, other wallet cards not |
 
-Three things follow from the table. **The transfer is processor to processor;** no procedure lets the merchant or the platform hold the card file, which is what keeps them out of PCI scope during the move. **Only credentials move:** no processor exports payment history, subscriptions or invoices, so those come from your own records. And **the network transaction ID is now a required field,** not an optional one, because without it the new processor can't prove that a merchant-initiated charge belongs to an agreement the cardholder made ([Stored Cards & Recurring Billing](/books/payments/stored-credentials#the-first-transaction-carries-the-rest)).
+Three things follow. **The transfer is processor to processor;** no procedure lets the merchant or the platform hold the card file, which keeps them out of PCI scope during the move. **Only credentials move:** no processor exports payment history, subscriptions or invoices, so those come from your own records. And **the network transaction ID is now required,** because without it the new processor can't prove that a merchant-initiated charge belongs to an agreement the cardholder made ([Stored Cards & Recurring Billing](/books/payments/stored-credentials#the-first-transaction-carries-the-rest)).
 
 ## Moving Card Numbers
 
 The procedure, in the order it runs:
 
-1. **Request the export first.** The old processor's export is the long pole, from days to months, so file the request the day the decision is made, and ask for the field list (card number, expiry, cardholder name, billing address, customer reference, network transaction ID, and Mastercard's Trace Link ID where Checkout.com's requirement applies). On a platform, the merchant has to make the request, so line up its signer before the project starts. Payabli's guides say the merchant owns the data and asks the outgoing processor itself, and Payabli's own exports start only from a written request by the signer on file for the merchant account, never from the software platform or the new provider. A store on a hosted commerce platform may not control the vault at all, which is why the export question belongs in choosing the platform ([Lock-In and the Way Out](/books/commerce/choosing-a-platform#lock-in-and-the-way-out)); moving a store's subscriptions with their cards is [Subscriptions and Stored Payment Tokens](/books/commerce/replatforming#subscriptions-and-stored-payment-tokens).
+1. **Request the export first.** The old processor's export is the long pole, from days to months, so file the request the day you decide, and ask for the field list (card number, expiry, cardholder name, billing address, customer reference, network transaction ID, and Mastercard's Trace Link ID where Checkout.com's requirement applies). On a platform, the merchant must make the request, so line up its signer before the project starts. Payabli's guides say the merchant owns the data and asks the outgoing processor itself, and Payabli's own exports start only from a written request by the signer on file for the merchant account, never from the software platform or the new provider. A store on a hosted commerce platform may not control the vault at all, so the export question belongs in choosing the platform ([Lock-In and the Way Out](/books/commerce/choosing-a-platform#lock-in-and-the-way-out)); moving a store's subscriptions with their cards is [Subscriptions and Stored Payment Tokens](/books/commerce/replatforming#subscriptions-and-stored-payment-tokens).
 2. **Agree the customer reference.** Adyen's guide starts here: pick the internal reference each stored card will carry on the new processor (its `shopperReference`) and confirm the old provider can map to it. Use your own customer ID, not the old processor's, so the mapping file joins straight to your records.
-3. **Transfer under the receiver's key.** The recipient publishes a PGP key; the sender encrypts to it and uploads to the recipient's SFTP server. PCI DSS requires strong cryptography for card numbers sent over open, public networks (requirement 4.2.1), and the encrypted file is how both sides meet it.
+3. **Transfer under the receiver's key.** The recipient publishes a PGP key; the sender encrypts to it and uploads to the recipient's SFTP server. PCI DSS requires strong cryptography for card numbers sent over open, public networks (requirement 4.2.1); the encrypted file meets it.
 4. **No card security codes.** PCI DSS forbids keeping sensitive authentication data after authorization, the card verification code included (3.3.1 and 3.3.1.2), and the PCI SSC's FAQ says the code isn't needed for card-on-file or recurring transactions and storing it for them is prohibited. A migrated card is charged without it; Stripe's guide says the same.
-5. **Validate before import.** Stripe sends a validation summary and may ask the merchant to confirm the last four digits for two customer IDs, then imports only on explicit approval. Do the same on your side: counts by brand and expiry year against your own records of who has a card on file, before anything is imported.
+5. **Validate before import.** Stripe sends a validation summary and may ask the merchant to confirm the last four digits for two customer IDs, then imports only on explicit approval. Do the same on your side: before anything is imported, check counts by brand and expiry year against your own records of who has a card on file.
 6. **Decide about expired cards.** Processor files often contain them. Stripe lets you import or skip them and runs its card account updater on what it imports, possibly for a fee per updated card; its adoption guide recommends running account updates with the existing provider before migrating, so the file is as fresh as possible.
 7. **Load the mapping file.** The new processor returns old reference, new reference, and enough of the card (brand, last four, expiry) to verify. Your platform updates each payment method from it, and keeps the old reference in a crosswalk (below), never overwritten. Board the merchant on the new side first: Payabli adds imported cards to a merchant's paypoint only once the merchant account is approved and the paypoint is active.
-8. **Run a delta at cutover.** Cards saved on the old processor after the bulk export need a second, smaller transfer at cutover. Braintree's limit of two imports is exactly that: a bulk and a cutover file.
+8. **Run a delta at cutover.** Cards saved on the old processor after the bulk export need a second, smaller transfer at cutover. Braintree's limit of two imports fits that: a bulk and a cutover file.
 
-**Wallets.** Device tokens are their own case. Stripe can migrate Apple Pay device numbers on request, given the device number, expiry and network transaction ID, and can't migrate other wallet cards such as Google Pay; Braintree's imports accept Google Pay device numbers but its exports exclude Apple Pay and Google Pay. Expect to ask some wallet customers to add the wallet again.
+**Wallets.** Stripe can migrate Apple Pay device numbers on request, given the device number, expiry and network transaction ID, and can't migrate other wallet cards such as Google Pay; Braintree's imports accept Google Pay device numbers but its exports exclude Apple Pay and Google Pay. Expect to ask some wallet customers to add the wallet again.
 
 ## Network Tokens and Account Updater After the Move
 
-A network token belongs to a **token requestor**, the party registered with the network's token service ([Stored Cards & Recurring Billing](/books/payments/stored-credentials#keeping-the-card-alive)). Who that was decides whether tokens move.
+A network token belongs to a **token requestor**, the party registered with the network's token service ([Stored Cards & Recurring Billing](/books/payments/stored-credentials#keeping-the-card-alive)). Which party that was decides whether tokens move.
 
-- **If the old processor was the requestor,** the tokens are its, and the new processor provisions fresh tokens from the migrated card numbers. Adyen's documentation makes the rule explicit for its own forwarding feature: "To forward network tokens, you must create a token with Adyen for the same payment details."
-- **If you (or your independent vault) were the requestor,** the tokens can follow you. IXOPAY's guidance says network tokens "can be seamlessly transitioned" between token service providers given the business's token requestor IDs; PCI Proxy's says a network token "can follow the customer to a new acquirer" but the receiving provider "has to be a certified Token Requestor with that scheme," and re-linking takes time measured in weeks.
+- **If the old processor was the requestor,** the tokens are its, and the new processor provisions fresh tokens from the migrated card numbers. Adyen states the rule for its own forwarding feature: "To forward network tokens, you must create a token with Adyen for the same payment details."
+- **If you (or your independent vault) were the requestor,** the tokens can follow you. IXOPAY's guidance says network tokens "can be seamlessly transitioned" between token service providers given the business's token requestor IDs; PCI Proxy's says a network token "can follow the customer to a new acquirer" but the receiving provider "has to be a certified Token Requestor with that scheme," and re-linking takes weeks.
 
-**Account updater enrollment is per merchant ID.** Visa enrolls merchants in Visa Account Updater through their acquirers ("acquirers can only enroll merchants who have been individually evaluated and qualified by Visa"), and Mastercard's Automatic Billing Updater registers merchants and sub-merchants by the merchant ID in the authorization message. A new processor means a new merchant ID, so updater coverage starts over on the new side; enroll before the first recurring run, not after the first wave of expiry declines. Adyen's real-time account updater, for example, has to be enabled by its support team and runs only on refused merchant-initiated payments without a CVC.
+**Account updater enrollment is per merchant ID.** Visa enrolls merchants in Visa Account Updater through their acquirers ("acquirers can only enroll merchants who have been individually evaluated and qualified by Visa"), and Mastercard's Automatic Billing Updater registers merchants and sub-merchants by the merchant ID in the authorization message. A new processor means a new merchant ID, so updater coverage starts over on the new side; enroll before the first recurring run, not after the first wave of expiry declines. Adyen's real-time account updater, for example, must be enabled by its support team and runs only on refused merchant-initiated payments without a CVC.
 
-The practical sequence: run a last updater pass on the old processor, export, import, provision network tokens on the new side (or transfer your requestor IDs), enroll the new merchant IDs in both networks' updaters, and only then move recurring volume.
+The sequence: run a last updater pass on the old processor, export, import, provision network tokens on the new side (or transfer your requestor IDs), enroll the new merchant IDs in both networks' updaters, and only then move recurring volume.
 
 ## Bank Mandates
 
-ACH debits move differently, because the asset isn't only the account number; it's the customer's authorization to debit it.
+ACH debits move differently, because the asset is both the account number and the customer's authorization to debit it.
 
-- **The authorization names the originator.** Nacha's guidance on authorizations uses language such as "I authorize Company A to debit my account," naming the company (the originator), and requires the originator to keep it for two years after it terminates or is revoked ([ACH & Bank Transfers](/books/payments/ach)). An authorization that names your business, not your processor, is the one that survives a change of processor.
+- **The authorization names the originator.** Nacha's guidance on authorizations uses language such as "I authorize Company A to debit my account," naming the company (the originator), and requires the originator to keep it for two years after it terminates or is revoked ([ACH & Bank Transfers](/books/payments/ach)). An authorization that names your business, not your processor, survives a change of processor.
 - **The receiving processor relies on your mandates.** Stripe's import asks the merchant to confirm it holds mandates for the bank accounts it imports, says the merchant "as the Originator" is "solely responsible for collecting and retaining ACH Debit authorizations," and that where they don't meet the Nacha rules "you must collect new authorizations." When accounts are imported as payment methods with email addresses, Stripe emails customers to confirm the mandate.
 - **Some processors write themselves into the mandate.** Braintree's migration overview says that for ACH "the customer enters an explicit agreement to be charged only by that processor." Read the authorization text your customers agreed to before assuming it moves.
 - **Other schemes differ.** SEPA imports to Stripe keep the same mandate reference and customers "don't need to give permission again"; Bacs needs a bulk change process with sponsor bank approval and takes weeks. Canadian pre-authorized debits have their own agreement rules ([Payments in Canada](/books/payments/canada#pre-authorized-debits-rule-h1)).
@@ -87,9 +87,9 @@ Migrate the signed authorization with the account, as a document linked to the p
 
 ## Recurring Schedules and Dunning State
 
-No processor exports subscriptions, and Payabli's import guides say the same in reverse: payment history, invoices and recurring schedules don't transfer. Recurring billing moves from your own records. Two rules decide whether customers notice.
+No processor exports subscriptions, and Payabli's import guides confirm it from the receiving side: payment history, invoices and recurring schedules don't transfer. Recurring billing moves from your own records, and two rules decide whether customers notice.
 
-**Keep the billing anchor.** Stripe's subscription migration guide says a customer with six months left on a yearly subscription must keep that term, with `billing_cycle_anchor` and `start_date` reflecting it; its toolkit says to "cancel old subscriptions before they charge so you don't double-bill," and if a billing date is close, to "schedule the new Stripe subscription to start after the last charge from the old subscription." The same rule holds on any processor: an imported subscription carries its original start date, current period, next billing date and price version ([Periods and Anchors](/docs/money/subscriptions#periods-and-anchors)), and starts in the future so it can be reviewed before it bills.
+**Keep the billing anchor.** Stripe's subscription migration guide says a customer with six months left on a yearly subscription must keep that term, with `billing_cycle_anchor` and `start_date` reflecting it; its toolkit says to "cancel old subscriptions before they charge so you don't double-bill," and if a billing date is close, to "schedule the new Stripe subscription to start after the last charge from the old subscription." The rule holds on any processor: an imported subscription carries its original start date, current period, next billing date and price version ([Periods and Anchors](/docs/money/subscriptions#periods-and-anchors)), and starts in the future so it can be reviewed before it bills.
 
 **Carry the dunning state.** A subscription in the middle of dunning has a history the new processor doesn't know:
 
@@ -97,7 +97,7 @@ No processor exports subscriptions, and Payabli's import guides say the same in 
 - **Stop codes carry over.** A Mastercard merchant advice code `03` ("do not try again") or `21` (payment cancellation) received on the old processor still applies; a credential revoked there is revoked everywhere.
 - **Grace periods and service state carry over.** A customer in a grace period keeps its end date; a suspended account doesn't reactivate because its subscription was re-created ([Dunning](/docs/money/subscriptions#dunning)).
 
-Never let both processors bill the same subscription. The rule is mechanical: one system owns each subscription at a time, recorded as data, and the cutover flips ownership in one transaction.
+Never let both processors bill the same subscription: one system owns each subscription at a time, recorded as data, and the cutover flips ownership in one transaction.
 
 ## Dual-Running and Cutover by Cohort
 
@@ -107,7 +107,7 @@ The routing rule during the overlap: **each credential is charged by the process
 
 The order in which volume moves matters because issuers don't know the new merchant ID. Stripe's import guide recommends "ramping up your volume rather than switching everything at once," sending "one-time and customer-initiated payments before recurring ones, and domestic before international." Its adoption guide is more specific: ramp from 1% to 10% of volume over the first four weeks, then about 5% a week, reaching full volume over about six months, with performance typically stabilizing in the first six weeks. My cohort order follows from that:
 
-1. **New customer-initiated payments,** domestic first. They carry the CVC and often 3-D Secure (3DS), which gives issuers the most signal about the new merchant ID.
+1. **New customer-initiated payments,** domestic first. They carry the CVC and often 3-D Secure (3DS), giving issuers the most signal about the new merchant ID.
 2. **Existing customers paying on-session,** with migrated cards.
 3. **Recurring and other merchant-initiated charges,** smallest cohort first, each with its network transaction ID, after the updater is enrolled.
 4. **International and high-value cohorts** last.
@@ -116,9 +116,9 @@ Each cohort follows the phases in [Replacing Systems](/docs/architecture/replaci
 
 ## Watching Declines After Cutover
 
-A new merchant ID declines more at first, and ramping volume while issuers learn it is what the industry calls **MID warming**. The job is to tell that expected bump from a real problem.
+A new merchant ID declines more at first; ramping volume while issuers learn it is called **MID warming**. The job is to tell that expected bump from a real problem.
 
-- **Expect it.** Stripe lists the codes the bump shows up as: `generic_decline`, `do_not_honor`, `transaction_not_allowed` and `try_again_later`. The Merchant Risk Council describes issuer rules disrupted when "there's no chargeback performance history," with a rise in security and do-not-honor declines "for the first 90 to 120 days," and recommends having the provider tell issuers about the new processing relationship.
+- **Expect it.** Stripe lists the codes the bump shows as: `generic_decline`, `do_not_honor`, `transaction_not_allowed` and `try_again_later`. The Merchant Risk Council describes issuer rules disrupted when "there's no chargeback performance history," with a rise in security and do-not-honor declines "for the first 90 to 120 days," and recommends having the provider tell issuers about the new processing relationship.
 - **Baseline before you leave.** Stripe recommends keeping one to two years of authorization-rate data from the old processor. Compare each cohort with its own history on the old processor, sliced by brand, issuer or BIN range, card type, country and initiation type, since a platform-wide average hides a single issuer declining everything ([Payments Metrics](/books/payments/payments-metrics#acceptance)).
 - **Separate data problems from trust problems.** A rise in `incorrect_number`, expired-card or invalid-transaction declines means the migration lost or garbled data (a missing network transaction ID, a stale expiry); a rise in generic declines that fades over weeks is the new merchant ID earning trust. The first is a bug to fix before the next cohort; the second is a ramp to slow.
 - **Watch duplicate-charge signals.** Refunds for duplicate charges and "why was I charged" contacts in the first billing cycle after each cohort's cutover mean two systems billed one customer.
@@ -127,7 +127,7 @@ Set a stop rule before each cohort: if its authorization rate falls more than an
 
 ## Reconciling the Overlap
 
-For weeks or months, money moves through both processors, and the ledger has to explain all of it ([Payment States & Ledgers](/docs/money/payment-states#double-entry-ledger)).
+For weeks or months, money moves through both processors, and the ledger must explain all of it ([Payment States & Ledgers](/docs/money/payment-states#double-entry-ledger)).
 
 - **Two settlement files, one ledger.** Each processor's payouts and fees import as ledger entries attributed to their route, reconciled daily, as in [One Ledger, Many Settlement Files](/books/payments/processor-routing#one-ledger-many-settlement-files).
 - **Refunds and disputes on the old route.** A refund for a payment taken before cutover goes back through the old processor; a dispute arrives there too. Keep the old integration's credentials, webhooks and dispute workflow alive until the longest dispute window on its last payment has passed.
@@ -137,7 +137,7 @@ For weeks or months, money moves through both processors, and the ledger has to 
 
 ## The Exit Plan
 
-Every processor contract should come with an exit plan written at signing, because the moment you need one is the moment you have least leverage. It covers:
+Write an exit plan when you sign every processor contract, because when you need one you have the least leverage. It covers:
 
 - **The clauses:** export on request to a PCI DSS compliant recipient, who at the merchant may request it, network transaction IDs included, a stated timeline and price, no automatic renewal you can't escape, and the reserve release schedule.
 - **The identifiers:** your own customer and payment method IDs used as the processor's references, so a mapping file joins to your records directly.
@@ -146,7 +146,7 @@ Every processor contract should come with an exit plan written at signing, becau
 - **The schedules:** subscriptions, retry counts and dunning state in your own database, never only in the processor's billing product.
 - **A rehearsal:** an annual test export of a small sample to a staging recipient, if the processor will do it, or at least a dry run of your import and crosswalk code.
 
-If you are the provider, the same plan is a product feature. A merchant that knows it can leave with its cards is easier to sign, and the large processors above already export to PCI DSS compliant recipients on request. Payabli's outbound procedure is a usable template: a written authorization from the merchant's signer on file, naming the legal entity (and its merchant ID if available), the receiving provider and a contact there; the recipient's PCI SAQ and transfer keys collected before anything moves; and a stated delivery time. [Offboarding a Merchant](/books/payments/operating-the-platform#offboarding-a-merchant) covers the rest of the outbound side.
+If you are the provider, the same plan is a product feature: a merchant that knows it can leave with its cards is easier to sign, and the large processors above already export to PCI DSS compliant recipients on request. Payabli's outbound procedure is a usable template: a written authorization from the merchant's signer on file, naming the legal entity (and its merchant ID if available), the receiving provider and a contact there; the recipient's PCI SAQ and transfer keys collected before anything moves; and a stated delivery time. [Offboarding a Merchant](/books/payments/operating-the-platform#offboarding-a-merchant) covers the rest of the outbound side.
 
 ## How to Build It
 
@@ -196,7 +196,7 @@ CREATE INDEX CONCURRENTLY payment_attempts_payment_method_id_requested_at_idx
 
 ## Auditing
 
-A migration rewrites who can charge every customer at once, so it's the event most likely to be questioned later: a disputed renewal the month of the switch, a sponsor bank's review, a customer charged twice.
+A migration rewrites who can charge every customer at once, so it's the event most likely questioned later: a disputed renewal the month of the switch, a sponsor bank's review, a customer charged twice.
 
 - **The batch record.** Each transfer's batch: who requested and approved it, the file checksum, counts received, imported and rejected, and the rejected rows with reasons. Card data itself never lands in your systems; the mapping file does.
 - **The approvals.** Who approved each cohort's cutover, with the reconciliation that justified it, and who paused one and why.

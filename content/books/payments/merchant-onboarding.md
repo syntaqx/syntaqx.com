@@ -8,7 +8,7 @@ aliases = ["payments/merchant-onboarding"]
 tags = ["payments", "onboarding", "kyc", "compliance"]
 +++
 
-Every rule in [the rulebook](/books/payments/payments-rulebook) assumes you know who's on the other end of a payment. A platform that lets businesses accept payments is lending them its acquirer relationship, and if one of them turns out to be a front for stolen cards, a sanctioned entity or a scheme that never ships anything, the platform carries the disputes, the fines and the regulatory exposure. Onboarding is where that risk is decided, between two failures: let a bad merchant through and you pay for their fraud; make onboarding painful and good merchants leave before their first payment.
+Every rule in [the rulebook](/books/payments/payments-rulebook) assumes you know who's on the other end of a payment. A platform that lets businesses accept payments is lending them its acquirer relationship, and if one of them turns out to be a front for stolen cards, a sanctioned entity or a scheme that never ships anything, the platform carries the disputes, the fines and the regulatory exposure. Onboarding decides that risk, between two failures: let a bad merchant through and you pay for their fraud; make onboarding painful and good merchants leave before their first payment.
 
 ## Know Who You're Paying
 
@@ -22,11 +22,11 @@ A marketplace whose supply is mostly private individuals (hosts, sellers, car ow
 In the US the floor comes from the Bank Secrecy Act, and it reaches a platform through its sponsor bank's contract more often than by statute ([The Financial Crime Layer](/books/payments/payments-rulebook#the-financial-crime-layer)). The bank's **Customer Identification Program** rule sets the minimum: name, date of birth, address and an identification number for a person (a taxpayer ID for US persons; a passport or other government ID number otherwise), and name, address and identification number for an entity. It allows two ways to verify them, and a good onboarding flow uses both:
 
 - **Documentary:** an unexpired government photo ID for a person; articles of incorporation, a business license or a partnership agreement for an entity. In software, a document scan with a liveness selfie.
-- **Non-documentary:** matching what the applicant typed against a credit bureau, a public database or another financial institution, or contacting them. This is the cheap, invisible check that clears most applicants; documents are the fallback for the ones it can't match.
+- **Non-documentary:** matching what the applicant typed against a credit bureau, a public database or another financial institution, or contacting them. This cheap, invisible check clears most applicants; documents are the fallback for the ones it can't match.
 
 The rule also requires a check against government terrorist lists and records kept five years after the account closes, which is why verification results are stored, not just acted on. The BSA program these checks feed, as a bank runs it, is in the Banking & Lending volume's [BSA/AML Programs](/books/banking-and-lending/bsa-aml).
 
-The people behind a business matter most, because a company is easy to create and a person is not. FinCEN's customer due diligence rule defines **beneficial owners** two ways: every individual who owns **25% or more** of the entity (the ownership prong), and one individual with significant responsibility to control it, such as a CEO, managing member or treasurer (the control prong). Ownership alone would let a business with five 20% owners have none; control alone would miss the person who owns most of it from the background.
+The people behind a business matter most, because a company is easy to create and a person isn't. FinCEN's customer due diligence rule defines **beneficial owners** two ways: every individual who owns **25% or more** of the entity (the ownership prong), and one individual with significant responsibility to control it, such as a CEO, managing member or treasurer (the control prong). Ownership alone would let a business with five 20% owners have none; control alone would miss the person who owns most of it from the background.
 
 Don't confuse this with the Corporate Transparency Act's beneficial ownership reports, which companies filed with FinCEN directly. As of October 2026, a final rule (effective August 2026) exempts US companies and US persons from those reports, leaving only some foreign companies registered in the US. It removed nothing from the CDD rule a bank applies to its own customers, so a platform still collects owners itself.
 
@@ -34,7 +34,7 @@ Don't confuse this with the Corporate Transparency Act's beneficial ownership re
 
 ## A State Machine, Not a Checkbox
 
-"Verified" isn't a boolean. A merchant moves through states, and each state decides what they're allowed to do. Following [Payment States & Ledgers](/docs/money/payment-states), the transitions are explicit and the capabilities follow from the state:
+"Verified" isn't a boolean. A merchant moves through states, and each decides what they're allowed to do. Following [Payment States & Ledgers](/docs/money/payment-states), the transitions are explicit and the capabilities follow from the state:
 
 ![Merchant states as a grid of what each allows. Pending: payments limited or no, payouts no. Active: payments and payouts yes. Restricted: payments yes or limited, payouts no. Rejected: payments no, payouts of the remaining balance after a hold. Pending becomes active once verified; active becomes restricted when a requirement is overdue and returns to active when it is met; any state can become rejected for failed verification, a prohibited business or confirmed fraud. The way to active is accented, dashed arrows restrict or reject, and rejected is drawn as a terminal state.](/diagrams/merchant-states.svg "A merchant's state decides what it can do. Only an active merchant can both take payments and receive payouts; a restricted one keeps selling while its payouts wait for the overdue requirement.")
 
@@ -45,11 +45,11 @@ Don't confuse this with the Corporate Transparency Act's beneficial ownership re
 | `restricted` | Yes, or limited | No | Something new is due (a document, a re-verification, a review) and its deadline passed |
 | `rejected` | No | Remaining balance only, after a hold | Failed verification, prohibited business, or confirmed fraud |
 
-Separating **accepting payments** from **receiving payouts** is the key design choice. Money taken in while a merchant is restricted stays on the platform, where it can still cover refunds and disputes; money paid out is gone. So when something is uncertain, the safe lever is to keep accepting payments and stop payouts, which protects the platform without breaking checkout. A rejected merchant's balance is still theirs, released after the [dispute window](/books/payments/disputes-and-chargebacks#the-lifecycle) has run, or the longest delivery horizon of what it sold, whichever is later.
+Separating **accepting payments** from **receiving payouts** is the key design choice. Money taken in while a merchant is restricted stays on the platform, where it can still cover refunds and disputes; money paid out is gone. So when something is uncertain, keep accepting payments and stop payouts: that protects the platform without breaking checkout. A rejected merchant's balance is still theirs, released after the [dispute window](/books/payments/disputes-and-chargebacks#the-lifecycle) has run, or the longest delivery horizon of what it sold, whichever is later.
 
 ## Progressive Onboarding
 
-Asking for everything up front (ID documents, ownership structure, bank statements, a website review) kills conversion, and most of it is wasted on merchants who'll never process much. Asking for nothing is how fraud gets in. The middle path is **progressive onboarding**: collect the minimum to start, and require more as the merchant's exposure grows.
+Asking for everything up front (ID documents, ownership structure, bank statements, a website review) kills conversion, and most of it is wasted on merchants who'll never process much. Asking for nothing lets fraud in. The middle path is **progressive onboarding**: collect the minimum to start, and require more as the merchant's exposure grows.
 
 | Trigger | What's required |
 | ------- | --------------- |
@@ -67,15 +67,15 @@ The networks set one volume threshold themselves. A platform onboarding sub-merc
 
 The facilitator can keep processing and settling for that merchant, so this is a contract and a requirement with a deadline, not an offboarding. Track each merchant's trailing twelve months per network so the requirement appears before the threshold passes.
 
-**Approval provisions the merchant; it doesn't just flag it.** An approved application becomes accounts elsewhere: a merchant ID (MID) and merchant category code (MCC) at the acquirer ([How Card Payments Work](/books/payments/card-payments#merchant-identity)), a statement descriptor, Apple Pay domain registration ([Wallets & Local Payment Methods](/books/payments/wallets-and-local-methods#wallets-are-cards-in-disguise)), ACH origination limits ([ACH & Bank Transfers](/books/payments/ach#the-rules-you-inherit)), and any fee program the merchant's category needs, such as surcharge notice or Visa service-fee registration ([Surcharging & Fees](/books/payments/surcharging-and-fees)). A Canadian merchant adds Canada's registrations ([Payments in Canada](/books/payments/canada#who-regulates-you)). Each is a separate step that can fail, so track them as requirements on the merchant, not as a script that ran once.
+**Approval provisions the merchant; it doesn't just flag it.** An approved application becomes accounts elsewhere: a merchant ID (MID) and merchant category code (MCC) at the acquirer ([How Card Payments Work](/books/payments/card-payments#merchant-identity)), a statement descriptor, Apple Pay domain registration ([Wallets & Local Payment Methods](/books/payments/wallets-and-local-methods#wallets-are-cards-in-disguise)), ACH origination limits ([ACH & Bank Transfers](/books/payments/ach#the-rules-you-inherit)), and any fee program the merchant's category needs, such as surcharge notice or Visa service-fee registration ([Surcharging & Fees](/books/payments/surcharging-and-fees)). A Canadian merchant adds Canada's registrations ([Payments in Canada](/books/payments/canada#who-regulates-you)). Each step can fail on its own, so track them as requirements on the merchant, not a script that ran once.
 
 ## The Application Is Not the Merchant
 
-Model the **application** and the **merchant** as separate objects. An application is a request, with its own states (draft, submitted, verifying, pending documents, in review, approved, declined, withdrawn) and a history of what was asked and answered; a merchant is what an approved application creates, with capabilities that change over its whole life. Keeping them apart lets a merchant reapply, add a line of business, or change ownership without rewriting the record of how it was first approved. The **legal entity** is a third object, linked to the people who own and control it, and one person can be behind several businesses, which is exactly the link fraud reviews want to see.
+Model the **application** and the **merchant** as separate objects. An application is a request, with its own states (draft, submitted, verifying, pending documents, in review, approved, declined, withdrawn) and a history of what was asked and answered; a merchant is what an approved application creates, with capabilities that change over its whole life. Keeping them apart lets a merchant reapply, add a line of business, or change ownership without rewriting the record of how it was first approved. The **legal entity** is a third object, linked to the people who own and control it, and one person can be behind several businesses, which is the link fraud reviews want to see.
 
 The providers draw the same lines with their own nouns. Adyen separates the **legal entity** that's verified from the **account holder** that holds capabilities and the balance accounts that hold money. Finix verifies an **Identity** for the business, with an associated identity for each 25% owner, and creates a **Merchant** under it that starts in a provisioning state and moves to approved or rejected as review completes. Stripe keeps the business on an account and each owner, director and representative as a separate person with their own verification. In each, verification attaches to the entity and the people, and the ability to take payments is a separate object that can be granted, limited or revoked. [Software Platforms](/books/payments/software-platforms#the-hierarchy) maps the same nouns onto a platform's tree.
 
-Templates belong here too. A platform rarely onboards every merchant the same way: a template decides which fields an application asks for and which pricing it carries, by segment or vertical, so a food truck and a sixty-location restaurant group answer different questions on the way to the same kind of merchant. On a platform with resellers or franchise groups, templates follow the tree: Payabli's boarding templates are edited in its portal, versioned on every save as immutable snapshots, and available to an organization both from its own set and from its ancestor organizations, with the API marking which are inherited. Record the template version each application was answered against, so a later edit to the template doesn't change what the record says a merchant was asked.
+Templates belong here too. A platform rarely onboards every merchant alike: a template decides which fields an application asks for and which pricing it carries, by segment or vertical, so a food truck and a sixty-location restaurant group answer different questions on the way to the same kind of merchant. On a platform with resellers or franchise groups, templates follow the tree: Payabli's boarding templates are edited in its portal, versioned on every save as immutable snapshots, and available to an organization both from its own set and from its ancestor organizations, with the API marking which are inherited. Record the template version each application was answered against, so a later edit to the template doesn't change what the record says a merchant was asked.
 
 Onboarding collects some of the most sensitive data a platform holds: government ID numbers, document images, dates of birth, bank account numbers. All of it follows [Sensitive Data](/docs/security/sensitive-data) in full, and raw document images are kept only as long as verification or the law requires. The taxpayer data a platform needs for 1099-K reporting (the IRS form for payment volume) gets the same treatment: a legal name and taxpayer identification number (TIN), matched against the IRS before the year ends ([Software Platforms](/books/payments/software-platforms#1099-k-and-taxpayer-data)).
 
@@ -93,13 +93,13 @@ What underwriting looks at, beyond identity:
 
 ### Reviewing the Website
 
-For an online business, the website is the underwriting document the merchant didn't write for you. A reviewer (or a crawler first, a person second) checks that the site matches the application:
+For an online business, the website is the underwriting document the merchant didn't write for you. A reviewer (a crawler first, a person second) checks that the site matches the application:
 
 - the products are the ones described;
 - prices are in the range of the stated average ticket;
 - the business name, contact details, refund policy, terms and delivery times are published, since card network rules require an online merchant to show much of this before a customer pays.
 
-Mismatches are the finding: a supplement shop that underwrote as "health and wellness content", a domain registered last week, a checkout that posts to someone else's site. Store a dated capture of what was reviewed, because the site will change, and re-crawl periodically, which is how [transaction laundering](/books/payments/fraud-and-risk#merchant-fraud) is caught.
+Mismatches are the finding: a supplement shop that underwrote as "health and wellness content", a domain registered last week, a checkout that posts to someone else's site. Store a dated capture of what was reviewed, because the site will change, and re-crawl periodically: that's how [transaction laundering](/books/payments/fraud-and-risk#merchant-fraud) is caught.
 
 ### Exposure and Reserves
 
@@ -112,7 +112,7 @@ Exposure is the money that can still come back: unfulfilled volume plus what del
 | Refund and dispute rate on delivered orders | 2% |
 | Window those arrive in | 4 months |
 
-Undelivered orders at any moment are about $200,000 × 1.5 = **$300,000**; expected refunds and disputes on delivered orders are $200,000 × 4 × 2% = **$16,000**. Exposure is roughly **$316,000**, and that's what the platform loses if the merchant closes tomorrow.
+Undelivered orders at any moment are about $200,000 × 1.5 = **$300,000**; expected refunds and disputes on delivered orders are $200,000 × 4 × 2% = **$16,000**. Exposure is roughly **$316,000**: what the platform loses if the merchant closes tomorrow.
 
 A **rolling reserve** holds a percentage of each payment for a fixed period, so at steady state it holds volume × percentage × hold period. To cover half the exposure (about $158,000) with a four-month hold, the percentage is $158,000 ÷ ($200,000 × 4) ≈ **20%**. A shorter hold needs a higher percentage for the same cover, and a **fixed reserve** (a set amount, held once) suits a known date such as an event. Providers cap the hold: Stripe's connected-account reserves can't hold funds longer than 180 days. Recompute exposure as volume and delivery times change, and size the reserve to the share of exposure the platform won't absorb.
 
@@ -122,9 +122,9 @@ Underwriting assigns a **risk tier**, and the tier sets the controls:
 - **Volume limits** that trigger review before they're exceeded. Payabli, for example, sets a per-transaction threshold and volume parameters from the average ticket and monthly volume on the boarding application, declines a payment above the threshold, and has merchants ask support to pre-approve a larger one.
 - **Review frequency.** Higher tiers are re-reviewed more often.
 
-Some businesses aren't a matter of tier at all: card networks, acquirers and the law prohibit or restrict whole categories (illegal goods, some financial services, unlicensed gambling and others). Check **prohibited and restricted business lists** at onboarding against the description, website and category code, and treat a restricted category as a requirement for extra diligence such as licenses, not an automatic rejection. Some restricted categories also need the network's own registration before the first payment, as crypto sellers do with Mastercard ([Crypto Purchases](/books/payments/payments-by-vertical#crypto-purchases)).
+Some businesses aren't a matter of tier: card networks, acquirers and the law prohibit or restrict whole categories (illegal goods, some financial services, unlicensed gambling and others). Check **prohibited and restricted business lists** at onboarding against the description, website and category code, and treat a restricted category as a requirement for extra diligence such as licenses, not an automatic rejection. Some restricted categories also need the network's own registration before the first payment, as crypto sellers do with Mastercard ([Crypto Purchases](/books/payments/payments-by-vertical#crypto-purchases)).
 
-Check **terminated-merchant lists** too. Mastercard's MATCH list records merchants an acquirer terminated for cause (excessive chargebacks, fraud, laundering), and a merchant on it is one some other acquirer already learned about the hard way. The duty runs both ways: merchants you terminate for a listed reason go on the list. Partners' principals are screened the same way ([Principals, MATCH and Terminated Agents](/books/payments/partners-and-residuals#principals-match-and-terminated-agents)).
+Check **terminated-merchant lists** too. Mastercard's MATCH list records merchants an acquirer terminated for cause (excessive chargebacks, fraud, laundering), so a merchant on it is one another acquirer already learned about the hard way. The duty runs both ways: merchants you terminate for a listed reason go on the list. Partners' principals are screened the same way ([Principals, MATCH and Terminated Agents](/books/payments/partners-and-residuals#principals-match-and-terminated-agents)).
 
 ## Ongoing Monitoring
 
@@ -137,7 +137,7 @@ Onboarding is a moment; risk is continuous. A merchant who was fine in March can
 
 ### Changing the Settlement Account
 
-The bank account a merchant is paid into is the single field most worth stealing: change it, and every future payout goes to someone else, through a flow that otherwise looks normal. So a change to it is a case with a lifecycle, not an edit. Payabli models it this way:
+The bank account a merchant is paid into is the field most worth stealing: change it, and every future payout goes to someone else through a flow that otherwise looks normal. So a change to it is a case with a lifecycle, not an edit. Payabli models it this way:
 
 - **Verification.** A submitted change goes through automatic verification (that the account exists, is open and belongs to the expected holder). It's auto-approved, or goes to pending review when verification is inconclusive. There, a reviewer can assign, escalate or ask the merchant for more before approving or denying. The switch then runs and completes when the processor confirms it.
 - **Who decides.** A platform partner submits and tracks cases while Payabli makes the risk decision; an enterprise partner reviews and approves or denies its own.
@@ -155,11 +155,11 @@ Marketplaces see the same attack against their hosts and sellers, where the chan
 
 ## The Merchant Agreement
 
-Every merchant signs terms, and the networks dictate part of them: Visa's rules, for example, require merchant agreements to ban laundering transactions for other businesses. The engineering cares about the terms that become behavior: authorization to debit the merchant's bank account for fees and negative balances, the reserve and payout rights the platform can exercise, notice periods for price changes, data use, and termination, including what happens to the balance afterward. Store which version of the terms each merchant accepted, when and how, because a dispute with a merchant turns on exactly that, and collect acceptance again when the terms change materially ([Re-acceptance on Change](/docs/compliance/electronic-signatures#re-acceptance-on-change)).
+Every merchant signs terms, and the networks dictate part of them: Visa's rules, for example, require merchant agreements to ban laundering transactions for other businesses. The engineering cares about the terms that become behavior: authorization to debit the merchant's bank account for fees and negative balances, the reserve and payout rights the platform can exercise, notice periods for price changes, data use, and termination, including what happens to the balance afterward. Store which version of the terms each merchant accepted, when and how, because a dispute with a merchant turns on that, and collect acceptance again when the terms change materially ([Re-acceptance on Change](/docs/compliance/electronic-signatures#re-acceptance-on-change)).
 
 ## An API That Says What's Due
 
-A merchant's requirements change by country, business type, volume and whatever a reviewer asked for. Hard-coding the onboarding form in every client makes every rule change a client release, and some clients never update. The better pattern is for the API to say what's needed and the client to render it:
+A merchant's requirements change by country, business type, volume and whatever a reviewer asked for. Hard-coding the onboarding form in every client makes every rule change a client release, and some clients never update. It works better when the API says what's needed and the client renders it:
 
 ```json
 {
@@ -188,7 +188,7 @@ A merchant's requirements change by country, business type, volume and whatever 
 - Errors name the requirement they belong to, so the client can show the message next to the right field. Validation failures on submitted fields are `422`s in the [standard error format](/docs/requests/error-responses).
 - Every change to requirements emits an `account.updated` [webhook](/docs/api-design/webhooks), so platforms building on the API can prompt the merchant before a deadline instead of after a restriction.
 
-Verification rules can then change per country or risk tier without any client knowing in advance. Stripe Connect's `requirements` hash works the same way. Adyen reaches the same result through capabilities. Each has a verification status (pending, valid, invalid or rejected) and can be used only when it's both allowed and enabled. A failed check returns a `problems` object with verification errors and remediating actions on the legal entity, and the account holder webhooks carry the changes. A rejected status is final; an invalid one can be fixed with new data, sometimes while the capability stays usable until a deadline.
+Verification rules can then change per country or risk tier without clients knowing in advance. Stripe Connect's `requirements` hash works the same way. Adyen reaches the same result through capabilities. Each has a verification status (pending, valid, invalid or rejected) and can be used only when it's both allowed and enabled. A failed check returns a `problems` object with verification errors and remediating actions on the legal entity, and the account holder webhooks carry the changes. A rejected status is final; an invalid one can be fixed with new data, sometimes while the capability stays usable until a deadline.
 
 ## How to Build It
 

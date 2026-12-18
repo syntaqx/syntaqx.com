@@ -8,7 +8,7 @@ part = "How Money Moves"
 tags = ["payments", "cross-border", "fx", "currency", "swift", "dcc"]
 +++
 
-A payment crosses a border whenever two of its parties sit in different countries, and the card networks, the banks and the regulators each charge for it in their own way. A US merchant's sale to a German cardholder costs more than the same sale to a Texan, declines more often, may convert currency twice, and refunds to a different number of dollars than it collected. A provider paying a French seller in euros from a dollar balance runs a currency trade and a bank transfer that may pass through two or three banks on the way. None of that shows in a checkout that just displays a price.
+A payment crosses a border whenever two of its parties sit in different countries, and the card networks, the banks and the regulators each charge for it in their own way. A US merchant's sale to a German cardholder costs more than the same sale to a Texan, declines more often, may convert currency twice, and refunds to a different number of dollars than it collected. A provider paying a French seller in euros from a dollar balance runs a currency trade and a bank transfer that may pass through two or three banks on the way. None of that shows in a checkout that displays a price.
 
 The mechanics of storing amounts in two currencies, locking a rate and booking the difference are in [Multi-Currency & FX](/docs/money/multi-currency). This chapter covers what the industry around those mechanics does, what it costs, and what a provider has to build. The seller's side (markets, merchants of record, customs and duties) is the Commerce volume's [Cross-Border Commerce](/books/commerce/cross-border-commerce), and [Payments in Canada](/books/payments/canada) and [Payments in the EU & UK](/books/payments/eu-and-uk) cover the rules of specific destinations.
 
@@ -33,7 +33,7 @@ The large providers sell the same three things, priced differently: acceptance o
 
 ## More Than Two Currencies
 
-[Two Currencies, Two Names](/docs/money/multi-currency#two-currencies-two-names) separates **presentment** (what the customer sees and is charged) from **settlement** (what lands with the merchant's provider). A provider sees a third: the **funding currency**, the currency of the bank account the merchant's payout actually goes to. And the card adds a fourth outside your control: the cardholder's **billing currency**, which the issuer converts into if it differs from the presentment currency.
+[Two Currencies, Two Names](/docs/money/multi-currency#two-currencies-two-names) separates **presentment** (what the customer sees and is charged) from **settlement** (what lands with the merchant's provider). A provider sees a third: the **funding currency**, the currency of the bank account the merchant's payout goes to. And the card adds a fourth outside your control: the cardholder's **billing currency**, which the issuer converts into if it differs from the presentment currency.
 
 | Currency | Chosen by | Example | Where it lives in your system |
 | --- | --- | --- | --- |
@@ -42,7 +42,7 @@ The large providers sell the same three things, priced differently: acceptance o
 | Settlement | The acquirer and the merchant's contract | USD from the processor | The settlement amount and rate on the payment |
 | Funding | The merchant's payout account | EUR to a French IBAN | The payout's currency, and a conversion if it differs from the balance |
 
-Each pair that differs is a conversion, and each conversion has a rate, a source, a time and someone who bears the difference. A US merchant charging a Swiss card in euros and settling in dollars has two conversions in one sale: the issuer's (euros to francs, the cardholder's problem) and the acquirer's or provider's (euros to dollars, yours or the merchant's). The ledger stores every amount in its own currency and every conversion as a linked pair of balanced legs ([Storing Both Amounts](/docs/money/multi-currency#storing-both-amounts)).
+Each pair that differs is a conversion, with a rate, a source, a time and someone who bears the difference. A US merchant charging a Swiss card in euros and settling in dollars has two conversions in one sale: the issuer's (euros to francs, the cardholder's problem) and the acquirer's or provider's (euros to dollars, yours or the merchant's). The ledger stores every amount in its own currency and every conversion as a linked pair of balanced legs ([Storing Both Amounts](/docs/money/multi-currency#storing-both-amounts)).
 
 ## What Makes a Card Payment Cross-Border
 
@@ -52,7 +52,7 @@ To a card network, a transaction is cross-border when the merchant's country dif
 - **Card-not-present:** the country of the merchant's principal place of business, with narrow exceptions (an airline may use the country where the first leg of travel starts).
 - **The acquirer must assign it correctly and must not misrepresent it,** must check before signing a merchant that it isn't misrepresenting its location, and Visa can decide the correct location itself if it disputes the acquirer's.
 
-So routing a foreign customer's payment through a local merchant account in their country makes it domestic only if the merchant really has a business there. The next sections turn on that rule.
+So routing a foreign customer's payment through a local merchant account in their country makes it domestic only if the merchant has a business there. The next sections turn on that rule.
 
 ## What Cross-Border Costs
 
@@ -77,7 +77,7 @@ These are one acquirer's pass-through rates at one point in time; networks revis
 
 ## Local Acquiring and Local Entities
 
-**Local acquiring** means the merchant outlet, the acquirer and the issuer are in the same country, so the payment is domestic: domestic interchange, no cross-border assessments, no inter-regional table, and the issuer sees a merchant in its own country. Because the outlet location must be where the merchant really does business, merchants selling seriously into a country open a local entity there.
+**Local acquiring** means the merchant outlet, the acquirer and the issuer are in the same country, so the payment is domestic: domestic interchange, no cross-border assessments, no inter-regional table, and the issuer sees a merchant in its own country. Because the outlet location must be where the merchant does business, merchants selling seriously into a country open a local entity there.
 
 The entity gets its own merchant account with an acquirer licensed in that country, its own settlement in local currency, and often the local payment methods that only a domestic merchant can accept ([Wallets & Local Payment Methods](/books/payments/wallets-and-local-methods)). It also brings a local tax registration, local consumer law, local data and privacy rules, and books to reconcile in another currency. For a provider the model is one merchant (the business) with several merchant accounts (one per entity and country), the hierarchy [Payments for Software Platforms](/books/payments/software-platforms#one-merchant-several-merchant-accounts) describes, and routing that sends each payment to the account in the card's country when the merchant has one ([Processor Routing](/books/payments/processor-routing)).
 
@@ -115,9 +115,9 @@ Stripe's Adaptive Pricing is the third column: a mid-market rate plus a fee the 
 
 A rate needs a source, and the sources differ in whether anyone will trade at them.
 
-- **Reference rates aren't tradeable.** The ECB publishes euro reference rates around 16:00 CET "for information purposes only"; the Federal Reserve publishes daily bilateral rates in its H.10 release weekly. Both are good for reporting and disclosure, and neither is a price anyone will deal at.
+- **Reference rates aren't tradeable.** The ECB publishes euro reference rates around 16:00 CET "for information purposes only"; the Federal Reserve publishes daily bilateral rates in its H.10 release weekly. Both are good for reporting and disclosure.
 - **Network rates are what card conversions use.** Visa's currency conversion rate is "a rate set by Visa from the range of rates available (not necessarily executed) in wholesale currency markets", or a government-mandated one. An issuer may add an optional issuer fee as a percentage on top, which is the cardholder's foreign transaction fee; when VisaNet converts into the acquirer's settlement currency, Visa's rate applies unadjusted.
-- **Provider rates are what you'll actually get.** A payment provider or FX provider quotes a rate it will execute, usually a mid-market rate plus a spread, and the spread is its revenue.
+- **Provider rates are what you'll get.** A payment provider or FX provider quotes a rate it will execute, usually a mid-market rate plus a spread, and the spread is its revenue.
 
 A provider that converts for merchants is an FX intermediary: it gets rates from one or more liquidity providers or banks, adds a markup, quotes it with an expiry, and executes and settles the conversion later. [Locking a Quoted Rate](/docs/money/multi-currency#locking-a-quoted-rate) covers the quote object. The provider-scale additions:
 
@@ -137,9 +137,9 @@ A merchant selling in euros, sterling and dollars can be paid three ways: conver
 
 ## Wires: Swift, Correspondents and ISO 20022
 
-Where no local rail reaches, money moves by international wire, which is a chain of banks passing messages over Swift and settling between accounts they hold with each other.
+Where no local rail reaches, money moves by international wire: a chain of banks passing messages over Swift and settling between accounts they hold with each other.
 
-**Correspondent banking.** A bank that doesn't hold an account in the destination currency's country sends through one that does: its **correspondent**, where it keeps a **nostro** account (ours, held with you), which the correspondent sees as a **vostro** (yours, held with us). A payment from a US provider to a supplier in Vietnam may pass from the provider's bank to a correspondent with a dong account, and then to the beneficiary's bank, with each hop taking a fee, a cutoff and a compliance check. Correspondent relationships have been shrinking as banks exit riskier corridors: the BIS counted a decline of about 25% between 2011 and 2020, which means fewer routes and longer chains in exactly the corridors that most need them.
+**Correspondent banking.** A bank that doesn't hold an account in the destination currency's country sends through one that does: its **correspondent**, where it keeps a **nostro** account (ours, held with you), which the correspondent sees as a **vostro** (yours, held with us). A payment from a US provider to a supplier in Vietnam may pass from the provider's bank to a correspondent with a dong account, and then to the beneficiary's bank, with each hop taking a fee, a cutoff and a compliance check. Correspondent relationships have been shrinking as banks exit riskier corridors: the BIS counted a decline of about 25% between 2011 and 2020, leaving fewer routes and longer chains in the corridors that most need them.
 
 **Who pays the fees** is part of the instruction: the sender pays all charges (`OUR`), each side pays its own bank's (`SHA`), or the beneficiary bears them all (`BEN`). Under the last two, intermediaries deduct their fees from the amount in flight, so the beneficiary receives less than was sent. Within the UK, and for euro payments under schemes spanning the UK and EEA, the payment services rules require shared charges: each side pays its own provider. For a payout, short arrival is a support ticket and a reconciliation break; send `OUR` when the recipient must receive an exact amount, and record each wire's expected deductions as a named tolerance ([A Matching Engine](/books/payments/ledger-and-reconciliation#a-matching-engine)).
 
@@ -149,7 +149,7 @@ Where no local rail reaches, money moves by international wire, which is a chain
 
 ## FX Risk on Refunds and Disputes
 
-A refund weeks after the sale, or a dispute months after it, converts at a different rate than the sale did, and someone carries the difference. [Refunds and FX Gains and Losses](/docs/money/multi-currency#refunds-and-fx-gains-and-losses) sets the rule (refund the customer exactly what they paid, in their currency, and book the difference explicitly). The industry's behavior is what makes it necessary:
+A refund weeks after the sale, or a dispute months after it, converts at a different rate than the sale did, and someone carries the difference. [Refunds and FX Gains and Losses](/docs/money/multi-currency#refunds-and-fx-gains-and-losses) sets the rule (refund the customer exactly what they paid, in their currency, and book the difference explicitly). The industry's behavior makes it necessary:
 
 - **Standard conversion uses the rate at refund time.** Stripe's documented example: a 60 USD payment converted at 0.88 settles 52.80 EUR to the merchant; refunded when the rate is 0.86, Stripe deducts 51.60 EUR. The customer gets 60 USD back either way. The merchant gained 1.20 EUR here, and loses when the rate moves the other way.
 - **Some products hold the original rate.** Stripe's Adaptive Pricing refunds at the same exchange rate as the original transaction, because the customer paid for the guarantee.

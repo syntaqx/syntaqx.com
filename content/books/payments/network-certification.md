@@ -9,13 +9,13 @@ tags = ["payments", "certification", "emv", "iso-8583", "testing", "release-mana
 
 [Inside a Processor](/books/payments/inside-a-processor) ended with the certification every message type needs before it carries traffic.
 
-Most software ships when its tests pass. Payment software that talks to a card network ships when someone else's tests pass. Before a new gateway, processor or terminal integration carries a single real transaction, a processor, a card network or both run scripted cases against it and sign off. After it's live, the networks change their message formats and rules on a fixed calendar, and every change is a deadline you didn't set.
+Most software ships when its tests pass. Payment software that talks to a card network ships when someone else's tests pass. Before a new gateway, processor or terminal integration carries a real transaction, a processor, a card network or both run scripted cases against it and sign off. Once it's live, the networks change their message formats and rules on a fixed calendar, and every change is a deadline you didn't set.
 
 I treat certification as an engineering discipline, not a paperwork phase. A team that plans for it builds a system that can replay a certification script on any build, ships network changes like dependency upgrades, and knows its next mandate date the way it knows its next release. A team that doesn't discovers in month eleven that its "finished" integration has a six-week certification queue in front of it.
 
 ## Who Certifies What
 
-The layers mirror the parties in [How Card Payments Work](/books/payments/card-payments). Each one certifies the connection beneath it.
+The layers mirror the parties in [How Card Payments Work](/books/payments/card-payments). Each certifies the connection beneath it.
 
 | You connect to | Who certifies | What they test |
 | -------------- | ------------- | -------------- |
@@ -33,9 +33,9 @@ Most platforms face only the first row, plus the last if they provision network 
 
 Every processor that exposes a host interface, rather than a modern REST API, certifies its integrators before handing out production credentials. The pattern is the same everywhere:
 
-- **A scripted test plan.** A list of transactions the processor expects you to run against its test host: approvals, declines, partial approvals, reversals, refunds, each card brand, each entry mode you'll support, and the edge cases its support team is tired of seeing in production.
-- **Field-level validation.** The processor checks what you sent, field by field: the right values in the right positions, the right indicators for the right transaction types (an e-commerce indicator, a stored credential flag, a merchant category). A wrong indicator is the classic certification failure, because it's the classic production failure: it changes interchange, approval rates or liability without throwing an error.
-- **Sign-off, then production.** Only a passed test plan earns production credentials, and the plan is tied to what you certified. Adding a new transaction type later means certifying that type.
+- **A scripted test plan.** Transactions the processor expects you to run against its test host: approvals, declines, partial approvals, reversals, refunds, each card brand, each entry mode you'll support, and the edge cases its support team is tired of seeing in production.
+- **Field-level validation.** The processor checks what you sent field by field: the right values in the right positions, the right indicators for the right transaction types (an e-commerce indicator, a stored credential flag, a merchant category). A wrong indicator is the classic certification failure, because it's the classic production failure: it changes interchange, approval rates or liability without throwing an error.
+- **Sign-off, then production.** Only a passed test plan earns production credentials, and it covers only what you certified: a new transaction type later means certifying that type.
 
 ## Card Network Certification
 
@@ -44,22 +44,22 @@ An acquirer processor, one that connects directly to the networks, certifies its
 - **Mastercard's Network Interface Validation (NIV)** validates the interface between the customer's host and Mastercard's network "with particular emphasis" on ISO 8583 interfaces and on contact and contactless chip transactions, covering authorization and clearing. Mastercard's project team picks the test cases for the session, reviews the simulator logs, and confirms a pass with a Testing Acknowledgement Notification letter that later projects can cite as proof.
 - **Visa's acquirer host certification** validates full chip data (field 55 and the related fields) in V.I.P. authorization and full financial messages, for contact and contactless, on each unique host platform, using Visa's host test scripts and a production-ready chip device. Level 3 terminal testing has to be done before host testing can begin.
 
-Each network's simulator (Mastercard's Authorization Simulator, for one) becomes part of your test environment, licensed and kept current, because the networks require the latest version.
+Each network's simulator (Mastercard's Authorization Simulator, for one) becomes part of your test environment, licensed and kept current, since the networks require the latest version.
 
 ## Card-Present: EMV Levels 1, 2 and 3
 
-A terminal certifies in three layers, defined by EMVCo. Every terminal conversation uses them by name:
+A terminal certifies in three layers defined by EMVCo, and every terminal conversation uses them by name:
 
 - **Level 1** covers the hardware: the electrical, mechanical and radio interfaces between the card and the device.
 - **Level 2** covers the software kernel that runs the EMV contact and contactless logic. EMVCo approves Levels 1 and 2 together as "Terminal Type Approval", and this is the terminal vendor's job.
 - **Level 3** validates the device integrated with its acceptance infrastructure, end to end through your host to the network. It's the acquirer's job, and it's where your software lives.
 
-Level 3 is network by network, but the tooling has converged. EMVCo defined an L3 testing framework that qualifies third-party test tools. Each network ships its test cases and card images to those tools in one standard format, so one tool can run every network's tests.
+Level 3 is network by network, but the tooling has converged. EMVCo defined an L3 testing framework that qualifies third-party test tools. Each network ships its test cases and card images in one standard format, so one tool can run every network's tests.
 
 - **Visa.** Its own toolkits, the Acquirer Device Validation Toolkit (ADVT) for contact and CDET for contactless, were the long-standing route. In January 2021 Visa made its EMV-format L3 test files the production route outside the US, keeping the old toolkits as a secondary option during the transition, while US testing still referenced the US versions of ADVT and CDET. Under the framework, Visa testing runs on an EMVCo-qualified, Visa-confirmed tool against a host connected to Visa's certification service or a Visa-confirmed simulator. Visa issues no letter of approval: the confirmation email from its Chip Compliance Reporting Tool is the evidence.
 - **Mastercard.** Its Terminal Integration Process (M-TIP) tests each combination of Level 2 kernel and payment application intended for the field, on EMVCo-qualified L3 tools, and only after the host has passed NIV.
 
-Either way, the trigger to test again is change: new hardware, a new kernel, new payment software, a configuration change that affects the payment application, or a change to how chip data travels between terminal, acquirer and network. [Card-Present Payments](/books/payments/card-present) covers what those terminals do.
+Either way, change triggers a retest: new hardware, a new kernel, new payment software, a configuration change that affects the payment application, or a change to how chip data travels between terminal, acquirer and network. [Card-Present Payments](/books/payments/card-present) covers what those terminals do.
 
 ## 3-D Secure and Tokens
 
@@ -67,21 +67,21 @@ The 3DS components in [SCA & 3-D Secure](/books/payments/strong-customer-authent
 
 ## The Calendar You Don't Control
 
-Visa and Mastercard both change their specifications on a fixed rhythm, twice a year, in April and October. Visa calls its releases VisaNet Business Enhancements; Mastercard names its releases by quarter, like 26.Q2 and 26.Q4. Each release carries mandates: new fields, new values, new rules, each with an effective date by which acquirers and processors must support it. Processors and issuer platforms certify against each release and publish which mandates they support.
+Visa and Mastercard both change their specifications twice a year, in April and October. Visa calls its releases VisaNet Business Enhancements; Mastercard names its releases by quarter, like 26.Q2 and 26.Q4. Each release carries mandates: new fields, new values, new rules, each with an effective date by which acquirers and processors must support it. Processors and issuer platforms certify against each release and publish which mandates they support.
 
 That rhythm should shape your own release planning:
 
-- **Track mandates like dependencies with deadlines.** Every network bulletin is triaged when it's published: affects the platform or not, by which date, owned by whom. The deadline is the network's, and missing it means transactions that no longer meet the specification your processor and the network expect.
-- **Ship ahead, enable on time.** Build support for a new field behind a [feature flag](/docs/delivery/feature-flags) per processor or network, deploy it early, and switch it on at the effective date, the same way any risky change rolls out.
+- **Track mandates like dependencies with deadlines.** Triage every network bulletin when it's published: affects the platform or not, by which date, owned by whom. The deadline is the network's, and missing it means transactions that no longer meet the specification your processor and the network expect.
+- **Ship ahead, enable on time.** Build support for a new field behind a [feature flag](/docs/delivery/feature-flags) per processor or network, deploy it early, and switch it on at the effective date, like any risky change.
 - **Version the message specification.** Your ISO 8583 or processor message definitions are code, versioned with the release they implement, so you can say which build supports which mandate.
-- **Freeze around the dates.** The weeks around April and October are when processors cut over. It's a poor time for unrelated changes to your payment path.
+- **Freeze around the dates.** Processors cut over in the weeks around April and October, which makes those weeks a poor time for unrelated changes to your payment path.
 
 ## How to Build It
 
-Certification goes well when it's the last run of tests you already have, rather than the first time anyone tried the scenarios.
+Certification goes well when it's the last run of tests you already have, not the first time anyone tried the scenarios.
 
 - **Turn every certification script into an automated test.** Each scripted case becomes a [contract test](/docs/quality/testing) against a recorded or simulated host, with the expected message asserted field by field. Then recertifying after a change is a test run, not a project.
-- **Deterministic test fixtures.** Certification hosts react to specific test card numbers and amounts (one amount approves, another declines with a given code). Keep them in fixtures, never in someone's notes.
+- **Deterministic test fixtures.** Certification hosts react to specific test card numbers and amounts (one amount approves, another declines with a given code). Keep them in fixtures, not someone's notes.
 - **A certification environment that can replay.** A build that passed certification must be reproducible. Record the exact message traffic of every certification run and keep it, because the next question from the processor or the network will be "what did you send on the 14th?"
 - **Changes that touch messages get flagged in review.** A change to a field mapping, an indicator or a transaction type is a certification event. Code ownership on the message layer ([Code Ownership](/docs/development/code-ownership)) puts the people who know that in front of it.
 

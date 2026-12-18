@@ -36,7 +36,7 @@ The volumes say which rails matter. In 2025 Faster Payments processed 5.55 billi
 
 **The cap on those fees is still coming.** The PSR proposed a cap in December 2024, paused the work in March 2025 when Visa and Mastercard sought judicial review, and in October 2025 dropped its interim cap in favor of setting one with a firmer methodology (its consultation on that closed in November 2025). The High Court dismissed the networks' challenge on 15 January 2026, confirming the PSR's power to impose caps. Its 2026/27 plan commits only to "next steps", and as of October 2026 no cap level has been set. Price UK-EEA card-not-present transactions at the networks' rates, as effective-dated data, until a decision says otherwise.
 
-**Scheme fees are under the same regulator.** The PSR found in March 2025 that Visa and Mastercard raised core scheme and processing fees by more than 25% in real terms between 2017 and 2023, costing UK businesses at least £170 million a year. Its July 2026 decision directs both networks on pricing governance (fee decisions compliant from November 2026) and on information, transparency and complexity (from July 2027). For a provider, the practical effect is more detailed fee data from the networks to reconcile against, and more questions from merchants about the network lines on their statements.
+**Scheme fees are under the same regulator.** The PSR found in March 2025 that Visa and Mastercard raised core scheme and processing fees by more than 25% in real terms between 2017 and 2023, costing UK businesses at least £170 million a year. Its July 2026 decision directs both networks on pricing governance (fee decisions compliant from November 2026) and on information, transparency and complexity (from July 2027). For a provider, that means more detailed fee data from the networks to reconcile against, and more questions from merchants about the network lines on their statements.
 
 **Surcharging consumer cards is banned.** In the UK a payee must not charge any fee for paying with a consumer card covered by the interchange regulation, or for SEPA credit transfers and direct debits. The rule has applied since 13 January 2018, when the UK implemented PSD2, and mirrors PSD2's surcharging ban for the EU. Commercial cards fall outside the ban. [Surcharging & Fees](/books/payments/surcharging-and-fees) holds the US rules as per-jurisdiction data, and the same table carries this one: in the EU and UK the consumer answer is no.
 
@@ -44,7 +44,7 @@ The volumes say which rails matter. In 2025 Faster Payments processed 5.55 billi
 
 A SEPA Credit Transfer is the euro area's default bank transfer: an IBAN, a name, an amount and a reference, credited by the end of the business day after the payer's bank receives the order (the payment services rules set that execution time, and the UK's version carries the same one for sterling).
 
-**SEPA Instant** is now mandatory in the euro area, by law. The Instant Payments Regulation (EU) 2024/886 requires banks and payment providers that offer credit transfers to offer instant ones, available at any hour, with the payee's provider making funds available within 10 seconds of the payer's provider receiving the order, and charging no more than for a standard transfer. The deadlines were staged:
+**SEPA Instant** is now mandatory in the euro area. The Instant Payments Regulation (EU) 2024/886 requires banks and payment providers that offer credit transfers to offer instant ones, available at any hour, with the payee's provider making funds available within 10 seconds of the payer's provider receiving the order, and charging no more than for a standard transfer. The deadlines were staged:
 
 | Requirement | Euro area | Outside the euro area | Payment and e-money institutions |
 | --- | --- | --- | --- |
@@ -88,7 +88,7 @@ SEPA Direct Debit is Europe's ACH debit, under the European Payments Council's r
 
 The UK's name check came first. **Confirmation of Payee** (CoP) is a Pay.UK service that checks the name a payer enters against the account before a payment is sent. The PSR made it mandatory in two groups, the second by 31 October 2024, for both sending checks and responding to them, and in October 2026 removed the direction's expiry date so it stays in force. More than 320 organizations offer checks, and Pay.UK reports more than 2 million a day.
 
-Its consequences are the same as VoP's: payouts to your merchants are checked against their account names, and payers into your collection accounts see your account name. A provider that holds accounts for merchants (virtual accounts, e-money accounts) also has to respond to CoP requests about them, which means the name on each account in your ledger is data another bank queries in real time.
+Its consequences are the same as VoP's: payouts to your merchants are checked against their account names, and payers into your collection accounts see your account name. A provider that holds accounts for merchants (virtual accounts, e-money accounts) also has to respond to CoP requests about them, so another bank queries the name on each account in your ledger in real time.
 
 ## APP Scam Reimbursement
 
@@ -115,7 +115,7 @@ PSD2's successors, the PSD3 directive and the EU Payment Services Regulation (no
 
 **Licensing** comes in two main kinds, the same in the EU and the UK because the UK copied the EU's: a **payment institution** (PI) and an **electronic money institution** (EMI). The initial capital depends on what you do: €125,000 for most payment services, €50,000 for payment initiation only, €20,000 for money remittance, none for account information alone (which needs professional indemnity insurance instead), and €350,000 for an e-money institution. Above certain volumes the UK requires full authorization rather than registration as a small institution ([Holding Other People's Money](/books/payments/becoming-a-payment-provider#holding-other-people-s-money) has the thresholds and the path).
 
-**Passporting** lets an institution authorized in one EU member state serve the others. The UK left that system at the end of the Brexit transition period on 31 December 2020: EEA firms can no longer passport into the UK, the temporary permissions regime that bridged them ran to the end of 2023, and the run-off for EEA payment and e-money institutions ended on 31 December 2025. In the other direction, a UK firm serving EU customers needs its own authorization in a member state. A platform serving both markets therefore runs two regulated entities, two sets of safeguarded funds, and two sets of reporting.
+**Passporting** lets an institution authorized in one EU member state serve the others. The UK left that system at the end of the Brexit transition period on 31 December 2020: EEA firms can no longer passport into the UK, the temporary permissions regime that bridged them ran to the end of 2023, and the run-off for EEA payment and e-money institutions ended on 31 December 2025. In the other direction, a UK firm serving EU customers needs its own authorization in a member state. So a platform serving both markets runs two regulated entities, two sets of safeguarded funds, and two sets of reporting.
 
 **Safeguarding** is how a PI or EMI protects customers' money instead of deposit insurance, and the UK's rules got stricter in May 2026: daily reconciliation, a resolution pack, a monthly return and an annual audit ([Safeguarding Outside the US](/books/payments/treasury#safeguarding-outside-the-us)). The reconciliation itself is the one in [Ledger & Reconciliation at Provider Scale](/books/payments/ledger-and-reconciliation#proving-it-to-auditors-and-sponsor-banks).
 
@@ -192,7 +192,7 @@ How it runs:
 
 ## Auditing
 
-European regulators and schemes expect records they can examine, and the FCA expects to be able to reconstruct who owned what. The general design is in [Audit Trails](/docs/building-blocks/audit-trails); specifically keep:
+European regulators and schemes expect records they can examine, and the FCA expects to be able to reconstruct who owned what. The general design is in [Audit Trails](/docs/building-blocks/audit-trails); keep:
 
 - **Every mandate and its evidence,** the notices sent with their dates, and each collection linked to the mandate it ran under, for as long as an unauthorized-refund claim can arrive and beyond.
 - **Every name check and its result,** sent or answered, with what the payer or your staff did next.
