@@ -3,7 +3,7 @@ title = "Retrieval & Embeddings"
 nav_title = "Retrieval"
 description = "When retrieval beats long context, pgvector with hybrid search first, chunking, embedding versions, ANN recall, reranking, permissions, deletion and cost."
 category = "Building Blocks"
-order = 473
+order = 475
 tags = ["architecture", "ai", "llm", "rag", "embeddings", "vector-search", "postgres"]
 +++
 

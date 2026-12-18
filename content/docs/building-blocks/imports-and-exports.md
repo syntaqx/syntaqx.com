@@ -2,7 +2,7 @@
 title = "Imports & Exports"
 description = "Spreadsheet import as a product feature: encodings, mapping, row-level errors, dry runs, re-import and undo, plus safe CSV and XLSX exports and portability."
 category = "Building Blocks"
-order = 458
+order = 459
 tags = ["architecture", "imports", "exports", "csv", "xlsx", "gdpr"]
 +++
 

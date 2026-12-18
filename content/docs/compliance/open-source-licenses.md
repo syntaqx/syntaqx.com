@@ -2,7 +2,7 @@
 title = "Open-Source Licenses"
 description = "License families and what triggers them in SaaS and shipped software, SPDX, scanning in CI, an allow and deny policy, attribution, CLAs, and deal diligence."
 category = "Compliance"
-order = 909
+order = 913
 tags = ["compliance", "licensing", "open-source", "spdx", "supply-chain", "legal"]
 +++
 

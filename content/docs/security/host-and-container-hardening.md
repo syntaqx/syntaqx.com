@@ -3,7 +3,7 @@ title = "Host & Container Hardening"
 nav_title = "Host Hardening"
 description = "Hardening what runs your code: no host where you can avoid one, then non-root, read-only, capability-free containers on hosts you replace rather than patch."
 category = "Security"
-order = 718
+order = 715
 tags = ["security", "containers", "kubernetes", "hardening", "runtime"]
 +++
 

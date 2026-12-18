@@ -3,7 +3,7 @@ title = "Choosing Languages & Frameworks"
 nav_title = "Languages & Frameworks"
 description = "A few languages per company, boring technology first, criteria for a new language or framework, earning a place with an owner and an exit, and retiring one."
 category = "Development"
-order = 131
+order = 122
 tags = ["languages", "frameworks", "architecture", "process", "hiring", "maintenance"]
 +++
 

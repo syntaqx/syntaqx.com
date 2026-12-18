@@ -2,7 +2,7 @@
 title = "Short Links"
 description = "Short links on a domain you own: random codes, redirect status and caching, abuse checks, enumeration, expiry, codes never reused, click counts bots inflate."
 category = "Building Blocks"
-order = 474
+order = 466
 tags = ["architecture", "links", "sms", "security", "redirects"]
 +++
 

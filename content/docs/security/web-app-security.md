@@ -3,7 +3,7 @@ title = "Web Application Security"
 nav_title = "Web App Security"
 description = "The OWASP Top 10:2025 as a map to the pages that fix each risk, ASVS 5.0 as the standard to build and test against, and the order I start in."
 category = "Security"
-order = 700
+order = 709
 tags = ["security", "owasp", "asvs", "appsec", "web"]
 +++
 

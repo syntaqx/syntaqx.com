@@ -3,7 +3,7 @@ title = "Autonomous Engineering"
 nav_title = "Autonomous Changes"
 description = "Changes that merge and ship with no person in the loop: the safety net first, risk tiers set by policy, agents that escalate, and people deciding what exists."
 category = "Development"
-order = 130
+order = 132
 tags = ["ai", "agents", "automation", "process", "ci-cd", "risk"]
 +++
 

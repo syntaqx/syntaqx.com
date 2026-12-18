@@ -2,7 +2,7 @@
 title = "DNS, Domains & Email"
 description = "Keeping your domain yours: registrar security and locks, DNSSEC, CAA, dangling records, then SPF, DKIM and DMARC to reject, MTA-STS and parked domains."
 category = "Security"
-order = 716
+order = 717
 tags = ["security", "dns", "domains", "email", "dmarc"]
 +++
 

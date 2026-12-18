@@ -2,7 +2,7 @@
 title = "Capacity Planning"
 description = "Forecasting organic and launch demand, headroom to lose a zone, finding the bottleneck, autoscaling's limits, cloud quotas, commitments and quarterly reviews."
 category = "Operations"
-order = 1239
+order = 1233
 tags = ["capacity", "reliability", "operations", "autoscaling", "quotas"]
 +++
 

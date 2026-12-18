@@ -2,7 +2,7 @@
 title = "Release Stages"
 description = "Internal, alpha, beta and GA as gates: who gets access, what each promises, what must be true before the next, what planned means, and how to retire one."
 category = "Product"
-order = 115
+order = 116
 tags = ["product", "releases", "beta", "launch"]
 +++
 

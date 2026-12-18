@@ -4,7 +4,7 @@ nav_title = "Data Pipelines"
 description = "Moving production data into analytics without breaking either: CDC, ELT, tested transformations, replayable pipelines, contracts and one definition per metric."
 category = "Data Platforms"
 aliases = ["architecture/data-pipelines"]
-order = 1276
+order = 1275
 tags = ["data", "analytics", "pipelines", "cdc", "warehouse"]
 +++
 

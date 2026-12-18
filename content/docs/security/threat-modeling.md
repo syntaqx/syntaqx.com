@@ -2,7 +2,7 @@
 title = "Threat Modeling"
 description = "A lightweight threat model for every new service or trust boundary: four questions, a data flow diagram, a STRIDE pass, and mitigations tracked as work."
 category = "Security"
-order = 701
+order = 700
 tags = ["security", "threat-modeling", "stride", "design"]
 +++
 

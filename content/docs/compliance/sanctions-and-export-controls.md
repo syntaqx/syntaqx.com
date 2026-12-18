@@ -3,7 +3,7 @@ title = "Sanctions & Export Controls"
 nav_title = "Sanctions & Export"
 description = "Selling software abroad from the US: OFAC lists and the 50 Percent Rule, screening, geo-blocking and its limits, encryption under the EAR, matches and records."
 category = "Compliance"
-order = 912
+order = 908
 tags = ["compliance", "sanctions", "ofac", "export-controls", "encryption", "screening"]
 +++
 

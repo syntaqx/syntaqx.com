@@ -3,7 +3,7 @@ title = "Third-Party Integrations"
 nav_title = "Integrations"
 description = "Being a client of other companies' APIs: connections per tenant, OAuth with PKCE, token refresh races, sync with cursors and webhooks, their limits."
 category = "Building Blocks"
-order = 459
+order = 460
 tags = ["architecture", "integrations", "oauth", "webhooks", "sync"]
 +++
 

@@ -3,7 +3,7 @@ title = "Security Programs & the CISO"
 nav_title = "Security Program"
 description = "Who owns security at each stage, frameworks as maps not goals, the first security hire, CISO reporting lines, SEC disclosure, and metrics that mean something."
 category = "Security"
-order = 726
+order = 730
 tags = ["security", "ciso", "governance", "risk", "compliance"]
 +++
 

@@ -2,7 +2,7 @@
 title = "EU AI Act"
 description = "The EU AI Act for teams building on LLMs: roles, risk tiers, Article 50 transparency, GPAI models, the Digital Omnibus timeline, fines and a checklist."
 category = "Compliance"
-order = 911
+order = 912
 tags = ["compliance", "ai", "llm", "eu", "regulation"]
 +++
 

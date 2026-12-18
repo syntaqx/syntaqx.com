@@ -2,7 +2,7 @@
 title = "Bulk Operations"
 description = "Batch endpoints that create, update and delete many resources in one call: per-item results, partial failure, crash-safe retries and limits."
 category = "Requests & Responses"
-order = 360
+order = 357
 tags = ["api", "bulk", "batch", "design"]
 aliases = ["bulk-operations"]
 +++

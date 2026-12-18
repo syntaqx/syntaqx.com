@@ -3,7 +3,7 @@ title = "Children's Privacy & Age Assurance"
 nav_title = "Children's Privacy"
 description = "Building for children: COPPA and its 2025 amendments, parental consent, the UK Children's Code, age assurance, state app-store laws and data minimization."
 category = "Compliance"
-order = 908
+order = 903
 tags = ["compliance", "coppa", "children", "age-assurance", "privacy", "consent"]
 +++
 

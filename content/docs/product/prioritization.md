@@ -3,7 +3,7 @@ title = "Prioritization & Outcomes"
 nav_title = "Prioritization"
 description = "Bets with an outcome metric and guardrails, cost of delay as the conversation and scores as tiebreakers, OKRs without the usual failures, and saying no."
 category = "Product"
-order = 116
+order = 113
 tags = ["product", "prioritization", "okrs", "outcomes", "planning"]
 +++
 
