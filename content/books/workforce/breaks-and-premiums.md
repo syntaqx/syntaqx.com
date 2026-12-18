@@ -27,7 +27,7 @@ Time and payroll products model breaks as typed intervals inside a shift, and di
 | **When I Work** | Paid rest breaks counted as worked hours; unpaid meal breaks deducted | "break attestation requires users to report if they have taken breaks during their shift upon clock out"; a "no" requires a note; prompts appear after 3.5 hours (paid breaks) or 5.5 hours (unpaid) | |
 | **Zeal** | Breaks as hours | | Earning components Meal Break Premium and Rest Break Premium, one extra hour of regular pay per workday a required break "is not provided or is waived" |
 
-The shape that has emerged: **a break is an interval with a type, and a separate record says whether it was missed, waived or acknowledged.** Toast puts all three flags on the break; When I Work asks at clock-out and requires a reason for "no"; Deputy keeps California booleans per timesheet. Premiums are then an earning type that payroll pays (Zeal names them) or that the partner computes and sends. One caution from the table: whether a break was "waived" matters legally, because a valid waiver means no meal period was required, so an engine shouldn't emit a premium just because a waived flag is set; Zeal's description groups "not provided or is waived" together, and the engine deciding when to create the line needs its own rule.
+The shape that has emerged: **a break is an interval with a type, and a separate record says whether it was missed, waived or acknowledged.** Toast puts all three flags on the break; When I Work asks at clock-out and requires a reason for "no"; Deputy keeps California booleans per timesheet. Premiums are then an earning type that payroll pays (Zeal names them) or that the partner computes and sends. One caution from the table: whether a break was "waived" matters legally, because a valid waiver means no meal period was required, so an engine shouldn't emit a premium just because a waived flag is set; Zeal's description groups "not provided or is waived" together, so the engine that creates the line needs its own rule.
 
 ## Federal Rules
 
@@ -42,7 +42,7 @@ California's rules, from the DLSE's meal period guidance and the wage orders:
 - **On-duty meals.** Only when the nature of the work prevents relief, and only "by written agreement between the employer and employee" for a paid on-the-job meal period, which the employee can revoke in writing.
 - **Provide, not police.** "an employer must do more than simply make a meal period 'available,'" but "An employer is not required to ensure that no work is performed." The employer relieves the employee of all duty and gives up control; if the employee then chooses to work, no premium is owed.
 
-The timing rules are where systems fail. "No later than the end of the fifth hour" means a shift that starts at 7:00 a.m. needs the meal to start by 12:00 p.m.; the *Donohue* opinion's example is a worker who clocked in at 6:59 a.m. and out for lunch at 12:04 p.m., whose meal "started after five hours and five minutes of work," which a ten-minute rounding rule made look compliant. A meal of 29 minutes is short; a meal interrupted by a manager's question isn't off duty. And because *Donohue* held that "employers cannot engage in the practice of rounding time punches" in the meal period context, meal punches are evaluated to the minute ([Raw Punches and Rounding](/books/workforce/time-and-attendance#raw-punches-and-rounding)).
+Timing is where systems fail. "No later than the end of the fifth hour" means a shift that starts at 7:00 a.m. needs the meal to start by 12:00 p.m. The *Donohue* opinion's example is a worker who clocked in at 6:59 a.m. and out for lunch at 12:04 p.m., whose meal "started after five hours and five minutes of work," which a ten-minute rounding rule made look compliant. A meal of 29 minutes is short; a meal interrupted by a manager's question isn't off duty. And because *Donohue* held that "employers cannot engage in the practice of rounding time punches" in the meal period context, meal punches are evaluated to the minute ([Raw Punches and Rounding](/books/workforce/time-and-attendance#raw-punches-and-rounding)).
 
 ## California Rest Periods
 
@@ -86,7 +86,7 @@ At the $20.00 hourly rate the premiums would be $80.00; *Ferra* makes the differ
 
 ## Attestations and Waivers
 
-*Donohue*'s second holding is why attestations exist: "time records showing noncompliant meal periods raise a rebuttable presumption of meal period violations, including at the summary judgment stage." The presumption doesn't mean "automatic liability"; "Employers can rebut the presumption by presenting evidence that employees were compensated for noncompliant meal periods or that they had in fact been provided compliant meal periods during which they chose to work," and "The rebuttable presumption does not require employers to police meal periods. Instead, it requires employers to give employees a mechanism for recording their meal periods and to ensure that employees use the mechanism properly."
+Attestations exist because of *Donohue*'s second holding: "time records showing noncompliant meal periods raise a rebuttable presumption of meal period violations, including at the summary judgment stage." The presumption doesn't mean "automatic liability": "Employers can rebut the presumption by presenting evidence that employees were compensated for noncompliant meal periods or that they had in fact been provided compliant meal periods during which they chose to work," and "The rebuttable presumption does not require employers to police meal periods. Instead, it requires employers to give employees a mechanism for recording their meal periods and to ensure that employees use the mechanism properly."
 
 That sentence is a product specification. The mechanism is:
 
@@ -95,7 +95,7 @@ That sentence is a product specification. The mechanism is:
 - **The premium follows the answer.** "Not provided" (or no answer, or a manager's interruption) creates a premium event automatically; "provided, chose to work" creates none but keeps the attestation as evidence. A manager can't overwrite the worker's answer; a correction is a new record with both on file.
 - **Waivers are documents.** A first-meal waiver for days of six hours or less, a second-meal waiver for days of 12 hours or less, and an on-duty meal agreement are signed documents with dates, and the engine checks them against the day's actual hours: a waiver for days of "no more than six hours" doesn't apply to a day that ran six hours and ten minutes.
 
-An attestation is only as good as its honesty. An employer that pressures workers to answer "chose to work" has a record that rebuts nothing, which is why the answer should be the worker's, made on their own device or the clock, at the time, with no default.
+An attestation is only as good as its honesty. An employer that pressures workers to answer "chose to work" has a record that rebuts nothing, so the answer should be the worker's, given on their own device or the clock, at the time, with no default.
 
 ## Other States
 

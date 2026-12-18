@@ -10,7 +10,7 @@ tags = ["pay-transparency", "pay-equity", "eeo-1", "compliance", "eu", "compensa
 
 Pay used to be private until the offer. A growing list of states and cities now require an employer to publish the pay range for a job in the posting, to give it to applicants and employees who ask, to stop asking candidates what they earned before, and, for larger employers, to report pay by sex, race and job category to the state every year. The EU's Pay Transparency Directive goes further: a range before the interview, a right for every worker to learn the average pay of colleagues doing the same work by sex, a published gender pay gap, and a joint assessment with worker representatives when a gap of 5% or more can't be explained. Federally, the direction is the opposite: the EEO-1 report that collected the same kind of data for decades is rescinded by a final rule effective February 9, 2027.
 
-For software, every one of these laws is a rule keyed by where the job is, where the applicant is, how many employees the employer has and in which state, and the date. A posting for a remote job advertised nationwide can be subject to a dozen laws at once. The same job architecture that answers "what range goes in this posting" answers "what are the comparison groups for a pay equity analysis" and "which job category does this person go in on a pay data report," which is why the chapter treats them together. Job codes and positions come from [The HRIS as Record of Truth](/books/workforce/hris-record-of-truth#positions-and-org-structures); postings and offers from [Recruiting, ATS & AI in Hiring](/books/workforce/recruiting-and-hiring#requisitions-postings-and-applications).
+For software, every one of these laws is a rule keyed by where the job is, where the applicant is, how many employees the employer has and in which state, and the date. A remote job advertised nationwide can be subject to a dozen laws at once. The chapter treats them together because one job architecture answers all three questions: what range goes in this posting, what the comparison groups are for a pay equity analysis, and which job category a person goes in on a pay data report. Job codes and positions come from [The HRIS as Record of Truth](/books/workforce/hris-record-of-truth#positions-and-org-structures); postings and offers from [Recruiting, ATS & AI in Hiring](/books/workforce/recruiting-and-hiring#requisitions-postings-and-applications).
 
 ## How the Platforms Do It
 
@@ -26,7 +26,7 @@ What pay equity and compensation vendors publish, and what ATS and HRIS vendors 
 
 <!-- source-gap: wf-pay-vendors | missing | public product documentation for Carta Total Compensation, Mercer and HCM suites' pay transparency features (Trusaic's is sourced to its product page) | closes with: public product or help pages describing range management and pay gap reporting; carta.com/total-compensation/ and /total-comp/ were 404 in a browser on Dec 14, 2026 | checked: 2026-12-14 -->
 
-The industry's split is between systems that hold the ranges (compensation planning and the job architecture in the HRIS), systems that publish them (the ATS and job boards), and systems that analyze outcomes (pay equity tools that read the HRIS's job, pay and demographic data). The data model below follows the same split.
+The industry splits into systems that hold the ranges (compensation planning and the job architecture in the HRIS), systems that publish them (the ATS and job boards), and systems that analyze outcomes (pay equity tools that read the HRIS's job, pay and demographic data). The data model below follows the same split.
 
 ## Salary Range Posting Laws
 
@@ -58,7 +58,7 @@ The rules as of November 2026. Rows marked *secondary* rest on Brightmine's char
 
 Cities add their own (Brightmine lists Jersey City at five or more employees, Cleveland at 15 or more and Columbus from January 1, 2027, among others), and the chart counts 27 jurisdictions in all.
 
-Colorado publishes enforcement numbers, which show what the rules look like in practice. As of its table updated November 3, 2026: 3,104 pay transparency complaints since January 1, 2021, 647 voluntary compliance letters, a 78.92% cure rate, and 24 citations, 10 of them with fines totaling $841,500 ($482,450 after settlement and waiver). Most complaints end with a corrected posting, which is why California, Washington and Massachusetts build in cure windows: the operational requirement is to be able to find and fix every live posting fast.
+Colorado publishes enforcement numbers. As of its table updated November 3, 2026: 3,104 pay transparency complaints since January 1, 2021, 647 voluntary compliance letters, a 78.92% cure rate, and 24 citations, 10 of them with fines totaling $841,500 ($482,450 after settlement and waiver). Most complaints end with a corrected posting, which is why California, Washington and Massachusetts build in cure windows: the operational requirement is to be able to find and fix every live posting fast.
 
 ### Worked Numbers: One Remote Posting
 
@@ -74,7 +74,7 @@ The example is invented. An employer with 400 employees (60 in California, 30 in
 | New York State | Possibly | Coverage turns on whether the role could be performed in New York, which the employer must decide from the agency's guidance |
 | Texas | No | No posting law |
 
-The posting needs a good-faith range (California's and Washington's definitions), a general description of benefits (Washington, Colorado) and how to apply (Colorado). One range that satisfies the strictest set is the usual answer; the alternative, location-specific ranges, needs one posting per location or a range table in the posting. The decision depends on headcount by state on the posting date, so the engine reads `work_locations` and employee counts as of that date and re-evaluates postings when a threshold is crossed.
+The posting needs a good-faith range (California's and Washington's definitions), a general description of benefits (Washington, Colorado) and how to apply (Colorado). The usual answer is one range that satisfies the strictest set. Location-specific ranges need one posting per location or a range table in the posting. Which laws apply depends on headcount by state on the posting date, so the engine reads `work_locations` and employee counts as of that date and re-evaluates postings when a threshold is crossed.
 
 ## Salary History Bans
 
@@ -92,7 +92,7 @@ Two states require annual pay data from larger employers, and both are built on 
 
 **Illinois** runs a certificate rather than an annual report. The [Department of Labor's EPRC page](https://labor.illinois.gov/laws-rules/conmed/eprc.html) applies Section 11 of the Equal Pay Act to "any private employer who has 100 or more employees in the State of Illinois," who must certify "every two years after their first submission" with "a $150 fee": a compliance statement signed by an officer, counsel or authorized agent, and a list of all employees from the past calendar year with gender, race and ethnicity, county, start date and total wages "rounded to the nearest $100." IDOL assigns each business its submission deadline, and noncompliance can bring a "civil penalty or fine of up to $10,000."
 
-The pay band is the technical core of California's report: each employee is counted in a band by pay, within a job category, which means the report is computed from what was paid, not from rates in the HRIS: the core model's `accumulators` by worker and year, joined to the job category from the job catalog and to the employee's self-identification.
+The pay band is the technical core of California's report. Each employee is counted in a band by pay, within a job category, so the report is computed from what was paid, not from rates in the HRIS. The source is the core model's `accumulators` by worker and year, joined to the job category from the job catalog and to the employee's self-identification.
 
 ## EEO-1 Component 1
 
@@ -102,7 +102,7 @@ The EEO-1 requires "all private sector employers with 100 or more employees, and
 - **The proposal.** "Removal of Reporting Requirements" (91 FR 46332, published July 23, 2026) would rescind the EEO-1 through EEO-6 reports and the related recordkeeping and record preservation requirements in 29 CFR part 1602, which the EEOC calls "inconsistent with equal employment opportunity law and potentially unconstitutional." Comments closed August 24, 2026, after a public hearing noticed July 30.
 - **The final rule.** "Removal of Reporting Requirements" (91 FR 81958, published December 11, 2026, RIN 3046-AB37) rescinds the EEO-1 through EEO-6 reports and the recordkeeping that exists only to support them, and "is effective February 9, 2027." It keeps the general record-preservation provisions (current sections 1602.14, 1602.21, 1602.28, 1602.31, 1602.40 and 1602.49, with conforming amendments and references to the Pregnant Workers Fairness Act), so employers still preserve personnel records after the reports end. The reporting requirement stays in the regulations until that date.
 
-A system should keep the EEO-1's data model after the federal report goes: California's and Massachusetts' reports use its job categories and demographic categories, pay equity analyses use the same groupings, and an employer's own records of the snapshot it filed for 2024 stay within their retention period. What changes is that the federal filing becomes a `filings` row the calendar stops generating once the rule's effective date passes.
+A system should keep the EEO-1's data model after the federal report goes: California's and Massachusetts' reports use its job and demographic categories, pay equity analyses use the same groupings, and the employer's records of its 2024 filing stay within their retention period. The only change is that the calendar stops generating the federal filing's `filings` row once the rule's effective date passes.
 
 ## The EU Pay Transparency Directive
 
@@ -142,7 +142,7 @@ The numbers are invented. A Member State employer with 300 workers reports by ca
 | Engineering, level 3 | 12 | €31.20 | 15 | €33.40 | (33.40 - 31.20) / 33.40 = 6.59% |
 | Engineering, level 4 | 6 | €40.10 | 9 | €41.00 | (41.00 - 40.10) / 41.00 = 2.20% |
 
-My arithmetic, measuring the gap against men's average. Level 3's 6.59% is at least 5%; unless the employer justifies it by objective, gender-neutral criteria (time in level, say, if the women were promoted more recently) or closes it within six months, Article 10 requires a joint pay assessment with workers' representatives. Level 4's gap is under the trigger. Closing level 3's gap by raising each woman's rate by €2.20 an hour for a full-time year of about 1,720 hours (an assumption) costs 12 x €2.20 x 1,720 = €45,408 before employer social contributions: the number a remediation budget has to produce, and the reason the analysis runs before the report is due, not after.
+My arithmetic, measuring the gap against men's average. Level 3's 6.59% is at least 5%, so unless the employer justifies it by objective, gender-neutral criteria (time in level, say, if the women were promoted more recently) or closes it within six months, Article 10 requires a joint pay assessment with workers' representatives. Level 4's gap is under the trigger. Closing level 3's gap by raising each woman's rate by €2.20 an hour for a full-time year of about 1,720 hours (an assumption) costs 12 x €2.20 x 1,720 = €45,408 before employer social contributions. A remediation budget has to produce that number, which is why the analysis runs before the report is due, not after.
 
 ## How to Build It
 

@@ -10,7 +10,7 @@ tags = ["schedulers", "history", "kubernetes", "bin-packing", "orchestration"]
 
 Strip a cloud down and what's left is a scheduler with a billing system attached. Every VM, container, function slot and build job a provider sells has to be placed on a machine that has room for it, kept running there, moved or killed when a more important workload needs the room, and accounted for the whole time. How well the provider does that decides how many machines it has to buy for a given amount of customer work, and that ratio is most of its margin. Google's Borg paper opens with the claim: Borg "achieves high utilization by combining admission control, efficient task-packing, over-commitment, and machine sharing with process-level performance isolation." Those four phrases are a hosting business in miniature.
 
-This chapter tells how cluster scheduling went from Google's internal systems to a public product: Borg, Omega and Mesos as the published designs; Marathon, Docker Swarm, Amazon ECS, Kubernetes and Nomad as the products; the orchestrator wars of 2014 to 2019 and how they ended; and the shift from schedulers customers run to schedulers customers rent without seeing (Fargate, Cloud Run, Lambda's placement service). Then it covers how a scheduler works at the depth a provider needs: admission and quota, filtering and scoring, bin packing against spreading, priorities and preemption, overcommit, and why pooling everything into big shared clusters is cheaper. Kubernetes itself has its own part, starting with [Kubernetes Architecture](/books/hosting-and-cloud/kubernetes-architecture) and ending with [Distributions & Alternatives](/books/hosting-and-cloud/kubernetes-distributions-and-alternatives); this chapter covers only how it arrived and won. Running Kubernetes well is the playbook's [Kubernetes Operations](/docs/operations/kubernetes) doc.
+This chapter follows cluster scheduling from Google's internal systems to public products: Borg, Omega and Mesos as the published designs; Marathon, Docker Swarm, Amazon ECS, Kubernetes and Nomad as the products; the orchestrator wars of 2014 to 2019 and how they ended; and the shift from schedulers customers run to schedulers they rent without seeing (Fargate, Cloud Run, Lambda's placement service). Then it covers how a scheduler works at the depth a provider needs: admission and quota, filtering and scoring, bin packing against spreading, priorities and preemption, overcommit, and why pooling everything into big shared clusters is cheaper. Kubernetes itself has its own part, starting with [Kubernetes Architecture](/books/hosting-and-cloud/kubernetes-architecture) and ending with [Distributions & Alternatives](/books/hosting-and-cloud/kubernetes-distributions-and-alternatives); this chapter covers only how it arrived and won. Running Kubernetes well is the playbook's [Kubernetes Operations](/docs/operations/kubernetes) doc.
 
 ## How the Providers Do It
 
@@ -113,7 +113,9 @@ Preemption is how providers sell interruptible capacity. Spot instances, Fargate
 
 ### Overcommit and reclamation
 
-Reserved isn't used. Borg's prod jobs in a representative cell were allocated about 70% of CPU but used about 60%, and allocated 55% of memory while using 85% of it. Borg reclaims the difference: each task's **reservation** starts at its limit and, after 300 seconds, "decays slowly towards the actual usage plus a safety margin," and the gap between reservation and limit is lent to batch work that tolerates lower-quality resources. About 20% of a median cell's workload ran in reclaimed resources. When the bet loses, compressible resources (CPU, I/O) are throttled and non-compressible ones (memory, disk) are recovered by killing tasks "from lowest to highest priority." Lambda makes the same bet at the slot level: memory is about 40% of a modern server's capital cost, so idle slots should cost 40% of busy ones, which requires CPU to be soft-allocated and oversubscribed against a compliance goal (99.99% in the paper's example) for how often a slot gets everything it asks for.
+Reserved isn't used. Borg's prod jobs in a representative cell were allocated about 70% of CPU but used about 60%, and allocated 55% of memory while using 85% of it. Borg reclaims the difference: each task's **reservation** starts at its limit and, after 300 seconds, "decays slowly towards the actual usage plus a safety margin," and the gap between reservation and limit is lent to batch work that tolerates lower-quality resources. About 20% of a median cell's workload ran in reclaimed resources. When the bet loses, compressible resources (CPU, I/O) are throttled and non-compressible ones (memory, disk) are recovered by killing tasks "from lowest to highest priority."
+
+Lambda makes the same bet at the slot level: memory is about 40% of a modern server's capital cost, so idle slots should cost 40% of busy ones, which requires CPU to be soft-allocated and oversubscribed against a compliance goal (99.99% in the paper's example) for how often a slot gets everything it asks for.
 
 ### Scale
 
@@ -125,7 +127,7 @@ Monolithic schedulers are simple and consistent but become the bottleneck and th
 
 ## Why Pools Are Cheaper
 
-The economic argument for one big shared fleet is quantified in the Borg paper, and it's the argument for being a cloud at all:
+The Borg paper puts numbers on the case for one big shared fleet, which is the case for being a cloud at all:
 
 | Experiment on Borg cells | Extra machines needed |
 | --- | --- |
@@ -151,7 +153,7 @@ Two consequences for a provider. First, dedicated hosts, single-tenant clusters 
 
 ## My Default
 
-My default for a provider is to build its own shared-state placement service for the products it sells (VMs, microVMs, function slots, GPU nodes), with one inventory of hosts and separate schedulers per product committing against it, and to offer Kubernetes to customers as a product rather than use it as the provider's own placement layer. The facts above support the split. The clouds that run the most capacity schedule their own products with internal placement services (Borg, Lambda's Placement service) and sell Kubernetes on top; Kubernetes' scheduler places pods on nodes a cluster already has, not VMs on a provider's fleet; and Borg's numbers say the provider's margin lives in packing, reclamation and preemption policy, which is worth owning.
+My default for a provider is to build its own shared-state placement service for the products it sells (VMs, microVMs, function slots, GPU nodes), with one inventory of hosts and separate schedulers per product committing against it, and to offer Kubernetes to customers as a product rather than use it as the provider's own placement layer. The clouds that run the most capacity schedule their own products with internal placement services (Borg, Lambda's Placement service) and sell Kubernetes on top; Kubernetes' scheduler places pods on nodes a cluster already has, not VMs on a provider's fleet; and Borg's numbers say the provider's margin lives in packing, reclamation and preemption policy, which is worth owning.
 
 For a customer choosing what to run, I'd pick a serverless container service until there are enough services, or enough custom networking and scheduling needs, to justify a cluster, and managed Kubernetes after that. Nomad is the choice I'd make for a small team that schedules VMs, binaries and containers together on its own hardware and can live with the BSL.
 

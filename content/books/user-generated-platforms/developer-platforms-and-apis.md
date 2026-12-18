@@ -10,9 +10,9 @@ tags = ["user-generated-content", "apis", "bots", "data-licensing", "scraping"]
 
 Every successful community platform grows an outer ring of software it didn't write: third-party clients that people prefer to the official app, moderation bots that communities depend on, games and utilities that run inside servers, archives and research tools, and, increasingly, search engines and AI companies that want the whole corpus. The API that feeds them was once a growth strategy (more clients, more tools, more reasons to stay). It became a cost, a security surface, a moderation dependency and, once the corpus turned out to be training data, a product with a price.
 
-The years from 2023 to 2026 rewrote the terms. Twitter ended free API access in early 2023; Reddit announced paid API access in April 2023, and the protest against it took thousands of communities dark; Reddit signed data licensing deals with Google and OpenAI in 2024 and sued companies that took its content without one; in September 2026 it said it would end RSS feeds and close remaining public API access by March 2027. At the same time the EU required the largest platforms to give vetted researchers access to data, and fined X in part for failing to.
+The terms were rewritten between 2023 and 2026. Twitter ended free API access in early 2023; Reddit announced paid API access in April 2023, and the protest against it took thousands of communities dark; Reddit signed data licensing deals with Google and OpenAI in 2024 and sued companies that took its content without one; in September 2026 it said it would end RSS feeds and close remaining public API access by March 2027. At the same time the EU required the largest platforms to give vetted researchers access to data, and fined X in part for failing to.
 
-This chapter covers who builds on a community platform, bots and apps and how they're authorized, privileged data and its review, rate limits, on-platform app runtimes, webhooks, API pricing and why it changed, data licensing as an engineering obligation, researcher access, and anti-scraping enforcement in court. It adds apps, credentials, installations, privileged access reviews, API plans and usage, and data licenses to [The Core Data Model](/books/user-generated-platforms/platform-business#the-core-data-model). Generic API design is the playbook's ([Authentication](/docs/api-design/authentication), [Versioning](/docs/api-design/versioning), [Webhooks](/docs/api-design/webhooks), [API Security](/docs/security/api-security)); licensing revenue and its accounting are [Ads, Brand Safety & Data Licensing](/books/user-generated-platforms/ads-and-data-licensing#data-licensing-as-revenue); moderation bots' role in communities is [Volunteer Moderation & Community Governance](/books/user-generated-platforms/volunteer-moderation#apps-and-bots-for-moderation).
+This chapter covers who builds on a community platform, how bots and apps are authorized, privileged data and its review, rate limits, on-platform app runtimes, webhooks, API pricing and why it changed, data licensing as an engineering obligation, researcher access, and anti-scraping cases in court. It adds apps, credentials, installations, privileged access reviews, API plans and usage, and data licenses to [The Core Data Model](/books/user-generated-platforms/platform-business#the-core-data-model). Generic API design is the playbook's ([Authentication](/docs/api-design/authentication), [Versioning](/docs/api-design/versioning), [Webhooks](/docs/api-design/webhooks), [API Security](/docs/security/api-security)); licensing revenue and its accounting are [Ads, Brand Safety & Data Licensing](/books/user-generated-platforms/ads-and-data-licensing#data-licensing-as-revenue); moderation bots' role in communities is [Volunteer Moderation & Community Governance](/books/user-generated-platforms/volunteer-moderation#apps-and-bots-for-moderation).
 
 ## How the Platforms Do It
 
@@ -35,7 +35,7 @@ The pattern: **centralized platforms are closing and pricing their APIs while mo
 - **Search engines and AI companies** want the corpus, fresh, structured and at volume.
 - **Scrapers** want the same without asking.
 
-The first four need an app platform; the fifth is a licensing business; the sixth is an enforcement problem. Designing one API for all of them is how platforms ended up in 2023.
+The first four need an app platform, the fifth is a licensing business and the sixth is an enforcement problem. Serving all of them through one API is how platforms ended up where they were in 2023.
 
 ## Bots and Apps
 
@@ -43,16 +43,16 @@ A bot or app is an identity of its own, created by a developer account, with cre
 
 - **Install with permissions.** An app is added to a server through OAuth with the bot scope and a permissions integer (the same permission bits as roles, from [Communities, Roles & Permissions](/books/user-generated-platforms/communities-and-permissions#roles-and-the-permission-algorithm)); the installing member can only grant permissions they hold, and the app gets a role in the server that moderators can narrow later.
 - **Subscribe with intents.** On the Gateway, the app declares which event groups it wants. Three are **privileged**: server presences, server members, and message content. An app enables them in its developer settings; apps in 100 or more servers must be verified, and verified apps need approval for each privileged intent; apps above 10,000 users need a review, reconfirmed annually.
-- **Message content is the sensitive one.** Without the message content intent, content fields arrive empty except in messages the app sent, DMs with the app, messages that mention it, and messages a context-menu command was used on. That's the design pressure toward **interactions:** slash commands and context menus deliver exactly the input the user chose to send the app, so most apps never need to read every message in a server.
+- **Message content is the sensitive one.** Without the message content intent, content fields arrive empty except in messages the app sent, DMs with the app, messages that mention it, and messages a context-menu command was used on. That pushes apps toward **interactions:** slash commands and context menus deliver exactly the input the user chose to send, so most apps never need to read every message in a server.
 - **Shard at scale.** Apps in 2,500 or more servers must shard their Gateway connections ([Real-Time Chat](/books/user-generated-platforms/real-time-chat#bots-on-the-gateway)).
 
-The general lessons, which apply equally to scopes on OAuth APIs ([Scopes](/docs/api-design/authentication#scopes)):
+The general lessons, which apply just as well to OAuth scopes ([Scopes](/docs/api-design/authentication#scopes)):
 
 - **Least data by default.** Apps get events about their own interactions; anything broader is a declared, reviewed privilege.
 - **Review scales with reach.** An app in five servers is a hobby; an app in fifty thousand is a platform inside the platform, and its data access, security and operator deserve review before it gets there.
 - **Installers can only grant what they hold,** and moderators can always narrow or remove an app.
 - **Apps are actors in the record.** Every action an app takes is logged with the app's identity and the installation it acted through, so a moderation action by a bot is attributable ([Volunteer Moderation & Community Governance](/books/user-generated-platforms/volunteer-moderation#how-to-build-it)).
-- **Tokens leak.** Bot tokens end up in public repositories; scan for them, revoke on detection, and make rotation cheap ([Rotation](/docs/api-design/authentication#rotation)). Discord resets an app's token automatically when it exceeds its daily identify limit, which doubles as a containment measure.
+- **Tokens leak.** Bot tokens end up in public repositories, so scan for them, revoke on detection and make rotation cheap ([Rotation](/docs/api-design/authentication#rotation)). Discord resets an app's token automatically when it exceeds its daily identify limit, which doubles as containment.
 
 ## Rate Limits
 
@@ -61,7 +61,7 @@ Rate limits on a community API do three jobs: protect capacity, price access, an
 - **Per-route buckets,** identified by an `X-RateLimit-Bucket` header and scoped to the top-level resource (a channel, a server, a webhook), so heavy use of one channel doesn't block another.
 - **Headers on every response** (limit, remaining, reset time, reset-after, bucket) and a `Retry-After` on 429s, with the guidance not to hard-code limits but read them from responses.
 - **A global limit** of 50 requests per second per bot (interactions excepted), and IP-based limits for unauthenticated requests.
-- **An invalid-request limit:** 10,000 responses of 401, 403 or 429 per IP in 10 minutes triggers a temporary block at the edge, so a broken or malicious client that keeps hammering after being told no gets cut off before it costs more.
+- **An invalid-request limit:** 10,000 responses of 401, 403 or 429 per IP in 10 minutes triggers a temporary block at the edge, cutting off a broken or malicious client that keeps going after being told no before it costs more.
 
 Reddit's terms since 2023 are the reference for limits as pricing: 100 queries per minute per OAuth client id for free (averaged over a 10-minute window, with traffic that doesn't use OAuth blocked), and, as reported when the terms took effect, $0.24 per 1,000 calls for apps needing more.
 
@@ -73,7 +73,7 @@ The design rules, beyond the playbook's [Unrestricted Resource Consumption](/doc
 
 ## On-Platform App Runtimes
 
-The newer model hosts developers' code instead of giving them an API to call from elsewhere. Reddit's Devvit is its developer platform for apps that run on Reddit, and when Reddit announced the end of public API access it asked developers to rebuild their apps there, with an App Migration Program paying $1,000 to selected apps that move; as reported, the program is a $1 million fund that also offers free hosting, and more than 14,000 apps and bots had registered by the announcement. Discord's Activities embed apps inside voice channels and its Social SDK brings friends, presence and voice into games (the Gaming volume's [Voice](/books/gaming/social-systems#voice) covers the SDK).
+The newer model hosts developers' code instead of giving them an API to call from elsewhere. When Reddit announced the end of public API access, it asked developers to rebuild their apps on Devvit, its platform for apps that run on Reddit, with an App Migration Program paying $1,000 to selected apps that move. As reported, the program is a $1 million fund that also offers free hosting, and more than 14,000 apps and bots had registered by the announcement. Discord's Activities embed apps inside voice channels and its Social SDK brings friends, presence and voice into games (the Gaming volume's [Voice](/books/gaming/social-systems#voice) covers the SDK).
 
 Hosting the code changes the platform's position:
 
@@ -88,13 +88,13 @@ Webhooks push events out: Mastodon offers webhooks on moderation events so admin
 
 ## API Pricing: What Changed and Why
 
-**Twitter, 2023.** Twitter ended free read access to its API in early 2023. The tiers it published at the end of March 2023 were a write-only free tier of 1,500 posts a month, a Basic tier at $100 a month with up to 50,000 posts per app and 10,000 reads, and Enterprise pricing reported above $40,000 a month; a planned academic tier wasn't ready, so researchers had to pick a commercial one. The entry plan later rose to $200, and in April 2026 X replaced it with a pay-per-use option for hobbyist and prototype use, keeping commercial use on Enterprise.
+**Twitter, 2023.** Twitter ended free read access to its API in early 2023. The tiers it published at the end of March were a write-only free tier of 1,500 posts a month, a Basic tier at $100 a month with up to 50,000 posts per app and 10,000 reads, and Enterprise pricing reported above $40,000 a month; a planned academic tier wasn't ready, so researchers had to pick a commercial one. The entry plan later rose to $200, and in April 2026 X replaced it with a pay-per-use option for hobbyist and prototype use, keeping commercial use on Enterprise.
 
 **Reddit, 2023.** As reported at the time, Reddit announced paid access on April 18, 2023, effective July 1: free limits per OAuth client, $0.24 per 1,000 calls above them, with moderation tools exempted. The developer of Apollo, a popular third-party client, estimated his costs at $20 million a year and announced on June 8 that the app would shut down on June 30. The protest that followed is [Volunteer Moderation & Community Governance](/books/user-generated-platforms/volunteer-moderation#the-2023-blackout)'s case study.
 
 **Reddit, 2026.** In an r/modnews post reported on September 30, 2026, Reddit said it would end RSS feeds on November 13, 2026, stop accepting new public API requests after October 31, cut off apps and users that hadn't registered by January 12, 2027, and close remaining public API access in March 2027, citing scraping and automated abuse, with Devvit as the path for developers.
 
-The reasons the platforms gave and disclosed converge:
+The platforms' stated and disclosed reasons converge:
 
 - **The corpus became training data.** Reddit's 10-K frames API terms as protecting the platform against commercial scraping and AI training without a license, says substantially all of its licensing contract value comes from two partners, and says those contracts include API performance requirements. A free API that serves the same data a licensee pays for undercuts the license.
 - **Cost.** Third-party clients and bots consume capacity, and clients that don't show the platform's ads don't pay for it.
@@ -104,11 +104,11 @@ What was lost is also documented: third-party clients that users preferred, mobi
 
 ## Data Licensing as an Engineering Obligation
 
-A licensing deal reads like a commercial contract and lands as a set of technical duties. The public descriptions show the shape: Google's February 22, 2024 announcement gave it access to Reddit's Data API for fresher, structured content and signals, with Reddit using Google's Vertex AI; OpenAI's May 2024 partnership gave it Data API access to real-time, structured content, with no financial terms disclosed. A licensee needs:
+A licensing deal reads like a commercial contract and lands as a set of technical duties. The public announcements show the shape: Google's February 22, 2024 announcement gave it access to Reddit's Data API for fresher, structured content and signals, with Reddit using Google's Vertex AI; OpenAI's May 2024 partnership gave it Data API access to real-time, structured content, with no financial terms disclosed. A licensee needs:
 
 - **A feed, not a scrape:** structured records, incremental updates and a backfill, under credentials scoped to the license.
 - **Performance commitments:** availability and freshness targets the platform must meet, on capacity separated from free and app traffic.
-- **Deletion propagation.** When an author deletes a post, a moderator removes it, or a user erases their account, the licensee must be told, by a compliance feed of removals and erasures with a deadline to act, and the license must require them to act. Without it, licensing turns every removal into a copy that lives on elsewhere ([Data Retention & Deletion](/docs/building-blocks/data-retention#erasure-requests)).
+- **Deletion propagation.** When an author deletes a post, a moderator removes it or a user erases their account, the licensee must be told through a compliance feed of removals and erasures, with a deadline to act, and the license must require them to act. Without it, every removal leaves a copy living on elsewhere ([Data Retention & Deletion](/docs/building-blocks/data-retention#erasure-requests)).
 - **Scope rules:** which content is in (public posts, not private communities or messages; not content from minors' accounts where the platform's policy excludes it), which fields (no IP addresses or emails), which jurisdictions.
 - **Usage records:** what was delivered to whom, when, under which license version, so a user's question ("was my post licensed?") and a regulator's can be answered.
 
@@ -116,7 +116,7 @@ How licensing revenue is recognized and how it fits the business are [Ads, Brand
 
 ## Researcher Access
 
-The DSA made data access for research a legal duty for the largest platforms. **Article 40(4)** requires very large online platforms and search engines to give vetted researchers access to data, on a reasoned request from their Digital Services Coordinator, for research on systemic risks in the EU and the effectiveness of mitigation; **Article 40(8)** sets the vetting conditions (affiliation with a research organisation, independence from commercial interests, disclosed funding, data security, necessity and proportionality, and publishing results free of charge); **Article 40(12)** requires access without undue delay to data publicly accessible on the interface, including real-time data where technically feasible, for researchers meeting most of the same conditions. The Commission adopted the delegated act setting the procedures on July 1, 2025 (Delegated Regulation (EU) 2025/2050, published in October 2025), with a data access portal for researchers, platforms and coordinators.
+The DSA makes data access for research a legal duty for the largest platforms. **Article 40(4)** requires very large online platforms and search engines to give vetted researchers access to data, on a reasoned request from their Digital Services Coordinator, for research on systemic risks in the EU and the effectiveness of mitigation; **Article 40(8)** sets the vetting conditions (affiliation with a research organisation, independence from commercial interests, disclosed funding, data security, necessity and proportionality, and publishing results free of charge); **Article 40(12)** requires access without undue delay to data publicly accessible on the interface, including real-time data where technically feasible, for researchers meeting most of the same conditions. The Commission adopted the delegated act setting the procedures on July 1, 2025 (Delegated Regulation (EU) 2025/2050, published in October 2025), with a data access portal for researchers, platforms and coordinators.
 
 Enforcement has started. The Commission's first non-compliance decision under the DSA, a €120 million fine on X announced December 5, 2025, covered three findings, one of them that X failed to give researchers access to public data and imposed unnecessary barriers on them; X was given 60 or 90 working days, depending on the finding, to set out measures.
 
@@ -124,14 +124,14 @@ For a platform that is or may become very large, researcher access is a third pr
 
 ## Scraping and the Courts
 
-Platforms that close their APIs turn to contracts, technical measures and lawsuits against those who take the data anyway. The cases so far:
+Platforms that close their APIs turn to contracts, technical measures and lawsuits against those who take the data anyway. As of October 2026, the cases add up to this: computer-intrusion claims over public data are weak; contract claims depend on how the scraper agreed to the terms and run into copyright preemption when they try to control what users own; anti-circumvention claims are the newest theory and have survived a first test. The cases:
 
 - **hiQ Labs v. LinkedIn.** The Ninth Circuit upheld a preliminary injunction in 2019 letting hiQ keep scraping public LinkedIn profiles; after the Supreme Court's *Van Buren* decision narrowed the Computer Fraud and Abuse Act, the Ninth Circuit reaffirmed in 2022. In November 2022 the district court found hiQ had breached LinkedIn's User Agreement, and in December 2022 the parties filed a stipulated consent judgment against hiQ, as the case's coverage reported. The lesson platforms drew: scraping public data is hard to stop under computer-intrusion law, and contract claims do better.
 - **X Corp. v. Bright Data.** Judge William Alsup dismissed X's claims against the data company in May 2024, finding that X's theories would have given it something like copyright control over posts its users own; contract terms couldn't do that work.
 - **Reddit v. Anthropic.** Filed June 4, 2025 in San Francisco Superior Court; as reported, the complaint alleges breach of contract, trespass to chattels, unjust enrichment, tortious interference and unfair competition, and that the AI company accessed Reddit more than 100,000 times without permission and disregarded robots.txt and Reddit's user agreement.
 - **Reddit v. SerpApi, Oxylabs, AWMProxy and Perplexity.** Filed in the Southern District of New York on October 22, 2025 (No. 25-cv-8736) on a different theory: that the defendants collected Reddit content from Google's search results pages by getting around Google's SearchGuard controls, in violation of the DMCA's anti-circumvention provisions. On July 31, 2026 the court denied the motions to dismiss in large part, keeping the Section 1201(a) circumvention claims against SerpApi and Perplexity, the trafficking claim under 1201(a)(2) against SerpApi and a New York civil conspiracy claim, while dismissing the 1201(b) claim and state unjust enrichment and unfair competition claims.
 
-Taken together as of October 2026: computer-intrusion claims over public data are weak; contract claims depend on how the scraper agreed to the terms and run into copyright preemption when they try to control what users own; anti-circumvention claims are the newest theory and have survived a first test. The technical measures (bot detection, rate limits, robots.txt, logged-in walls) matter both for stopping scraping and as the "measures" a later claim relies on, so their deployment and changes belong in the record. The law of hosting and copyright is [The Law of Hosting User Content](/books/user-generated-platforms/hosting-liability) and [Copyright at Scale](/books/user-generated-platforms/copyright).
+The technical measures (bot detection, rate limits, robots.txt, logged-in walls) matter both for stopping scraping and as the measures a later claim relies on, so their deployment and changes belong in the record. The law of hosting and copyright is [The Law of Hosting User Content](/books/user-generated-platforms/hosting-liability) and [Copyright at Scale](/books/user-generated-platforms/copyright).
 
 ## How to Build It
 

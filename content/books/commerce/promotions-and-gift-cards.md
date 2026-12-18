@@ -8,9 +8,11 @@ part = "Catalog and Pricing"
 tags = ["commerce", "promotions", "discounts", "gift-cards", "store-credit", "breakage"]
 +++
 
-A promotion is a rule that changes a price after the shopper has chosen what to buy: 20% off the order, a second case free, free shipping over $50, $10 off with a code from an email, a gift with purchase. The rule looks simple and its interactions aren't. Two promotions can both apply to the same line, and the order they apply in changes the total; a percentage off after a fixed amount off is a different number from the reverse; a discount on the order has to be spread across its lines so a returned item refunds the right amount and the tax is computed on the right base; and a code meant for one customer is on a coupon site by the afternoon. Gift cards and store credit sit beside promotions because they ride the same checkout and are the opposite in law: a discount is the merchant giving up revenue, while a gift card is the customer's money the merchant holds, under federal rules on expiry and fees, state rules on cash back, state unclaimed property law and the accounting standard's rules on breakage.
+A promotion is a rule that changes a price after the shopper has chosen what to buy: 20% off the order, a second case free, free shipping over $50, $10 off with a code from an email, a gift with purchase. The rule looks simple; its interactions aren't. Two promotions can apply to the same line, and the order they apply in changes the total: a percentage off after a fixed amount off is a different number from the reverse. An order discount has to be spread across its lines so a returned item refunds the right amount and tax is computed on the right base. And a code meant for one customer is on a coupon site by the afternoon.
 
-This chapter covers discount engines (types, codes and automatic discounts, BOGO, tiered and free shipping offers), stacking and exclusivity, the law on "free" and bargain claims, allocating discounts to lines, promotion abuse, and gift cards and store credit. Reference prices and sale prices are [Pricing & Price Lists](/books/commerce/pricing); service promotions are Field Operations' [Promotions](/books/field-operations/pricing-and-sales-rules#promotions); loyalty points, which are a different liability, are [Memberships & Loyalty](/books/commerce/memberships-and-loyalty#points-as-material-rights)'s. The chapter extends `order_charges` from [The Core Data Model](/books/commerce/commerce-business#the-core-data-model) and `promotion_redemptions` from [Refunds, Missing Items & Fraud](/books/commerce/refunds-and-delivery-fraud#how-to-build-it), and adds `promotions`, `discount_codes`, `discount_allocations`, `gift_cards`, `gift_card_transactions` and `store_credit_accounts`.
+Gift cards and store credit ride the same checkout but are the opposite in law. A discount is the merchant giving up revenue; a gift card is the customer's money the merchant holds, under federal rules on expiry and fees, state rules on cash back, state unclaimed property law and the accounting standard's rules on breakage.
+
+Reference prices and sale prices are [Pricing & Price Lists](/books/commerce/pricing); service promotions are Field Operations' [Promotions](/books/field-operations/pricing-and-sales-rules#promotions); loyalty points, a different liability, are [Memberships & Loyalty](/books/commerce/memberships-and-loyalty#points-as-material-rights)'s.
 
 ## How the Platforms Do It
 
@@ -46,7 +48,7 @@ A discount has four parts: **who** it's for (everyone, a segment, a customer, ho
 
 **Codes versus automatic.** An automatic discount applies to everyone who meets its conditions; a code applies only when entered. Commerce.com makes the choice permanent ("redemption_type" can't change once set). Automatic discounts are the safer default for broad offers, since they can't leak; codes are for targeting (an email list, an influencer, a single customer) and for measuring which channel brought the order.
 
-**Custom logic.** When the built-in types don't fit, the platforms let merchants run their own: Shopify's Discount Function API can apply savings "across three discount classes: product, order, and shipping," with up to 25 functions per store that run concurrently and don't see each other's results. That last property matters: two functions can't coordinate, so the platform's combination rules still decide what stacks.
+**Custom logic.** When the built-in types don't fit, the platforms let merchants run their own: Shopify's Discount Function API can apply savings "across three discount classes: product, order, and shipping," with up to 25 functions per store that run concurrently and don't see each other's results. Because functions can't coordinate, the platform's combination rules still decide what stacks.
 
 ## Stacking and Exclusivity
 
@@ -74,7 +76,7 @@ Codes need limits, because a code is a bearer instrument: whoever has the string
 - **Per-order limits.** Shopify allows at most 5 product or order codes and 1 shipping code per order; commercetools 10 codes per cart.
 - **Budgets.** Medusa's campaign budgets stop a promotion when it's spent. A budget is a counter that must be decremented atomically at redemption, the same problem as stock ([Counters for Pooled Inventory](/docs/building-blocks/reservations-and-holds#counters-for-pooled-inventory)).
 
-Redemptions are counted when the order is placed, and released when it's cancelled before fulfillment; a code with one use left shouldn't be consumed by an abandoned checkout, so the count is reserved at checkout and confirmed at order ([Confirming a Hold, Idempotently](/docs/building-blocks/reservations-and-holds#confirming-a-hold-idempotently)).
+Redemptions are counted when the order is placed and released if it's cancelled before fulfillment. A code with one use left shouldn't be consumed by an abandoned checkout, so the count is reserved at checkout and confirmed at order ([Confirming a Hold, Idempotently](/docs/building-blocks/reservations-and-holds#confirming-a-hold-idempotently)).
 
 ## Free, BOGO and Bargain Claims
 
@@ -136,7 +138,7 @@ States go further, most often by banning expiration and fees outright and by req
 - **Rhode Island** (R.I. Gen. Laws §6-13-12) bans expiration dates and service or maintenance fees, and pays out in cash only when the balance left after a redemption is under $1; above that the remainder is reissued as a gift certificate.
 - **Other states** have their own expiry minimums, fee rules and cash-out thresholds, and they change; the rule is resolved from the jurisdiction, not hard-coded.
 
-Which state's law applies generally follows where the card was sold, which for an online sale is a question of the buyer's address; a merchant selling nationally typically applies the strictest rule to every card rather than tracking where each was bought. Cash-out on request is a redemption that pays out instead of buying goods, so the checkout and the support tools both need it.
+Which state's law applies generally follows where the card was sold, which for an online sale means the buyer's address. A merchant selling nationally typically applies the strictest rule to every card rather than tracking where each was bought. Cash-out on request is a redemption that pays out instead of buying goods, so the checkout and the support tools both need it.
 
 ### Unclaimed property
 
@@ -152,7 +154,7 @@ What the system owes finance is the history that makes the estimate: every card'
 
 ### Store credit
 
-Store credit is a balance owed to a known customer, usually from a return or a goodwill adjustment. Shopify issues it manually or "when you refund an order," lets merchants set expiry dates ("unlike gift cards, store credit doesn't have a store-wide default expiry setting"), shows only credit in the checkout's currency, and warns merchants to "verify the laws for store credit expiration dates in your country." The federal gift card rules exclude return credit issued on a card not marketed to the public; whether a state's gift certificate law reaches store credit is a state question, and the safe design is to treat store credit with the same no-expiry, no-fee defaults unless counsel decides otherwise per jurisdiction. Store credit issued instead of a refund also has a payments consequence: a return refunded to store credit is not a refund to the card, which matters in a later dispute ([Disputes & Chargebacks](/books/payments/disputes-and-chargebacks)).
+Store credit is a balance owed to a known customer, usually from a return or a goodwill adjustment. Shopify issues it manually or "when you refund an order," lets merchants set expiry dates ("unlike gift cards, store credit doesn't have a store-wide default expiry setting"), shows only credit in the checkout's currency, and warns merchants to "verify the laws for store credit expiration dates in your country." The federal gift card rules exclude return credit issued on a card not marketed to the public. Whether a state's gift certificate law reaches store credit is a state question, so the safe design gives store credit the same no-expiry, no-fee defaults unless counsel decides otherwise per jurisdiction. Store credit issued instead of a refund also has a payments consequence: it is not a refund to the card, which matters in a later dispute ([Disputes & Chargebacks](/books/payments/disputes-and-chargebacks)).
 
 ### Gift card fraud
 

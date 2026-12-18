@@ -8,7 +8,7 @@ part = "Payers"
 tags = ["health-tech", "payers", "credentialing", "npi", "pecos", "provider-directory", "data-model"]
 +++
 
-A new dentist joins a practice on the first of the month and can see patients that day. Getting paid for those patients takes months. The dentist needs a National Provider Identifier, a state license and DEA registration that the payers can verify, a profile in the industry's shared credentialing database, a credentialing decision from each payer's committee, an enrollment that links the dentist to the practice's tax ID and locations, and a listing in each payer's directory. Until each payer finishes, claims for that dentist's work are denied or paid out of network. The provider side calls this provider enrollment or payer enrollment; the payer side calls it credentialing and network management; both sides spend real money on keeping the resulting data correct, and regulators now fine the payer when the directory is wrong.
+A new dentist joins a practice on the first of the month and can see patients that day. Getting paid for those patients takes months. The dentist needs a National Provider Identifier, a state license and DEA registration that the payers can verify, a profile in the industry's shared credentialing database, a credentialing decision from each payer's committee, an enrollment that links the dentist to the practice's tax ID and locations, and a listing in each payer's directory. Until each payer finishes, claims for that dentist's work are denied or paid out of network. The provider side calls this provider enrollment or payer enrollment; the payer side calls it credentialing and network management. Both sides spend real money keeping the resulting data correct, and regulators now fine the payer when the directory is wrong.
 
 This chapter covers the identifiers (NPI, taxonomy, the Medicare enrollment record), the shared data hubs (NPPES, PECOS, CAQH ProView), credentialing as payers and accreditors define it, payer enrollment and its effective dates, and provider directories with their accuracy rules and APIs. It extends `practitioners`, `practitioner_roles` and `organizations` from [The Health Tech Business](/books/health-tech/health-tech-business#the-core-data-model). The kinds of payer and network are [Payers & Plans](/books/health-tech/payers-and-plans); EDI, ERA and EFT enrollment with clearinghouses is [Clearinghouses](/books/health-tech/clearinghouses#enrollment) in the [Revenue Cycle](/books/health-tech/revenue-cycle) part.
 
@@ -28,7 +28,7 @@ As of October 2026, from public pages:
 Two patterns:
 
 - **Enter once, share by consent.** ProView's model is that "Providers and group administrators enter data once and it is shared with all plans they designate." The payer still verifies at the primary source; the hub removes the re-typing, not the verification.
-- **The government records are public; the payer records are not.** NPPES is a public registry anyone can query; PECOS enrollment status is visible in CMS public files; a commercial payer's credentialing decision and network status are visible only to the provider (through the payer's portal) and to members (through the directory).
+- **The government records are public; the payer records are not.** Anyone can query NPPES, and PECOS enrollment status is in CMS public files. A commercial payer's credentialing decision and network status are visible only to the provider (through the payer's portal) and to members (through the directory).
 
 ## Identifiers
 
@@ -84,7 +84,9 @@ Medicare enrollment is its own process, separate from credentialing. CMS directs
 
 Credentialing is the payer verifying that a practitioner is who they say they are and qualified to treat its members. Medicare Advantage rules are a concrete floor: initial credentialing requires a written application, verification of "licensure or certification from primary sources," disciplinary status, eligibility for Medicare payment and site visits as appropriate, with a signed attestation; and "Recredentialing at least every 3 years," which must consider performance indicators such as quality data, utilization, grievances and satisfaction surveys (42 CFR 422.204). An MA organization must not contract with individuals "excluded from participation under Medicare," and must check the preclusion list.
 
-Commercial plans follow accreditation standards, most often NCQA's. NCQA separates Credentialing Accreditation, for organizations "providing full-scope credentialing services" including committee review, from Credentialing Certification, for organizations "that verify practitioner credentials." Its detailed standards (verification time limits, the recredentialing cycle) are sold, not published, so NCQA's own numbers aren't stated here; payers' public policies show what they look like in practice. Colorado Access, a Colorado Medicaid and CHP+ plan, publishes a credentialing policy written to comply with NCQA standards (CR-301, last reviewed May 7, 2026): recredentialing "at least every 36 months," a signed attestation within 180 calendar days of the credentialing decision, license, board certification, malpractice history and sanctions verified within 120 days, and work history within 180 days. A credentialing system stores each verification with its source and date and computes expiry against the decision date, per element.
+Commercial plans follow accreditation standards, most often NCQA's. NCQA separates Credentialing Accreditation, for organizations "providing full-scope credentialing services" including committee review, from Credentialing Certification, for organizations "that verify practitioner credentials." Its detailed standards (verification time limits, the recredentialing cycle) are sold, not published, so NCQA's own numbers aren't stated here; payers' public policies show what they look like in practice.
+
+Colorado Access, a Colorado Medicaid and CHP+ plan, publishes a credentialing policy written to comply with NCQA standards (CR-301, last reviewed May 7, 2026): recredentialing "at least every 36 months," a signed attestation within 180 calendar days of the credentialing decision, license, board certification, malpractice history and sanctions verified within 120 days, and work history within 180 days. A credentialing system stores each verification with its source and date and computes expiry against the decision date, per element.
 
 The steps, on the payer's side:
 
@@ -94,7 +96,7 @@ The steps, on the payer's side:
 4. **Ongoing monitoring.** Sanctions, license actions and exclusions between cycles; ProView describes sanctions "flagged daily."
 5. **Recredentialing.** On the cycle, with performance data.
 
-For the practice, the visible symptom is time: weeks to months per payer, multiplied by every payer the practice takes. The workflow is a tracker of per-payer applications with follow-up dates and the documents each asked for.
+For the practice, the visible symptom is time: weeks to months per payer, multiplied by every payer the practice takes. The workflow is a tracker of per-payer applications, with follow-up dates and the documents each payer asked for.
 
 ## Payer Enrollment
 

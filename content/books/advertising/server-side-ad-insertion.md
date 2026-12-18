@@ -37,7 +37,7 @@ The flow in MediaTailor's documentation is the general shape:
 4. **Personalized manifest.** The player receives a manifest unique to its session and plays content and ads as one stream.
 5. **Tracking.** As playback progresses, either the player or the stitcher sends the ad's tracking beacons; the session declared which at the start.
 
-Two consequences follow for the ad system. Each viewer's manifest is different, so in stitched mode MediaTailor describes it as "Per-session, not cacheable" at the CDN: every manifest request reaches the stitcher, which is the cost and the scaling problem of SSAI. And the player doesn't need to know where ads are, which is good for playback smoothness and bad for interactivity, skip buttons and client-side measurement unless the stitcher also tells the player (through manifest tags or a tracking API) where the ads are.
+Two consequences follow for the ad system. First, each viewer's manifest is different, so in stitched mode MediaTailor describes it as "Per-session, not cacheable" at the CDN: every manifest request reaches the stitcher, which is the cost and the scaling problem of SSAI. Second, the player doesn't need to know where ads are. That is good for playback smoothness and bad for interactivity, skip buttons and client-side measurement, unless the stitcher also tells the player where the ads are (through manifest tags or a tracking API).
 
 **Unfilled time.** A break whose ads don't fill its duration is padded with slate or with the original content (the program's own break content, which some services fall back to). VAST's error 206 ("ad break shortened") exists for the reverse case, a break that turned out shorter than the ads chosen for it.
 
@@ -96,7 +96,12 @@ The first and last slots matter because viewers are most likely to see them: the
 
 Filling a dynamic pod is a small optimization problem: choose a set of ads whose durations fit in `poddur`, at most `maxseq` of them, each above its floor (`mincpmpersec` times its duration, or the matching `durfloors` range), no two that conflict, maximizing what the pod earns. Each ad is one impression, so a 30-second spot at a $30 CPM earns the same as a 15-second spot at $30; per second, the 15 is worth twice as much. A filler that ranks by CPM fills the pod with long ads; one that ranks by CPM per second fills it with short ones; the right answer depends on what else fits.
 
-Google Ad Manager's optimized pods show the practical rules a seller layers on top: pod durations may be a maximum (ads must fit) or exact ("the sum of all ad durations must equal the value set"), using "the duration found in the VAST, not the media file duration"; "the same line item cannot serve multiple times in an optimized ad pod"; higher-priority line items have higher value, remnant ones compete on CPM; and an **ad buffet** of extra ads (3 by default, up to 9) stands by to replace pod ads that fail to play, though "line items with competitive exclusion labels are not eligible to serve to the ad buffet," and programmatic guaranteed is not eligible either.
+Google Ad Manager's optimized pods show the practical rules a seller layers on top:
+
+- Pod durations may be a maximum (ads must fit) or exact ("the sum of all ad durations must equal the value set"), using "the duration found in the VAST, not the media file duration".
+- A line item serves once: "the same line item cannot serve multiple times in an optimized ad pod".
+- Higher-priority line items have higher value; remnant ones compete on CPM.
+- An **ad buffet** of extra ads (3 by default, up to 9) stands by to replace pod ads that fail to play, though "line items with competitive exclusion labels are not eligible to serve to the ad buffet," and programmatic guaranteed is not eligible either.
 
 With `maxseq` small (most pods hold two to six ads), an exact search is affordable. A filler that maximizes total price under duration, count, floor and separation constraints:
 
@@ -339,7 +344,7 @@ ALTER TABLE bids
   ADD COLUMN displaced_by_bid_id UUID;    -- the bid that held the separation key or slot
 ```
 
-The `auctions` and `bids` alters are on partitioned logs. A check added `NOT VALID` on a partitioned parent is added to every partition, unvalidated, and a later `VALIDATE CONSTRAINT` on the parent checks each partition under a `SHARE UPDATE EXCLUSIVE` lock; the parent's check can't be marked valid unless every partition's is, and `ALTER TABLE ONLY` is rejected for that, so there is no per-partition step to script.
+The `auctions` and `bids` alters are on partitioned logs. A check added `NOT VALID` on a partitioned parent is added, unvalidated, to every partition. A later `VALIDATE CONSTRAINT` on the parent checks each partition under a `SHARE UPDATE EXCLUSIVE` lock. The parent's check can't be marked valid until every partition's is, and `ALTER TABLE ONLY` is rejected for that, so there is no per-partition step to script.
 
 Design notes:
 

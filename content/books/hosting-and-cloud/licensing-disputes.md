@@ -7,7 +7,10 @@ part = "Market Rules and Compliance"
 tags = ["licensing", "microsoft", "vmware", "broadcom", "cispe", "competition"]
 +++
 
-A cloud's price is partly someone else's software. Windows Server, SQL Server and Office run on most clouds under Microsoft's licensing terms, and a hosting provider's virtualization layer has very often been VMware, under VMware's. When a licensor that also sells a cloud changes the terms for running its software on rival clouds, or a new owner changes the terms for running a hypervisor at all, the providers' costs move overnight and they can't switch quickly. Those are the two great licensing disputes of the 2020s: Microsoft's 2019 restriction on bringing licenses to the largest rival clouds, which European providers took to the European Commission and settled in 2024, and Broadcom's 2023 to 2026 rebuild of VMware's licensing and partner program after its acquisition, which drew lawsuits from customers and a court challenge to the merger's clearance.
+A cloud's price is partly someone else's software. Windows Server, SQL Server and Office run on most clouds under Microsoft's licensing terms, and a hosting provider's virtualization layer has very often been VMware, under VMware's. When a licensor that also sells a cloud changes the terms for running its software on rival clouds, or a new owner changes the terms for running a hypervisor at all, the providers' costs move overnight and they can't switch quickly. That is what happened in the two great licensing disputes of the 2020s:
+
+- **Microsoft's 2019 restriction** on bringing licenses to the largest rival clouds, which European providers took to the European Commission and settled in 2024.
+- **Broadcom's 2023 to 2026 rebuild** of VMware's licensing and partner program after its acquisition, which drew lawsuits from customers and a court challenge to the merger's clearance.
 
 This chapter tells both with dates and current status, as of October 2026. Open source license changes (MongoDB, Elastic, Redis, HashiCorp) are [Open Source & the Clouds](/books/hosting-and-cloud/open-source-and-the-clouds); control panel licensing is [Control Panel Licensing & the Alternatives](/books/hosting-and-cloud/control-panel-licensing); the regulators' wider cases are [Competition Cases](/books/hosting-and-cloud/competition-cases). It adds `byol_declarations` to [the core data model](/books/hosting-and-cloud/hosting-and-cloud-business#the-core-data-model).
 
@@ -39,7 +42,13 @@ Both cases turn on the same asymmetry: the software is a small share of what the
 
 Microsoft's outsourcing guidance draws the line: "An Authorized Outsourcer is any entity that is not a Listed Provider nor using a Listed Provider for data center resources." The Listed Providers are Microsoft, Alibaba, Amazon (including VMware Cloud on AWS) and Google. Customers can bring licenses with License Mobility through Software Assurance to any provider, but licenses without mobility rights, which before October 2019 could be deployed on dedicated hosts at any provider, can't be redeployed on Listed Providers' servers. The concern regulators heard is that a customer who already owns the licenses pays more to run them on AWS or Google Cloud than on Azure.
 
-European providers' complaint ran the other way: they weren't Listed Providers, but they wanted the terms Azure customers got. The CISPE settlement of July 11, 2024 had CISPE withdraw its November 2022 complaint in exchange for Microsoft building a product for European hosters (described as "Azure Stack HCI for Hosters," with Windows 11 multi-session virtual desktops, free Extended Security Updates and pay-as-you-go SQL Server) within nine months or CISPE could refile, a lump sum for CISPE's costs (reported in the press at about €20 million), and an independent monitor. AWS, Google and Alibaba were excluded from the settlement's benefits.
+European providers' complaint ran the other way: they weren't Listed Providers, but they wanted the terms Azure customers got. In the CISPE settlement of July 11, 2024, CISPE withdrew its November 2022 complaint. In exchange, Microsoft agreed to:
+
+- Build a product for European hosters within nine months, or CISPE could refile. It was described as "Azure Stack HCI for Hosters," with Windows 11 multi-session virtual desktops, free Extended Security Updates and pay-as-you-go SQL Server.
+- Pay a lump sum for CISPE's costs, reported in the press at about €20 million.
+- Accept an independent monitor.
+
+AWS, Google and Alibaba were excluded from the settlement's benefits.
 
 The monitor, the European Cloud Competition Observatory (ECCO), tracked delivery. Its first report (February 2025) rated Microsoft "Amber/Offtrack" over slow progress; its second (May 16, 2025) kept Amber, with both sides agreeing the product phase had ended because "the proposed product did not deliver," and gave Microsoft until July 10 to propose a commercially equivalent offer. Microsoft moved to Green in the third report (October 2025), and the fourth (September 2026) "maintains Microsoft's Green status," noting implementation of the July 2025 commitments and harmonized Extended Security Updates pricing. The same report rated Broadcom "Red – Critical."
 
@@ -47,9 +56,9 @@ Google pursued its own complaint, made public in September 2024, and withdrew it
 
 ## Broadcom and VMware
 
-Broadcom's changes after closing the VMware deal reached customers and providers in two waves.
+Broadcom's changes after closing the VMware deal reached customers first, then providers, and drew a challenge to the deal itself.
 
-**Customers.** On December 11, 2023 Broadcom announced the end of perpetual licenses and of support renewals for perpetual offerings, moving customers to subscriptions; it described the change as "beginning today (effective dates will vary)." AT&T sued Broadcom in New York state court on August 29, 2024, arguing that its contract entitled it to renew support for its perpetual licenses; the parties told the court on November 21, 2024 that they had a settlement in principle, with terms not disclosed. Tesco sued Broadcom, VMware and its reseller Computacenter in the UK High Court in 2025; as of June 2026 the trial was listed for a window from November 1, 2027 to February 25, 2028.
+**Customers.** On December 11, 2023 Broadcom announced the end of perpetual licenses and of support renewals for perpetual offerings, moving customers to subscriptions. AT&T sued Broadcom in New York state court on August 29, 2024, arguing that its contract entitled it to renew support for its perpetual licenses; the parties told the court on November 21, 2024 that they had a settlement in principle, with terms not disclosed. Tesco sued Broadcom, VMware and its reseller Computacenter in the UK High Court in 2025; as of June 2026 the trial was listed for a window from November 1, 2027 to February 25, 2028.
 
 **Providers.** Broadcom phased out the VMware Cloud Service Provider program and its white-label model in the EEA from October 31, 2025: no VCSP contract renewals after January 26, 2026, open opportunities to close by March 31, 2026, and a new program by invitation only. For a hosting provider reselling VMware-based private cloud, that meant either qualifying for the new program, buying licenses directly at enterprise terms, or migrating to another hypervisor. [Epilogue: Broadcom and VMware](/books/hosting-and-cloud/virtualization-and-vps#epilogue-broadcom-and-vmware) covers where the hosts went.
 
@@ -69,7 +78,11 @@ For a provider whose costs depend on a licensor's terms:
 
 ## My Default
 
-My default for a provider is to keep any licensed layer it can't replace in a year out of the core of its platform: run an open-source hypervisor (KVM) and sell licensed software as license-included SKUs with the license fee as a pass-through, so a licensor's price change is a price change on that SKU and not a crisis. Where customers bring licenses, record what they declared and on what basis, because the licensor's audit goes to the customer and the customer comes to the provider. And treat a licensor's partner program as a contract that can end, with a migration plan priced before it does.
+My default for a provider is to keep any licensed layer it can't replace in a year out of the core of its platform:
+
+- Run an open-source hypervisor (KVM), and sell licensed software as license-included SKUs with the license fee as a pass-through, so a licensor's price change is a price change on that SKU and not a crisis.
+- Where customers bring licenses, record what they declared and on what basis, because the licensor's audit goes to the customer and the customer comes to the provider.
+- Treat a licensor's partner program as a contract that can end, with a migration plan priced before it does.
 
 What would change this: a provider whose customers specifically buy VMware-compatible or Windows-heavy environments has to carry the license, and should then negotiate term length and price protection as hard as it negotiates power.
 

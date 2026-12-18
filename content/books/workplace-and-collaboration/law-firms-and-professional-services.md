@@ -59,7 +59,7 @@ The matter-centric model differs from the book's [general model](/books/workplac
 
 ## Firm Types
 
-Who buys, and what they need, varies with firm size and ownership:
+How a firm buys, and what it needs, varies with its size and ownership:
 
 - **Solo and small firms** buy self-serve, monthly, per user, the same way a team adopts any SaaS product. They need everything in one product, trust accounting that keeps them out of trouble with the bar, and online payments.
 - **Mid-size firms** start to separate the financial system from the document system and to need real conflicts searching, because the number of former clients and adverse parties outgrows memory.
@@ -69,11 +69,15 @@ Who buys, and what they need, varies with firm size and ownership:
 
 ## The Rules That Shape the Software
 
-The ABA Model Rules of Professional Conduct aren't binding by themselves; each state adopts its own version, usually close to the model. Several model rules reach directly into software choices, and the ABA's formal opinions apply them to technology.
+The ABA Model Rules of Professional Conduct aren't binding by themselves; each state adopts its own version, usually close to the model. Several rules reach directly into software choices, and the ABA's formal opinions apply them to technology.
 
 **Competence includes technology.** Model Rule 1.1's Comment [8] says a lawyer "should keep abreast of changes in the law and its practice, including the benefits and risks associated with relevant technology." Formal Opinion 512 (July 29, 2024) applies it to generative AI: lawyers should "either acquire a reasonable understanding of the benefits and risks" of the tools they use or draw on the expertise of others who have it.
 
-**Confidentiality is a reasonable-efforts duty.** Model Rule 1.6(c): "A lawyer shall make reasonable efforts to prevent the inadvertent or unauthorized disclosure of, or unauthorized access to, information relating to the representation of a client." Comment [18] lists the factors for what's reasonable: the sensitivity of the information, the likelihood of disclosure without more safeguards, the cost of more safeguards, the difficulty of implementing them, and how much they make "a device or important piece of software excessively difficult to use." It adds that a client may require special security measures or give informed consent to forgo ones that would otherwise be required. Formal Opinion 477R ("Securing Communication of Protected Client Information," May 11, 2017, revised May 22, 2017) reads this as a fact-specific standard rather than a list of mandated controls: what constitutes reasonable efforts "is not susceptible to a hard and fast rule, but rather is contingent upon a set of factors." Its headnote lets a lawyer transmit client information over the internet after reasonable efforts, but says special precautions may be required "when required by an agreement with the client or by law, or when the nature of the information requires a higher degree of security." It then lists seven considerations, the last of which is to "Conduct Due Diligence on Vendors Providing Communication Technology." Formal Opinion 483 (October 17, 2018) covers obligations after a data breach. The consequence for a vendor: there is no single certification a firm can point to, so firms ask detailed security questions and corporate clients write their own requirements into outside counsel guidelines.
+**Confidentiality is a reasonable-efforts duty.** Model Rule 1.6(c): "A lawyer shall make reasonable efforts to prevent the inadvertent or unauthorized disclosure of, or unauthorized access to, information relating to the representation of a client." Comment [18] lists the factors for what's reasonable: the sensitivity of the information, the likelihood of disclosure without more safeguards, the cost of more safeguards, the difficulty of implementing them, and how much they make "a device or important piece of software excessively difficult to use." It adds that a client may require special security measures or give informed consent to forgo ones that would otherwise be required.
+
+Formal Opinion 477R ("Securing Communication of Protected Client Information," May 11, 2017, revised May 22, 2017) reads this as a fact-specific standard rather than a list of mandated controls: what constitutes reasonable efforts "is not susceptible to a hard and fast rule, but rather is contingent upon a set of factors." Its headnote lets a lawyer transmit client information over the internet after reasonable efforts, but says special precautions may be required "when required by an agreement with the client or by law, or when the nature of the information requires a higher degree of security." It then lists seven considerations, the last of which is to "Conduct Due Diligence on Vendors Providing Communication Technology." Formal Opinion 483 (October 17, 2018) covers obligations after a data breach.
+
+The consequence for a vendor: there is no single certification a firm can point to, so firms ask detailed security questions and corporate clients write their own requirements into outside counsel guidelines.
 
 **The vendor is supervised like an assistant.** Model Rule 5.3, "Responsibilities Regarding Nonlawyer Assistance," requires partners and lawyers with comparable managerial authority to make "reasonable efforts to ensure that the firm has in effect measures giving reasonable assurance" that a nonlawyer's conduct "is compatible with the professional obligations of the lawyer," and makes a lawyer responsible for a nonlawyer's conduct that the lawyer orders, ratifies, or fails to remedy in time. Formal Opinion 08-451 (August 5, 2008) allows outsourcing legal and nonlegal support "provided the lawyer remains ultimately responsible." A practice management vendor, a DMS host and an AI provider all fall here. Managerial lawyers must also set firm-wide measures (Model Rule 5.1), which Opinion 512 turns into a duty to "establish clear policies regarding the law firm's permissible use of GAI."
 
@@ -93,7 +97,7 @@ My view for a builder: the matter model generalizes cleanly to any professional 
 
 ## How the Records Map to the Core Model
 
-The book's core data model (in the Part 1 chapter [The Workplace Software Business](/books/workplace-and-collaboration/workplace-business#the-core-data-model)) already has most of what a firm needs. The matter-centric variant extends it rather than running beside it:
+The book's [core data model](/books/workplace-and-collaboration/workplace-business#the-core-data-model) already has most of what a firm needs, so the matter-centric variant extends it rather than running beside it:
 
 | Firm concept | Core table | How it maps |
 | --- | --- | --- |

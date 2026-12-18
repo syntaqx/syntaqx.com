@@ -9,7 +9,7 @@ tags = ["insurance", "regulation", "rate-filing", "serff", "prop-103", "policy-f
 
 An insurer can't simply decide what to charge or what its policy says. In every state, the rates, the rating rules that apply them and the policy forms for most personal and many commercial lines are filed with the insurance department, and in about half the states most rate changes need the department's approval before they can be used. What gets filed is the product: the rating algorithm with its base rates and factor tables, the manual rules (eligibility, minimum premiums, rounding), the forms and endorsements with their edition dates, and the actuarial support showing the rates are not "excessive, inadequate, or unfairly discriminatory," the standard nearly every state's rating law uses. What comes back is an approval, a deemed approval when the department's clock runs out, a disapproval or a withdrawal, with effective dates for new business and renewals.
 
-For the system, the filing is the source of truth for what the product may do in a state, and the gap between what was filed and what the system charged is the single most common market conduct finding in rating. This chapter covers the regulatory regimes and their clocks (with Florida, California, New York and Texas as worked examples), SERFF and the parts of a filing, advisory organization loss costs and how an insurer adopts them, form filing and readability, and how an approved filing becomes versioned product configuration. The rating algorithm itself is [How a Rate Is Built](/books/insurance/how-a-rate-is-built), what may and may not go into it is [What You May Rate On](/books/insurance/rating-factors-and-limits), and how a product is modeled is [Products, Coverages & Forms](/books/insurance/products-and-coverages).
+For the system, the filing is the source of truth for what the product may do in a state, and the gap between what was filed and what the system charged is the single most common market conduct finding in rating. The rating algorithm itself is [How a Rate Is Built](/books/insurance/how-a-rate-is-built), what may and may not go into it is [What You May Rate On](/books/insurance/rating-factors-and-limits), and how a product is modeled is [Products, Coverages & Forms](/books/insurance/products-and-coverages).
 
 ## How the Platforms Do It
 
@@ -34,7 +34,7 @@ States sort rate regulation into a handful of regimes, often different by line i
 | **Flex rating** | Changes within a band are file-and-use; changes beyond it need approval | The band sets it |
 | **No filing / exempt** | Rates aren't filed (often large commercial risks meeting size thresholds) | The market |
 
-The regime decides the system's effective-date logic: under prior approval, the product version can't go live before an approval date that isn't known in advance; under file-and-use, it goes live on a date chosen at filing, and must be pulled back if the department disapproves; under use-and-file, it goes live first and the filing is a task with a deadline.
+The regime decides the system's effective-date logic. Under prior approval, the product version can't go live before an approval date that isn't known in advance. Under file-and-use, it goes live on a date chosen at filing and must be pulled back if the department disapproves. Under use-and-file, it goes live first and the filing is a task with a deadline.
 
 ### Florida: File-and-Use, Use-and-File and a 90-Day Deemer
 
@@ -60,7 +60,7 @@ The intervenor mechanism is why California rate filings take months and why the 
 
 ### New York: Flex Rating
 
-New York's flex rating law (N.Y. Ins. Law 2344) lets property-casualty rate changes within limits the superintendent sets each year by regulation take effect without prior approval; filings "which produce rate level changes beyond such limitations shall not become effective until approved," but are "deemed approved unless disapproved by the superintendent within thirty days," extendable by 30 days for cause and 15 more with additional cause. Certain coverages are excluded, and the section is scheduled to expire after June 30, 2029. The system consequence: whether a filing needs approval depends on the computed overall change against that year's band, so the band is a rule row with a date and the filing's indicated change is stored with it.
+New York's flex rating law (N.Y. Ins. Law 2344) lets property-casualty rate changes within limits the superintendent sets each year by regulation take effect without prior approval. Filings "which produce rate level changes beyond such limitations shall not become effective until approved," but are "deemed approved unless disapproved by the superintendent within thirty days," extendable by 30 days for cause and 15 more with additional cause. Certain coverages are excluded, and the section is scheduled to expire after June 30, 2029. For the system, whether a filing needs approval depends on its computed overall change against that year's band, so the band is a rule row with a date and the filing's indicated change is stored with it.
 
 ### Texas: Use on Filing
 
@@ -68,7 +68,7 @@ Texas's rating law for most property-casualty lines (Tex. Ins. Code ch. 2251) sa
 
 ## SERFF and the Parts of a Filing
 
-SERFF (the System for Electronic Rates and Forms Filing), run by the NAIC, is how filings reach nearly every department; the NAIC calls it "the most cost-effective and efficient way to submit rates and forms filings to the states and jurisdictions" and is several years into a modernization of it. Each filing gets a SERFF tracking number, which is the key the rest of the system should carry. A filing's contents, which most states set out in checklists:
+SERFF (the System for Electronic Rates and Forms Filing), run by the NAIC, is how filings reach nearly every department. The NAIC calls it "the most cost-effective and efficient way to submit rates and forms filings to the states and jurisdictions" and is several years into a modernization of it. Each filing gets a SERFF tracking number, which is the key the rest of the system should carry. A filing's contents, which most states set out in checklists:
 
 - **The filing type:** rate, rule, form, or a combination; new program, revision, or withdrawal; and the product coding (line and subline) the department uses to route it.
 - **Rate and rule pages:** the manual pages as they'll be used, usually with a redline against the current version.
@@ -81,7 +81,7 @@ SERFF Filing Access makes publicly available filings searchable in the participa
 
 ## Advisory Loss Costs and the Multiplier
 
-Under the McCarran-Ferguson antitrust proviso, advisory organizations may pool statistical data and publish what the industry would otherwise be prohibited from sharing, under state supervision: today that means **prospective loss costs** (the expected losses and loss adjustment expense per unit of exposure, with no expense or profit loading), plus rules and forms. Each member insurer turns loss costs into rates by filing its own **loss cost multiplier (LCM)**. The NAIC's model "Calculation of Company Loss Cost Multiplier" form (effective November 8, 2022) is the template most states use, and its steps are the formula:
+Under the McCarran-Ferguson antitrust proviso, advisory organizations may pool statistical data and publish, under state supervision, what the industry would otherwise be prohibited from sharing. Today that means **prospective loss costs** (the expected losses and loss adjustment expense per unit of exposure, with no expense or profit loading), plus rules and forms. Each member insurer turns loss costs into rates by filing its own **loss cost multiplier (LCM)**. The NAIC's model "Calculation of Company Loss Cost Multiplier" form (effective November 8, 2022) is the template most states use, and its steps are the formula:
 
 1. **Declaration and rule of application.** The insurer declares it is a member, subscriber or service purchaser of the advisory organization and chooses whether its LCM applies to the current reference filing only, or to all future loss cost revisions automatically ("Some states prohibit this option," for each choice).
 2. **Loss cost modification factor.** A deviation from the advisory loss costs based on the insurer's own experience: -10% is 0.900, +15% is 1.150.
@@ -111,7 +111,10 @@ An illustration, my numbers. A commercial insurer adopts an advisory organizatio
 | 8B | Change in loss costs on the insurer's book | +2.5% |
 | 8D | Total change: 1.040 × 1.025 - 1 | +6.6% |
 
-A class with an advisory loss cost of $2.50 per $100 of payroll now rates at $2.50 × 1.404 = $3.51 per $100. Two system consequences: the rate table the rating engine reads is the product of two filings (the advisory organization's loss cost filing and the insurer's LCM filing), each with its own effective date and tracking number; and the 6.6% total change is what the department compares to its thresholds (a 6.6% personal lines change in California would stay under the 7% mandatory hearing trigger, a 7.1% change would not).
+A class with an advisory loss cost of $2.50 per $100 of payroll now rates at $2.50 × 1.404 = $3.51 per $100. Two consequences for the system:
+
+- The rate table the rating engine reads is the product of two filings (the advisory organization's loss cost filing and the insurer's LCM filing), each with its own effective date and tracking number.
+- The 6.6% total change is what the department compares to its thresholds. A 6.6% personal lines change in California would stay under the 7% mandatory hearing trigger; a 7.1% change would not.
 
 ## Forms and Readability
 

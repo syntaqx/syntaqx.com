@@ -26,7 +26,9 @@ In the US the floor comes from the Bank Secrecy Act, and it reaches a platform t
 
 The rule also requires a check against government terrorist lists and records kept five years after the account closes, which is why verification results are stored, not just acted on. The BSA program these checks feed, as a bank runs it, is in the Banking & Lending volume's [BSA/AML Programs](/books/banking-and-lending/bsa-aml).
 
-The people behind a business matter most, because a company is easy to create and a person is not. FinCEN's customer due diligence rule defines **beneficial owners** two ways: every individual who owns **25% or more** of the entity (the ownership prong), and one individual with significant responsibility to control it, such as a CEO, managing member or treasurer (the control prong). Ownership alone would let a business with five 20% owners have none; control alone would miss the person who owns most of it from the background. Don't confuse this with the Corporate Transparency Act's beneficial ownership reports, which companies filed with FinCEN directly: as of October 2026, a final rule (effective August 2026) exempts US companies and US persons from those reports, leaving only some foreign companies registered in the US. It removed nothing from the CDD rule a bank applies to its own customers, so a platform still collects owners itself.
+The people behind a business matter most, because a company is easy to create and a person is not. FinCEN's customer due diligence rule defines **beneficial owners** two ways: every individual who owns **25% or more** of the entity (the ownership prong), and one individual with significant responsibility to control it, such as a CEO, managing member or treasurer (the control prong). Ownership alone would let a business with five 20% owners have none; control alone would miss the person who owns most of it from the background.
+
+Don't confuse this with the Corporate Transparency Act's beneficial ownership reports, which companies filed with FinCEN directly. As of October 2026, a final rule (effective August 2026) exempts US companies and US persons from those reports, leaving only some foreign companies registered in the US. It removed nothing from the CDD rule a bank applies to its own customers, so a platform still collects owners itself.
 
 **Enhanced due diligence** is the step up for higher-risk applicants: a restricted category, a complicated ownership chain, a cash-heavy business, a foreign owner, a negative news hit. It means more documents (financial statements, licenses, proof of the source of funds), a person reviewing instead of an automated pass, and more frequent re-review. **Politically exposed persons** (senior officials, their families and close associates) are one trigger. US rules don't define a PEP or require a separate regime, and bank examiners expect risk-based treatment; elsewhere, anti-money-laundering law often defines PEPs and prescribes the extra checks. A PEP match is a reason for scrutiny, not a rejection, and like sanctions it's screened again over time (see [Ongoing Monitoring](#ongoing-monitoring)).
 
@@ -58,7 +60,12 @@ Asking for everything up front (ID documents, ownership structure, bank statemen
 
 A merchant who has processed $500 can't do much damage; one who has processed $500,000 has earned, and needs, a full review. Each requirement has a deadline, and missing it moves the merchant to `restricted`: payouts stop until it's resolved.
 
-The networks set one volume threshold themselves. A platform onboarding sub-merchants as a payment facilitator signs them on its acquirer's behalf, but Visa requires the acquirer to be added to the merchant agreement once a sponsored merchant's annual Visa sales pass US$1,000,000 (or the local equivalent), and Mastercard requires a direct agreement above US$10,000,000 a year in combined Mastercard and Maestro volume, unless the facilitator meets the rule's exception conditions ([The Hierarchy](/books/payments/software-platforms#the-hierarchy)). The facilitator can keep processing and settling for that merchant, so this is a contract and a requirement with a deadline, not an offboarding. Track each merchant's trailing twelve months per network so the requirement appears before the threshold passes.
+The networks set one volume threshold themselves. A platform onboarding sub-merchants as a payment facilitator signs them on its acquirer's behalf, with two limits ([The Hierarchy](/books/payments/software-platforms#the-hierarchy)):
+
+- **Visa** requires the acquirer to be added to the merchant agreement once a sponsored merchant's annual Visa sales pass US$1,000,000 (or the local equivalent).
+- **Mastercard** requires a direct agreement above US$10,000,000 a year in combined Mastercard and Maestro volume, unless the facilitator meets the rule's exception conditions.
+
+The facilitator can keep processing and settling for that merchant, so this is a contract and a requirement with a deadline, not an offboarding. Track each merchant's trailing twelve months per network so the requirement appears before the threshold passes.
 
 **Approval provisions the merchant; it doesn't just flag it.** An approved application becomes accounts elsewhere: a merchant ID (MID) and merchant category code (MCC) at the acquirer ([How Card Payments Work](/books/payments/card-payments#merchant-identity)), a statement descriptor, Apple Pay domain registration ([Wallets & Local Payment Methods](/books/payments/wallets-and-local-methods#wallets-are-cards-in-disguise)), ACH origination limits ([ACH & Bank Transfers](/books/payments/ach#the-rules-you-inherit)), and any fee program the merchant's category needs, such as surcharge notice or Visa service-fee registration ([Surcharging & Fees](/books/payments/surcharging-and-fees)). A Canadian merchant adds Canada's registrations ([Payments in Canada](/books/payments/canada#who-regulates-you)). Each is a separate step that can fail, so track them as requirements on the merchant, not as a script that ran once.
 
@@ -86,7 +93,13 @@ What underwriting looks at, beyond identity:
 
 ### Reviewing the Website
 
-For an online business, the website is the underwriting document the merchant didn't write for you. A reviewer (or a crawler first, a person second) checks that the site matches the application: the products are the ones described, prices are in the range of the stated average ticket, and the business name, contact details, refund policy, terms and delivery times are published, since card network rules require an online merchant to show much of this before a customer pays. Mismatches are the finding: a supplement shop that underwrote as "health and wellness content", a domain registered last week, a checkout that posts to someone else's site. Store a dated capture of what was reviewed, because the site will change, and re-crawl periodically, which is how [transaction laundering](/books/payments/fraud-and-risk#merchant-fraud) is caught.
+For an online business, the website is the underwriting document the merchant didn't write for you. A reviewer (or a crawler first, a person second) checks that the site matches the application:
+
+- the products are the ones described;
+- prices are in the range of the stated average ticket;
+- the business name, contact details, refund policy, terms and delivery times are published, since card network rules require an online merchant to show much of this before a customer pays.
+
+Mismatches are the finding: a supplement shop that underwrote as "health and wellness content", a domain registered last week, a checkout that posts to someone else's site. Store a dated capture of what was reviewed, because the site will change, and re-crawl periodically, which is how [transaction laundering](/books/payments/fraud-and-risk#merchant-fraud) is caught.
 
 ### Exposure and Reserves
 
@@ -124,9 +137,21 @@ Onboarding is a moment; risk is continuous. A merchant who was fine in March can
 
 ### Changing the Settlement Account
 
-The bank account a merchant is paid into is the single field most worth stealing: change it, and every future payout goes to someone else, through a flow that otherwise looks normal. So a change to it is a case with a lifecycle, not an edit. Payabli models it this way: a bank account change moves from submitted through automatic verification (that the account exists, is open and belongs to the expected holder) to auto-approved, or to pending review when verification is inconclusive, where a reviewer can assign, escalate or ask the merchant for more before approving or denying; the switch then runs and completes when the processor confirms it. Its docs split who decides by partner type: a platform partner submits and tracks cases while Payabli makes the risk decision, and an enterprise partner reviews and approves or denies its own. The account and routing numbers are write-only, tokenized on submission and never returned in any response, and a change can be scheduled up to 30 days ahead. When automated verification can't confirm a vendor's or customer's account, Payabli falls back to microdeposits of $0.01 to $0.20 that the account holder confirms, logged in its risk center.
+The bank account a merchant is paid into is the single field most worth stealing: change it, and every future payout goes to someone else, through a flow that otherwise looks normal. So a change to it is a case with a lifecycle, not an edit. Payabli models it this way:
 
-My default follows the same shape whatever the provider: the old account keeps receiving payouts until the new one is verified and approved, a change made soon after a login from a new device or an email change goes to a person, the merchant is told on the contact details on file before the change, not the ones just submitted, and the case, its verification result and the reviewer are kept as the record of why money went where it did. Marketplaces see the same attack against their hosts and sellers, where the change comes from inside a taken-over account with payouts to redirect and upcoming guests to defraud ([Takeover of Hosts and Sellers](/books/user-generated-platforms/marketplace-fraud#takeover-of-hosts-and-sellers)).
+- **Verification.** A submitted change goes through automatic verification (that the account exists, is open and belongs to the expected holder). It's auto-approved, or goes to pending review when verification is inconclusive. There, a reviewer can assign, escalate or ask the merchant for more before approving or denying. The switch then runs and completes when the processor confirms it.
+- **Who decides.** A platform partner submits and tracks cases while Payabli makes the risk decision; an enterprise partner reviews and approves or denies its own.
+- **Handling the numbers.** Account and routing numbers are write-only, tokenized on submission and never returned in any response. A change can be scheduled up to 30 days ahead.
+- **Fallback.** When automated verification can't confirm a vendor's or customer's account, Payabli falls back to microdeposits of $0.01 to $0.20 that the account holder confirms, logged in its risk center.
+
+My default follows the same shape whatever the provider:
+
+- The old account keeps receiving payouts until the new one is verified and approved.
+- A change made soon after a login from a new device or an email change goes to a person.
+- The merchant is told on the contact details on file before the change, not the ones just submitted.
+- The case, its verification result and the reviewer are kept as the record of why money went where it did.
+
+Marketplaces see the same attack against their hosts and sellers, where the change comes from inside a taken-over account with payouts to redirect and upcoming guests to defraud ([Takeover of Hosts and Sellers](/books/user-generated-platforms/marketplace-fraud#takeover-of-hosts-and-sellers)).
 
 ## The Merchant Agreement
 
@@ -163,7 +188,7 @@ A merchant's requirements change by country, business type, volume and whatever 
 - Errors name the requirement they belong to, so the client can show the message next to the right field. Validation failures on submitted fields are `422`s in the [standard error format](/docs/requests/error-responses).
 - Every change to requirements emits an `account.updated` [webhook](/docs/api-design/webhooks), so platforms building on the API can prompt the merchant before a deadline instead of after a restriction.
 
-Verification rules can then change per country or risk tier without any client knowing in advance. Stripe Connect's `requirements` hash works the same way. Adyen reaches the same result through capabilities: each has a verification status (pending, valid, invalid or rejected) and can be used only when it's both allowed and enabled, a failed check returns a `problems` object with verification errors and remediating actions on the legal entity, and the account holder webhooks carry the changes. A rejected status is final; an invalid one can be fixed with new data, sometimes while the capability stays usable until a deadline.
+Verification rules can then change per country or risk tier without any client knowing in advance. Stripe Connect's `requirements` hash works the same way. Adyen reaches the same result through capabilities. Each has a verification status (pending, valid, invalid or rejected) and can be used only when it's both allowed and enabled. A failed check returns a `problems` object with verification errors and remediating actions on the legal entity, and the account holder webhooks carry the changes. A rejected status is final; an invalid one can be fixed with new data, sometimes while the capability stays usable until a deadline.
 
 ## How to Build It
 

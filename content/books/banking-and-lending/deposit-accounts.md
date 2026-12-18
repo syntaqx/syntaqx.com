@@ -103,7 +103,7 @@ Advertising rules apply to anyone who advertises a bank's account, including a f
 - **A bonus triggers** the APY, the time requirement, the minimum balance, and when the bonus is paid.
 - Broadcast, outdoor and telephone-response ads may drop several of those items; signs inside a branch are exempt if a stated rate is an APY and the sign tells consumers to ask an employee about fees and terms.
 
-For a product team the useful reading is that the marketing site is a regulated surface. A rate tile on a landing page is an advertisement, and its "as of" date and footnotes come from the same product version the account disclosures do, never from copy someone typed.
+For a product team, this makes the marketing site a regulated surface. A rate tile on a landing page is an advertisement, and its "as of" date and footnotes come from the same product version the account disclosures do, never from copy someone typed.
 
 ### Records and Enforcement
 
@@ -145,7 +145,7 @@ A depositor opens a 12-month CD for $10,000 at a 4.00% interest rate and closes 
 | Capital One 360 | 3 months' interest: $10,000 × 4.00% ÷ 4 | $100.00 | $9,982.19 if the $17.81 excess comes from principal; the product page doesn't say |
 | American Express | 270 days' interest | 270 × $1.0959 = $295.89 | $9,786.30, with $213.70 from principal |
 
-The Regulation D floor sits under all of them: had the withdrawal come within six days of opening, the penalty could be no less than seven days' simple interest ($7.67). Each schedule is legal because each is disclosed. What a system has to get right is which balance the penalty applies to (the amount withdrawn, not the account), which rate (Ally uses the rate in effect on the day of the request for its Raise Your Rate CD), whether the penalty stops at accrued interest or reaches principal, and that the computation is reproducible from the product version the customer opened under, years later.
+The Regulation D floor sits under all of them: had the withdrawal come within six days of opening, the penalty could be no less than seven days' simple interest ($7.67). Each schedule is legal because each is disclosed. What a system has to get right is which balance the penalty applies to (the amount withdrawn, not the account), which rate (Ally uses the rate in effect on the day of the request for its Raise Your Rate CD), and whether the penalty stops at accrued interest or reaches principal. The computation also has to be reproducible, years later, from the product version the customer opened under.
 
 ## How to Build It
 

@@ -118,9 +118,9 @@ The playbook's [penalty ladder](/docs/building-blocks/trust-and-safety#penalties
 | Offensive name | Forced rename | Rename and restriction | Suspension |
 | Zero tolerance (threats, sexual content involving minors, extremism) | Skip the ladder | | Permanent ban, reports to authorities where required |
 
-Xbox's published ladder, quoted in the playbook, works this way across a platform, ending in a suspension of social features before the account; the game-specific addition is its enforcement strike system (introduced in 2023), which shows players the cumulative effect of their enforcements, the visible standing the reform rules below depend on.
+Xbox's published ladder, quoted in the playbook, works this way across a platform: it ends in a suspension of social features before the account. Its game-specific addition is the enforcement strike system (introduced in 2023), which shows players the cumulative effect of their enforcements. That is the visible standing the reform rules below depend on.
 
-**Reform is the point.** The repeat rates in [The Scale of the Problem](#the-scale-of-the-problem) all say the same thing: for most players, a clear, specific, prompt consequence works. Three properties make it work:
+**Reform is the point.** The repeat rates in [The Scale of the Problem](#the-scale-of-the-problem) all show that for most players a clear consequence works, when it has three properties:
 
 - **Specific.** Show the player what they said or did: the chat lines, the match, the rule. A penalty that says "for negative behavior" reads as arbitrary and gets argued with.
 - **Prompt.** Riot's 2023 update lists shortening the time between the offense and the penalty as an improvement. A penalty a week later is about a match the player has forgotten.
@@ -206,7 +206,7 @@ The UK's Online Safety Act applies to services where users "interact with each o
 - **Illegal harms.** Providers had to complete an illegal harms risk assessment by March 16, 2025, and the illegal content duties have been enforceable since March 17, 2025. Ofcom's codes include default settings for child users: profiles, locations and connections hidden from other users, no direct messages from non-connected accounts, and children left off lists of people others might add.
 - **Children.** Services had until April 16, 2025 to carry out a children's access assessment and until July 24, 2025 to complete a children's risk assessment; the protection of children duties have applied since July 25, 2025, with "highly effective" age assurance required to keep children from the most harmful content.
 
-The game twist is in where those defaults bite. "Players you recently played with" and "suggested friends" are suggested-connection lists; a whisper from a stranger met in matchmaking is a direct message from a non-connected account; a map browser is a feed. The risk assessments are also a per-feature exercise, and the feature list is the one [Ratings, Age & Children](/books/gaming/ratings-and-age#age-and-features) already keys by age band (text chat with strangers and friends, voice, UGC, friend requests, public profiles), so assess the features in that table and keep the assessment's version with the rule version that implements it.
+The game twist is in where those defaults bite. "Players you recently played with" and "suggested friends" are suggested-connection lists; a whisper from a stranger met in matchmaking is a direct message from a non-connected account; a map browser is a feed. The risk assessments also go feature by feature, and [Ratings, Age & Children](/books/gaming/ratings-and-age#age-and-features) already keys the feature list by age band (text chat with strangers and friends, voice, UGC, friend requests, public profiles), so assess the features in that table and keep the assessment's version with the rule version that implements it.
 
 ## How to Build It
 

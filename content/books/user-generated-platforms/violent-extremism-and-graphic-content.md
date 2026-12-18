@@ -141,7 +141,7 @@ What the Regulation means for the build:
 
 Christchurch was livestreamed, and so was every attack that drove a CIP activation in GIFCT's incident list: Halle (2019), Glendale (2020), Buffalo (2022), Memphis (2022), Louisville (2023), Perry (2024), Levittown (2024) and Eskişehir (2024). Live video is where the attacker's goal (an audience in real time) meets the platform's weakest point (nothing to hash until it exists).
 
-Buffalo is the second reference case. On 14 May 2022 an attacker livestreamed a shooting at a supermarket in Buffalo, New York. The New York Attorney General's report of 18 October 2022 named Twitch among the livestreaming platforms "weaponized to publicize and encourage copycat violent attacks", found that the platform he used disabled the stream within two minutes of the onset of violence, and said that "two minutes is still too much": a viewer's recording proliferated on fringe sites afterward. The report recommended restrictions on livestreaming, including verification requirements and tape delays, to identify first-person violence before it spreads, and a reform of Section 230 so a platform claiming its protection would first show reasonable steps to address unlawful content.
+Buffalo is the second reference case. On 14 May 2022 an attacker livestreamed a shooting at a supermarket in Buffalo, New York. The New York Attorney General's report of 18 October 2022 named Twitch among the livestreaming platforms "weaponized to publicize and encourage copycat violent attacks". The platform he used disabled the stream within two minutes of the onset of violence, and the report said that "two minutes is still too much": a viewer's recording proliferated on fringe sites afterward. It recommended restrictions on livestreaming, including verification requirements and tape delays, to identify first-person violence before it spreads, and a reform of Section 230 so a platform claiming its protection would first show reasonable steps to address unlawful content.
 
 What platforms and regulators have converged on:
 
@@ -199,7 +199,7 @@ A newsworthiness workflow that holds up:
 
 ## How to Build It
 
-This chapter extends the [core data model](/books/user-generated-platforms/platform-business#the-core-data-model): `content_items` gains its visibility gates, an incident mode joins the hash lists of [Child Safety: Detection & Reporting](/books/user-generated-platforms/child-safety#how-to-build-it) (whose `hash_lists` include source `'gifct'`) and the cases of the playbook, and newsworthiness allowances become records. TCO orders are rows in the `legal_notices` table that [The Law of Hosting User Content](/books/user-generated-platforms/hosting-liability#how-to-build-it) defines, which already carries authenticity checks and uploader non-disclosure.
+This chapter extends the [core data model](/books/user-generated-platforms/platform-business#the-core-data-model) in three ways. `content_items` gains its visibility gates; an incident mode joins the playbook's cases to the hash lists of [Child Safety: Detection & Reporting](/books/user-generated-platforms/child-safety#how-to-build-it) (whose `hash_lists` include source `'gifct'`); and newsworthiness allowances become records. TCO orders are rows in the `legal_notices` table that [The Law of Hosting User Content](/books/user-generated-platforms/hosting-liability#how-to-build-it) defines, which already carries authenticity checks and uploader non-disclosure.
 
 ```sql
 ALTER TABLE content_items

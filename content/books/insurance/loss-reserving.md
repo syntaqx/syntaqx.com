@@ -58,7 +58,7 @@ A worked example, mine, in thousands of dollars: reported losses (paid plus case
 | 2024 | 1,300 | 1,989 | | | | 3,100 |
 | 2025 | 1,400 | | | | | 3,300 |
 
-Each row is an accident year; each diagonal is a valuation date (the bottom-left to top-right diagonal is December 31, 2025, the latest). Reading down a column compares accident years at the same age; reading along a row shows one year maturing. The triangle is itself a diagnostic: Friedland gives it two chapters, one on building it and one on reading it for changes in claim settlement speed, case reserve adequacy or mix, because every projection method assumes the past pattern repeats.
+Each row is an accident year; each diagonal is a valuation date (the bottom-left to top-right diagonal is December 31, 2025, the latest). Reading down a column compares accident years at the same age; reading along a row shows one year maturing. Because every projection method assumes the past pattern repeats, the triangle is also a diagnostic: Friedland gives it two chapters, one on building it and one on reading it for changes in claim settlement speed, case reserve adequacy or mix.
 
 The same triangle exists for paid losses, for reported and closed claim counts, and for average severities. Paid develops slower and is free of case reserve philosophy; reported develops faster and depends on how adjusters reserve. An actuary runs both and investigates when they disagree.
 
@@ -104,7 +104,7 @@ The expected losses come from outside the triangle: earned premium times an expe
 | 2025 | 2,475 | 45.83% | 1,134 | 2,534 | 76.8% |
 | **Total** | | | **1,748** | **11,000** | |
 
-For mature years the two methods agree (the share unreported is near zero); for 2025 BF says 1,134 of IBNR against the chain ladder's 1,184, because it trusts the expected loss ratio for the 45.83% not yet seen. BF is a credibility weighting: the chain ladder gives full weight to the year's own experience, the **expected claims technique** gives none, and BF weights by how mature the year is. Its weakness is the mirror image: if the expected loss ratio is wrong, BF is wrong for years, and slow to show it. Here the older years run at 74% to 79%, so a 75% a priori is defensible. Had pricing assumed 65%, BF IBNR would be 2,145 × 0.4583 = 983 for 2025 and 2,015 × 0.1850 = 373 for 2024, together 208 short of the 75% figures, and the gap would close only as the years matured.
+For mature years the two methods agree (the share unreported is near zero); for 2025 BF says 1,134 of IBNR against the chain ladder's 1,184, because it trusts the expected loss ratio for the 45.83% not yet seen. BF is a credibility weighting: the chain ladder gives full weight to the year's own experience, the **expected claims technique** gives none, and BF weights by how mature the year is. Its weakness is the mirror image: if the expected loss ratio is wrong, BF stays wrong for years and is slow to show it. Here the older years run at 74% to 79%, so a 75% a priori is defensible. Had pricing assumed 65%, BF IBNR would be 2,145 × 0.4583 = 983 for 2025 and 2,015 × 0.1850 = 373 for 2024, together 208 short of the 75% figures, and the gap would close only as the years matured.
 
 The **Cape Cod** (Stanard-Bühlmann) technique, Friedland chapter 10, derives the expected loss ratio from the triangle itself: total reported losses divided by total "used-up" premium (premium times 1/CDF for each year), then applies BF with that ratio. **Frequency-severity**, **case outstanding development** and **Berquist-Sherman** adjustments (for changes in case reserve adequacy or settlement speed) round out the text's toolkit. In practice an actuary runs several methods on paid and reported data, compares, and **selects** an ultimate per accident year with documented reasoning; the selection, not any one method's output, is what gets booked.
 
@@ -191,7 +191,7 @@ What that requires of the ledger is in [Statutory Accounting & the Annual Statem
 
 ## The Statement of Actuarial Opinion
 
-Every P&C insurer files, with page 1 of its annual statement, a **Statement of Actuarial Opinion** from its **Appointed Actuary** on its reserves. The NAIC's 2026 instructions as exposed (the actuarial opinion section of the Annual Statement Instructions, Property and Casualty) set the main rules:
+Every P&C insurer files, with page 1 of its annual statement, a **Statement of Actuarial Opinion** from its **Appointed Actuary** on its reserves. The NAIC's 2026 exposure draft of the actuarial opinion section of the Annual Statement Instructions (Property and Casualty) sets the main rules:
 
 - **Appointment.** The board of directors appoints the actuary by December 31 of the year opined on; the company notifies the domiciliary commissioner within five business days of an initial appointment, with a statement that the person is a Qualified Actuary.
 - **Scope.** The opinion covers whether the carried reserves "make a reasonable provision for all unpaid loss and loss adjustment expense obligations."
@@ -207,7 +207,7 @@ Public insurers disclose reserves two ways in their 10-Ks: a rollforward of the 
 
 Everest Group's 10-K for 2025 shows the scale. Prior-year development increased loss reserves by $657 million pre-tax and net of reinsurance in 2025, attributed to "elevated loss experience in excess casualty and U.S. liability lines primarily on accident years 2022-2024," after $1,337 million of adverse development in 2024 and $5 million favorable in 2023. Across the industry the direction was the opposite: the Federal Insurance Office's September 2026 annual report, citing NAIC full-year results, found P&C reserve development "significantly favorable in 2025, much greater than in 2024 and greater than in any year over the past 10 years," which contributed to personal lines' improved combined ratio.
 
-Three patterns to read for, as a reader of filings:
+Three things to read for in a filing:
 
 - **Development by accident year,** not in total. Favorable development on old years can mask adverse development on recent ones; the development tables show which.
 - **Lines with long tails,** where liability and litigation claims emerge years after the policy year (the excess casualty and liability lines in the Everest example). [Bad Faith & Litigation](/books/insurance/bad-faith-and-litigation) covers what the filings say drives them.

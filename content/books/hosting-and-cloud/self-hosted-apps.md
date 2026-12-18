@@ -10,7 +10,7 @@ tags = ["homelab", "self-hosting", "docker-compose", "home-assistant", "media-se
 
 A self-hosted app is a hosted service with the provider removed: the same photo library, password vault, media catalog or file sync a SaaS company sells, running on a box in a closet whose owner is operator, security team and only support engineer. The software is rarely the hard part. Most of these projects ship a container image and a sample Compose file, and a working install takes an afternoon. What takes years is everything a provider does without being asked: updates, backups, restores, certificates, and knowing which of fifteen containers holds data nobody else has a copy of.
 
-This chapter covers how apps are packaged and run at home (Docker Compose, Portainer, Unraid's Community Applications, TrueNAS apps, Proxmox LXC), the projects most homelabs converge on (Home Assistant; Plex, Jellyfin and Emby; Immich; Nextcloud; Vaultwarden) and how each is licensed and funded, Kubernetes and GitOps at home, infrastructure as code for the lab, and backups. It ends with the offline internet: Wikipedia, Stack Overflow, maps and documentation kept on local disks. It adds no provider tables to [the core data model](/books/hosting-and-cloud/hosting-and-cloud-business#the-core-data-model); a homelab app is the self-hosted mirror of the resource kinds there, and its inventory is a file in Git. The wider homelab is [The Homelab](/books/hosting-and-cloud/homelab); the disks and datasets under these apps are [NAS & Home Storage](/books/hosting-and-cloud/nas-and-home-storage); the VMs and containers they run in are [Hypervisors at Home](/books/hosting-and-cloud/hypervisors-at-home); reverse proxies, tunnels and remote access are [Exposing Home Services](/books/hosting-and-cloud/exposing-home-services); keeping the lab on its own segment is [Home Routing & Firewalls](/books/hosting-and-cloud/home-routing-and-firewalls); local models are [AI at Home](/books/hosting-and-cloud/ai-at-home).
+This chapter covers how apps are packaged and run at home (Docker Compose, Portainer, Unraid's Community Applications, TrueNAS apps, Proxmox LXC), the projects most homelabs converge on (Home Assistant; Plex, Jellyfin and Emby; Immich; Nextcloud; Vaultwarden) and how each is licensed and funded, Kubernetes and GitOps at home, infrastructure as code for the lab, and backups. It ends with the offline internet: Wikipedia, Stack Overflow, maps and documentation kept on local disks. The wider homelab is [The Homelab](/books/hosting-and-cloud/homelab); the disks and datasets under these apps are [NAS & Home Storage](/books/hosting-and-cloud/nas-and-home-storage); the VMs and containers they run in are [Hypervisors at Home](/books/hosting-and-cloud/hypervisors-at-home); reverse proxies, tunnels and remote access are [Exposing Home Services](/books/hosting-and-cloud/exposing-home-services); keeping the lab on its own segment is [Home Routing & Firewalls](/books/hosting-and-cloud/home-routing-and-firewalls); local models are [AI at Home](/books/hosting-and-cloud/ai-at-home).
 
 ## How the Projects Do It
 
@@ -29,7 +29,11 @@ This chapter covers how apps are packaged and run at home (Docker Compose, Porta
 | **Nextcloud** | AGPL-3.0 | Nextcloud GmbH | Packages, images, appliances | Enterprise from €71.29 per user a year (100 users) |
 | **Vaultwarden** | AGPL-3.0 | Volunteer project, "not associated with Bitwarden" | Container image | None |
 
-Three patterns run through the table. **The container image is the unit of distribution:** every project here ships one, and the NAS vendors' app stores are catalogs of images with a form in front. **Funding decides the paid tier's shape:** venture-style companies (Plex, Emby) charge for features and remote access, foundation or employer-backed projects (Home Assistant, Immich) sell a convenience service or a voluntary key and keep features free, and volunteer projects (Jellyfin, Vaultwarden) charge nothing and carry the bus-factor risk instead. **Licenses are mostly copyleft:** AGPL dominates the data-holding apps (Immich, Nextcloud, Vaultwarden) and Proxmox Backup Server, which is the same lever [Open Source and the Clouds](/books/hosting-and-cloud/open-source-and-the-clouds#the-license-spectrum) describes on the provider side, pulled by projects that want hosted forks to share changes.
+Three patterns run through the table:
+
+- **The container image is the unit of distribution.** Every project here ships one, and the NAS vendors' app stores are catalogs of images with a form in front.
+- **Funding decides the paid tier's shape.** Venture-style companies (Plex, Emby) charge for features and remote access. Foundation or employer-backed projects (Home Assistant, Immich) sell a convenience service or a voluntary key and keep features free. Volunteer projects (Jellyfin, Vaultwarden) charge nothing and carry the bus-factor risk instead.
+- **Licenses are mostly copyleft.** AGPL dominates the data-holding apps (Immich, Nextcloud, Vaultwarden) and Proxmox Backup Server. It's the same lever [Open Source and the Clouds](/books/hosting-and-cloud/open-source-and-the-clouds#the-license-spectrum) describes on the provider side, pulled by projects that want hosted forks to share changes.
 
 ## How It Got Here
 
@@ -75,7 +79,9 @@ The funding model is the paid convenience service. Nabu Casa launched Home Assis
 
 The three servers do the same job (index a library, fetch metadata, transcode for the client, stream at home and away) and differ in who controls the client apps and what is behind a paywall.
 
-**Plex** is proprietary, with polished clients on almost every TV and console. From April 29, 2025, Plex Pass rose to $6.99 a month and $69.99 a year, the Lifetime pass went from $119.99 to $249.99, and remote playback of personal media stopped being free: watching a server from outside its network now needs Plex Pass or a Remote Watch Pass, introduced at $1.99 a month or $19.99 a year. On April 29, 2026 Plex extended the remote playback requirement to Fire TV, Samsung, LG, Vizio, PlayStation, Xbox and more; the Remote Watch Pass rose to $2.99 a month and $29.99 a year from June 1, 2026, with Plex Pass monthly and yearly prices unchanged; and a new Lifetime Plex Pass is $749.99 as of October 2026, three times the 2025 price and more than six times the pre-2025 one.
+**Plex** is proprietary, with polished clients on almost every TV and console. From April 29, 2025, Plex Pass rose to $6.99 a month and $69.99 a year, the Lifetime pass went from $119.99 to $249.99, and remote playback of personal media stopped being free: watching a server from outside its network now needs Plex Pass or a Remote Watch Pass, introduced at $1.99 a month or $19.99 a year.
+
+On April 29, 2026 Plex extended the remote playback requirement to Fire TV, Samsung, LG, Vizio, PlayStation, Xbox and more; the Remote Watch Pass rose to $2.99 a month and $29.99 a year from June 1, 2026, with Plex Pass monthly and yearly prices unchanged; and a new Lifetime Plex Pass is $749.99 as of October 2026, three times the 2025 price and more than six times the pre-2025 one.
 
 > [!TIP] Lucky me
 > I bought a Lifetime Plex Pass in 2014. Every price increase since has made it a better deal, which makes it, by a wide margin, the best subscription decision I have ever made.
@@ -119,9 +125,9 @@ Two rules close the loop. **RAID is not a backup:** mirrors and parity survive a
 
 ## The Offline Internet
 
-A homelab with a few terabytes free can hold a working copy of the reference internet. The reasons are practical: an outage (ISP, power, a regional disaster) takes the cloud away exactly when reference material is most useful; travel and remote places have expensive or no connectivity; and preservation, because pages, documentation versions and whole sites disappear, and a dated local copy is the only one under your control.
+A homelab with a few terabytes free can hold a working copy of the reference internet, for practical reasons. An outage (ISP, power, a regional disaster) takes the cloud away exactly when reference material is most useful. Travel and remote places have expensive connectivity or none. And there's preservation: pages, documentation versions and whole sites disappear, so a dated local copy is the only one under your control.
 
-**Kiwix and ZIM files.** Kiwix, "a nonprofit organisation making free knowledge accessible where the Internet is not," packages websites as ZIM files, "highly compressed archives of web content," readable in its apps or served on a network by **kiwix-serve** ("HTTP daemon serving ZIM files," GPLv3), which also ships as the `ghcr.io/kiwix/kiwix-serve` image: mount the ZIM directory at `/data`, publish port 8080, and pass file names or `'*.zim'`. Wikipedia comes in three flavours: **maxi**, "the default full version"; **nopic**, "full articles, but no images"; and **mini**, "only the introduction of each article, plus the infobox." Sizes from the Kiwix download library as of October 2026:
+**Kiwix and ZIM files.** Kiwix, "a nonprofit organisation making free knowledge accessible where the Internet is not," packages websites as ZIM files, "highly compressed archives of web content," which its apps read and **kiwix-serve** ("HTTP daemon serving ZIM files," GPLv3) serves on a network. It also ships as the `ghcr.io/kiwix/kiwix-serve` image: mount the ZIM directory at `/data`, publish port 8080, and pass file names or `'*.zim'`. Wikipedia comes in three flavours: **maxi**, "the default full version"; **nopic**, "full articles, but no images"; and **mini**, "only the introduction of each article, plus the infobox." Sizes from the Kiwix download library as of October 2026:
 
 | ZIM file | Content | Size |
 | --- | --- | --- |
@@ -169,7 +175,7 @@ For backups: hourly or daily ZFS snapshots, nightly replication to a second mach
 
 ## How to Build It
 
-The core data model gets no provider tables from this chapter. The self-hosted equivalent of a provider's resource inventory is a repository: one directory per stack, a Compose file, an inventory listing what each app holds and how it is backed up.
+This chapter adds no provider tables to [the core data model](/books/hosting-and-cloud/hosting-and-cloud-business#the-core-data-model): a homelab app is the self-hosted mirror of the resource kinds there, and the equivalent of a provider's resource inventory is a repository: one directory per stack, a Compose file, an inventory listing what each app holds and how it is backed up.
 
 ```text
 homelab/

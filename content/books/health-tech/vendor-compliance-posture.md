@@ -64,11 +64,19 @@ Customers increasingly ask for the list. A subprocessor page (the services, thei
 
 ## Enforcement Against Business Associates
 
-HHS OCR resolves HIPAA cases against business associates as well as covered entities, with settlements and corrective action plans: CHSPSC, which provides IT and health information management services to hospitals and clinics, paid $2.3 million in 2020 over a breach affecting more than six million people; Health Fitness Corporation, a wellness plan vendor whose server misconfiguration exposed electronic PHI to web crawlers, agreed to pay $227,816 in March 2025; and BST & Co. CPAs, an accounting firm whose network was infected with ransomware, agreed to pay $175,000 in August 2025. In the 2025 agreements the covered conduct OCR names is the same as for providers: no accurate, thorough risk analysis of the electronic PHI the vendor held. The closest case to Part 5's vendors came on March 5, 2026: MMG Fusion, a software company that is a business associate because "its software is used to communicate directly with patients of covered entities," paid $10,000 and took a three-year corrective action plan over a December 2020 intrusion that exposed names, contact details, birth dates and appointment times of about 15 million people, which OCR learned of from a complaint and dark web postings rather than from MMG. [HIPAA in Practice](/books/health-tech/hipaa-in-practice#ocr-enforcement) covers OCR's enforcement in depth.
+HHS OCR settles HIPAA cases with business associates just as it does with covered entities, with payments and corrective action plans:
+
+- **CHSPSC**, which provides IT and health information management services to hospitals and clinics, paid $2.3 million in 2020 over a breach affecting more than six million people.
+- **Health Fitness Corporation**, a wellness plan vendor whose server misconfiguration exposed electronic PHI to web crawlers, agreed to pay $227,816 in March 2025.
+- **BST & Co. CPAs**, an accounting firm whose network was infected with ransomware, agreed to pay $175,000 in August 2025.
+
+In both 2025 agreements, the conduct OCR names is the same as for providers: no accurate, thorough risk analysis of the electronic PHI the vendor held.
+
+The closest case to Part 5's vendors came on March 5, 2026. MMG Fusion, a software company that is a business associate because "its software is used to communicate directly with patients of covered entities," paid $10,000 and took a three-year corrective action plan. A December 2020 intrusion had exposed the names, contact details, birth dates and appointment times of about 15 million people, and OCR learned of it from a complaint and dark web postings rather than from MMG. [HIPAA in Practice](/books/health-tech/hipaa-in-practice#ocr-enforcement) covers OCR's enforcement in depth.
 
 ## Reports and Certifications
 
-A SOC 2 Type 2 report is the most common ask from practices' groups and other vendors; HITRUST is common from health systems and payers. HITRUST's tiers let a vendor start smaller: the e1 assessment covers 43 core controls and is valid for one year; the i1 covers 182 control requirements, also for a year, with a lighter year-two recertification; the r2 is risk-based and tailored to the vendor's environment, valid for two years with an interim assessment. A vendor whose cloud provider holds its own reports inherits physical and infrastructure controls from them, and its report names that provider as a subservice organization ([SOC 2 and ISO 27001 for a Provider](/books/hosting-and-cloud/compliance-programs#soc-2-and-iso-27001-for-a-provider)).
+A SOC 2 Type 2 report is the most common ask from practices' groups and other vendors; HITRUST is common from health systems and payers. HITRUST's tiers (in the table above) let a vendor start smaller with the e1 or i1, and the i1's year-two recertification is lighter. A vendor whose cloud provider holds its own reports inherits physical and infrastructure controls from them, and its report names that provider as a subservice organization ([SOC 2 and ISO 27001 for a Provider](/books/hosting-and-cloud/compliance-programs#soc-2-and-iso-27001-for-a-provider)).
 
 My default for a vendor selling to small and mid-size practices: a SOC 2 Type 2 first, mapped to the HIPAA Security Rule in the system description, because it serves the broadest set of customers; HITRUST when health systems or payers become a meaningful share of the pipeline and ask for it by name. Neither replaces the risk analysis the Security Rule requires, which the auditor will ask to see anyway.
 
@@ -80,7 +88,7 @@ What shortens reviews: a trust page with the reports behind a nondisclosure clic
 
 ## Cyber Insurance
 
-Health care customers ask vendors for cyber liability coverage with a stated minimum, and insurers in turn ask vendors (and practices) for controls before they'll write it. HHS's 405(d) program publishes guides on cyber insurance for small and for medium and large health care organizations; the small-organization guide warns that many policies require a minimum level of security controls, says a policy is no substitute for cybersecurity practices, and points to its Health Industry Cybersecurity Practices (HICP) as the outline for meeting that requirement. HHS's voluntary Healthcare and Public Health Cybersecurity Performance Goals are aligned with HICP and CISA's goals. After the Change Healthcare attack, health systems also ask vendors how they would keep a customer working during the vendor's own outage ([Operations, Support & Downtime](/books/health-tech/health-tech-operations)).
+Health care customers ask vendors for cyber liability coverage with a stated minimum, and insurers in turn ask vendors (and practices) for controls before they'll write it. HHS's 405(d) program publishes guides on cyber insurance for small and for medium and large health care organizations. The small-organization guide warns that many policies require a minimum level of security controls and that a policy is no substitute for cybersecurity practices, and it points to its Health Industry Cybersecurity Practices (HICP) as the outline for meeting that requirement. HHS's voluntary Healthcare and Public Health Cybersecurity Performance Goals are aligned with HICP and CISA's goals. After the Change Healthcare attack, health systems also ask vendors how they would keep a customer working during the vendor's own outage ([Operations, Support & Downtime](/books/health-tech/health-tech-operations)).
 
 ## State Health Privacy Laws as Sales Blockers
 
@@ -91,7 +99,7 @@ HIPAA doesn't preempt stricter state law, and a wave of state consumer health da
 - **Connecticut** added consumer health data to its consumer privacy law in 2023, requiring consent to sell it and barring geofences near health facilities (Conn. Gen. Stat. 42-515 and 42-526, with the health provisions effective October 1, 2023).
 - **New York's Health Information Privacy Act** (S929), passed by the legislature in January 2025, was vetoed by the governor on December 19, 2025 ([State Health Privacy & Sensitive Data](/books/health-tech/state-health-privacy#consumer-health-data-laws) covers all four states).
 
-They block sales in two ways. A customer asks whether the vendor's product collects consumer health data outside HIPAA (a website chat widget, a booking page with tracking pixels, a marketing list) and the vendor can't answer; and a private right of action in Washington makes the customer's counsel cautious about any data the vendor shares with advertising platforms. [State Health Privacy & Sensitive Data](/books/health-tech/state-health-privacy) covers the laws in depth, including Part 2, reproductive health and minors' records.
+They block sales in two ways. A customer asks whether the vendor's product collects consumer health data outside HIPAA (a website chat widget, a booking page with tracking pixels, a marketing list) and the vendor can't answer. And a private right of action in Washington makes the customer's counsel cautious about any data the vendor shares with advertising platforms. [State Health Privacy & Sensitive Data](/books/health-tech/state-health-privacy) covers the laws in depth, including Part 2, reproductive health and minors' records.
 
 ## The FTC Health Breach Notification Rule
 
@@ -99,11 +107,15 @@ A health app or service that isn't a HIPAA covered entity or business associate 
 
 Its deadlines resemble HIPAA's: notice to individuals "without unreasonable delay and in no case later than 60 calendar days after the discovery"; notice to the FTC at the same time when 500 or more people are affected, and within 60 days after the end of the year otherwise; notice to prominent media when 500 or more residents of one state are affected; and a third-party service provider must notify its client. Violations carry civil penalties of up to $53,088 each as of October 2026.
 
-The enforcement record is about advertising. GoodRx agreed on February 1, 2023 to a $1.5 million civil penalty in the FTC's first action under the rule, for sharing users' health information with advertising platforms; the ovulation-tracking app Premom's developer agreed in May 2023 to a $100,000 penalty under the rule (and $100,000 to Connecticut, the District of Columbia and Oregon) for sharing data with analytics and advertising firms through software development kits; and BetterHelp's 2023 order, finalized July 14, 2023, required $7.8 million for consumer refunds over sharing health data for advertising. For a vendor, the lesson is that third-party pixels and SDKs on any page or app that knows a person's health condition are a disclosure, under HIPAA or under the FTC rule, whichever applies ([Digital Health Apps & Devices](/books/health-tech/digital-health-and-devices)).
+The enforcement record is about advertising, and the lesson for a vendor is that third-party pixels and SDKs on any page or app that knows a person's health condition are a disclosure, under HIPAA or under the FTC rule, whichever applies ([Digital Health Apps & Devices](/books/health-tech/digital-health-and-devices)):
+
+- **GoodRx** agreed on February 1, 2023 to a $1.5 million civil penalty in the FTC's first action under the rule, for sharing users' health information with advertising platforms.
+- **Premom**, an ovulation-tracking app, had its developer agree in May 2023 to a $100,000 penalty under the rule (and $100,000 to Connecticut, the District of Columbia and Oregon) for sharing data with analytics and advertising firms through software development kits.
+- **BetterHelp**'s 2023 order, finalized July 14, 2023, required $7.8 million for consumer refunds over sharing health data for advertising.
 
 ## How to Build It
 
-A vendor's compliance posture is records too, and keeping them in the product's database (rather than in a folder of PDFs) lets sales, security and engineering answer the same questions from the same rows. It extends `organizations` (the customer, and each subcontractor as an organization with `kind = 'vendor'`) and `integrations`:
+A vendor's compliance posture is records too. Keeping them in the product's database rather than a folder of PDFs lets sales, security and engineering answer the same questions from the same rows. It extends `organizations` (the customer, and each subcontractor as an organization with `kind = 'vendor'`) and `integrations`:
 
 ```sql
 CREATE TABLE business_associate_agreements (  -- every BAA, in both directions

@@ -39,13 +39,13 @@ The design's strength is that the channel stays scannable while side discussions
 
 ### Posts, Chats and the Teams Threads Layout
 
-Teams began with a different split. **Chats** (one-to-one and group) are flat, chat-like streams. **Channels** used a posts layout: start a post, reply to it, so every channel conversation was a thread from its first message. In 2025 Microsoft added a **threads layout** for channels that looks like a group chat, with replies opening in a side panel and followed threads collected in one view. Users pick "Layout > Threads" when creating a channel, and channel owners can convert an existing posts channel through "Edit channel"; general availability rolled out worldwide from mid-August 2025, and during the ring-based rollout clients without the new layout showed a threads channel in a backwards-compatibility mode, as a posts channel with a banner.
+Teams began with a different split. **Chats** (one-to-one and group) are flat, chat-like streams. **Channels** used a posts layout: start a post, reply to it, so every channel conversation was a thread from its first message. In 2025 Microsoft added a **threads layout** for channels that looks like a group chat, with replies opening in a side panel and followed threads collected in one view. Users pick "Layout > Threads" when creating a channel, and channel owners can convert an existing posts channel through "Edit channel". General availability rolled out worldwide from mid-August 2025. During the ring-based rollout, clients without the new layout showed a threads channel in a backwards-compatibility mode, as a posts channel with a banner.
 
-The lesson is that a thread model can change under existing data, and old clients will meet new shapes. A posts channel converted to the threads layout keeps its history, so the data model has to represent both shapes, older clients need a degraded rendering, and exports and eDiscovery must render a conversation whichever layout it was written in.
+So a thread model can change under existing data, and old clients will meet new shapes. A converted channel keeps its history, so the data model has to represent both shapes, older clients need a degraded rendering, and exports and eDiscovery must render a conversation in whichever layout it was written.
 
 ### In-Line Threads in Google Chat
 
-Google Chat had two space formats: spaces organized by conversation topic, where every message started a topic with its own replies, and flat conversations. In October 2022 Google added in-line threading to spaces, with a thread panel listing threads a member follows or is mentioned in, and notifications only for threads a member took part in or chose to follow. It then announced that from March 13, 2023 all newly created spaces would be in-line threaded, with the topic option removed from space creation and existing topic-organized spaces to be migrated later. In November 2025 Google extended in-line threading to DMs and group DMs, on by default with no admin control and no user setting. Two of the three largest workplace chat products have therefore converged on the Slack shape from opposite starting points.
+Google Chat had two space formats: spaces organized by conversation topic, where every message started a topic with its own replies, and flat conversations. In October 2022 Google added in-line threading to spaces, with a thread panel listing threads a member follows or is mentioned in. Members get notifications only for threads they took part in or chose to follow. Google then announced that from March 13, 2023 all newly created spaces would be in-line threaded, with the topic option removed from space creation and existing topic-organized spaces to be migrated later. In November 2025 Google extended in-line threading to DMs and group DMs, on by default with no admin control and no user setting. Two of the three largest workplace chat products have therefore converged on the Slack shape from opposite starting points.
 
 ### Topics in Zulip
 
@@ -55,7 +55,7 @@ The data consequence is that a topic is a mutable label on many messages, not a 
 
 ### Collapsed Reply Threads in Mattermost
 
-Mattermost collapses replies under the root message, auto-follows threads a member participates in or is mentioned in, lets anyone follow a thread manually, and gives a Threads view per team with an unread filter. System admins configure whether threaded discussions are on by default and whether users can opt in, and can disable thread creation entirely. A self-hosted product exposes as an admin setting what a SaaS vendor decides centrally.
+Mattermost collapses replies under the root message, auto-follows threads a member participates in or is mentioned in, lets anyone follow a thread manually, and gives a Threads view per team with an unread filter. Because it's self-hosted, what a SaaS vendor decides centrally becomes an admin setting: system admins configure whether threaded discussions are on by default and whether users can opt in, and can disable thread creation entirely.
 
 ### Rooms as Replicated Event Graphs in Matrix
 
@@ -85,7 +85,7 @@ The table shows the general rule: **each step away from "everyone in the contain
 
 ### Direct Messages and Group Chats
 
-Direct messages are containers too, just ones without names or owners. Slack DMs can include up to nine people and a group DM can be converted to a private channel when a conversation outgrows it. Teams group chats hold up to 250 people, but once a chat passes 20 people Teams turns off Outlook automatic replies and status messages in the chat, the typing indicator, audio and video calling, sharing and read receipts, and only 200 members can be added at once. Those cutoffs are a design statement: features that make sense among a handful of people (read receipts, typing, "is anyone there") become noise or load in a crowd, so the product changes behavior at a size threshold rather than degrading.
+Direct messages are containers too, just ones without names or owners. Slack DMs can include up to nine people and a group DM can be converted to a private channel when a conversation outgrows it. Teams group chats hold up to 250 people, and only 200 members can be added at once. Once a chat passes 20 people, Teams turns off Outlook automatic replies and status messages in the chat, the typing indicator, audio and video calling, sharing and read receipts. Those cutoffs are a design statement: features that make sense among a handful of people (read receipts, typing, "is anyone there") become noise or load in a crowd, so the product changes behavior at a size threshold rather than degrading.
 
 Teams also lets admins control whether users can delete a whole chat from their own list (it disappears for that user only; everyone else keeps it) and whether a user can remove others from a group chat. Both are policy settings, not user features, because deleting a conversation from one person's view must not delete the record.
 
@@ -106,7 +106,7 @@ Each absorbed tool creates a second object model inside the chat container. The 
 
 ## Editing and Deleting: The Admin's Decision
 
-On a community platform, editing and deleting are user features bounded by the platform's safety needs. In workplace chat they're employer policy, because a deleted message may be evidence in an employment dispute, a regulatory inquiry or litigation.
+In workplace chat, editing and deleting are employer policy, because a deleted message may be evidence in an employment dispute, a regulatory inquiry or litigation. On a community platform they're user features bounded by the platform's safety needs.
 
 **Slack.** Workspace owners and admins choose whether members can edit their messages "any time, never, or up to a certain timeframe" after sending; choosing never takes effect immediately. Which role types can delete their own messages (and unsend) is a separate setting on all plans. On Enterprise, an org-level policy applies to every workspace and org owners decide whether workspaces may change it. Retention is separate again: free workspaces keep messages for 90 days including edits and deletions or a year without them; paid plans can keep everything with or without edit history, or set a custom timeline, and owners can let members set retention for private channels and DMs.
 

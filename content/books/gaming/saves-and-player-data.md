@@ -9,9 +9,9 @@ aliases = []
 tags = ["gaming", "saves", "cloud-save", "progression", "gdpr", "account-deletion"]
 +++
 
-A player's progress is the thing in a game they can't buy back. A lost purchase can be restored from a receipt; a lost save, two hundred hours of a farm or a character, is gone unless the system kept a copy, and the player knows exactly how much it was worth to them. Progress also has more owners than it looks: the device that wrote it, the platform's cloud that synced it, the game's backend that holds the authoritative parts, and the law, which says the player can ask for a copy and ask for it to be deleted, while the same law and the game's own fairness rules say some of it must be kept.
+A player's progress is the thing in a game they can't buy back. A lost purchase can be restored from a receipt; a lost save, two hundred hours of a farm or a character, is gone unless the system kept a copy, and the player knows exactly how much it was worth to them. Progress also has more owners than it looks: the device that wrote it, the platform's cloud that synced it and the game's backend that holds the authoritative parts. Then there's the law, which lets the player ask for a copy and ask for deletion, while the same law and the game's own fairness rules say some of it must be kept.
 
-This chapter covers where progress lives (on the device, in a platform's cloud, on your servers), what each platform's cloud save does and limits, how to version a save format, how to resolve conflicts between devices and recover from corruption, and then the player data side: access, erasure and portability requests against append-only ledgers, match history, leaderboards and ban records, and the account deletion flows that Apple and Google require. Cross-progression rules are in [Accounts, Identity & Cross-Platform](/books/gaming/accounts-and-identity#cross-play-cross-progression-and-cross-purchase); ownership and currency are in [Inventories, Entitlements & Economies](/books/gaming/economies-and-entitlements); the general mechanics of offline sync, erasure and retention are in the playbook and linked where they apply.
+This chapter covers where progress lives (on the device, in a platform's cloud, on your servers), what each platform's cloud save does and limits, how to version a save format, and how to resolve conflicts between devices and recover from corruption. Then it turns to player data: access, erasure and portability requests against append-only ledgers, match history, leaderboards and ban records, and the account deletion flows that Apple and Google require. Cross-progression rules are in [Accounts, Identity & Cross-Platform](/books/gaming/accounts-and-identity#cross-play-cross-progression-and-cross-purchase); ownership and currency are in [Inventories, Entitlements & Economies](/books/gaming/economies-and-entitlements); the general mechanics of offline sync, erasure and retention are in the playbook and linked where they apply.
 
 ## How the Platforms Do It
 
@@ -47,7 +47,7 @@ My rule: **anything that was paid for, can be traded, is shown to other players,
 
 ## Save Formats and Versioning
 
-A save written today will be read by builds released for years. Every live game ships save migrations, and the ones that fail are the ones that weren't designed as migrations.
+A save written today will be read by builds released for years. Every live game ships save migrations; the ones that fail weren't designed as migrations.
 
 - **Every save has a format version** in its header, separate from the game's build version, incremented when the meaning of the data changes. The loader reads the version first and refuses to guess.
 - **Migrations run forward, one step at a time.** A build that reads format 7 also carries migrations from 3 to 4, 4 to 5 and so on, and a save from format 3 walks through each. Each step is a pure function from one format to the next, tested against real saves from old builds kept as fixtures in CI.
@@ -66,7 +66,7 @@ Two devices that play while disconnected produce two histories, and a cloud save
 - **Pick by a game metric.** Google's other policies choose by most recent modification (which, Google says, may lose changes), longest played time, highest progress value, or last known good.
 - **Avoid concurrency.** Xbox lets only one device at a time hold the user's save lock for a title, and a game can forcibly take the lock, "causing the other device to lose session data."
 
-Asking the player works only if the prompt gives them what they need to choose. A dialog with two timestamps loses saves, because the player picks the newer one and the newer one is the five-minute session on the train. My default for a file save: **show both with game terms** (level, playtime, the last area, a thumbnail), default to the one with more progress rather than the newer one, and **keep the loser** as a recoverable backup rather than deleting it. Google's API supports exactly this, with played time and a progress value on each snapshot and a cover image.
+Asking the player works only if the prompt gives them what they need to choose. A dialog with two timestamps loses saves: the player picks the newer one, and the newer one is the five-minute session on the train. My default for a file save: **show both with game terms** (level, playtime, the last area, a thumbnail), default to the one with more progress rather than the newer one, and **keep the loser** as a recoverable backup rather than deleting it. Google's API supports exactly this, with played time and a progress value on each snapshot and a cover image.
 
 For server-authoritative progression, conflicts are the server's job and are resolved per action, not per file: two devices that both claim a quest reward get one grant, keyed by the quest and the profile; two devices that both spend currency each post a ledger transaction, and the second fails if the balance can't cover it. There's no "pick a save" for that state, which is one more reason to keep valuable state on the server.
 
@@ -83,7 +83,7 @@ Saves get corrupted: a crash mid-write, power loss, a full disk, a bug that writ
 
 ## Cross-Progression
 
-When one account plays on several platforms, progress has to follow it, and the platform agreements decide what may. The three cross-platform features, the platform rules and why entitlements carry a platform scope are in [Cross-Play, Cross-Progression and Cross-Purchase](/books/gaming/accounts-and-identity#cross-play-cross-progression-and-cross-purchase); this chapter adds what it means for saves.
+When one account plays on several platforms, progress has to follow it, and the platform agreements decide what may. [Cross-Play, Cross-Progression and Cross-Purchase](/books/gaming/accounts-and-identity#cross-play-cross-progression-and-cross-purchase) covers the three features, the platform rules and why entitlements carry a platform scope; this section adds what it means for saves.
 
 Bungie's Cross Save rules for Destiny 2 show the shape most games end up with. The player picks one active account whose characters are reachable from every platform; characters on the other accounts "become dormant - you won't lose them, but you won't be able to access them either." DLC licenses "do not transfer between platform accounts," Silver (the paid currency) bought on the active account "can only be used on the platform on which it was purchased" while items bought with it work everywhere, and turning Cross Save off and on again has a 90-day wait that "exists to discourage activity like account recoveries by other players."
 
@@ -95,7 +95,7 @@ The patterns to take from it:
 
 ## Player Data Rights in a Live Game
 
-A game holds a lot of personal data: the account, linked platform identities, purchases, chat, voice clips attached to reports, match history, telemetry. Players have rights over it, and the general machinery (export jobs, an erasure pipeline that fans out to every store, keeping proof) is in [GDPR](/docs/compliance/gdpr#data-subject-rights) and [Data Retention](/docs/building-blocks/data-retention#erasure-requests). Under GDPR a controller answers "within one month," extendable by two more for complex or numerous requests; under the CCPA, within 45 calendar days, extendable by 45 more with notice. The game-specific part is that much of a game's data is about more than one player, or is evidence, or is money.
+A game holds a lot of personal data: the account, linked platform identities, purchases, chat, voice clips attached to reports, match history, telemetry. Players have rights over it. The general machinery (export jobs, an erasure pipeline that fans out to every store, keeping proof) is in [GDPR](/docs/compliance/gdpr#data-subject-rights) and [Data Retention](/docs/building-blocks/data-retention#erasure-requests). Under GDPR a controller answers "within one month," extendable by two more for complex or numerous requests; under the CCPA, within 45 calendar days, extendable by 45 more with notice. The game-specific part is that much of a game's data is about more than one player, or is evidence, or is money.
 
 ### Access and Portability
 
@@ -127,7 +127,7 @@ Apple and Google turned erasure into a client feature:
 - **Apple** (Guideline 5.1.1(v), enforced from 30 June 2022): apps that support account creation must let users start account deletion inside the app, and must "delete the entire account record, along with associated personal data"; "only offering to temporarily deactivate or disable an account is insufficient." Apps with Sign in with Apple revoke the user's tokens through its REST API. A manual process is acceptable if the app tells the person how long it will take, and if some data must be kept by law, the app says what.
 - **Google Play** requires both an in-app path and "a web link resource where users can request app account deletion" without reinstalling, with data kept for "security, fraud prevention or regulatory compliance" disclosed in the Data safety form. The deadline was 7 December 2023, with extensions to 31 May 2024.
 
-The publisher account spans games, so deleting it from inside one mobile game deletes it everywhere, including PC and console progress. That has to be said in the flow, in plain words. Riot's deletion page shows one design: deletion covers the whole account "including the progress and content for all of our games," and after queuing it the player has 30 days to change their mind, after which the account "will not be recoverable."
+The publisher account spans games, so deleting it from inside one mobile game deletes it everywhere, including PC and console progress, and the flow has to say so in plain words. Riot's deletion page shows one design: deletion covers the whole account "including the progress and content for all of our games," and after queuing it the player has 30 days to change their mind, after which the account "will not be recoverable."
 
 My deletion flow:
 

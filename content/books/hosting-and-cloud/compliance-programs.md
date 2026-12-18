@@ -8,9 +8,9 @@ part = "Market Rules and Compliance"
 tags = ["compliance", "soc-2", "iso-27001", "pci-dss", "fedramp", "sovereign-cloud"]
 +++
 
-A provider's customers have auditors, and those auditors ask about the provider. A bank running on a cloud must show its own SOC 2 or PCI assessor that the data center, the hypervisor and the network are controlled; a state agency buying a SaaS product needs the cloud under it to be authorized; a European hospital wants to know which country's law can reach its data and who has the keys. No provider can let every customer's auditor into its buildings, so the industry answers with a split and a stack of reports: the shared responsibility model says which controls the provider runs and which the customer runs, and the provider buys audits once (SOC 2, ISO 27001, PCI DSS, FedRAMP) and hands the reports to every customer under NDA. Sovereign cloud is the newest layer: legal entities, staff and operations arranged so that the provider's home government can't reach the data.
+A provider's customers have auditors, and those auditors ask about the provider. A bank running on a cloud must show its own SOC 2 or PCI assessor that the data center, the hypervisor and the network are controlled; a state agency buying a SaaS product needs the cloud under it to be authorized; a European hospital wants to know which country's law can reach its data and who has the keys. No provider can let every customer's auditor into its buildings, so the industry answers with a split and a stack of reports. The shared responsibility model says which controls the provider runs and which the customer runs; the provider buys audits once (SOC 2, ISO 27001, PCI DSS, FedRAMP) and hands the reports to every customer under NDA. Sovereign cloud is the newest layer: legal entities, staff and operations arranged so that the provider's home government can't reach the data.
 
-The playbook already owns each framework as an engineering discipline: [SOC 2](/docs/compliance/soc-2), [PCI DSS](/docs/compliance/pci-dss), [GDPR](/docs/compliance/gdpr) and [HIPAA](/docs/compliance/hipaa). This chapter covers what changes when the company being audited is the infrastructure: the model, the programs a provider carries for its customers, the US government's authorization programs, and sovereign structures. It adds `compliance_attestations` and `attestation_scopes`, and residency columns on `regions`, to [the core data model](/books/hosting-and-cloud/hosting-and-cloud-business#the-core-data-model). Program status is as of October 2026.
+The playbook already covers each framework as an engineering discipline ([SOC 2](/docs/compliance/soc-2), [PCI DSS](/docs/compliance/pci-dss), [GDPR](/docs/compliance/gdpr), [HIPAA](/docs/compliance/hipaa)). This chapter covers what changes when the company being audited is the infrastructure. It adds `compliance_attestations` and `attestation_scopes`, and residency columns on `regions`, to [the core data model](/books/hosting-and-cloud/hosting-and-cloud-business#the-core-data-model). Program status is as of October 2026.
 
 ## How the Providers Do It
 
@@ -23,7 +23,7 @@ The playbook already owns each framework as an engineering discipline: [SOC 2](/
 | **GovRAMP** (formerly StateRAMP) | Verification for state and local governments | The non-profit GovRAMP | Status on its list |
 | **Sovereign cloud** | Not an audit: a structure of entities, staff, locations and keys | The provider, sometimes with a national partner | Contractual and structural commitments |
 
-The pattern is that each program certifies a **scope** (named services in named regions over a named period), not a company, and that each scope comes with obligations the customer keeps. A provider's compliance system is mostly the bookkeeping of scopes: which product in which region was in which report for which period, and which controls the customer must run for the report to mean anything.
+Each program certifies a **scope** (named services in named regions over a named period), not a company, and each scope comes with obligations the customer keeps. A provider's compliance system is mostly the bookkeeping of scopes: which product in which region was in which report for which period, and which controls the customer must run for the report to mean anything.
 
 ## How It Got Here
 
@@ -46,7 +46,7 @@ The model is a contract boundary more than a security design, and it's where the
 
 ## SOC 2 and ISO 27001 for a Provider
 
-The playbook covers what the [Trust Services Criteria](/docs/compliance/soc-2#the-trust-services-criteria) are, the difference between [Type 1 and Type 2](/docs/compliance/soc-2#type-1-and-type-2), and how the two frameworks relate ([SOC 2 and ISO 27001](/docs/compliance/soc-2#soc-2-and-iso-27001)). The AICPA's current criteria are the 2017 Trust Services Criteria with revised points of focus (2022). The current ISO edition is ISO/IEC 27001:2022, published in October 2022; certification bodies had to finish moving their clients to it by October 31, 2025. ISO/IEC 27017:2015 is the cloud code of practice, adding seven cloud-specific controls; ISO/IEC 27018 covers protection of personal data in public clouds. A vendor selling into health care meets these reports from the customer's side, with BAAs and HITRUST added ([Selling Software into Health Care](/books/health-tech/vendor-compliance-posture) and [Selling into a Health System](/books/health-tech/hospitals-and-health-systems#selling-into-a-health-system) in the Health Tech volume).
+The playbook covers what the [Trust Services Criteria](/docs/compliance/soc-2#the-trust-services-criteria) are, the difference between [Type 1 and Type 2](/docs/compliance/soc-2#type-1-and-type-2), and how the two frameworks relate ([SOC 2 and ISO 27001](/docs/compliance/soc-2#soc-2-and-iso-27001)). The current editions are the AICPA's 2017 Trust Services Criteria with revised points of focus (2022) and ISO/IEC 27001:2022, published in October 2022, to which certification bodies had to move their clients by October 31, 2025. ISO/IEC 27017:2015 is the cloud code of practice, adding seven cloud-specific controls; ISO/IEC 27018 covers protection of personal data in public clouds. A vendor selling into health care meets these reports from the customer's side, with BAAs and HITRUST added ([Selling Software into Health Care](/books/health-tech/vendor-compliance-posture) and [Selling into a Health System](/books/health-tech/hospitals-and-health-systems#selling-into-a-health-system) in the Health Tech volume).
 
 What a provider adds, using the terms the playbook's [What Auditors Test](/docs/compliance/soc-2#what-auditors-test) and [Type 1 and Type 2](/docs/compliance/soc-2#type-1-and-type-2) sections define:
 
@@ -58,7 +58,9 @@ What a provider adds, using the terms the playbook's [What Auditors Test](/docs/
 
 ## PCI DSS for Hosts
 
-A host whose customers take card payments is a third-party service provider to them under PCI DSS whenever its systems can affect the security of their cardholder data environment. The playbook's [What a Service Provider Adds](/docs/compliance/pci-dss#what-a-service-provider-adds) covers the duties; for hosting, the twist is Appendix A1, "Additional PCI DSS Requirements for Multi-Tenant Service Providers." The PCI Security Standards Council's FAQ 1221 (November 2025) says A1 "applies to service providers with customers in shared services environments," and that "It is not the intent that all or even most TPSPs are categorized as multi-tenant service providers": a colocation provider that only supplies space and power, or one that gives a customer dedicated servers, isn't one. A shared host or a cloud where customers' environments share systems is. A1 requires the provider to protect and separate each customer's environment and data, and to support logging and incident response for each customer.
+A host whose customers take card payments is a third-party service provider to them under PCI DSS whenever its systems can affect the security of their cardholder data environment. The playbook's [What a Service Provider Adds](/docs/compliance/pci-dss#what-a-service-provider-adds) covers the duties. The twist for hosting is Appendix A1, "Additional PCI DSS Requirements for Multi-Tenant Service Providers."
+
+The PCI Security Standards Council's FAQ 1221 (November 2025) says A1 "applies to service providers with customers in shared services environments," and that "It is not the intent that all or even most TPSPs are categorized as multi-tenant service providers": a colocation provider that only supplies space and power, or one that gives a customer dedicated servers, isn't one; a shared host or a cloud where customers' environments share systems is. A1 requires the provider to protect and separate each customer's environment and data, and to support logging and incident response for each customer.
 
 The deliverable that customers actually use is the responsibility matrix: for each PCI DSS requirement, whether the provider, the customer or both are responsible, per service. It is the shared responsibility model again, in PCI's vocabulary, and it must match the provider's Attestation of Compliance.
 
@@ -68,11 +70,11 @@ FedRAMP authorizes cloud services for US federal agencies. The traditional path 
 
 - **Phase 1** piloted Low (April to September 2025), and **Phase 2** piloted Moderate (November 2025 to March 2026).
 - As of October 2026 the 20x page says classes A (pilot), B (Low) and C (Moderate) are available, and that the Consolidated Rules for 2026 "are now finalized for Class A, Class B, and Class C." Class D (High) isn't available yet; a pilot is planned in Phase 4, estimated for the first half of fiscal 2027.
-- FedRAMP's 2026 timeline makes July 4, 2026 an optional early adoption date for the Consolidated Rules, not the start of 20x: the 20x Class A pipeline opened August 3, 2026, Classes B and C on August 31, 2026, adoption becomes mandatory on January 1, 2027, and new Rev5 certifications end on June 11, 2027.
+- FedRAMP's 2026 timeline makes July 4, 2026 an optional early adoption date for the Consolidated Rules, not the start of 20x. The 20x Class A pipeline opened August 3, 2026 and Classes B and C on August 31, 2026; adoption becomes mandatory on January 1, 2027, and new Rev5 certifications end on June 11, 2027.
 
-For a provider, 20x changes the evidence from documents to machine-readable indicators produced continuously, which favors providers whose controls are already code. The Rev5 cutoff means a provider starting today should plan on 20x, and one holding a Rev5 authorization should plan its move.
+20x changes the evidence from documents to machine-readable indicators produced continuously, which favors providers whose controls are already code. Because of the Rev5 cutoff, a provider starting today should plan on 20x, and one holding a Rev5 authorization should plan its move.
 
-GovRAMP is the state and local counterpart. StateRAMP announced on February 14, 2025 that it would rebrand as GovRAMP, to reflect that the voluntary program is used by local governments, educational institutions, hospitals and others as well as states; Nextgov reported it in use in 27 states, and the two names are used interchangeably where state law still names StateRAMP.
+GovRAMP is the state and local counterpart. StateRAMP announced on February 14, 2025 that it would rebrand as GovRAMP, because the voluntary program is used by local governments, educational institutions, hospitals and others as well as states. Nextgov reported it in use in 27 states, and the two names are used interchangeably where state law still names StateRAMP.
 
 ## Sovereign Cloud
 
@@ -99,7 +101,13 @@ Sovereignty is a spectrum: data location (a region in the country), operational 
 
 ## My Default
 
-My default for a provider is SOC 2 Type 2 and ISO 27001 from the first enterprise customer, with the scope list, the complementary user entity controls and the per-service responsibility split generated from the same control catalog and published together; PCI DSS as a service provider only for services where customers' cardholder data environments run (and A1 if those are shared); and FedRAMP 20x only when a federal customer will sponsor or the market demands it, planned around the June 11, 2027 Rev5 cutoff. Sovereign structures are a business decision, not a compliance one: worth building when a regulated market requires local operations and keys, and otherwise answered with region choice, customer-managed keys and a clear statement of which law reaches the data.
+My default for a provider:
+
+- **SOC 2 Type 2 and ISO 27001 from the first enterprise customer,** with the scope list, the complementary user entity controls and the per-service responsibility split generated from the same control catalog and published together.
+- **PCI DSS as a service provider** only for services where customers' cardholder data environments run, and A1 if those are shared.
+- **FedRAMP 20x** only when a federal customer will sponsor or the market demands it, planned around the June 11, 2027 Rev5 cutoff.
+
+Sovereign structures are a business decision, not a compliance one: worth building when a regulated market requires local operations and keys, and otherwise answered with region choice, customer-managed keys and a clear statement of which law reaches the data.
 
 What would change this: a provider whose customers are mostly small businesses may not need SOC 2 until its first enterprise deal asks for it, and a provider headquartered in the EU already answers the sovereignty question its US competitors pay to build.
 

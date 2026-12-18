@@ -60,7 +60,7 @@ The filing must be updated whenever information changes before the goods enter p
 
 ### Manifests and Air Cargo
 
-The carrier's vessel cargo declaration is due "24 hours before the cargo is laden aboard the vessel at the foreign port"; bulk and break bulk cargo are exempt, containerized cargo on a bulk carrier is not (19 CFR 4.7(b)(2)). An NVOCC with its own automated access files its house bills. By air, the inbound carrier files air cargo advance screening data at the lowest air waybill level by default (others may elect to), and "the inbound air carrier may not transport cargo with a Do-Not-Load (DNL) instruction" (19 CFR 122.48b). The same 2-hour, 4-hour and 8-hour clocks that FDA sets for food by mode are covered in [Forced Labor & Partner Agencies](/books/logistics/forced-labor-and-partner-agencies#fda-prior-notice-and-entry-review).
+The carrier's vessel cargo declaration is due "24 hours before the cargo is laden aboard the vessel at the foreign port"; bulk and break bulk cargo are exempt, containerized cargo on a bulk carrier is not (19 CFR 4.7(b)(2)). An NVOCC with its own automated access files its house bills. By air, the inbound carrier files air cargo advance screening data at the lowest air waybill level by default (others may elect to), and "the inbound air carrier may not transport cargo with a Do-Not-Load (DNL) instruction" (19 CFR 122.48b). FDA's prior notice clocks for food (2, 4 or 8 hours, by mode) are covered in [Forced Labor & Partner Agencies](/books/logistics/forced-labor-and-partner-agencies#fda-prior-notice-and-entry-review).
 
 These filings are the advance cargo records of the model: one per filer per shipment, each with its own transaction reference and status, matched later to the entry by bill of lading number.
 
@@ -80,7 +80,7 @@ The entry type's first digit is the category and its second the processing type,
 | 11 | Informal, free and dutiable | 61 | Immediate transportation (in-bond) |
 | 12 | Informal, quota other than textiles | 62, 63 | Transportation and exportation; immediate exportation |
 
-Formal entry under 19 U.S.C. 1484 is the default for shipments valued over $2,500, and informal entry is available for "shipments of merchandise not exceeding $2,500 in value" (19 CFR 143.21), with a carve-out that matters in 2026: the $2,500 threshold doesn't apply to articles "valued in excess of $250 classified in Chapter 99, Subchapters III and IV, HTSUS," which is where the additional duties of [Tariff Programs](/books/logistics/tariff-programs) are reported. A $900 shipment carrying a Section 301 or Section 232 duty is a formal entry. Reconciliation, drawback (entry type 47) and zone entries have their own chapters of CATAIR and of this part ([Drawback, FTZs & Trade Agreements](/books/logistics/drawback-ftz-and-trade-agreements)).
+Formal entry under 19 U.S.C. 1484 is the default for shipments valued over $2,500, and informal entry is available for "shipments of merchandise not exceeding $2,500 in value" (19 CFR 143.21). The carve-out that matters in 2026: the $2,500 threshold doesn't apply to articles "valued in excess of $250 classified in Chapter 99, Subchapters III and IV, HTSUS," which is where the additional duties of [Tariff Programs](/books/logistics/tariff-programs) are reported. So a $900 shipment carrying a Section 301 or Section 232 duty is a formal entry. Reconciliation, drawback (entry type 47) and zone entries have their own chapters of CATAIR and of this part ([Drawback, FTZs & Trade Agreements](/books/logistics/drawback-ftz-and-trade-agreements)).
 
 ## The Entry and the Entry Summary
 
@@ -90,7 +90,7 @@ The entry (cargo release; on paper, CBP Form 3461) asks CBP to release the goods
 
 ### The Entry Number
 
-Every entry has an 11-character number: "the three-digit filer code, followed by the seven-digit entry number, and completed with the one-digit check digit" (Form 7501 instructions, block 1). The filer code is CBP's assignment to the broker or self-filing importer; the seven digits are the filer's own sequence. The check digit is a Luhn-style sum over the ten preceding characters, with letters in the filer code mapped to digits first (A, J and S are 1, 1 and 2 in a table the instructions print), every second position doubled with its digits summed, and the result subtracted from the next multiple of ten. CBP's example, "B76-0324527-8," checks:
+Every entry has an 11-character number: "the three-digit filer code, followed by the seven-digit entry number, and completed with the one-digit check digit" (Form 7501 instructions, block 1). The filer code is CBP's assignment to the broker or self-filing importer; the seven digits are the filer's own sequence. The check digit is a Luhn-style sum over the ten preceding characters. Letters in the filer code are first mapped to digits by a table the instructions print (A=1 through I=9, J=1 through R=9, S=2 through Z=9), every second position is doubled with its digits summed, and the result is subtracted from the next multiple of ten. CBP's example, "B76-0324527-8," checks:
 
 ```go tab="Go"
 // EntryCheckDigit computes the check digit of a CBP entry number from its three-
@@ -159,7 +159,7 @@ pub fn entry_check_digit(filer_code: &str, number: &str) -> Result<u32, String> 
 // entry_check_digit("B76", "0324527") == Ok(8); entry_check_digit("RO7", "1010035") == Ok(3)
 ```
 
-The letter table is the instructions' (A=1 through I=9, J=1 through R=9, S=2 through Z=9). Some filers that have exhausted their check digits are authorized a check digit factor, which adds one or two to the computed digit and is "posted to the filer's national filer maintenance record," so validation reads the factor from the filer's permit rather than assuming zero.
+Some filers that have exhausted their check digits are authorized a check digit factor, which adds one or two to the computed digit and is "posted to the filer's national filer maintenance record," so validation reads the factor from the filer's permit rather than assuming zero.
 
 ### The Entry Summary
 
@@ -199,7 +199,7 @@ Until liquidation, the importer can fix its own entry summary. A post-summary co
 
 ### Liquidation
 
-Liquidation is CBP's final computation of duty. An entry not liquidated within one year from entry is "deemed liquidated" at the rate, value and amount the importer asserted, unless CBP extends liquidation (up to four years from entry in total) or it is suspended by statute or court order, as AD/CVD entries are until Commerce issues instructions, after which CBP has six months (19 U.S.C. 1504). After liquidation, CBP refunds an excess deposit with interest within 30 days, and a bill for increased duties is due 30 days after it issues (19 U.S.C. 1505(b)). Liquidation is posted in ACE and on CBP's bulletin notice; the system records the liquidation date, type (no change, increase, decrease) and amount for each entry, because the protest clock starts there.
+Liquidation is CBP's final computation of duty. An entry not liquidated within one year from entry is "deemed liquidated" at the rate, value and amount the importer asserted. The exceptions are an extension by CBP (up to four years from entry in total) and a suspension by statute or court order: AD/CVD entries stay suspended until Commerce issues instructions, after which CBP has six months (19 U.S.C. 1504). After liquidation, CBP refunds an excess deposit with interest within 30 days, and a bill for increased duties is due 30 days after it issues (19 U.S.C. 1505(b)). Liquidation is posted in ACE and on CBP's bulletin notice; the system records the liquidation date, type (no change, increase, decrease) and amount for each entry, because the protest clock starts there.
 
 ### Protests
 
@@ -207,7 +207,7 @@ A protest is the importer's administrative appeal, filed "within 180 days after 
 
 ### Penalties and Prior Disclosure
 
-False statements and omissions on an entry are penalized by culpability (19 U.S.C. 1592): for fraud, up to the domestic value of the goods; for gross negligence, the lesser of domestic value or four times the lost duties (40% of dutiable value if no duty was lost); for negligence, the lesser of domestic value or two times the lost duties (20% of value). A prior disclosure, made before CBP or the importer knows of an investigation, caps a fraud penalty at 100% of lost duties (10% of dutiable value if none) and limits negligence and gross negligence to interest, if the lost duties are tendered. That arithmetic is why a broker's discovery of a classification error starts a decision, recorded in [Customs Brokers & Bonds](/books/logistics/customs-brokers-and-bonds): correct it with a PSC before liquidation, file a prior disclosure after, or both.
+False statements and omissions on an entry are penalized by culpability (19 U.S.C. 1592): for fraud, up to the domestic value of the goods; for gross negligence, the lesser of domestic value or four times the lost duties (40% of dutiable value if no duty was lost); for negligence, the lesser of domestic value or two times the lost duties (20% of value). A prior disclosure, made before CBP or the importer knows of an investigation, caps a fraud penalty at 100% of lost duties (10% of dutiable value if none) and limits negligence and gross negligence to interest, if the lost duties are tendered. That arithmetic is why a broker who finds a classification error faces a decision (recorded in [Customs Brokers & Bonds](/books/logistics/customs-brokers-and-bonds)): correct it with a PSC before liquidation, file a prior disclosure after, or both.
 
 ## How to Build It
 

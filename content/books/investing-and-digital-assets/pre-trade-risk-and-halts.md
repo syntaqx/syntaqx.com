@@ -12,7 +12,7 @@ Every order a broker sends is a promise the broker's own capital stands behind. 
 
 Three layers of control stand between an order and a disorderly market. The **broker's pre-trade checks**, required by SEC Rule 15c3-5, reject orders that exceed credit or capital thresholds, look erroneous or break a regulatory restriction, and a kill switch stops a firm, a client or a strategy outright. The **market's single-stock controls**, the Limit Up-Limit Down plan, keep each NMS stock's trades inside price bands and pause it when they can't. The **market-wide circuit breakers** halt all US equity and options trading after a 7% or 13% fall in the S&P 500 and close it after 20%. A fourth control isn't a rule at all: when a clearing house raises a member's deposit, the member may stop customers from buying, as several brokers did in January 2021.
 
-This chapter covers the market access rule, the checks themselves with worked numbers, kill switches, LULD bands for a Tier 1 stock, market-wide circuit breakers, trading halts and the short sale price test, clearing deposit spikes and the January 2021 restrictions, and the price bands and modes crypto venues use instead. The order lifecycle the checks sit in is in [Orders & Order Types](/books/investing-and-digital-assets/orders-and-order-types), and capacity, load shedding and outages in [Peak Days, Outages & Resilience](/books/investing-and-digital-assets/peak-days-and-outages), both in this book.
+This chapter works through each layer with numbers, plus trading halts, the short sale price test and the price bands and modes crypto venues use instead. The order lifecycle the checks sit in is in [Orders & Order Types](/books/investing-and-digital-assets/orders-and-order-types); capacity, load shedding and outages are in [Peak Days, Outages & Resilience](/books/investing-and-digital-assets/peak-days-and-outages).
 
 ## How the Platforms Do It
 
@@ -36,7 +36,16 @@ Rule 15c3-5 applies to any broker-dealer with market access, meaning access to t
 - **Control (d):** the controls must be "under the direct and exclusive control of the broker or dealer"; certain regulatory controls may be allocated by written contract to a broker-dealer customer closer to the end customer, after due diligence, with the firm still responsible.
 - **Review (e):** review of the controls "no less frequently than annually," and an annual certification by the CEO.
 
-Knight's order shows what each item means in practice. The SEC found Knight lacked controls comparing the orders leaving its router with those entered; relied on financial controls that couldn't stop orders breaching firm-wide capital thresholds; hadn't linked the account receiving the executions to automated exposure controls; lacked adequate controls and testing for code deployment and procedures for responding to incidents; reviewed its controls by inventorying them rather than asking how the router could fail; and ignored 97 automated emails flagging the error before the open. The defective function was code that was not meant to be used but had stayed in the router since a 2005 change, and a deployment reactivated it. Knight paid a $12 million penalty and retained an independent consultant.
+Knight's order shows what each item means in practice. The SEC found that Knight:
+
+- had no controls comparing the orders leaving its router with those entered;
+- relied on financial controls that couldn't stop orders breaching firm-wide capital thresholds;
+- hadn't linked the account receiving the executions to automated exposure controls;
+- lacked adequate controls and testing for code deployment, and procedures for responding to incidents;
+- reviewed its controls by inventorying them rather than asking how the router could fail;
+- ignored 97 automated emails flagging the error before the open.
+
+The defective function was code that was not meant to be used but had stayed in the router since a 2005 change, and a deployment reactivated it. Knight paid a $12 million penalty and retained an independent consultant.
 
 ## Checks Before an Order Leaves
 
@@ -114,7 +123,9 @@ Market-wide circuit breakers (NYSE Rule 7.12 and its counterparts at every excha
 
 Levels 1 and 2 can each trigger only once a day: after a Level 1 halt, another 7% fall doesn't halt again unless the index reaches 13%. Level 3 can trigger at any time. The 23/5 change came in NYSE's filing of September 4, 2026 (Release No. 34-106380), effective on filing, which replaced "remainder of the trading day" with a halt until 4:00 a.m. ET on the following trading day, the earliest resumption in practice either way. FINRA Rule 6121 halts over-the-counter trading in NMS stocks when the primary listing market halts for a market decline.
 
-**Worked numbers, my own.** The S&P 500 closed yesterday at 6,000.00. Level 1 is 5,580.00, Level 2 is 5,220.00 and Level 3 is 4,800.00. If the index touches 5,575 at 11:10 a.m., trading halts market-wide until at least 11:25, then reopens through auctions; if it touches 5,575 at 3:30 p.m., nothing halts. A broker's systems must react to the halt message, not to their own index calculation: stop routing, hold or reject new customer orders according to a written policy (NYSE accepts auction-eligible orders during the halt and rejects IOCs), keep resting market orders unless the customer cancels, tell customers in the app why nothing is filling, and recompute nothing that depends on a last-trade price that is now stale.
+**Worked numbers, my own.** The S&P 500 closed yesterday at 6,000.00. Level 1 is 5,580.00, Level 2 is 5,220.00 and Level 3 is 4,800.00. If the index touches 5,575 at 11:10 a.m., trading halts market-wide until at least 11:25, then reopens through auctions; if it touches 5,575 at 3:30 p.m., nothing halts.
+
+A broker's systems must react to the halt message, not to their own index calculation. They stop routing and hold or reject new customer orders according to a written policy (NYSE accepts auction-eligible orders during the halt and rejects IOCs). They keep resting market orders unless the customer cancels, tell customers in the app why nothing is filling, and recompute nothing that depends on a last-trade price that is now stale.
 
 ## Trading Halts
 

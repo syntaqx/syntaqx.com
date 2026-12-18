@@ -7,9 +7,14 @@ part = "Personal Lines"
 tags = ["insurance", "pet-insurance", "travel-insurance", "limited-lines", "naic-models", "personal-lines"]
 +++
 
-Pet and travel insurance are small lines with outsized software problems. Both are sold mostly online, often by someone other than the insurer (a pet insurance brand on another company's paper, an airline or booking site offering trip protection at checkout); both are priced for high volume and low premium; and both were regulated for years by general property and casualty rules that fit them badly. The NAIC answered with two model acts: the Travel Insurance Model Act (#632) in 2018, which licenses the travel retailers that sell coverage at checkout and bans pre-checked boxes, and the Pet Insurance Model Act (#633) in 2022, which standardizes the definitions of preexisting conditions and waiting periods that pet claims turn on and separates wellness plans from insurance. As of November 2026 each has been adopted, in whole or in part, by a growing list of states.
+Pet and travel insurance are small lines with outsized software problems. Both are sold mostly online, often by someone other than the insurer (a pet insurance brand on another company's paper, an airline or booking site offering trip protection at checkout). Both are priced for high volume and low premium, and both were regulated for years by general property and casualty rules that fit them badly. The NAIC answered with two model acts:
 
-This chapter covers pet insurance (the market, the model act's definitions, disclosures, waiting periods and wellness rules, with a claim worked) and travel insurance (what it covers, the model act's licensing of limited lines producers and travel retailers, premium tax, travel protection plans and sales practices). The general mechanics of selling insurance inside another product's checkout (licensing models, revenue share, the API) are in [Embedded Insurance](/books/insurance/embedded-insurance).
+- The **Travel Insurance Model Act (#632)**, 2018, licenses the travel retailers that sell coverage at checkout and bans pre-checked boxes.
+- The **Pet Insurance Model Act (#633)**, 2022, standardizes the definitions of preexisting conditions and waiting periods that pet claims turn on, and separates wellness plans from insurance.
+
+As of November 2026 each has been adopted, in whole or in part, by a growing list of states.
+
+This chapter works through each act and what it asks of the system. The general mechanics of selling insurance inside another product's checkout (licensing models, revenue share, the API) are in [Embedded Insurance](/books/insurance/embedded-insurance).
 
 ## How the Platforms Do It
 
@@ -26,7 +31,7 @@ Two structural facts recur. Pet brands often market on another company's paper, 
 
 ## Pet Insurance
 
-The NAIC adopted the **Pet Insurance Model Act (#633)** at its 2022 Summer National Meeting; NAIC's State Implementation Report, as of March 9, 2026, counts 16 jurisdictions that have adopted it. (NAIC's per-state page for the model is dated Spring 2023 and shows only Maine, so it is stale; California's earlier pet insurance statute, Cal. Ins. Code 12880 et seq., covers the same ground.) Its parts:
+The NAIC adopted the **Pet Insurance Model Act (#633)** at its 2022 Summer National Meeting. NAIC's State Implementation Report, as of March 9, 2026, counts 16 jurisdictions that have adopted it; NAIC's per-state page for the model, dated Spring 2023 and showing only Maine, is stale. California's earlier pet insurance statute (Cal. Ins. Code 12880 et seq.) covers the same ground. The act's parts:
 
 **Definitions.** If a policy uses one of the model's terms, it must use the model's definition, include it in the policy, and link it from the insurer's or program administrator's website:
 
@@ -37,7 +42,7 @@ The NAIC adopted the **Pet Insurance Model Act (#633)** at its 2022 Summer Natio
 - **Waiting period:** time that must pass before some or all coverage begins; "Waiting periods may not be applied to renewals of existing coverage."
 - **Wellness program:** a subscription or reimbursement program "separate from an insurance policy" for routine health goods and services.
 
-**Disclosures (Section 4).** Exclusions for preexisting, hereditary, congenital or chronic conditions; waiting periods, deductibles, coinsurance and annual or lifetime limits; whether the insurer reduces coverage or raises premiums based on claim history, the pet's age or a move; a different underwriting company from the brand; the basis for claim payments (a benefit schedule, or usual and customary fees with how they are determined), posted by link from the website's main page; all collected in an "Insurer Disclosure of Important Policy Provisions" delivered with the policy in at least 12-point type.
+**Disclosures (Section 4).** The insurer must disclose exclusions for preexisting, hereditary, congenital or chronic conditions; waiting periods, deductibles, coinsurance and annual or lifetime limits; whether it reduces coverage or raises premiums based on claim history, the pet's age or a move; an underwriting company different from the brand; and the basis for claim payments (a benefit schedule, or usual and customary fees with how they are determined), posted by link from the website's main page. All of it is collected in an "Insurer Disclosure of Important Policy Provisions" delivered with the policy in at least 12-point type.
 
 **Free look.** Unless a claim has been filed, the applicant may return the policy within **15 days** of receipt for a full refund, paid within 30 days of the return. California's statute sets a free look of "not less than 30 days."
 
@@ -59,11 +64,11 @@ Mine: an accident-and-illness policy effective March 1 with a $250 annual deduct
 | June 25: ear infection, first signs June 22; $400 | New illness after the waiting period; deductible already met | $400 × 80% = **$320** paid |
 | Next March 1: renewal | Ear infection was covered this term | Can't be treated as preexisting on renewal; no new waiting period |
 
-The claims system needs the onset date of each condition, not just the treatment date, and a condition register per pet that carries "first signs" and "first covered" across terms; the renewal rule turns on whether the condition was covered, which is a fact the system must keep as long as the pet is insured.
+So the claims system needs the onset date of each condition, not just the treatment date, and a condition register per pet that carries "first signs" and "first covered" across terms. The renewal rule turns on whether the condition was covered, so the system must keep that fact as long as the pet is insured.
 
 ## Travel Insurance
 
-The **Travel Insurance Model Act (#632)** was adopted in the fourth quarter of 2018 and takes effect 90 days after a state enacts it. NAIC's state page (Summer 2026) lists model adoption citations, some partial, in states including Alabama, Arizona, Arkansas, Colorado (2024), Delaware (2023), Florida (2020), Illinois (2021), Iowa (2022), Kansas (2024), Kentucky (2021), Massachusetts, North Carolina, North Dakota, Ohio, Oklahoma, Oregon (2025), Pennsylvania, Texas (2019), and newer entries for Alaska (2026), Hawaii (2025) and New Mexico (2025); the page's table layout makes a reliable count hard to extract, so a system's per-state rules should come from each state's statute.
+The **Travel Insurance Model Act (#632)** was adopted in the fourth quarter of 2018 and takes effect 90 days after a state enacts it. NAIC's state page (Summer 2026) lists model adoption citations, some partial, in states including Alabama, Arizona, Arkansas, Colorado (2024), Delaware (2023), Florida (2020), Illinois (2021), Iowa (2022), Kansas (2024), Kentucky (2021), Massachusetts, North Carolina, North Dakota, Ohio, Oklahoma, Oregon (2025), Pennsylvania, Texas (2019), and newer entries for Alaska (2026), Hawaii (2025) and New Mexico (2025). The page's table layout makes a reliable count hard to extract, so take a system's per-state rules from each state's statute.
 
 **What travel insurance is.** Coverage "for personal risks incident to planned travel," including trip or event interruption or cancellation, lost baggage or personal effects, damage to accommodations or rental vehicles, sickness, accident, disability or death during travel, emergency evacuation, repatriation of remains, and other contractual obligations approved by the commissioner. It excludes major medical plans. Two things sold alongside it are not insurance: **travel assistance services** (security advisories, medical referrals, lost luggage assistance and the like, where no risk is transferred) and **cancellation fee waivers** (a travel supplier's agreement to waive its own cancellation fees). A **travel protection plan** combines the three and may be sold at one price if the plan discloses which parts are which and lets the buyer see the features and pricing of each (Section 6).
 
@@ -76,7 +81,7 @@ The **Travel Insurance Model Act (#632)** was adopted in the fourth quarter of 2
 
 Unlicensed retailer staff may describe coverage and price but may not interpret terms, evaluate the customer's existing coverage or hold themselves out as licensed; the LLTIP is responsible for the retailer's acts. Any producer licensed in a major line may sell travel insurance, and a P&C producer needs no appointment to do so.
 
-**Premium tax (Section 5).** Tax is paid to the state where the individual primary policyholder, the primary certificate holder under group coverage, or the blanket policyholder (by residence or principal place of business, with apportionment) is located, and only the travel insurance part of a plan's price is reported as premium, never the assistance services or the cancellation fee waiver.
+**Premium tax (Section 5).** Tax is paid to the state where the policyholder is located: the individual primary policyholder, the primary certificate holder under group coverage, or the blanket policyholder (by residence or principal place of business, with apportionment). Only the travel insurance part of a plan's price is reported as premium, never the assistance services or the cancellation fee waiver.
 
 **Sales practices (Section 7).** All travel insurance sellers are subject to the Unfair Trade Practices Act; in addition:
 
@@ -101,7 +106,7 @@ The model act reads as a specification for a booking site's checkout:
 
 ## How to Build It
 
-These are deltas against [The Core Data Model](/books/insurance/insurance-business#the-core-data-model): `risks` (kind `other` with pet or trip attributes), `coverages`, `producers` and `producer_licenses` (an LLTIP is a producer with a limited line of authority; [Producer Licensing & Appointments](/books/insurance/producer-licensing)), `claims` and `exposures`. The core model's extended-by table lists no new tables for this chapter; the deltas below are the condition and offer records the model acts require, kept small.
+These are deltas against [The Core Data Model](/books/insurance/insurance-business#the-core-data-model): `risks` (kind `other` with pet or trip attributes), `coverages`, `producers` and `producer_licenses` (an LLTIP is a producer with a limited line of authority; [Producer Licensing & Appointments](/books/insurance/producer-licensing)), `claims` and `exposures`. The core model's extended-by table lists no new tables for this chapter, so the deltas below are small: just the condition and offer records the model acts require.
 
 ```sql
 CREATE TABLE pet_conditions (              -- a pet's condition history across terms

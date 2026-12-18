@@ -32,9 +32,9 @@ Chainlink's documentation puts the burden where it belongs: responsibility for "
 
 ### Push feeds
 
-Chainlink's decentralized data model starts a new aggregation round under two triggers: when "a node identifies that the off-chain values deviate by more than the defined deviation threshold from the onchain value," and a heartbeat, "after a specified amount of time from the last update." Between rounds the on-chain value doesn't move, so a feed with a 0.5% deviation threshold can be 0.49% wrong indefinitely until the heartbeat fires. The consumer reads `latestRoundData`, which returns `roundId`, `answer` ("The data that this specific feed provides"), `startedAt`, `updatedAt` ("Timestamp of when the round was updated") and `answeredInRound`, now deprecated.
+Chainlink's decentralized data model starts a new aggregation round under two triggers: when "a node identifies that the off-chain values deviate by more than the defined deviation threshold from the onchain value," and a heartbeat, "after a specified amount of time from the last update." Between rounds the on-chain value doesn't move, so a feed with a 0.5% deviation threshold can sit 0.49% wrong until the heartbeat fires. The consumer reads `latestRoundData`, which returns `roundId`, `answer` ("The data that this specific feed provides"), `startedAt`, `updatedAt` ("Timestamp of when the round was updated") and `answeredInRound`, now deprecated.
 
-Two checks every consumer needs. Freshness: Chainlink's risk guidance describes circuit breakers that "monitor data feeds for unexpected scenarios such as stale prices" and controls "that detect stale, delayed, missing, or unexpected values." On a rollup, the sequencer: the L2 sequencer uptime feed reports 0 when "The sequencer is up" and 1 when "The sequencer is down," and a consumer should "wait for the GRACE_PERIOD_TIME to pass before accepting answers from the data feed" after it comes back, because users who couldn't transact during the outage deserve time to repair positions before liquidations resume. A consumer contract in Solidity, the platform-dictated language here:
+Every consumer needs two checks. Freshness: Chainlink's risk guidance describes circuit breakers that "monitor data feeds for unexpected scenarios such as stale prices" and controls "that detect stale, delayed, missing, or unexpected values." On a rollup, the sequencer: the L2 sequencer uptime feed reports 0 when "The sequencer is up" and 1 when "The sequencer is down," and a consumer should "wait for the GRACE_PERIOD_TIME to pass before accepting answers from the data feed" after it comes back, because users who couldn't transact during the outage deserve time to repair positions before liquidations resume. A consumer contract in Solidity, the platform-dictated language here:
 
 ```solidity
 interface AggregatorV3Interface {
@@ -115,7 +115,7 @@ A sandwich needs one thing: a pending swap whose slippage tolerance leaves room.
 | 2. Victim | 300,000 USDC buys exactly 89.754 ETH, the minimum (avg 3,342.45) | 905.00 / 3,315,856 | 3,663.91 |
 | 3. Back-run | Attacker sells 5.2419 ETH for 19,038.24 USDC (avg 3,631.95) | 910.25 / 3,296,818 | 3,621.90 |
 
-The attacker's gross profit is 19,038.24 − 15,856.07 = **3,182.17 USDC**, out of which it pays gas for two transactions and, in practice, most of the rest to the builder as a bid to get the bundle included in that order. The victim received 89.754 ETH instead of 90.661, 0.907 ETH less, about $3,000 at the price it paid. The attacker sized the front-run to push the victim exactly to its floor; a tighter tolerance shrinks the opportunity: at 0.1% the same sandwich grosses about 319 USDC, a tenth as much, before gas and the builder's cut. That is the whole defense available to a user in a public mempool: a tight tolerance or a private route.
+The attacker's gross profit is 19,038.24 − 15,856.07 = **3,182.17 USDC**, out of which it pays gas for two transactions and, in practice, most of the rest to the builder as a bid to get the bundle included in that order. The victim received 89.754 ETH instead of 90.661, 0.907 ETH less, about $3,000 at the price it paid. The attacker sized the front-run to push the victim exactly to its floor, so a tighter tolerance shrinks the opportunity: at 0.1% the same sandwich grosses about 319 USDC, a tenth as much, before gas and the builder's cut. That is the whole defense available to a user in a public mempool: a tight tolerance or a private route.
 
 ### Arbitrage and liquidations
 
@@ -150,7 +150,7 @@ For a customer of a platform that offers swaps from a self-custody wallet, MEV s
 - **Liquidation bonuses** paid at the first block a position crosses its threshold, not a block later.
 - **Failed transaction fees** when a bot's trade makes the user's revert, unless the route only lands non-reverting transactions.
 
-The platform's controls are the ones listed: a tight default slippage tolerance with a hard cap, private submission for every swap by default, routes through intent systems where they price better, and records of the route and submission path so a complaint about price can be answered.
+The platform's controls: a tight default slippage tolerance with a hard cap, private submission for every swap by default, routes through intent systems where they price better, and records of the route and submission path so a complaint about price can be answered.
 
 ## How to Build It
 

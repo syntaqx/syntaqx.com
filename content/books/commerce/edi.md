@@ -9,7 +9,9 @@ tags = ["commerce", "edi", "x12", "wholesale", "gs1", "data-model"]
 
 Electronic data interchange is how retailers, distributors, brands and warehouses send each other business documents without a person retyping them: a purchase order, an acknowledgment, a ship notice, an invoice, a remittance, an inventory report. It predates the web, it runs on fixed standards with fixed codes, and it is not optional: Best Buy's inbound guide states that EDI is required under its vendor agreement and that the mandatory documents "must be in production prior to the first PO being cut." A brand that sells to big-box retail lives in EDI the way a direct-to-consumer brand lives in its storefront.
 
-The documents are simple; the integration is not. Each trading partner publishes its own implementation guide for each document (which segments, which codes, which version), each expects acknowledgments inside a deadline, each charges for mistakes, and each document is evidence in a later deduction dispute ([Deductions and Disputes](/books/commerce/wholesale-and-retail-distribution#deductions-and-disputes)). This chapter covers the X12 transactions retail commerce uses, how an interchange is built and acknowledged, versions, transport (VANs, AS2, SFTP, APIs), the EDI providers, ship notices and GS1-128 carton labels, and testing with partners. It extends `documents` from [The Core Data Model](/books/commerce/commerce-business#the-core-data-model). The business loop the documents serve is [Wholesale & Retail Distribution](/books/commerce/wholesale-and-retail-distribution#the-order-to-cash-loop); warehouse messages (940, 945, 943, 944, 947) are introduced in [Integrating With a 3PL](/books/commerce/warehouses-and-3pls#integrating-with-a-3pl); receiving against ASNs from your own suppliers is [Receiving and ASNs](/books/commerce/purchasing-and-replenishment#receiving-and-asns).
+The documents are simple; the integration is not. Each trading partner publishes its own implementation guide for each document (which segments, which codes, which version), each expects acknowledgments inside a deadline, each charges for mistakes, and each document is evidence in a later deduction dispute ([Deductions and Disputes](/books/commerce/wholesale-and-retail-distribution#deductions-and-disputes)).
+
+This chapter extends `documents` from [The Core Data Model](/books/commerce/commerce-business#the-core-data-model). The business loop the documents serve is [Wholesale & Retail Distribution](/books/commerce/wholesale-and-retail-distribution#the-order-to-cash-loop); warehouse messages (940, 945, 943, 944, 947) are introduced in [Integrating With a 3PL](/books/commerce/warehouses-and-3pls#integrating-with-a-3pl); receiving against ASNs from your own suppliers is [Receiving and ASNs](/books/commerce/purchasing-and-replenishment#receiving-and-asns).
 
 ## How the Providers Do It
 
@@ -31,7 +33,7 @@ Three patterns:
 
 ## The Transactions
 
-X12 numbers its transaction sets and names them exactly; the sets retail commerce uses, with their official names:
+These are the X12 transaction sets retail commerce uses, with their official names:
 
 | Set | Name | Direction (brand selling to a retailer) | What it carries |
 | --- | --- | --- | --- |
@@ -100,12 +102,12 @@ X12 publishes a new release every year (008040 in January 2023, 008050 in 2024, 
 
 How the bytes move:
 
-- **Value-added network (VAN).** A mailbox service that both partners connect to; the sender drops an interchange in, the network routes it to the receiver's mailbox. VANs traditionally bill per kilocharacter (1,000 characters, delimiters and spaces included); an EDI provider's example prices 250 kilocharacters at $0.20 each for $50. No major VAN publishes a rate card.
+- **Value-added network (VAN).** A mailbox service that both partners connect to: the sender drops an interchange in, and the network routes it to the receiver's mailbox. VANs traditionally bill per kilocharacter (1,000 characters, delimiters and spaces included); an EDI provider's example prices 250 kilocharacters at $0.20 each for $50. No major VAN publishes a rate card.
 - **AS2** (RFC 4130). Point-to-point over HTTP, with the payload signed and encrypted and a **message disposition notification** (MDN) as "The Internet messaging format used to convey a receipt," signed for non-repudiation. A synchronous MDN comes back in the HTTP response; an asynchronous one is posted to a URL the sender gave. Large retailers commonly require AS2 for direct connections.
 - **SFTP.** Files dropped on a server, polled by the partner; simpler, with no built-in receipt, so the 997 does all the work.
 - **APIs.** Providers such as Orderful expose an endpoint that "will convert JSON into X12, or X12 into JSON," so the brand integrates once over HTTPS and the provider handles each partner's transport and format.
 
-The transport receipt (the MDN, the VAN's delivery log) proves delivery to the partner's door; the 997 proves the partner's translator accepted it; the 824 or 855 proves the application did. Disputes need all three, timestamped.
+Each layer proves something different, and disputes need all three, timestamped. The transport receipt (the MDN, the VAN's delivery log) proves delivery to the partner's door; the 997 proves the partner's translator accepted it; the 824 or 855 proves the application did.
 
 ## Ship Notices and Carton Labels
 
@@ -125,7 +127,7 @@ The system rules that follow:
 
 ## Partner Testing
 
-Before production, each document is tested with each partner. Best Buy coordinates testing for all transmission types with its EDI team before the first PO; EDI providers describe retailer onboarding as connect, map to the retailer's specification, test and certify each document, then cut over to production. The mechanics:
+Before production, each document is tested with each partner. Best Buy coordinates testing for all transmission types with its EDI team before the first PO. EDI providers describe retailer onboarding in four steps: connect, map to the retailer's specification, test and certify each document, then cut over to production. The mechanics:
 
 - **Test interchanges carry `T` in ISA15,** and some partners require a separate test sender ID, so test and production traffic can't be confused on either side.
 - **Each document has test cases** from the partner's guide: a normal PO, a PO with a change, a multi-pallet ASN, a partial shipment, an invoice with allowances. The partner checks each against its guide and returns errors, usually as 997s, 824s or a scorecard.

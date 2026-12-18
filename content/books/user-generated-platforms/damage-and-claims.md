@@ -10,7 +10,7 @@ tags = ["marketplaces", "claims", "evidence", "insurance", "handoffs"]
 
 Every rental ends with two people looking at the same vehicle and remembering it differently. The host says the awning was fine when it left; the guest says the scratch was already there; the photos are on two phones, one of them with the location turned off. A claim is decided on what was recorded at the handoff, under a deadline that started when the trip ended, by a process that has to pay an honest host quickly, refuse a dishonest one, and leave a record an insurer, a card network and possibly a court will read.
 
-That makes the handoff the most important moment in the system and the claim its most scrutinized record. This chapter covers the handoff (in person, remote and delivered), the evidence it must capture to be worth anything later, the signed agreement, readings that feed usage charges, claim intake windows and requirements, appraisal, repair supplements and total loss, settlement across the layers of protection, recovery and subrogation, and the anti-fraud rules platforms apply to claims. It extends `bookings` and `media_assets` from [The Core Data Model](/books/user-generated-platforms/platform-business#the-core-data-model) and uses the deposits and protection products from [Deposits, Protection Plans & Insurance](/books/user-generated-platforms/deposits-and-protection). The host's turnover and proof-of-service side of short-term rentals is in the Property Tech volume's [Turnovers](/books/property-tech/short-term-rentals#turnovers).
+That makes the handoff the most important moment in the system and the claim its most scrutinized record. This chapter extends `bookings` and `media_assets` from [The Core Data Model](/books/user-generated-platforms/platform-business#the-core-data-model) and uses the deposits and protection products from [Deposits, Protection Plans & Insurance](/books/user-generated-platforms/deposits-and-protection). The host's turnover and proof-of-service side of short-term rentals is in the Property Tech volume's [Turnovers](/books/property-tech/short-term-rentals#turnovers).
 
 ## How the Platforms Do It
 
@@ -51,7 +51,7 @@ The rules converge on what makes a photo evidence:
 | **Coverage of the asset** | Every side, the interior, the roof of an RV, the odometer and fuel gauge | Required angles per asset class |
 | **Annotated damage** | Pre-existing damage tagged and described at pickup is excluded from the return claim | Outdoorsy's tagging of pre-existing damage |
 
-Offline capture matters for rentals: campgrounds and trailheads don't have signal. Outdoorsy's app captures offline and uploads later. The design consequence is that device time and server time are both stored, the gap between them is visible to reviewers, and a capture's integrity is protected on the device (a hash computed at capture and checked at upload) rather than trusted on arrival.
+Offline capture matters for rentals, because campgrounds and trailheads don't have signal; Outdoorsy's app captures offline and uploads later. So device time and server time are both stored, the gap between them is visible to reviewers, and a capture's integrity is protected on the device (a hash computed at capture and checked at upload) rather than trusted on arrival.
 
 Evidence photos are media assets like any other, with the core model's hashes and states ([The Core Data Model](/books/user-generated-platforms/platform-business#the-core-data-model)), plus capture metadata. Two rules specific to evidence: **never strip what makes them evidence** (location and capture time are removed from public images and kept on evidence, which is never public), and **never let a party edit them** (a correction is a new photo with a note, not a replacement). Perceptual hashes catch reuse: the same "damage" photo submitted for two claims, or a pickup photo recycled from an earlier trip, is a fraud signal ([Marketplace Fraud & Risk](/books/user-generated-platforms/marketplace-fraud)).
 
@@ -134,7 +134,7 @@ Claims pay money on evidence the claimant collected, so they attract fraud from 
 - **Anti-theft conditions.** Turo withholds up to 20% on vehicles worth $125,000 or more without an activated manufacturer tracker.
 - **Evidence integrity.** Metadata requirements and in-app capture defeat recycled photos.
 
-Behind those, a claim gets the same risk scoring as a booking: the host's claim history, the asset's history, the guest's history, the gap between device and server times on evidence, reused photo hashes, and links between host and guest accounts ([Marketplace Fraud & Risk](/books/user-generated-platforms/marketplace-fraud)). A high score routes to inspection or reimbursement-only settlement; it never denies a claim by itself.
+Behind these, a claim gets the same risk scoring as a booking: the host's claim history, the asset's history, the guest's history, the gap between device and server times on evidence, reused photo hashes, and links between host and guest accounts ([Marketplace Fraud & Risk](/books/user-generated-platforms/marketplace-fraud)). A high score routes to inspection or reimbursement-only settlement; it never denies a claim by itself.
 
 ## Goods: Not as Described
 

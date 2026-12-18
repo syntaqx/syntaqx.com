@@ -8,9 +8,9 @@ part = "Policy Administration"
 tags = ["insurance", "policy-administration", "product-configuration", "policy-forms", "endorsements", "iso"]
 +++
 
-An insurance product is a contract template plus a price. The contract is a set of filed forms: a policy form that defines the insuring agreements, exclusions and conditions, endorsements that add, remove or change coverage, and state amendatory endorsements that rewrite parts of the policy to comply with one state's law. The price is the rating plan of [How a Rate Is Built](/books/insurance/how-a-rate-is-built). A policy is the declarations page (who, what, where, when, which coverages at which limits and deductibles, for how much) plus the forms listed on it, and the declarations page is what ties a specific risk to the generic contract. Get the forms wrong and the insurer is bound by a contract it didn't file or didn't mean to issue.
+An insurance product is a contract template plus a price. The contract is a set of filed forms: a policy form that defines the insuring agreements, exclusions and conditions, endorsements that add, remove or change coverage, and state amendatory endorsements that rewrite parts of the policy to comply with one state's law. The price is the rating plan of [How a Rate Is Built](/books/insurance/how-a-rate-is-built). A policy is the declarations page (who, what, where, when, which coverages at which limits and deductibles, for how much) plus the forms listed on it; the declarations page ties a specific risk to the generic contract. Get the forms wrong and the insurer is bound by a contract it didn't file or didn't mean to issue.
 
-For software, the product is configuration with three layers: a catalog of coverages and their terms (what can be bought), rules for which forms attach (what the contract says), and versions by state and date (which catalog and forms apply to this policy). This chapter covers the product model, forms and their numbering, state amendatory endorsements, declarations, how core platforms represent products, and versions and state variations. The filing of forms (prior approval, readability, SERFF) is [Filing Rates & Forms](/books/insurance/rate-and-form-filing); the rating plan is [How a Rate Is Built](/books/insurance/how-a-rate-is-built).
+For software, the product is configuration with three layers: a catalog of coverages and their terms (what can be bought), rules for which forms attach (what the contract says), and versions by state and date (which catalog and forms apply to this policy). The filing of forms (prior approval, readability, SERFF) is [Filing Rates & Forms](/books/insurance/rate-and-form-filing); the rating plan is [How a Rate Is Built](/books/insurance/how-a-rate-is-built).
 
 ## How the Platforms Do It
 
@@ -44,7 +44,7 @@ Two modeling rules save pain later. **Coverage codes are stable across versions*
 
 ## Forms
 
-A form is a filed document with an identity: a form number and an edition date. Bureau and ISO-style numbering packs both into one string. North Carolina's amendatory endorsement is `NC 00 12 10 26`: a prefix for the program (NC), a form series and number (00 12), and an edition of October 2026 (10 26); the circular that introduced it marks the prior edition, `NC 00 12 10 23`, as replaced and withdraws `NC 03 02 01 99` entirely. The forms carry the bureau's copyright and "Includes copyrighted material of Insurance Services Office, Inc., with its permission," because they are built on ISO's personal auto forms. Insurers that write their own forms use their own prefixes, but the number-plus-edition identity is universal, and Guidewire's form pattern model encodes it the same way: a `formNumber` and an edition that together say two patterns are editions of the same form, with availability dates that must be set explicitly ("merely setting the edition is not sufficient").
+A form is a filed document with an identity: a form number and an edition date. Bureau and ISO-style numbering packs both into one string. North Carolina's amendatory endorsement is `NC 00 12 10 26`: a prefix for the program (NC), a form series and number (00 12), and an edition of October 2026 (10 26). The circular that introduced it marks the prior edition, `NC 00 12 10 23`, as replaced and withdraws `NC 03 02 01 99` entirely. The forms carry the bureau's copyright and "Includes copyrighted material of Insurance Services Office, Inc., with its permission," because they are built on ISO's personal auto forms. Insurers that write their own forms use their own prefixes, but the number-plus-edition identity is universal. Guidewire's form pattern model encodes it the same way: a `formNumber` and an edition that together say two patterns are editions of the same form, with availability dates that must be set explicitly ("merely setting the edition is not sufficient").
 
 Kinds of forms a product attaches:
 
@@ -60,13 +60,19 @@ Kinds of forms a product attaches:
 
 ## State Amendatory Endorsements
 
-A national form says what an insurer would write everywhere; an amendatory endorsement says what one state's law requires instead. North Carolina's personal auto amendatory endorsements, as the 2026 redlines show, change definitions (adding "transportation network platform" and "delivery network platform" and the treatment of newly acquired autos), physical damage terms (transportation expenses of up to $30 a day to $900), exclusions (the delivery-of-goods exclusion now applying only above the state's minimum financial responsibility limits, while the exclusion for public or livery conveyance, including transportation or delivery network platforms, is unchanged), and the termination provisions:
+A national form says what an insurer would write everywhere; an amendatory endorsement says what one state's law requires instead. North Carolina's 2026 redlines of its personal auto amendatory endorsements change:
+
+- **Definitions:** adding "transportation network platform" and "delivery network platform" and the treatment of newly acquired autos.
+- **Physical damage terms:** transportation expenses of up to $30 a day to $900.
+- **Exclusions:** the delivery-of-goods exclusion now applies only above the state's minimum financial responsibility limits, while the exclusion for public or livery conveyance, including transportation or delivery network platforms, is unchanged.
+
+They also change the termination provisions:
 
 - **Cancellation refunds**: "If the named insured or a premium finance company cancels this policy, the premium owed or premium refund due will be calculated according to the short rate provisions contained in our manuals. If we cancel this policy, any premium owed or premium refund will be calculated on a pro-rata basis."
 - **Nonrenewal notice**: for liability, medical payments and uninsured and underinsured motorists coverages, notice mailed "at least 60 days before the end of the policy period," and for other coverages "at least 10 days."
 - **Added cancellation grounds**: the named insured is no longer an eligible risk under the state's reinsurance facility statute, and any other reason state law permits.
 
-This is why cancellation and notice behavior is product configuration as much as law: the contract issued to the insured repeats the state's rule, and the system that computes a refund or a notice date must agree with the form it issued ([Cancellation, Nonrenewal & Notice Law](/books/insurance/cancellation-and-nonrenewal)). Rideshare and delivery definitions in the same endorsement are where personal auto meets platform coverage, which [User-Generated Platforms](/books/user-generated-platforms/gig-work-and-worker-law#rideshare-insurance-periods) covers from the platform's side.
+So cancellation and notice behavior is product configuration as much as law: the contract issued to the insured repeats the state's rule, and the system that computes a refund or a notice date must agree with the form it issued ([Cancellation, Nonrenewal & Notice Law](/books/insurance/cancellation-and-nonrenewal)). Rideshare and delivery definitions in the same endorsement are where personal auto meets platform coverage, which [User-Generated Platforms](/books/user-generated-platforms/gig-work-and-worker-law#rideshare-insurance-periods) covers from the platform's side.
 
 ## Declarations
 
@@ -77,7 +83,7 @@ The declarations page is the policy's schedule: policy number, named insured and
 
 ## Versions and State Variations
 
-A product exists per line and per state, and each has versions over time. A national carrier's personal auto program is dozens of products: the same coverage catalog in principle, but with state-mandated coverages (North Carolina's manual requires uninsured and underinsured motorists coverage "under every auto liability policy insuring the owner of a motor vehicle registered or principally garaged in North Carolina"), state limits (minimum financial responsibility, which North Carolina's rate pages show at 50/100 bodily injury and $50,000 property damage), state forms, state rating plans and state rules. The workable structure:
+A product exists per line and per state, and each has versions over time. A national carrier's personal auto program is dozens of products. They share a coverage catalog in principle, but each has state-mandated coverages (North Carolina's manual requires uninsured and underinsured motorists coverage "under every auto liability policy insuring the owner of a motor vehicle registered or principally garaged in North Carolina"), state limits (minimum financial responsibility, which North Carolina's rate pages show at 50/100 bodily injury and $50,000 property damage), state forms, state rating plans and state rules. The workable structure:
 
 - **A base product definition** shared across states (coverage codes, terms, the general form set).
 - **State overlays** that add, remove or constrain coverages and terms, add amendatory endorsements and point to the state's rate tables, each with its own filing and effective dates.

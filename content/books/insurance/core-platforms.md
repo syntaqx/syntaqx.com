@@ -45,7 +45,7 @@ Guidewire is the only scaled P&C core vendor still filing a 10-K, and its number
 | Net income | $139.3M | $69.8M | |
 | Revenue outside the US | $537.5M (36.4%) | $431.6M (35.9%) | |
 
-The changes are my arithmetic from the 10-K's figures. Two derived numbers are worth having: revenue per customer is roughly $1,475.4 million ÷ 550 ≈ $2.7 million a year, and the ten largest customers were 21% of revenue (20% of ARR), so a typical InsuranceSuite customer is a carrier large enough to spend seven figures a year on its core before counting its own staff and its systems integrator. Services growing alongside subscription says the work of implementing and migrating (on-premises customers to cloud, in particular) is still a large part of the business.
+The changes are my arithmetic from the 10-K's figures. Two derived numbers are worth having: revenue per customer is roughly $1,475.4 million ÷ 550 ≈ $2.7 million a year, and the ten largest customers were 21% of revenue (20% of ARR). So a typical InsuranceSuite customer is a carrier large enough to spend seven figures a year on its core, before counting its own staff and its systems integrator. Services growing alongside subscription shows that implementing and migrating (on-premises customers to cloud, in particular) is still a large part of the business.
 
 The ownership changes, in order:
 
@@ -84,9 +84,9 @@ The useful distinction when evaluating any of them is **where the product lives*
 
 ## Life and Annuity Platforms
 
-Life and annuity administration is a different market with different vendors (DXC's Assure family, FAST, Equisoft, Majesco's life suite, Sapiens' life, pension and annuity suite, EIS) because the record is different. A P&C policy is a one-year contract repriced at renewal; a life policy or annuity is a decades-long account with cash values, loans, riders, tax tests and beneficiary designations, computed monthly and valued for statutory reserves ([Life Products as Data](/books/insurance/life-products), [In-Force Administration](/books/insurance/in-force-administration)). The platform's job is as much a calculation engine as a record keeper, and its integrations are industry utilities: ACORD TXLife messages and DTCC position, activity and commission feeds ([ACORD & Data Standards](/books/insurance/acord-and-data-standards)).
+Life and annuity administration is a different market with different vendors (DXC's Assure family, FAST, Equisoft, Majesco's life suite, Sapiens' life, pension and annuity suite, EIS) because the record is different. A P&C policy is a one-year contract repriced at renewal. A life policy or annuity is a decades-long account with cash values, loans, riders, tax tests and beneficiary designations, computed monthly and valued for statutory reserves ([Life Products as Data](/books/insurance/life-products), [In-Force Administration](/books/insurance/in-force-administration)). So the platform is as much a calculation engine as a record keeper, and its integrations are industry utilities: ACORD TXLife messages and DTCC position, activity and commission feeds ([ACORD & Data Standards](/books/insurance/acord-and-data-standards)).
 
-The other difference is age. DXC's product list carries heritage names (Cyberlife, Ingenium, Integral) alongside "cloud evolution" versions, and Equisoft leads with data migration counts: the life market's core problem is blocks of policies sold decades ago on systems that still have to pay the death claim, which is why replacement there is usually conversion by block or consolidation onto an outsourcer ([Replacing a Core System](/books/insurance/replacing-a-core-system)).
+The other difference is age. DXC's product list carries heritage names (Cyberlife, Ingenium, Integral) alongside "cloud evolution" versions, and Equisoft leads with data migration counts. The life market's core problem is blocks of policies sold decades ago on systems that still have to pay the death claim, which is why replacement there is usually conversion by block or consolidation onto an outsourcer ([Replacing a Core System](/books/insurance/replacing-a-core-system)).
 
 ## What the Filings Say About Implementation
 

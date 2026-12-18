@@ -28,7 +28,7 @@ The model is wholesale. A retail agent with a client the admitted market decline
 
 ## The Market in Numbers
 
-The stamping offices' 2025 annual assessment (published by the Wholesale & Specialty Insurance Association and the Florida Surplus Lines Service Office in March 2026) counts what flows through the 15 states with stamping offices (Arizona, California, Florida, Idaho, Illinois, Minnesota, Mississippi, Nevada, New York, North Carolina, Oregon, Pennsylvania, Texas, Utah and Washington): $90.40 billion of premium and 7.57 million items in 2025, against $83.81 billion and 6.64 million in 2024, growth of about 8% in premium and 14% in items. Adding the states that file through SLIP or SLIP+ (Georgia, Colorado, Oklahoma, South Dakota, Tennessee and Wyoming) brings it to $100.85 billion and 8.19 million items. California is the largest office at $22.1 billion. An "item" is a filed transaction: a new policy, an endorsement, a cancellation, an audit. The report notes that California's 2024 figures were first reported "artificially low" because policies filed as PDFs were left out, and were restated: a reminder that filing data is pipeline data with its own defects.
+The stamping offices' 2025 annual assessment (published by the Wholesale & Specialty Insurance Association and the Florida Surplus Lines Service Office in March 2026) counts what flows through the 15 states with stamping offices (Arizona, California, Florida, Idaho, Illinois, Minnesota, Mississippi, Nevada, New York, North Carolina, Oregon, Pennsylvania, Texas, Utah and Washington). They recorded $90.40 billion of premium and 7.57 million items in 2025, against $83.81 billion and 6.64 million in 2024: growth of about 8% in premium and 14% in items. Adding the states that file through SLIP or SLIP+ (Georgia, Colorado, Oklahoma, South Dakota, Tennessee and Wyoming) brings it to $100.85 billion and 8.19 million items. California is the largest office at $22.1 billion. An "item" is a filed transaction: a new policy, an endorsement, a cancellation, an audit. The report notes that California's 2024 figures were first reported "artificially low" because policies filed as PDFs were left out, and were restated, a reminder that filing data is pipeline data with its own defects.
 
 ## When Business Goes Non-Admitted
 
@@ -43,7 +43,7 @@ Some lines can't go non-admitted at all, or only on narrow conditions. Workers' 
 
 ## Eligibility
 
-A surplus lines broker may place only with an insurer that is eligible in the home state. The NRRA limits what states may demand. For an insurer domiciled in a US jurisdiction, a state may not set eligibility requirements "except in conformance with such requirements and criteria in sections 5A(2) and 5C(2)(a)" of the NAIC's Non-Admitted Insurance Model Act (the capital and surplus and the authorization tests), unless the states adopt uniform standards; for an alien insurer, a state may not stop a broker from placing with one "listed on the Quarterly Listing of Alien Insurers" maintained by the NAIC's International Insurers Department (15 USC 8204). Many states also publish their own list of eligible insurers, refreshed as insurers are added and removed.
+A surplus lines broker may place only with an insurer that is eligible in the home state, and the NRRA limits what states may demand. For an insurer domiciled in a US jurisdiction, a state may not set eligibility requirements "except in conformance with such requirements and criteria in sections 5A(2) and 5C(2)(a)" of the NAIC's Non-Admitted Insurance Model Act (the capital and surplus and the authorization tests), unless the states adopt uniform standards; for an alien insurer, a state may not stop a broker from placing with one "listed on the Quarterly Listing of Alien Insurers" maintained by the NAIC's International Insurers Department (15 USC 8204). Many states also publish their own list of eligible insurers, refreshed as insurers are added and removed.
 
 For the system, eligibility is an `insurer_authorities` row with `basis = 'surplus_lines_eligible'` per state, dated, from the state's list or the NAIC's alien list, checked at bind like an admitted certificate of authority.
 
@@ -65,7 +65,14 @@ Filing deadlines are per state and usually tied to the effective or transaction 
 
 ## The Tax
 
-The tax is the insured's, collected and remitted by the broker. Florida's statute shows the parts: a "premium receipts tax of 4.94 percent of all gross premiums charged," collected from the insured on top of premium when the policy or confirmation is delivered; the agent "is prohibited from absorbing such tax" or rebating it; "premium" includes assessments and fees but not the service office's fee; the tax is remitted quarterly to the Florida Surplus Lines Service Office with the quarterly affidavit; and overdue tax bears 9% interest a year (s. 626.932). Where Florida is the home state of a risk only partly in Florida, the tax "shall be computed on the gross premium."
+The tax is the insured's, collected and remitted by the broker. Florida's statute (s. 626.932) shows the parts:
+
+- A "premium receipts tax of 4.94 percent of all gross premiums charged," collected from the insured on top of premium when the policy or confirmation is delivered.
+- The agent "is prohibited from absorbing such tax" or rebating it.
+- "Premium" includes assessments and fees but not the service office's fee.
+- The tax is remitted quarterly to the Florida Surplus Lines Service Office with the quarterly affidavit, and overdue tax bears 9% interest a year.
+
+Where Florida is the home state of a risk only partly in Florida, the tax "shall be computed on the gross premium."
 
 The 2025 rates in the stamping office states, from the same report:
 

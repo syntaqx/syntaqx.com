@@ -7,9 +7,9 @@ part = "Running the Platform"
 tags = ["advertising", "metrics", "analytics", "measurement", "data-model"]
 +++
 
-Advertising runs on a few dozen ratios, and almost every one of them is computed differently by the parties reading it. A CPM is the price a buyer bid, the price it cleared at, the price after the DSP's fee or the price the publisher received, depending on whose report it is. A win rate divides by bids in one tool and by bid requests in another. A conversion rate can exceed 100% in one platform and never can in another. ROAS on a dashboard counts the platform's attributed conversions under its own window; ROAS in a finance deck counts orders in the order book. Viewability is a share of measured impressions, not of all impressions. Reach can't be added up, and a GRP is a sum of percentages. When two parties argue about a number, the argument is usually about the definition, and the definition was never written down.
+Advertising runs on a few dozen ratios, and the parties reading them compute almost every one differently. When two parties argue about a number, they are usually arguing about a definition nobody wrote down. A CPM is the price a buyer bid, the price it cleared at, the price after the DSP's fee or the price the publisher received, depending on whose report it is. A win rate divides by bids in one tool and by bid requests in another. A conversion rate can exceed 100% in one platform and never can in another. ROAS on a dashboard counts the platform's attributed conversions under its own window; ROAS in a finance deck counts orders in the order book. Viewability is a share of measured impressions, not of all impressions. Reach can't be added up, and a GRP is a sum of percentages.
 
-This chapter owns the volume's metric definitions: one definition per metric, the formula over the volume's tables, the chapter that owns the underlying concept, and where the common variants disagree. Earlier chapters store the inputs (requests, auctions, bids, events, billable days, conversions, attribution credits, viewability measurements, invalid traffic findings, audience exposures) and point here for the arithmetic. The general method (a versioned definition with its unit, grain, population and business date; frozen periods; reconciliation to the source) is the playbook's [One Definition per Metric](/docs/data/data-pipelines#one-definition-per-metric). The advertiser's business metrics after the ad (customer acquisition cost, lifetime value, contribution after ads) belong to Commerce's [Commerce Metrics](/books/commerce/commerce-metrics) and Gaming's [Game Metrics](/books/gaming/game-metrics); payment metrics to Payments' [Payments Metrics](/books/payments/payments-metrics). The chapter adds `metric_definitions` and `metric_values` in the same shape as the other volumes' metrics chapters.
+This chapter owns the volume's metric definitions: for each metric, the formula over the volume's tables, the chapter that owns the underlying concept, and where the common variants disagree. Earlier chapters store the inputs (requests, auctions, bids, events, billable days, conversions, attribution credits, viewability measurements, invalid traffic findings, audience exposures) and point here for the arithmetic. The general method (a versioned definition with its unit, grain, population and business date; frozen periods; reconciliation to the source) is the playbook's [One Definition per Metric](/docs/data/data-pipelines#one-definition-per-metric). The advertiser's business metrics after the ad (customer acquisition cost, lifetime value, contribution after ads) belong to Commerce's [Commerce Metrics](/books/commerce/commerce-metrics) and Gaming's [Game Metrics](/books/gaming/game-metrics); payment metrics to Payments' [Payments Metrics](/books/payments/payments-metrics). The chapter adds `metric_definitions` and `metric_values` in the same shape as the other volumes' metrics chapters.
 
 ## Why the Same Metric Disagrees
 
@@ -26,7 +26,7 @@ My rule, as in the other volumes ([Why the Same Metric Disagrees](/books/commerc
 
 ## How the Platforms Report
 
-The published definitions the chapter's own definitions are checked against, as of November 2026:
+This chapter's definitions are checked against these published ones, as of November 2026:
 
 | Source | Metric | Definition as published |
 | --- | --- | --- |
@@ -39,7 +39,7 @@ The published definitions the chapter's own definitions are checked against, as 
 | **MRC** (Cross-Media Audience Measurement Standards) | Reach, frequency, GRP | Reach: unique audience with a viewable impression ÷ universe × 100; frequency: viewable impressions ÷ unique audience with a viewable impression; GRP: "Reach multiplied by Frequency", equivalently viewable impressions ÷ universe × 100 |
 | **AppsFlyer** (via Gaming) | CPI, eCPI | The "predetermined price that the advertiser agrees to pay the publisher every time a user installs their app as a direct result of an ad"; eCPI the effective price ([CPI, ROAS and Payback](/books/gaming/mobile-games#cpi-roas-and-payback)) |
 
-Two things stand out. The platforms mostly agree on formulas and disagree on populations (which interactions, which conversions, which impressions are measurable). And the most-quoted ratios on the buy side are percentages in one place and multipliers in another: Google expresses target ROAS as 500%, Amazon expresses ROAS as 2 and ACoS as 50%. The definitions below store ratios as plain ratios and format them at display.
+The platforms mostly agree on formulas and disagree on populations (which interactions, which conversions, which impressions are measurable). The most-quoted buy-side ratios are also percentages in one place and multipliers in another: Google expresses target ROAS as 500%, Amazon expresses ROAS as 2 and ACoS as 50%. The definitions below store ratios as plain ratios and format them at display.
 
 ## Prices
 
@@ -89,7 +89,7 @@ Page RPM is the product of requests per page view, fill rate and eCPM ([The Form
 | **Shading** | 1 − bid ÷ unshaded bid, averaged over bids | `bids.price_cpm_micros`, `unshaded_cpm_micros` | Demand-Side Platforms |
 | **Floor clearance** | Auctions with a bid at or above the floor ÷ auctions with a floor | `auctions.status` | [Floors & Yield Optimization](/books/advertising/floors-and-yield-optimization) |
 
-The two denominators of win rate are the commonest disagreement on the buy side. Display & Video 360's help defines it over "all impressions bid on"; some reports divide by bid requests received, which mixes the bidder's selectivity into its competitiveness. The volume's definition is wins over bids; bids over bid requests is the bid rate, and the product of the two is wins over requests, a third metric with its own name (win rate on requests) when it is needed. A win is also not an impression: the render rate measures the gap, which is where lost creatives, page exits and invalid traffic show up.
+Win rate's two denominators are the commonest disagreement on the buy side. Display & Video 360's help defines it over "all impressions bid on"; some reports divide by bid requests received, which mixes the bidder's selectivity into its competitiveness. The volume defines win rate as wins over bids. Bids over bid requests is the bid rate, and the product of the two, wins over requests, is a third metric with its own name (win rate on requests) when it is needed. A win is also not an impression: the render rate measures the gap, which is where lost creatives, page exits and invalid traffic show up.
 
 ## Engagement and Outcomes
 
@@ -140,7 +140,10 @@ Notes on the variants:
 | **TRP** (target rating points) | GRPs against the buy's target demographic's universe | Same | Audience & Cross-Media Measurement |
 | **Unique reach** (platform) | Distinct users or devices reached, as the platform deduplicates | Platform reports | Reporting & Data Pipelines |
 
-The MRC's cross-media standard ties these together: reach, frequency and GRP are computed on viewable impressions, "filtered for SIVT", and its formula makes GRP equal to reach times frequency. Two practical rules follow. **Reach is never summed**: a schedule's reach is computed over the schedule, from person-level data or mergeable sketches ([Unique Metrics](/books/advertising/reporting-and-data-pipelines#unique-metrics)). **Platform reach is a different metric from audience-measurement reach**: a platform's unique reach counts the identifiers it can deduplicate (users, devices, cookies), while a rating-based reach is persons projected to a universe; they share a name and not a definition, and the definitions record which.
+The MRC's cross-media standard ties these together: reach, frequency and GRP are computed on viewable impressions, "filtered for SIVT", and its formula makes GRP equal to reach times frequency. Two practical rules follow:
+
+- **Reach is never summed.** A schedule's reach is computed over the schedule, from person-level data or mergeable sketches ([Unique Metrics](/books/advertising/reporting-and-data-pipelines#unique-metrics)).
+- **Platform reach is a different metric from audience-measurement reach.** A platform's unique reach counts the identifiers it can deduplicate (users, devices, cookies), while a rating-based reach is persons projected to a universe. They share a name and not a definition, and the definitions record which.
 
 ## Definitions as Code, Restatements as Rows
 
@@ -253,7 +256,7 @@ SELECT s.cost_micros,
 FROM spend s LEFT JOIN credited c USING (line_item_id);
 ```
 
-The sketch assumes conversions in one currency, the account's; a mixed-currency advertiser converts at the rate its definition names before summing. It mixes clocks deliberately (spend by impression day, conversions by conversion time) because that is the common platform convention; the definition records it, and a cohort version that credits conversions to the day of the interaction is a separate key.
+The sketch assumes conversions in one currency, the account's; a mixed-currency advertiser converts at the rate its definition names before summing. It mixes clocks deliberately (spend by impression day, conversions by conversion time) because that is the common platform convention. The definition records it, and a cohort version that credits conversions to the day of the interaction is a separate key.
 
 Win rate and bid rate for a bidder per day, with both denominators:
 

@@ -7,13 +7,20 @@ part = "Communications Platforms"
 tags = ["voice", "sip", "stir-shaken", "robocalls", "rmd", "branded-calling"]
 +++
 
-A voice platform connects its customers' software to the telephone network: it hands them numbers that ring their applications, lets their applications place calls to anyone, and runs SIP trunks that connect their phone systems and contact centers to the public network. Since 2019 it has also been a link in the chain the FCC built to stop illegal robocalls. A US voice provider has to sign the calls it originates with its own certificate, vouch for whether its customer is entitled to the number it is calling from, file a robocall mitigation plan in a public database and recertify it every year, and refuse traffic from providers that aren't listed there. A provider that fails can be removed from the database, and removal, as one law firm put it, "effectively cut off from the U.S. phone network."
+A voice platform connects its customers' software to the telephone network: it hands them numbers that ring their applications, lets their applications place calls to anyone, and runs SIP trunks that connect their phone systems and contact centers to the public network. Since 2019 it has also been a link in the chain the FCC built to stop illegal robocalls. A US voice provider has to:
 
-This chapter covers voice from the provider's side: how VoIP and call authentication came to be, SIP trunking, STIR/SHAKEN signing and attestation (including the 2025 rule on third-party signing), the Robocall Mitigation Database and its enforcement, call labeling and branded calling, and how to model calls. The telemarketing and robocall consent rules that bind the customer are the playbook's [Calls, Texts & Email](/docs/compliance/consumer-contact#tcpa-consent); 911, CPNI and universal service duties are [911, CPNI & Telecom Duties](/books/hosting-and-cloud/telecom-duties); toll fraud is [Telecom Fraud](/books/hosting-and-cloud/telecom-fraud). The view from a business that places calls through a provider is Field Operations' [Outbound Calls](/books/field-operations/contact-center#outbound-calls).
+- sign the calls it originates with its own certificate;
+- vouch for whether its customer is entitled to the number it is calling from;
+- file a robocall mitigation plan in a public database and recertify it every year;
+- refuse traffic from providers that aren't listed there.
+
+A provider that fails can be removed from the database, and removal, as one law firm put it, "effectively cut off from the U.S. phone network."
+
+The telemarketing and robocall consent rules that bind the customer are the playbook's [Calls, Texts & Email](/docs/compliance/consumer-contact#tcpa-consent); 911, CPNI and universal service duties are [911, CPNI & Telecom Duties](/books/hosting-and-cloud/telecom-duties); toll fraud is [Telecom Fraud](/books/hosting-and-cloud/telecom-fraud). The view from a business that places calls through a provider is Field Operations' [Outbound Calls](/books/field-operations/contact-center#outbound-calls).
 
 ## How the Providers Do It
 
-Every US voice provider now publishes guidance on the same three obligations, and their pages are the best public description of how the rules work in practice. As of October 2026:
+Every US voice provider publishes guidance on the same three obligations, and those pages are the best public description of how the rules work in practice. As of October 2026:
 
 | Provider | Network | What it publishes |
 | --- | --- | --- |
@@ -27,7 +34,7 @@ The common pattern: a provider signs what it originates, verifies what it termin
 
 ## How It Got Here
 
-Voice over IP made calls cheap to originate from anywhere and caller ID trivial to fake; each step since has tried to restore accountability without giving up the IP network:
+Voice over IP made calls cheap to originate from anywhere and caller ID trivial to fake. Each step since has tried to restore accountability without giving up the IP network:
 
 | Date | Step | What it solved | What it cost |
 | --- | --- | --- | --- |
@@ -76,11 +83,11 @@ The three attestation levels:
 | **B (partial)** | The provider knows the customer but not its right to the number | A trunk customer sending calls from numbers the provider can't verify |
 | **C (gateway)** | The provider can't authenticate the source | International gateways and traffic handed over from networks it can't identify |
 
-Attestation isn't blocking. Bandwidth's explainer makes the point that terminating carriers and their analytics vendors (it names First Orion, Hiya, Nomorobo, TNS and YouMail) weigh attestation differently, and an A-attested call can still be labeled spam. What attestation does is attach the originating provider's name to the call, which is what traceback and enforcement need.
+Attestation isn't blocking. Terminating carriers and their analytics vendors (Bandwidth's explainer names First Orion, Hiya, Nomorobo, TNS and YouMail) weigh it differently, and an A-attested call can still be labeled spam. What attestation does is attach the originating provider's name to the call, which is what traceback and enforcement need.
 
 ### Signing Through a Third Party
 
-Many smaller providers bought signing as a service. The FCC's Eighth Report and Order (FCC 24-120, released November 22, 2024; 90 FR 40241, effective September 18, 2025) allows a provider with a STIR/SHAKEN obligation to use a third party to sign only if the provider itself sets the attestation level and the call is signed with the provider's own SPC token and certificate. A provider claiming implementation in the RMD must therefore register with the STI-PA, hold an Operating Company Number, file FCC Form 499-A and use an approved CA, per Telnyx's summary. The practical effect: every obligated provider needs its own identity in the system, and a signing vendor becomes an operator of the provider's keys, not a substitute for them.
+Many smaller providers bought signing as a service. The FCC's Eighth Report and Order (FCC 24-120, released November 22, 2024; 90 FR 40241, effective September 18, 2025) still allows that, but only if the provider itself sets the attestation level and the call is signed with the provider's own SPC token and certificate. So a provider claiming implementation in the RMD must register with the STI-PA, hold an Operating Company Number, file FCC Form 499-A and use an approved CA, per Telnyx's summary. Every obligated provider needs its own identity in the system, and a signing vendor becomes an operator of the provider's keys, not a substitute for them.
 
 ## The Robocall Mitigation Database
 
@@ -95,11 +102,11 @@ What a provider files and keeps current, as of October 2026:
 
 The FCC has shown it will remove providers in bulk. In December 2024 it ordered 2,411 providers to show cause why they shouldn't be removed for deficient filings (DA 24-1235). It removed 185 in August 2025 (DA 25-694) and over 1,200 on August 25, 2025 (DA 25-737); downstream providers had to stop accepting their traffic by August 27, and a removed provider can refile only with the Bureau's consent. Two further proposals are open as of October 2026: a September 9, 2026 notice on screening new filers, faster removal and re-entry safeguards, and a July 9, 2026 notice on knowing your upstream provider and STIR/SHAKEN.
 
-For the platform, the RMD is two jobs. The first is its own filing, which must describe what the platform actually does; a plan that promises know-your-customer checks the platform doesn't run is a false filing. The second is checking every provider it accepts traffic from: a wholesale customer or upstream partner that drops out of the database must be cut off within the window the order sets, so the check runs daily against the database, not at onboarding only.
+For the platform, the RMD is two jobs. The first is its own filing, which must describe what the platform actually does: a plan that promises know-your-customer checks the platform doesn't run is a false filing. The second is checking every provider it accepts traffic from. A wholesale customer or upstream partner that drops out of the database must be cut off within the window the order sets, so the check runs daily against the database, not only at onboarding.
 
 ## Call Labeling and Branded Calling
 
-What the called party sees is decided by the terminating carrier and its analytics vendor, not by the originating provider. Labels like "Spam Likely" come from analytics over call patterns, complaints and attestation; a provider can't buy its customers out of them, but it can stop sending traffic that earns them and help legitimate customers register their numbers with the analytics vendors.
+The terminating carrier and its analytics vendor decide what the called party sees, not the originating provider. Labels like "Spam Likely" come from analytics over call patterns, complaints and attestation. A provider can't buy its customers out of them, but it can stop sending traffic that earns them and help legitimate customers register their numbers with the analytics vendors.
 
 Branded calling adds a verified name, logo and call reason to the display. CTIA's Branded Calling ID builds on STIR/SHAKEN with Rich Call Data carried in the signed token, with the business vetted by authorized partners. CTIA signed Verizon to its program on September 15, 2025, per Light Reading, which did not confirm a launch date. For the provider, branded calling is a vetting workflow (like texting registration) plus signing with the extra claims, and it only displays on networks that have joined.
 
@@ -114,7 +121,13 @@ A provider chooses how much of the call authentication chain to own:
 | **Upstream signs for you** | The provider has no STIR/SHAKEN identity; an upstream signs as itself | No setup | Not compliant for a provider with its own obligation since September 18, 2025; the upstream's attestation is at best B |
 | **Resell another CPaaS's voice** | The platform is a customer of a voice provider and doesn't originate calls itself | No RMD filing of its own if it isn't a voice service provider | The upstream's rules and attestation govern every call |
 
-My default for a platform that originates calls is its own SPC token and certificate with a signing service it can replace, A attestation only for numbers the platform assigned or verified, B for trunk customers' unverified numbers, and a daily RMD check of every upstream and wholesale customer. I'd only build signing in house once call volume makes the vendor's per-signature cost or availability a measurable problem.
+My default for a platform that originates calls:
+
+- its own SPC token and certificate, with a signing service it can replace;
+- A attestation only for numbers the platform assigned or verified, and B for trunk customers' unverified numbers;
+- a daily RMD check of every upstream and wholesale customer.
+
+I'd only build signing in house once call volume makes the vendor's per-signature cost or availability a measurable problem.
 
 ## How to Build It
 

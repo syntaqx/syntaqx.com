@@ -22,7 +22,7 @@ As of November 2026:
 | **Assurant Global Automotive** | Vehicle protection services and commercial equipment protection | $4,203.8 million of net earned premiums, fees and other income in 2025; renewed partnerships with large dealer groups; its risk factors name credit risk from "dealer obligors in our Global Automotive business" (10-K for 2025) |
 | **Vehicle manufacturers' captive programs** | Manufacturer-branded service contracts | Florida's law lets a motor vehicle manufacturer qualify as a service agreement company with lighter requirements (Fla. Stat. 634.041) |
 
-The pattern: the product is sold by the dealer, administered by a company like Allstate or Assurant, obligated either on the administrator's affiliate (third-party obligor) or on the dealer itself (dealer obligor), and backed by insurance. Assurant's naming of dealer obligors as a credit risk is the point of the distinction: when the dealer is the obligor, the program's security depends on the dealer.
+The pattern: the product is sold by the dealer, administered by a company like Allstate or Assurant, obligated either on the administrator's affiliate (third-party obligor) or on the dealer itself (dealer obligor), and backed by insurance. Assurant naming dealer obligors as a credit risk shows why the distinction matters: when the dealer is the obligor, the program's security depends on the dealer.
 
 ## What the Products Are
 
@@ -102,7 +102,13 @@ My contract terms and numbers. A buyer finances $31,000 on a 72-month retail ins
 
 Check: $18,700 + $1,000 + $4,040 + $1,120 = $24,860, the payoff. Under terms that don't cover the deductible, the waiver would pay $3,540 and the buyer would owe $1,620.
 
-The items that move the number are contract terms, not law: whether past-due payments and fees are excluded, whether the primary deductible is covered and up to what amount, whether a maximum loan-to-value or a dollar cap applies, and whether refunds of other products are credited first. California's statute adds sale-time limits: a seller may not sell a GAP waiver where the amount financed exceeds the waiver's maximum, or where the loan-to-value exceeds the waiver's maximum unless that limit is conspicuously disclosed and the buyer acknowledges in writing that the waiver won't cover the full amount, or where the amount financed is less than 70% of the MSRP (new) or average retail value (used) (Civ. Code 2982.12(a)(5)(B)). The claim system needs the waiver's terms version, the primary settlement, the payoff statement with its components, and the refunds of other products, which is why GAP claims wait for the primary insurer's total loss settlement ([Auto Claims & Total Loss](/books/insurance/auto-claims-and-total-loss#valuation-rules)).
+The items that move the number are contract terms, not law: whether past-due payments and fees are excluded, whether the primary deductible is covered and up to what amount, whether a maximum loan-to-value or a dollar cap applies, and whether refunds of other products are credited first. California's statute adds sale-time limits (Civ. Code 2982.12(a)(5)(B)). A seller may not sell a GAP waiver where:
+
+- the amount financed exceeds the waiver's maximum;
+- the loan-to-value exceeds the waiver's maximum, unless that limit is conspicuously disclosed and the buyer acknowledges in writing that the waiver won't cover the full amount; or
+- the amount financed is less than 70% of the MSRP (new) or average retail value (used).
+
+The claim system needs the waiver's terms version, the primary settlement, the payoff statement with its components, and the refunds of other products, which is why GAP claims wait for the primary insurer's total loss settlement ([Auto Claims & Total Loss](/books/insurance/auto-claims-and-total-loss#valuation-rules)).
 
 ## Refunds on Payoff, Repossession and Total Loss
 
@@ -122,7 +128,7 @@ My numbers. The buyer above bought, on January 15, 2026, a VSC for $2,400 (a 60-
 | VSC (Florida rule, holder cancels) | 90% of unearned pro rata, less claims | $2,400 × 1,096 / 1,826 = $1,440.53; × 90% = $1,296.47; − $300 | **$996.47** |
 | VSC dealer commission returned | Unearned pro rata commission | If the dealer kept $900 of the $2,400 as markup and commission: $900 × 1,096 / 1,826 | **$540.20** owed back by the dealer and agent |
 
-Three facts shape the system. The refund is computed on the full retail price the buyer paid, including the dealer's markup, so the dealer owes back its share; that is a receivable from the dealer, tracked against a dealer that may be slow or gone. The lender usually triggers the refund (it sees the payoff), the administrator computes it, and the money goes to the lender to reduce a balance or to the buyer, which is the reconciliation the CFPB found servicers failing at (Banking & Lending). And the 60-business-day clock in California starts at termination, which the administrator may learn about weeks later unless the lender's payoff event reaches it.
+Three facts shape the system. The refund is computed on the full retail price the buyer paid, including the dealer's markup, so the dealer owes back its share; that is a receivable from the dealer, tracked against a dealer that may be slow or gone. The lender usually triggers the refund (it sees the payoff) and the administrator computes it; the money goes to the lender to reduce a balance or to the buyer, which is the reconciliation the CFPB found servicers failing at (Banking & Lending). And the 60-business-day clock in California starts at termination, which the administrator may learn about weeks later unless the lender's payoff event reaches it.
 
 ## How to Build It
 

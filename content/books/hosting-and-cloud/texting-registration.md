@@ -8,9 +8,9 @@ part = "Communications Platforms"
 tags = ["10dlc", "toll-free", "short-codes", "rcs", "messaging", "registration"]
 +++
 
-In the United States, a business can't simply send texts from a number it leases. The mobile carriers decide which application-to-person (A2P) traffic reaches their subscribers, and since 2020 they have required every sender to be registered: the business itself as a brand, each use as a campaign, each number tied to a campaign, each toll-free number verified, each short code leased and certified. None of this is law. It is a private regime run by the carriers, The Campaign Registry and the short code registry, written down in CTIA's guidelines and enforced by filtering, throughput caps and fines. For a CPaaS it is also a product: the platform collects the registration data, submits it through registries and reviewers it doesn't control, waits days or weeks for answers, passes the fees through, and keeps every number's traffic within what its campaign says. A store sending marketing texts meets the regime from the other side, in the Commerce volume's [SMS Law for a Store](/books/commerce/email-sms-and-lifecycle#sms-law-for-a-store).
+In the United States, a business can't simply send texts from a number it leases. The mobile carriers decide which application-to-person (A2P) traffic reaches their subscribers, and since 2020 they have required every sender to be registered: the business as a brand, each use as a campaign, each number tied to a campaign, each toll-free number verified, each short code leased and certified. None of this is law. It is a private regime run by the carriers, The Campaign Registry and the short code registry, written down in CTIA's guidelines and enforced by filtering, throughput caps and fines. For a CPaaS it is also a product. The platform collects the registration data, submits it to registries and reviewers it doesn't control, waits days or weeks for answers, passes the fees through, and keeps every number's traffic within what its campaign says. A store sending marketing texts meets the regime from the other side, in the Commerce volume's [SMS Law for a Store](/books/commerce/email-sms-and-lifecycle#sms-law-for-a-store).
 
-This chapter covers registration from the platform's side: how the regime grew, the 10DLC brand and campaign model with its vetting and throughput, registering a platform's own customers as an ISV, toll-free verification, short codes, RCS business messaging, what each costs, and how to model it. The carrier rules a sender must follow when writing messages (message types, opt-in and opt-out wording) are the playbook's [Texting: The Carrier Layer](/docs/compliance/consumer-contact#texting-the-carrier-layer), and what per-tenant registration means for an application is [Multi-Tenant Senders](/docs/building-blocks/notifications#multi-tenant-senders). Sending and enforcement once a campaign is approved is [Sending a Text](/books/hosting-and-cloud/sending-a-text).
+This chapter covers registration from the platform's side. The carrier rules a sender follows when writing messages (message types, opt-in and opt-out wording) are the playbook's [Texting: The Carrier Layer](/docs/compliance/consumer-contact#texting-the-carrier-layer), and what per-tenant registration means for an application is [Multi-Tenant Senders](/docs/building-blocks/notifications#multi-tenant-senders). Sending and enforcement once a campaign is approved is [Sending a Text](/books/hosting-and-cloud/sending-a-text).
 
 ## How the Providers Do It
 
@@ -24,7 +24,7 @@ Every US CPaaS runs the same registrations through the same registries; they dif
 | **Plivo** | 10DLC, toll-free and short code registration | Lists RCS prices alongside SMS | Short code and RCS list prices |
 | **Microsoft (Azure Communication Services)** | Toll-free verification with a program brief "automatically sent to the toll-free messaging aggregator for review" | Its own | Review "can typically take between five to six weeks" |
 
-The common pattern: the platform is registered with The Campaign Registry as a Campaign Service Provider (CSP), every customer brand goes through it, and the platform's dashboard is a front end for external review queues it can't speed up.
+In each case the platform is registered with The Campaign Registry as a Campaign Service Provider (CSP), every customer brand goes through it, and the platform's dashboard is a front end for external review queues it can't speed up.
 
 ## How It Got Here
 
@@ -49,7 +49,7 @@ The regime grew in layers, each one the carriers' answer to spam on a different 
 | March 18, 2026 | Twilio starts rolling out MMS rate limits tied to trust score, replacing a fixed account cap | MMS throughput by brand quality | Another dimension of throughput |
 | September 15, 2026 | Toll-free verification requires privacy policy and terms URLs on new submissions (Twilio) | Disclosures reviewers can check | More rejections for incomplete submissions |
 
-What the table shows is a steady move from "send, and the carriers will filter" to "register first, or nothing is delivered." Each step closed the path the previous one left open: short codes were vetted from the start, ten-digit numbers were the unvetted alternative until 10DLC, toll-free was the alternative until verification, and brand verification tightened once brands began claiming identities they didn't own.
+The regime moved steadily from "send, and the carriers will filter" to "register first, or nothing is delivered." Each step closed the path the previous one left open: short codes were vetted from the start, ten-digit numbers were the unvetted alternative until 10DLC, toll-free was the alternative until verification, and brand verification tightened once brands began claiming identities they didn't own.
 
 ## 10DLC: Brands and Campaigns
 
@@ -70,7 +70,7 @@ Use cases split into Standard (two-factor authentication, account notifications,
 
 ### Vetting and Trust Scores
 
-A brand's identity is checked when it registers; a brand that wants more throughput buys secondary vetting from a vetting partner, which returns a score from 1 to 100. The score sets throughput on two carriers, which publish different shapes of limit. Telnyx's tables, as of October 2026:
+A brand's identity is checked when it registers. A brand that wants more throughput buys secondary vetting from a vetting partner, which returns a score from 1 to 100. The score sets throughput on two carriers, which express their limits differently. Telnyx's tables, as of October 2026:
 
 | Vetting score | AT&T, per campaign (SMS messages per minute) | T-Mobile, per brand (segments per day) |
 | --- | --- | --- |
@@ -83,11 +83,11 @@ A brand's identity is checked when it registers; a brand that wants more through
 
 AT&T also lists fixed rates for some special use cases (Social at 9,000 a minute, Political at 4,500). Verizon publishes no 10DLC throughput numbers and filters on content. T-Mobile's caps count segments, not messages, so a long or emoji-laden message uses several ([Sending a Text](/books/hosting-and-cloud/sending-a-text#segments-and-encoding)). A brand that needs more than 200,000 a day on T-Mobile applies for a Special Business Review, which Telnyx lists at $5,000 and "currently waived". Twilio added MMS limits by trust score in March 2026: on each major carrier, a score of 75 or more allows up to 40 MMS a second, 50 to 74 up to 20, under 50 up to 5, and Sole Proprietor 0.5 a second per number.
 
-Throughput is therefore an output of registration. The platform stores the score and the limits each carrier derived from it, and its sender enforces them; a brand rescored after a vetting appeal gets new limits from a date.
+So throughput is an output of registration. The platform stores the score and the limits each carrier derived from it, and its sender enforces them. A brand rescored after a vetting appeal gets new limits from a date.
 
 ### Authentication+
 
-Authentication+ is TCR's check that the person registering a brand controls it. Introduced on October 17, 2024 and mandatory for public for-profit brands, it sends a verification email to an address on the brand's own domain. A reseller notice of the August 2025 changes describes Authentication+ 2.0: mandatory for public and new nonprofit brands from August 7, 2025, generic mailbox domains not accepted, the link valid for seven days, the process to be finished within 30 days, and failed or expired attempts charged. Bandwidth says Authentication+ will apply to all brands after January 21, 2027. For the platform, it is another asynchronous step with a human on the other end, and the most common reason a brand sits in "pending" for weeks.
+Authentication+ is TCR's check that the person registering a brand controls it. Introduced on October 17, 2024 and mandatory for public for-profit brands, it sends a verification email to an address on the brand's own domain. Authentication+ 2.0, per a reseller notice of the August 2025 changes, is mandatory for public and new nonprofit brands from August 7, 2025. It doesn't accept generic mailbox domains, the link is valid for seven days, the process must be finished within 30 days, and failed or expired attempts are charged. Bandwidth says Authentication+ will apply to all brands after January 21, 2027. For the platform, it is another asynchronous step with a human on the other end, and the most common reason a brand sits in "pending" for weeks.
 
 ### Registering Your Customers: the ISV Model
 
@@ -119,24 +119,24 @@ TCR publishes its fees to CSPs. Its "Fees and Pricing General Guide," last updat
 | Monthly, Agents and Franchises | $30.00 |
 | Monthly, Platform Free Trial | $0.00 |
 
-Telnyx's table matches the brand and campaign fees and adds $15 per campaign vetting review (the carriers' review, separate from brand vetting) and a $50 Number Pool request for campaigns with 50 or more numbers. Providers decide whether to pass these through at cost, as Telnyx says it does, or to price them, as Bandwidth does ($9 per brand and $20 a month for a standard campaign). Either way they are pass-through or regulatory SKUs in the platform's catalog, effective-dated, because TCR has changed them at least twice since launch.
+Telnyx's table matches the brand and campaign fees and adds $15 per campaign vetting review (the carriers' review, separate from brand vetting) and a $50 Number Pool request for campaigns with 50 or more numbers. Providers either pass these through at cost, as Telnyx says it does, or set their own prices, as Bandwidth does ($9 per brand and $20 a month for a standard campaign). Either way they belong in the platform's catalog as effective-dated pass-through or regulatory SKUs, because TCR has changed them at least twice since launch.
 
 ## Toll-Free Verification
 
-Toll-free numbers can text, and until late 2023 they were the easy alternative to 10DLC. Verification closed that: a toll-free number must be verified for its business and use case before US carriers deliver its messages. Twilio's changelog dates the blocks: from November 8, 2023, messages from toll-free numbers neither verified nor pending were blocked (error 30032, or 30007 when filtered as spam on a verified number), and from January 31, 2024 numbers still pending verification were blocked too. Blocked messages are still billed.
+Toll-free numbers can text, and until late 2023 they were the easy alternative to 10DLC. Verification closed that: US carriers now deliver a toll-free number's messages only once it is verified for its business and use case. Twilio's changelog dates the blocks. From November 8, 2023, messages from toll-free numbers neither verified nor pending were blocked (error 30032, or 30007 when filtered as spam on a verified number), and from January 31, 2024 numbers still pending verification were blocked too. Blocked messages are still billed.
 
 A verification submission carries the business name and address, a contact, the use case and sample messages, the opt-in flow with proof (a screenshot or URL), expected monthly volume, and since 2026:
 
 - **A business registration number** for new submissions from February 17, 2026, for every business type except sole proprietors. Telnyx's API takes `businessRegistrationNumber`, `businessRegistrationType` (EIN, CRA, Companies House, ABN, VAT, or SSN for sole proprietors) and `businessRegistrationCountry` (ISO alpha-2), and optional fields for age-gated content and opt-in keywords. (Telnyx's own page gives both February 1 and February 17.)
 - **Privacy policy and terms URLs,** required on new submissions from September 15, 2026 per Twilio's changelog; a terms page that doesn't state message rates, frequency and opt-out instructions is rejected (Twilio error 30493).
 
-Review goes to the toll-free messaging aggregator, which the providers' public pages don't name: Bandwidth submits the brief "to the Toll-Free Messaging Aggregator on your behalf," and Microsoft's documentation says the same. Telnyx says review typically takes one to two weeks; Microsoft says five to six. A verified toll-free number gets up to 20 messages a second on Telnyx. Text enablement itself (which provider may send on the number) is a separate record in Somos's TSS Registry.
+Review goes to the toll-free messaging aggregator, which the providers' public pages don't name. Bandwidth submits the brief "to the Toll-Free Messaging Aggregator on your behalf," and Microsoft's documentation says the same. Telnyx says review typically takes one to two weeks; Microsoft says five to six. A verified toll-free number gets up to 20 messages a second on Telnyx. Text enablement itself (which provider may send on the number) is a separate record in Somos's TSS Registry.
 
 ## Short Codes
 
-Short codes are five- and six-digit numbers leased from the Common Short Code Administration (CSCA, "The Short Code Registry is a service mark of CTIA"). They carry the highest throughput and the heaviest process. CSCA's leasing page says random codes are "less expensive" than Select codes (the registry's term for a code the lessee chooses) and that leases are "typically three, six, nine, or 12 months"; its FAQ gives the lease rates as $1,000 a month for a Select code and $500 a month for a Random one, for three, six or 12 months, paid in full before activation and non-refundable (as of October 2026). Setup and per-message costs come from the provider on top. CSCA recommends the CTIA Short Code Monitoring Handbook (version 1.9) when preparing a use case.
+Short codes are five- and six-digit numbers leased from the Common Short Code Administration (CSCA; "The Short Code Registry" is a CTIA service mark). They carry the highest throughput and the heaviest process. CSCA's leasing page says random codes are "less expensive" than Select codes (the registry's term for a code the lessee chooses) and that leases are "typically three, six, nine, or 12 months". Its FAQ, as of October 2026, puts the lease at $1,000 a month for a Select code and $500 a month for a Random one, for three, six or 12 months, paid in full before activation and non-refundable. The provider's setup and per-message costs come on top. CSCA recommends the CTIA Short Code Monitoring Handbook (version 1.9) when preparing a use case.
 
-Bandwidth publishes its process, which matches the shape across providers:
+Bandwidth publishes its process, which has the same shape as other providers':
 
 - An internal risk review of one to two business days.
 - A campaign brief compliance review of up to three weeks.
@@ -149,9 +149,9 @@ Carriers audit live short code programs against the handbook, and a failed audit
 
 ## RCS Business Messaging
 
-RCS (Rich Communication Services) gives business messages branding, rich cards, suggested replies and read receipts, sent to the phone's default messaging app, falling back to SMS where RCS isn't available. A business sends through an RBM agent, which has its own launch process: third-party brand vetting (a verification email from Aegis, per Vibes's FAQ), carrier review of the program, and Google's own "review, vetting, and certification." Vibes likens it to the US short code process and says carrier compliance rules are the same as for short codes. TCR lists a $50 RCS vet.
+RCS (Rich Communication Services) gives business messages branding, rich cards, suggested replies and read receipts in the phone's default messaging app, and falls back to SMS where RCS isn't available. A business sends through an RBM agent, which has its own launch process: third-party brand vetting (a verification email from Aegis, per Vibes's FAQ), carrier review of the program, and Google's own "review, vetting, and certification." Vibes likens it to the US short code process and says carrier compliance rules are the same as for short codes. TCR lists a $50 RCS vet.
 
-Billing follows Google's categories. On November 20, 2025 Google combined the legacy "Basic Message" (an A2P message with "only text with 160 characters or less") and "Single Message" categories into one Non-conversational category, leaving Conversational and Non-conversational; existing agents migrate from March 16, 2026. Providers then price per segment or per message: Plivo lists RCS Rich at $0.0077 a segment and RCS Rich Media at $0.018 a message, as of October 2026. Apple added RCS to Messages in iOS 18 (September 16, 2024), and Vibes notes that agents render differently on Apple and Google devices.
+Billing follows Google's categories. On November 20, 2025 Google merged the legacy "Basic Message" (an A2P message with "only text with 160 characters or less") and "Single Message" categories into one Non-conversational category, leaving two: Conversational and Non-conversational. Existing agents migrate from March 16, 2026. Providers then price per segment or per message: Plivo lists RCS Rich at $0.0077 a segment and RCS Rich Media at $0.018 a message, as of October 2026. Apple added RCS to Messages in iOS 18 (September 16, 2024), and Vibes notes that agents render differently on Apple and Google devices.
 
 ## The Alternatives
 
@@ -168,7 +168,7 @@ My default for a platform's customers is 10DLC for anything conversational or lo
 
 ## How to Build It
 
-The chapter adds brands, campaigns, campaign number assignments, toll-free verifications, short code programs and the external review trail to [the core data model](/books/hosting-and-cloud/hosting-and-cloud-business#the-core-data-model). Each registration is a `resources` row of kind `sender_identity` with a `sender_identities` side row whose `channel` says what it is (`sms_brand`, `sms_campaign`, `toll_free_verification`, and for short code programs and RCS agents `short_code_program` and `rcs_agent`), so holds, abuse cases and audit attach to it like any other resource:
+The chapter adds brands, campaigns, campaign number assignments, toll-free verifications, short code programs and the external review trail to [the core data model](/books/hosting-and-cloud/hosting-and-cloud-business#the-core-data-model). Each registration is a `resources` row of kind `sender_identity` with a `sender_identities` side row whose `channel` says what it is (`sms_brand`, `sms_campaign`, `toll_free_verification`, and for short code programs and RCS agents `short_code_program` and `rcs_agent`):
 
 ```sql
 CREATE TABLE sms_brands (                -- side table: sender_identities.channel = 'sms_brand'
@@ -270,9 +270,9 @@ CREATE TABLE registration_reviews (      -- every submission to an external revi
 
 Notes on the sketch:
 
-- **Registrations are resources.** A brand, a campaign, a toll-free verification and a short code program each have an owner, a lifecycle, a cost and a reputation, and can be suspended. Making them `resources` gives them holds, abuse cases and audit for free.
+- **Registrations are resources.** A brand, a campaign, a toll-free verification and a short code program each have an owner, a lifecycle, a cost and a reputation, and can be suspended. As `resources`, they get holds, abuse cases and audit like any other resource.
 - **The brand records whose it is.** `registered_for_account` is the ISV's customer: the account that answers for the brand, even when the ISV's account pays.
-- **Numbers belong to one campaign at a time,** enforced by the exclusion constraint; moving a number between campaigns closes one range and opens another, so a message can always be traced to the campaign it was sent under.
+- **Numbers belong to one campaign at a time,** enforced by the exclusion constraint. Moving a number between campaigns closes one range and opens another, so a message can always be traced to the campaign it was sent under.
 - **Limits are stored as granted.** `carrier_limits` holds what each carrier derived from the score at approval, because the sender enforces those numbers, not the score ([Sending a Text](/books/hosting-and-cloud/sending-a-text#throughput)).
 - **Every submission is kept exactly as sent.** `registration_reviews` is append-only: the payload, the reviewer, the result and its codes. Resubmissions are new rows. "Why was this campaign rejected three times?" and "what did we tell the carrier?" are queries, and the most common rejection codes become validation in the registration form.
 - **Fees are usage of a SKU.** Registration, vetting, Authentication+ attempts (successful or failed) and monthly campaign fees rate against pass-through SKUs, so a customer's invoice shows what the registries charged.

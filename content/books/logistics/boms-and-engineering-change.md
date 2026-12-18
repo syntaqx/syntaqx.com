@@ -75,7 +75,7 @@ Effectivity says when a structure applies. The common kinds:
 - **Date effectivity:** a version valid from one date to another. It's the default in every ERP above, and Odoo's ECO applies "At Date" or "As soon as possible," when an authorized user applies the changes.
 - **Quantity effectivity:** a version valid for a quantity band, in Dynamics 365's constraints; useful when a large order is built differently from a small one.
 - **Site effectivity:** a version valid at one plant.
-- **Serial or lot effectivity:** a change that applies from a given unit or lot onward, used where each unit's configuration must be known (aircraft, vehicles, medical devices). Oracle E-Business Suite documents it as model/unit effectivity, "also known as end item serial effectivity," for "highly configured or make-to-order or engineer-to-order" manufacturers: a change is cut in "at a specific deliverable end item," for one unit number or "a contiguous block of model/unit numbers," at "any level in the bill of material structure," and it "does not use date to control effectivity." Such items must be under serial control, and an item can't be both model/unit effective and date effective. Where it is needed, the effectivity has to be checked at the unit, not the date.
+- **Serial or lot effectivity:** a change that applies from a given unit or lot onward, used where each unit's configuration must be known (aircraft, vehicles, medical devices). Where it is needed, effectivity has to be checked at the unit, not the date. Oracle E-Business Suite documents it as model/unit effectivity, "also known as end item serial effectivity," for "highly configured or make-to-order or engineer-to-order" manufacturers. A change is cut in "at a specific deliverable end item," for one unit number or "a contiguous block of model/unit numbers," at "any level in the bill of material structure," and it "does not use date to control effectivity." Such items must be under serial control, and an item can't be both model/unit effective and date effective.
 
 Two decisions sit under every effectivity design:
 
@@ -84,7 +84,9 @@ Two decisions sit under every effectivity design:
 
 ## Engineering Change
 
-A change starts as a request and becomes an order. Arena's steps for handling an engineering change request are to gather supporting material, check the change is in scope, assess its priority, approve or reject it, and decide the course of action; an approved change becomes an engineering change order (ECO), which "outlines new product designs or proposed changes to existing designs," "lists all affected parts and assemblies," and is reviewed by "internal product teams and their external supply chain partners." Dynamics 365 runs both requests and orders "that workflows support," with readiness checks that stop a product version being activated before its required data is in; Odoo moves ECOs through stages configured per ECO type, where verification stages "require approval before the revised changes can be applied" and, when the changes are applied, archives the original so that "the revised BoM becomes the new production BoM."
+A change starts as a request and becomes an order. Arena's steps for an engineering change request are to gather supporting material, check the change is in scope, assess its priority, approve or reject it, and decide the course of action. An approved change becomes an engineering change order (ECO), which "outlines new product designs or proposed changes to existing designs," "lists all affected parts and assemblies," and is reviewed by "internal product teams and their external supply chain partners."
+
+Dynamics 365 runs both requests and orders "that workflows support," with readiness checks that stop a product version being activated before its required data is in. Odoo moves ECOs through stages configured per ECO type. Its verification stages "require approval before the revised changes can be applied"; applying the changes archives the original so that "the revised BoM becomes the new production BoM."
 
 What an ECO has to carry for the rest of the supply chain:
 
@@ -94,7 +96,7 @@ What an ECO has to carry for the rest of the supply chain:
 - **Approvals,** in sequence, by role.
 - **The reason,** which quality and recalls later read.
 
-My convention: a part's revision changes when the change is compatible (form, fit and function unchanged, so old and new interchange), and a new part number is issued when they don't. No standard cited here fixes the rule and each company writes its own; whatever it is, I store its outcome on the ECO line (`interchangeable`), because MRP must not net stock of an old, non-interchangeable part against demand for the new one.
+My convention: a part's revision changes when the change is compatible (form, fit and function unchanged, so old and new interchange), and a new part number is issued when they don't. No standard cited here fixes the rule, so each company writes its own. Whatever it is, I store its outcome on the ECO line (`interchangeable`), because MRP must not net stock of an old, non-interchangeable part against demand for the new one.
 
 ## From PLM to the ERP
 
@@ -239,7 +241,7 @@ WHERE line_type NOT IN ('phantom', 'by_product', 'co_product')
 GROUP BY item_id;
 ```
 
-That is one level of real demand (with phantoms flattened), which is what a work order's material list needs; MRP explodes level by level with netting in between, which is why the full multi-level explosion lives in [MRP, Scheduling & Work Orders](/books/logistics/production-planning#the-mrp-explosion). A plant-specific version, where one exists, should win over the any-plant one; ranking by `facility_id IS NULL` and keeping the first per parent is the refinement.
+That is one level of real demand (with phantoms flattened), which is what a work order's material list needs. MRP explodes level by level with netting in between, so the full multi-level explosion lives in [MRP, Scheduling & Work Orders](/books/logistics/production-planning#the-mrp-explosion). A plant-specific version, where one exists, should win over the any-plant one; ranking by `facility_id IS NULL` and keeping the first per parent is the refinement.
 
 ## Auditing
 

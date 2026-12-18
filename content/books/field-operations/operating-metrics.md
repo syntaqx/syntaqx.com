@@ -7,7 +7,9 @@ part = "Running the Platform"
 tags = ["field-operations", "metrics", "analytics", "retention", "data-pipelines", "reporting"]
 +++
 
-Every field operations business is run from a short list of numbers: did the work get done the first time, did the technician arrive when promised, how much of the paid day was spent working, did the job cost what it was priced at, how many visits turned into sales, how many customers stayed, how much money is still owed, and how safely the trucks were driven. The platform produces every input as a side effect of running the business. The hard part is that each number has a dozen reasonable definitions, and the same branch can look excellent or failing depending on which denominator a report uses. When a technician's commission, a manager's bonus, a commercial customer's SLA credit or a buyer's valuation depends on the number, the definition is a contract. This chapter covers those metrics across recurring routes, repair and install work, commercial contracts and delivery, with formulas you can adopt. How to define a metric once, version it and compute it without slowing the product is general practice, in [One Definition per Metric](/docs/data/data-pipelines#one-definition-per-metric); what follows is the field-specific part. The same discipline for a store's numbers (conversion, AOV, contribution margin, sell-through, inventory turns, return rate) is the Commerce volume's [Commerce Metrics](/books/commerce/commerce-metrics).
+Every field operations business is run from a short list of numbers: did the work get done the first time, did the technician arrive when promised, how much of the paid day was spent working, did the job cost what it was priced at, how many visits turned into sales, how many customers stayed, how much money is still owed, and how safely the trucks were driven. The platform produces every input as a side effect of running the business.
+
+The hard part is that each number has a dozen reasonable definitions, and the same branch can look excellent or failing depending on which denominator a report uses. When a technician's commission, a manager's bonus, a commercial customer's SLA credit or a buyer's valuation depends on the number, the definition is a contract. This chapter gives formulas you can adopt for recurring routes, repair and install work, commercial contracts and delivery. Defining a metric once, versioning it and computing it without slowing the product is general practice, in [One Definition per Metric](/docs/data/data-pipelines#one-definition-per-metric); what follows is the field-specific part. The same discipline for a store's numbers (conversion, AOV, contribution margin, sell-through, inventory turns, return rate) is the Commerce volume's [Commerce Metrics](/books/commerce/commerce-metrics).
 
 ## Why the Same Metric Disagrees
 
@@ -65,7 +67,7 @@ arrival_window_adherence =
   / count(visits with a promised window and a recorded arrival)
 ```
 
-Report early and late separately (an early arrival at a customer who isn't home is a failed visit in disguise), and use the arrival the platform observed (geofence entry or check-in at the location) over a tapped status. FieldRoutes' Route Summary flags a check-in more than a mile from the appointment's location and a recorded time that differs from check-in by more than two minutes; the same checks belong in your arrival fact before it feeds a metric. Visits with no window (anytime routes) are excluded from the denominator, not counted as on time. The window is stored as local time at the property with its time zone ([Time & Date Formats](/docs/fundamentals/time)) and converted to instants once, in the fact.
+Report early and late separately, because an early arrival at a customer who isn't home is a failed visit in disguise. Use the arrival the platform observed (geofence entry or check-in at the location) over a tapped status, and check it: FieldRoutes' Route Summary flags a check-in more than a mile from the appointment's location and a recorded time that differs from check-in by more than two minutes; the same checks belong in your arrival fact before it feeds a metric. Visits with no window (anytime routes) are excluded from the denominator, not counted as on time. The window is stored as local time at the property with its time zone ([Time & Date Formats](/docs/fundamentals/time)) and converted to instants once, in the fact.
 
 **Actual vs scheduled duration** is the planning metric. FieldRoutes reports the average difference between actual on-site time and scheduled duration, with flags for "left early" and "stayed long" and a fluctuation flag above 30%. Scheduled durations that run consistently short break every downstream route ([Route Optimization](/books/field-operations/route-optimization)); feed the actuals back into duration estimates per service type and property size.
 
@@ -98,7 +100,11 @@ Exclude re-services and no-charge callbacks from production value, or a technici
 
 ## Sales and Memberships
 
-**Close rate** (conversion rate) in ServiceTitan's Dispatch Pro is jobs sold above the sold threshold divided by jobs completed, excluding recall and warranty jobs. **Average ticket** is the technician's "Job Avg," the total income from completed jobs divided by all completed, convertible jobs, and Dispatch Pro compares it with the job type's median average ticket and multiplies the two into a technician job score. That design is worth copying: comparing a technician with the median for the job types they ran removes the advantage of being dispatched the lucrative calls. **Replacement rate** is ServiceTitan's "Rep. Rate," completed jobs whose total passes both the sold threshold and a separate service/replacement threshold, over all completed jobs. On replacement work (a furnace, a water heater, a pool heater) report it per diagnostic visit next to close rate, because a technician who recommends replacement on every old unit closes big tickets and loses customers who needed a repair.
+**Close rate** (conversion rate) in ServiceTitan's Dispatch Pro is jobs sold above the sold threshold divided by jobs completed, excluding recall and warranty jobs.
+
+**Average ticket** is the technician's "Job Avg," the total income from completed jobs divided by all completed, convertible jobs, and Dispatch Pro compares it with the job type's median average ticket and multiplies the two into a technician job score. That design is worth copying: comparing a technician with the median for the job types they ran removes the advantage of being dispatched the lucrative calls.
+
+**Replacement rate** is ServiceTitan's "Rep. Rate," completed jobs whose total passes both the sold threshold and a separate service/replacement threshold, over all completed jobs. On replacement work (a furnace, a water heater, a pool heater) report it per diagnostic visit next to close rate, because a technician who recommends replacement on every old unit closes big tickets and loses customers who needed a repair.
 
 **Membership conversion** is the share of eligible visits where a non-member bought a membership or service agreement. ServiceTitan doesn't publish a formula for it. A workable definition:
 
@@ -140,7 +146,9 @@ Door-to-door teams run a [funnel](/docs/telemetry/product-analytics#funnels) ins
 
 Two chapters produce these inputs: [The Contact Center](/books/field-operations/contact-center) classifies every call as booked, unbooked, excused or abandoned, and [Marketing & Lead Sources](/books/field-operations/marketing-and-lead-sources) ties each lead to a source, a campaign and its spend. The definitions live here so the CSR scorecard, the marketing dashboard and the commission run read the same numbers.
 
-**Booking rate** measures the phone, not the truck. ServiceTitan's legacy dashboard defines inbound call booking rate as "the percent of call leads that are booked into jobs," where a call lead is a call of at least 60 seconds or one marked as a lead; its Voice Intelligence version, which replaces the legacy number on Max accounts, is "the percentage of bookable calls that resulted in a booked job." Both leave out calls that were never a chance to book. I call mine **booked-call rate** to keep it apart from a scheduler's bookings:
+**Booking rate** measures the phone, not the truck. ServiceTitan's legacy dashboard defines inbound call booking rate as "the percent of call leads that are booked into jobs," where a call lead is a call of at least 60 seconds or one marked as a lead; its Voice Intelligence version, which replaces the legacy number on Max accounts, is "the percentage of bookable calls that resulted in a booked job."
+
+Both leave out calls that were never a chance to book. I call mine **booked-call rate** to keep it apart from a scheduler's bookings:
 
 ```text
 booking_rate (booked_call_rate) =
@@ -149,7 +157,9 @@ booking_rate (booked_call_rate) =
   -- excused and abandoned calls are in neither term
 ```
 
-A call is booked when a work order was booked on the call; a callback that books tomorrow is credited to the outbound call, not retroactively to the inbound one. Unbooked is a lead call that didn't book, with its reason (price, no availability, out of area, just shopping); excused is a call that was never an opportunity (a vendor, a wrong number, a job applicant). What makes a call a lead, who may excuse it and what counts as booked are versioned settings, described in [Call Outcomes and Booking Rate](/books/field-operations/contact-center#call-outcomes-and-booking-rate). Report it per CSR, queue, brand and campaign, with human and AI-answered calls separate on the same definition ([AI in Field Operations](/books/field-operations/ai-in-field-operations)), and by unbooked reason: a rise in `out_of_area` is a marketing problem, not a CSR one.
+A call is booked when a work order was booked on the call; a callback that books tomorrow is credited to the outbound call, not retroactively to the inbound one. Unbooked is a lead call that didn't book, with its reason (price, no availability, out of area, just shopping); excused is a call that was never an opportunity (a vendor, a wrong number, a job applicant). What makes a call a lead, who may excuse it and what counts as booked are versioned settings, described in [Call Outcomes and Booking Rate](/books/field-operations/contact-center#call-outcomes-and-booking-rate).
+
+Report it per CSR, queue, brand and campaign, with human and AI-answered calls separate on the same definition ([AI in Field Operations](/books/field-operations/ai-in-field-operations)), and by unbooked reason: a rise in `out_of_area` is a marketing problem, not a CSR one.
 
 **Answering metrics** say how well calls are answered, and vendors define them differently in ways that move the numbers:
 
@@ -206,7 +216,9 @@ The definitions that work for field service:
 - **Recovery rate** = failed amounts later recovered ÷ failed amounts, by channel (retry, dunning, technician, agency) and with days to recovery, from the channel recorded on each recovered payment ([Collections & Retention](/books/field-operations/collections-and-retention#retries-how-the-platforms-do-it)).
 - **Save rate** = cancellation requests ending `saved` ÷ cancellation requests received, by offer and by reason, with the 90-day survival of saved agreements beside it. A saved request is not churn, but it is a signal, and the offer's cost belongs next to it ([Retention Offers and Saves](/books/field-operations/collections-and-retention#retention-offers-and-saves)).
 
-Two field-specific cautions. Cancellations before activation, including inside the cooling-off window, are `cancelled`, not churn: the agreement never became `active`, and counting them inflates churn in exactly the months door-to-door sales peak. They belong in the sales funnel. And seasonal plans (lawn rounds, mosquito, pool opening and closing) go quiet every year by design, but they don't end: the off-season is the recurrence's season, and the agreement stays `active` through it unless its term ends there. A quiet winter is not churn, so count a seasonal agreement as churned only when it is `terminated`, and measure seasonal retention season over season.
+Two field-specific cautions. Cancellations before activation, including inside the cooling-off window, are `cancelled`, not churn: the agreement never became `active`, and counting them inflates churn in exactly the months door-to-door sales peak. They belong in the sales funnel.
+
+Seasonal plans (lawn rounds, mosquito, pool opening and closing) go quiet every year by design, but they don't end: the off-season is the recurrence's season, and the agreement stays `active` through it unless its term ends there. A quiet winter is not churn, so count a seasonal agreement as churned only when it is `terminated`, and measure seasonal retention season over season.
 
 Attribution of a termination to a technician ("last to service before cancellation") is useful for coaching and dangerous for pay: a customer who moves away is not the last technician's fault. Use it on voluntary terminations with a service reason only.
 
@@ -228,7 +240,15 @@ Metrics that drive pay and SLA credits need a pipeline that is complete, replaya
 
 ![The metrics pipeline: platform database changes captured from the log into an append-only raw layer, then staging and marts, then one set of metric definitions feeding dashboards, commission runs, in-app scorecards and customer exports.](/diagrams/fo-operating-metrics-pipeline.svg "Metrics are defined once, after the marts, and every consumer reads the same definition, so the dashboard and the commission run cannot disagree.")
 
-The core marts are a visit fact (one row per visit with scheduled, arrived, completed and cancelled times, window, technician, route, service type and production value), a route-day fact (clock in and out, drive, on-site, miles), a work order fact for first-time fix, SLA and job cost (callback link, holds, clock start, pauses, estimated and actual cost), an agreement history (one row per agreement state interval) and a ledger-based AR fact. The visit and work order facts are derived from the canonical `visits` and `work_orders` models, with the columns metrics need:
+The core marts:
+
+- **A visit fact:** one row per visit with scheduled, arrived, completed and cancelled times, window, technician, route, service type and production value.
+- **A route-day fact:** clock in and out, drive, on-site, miles.
+- **A work order fact** for first-time fix, SLA and job cost: callback link, holds, clock start, pauses, estimated and actual cost.
+- **An agreement history:** one row per agreement state interval.
+- **A ledger-based AR fact.**
+
+The visit and work order facts are derived from the canonical `visits` and `work_orders` models, with the columns metrics need:
 
 ```sql
 -- One row per visit; the route day is the branch's business date

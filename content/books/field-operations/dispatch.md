@@ -10,7 +10,7 @@ tags = ["field-operations", "dispatch", "telematics", "tracking", "operations"]
 
 [Route Optimization](/books/field-operations/route-optimization) produces a plan. Dispatch is what happens to it once technicians start their trucks. By mid-morning on most days a technician has called in sick, a water heater install has run two hours long, two customers weren't home, a restaurant's walk-in cooler has failed under a four-hour response contract, a part isn't on the truck, and a storm is building over the west side of the branch. The optimizer wrote the first draft; the dispatcher keeps it true for the rest of the day, and the customer judges the company by whether anyone told them what changed.
 
-What makes dispatch hard is that it's real-time work on shared state: the office, the technician's app, the optimizer, telematics devices and the customer's phone all change the same visits at once, over unreliable networks. The system's job is to make each change fast, valid and visible, and to remember all of it.
+Dispatch is hard because it's real-time work on shared state: the office, the technician's app, the optimizer, telematics devices and the customer's phone all change the same visits at once, over unreliable networks. The system's job is to make each change fast, valid and visible, and to remember all of it.
 
 ## The Dispatcher's Day
 
@@ -51,7 +51,7 @@ The states, the end states and their reasons are the volume's canonical ones, de
 
 Dynamics 365 keeps the split between the work and the visit explicit: work orders and bookings have independent lifecycles, and booking transitions drive the work order (Traveling sets it In Progress). Copy that separation. A furnace repair can need a diagnostic visit and a second visit when the part arrives; a visit can fail without the work being cancelled.
 
-**Unassigning** a visit is not **cancelling** the work, the same split Dynamics 365 draws between a booking and its work order. Unassigning ends that visit, with the company as the actor, and returns its work order to the pool with the reason; the customer still has work owed and an appointment to rebook. Cancelling the work order ends it.
+For the same reason, **unassigning** a visit is not **cancelling** the work. Unassigning ends that visit, with the company as the actor, and returns its work order to the pool with the reason; the customer still has work owed and an appointment to rebook. Cancelling the work order ends it.
 
 Each transition is a row, not just a new value on the visit:
 

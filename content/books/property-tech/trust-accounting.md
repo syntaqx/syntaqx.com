@@ -10,7 +10,7 @@ tags = ["property-tech", "trust-accounting", "general-ledger", "reconciliation",
 
 Most of the money in a property manager's bank accounts isn't the manager's. Rent belongs to owners until their bills and fees are paid; security deposits belong to residents until move-out; prepaid rent belongs to nobody yet. State law calls this money held in trust, and it gives the manager three duties that shape the whole accounting system: keep it separate from the manager's own money, know at every moment exactly whose each dollar is, and prove both every month in a form a regulator can audit. A shortage in a trust account is not a bookkeeping error to fix next month. It means one owner's or resident's money was spent on someone else, which regulators treat as conversion, and the broker's license is what's at stake.
 
-This chapter covers where the money sits and how the books are kept: trust and deposit account rules by state, the three-way reconciliation that proves the trust account, negative balances and why they're the most common finding, what real estate commission audits look at, general ledgers per legal entity with a shared chart of accounts, and unclaimed property. The generic mechanics (double entry, append-only records, bank file imports, matching and breaks) come from the playbook and the Payments volume, and this chapter links to them rather than repeating them: [Payment States & Ledgers](/docs/money/payment-states#double-entry-ledger), [Accounting & Revenue Recognition](/docs/money/accounting), [Ledger & Reconciliation at Provider Scale](/books/payments/ledger-and-reconciliation) and [Treasury & Bank Operations](/books/payments/treasury).
+This chapter covers where the money sits and how the books are kept: trust and deposit account rules by state, the three-way reconciliation that proves the trust account, negative balances and why they're the most common finding, what real estate commission audits look at, general ledgers per legal entity with a shared chart of accounts, and unclaimed property. The generic mechanics (double entry, append-only records, bank file imports, matching and breaks) are covered in the playbook and the Payments volume: [Payment States & Ledgers](/docs/money/payment-states#double-entry-ledger), [Accounting & Revenue Recognition](/docs/money/accounting), [Ledger & Reconciliation at Provider Scale](/books/payments/ledger-and-reconciliation) and [Treasury & Bank Operations](/books/payments/treasury).
 
 ## How the Platforms Do It
 
@@ -42,7 +42,7 @@ That makes the trust ledger a two-sided structure the Payments volume already de
 
 ## State Trust Account Rules
 
-Real estate license law sets the rules for brokers who hold money for others, and they vary in detail while agreeing in shape. Four states as examples, from their regulations and regulator guidance:
+Real estate license law sets the rules for brokers who hold money for others. The states vary in detail but agree in shape. Four examples, from their regulations and regulator guidance:
 
 | Rule | California | Arizona | Nevada | Florida |
 | --- | --- | --- | --- | --- |
@@ -103,7 +103,7 @@ How a platform runs it:
 
 A negative beneficiary balance means the platform paid something for a beneficiary who had no money, and the cash came from someone else. Regulators read it as conversion, and it's preventable in software.
 
-A 2023 decision by California's Department of Real Estate shows the pattern. The Department's routine audit of a property management firm (about 153 residential properties with 158 units and one 10-unit apartment complex, for 106 owners, collecting about $4.5 million a year in trust funds) reconciled each of its two trust accounts as of April 30, 2021, comparing the adjusted bank balance with the sum of the separate beneficiary records:
+A 2023 decision by California's Department of Real Estate shows the pattern. The property management firm in that case managed about 153 residential properties with 158 units and one 10-unit apartment complex, for 106 owners, and collected about $4.5 million a year in trust funds. The Department's routine audit reconciled each of the firm's two trust accounts as of April 30, 2021, comparing the adjusted bank balance with the sum of the separate beneficiary records:
 
 | | Rent account | Deposit account |
 | --- | --- | --- |
@@ -175,7 +175,7 @@ Each account records its holder, the title as the bank shows it (trust designati
 
 Money in a property platform goes unclaimed all the time: a deposit refund check mailed to a former resident's old address and never cashed, a credit balance left on a closed lease, an owner distribution check that bounced back, a vendor payment never deposited. After a dormancy period, state unclaimed property law requires the holder (the manager, or the owner, depending on who holds the funds) to report and remit it to the state, after first trying to reach the owner.
 
-The mechanics differ by state and property type, and the shape is the same:
+The details differ by state, but the shape is the same:
 
 - **Dormancy periods vary by state and by property type.** Texas, for example, says abandonment "varies according to the property type."
 - **Due diligence notice before reporting.** Texas requires notices by mail or email no later than 60 days before the July 1 report deadline, telling the owner the holder has the property and will deliver it to the state if it isn't claimed.
@@ -186,7 +186,7 @@ So unclaimed property is a lifecycle per item: outstanding payment, stale (past 
 
 ## How to Build It
 
-Deltas against [The Core Data Model](/books/property-tech/property-business#the-core-data-model) and the Payments volume's ledger and bank tables ([the core ledger](/books/payments/card-payments#the-core-data-model), [Ledger & Reconciliation](/books/payments/ledger-and-reconciliation#how-to-build-it), [Treasury](/books/payments/treasury#how-to-build-it)), which already give ledger transactions a `period`, a `created_at` and a `corrects_id`, and give bank statement lines, matches and breaks their own tables. This chapter makes the ledger multi-entity and adds trust specifics.
+These tables extend [The Core Data Model](/books/property-tech/property-business#the-core-data-model) and the Payments volume's ledger and bank tables ([the core ledger](/books/payments/card-payments#the-core-data-model), [Ledger & Reconciliation](/books/payments/ledger-and-reconciliation#how-to-build-it), [Treasury](/books/payments/treasury#how-to-build-it)). Those already give ledger transactions a `period`, a `created_at` and a `corrects_id`, and give bank statement lines, matches and breaks their own tables. This chapter makes the ledger multi-entity and adds trust specifics.
 
 ```sql
 CREATE TABLE gl_accounts (                            -- the tenant's master chart

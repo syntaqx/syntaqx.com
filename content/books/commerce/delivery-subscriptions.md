@@ -9,7 +9,9 @@ tags = ["commerce", "delivery", "subscriptions", "memberships", "cancellation", 
 
 Every large delivery platform sells a membership: a monthly or yearly fee in exchange for $0 delivery fees, lower service fees and discounts on eligible orders. The membership is the platform's answer to its own fees. A customer who pays $9.99 a month stops seeing a delivery fee on every order, orders more often, and orders from the platform rather than a competitor, while the platform gets recurring revenue and a customer it can count on. DoorDash reports over 35 million members across DashPass, Wolt+ and Deliveroo Plus, and Uber 46 million Uber One members across rides and delivery.
 
-The software has three jobs. It has to decide, per order, whether the benefit applies (the store participates, the subtotal meets a minimum) and record what it saved; it has to bill the membership like any subscription; and it has to let the customer leave as easily as they joined, which is where the law has spent the last two years. Paid memberships outside delivery (Costco, Prime, Walmart+) and points programs are [Memberships & Loyalty](/books/commerce/memberships-and-loyalty), and the Prime settlement that sets the current enforcement baseline is [FTC v. Amazon (Prime)](/books/commerce/auto-renewal-law#ftc-v-amazon-prime). The FTC sued Uber over Uber One's billing and cancellation, settled with Grubhub and Instacart over memberships among other things, and lost its federal click-to-cancel rule in court. This chapter compares the programs, the benefit rules, who pays for the benefit, savings claims, and cancellation law. It extends `customers` and `order_charges` from [The Core Data Model](/books/commerce/commerce-business#the-core-data-model); billing mechanics (periods, renewal jobs, dunning, proration) are the playbook's [Subscriptions](/docs/money/subscriptions).
+The software has three jobs. It decides, per order, whether the benefit applies (the store participates, the subtotal meets a minimum) and records what it saved. It bills the membership like any subscription. And it lets the customer leave as easily as they joined, which is where the law has spent the last two years: the FTC sued Uber over Uber One's billing and cancellation, settled with Grubhub and Instacart over memberships among other things, and lost its federal click-to-cancel rule in court.
+
+Paid memberships outside delivery (Costco, Prime, Walmart+) and points programs are [Memberships & Loyalty](/books/commerce/memberships-and-loyalty), and the Prime settlement that sets the current enforcement baseline is [FTC v. Amazon (Prime)](/books/commerce/auto-renewal-law#ftc-v-amazon-prime). This chapter extends `customers` and `order_charges` from [The Core Data Model](/books/commerce/commerce-business#the-core-data-model); billing mechanics (periods, renewal jobs, dunning, proration) are the playbook's [Subscriptions](/docs/money/subscriptions).
 
 ## How the Platforms Do It
 
@@ -22,7 +24,7 @@ As of October 2026, from each platform's own pages and terms:
 | **Instacart+** | $99 a year or $9.99 a month | $0 delivery on grocery and retail orders of $10 or more ($35 at Costco) and restaurant orders of $25 or more; "service fees apply"; family sharing and media bundles | 14 days, auto-renewing to $99 a year | "At anytime from the Your Instacart+ Membership page" |
 | **Grubhub+** | $9.99 a month on Grubhub's Grubhub+ page; the terms themselves state no amount | $0 delivery fee on eligible orders over a minimum subtotal, and lower service fees | Converts to paid after a promotion or trial; Prime-linked memberships don't convert | Account, Grubhub+, "Manage Membership", "Cancel membership", at least 24 hours before the next payment; no refunds |
 
-Grubhub+ is also given to Amazon Prime members, which Amazon described in 2024 as "a free ongoing Grubhub+ membership worth $120 a year" with "$0 delivery fees on eligible orders over $12, lower service fees." Bought on its own, Grubhub+ "auto-renews at $9.99/month" after any free trial. Its terms no longer state a single order minimum: $0 delivery and lower service fees apply to standard delivery orders from eligible merchants that meet "the subtotal minimum (before tax, tip, and fees) on the applicable menu page," so the threshold is per merchant, while grocery orders through its Instacart-powered tab need a $35 subtotal; service, long-distance and weather fees may still apply.
+Grubhub+ is also given to Amazon Prime members, which Amazon described in 2024 as "a free ongoing Grubhub+ membership worth $120 a year" with "$0 delivery fees on eligible orders over $12, lower service fees." Bought on its own, Grubhub+ "auto-renews at $9.99/month" after any free trial. Its terms no longer state a single order minimum. $0 delivery and lower service fees apply to standard delivery orders from eligible merchants that meet "the subtotal minimum (before tax, tip, and fees) on the applicable menu page," so the threshold is per merchant. Grocery orders through its Instacart-powered tab need a $35 subtotal, and service, long-distance and weather fees may still apply.
 
 Three patterns:
 
@@ -32,9 +34,17 @@ Three patterns:
 
 ## The Benefit, Order by Order
 
-A membership benefit is a set of rules evaluated at checkout against the cart: is the customer's membership active now, does the store participate, does the subtotal (before or after discounts, before tax) meet the store's or the program's minimum, is the order's fulfillment type covered (delivery, pickup, restaurant versus grocery), and which fees does it zero or reduce. DoorDash's terms say the benefits "only apply once your order meets a participating store's order minimum"; Instacart's minimum differs by retailer type.
+A membership benefit is a set of rules evaluated against the cart at checkout:
 
-The result should never be a silently missing fee. It is a set of lines: the delivery fee as it would have been, and a benefit line that offsets it, both recorded. That gives the customer a statement of what the membership saved, gives the platform the true cost of the program, and gives a regulator a way to check a savings claim against orders.
+- Is the customer's membership active now?
+- Does the store participate?
+- Does the subtotal (before or after discounts, before tax) meet the store's or the program's minimum?
+- Is the order's fulfillment type covered (delivery, pickup, restaurant versus grocery)?
+- Which fees does it zero or reduce?
+
+DoorDash's terms say the benefits "only apply once your order meets a participating store's order minimum"; Instacart's minimum differs by retailer type.
+
+The result should never be a silently missing fee. Record two lines: the delivery fee as it would have been, and a benefit line that offsets it. That gives the customer a statement of what the membership saved, gives the platform the true cost of the program, and gives a regulator a way to check a savings claim against orders.
 
 ## Who Pays for the Benefit
 
@@ -43,7 +53,7 @@ A $0 delivery fee costs somebody the delivery fee. The merchant plans show where
 - **DoorDash** makes access to DashPass members a feature of its Plus (25%) and Premier (30%) plans, so merchants on the 15% Basic plan forgo member demand.
 - **Uber Eats** charges merchants on its Plus plan an extra 5% on Uber One orders; the Premium plan includes Uber One orders "at no additional cost."
 
-So a member's order can carry a higher merchant commission than a non-member's at the same store. The commission line records the plan's membership surcharge separately ([Merchant Commission Tiers](/books/commerce/delivery-fees-and-the-law#merchant-commission-tiers)), and the program's economics (fees waived, commission surcharges earned, extra order frequency) are queries over benefit and charge lines.
+So a member's order can carry a higher merchant commission than a non-member's at the same store. The commission line records the plan's membership surcharge separately ([Merchant Commission Tiers](/books/commerce/delivery-fees-and-the-law#merchant-commission-tiers)). The program's economics (fees waived, commission surcharges earned, extra order frequency) are then queries over benefit and charge lines.
 
 ## Savings Claims
 
@@ -53,15 +63,15 @@ Each enforcement action against a delivery membership has included a claim about
 - **Grubhub+.** The FTC's December 2024 complaint alleged Grubhub+ was sold as "free" delivery while fees still applied and that cancellation was obstructed; the order requires simple cancellation and annual reminders.
 - **Instacart+.** The FTC's December 2025 complaint alleged that Instacart "charged many consumers for paid memberships without their express informed consent"; the order requires clear subscription disclosure and express informed consent.
 
-A savings figure shown to a member is therefore a computed value, from that member's benefit lines minus the fee paid, with the calculation versioned. A marketing claim ("save $25 a month") is a separate assertion that needs a substantiation record: the population, period and method behind it.
+So a savings figure shown to a member is a computed value: that member's benefit lines minus the fee paid, with the calculation versioned. A marketing claim ("save $25 a month") is a separate assertion that needs a substantiation record: the population, period and method behind it.
 
 ## Cancellation Law
 
 Three layers apply as of October 2026, and the Hosting & Cloud volume's [Renewals & Cancellation Law](/books/hosting-and-cloud/renewals-and-cancellation-law) treats them in depth:
 
-- **Federal.** ROSCA (15 U.S.C. 8403) requires clear disclosure of material terms, express informed consent before charging, and simple mechanisms to stop recurring charges. The FTC's 2024 amendments to the Negative Option Rule, which would have set a federal click-to-cancel standard, were vacated in full by the Eighth Circuit in July 2025 for procedural defects, so there is no federal click-to-cancel rule in force; the FTC's later rulemaking steps and their status are tracked in the Hosting & Cloud chapter ([The vacated rule and the 2026 advance notice](/books/hosting-and-cloud/renewals-and-cancellation-law#the-vacated-rule-and-the-2026-advance-notice)).
+- **Federal.** ROSCA (15 U.S.C. 8403) requires clear disclosure of material terms, express informed consent before charging, and simple mechanisms to stop recurring charges. The FTC's 2024 amendments to the Negative Option Rule, which would have set a federal click-to-cancel standard, were vacated in full by the Eighth Circuit in July 2025 for procedural defects, so there is no federal click-to-cancel rule in force. The FTC's later rulemaking steps and their status are tracked in the Hosting & Cloud chapter ([The vacated rule and the 2026 advance notice](/books/hosting-and-cloud/renewals-and-cancellation-law#the-vacated-rule-and-the-2026-advance-notice)).
 - **State.** Automatic renewal laws such as California's Business and Professions Code section 17602 and New York's General Business Law section 527-a require disclosure before billing, affirmative consent, an acknowledgment, online cancellation for online sign-ups, and notices before a trial converts or a price changes ([State automatic renewal laws](/books/hosting-and-cloud/renewals-and-cancellation-law#state-automatic-renewal-laws)).
-- **Enforcement.** FTC v. Uber (N.D. Cal., No. 4:25-cv-03477-JST) is the live case. In December 2025 the FTC filed an amended complaint joined by 21 states and the District of Columbia, seeking civil penalties under ROSCA and state laws. The FTC's case page lists the matter as pending, with a second amended complaint dated May 4, 2026. The court's order of April 10, 2026 dismissed only two things: the subclaim that the "$0 delivery fee" representation was false or misleading, with prejudice, because a $0 fee promised on "eligible" orders is "plainly not misleading"; and the state law allegations, with leave to replead each state's claim as a separate count. "In all other respects, the motion is denied," so the ROSCA claims over disclosure, consent and cancellation go forward, and the states were held to have standing. The lesson for a subscription system is that a qualifier like "eligible" carries the claim only if the eligibility rule is real, recorded and shown.
+- **Enforcement.** FTC v. Uber (N.D. Cal., No. 4:25-cv-03477-JST) is the live case. In December 2025 the FTC filed an amended complaint joined by 21 states and the District of Columbia, seeking civil penalties under ROSCA and state laws. The FTC's case page lists the matter as pending, with a second amended complaint dated May 4, 2026. The court's order of April 10, 2026 dismissed only two things. One was the subclaim that the "$0 delivery fee" representation was false or misleading, with prejudice, because a $0 fee promised on "eligible" orders is "plainly not misleading"; the other was the state law allegations, with leave to replead each state's claim as a separate count. "In all other respects, the motion is denied," so the ROSCA claims over disclosure, consent and cancellation go forward, and the states were held to have standing. The lesson for a subscription system is that a qualifier like "eligible" carries the claim only if the eligibility rule is real, recorded and shown.
 
 What the law asks of the system:
 

@@ -50,7 +50,7 @@ Incentives for reviewing are lawful; incentives for a particular rating are not:
 - **The Endorsement Guides** treat paying for positive reviews as deceptive even when disclosed (16 CFR 255.2(d)), and require that a material connection (free product, payment, employment) be disclosed with the review.
 - **Bazaarvoice badges incentivized reviews,** which is the industry's general shape: incentivized reviews are allowed when every recipient is asked, the reward doesn't depend on the rating, and the review says it was incentivized.
 
-**Amazon Vine** is the marketplace's sanctioned sampling program. As of October 2026, from Amazon's program page: enrollment requires a Professional selling account and a Brand Registry role (or generic products), FBA products with "fewer than 30 reviews," excluding adult, digital and bundled products; a seller enrolls up to 30 units per parent product; reviewers, called Vine Voices, are "selected based on the insightfulness of the reviews that they've published." The fee per parent product is $0 for 1 to 2 units, $75 for 3 to 10 and $200 for 11 to 30, charged after the first review, and not at all if no review arrives within 90 days. Amazon chooses the reviewers and labels their reviews; the seller controls nothing about who reviews or what they write. That is what keeps sampling lawful: the brand provides product, the program provides independence.
+**Amazon Vine** is the marketplace's sanctioned sampling program. As of October 2026, from Amazon's program page, enrollment requires a Professional selling account and a Brand Registry role (or generic products), and FBA products with "fewer than 30 reviews," excluding adult, digital and bundled products. A seller enrolls up to 30 units per parent product. Reviewers, called Vine Voices, are "selected based on the insightfulness of the reviews that they've published." The fee per parent product is $0 for 1 to 2 units, $75 for 3 to 10 and $200 for 11 to 30, charged after the first review, and not at all if no review arrives within 90 days. Amazon chooses the reviewers and labels their reviews; the seller controls nothing about who reviews or what they write. That is what keeps sampling lawful: the brand provides product, the program provides independence.
 
 ## Moderation and Suppression
 
@@ -74,7 +74,7 @@ The FTC's Trade Regulation Rule on the Use of Consumer Reviews and Testimonials 
 - **Company-controlled review sites (465.6):** a review website or entity presented as independent while the business controls it.
 - **Fake social media indicators (465.8):** buying or selling fake followers or views when the party knew or should have known they were fake and used them for a commercial purpose.
 
-The rule allows civil penalties for knowing violations; the FTC's adjusted maximum is $53,088 per violation, the 2025 level, which the FTC said on September 15, 2026 would stay unchanged during 2026 because a missing month of inflation data prevented the annual adjustment. Enforcement as of October 2026:
+The rule allows civil penalties for knowing violations, up to the FTC's adjusted maximum of $53,088 per violation. That is the 2025 level: the FTC said on September 15, 2026 it would stay unchanged during 2026 because a missing month of inflation data prevented the annual adjustment. Enforcement as of October 2026:
 
 - **Warning letters.** On December 22, 2025, FTC staff warned 10 unnamed companies about possible violations of the rule; the agency said the letters are not findings of violation.
 - **Sitejabber.** The FTC's 2024 order against Sitejabber (GGL Projects) alleged it presented ratings as reflecting buyers' experiences when many came from people who "had not yet received" what they bought, made final January 3, 2025.
@@ -88,7 +88,7 @@ The rule allows civil penalties for knowing violations; the FTC's adjusted maxim
 
 **The UK's** Digital Markets, Competition and Consumers Act 2024, Schedule 20 paragraph 13, in force April 6, 2025, bans submitting or commissioning "a fake consumer review" or a concealed incentivised review, publishing reviews "in a misleading way," and publishing reviews without "such reasonable and proportionate steps as are necessary" to prevent and remove fake ones. A fake review "purports to be, but is not, based on a person's genuine experience." The CMA's guidance (CMA208, April 4, 2025) expects publishers to have a policy that clearly prohibits fake reviews, regular risk assessments, detection before publication, investigation with removal and sanctions, and publicly accessible reporting.
 
-The common requirement across the US, EU and UK is the same: a store that shows reviews must be able to say how it knows they are real, and must act on fakes. Showing a "verified purchase" badge without the purchase link behind it is, in the EU, a banned practice.
+The US, EU and UK share one requirement: a store that shows reviews must be able to say how it knows they are real, and must act on fakes. Showing a "verified purchase" badge without the purchase link behind it is, in the EU, a banned practice.
 
 ## Google Seller and Product Ratings
 

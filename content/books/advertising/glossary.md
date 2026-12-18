@@ -8,7 +8,9 @@ part = "Reference"
 tags = ["advertising", "glossary", "reference"]
 +++
 
-Advertising borrows its words from media buying, auctions, statistics and privacy law, and the same word shifts with context: an impression is an event to an ad server and a billable unit to a contract, a seat is a buyer's account at an exchange, and "net" means after the platform's fee to a publisher and after the agency's commission to a media buyer. Entries are grouped by the part of the volume that explains them, alphabetized within each group, and each is one line and a link to the chapter that owns the idea; a word with two meanings appears once per meaning, qualified. The volume's own names for the core records (organization, advertiser, ad account, property, ad unit, seller account, buyer seat, insertion order, campaign, line item, creative, deal, ad request, auction, bid, ad event, conversion, delivery day, invoice) are the ones in [The Core Data Model](/books/advertising/advertising-business#the-core-data-model).
+Advertising borrows its words from media buying, auctions, statistics and privacy law, and the same word shifts with context. An impression is an event to an ad server and a billable unit to a contract, a seat is a buyer's account at an exchange, and "net" means after the platform's fee to a publisher but after the agency's commission to a media buyer.
+
+Entries are grouped by the part of the volume that explains them and alphabetized within each group. Each is one line with a link to the chapter that owns the idea, and a word with two meanings appears once per meaning, qualified. The volume's own names for the core records (organization, advertiser, ad account, property, ad unit, seller account, buyer seat, insertion order, campaign, line item, creative, deal, ad request, auction, bid, ad event, conversion, delivery day, invoice) are the ones in [The Core Data Model](/books/advertising/advertising-business#the-core-data-model).
 
 ## The Business
 

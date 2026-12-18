@@ -84,17 +84,23 @@ Fulfillment by Amazon stores a seller's inventory in Amazon's network and ships 
 - **A fulfillment policy:** `FillOrKill` (all or nothing), `FillAll` (ship what's available and the rest when it arrives) or `FillAllAvailable` (ship what's available and cancel the rest).
 - **Feature flags:** for example `BLANK_BOX`, "non-Amazon branded packaging," and a constraint to block Amazon Logistics as the carrier.
 
-Its states are `New`, `Received` ("received and validated," still cancellable), `Planning`, `Processing` (picking has begun, so the seller can't cancel), `Complete`, `CompletePartialled`, `Cancelled`, `Unfulfillable` and `Invalid`. Amazon's peak rate card, effective October 15, 2026 to January 14, 2027, prices MCF per unit by size, weight, speed and units per order (one small standard unit up to 4 ounces is $7.53 at Standard speed, falling to $5.17 per unit for two units), adds a 3.5% fuel and logistics surcharge, and waives through January 14, 2027 the 5% surcharge for blocking Amazon Logistics on MCF orders, Walmart's included. Amazon has published instructions for fulfilling Walmart Marketplace orders through MCF in blank packaging with Amazon Logistics blocked.
+Its states are `New`, `Received` ("received and validated," still cancellable), `Planning`, `Processing` (picking has begun, so the seller can't cancel), `Complete`, `CompletePartialled`, `Cancelled`, `Unfulfillable` and `Invalid`.
 
-**Inbound and capacity for FBA.** Amazon limits how much each seller can send, measured "in cubic feet (vs. number of units)" as a single monthly limit, with a Capacity Manager in which a seller can request more by bidding a reservation fee, offset by performance credits. Since April 2024 it also charges a low-inventory-level fee on items with too little stock relative to sales. The two together push in opposite directions (not too much, not too little) and make FBA replenishment a planning problem [Purchasing & Replenishment](/books/commerce/purchasing-and-replenishment#forecasting) treats.
+Amazon's peak rate card, effective October 15, 2026 to January 14, 2027, prices MCF per unit by size, weight, speed and units per order: one small standard unit up to 4 ounces is $7.53 at Standard speed, falling to $5.17 per unit for two units. It adds a 3.5% fuel and logistics surcharge, and through January 14, 2027 it waives the 5% surcharge for blocking Amazon Logistics on MCF orders, Walmart's included. Amazon has published instructions for fulfilling Walmart Marketplace orders through MCF in blank packaging with Amazon Logistics blocked.
+
+**Inbound and capacity for FBA.** Amazon limits how much each seller can send, measured "in cubic feet (vs. number of units)" as a single monthly limit, with a Capacity Manager in which a seller can request more by bidding a reservation fee, offset by performance credits. Since April 2024 it also charges a low-inventory-level fee on items with too little stock relative to sales. The two push in opposite directions (not too much, not too little), which makes FBA replenishment a planning problem; [Purchasing & Replenishment](/books/commerce/purchasing-and-replenishment#forecasting) covers it.
 
 [Selling on Amazon](/books/commerce/selling-on-amazon#fulfillment-by-amazon-as-a-selling-program) covers FBA as a selling program; here it is a location with an API, a rate card, capacity limits and reports to reconcile.
 
 ## Walmart Fulfillment Services
 
-WFS is Walmart's equivalent for Walmart Marketplace sellers: the seller sends inventory, Walmart stores it, and orders placed on Walmart ship in "two days or less." The published US fees, as of the page updated May 27, 2026, are by shipping weight ($3.45 up to 1 lb, $4.95 at 2 lb, $5.45 at 3 lb, and $5.75 plus $0.40 a pound over 4 lb up to 20 lb), with monthly storage of $0.75 per cubic foot from January to September, an added $1.50 a cubic foot from October to December for items stored more than 30 days, and long-term storage fees of $2.25 a cubic foot from 366 to 450 days and $7.50 beyond, effective June 30, 2026.
+WFS is Walmart's equivalent for Walmart Marketplace sellers: the seller sends inventory, Walmart stores it, and orders placed on Walmart ship in "two days or less." The published US fees (page updated May 27, 2026) are:
 
-Walmart's Multichannel Solutions, launched September 10, 2024, ships orders from other channels out of WFS inventory, in "unbranded poly bags or brown boxes with plain tape and dunnage," at 2 business days for expedited and 3 to 5 for standard, without a speed guarantee from October 1 to December 31. Each network's packaging rules for the other's orders are policy that changes; the system stores the packaging and carrier constraints per channel per provider rather than hard-coding them.
+- **Fulfillment,** by shipping weight: $3.45 up to 1 lb, $4.95 at 2 lb, $5.45 at 3 lb, and $5.75 plus $0.40 a pound over 4 lb up to 20 lb.
+- **Storage,** $0.75 per cubic foot a month from January to September, plus $1.50 a cubic foot from October to December for items stored more than 30 days.
+- **Long-term storage,** effective June 30, 2026: $2.25 a cubic foot from 366 to 450 days and $7.50 beyond.
+
+Walmart's Multichannel Solutions, launched September 10, 2024, ships orders from other channels out of WFS inventory, in "unbranded poly bags or brown boxes with plain tape and dunnage," at 2 business days for expedited and 3 to 5 for standard, without a speed guarantee from October 1 to December 31. Each network's packaging rules for the other's orders change with policy, so the system stores the packaging and carrier constraints per channel per provider rather than hard-coding them.
 
 ## Integrating With a 3PL
 
@@ -126,7 +132,7 @@ Rules for the integration:
 
 ## SLAs and What They Measure
 
-A 3PL contract is mostly its SLA and its liability clauses. The measures recur across providers and in WERC's DC Measures benchmarking study, whose 2026 report (announced May 16, 2026) tracks 36 operational metrics; its five most popular were on-time shipments, dock-to-stock cycle time in hours, average and peak warehouse capacity used, and backorders as a percentage of total lines.
+A 3PL contract is mostly its SLA and its liability clauses. The same measures recur across providers and in WERC's DC Measures benchmarking study, whose 2026 report (announced May 16, 2026) tracks 36 operational metrics. Its five most popular were on-time shipments, dock-to-stock cycle time in hours, average and peak warehouse capacity used, and backorders as a percentage of total lines.
 
 | Measure | What it means | Published examples |
 | --- | --- | --- |

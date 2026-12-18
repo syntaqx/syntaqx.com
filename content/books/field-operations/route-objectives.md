@@ -10,7 +10,7 @@ tags = ["field-operations", "routing", "optimization", "objectives", "vrp"]
 
 [Route Optimization](/books/field-operations/route-optimization) covers the problem you hand a solver: visits, resources, windows, hard rules, freezing, async runs and applying the result safely. This chapter is about the one input that decides what kind of plan comes back, the objective.
 
-A solver minimizes one number. Everything the business cares about (drive time, miles, overtime, lateness, unserved work, how evenly the day is shared, which technician a customer prefers) has to be folded into that number before the solve starts, and the folding gives a plan its character. Two branches running the same engine on the same kind of work can want different plans, and the difference lives in the weights, not the solver. The weights are also where policy hides: a number that quietly drops outlying customers is a business decision nobody approved.
+A solver minimizes one number. Everything the business cares about (drive time, miles, overtime, lateness, unserved work, how evenly the day is shared, which technician a customer prefers) has to be folded into that number before the solve starts, and how it's folded gives a plan its character. Two branches running the same engine on the same kind of work can want different plans, and the difference lives in the weights, not the solver. The weights are also where policy hides: a number that quietly drops outlying customers is a business decision nobody approved.
 
 ## Two Ways to Fold
 
@@ -22,7 +22,9 @@ Inside the bottom level, magnitudes interact. A skip penalty is the price at whi
 
 Drive time and distance are correlated, which is why a plan tuned on one looks reasonable on the other, but they diverge where the money is. A highway leg is long and fast; a crosstown leg on surface streets is short and slow. Traffic stretches time without adding miles, and tolls add money without adding either.
 
-Set the ratio from real costs. A technician's hour costs the wage plus burden (payroll taxes, insurance, benefits); a vehicle mile costs fuel or energy, maintenance, tires and the depreciation that mileage drives. If you don't yet know your fleet's per-mile cost, the IRS business standard mileage rate is a public starting point: 72.5 cents a mile for January through June 2026 and 76 cents from July 1, 2026. It's a reimbursement rate, a proxy, not your fleet's cost; a loaded service truck costs more per mile than the average car. With $45 an hour of loaded labor (illustrative) and $0.76 a mile, an hour of driving costs as much as about 59 miles, so a minute is worth roughly a mile: a detour that saves five minutes pays if it adds fewer than five miles.
+Set the ratio from real costs. A technician's hour costs the wage plus burden (payroll taxes, insurance, benefits); a vehicle mile costs fuel or energy, maintenance, tires and the depreciation that mileage drives. If you don't yet know your fleet's per-mile cost, the IRS business standard mileage rate is a public starting point: 72.5 cents a mile for January through June 2026 and 76 cents from July 1, 2026. It's a reimbursement rate, a proxy, not your fleet's cost; a loaded service truck costs more per mile than the average car.
+
+With $45 an hour of loaded labor (illustrative) and $0.76 a mile, an hour of driving costs as much as about 59 miles, so a minute is worth roughly a mile: a detour that saves five minutes pays if it adds fewer than five miles.
 
 Every engine has a place for those numbers:
 
@@ -36,7 +38,9 @@ Every engine has a place for those numbers:
 | Timefold FSR | Minimize travel time, per second | Minimize travel distance, per meter (weight 0 by default) | Any soft constraint's weight |
 | VROOM | `costs.per_hour` of travel (default 3600, so cost is travel seconds) | `costs.per_km` (default 0) | `costs.fixed` per vehicle used; priority |
 
-A few details matter. Google's `cost_per_hour` also charges waiting and visit time, so it's where paid labor goes; `cost_per_traveled_hour` is for costs that accrue only while moving. In OR-Tools the arc cost is whatever the callback returns, so a money objective is one callback that prices a leg's seconds and meters together, and balance is a separate lever: the VRP guide sets a global span coefficient of 100, which "makes the global span the predominant factor in the objective function" and so minimizes the longest route. Timefold penalizes travel per second and distance per meter, units that can't be compared without weights, and its docs say the two goals are not typically used together; pick one, or convert both to money before they reach the solver. Salesforce states the trade-off in plain words: ASAP "can contradict other objectives," because the earliest slot often means more travel.
+A few details matter. Google's `cost_per_hour` also charges waiting and visit time, so it's where paid labor goes; `cost_per_traveled_hour` is for costs that accrue only while moving. In OR-Tools the arc cost is whatever the callback returns, so a money objective is one callback that prices a leg's seconds and meters together, and balance is a separate lever: the VRP guide sets a global span coefficient of 100, which "makes the global span the predominant factor in the objective function" and so minimizes the longest route.
+
+Timefold penalizes travel per second and distance per meter, units that can't be compared without weights, and its docs say the two goals are not typically used together; pick one, or convert both to money before they reach the solver. Salesforce states the trade-off in plain words: ASAP "can contradict other objectives," because the earliest slot often means more travel.
 
 Price every term in money and per leg, scaled to integers where the engine needs them ([One Unit, Preferably Money](/docs/building-blocks/weighing-objectives#one-unit-preferably-money); [Integer Scaling](/docs/building-blocks/weighing-objectives#integer-scaling)). At $0.76 a mile a per-meter price rounds to zero cents, while a 6,400-meter leg priced in one step is 302 cents.
 
@@ -99,7 +103,9 @@ The distance-weighted plan saves 34 miles and costs $30.41 more, because the ext
 
 ## Pitfalls
 
-Weights are set by replay and shadow runs, not by meeting ([Calibrating Weights](/docs/building-blocks/weighing-objectives#calibrating-weights); [Replay and Shadow Testing](/docs/building-blocks/weighing-objectives#replay-and-shadow-testing)). For routing, replay a season of real days from the optimization audit trail, including storms and short-staffed days, and compare a scorecard of drive hours, miles, stops per hour, window adherence, overtime, unassigned visits and fairness spread. Routing days can't be split between profiles without the halves competing for the same technicians, and Skedulo and Bringg both document different results between runs on the same data, so solve each day several times per profile and shadow a branch for a few weeks before switching on an effective date. What goes wrong:
+Weights are set by replay and shadow runs, not by meeting ([Calibrating Weights](/docs/building-blocks/weighing-objectives#calibrating-weights); [Replay and Shadow Testing](/docs/building-blocks/weighing-objectives#replay-and-shadow-testing)). For routing, replay a season of real days from the optimization audit trail, including storms and short-staffed days, and compare a scorecard of drive hours, miles, stops per hour, window adherence, overtime, unassigned visits and fairness spread. Solve each day several times per profile, because Skedulo and Bringg both document different results between runs on the same data. Then shadow a branch for a few weeks before switching on an effective date, since routing days can't be split between profiles without the halves competing for the same technicians.
+
+What goes wrong:
 
 - **Weights that encode hidden policy.** A low skip penalty for low-revenue customers, or a preference that keeps one technician off a neighborhood, is a business decision made in a number. Name it, and have someone accountable approve it.
 - **Ignoring what dispatchers override.** If dispatchers keep moving the same kind of visit, the weights disagree with them. Override rates by reason ([Operating Metrics](/books/field-operations/operating-metrics#route-efficiency)) are the best calibration signal you have.

@@ -61,13 +61,13 @@ NAIC's annual life industry commentary reports a different annuity figure for th
 | Workers' compensation (16) | $56.11B | 56.00% | Hartford 6.65%, Travelers 6.58%, AmTrust 6.27%, Zurich 4.98%, Chubb 4.31% |
 | Medical professional liability (11.1, 11.2) | $13.43B | 76.12% | Berkshire Hathaway 16.27%, The Doctors Co 9.82%, CNA 6.02%, MAG Mutual 5.04%, ProAssurance 4.89% |
 
-The lines concentrate differently. Personal auto is an oligopoly at the top (the five largest groups wrote 65.14%, the 23 largest 87.85%), which I read as a line that rewards scale in advertising, data and claims. Other liability is fragmented (the five largest wrote 23.24%), being many specialty products under one statement line. Workers' compensation includes state funds as ordinary rows: the State Insurance Fund listed seventh (2.85%), California's State Compensation Insurance Fund (1.71%), Texas Mutual (1.68%) and Oregon's SAIF (1.03%) all rank in the top 25, which is why [Workers' Compensation](/books/insurance/workers-compensation) treats competitive state funds as carriers.
+The lines concentrate differently. Personal auto is an oligopoly at the top (the five largest groups wrote 65.14%, the 23 largest 87.85%), which I read as a line that rewards scale in advertising, data and claims. Other liability is fragmented (the five largest wrote 23.24%) because it is many specialty products under one statement line. Workers' compensation includes state funds as ordinary rows: the State Insurance Fund listed seventh (2.85%), California's State Compensation Insurance Fund (1.71%), Texas Mutual (1.68%) and Oregon's SAIF (1.03%) all rank in the top 25, which is why [Workers' Compensation](/books/insurance/workers-compensation) treats competitive state funds as carriers.
 
 The statement line codes (04, 16, 17.1, 19.2 and the rest) are the keys a statutory reporting system uses, and they are not the lines a product team uses: a homeowners product, a renters product and a condo product all report on line 04, and one commercial package policy splits across several lines. [Statutory Accounting & the Annual Statement](/books/insurance/statutory-accounting) owns the mapping; the landscape tables only make sense once a policy's coverages can be rolled up to statement lines.
 
 ### By State
 
-NAIC's 2025 full-year results table direct premiums and pure direct loss ratios (direct losses incurred over direct premiums earned) by state, and the four largest states show how differently a single year lands:
+NAIC's 2025 full-year results give direct premiums and pure direct loss ratios (direct losses incurred over direct premiums earned) by state. The four largest states show how differently a single year lands:
 
 | State | 2025 direct premiums written | Change from 2024 | Pure direct loss ratio 2025 | 2024 |
 | --- | --- | --- | --- | --- |
@@ -120,7 +120,7 @@ Read together, the filings make three points:
 - **The carrier became a platform.** Hippo's 10-K describes it as serving "as a licensed insurance carrier for MGAs," and two-thirds of its premium is other people's programs: an insurtech turned fronting carrier ([Fronting and Hybrid Fronting](/books/insurance/mgas-programs-and-fronting#fronting-and-hybrid-fronting)).
 - **Distribution converged on everyone else's.** Root added independent agents and embedded partners to its direct app; Lemonade sells car, pet and homeowners on top of renters. The channels are the industry's, not new ones.
 
-Two names from the same cohort have no public filings. Kin Insurance, a Florida-focused homeowners carrier, is private. Next Insurance, a small commercial carrier that sold online and through partners, is no longer independent: ERGO, Munich Re's primary insurance group, which already held about 29% of it, agreed on March 20, 2025 to buy all of it at a $2.6 billion valuation and completed the acquisition on July 1, 2025, when Next reported $548 million of 2024 top line and more than 600,000 customers (ERGO).
+Two names from the same cohort have no public filings. Kin Insurance, a Florida-focused homeowners carrier, is private. Next Insurance, a small commercial carrier that sold online and through partners, is no longer independent. ERGO, Munich Re's primary insurance group, already held about 29% of it; it agreed on March 20, 2025 to buy all of it at a $2.6 billion valuation and completed the acquisition on July 1, 2025. At the time Next reported $548 million of 2024 top line and more than 600,000 customers (ERGO).
 
 ## Core Vendors
 

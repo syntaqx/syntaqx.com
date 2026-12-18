@@ -8,7 +8,11 @@ part = "Abuse, Trust and the Law"
 tags = ["law-enforcement", "transparency", "ecpa", "cloud-act", "data-requests"]
 +++
 
-A platform that hosts user posts gets law enforcement requests that name accounts and handles. An infrastructure provider gets requests that name an IP address and a time, a domain, a server, or a company that is itself the provider's customer. The legal framework is the same (the Stored Communications Act's ladder of subpoena, court order and warrant, preservation, emergency disclosure, nondisclosure orders, the CLOUD Act and mutual legal assistance), and the [UGP volume's chapter](/books/user-generated-platforms/law-enforcement-requests) owns it and the nine-step operating model. What renting infrastructure adds is three things: the identifier in the request has to be resolved to whoever held it at that instant; much of what the provider holds belongs to a business customer, which can be asked directly; and the provider often can't see the content at all, because it sits inside a customer's virtual machine or encrypted volume.
+A platform that hosts user posts gets law enforcement requests that name accounts and handles. An infrastructure provider gets requests that name an IP address and a time, a domain, a server, or a company that is itself the provider's customer. The legal framework is the same (the Stored Communications Act's ladder of subpoena, court order and warrant, preservation, emergency disclosure, nondisclosure orders, the CLOUD Act and mutual legal assistance), and the [UGP volume's chapter](/books/user-generated-platforms/law-enforcement-requests) covers it along with the nine-step operating model. Renting infrastructure adds three things:
+
+- The identifier in the request has to be resolved to whoever held it at that instant.
+- Much of what the provider holds belongs to a business customer, which can be asked directly.
+- The provider often can't see the content at all, because it sits inside a customer's virtual machine or encrypted volume.
 
 This chapter surveys the published request volumes at infrastructure providers, then the three twists, and extends the UGP `legal_requests` tables to resolve requests against `resources` and `resource_identifiers` in [the core data model](/books/hosting-and-cloud/hosting-and-cloud-business#the-core-data-model). Volumes are the latest each provider published, as of October 2026.
 
@@ -36,11 +40,11 @@ A request to a host or cloud usually reads like "the subscriber assigned 203.0.1
 
 ## Customers Who Are Companies
 
-When the data belongs to an enterprise customer, the provider is in the position of a records custodian for someone who can answer directly. Microsoft's report counts redirecting requests to the enterprise customer as an outcome, and its numbers show how often it happens: of 190 enterprise requests in the second half of 2025, 96 ended without Microsoft producing data. The practice rests on the customer being able to answer for its own data. Two limits apply. A nondisclosure order under 18 U.S.C. 2705(b) can forbid notice, and the provider has to decide whether to challenge it ([The US Framework](/books/user-generated-platforms/law-enforcement-requests#the-us-framework)). And the CLOUD Act's 2713 requires production of data in the provider's possession, custody or control regardless of where it is stored, so a data center in another country doesn't by itself move the request elsewhere; AWS and Microsoft both report specifically on content stored outside the US.
+When the data belongs to an enterprise customer, the provider is a records custodian for someone who can answer for its own data, so the request can go to the customer instead. Microsoft counts that redirection as an outcome, and its numbers show how often requests end there: of 190 enterprise requests in the second half of 2025, 96 ended without Microsoft producing data. Two limits apply. A nondisclosure order under 18 U.S.C. 2705(b) can forbid notice, and the provider has to decide whether to challenge it ([The US Framework](/books/user-generated-platforms/law-enforcement-requests#the-us-framework)). And the CLOUD Act's 2713 requires production of data in the provider's possession, custody or control regardless of where it is stored, so a data center in another country doesn't by itself move the request elsewhere; AWS and Microsoft both report specifically on content stored outside the US.
 
 ## What the Provider Can See
 
-On IaaS the content usually isn't the provider's to read. The customer's files sit on volumes attached to the customer's VMs, possibly encrypted with keys the customer controls, and the provider's own records are the account, billing, access logs to its APIs, network flow metadata if it keeps any, and the identifier history. A warrant for "the contents of the server" is executed as an image of the volume or object store as stored, which the provider can produce without decrypting, or redirected to the customer who can read it. Managed services sit in between: a managed database's contents are readable by the provider's operations tooling, so the provider should be explicit, per product, about what it can produce. The design point is to make the answer a property of the product, recorded once, rather than a judgment call each time.
+On IaaS the content usually isn't the provider's to read. The customer's files sit on volumes attached to the customer's VMs, possibly encrypted with keys the customer controls. The provider's own records are the account, billing, access logs to its APIs, network flow metadata if it keeps any, and the identifier history. A warrant for "the contents of the server" is executed as an image of the volume or object store as stored, which the provider can produce without decrypting, or redirected to the customer who can read it. Managed services sit in between: a managed database's contents are readable by the provider's operations tooling, so the provider should record, per product, what it can produce, so the answer is a property of the product decided once rather than a judgment call each time.
 
 Preservation on infrastructure means a snapshot. A 2703(f) request for a server's contents is met by snapshotting the named volumes and buckets into a legal-hold store and not touching the customer's running resources, so the customer isn't tipped off and the evidence doesn't change. The snapshot is held for the 90 days the statute allows, extendable by 90, and released if no process follows ([Preservation is mandatory and narrow](/books/user-generated-platforms/law-enforcement-requests#the-us-framework)).
 
@@ -56,7 +60,14 @@ Preservation on infrastructure means a snapshot. A 2703(f) request for a server'
 
 ## My Default
 
-My default is the UGP operating model with four infrastructure additions: resolve every IP and hostname against identifier history at the named instant and say when an address is shared; redirect requests for an enterprise customer's data to that customer unless a nondisclosure order or exigency prevents it; produce subscriber and identifier records under the matching process, and content only under a warrant (or the equivalent order abroad), from snapshots, never from live resources; and publish the counts twice a year, split by process type and country, with content disclosures broken out. Every product records what the provider can see of the customer's data, so legal review starts from a fact.
+My default is the UGP operating model with four infrastructure additions:
+
+- Resolve every IP and hostname against identifier history at the named instant, and say when an address is shared.
+- Redirect requests for an enterprise customer's data to that customer unless a nondisclosure order or exigency prevents it.
+- Produce subscriber and identifier records under the matching process, and content only under a warrant (or the equivalent order abroad), from snapshots, never from live resources.
+- Publish the counts twice a year, split by process type and country, with content disclosures broken out.
+
+Every product records what the provider can see of the customer's data, so legal review starts from a fact.
 
 What would change this: a provider whose customers are mostly individuals (shared hosting, consumer VPS) has no enterprise customer to redirect to and runs the UGP model as is; one serving governments may have contracts that require notice to the customer agency in every case.
 

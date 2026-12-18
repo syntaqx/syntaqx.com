@@ -40,7 +40,7 @@ Offline support ranges from "the job you opened stays loaded" to a full local da
 | Successware | A dedicated offline mode, with jobs staying active once loaded and syncing when a stable connection returns | Not published |
 | Zuper | Opt-in per company; assigned jobs "primed" at login with related records two levels deep, including assets and parts, expiring after one day | Accepting jobs, quotes and invoices, chat, previously added attachments |
 
-The pattern is consistent: the work itself (status, notes, photos, forms, readings) is offline everywhere that offers offline at all, and anything touching shared, scarce or external state (inventory availability, purchase orders, live card authorization, financing, new contracts) needs a signal, the same line [What Stays Online](/docs/building-blocks/offline-sync#what-stays-online) draws in general. Solea draws it further in: its field app keeps the schedule and inspections working offline, while "checkout, signatures and payments need a connection." Where to draw it, per flow, is the first real decision, and the answer differs by trade: a route of mostly exterior recurring service can live offline all day, while an HVAC repair that needs a part checked against the warehouse can't finish the sale without one.
+The pattern is consistent. The work itself (status, notes, photos, forms, readings) is offline everywhere that offers offline at all. Anything touching shared, scarce or external state (inventory availability, purchase orders, live card authorization, financing, new contracts) needs a signal, the same line [What Stays Online](/docs/building-blocks/offline-sync#what-stays-online) draws in general. Solea draws it further in: its field app keeps the schedule and inspections working offline, while "checkout, signatures and payments need a connection." Where to draw that line, per flow, is the first real decision, and the answer differs by trade: a route of mostly exterior recurring service can live offline all day, while an HVAC repair that needs a part checked against the warehouse can't finish the sale without one.
 
 ## What the Device Holds
 
@@ -73,9 +73,9 @@ I decide per command type, as [Conflicts: Choosing Who Wins](/docs/building-bloc
 
 ## Forms, Checklists and Readings
 
-Every trade has its paperwork: a pest inspection with findings by area, an HVAC maintenance checklist with refrigerant pressures and temperature split, a plumbing backflow test, a pool chemistry log, a cleaning inspection with scores by room. The platforms converge on configurable forms. Jobber's checklists have sections, required items with a progress bar, field types from short text to signature, and photo markup. ServiceTitan's technician forms are attached by office-defined triggers, distinguish Save from Complete, enforce required fields and can be completed offline.
+Every trade has its paperwork (a pest inspection with findings by area, an HVAC maintenance checklist with refrigerant pressures and temperature split, a plumbing backflow test, a pool chemistry log, a cleaning inspection with scores by room), and the platforms converge on configurable forms. Jobber's checklists have sections, required items with a progress bar, field types from short text to signature, and photo markup. ServiceTitan's technician forms are attached by office-defined triggers, distinguish Save from Complete, enforce required fields and can be completed offline.
 
-Some of those forms are regulatory documents in their own right. Texas's backflow test report (form TCEQ-20700) is a good example of how much structure one carries: the assembly's type, manufacturer, model and serial; each check valve "held at" a reading in psid, closed tight or leaked; the relief valve's opening point; repairs and materials, then a test after repair; and the differential pressure gauge's serial number and last accuracy test, which must be within 12 months. The instructions say the form is meant to be completed on site while testing, that an electronic device used to fill it "must also be on-site," and that a signed original goes to the public water system unless approved electronic recordkeeping is in use. A plumbing app that captures this as free text can't produce the form; one that captures it as typed fields can.
+Some of those forms are regulatory documents in their own right. Texas's backflow test report (form TCEQ-20700) shows how much structure one carries: the assembly's type, manufacturer, model and serial; each check valve "held at" a reading in psid, closed tight or leaked; the relief valve's opening point; repairs and materials, then a test after repair; and the differential pressure gauge's serial number and last accuracy test, which must be within 12 months. The instructions say the form is meant to be completed on site while testing, that an electronic device used to fill it "must also be on-site," and that a signed original goes to the public water system unless approved electronic recordkeeping is in use. A plumbing app that captures this as free text can't produce the form; one that captures it as typed fields can.
 
 Readings increasingly arrive from instruments rather than thumbs. measureQuick, an HVAC diagnostic app, reads Bluetooth probes and compares measured superheat and subcooling with the target for the metering device. Its ServiceTitan integration attaches a PDF report, photos, notes and status tags to the job, but its documentation doesn't describe the readings themselves syncing as structured data. Pool apps go the other way: Pool Brain calculates chemical dosing in the app when the technician enters readings, and Skimmer gives real-time LSI calculations and dosing recommendations, so the reading drives the next action on the spot.
 
@@ -99,7 +99,7 @@ Commercial work adds service-level terms (response within four hours, a quarterl
 
 The technician is often the best salesperson the company has, because they're standing next to the failing equipment. Repair trades mostly sell from a **flat-rate pricebook** (a price per task, so the customer approves a number before work starts), lawn, pest and cleaning from measured prices, and all of them present good, better and best options on the phone. How the books are built and what each vendor offers is in [Pricebooks: Where Prices Come From](/books/field-operations/pricing-and-sales-rules#pricebooks-where-prices-come-from) and [Good-Better-Best and Proposals](/books/field-operations/pricing-and-sales-rules#good-better-best-and-proposals).
 
-The engineering issue is that prices change and phones are offline. ServiceTitan's offline matrix shows the boundary: standard pricebook pricing works offline, but "dynamic pricing rates require a connection." Build the pricebook as versioned snapshots synced to the device, and stamp every estimate line with the pricebook version and price it was quoted from. When a sale quoted on yesterday's prices syncs, the server honors what the customer signed (the signed document is the contract) and flags the variance rather than repricing silently. A flat-rate task bundles parts and labor, so the line also records which parts it assumed, which is what lets the server check stock afterwards. Discount limits, approval thresholds, tax codes and the final price checks belong in [Pricing & Sales Rules](/books/field-operations/pricing-and-sales-rules), and the signature ceremony in [Signing the Agreement](/books/field-operations/signing-the-agreement).
+The engineering problem is that prices change while phones are offline. ServiceTitan's offline matrix shows the boundary: standard pricebook pricing works offline, but "dynamic pricing rates require a connection." So build the pricebook as versioned snapshots synced to the device, and stamp every estimate line with the pricebook version and price it was quoted from. When a sale quoted on yesterday's prices syncs, the server honors what the customer signed (the signed document is the contract) and flags the variance rather than repricing silently. A flat-rate task bundles parts and labor, so the line also records which parts it assumed; that's what lets the server check stock afterwards. Discount limits, approval thresholds, tax codes and the final price checks belong in [Pricing & Sales Rules](/books/field-operations/pricing-and-sales-rules), and the signature ceremony in [Signing the Agreement](/books/field-operations/signing-the-agreement).
 
 ## Payments in the Field
 
@@ -108,7 +108,7 @@ The field is where card-present, card-on-file and paper payments meet, often in 
 - **ServiceTitan** holds keyed cards, checks, ACH, mobile check capture and cash securely offline and processes them "automatically on reconnect," tracked on a Deferred Payments screen; swipe and Tap to Pay need a connection.
 - **FieldRoutes** says "charging customers always needs a signal," while the same article describes offline card charges becoming pending charges that process on reconnect.
 
-These are different risk positions, not different features. A payment captured offline isn't authorized: the card can decline hours later, after the technician has left with the customer believing they paid. [Card-Present Payments](/books/payments/card-present) covers why approved offline isn't paid. The field rules:
+These are different risk positions, not different features. A payment captured offline isn't authorized, so the card can decline hours later, after the technician has left and the customer believes they paid. [Card-Present Payments](/books/payments/card-present) covers why approved offline isn't paid. The field rules:
 
 - **Model offline payments as their own state** (captured, not authorized), visible to the office, with a per-company limit and an automatic follow-up when they fail. A $9,000 system replacement and a $120 quarterly service shouldn't share a limit.
 - **Keep card data out of your app.** Use the processor's SDK or a certified reader so the phone never holds a card number ([Sensitive Data](/docs/security/sensitive-data)).
@@ -129,7 +129,7 @@ Wage law decides what the clock must capture: job-to-job travel, the supply hous
 
 ## Devices and Peripherals
 
-The company either issues devices or lets technicians use their own, and the app behaves differently in each case.
+The app behaves differently on devices the company issues and on technicians' own phones.
 
 - **Company-owned devices** can be fully managed. Android's dedicated device mode lists field service management as a use case, and lock task mode restricts a device to an allowlisted set of apps. Apple's deployment program covers automated device enrollment, supervision and managed app distribution. Managed devices let you push app versions, enforce a passcode and encryption, and wipe a lost phone.
 - **Personal devices** can't be locked down, so the app protects itself: an app-level lock, encrypted local storage, a remote sign-out that deletes the local database on next launch, and a short expiry on cached data.
@@ -138,7 +138,7 @@ Field apps also talk to hardware: card readers, Bluetooth gauges and probes, bar
 
 ## How to Build It
 
-This extends the core model in [The Field Operations Business](/books/field-operations/field-operations-business#the-core-data-model) with the three records the app creates that no other chapter owns: form answers, raw time punches and field payments. Payroll classifies hours from the punches; this table is only the immutable record of what the device saw. Each row carries both clocks; the outbox and sync machinery is in [Offline-First Sync](/docs/building-blocks/offline-sync).
+This extends the core model in [The Field Operations Business](/books/field-operations/field-operations-business#the-core-data-model) with the three records the app creates that no other chapter owns: form answers, raw time punches and field payments. The punch table is only the immutable record of what the device saw; payroll classifies hours from it. Each row carries both clocks; the outbox and sync machinery is in [Offline-First Sync](/docs/building-blocks/offline-sync).
 
 ```sql
 CREATE TABLE form_definitions (          -- versioned; never edited once published
@@ -219,7 +219,7 @@ A card captured offline starts `captured_offline` and moves to `authorized` or `
 
 ## Auditing
 
-The technician app produces most of the records the business is later asked to prove. Field-specific points:
+The technician app produces most of the records the business is later asked to prove:
 
 - **Each command records device, app version, `device_recorded_at`, `received_at` and location with accuracy,** so a disputed arrival or a pesticide record can be placed in time and space.
 - **Readings record their instrument:** typed or from which probe, and for regulated tests the gauge's serial and calibration date.

@@ -7,9 +7,9 @@ part = "Commercial and Specialty Lines"
 tags = ["insurance", "crop-insurance", "agriculture", "federal-programs", "reinsurance", "commercial-lines"]
 +++
 
-US crop insurance is a federal program run through private insurers. The Federal Crop Insurance Corporation (FCIC), managed by USDA's Risk Management Agency (RMA, created in 1996), sets the policies, the rates, the subsidies and the rules; Approved Insurance Providers (AIPs) sell and service the policies through licensed agents in every state and Puerto Rico, adjust the claims, and share the underwriting gains and losses with FCIC under a contract called the Standard Reinsurance Agreement (SRA). The farmer pays a fraction of the premium (federal subsidy pays most of it), the AIP receives a federal payment for its administrative and operating costs, and the government reinsures most of the risk.
+US crop insurance is a federal program run through private insurers. The Federal Crop Insurance Corporation (FCIC), managed by USDA's Risk Management Agency (RMA, created in 1996), sets the policies, the rates, the subsidies and the rules. Approved Insurance Providers (AIPs) sell and service the policies through licensed agents in every state and Puerto Rico, adjust the claims, and share the underwriting gains and losses with FCIC under a contract called the Standard Reinsurance Agreement (SRA). The farmer pays a fraction of the premium (federal subsidy pays most of it), the AIP receives a federal payment for its administrative and operating costs, and the government reinsures most of the risk.
 
-That makes the line unlike anything else in this volume. The product is not filed state by state; it is a federal regulation (the Common Crop Insurance Policy at 7 CFR 457.8 plus crop provisions and county special provisions) and an actuarial data file FCIC publishes. The calendar is set by crop: sales closing, acreage reporting, premium billing and final planting dates per crop and county. The price is often set by futures markets (revenue protection uses exchange prices at planting and at harvest). And the AIP's books are a monthly settlement with FCIC, not a quota share with a reinsurer. This chapter covers the parties, the 2027 SRA's risk sharing and expense payments with worked numbers, the plans and subsidies, a revenue guarantee worked, and acreage reporting and the data exchange. It extends `policies` and `risks` from [The Core Data Model](/books/insurance/insurance-business#the-core-data-model) with `acreage_reports`.
+That makes the line unlike anything else in this volume. The product isn't filed state by state: it is a federal regulation (the Common Crop Insurance Policy at 7 CFR 457.8 plus crop provisions and county special provisions) and an actuarial data file FCIC publishes. The calendar is set by crop: sales closing, acreage reporting, premium billing and final planting dates per crop and county. The price is often set by futures markets (revenue protection uses exchange prices at planting and at harvest). And the AIP's books are a monthly settlement with FCIC, not a quota share with a reinsurer. This chapter covers the parties, the 2027 SRA's risk sharing and expense payments with worked numbers, the plans and subsidies, a revenue guarantee worked, and acreage reporting and the data exchange. It extends `policies` and `risks` from [The Core Data Model](/books/insurance/insurance-business#the-core-data-model) with `acreage_reports`.
 
 ## How the Platforms Do It
 
@@ -55,7 +55,14 @@ The SRA is a cooperative financial assistance agreement under which FCIC provide
 
 For the Assigned Risk Fund the loss shares are 7.5%, 6.0% and 3.0% in the three loss bands. Then the **net book quota share**: the AIP cedes 6.5% of its cumulative underwriting gain or loss to FCIC. Gains are paid at annual settlement, losses monthly. A share of FCIC's net gain on that quota share (1.5% of all AIPs' combined gains and losses) is paid back to AIPs in proportion to their State Group 3 premium.
 
-**Expense payments.** FCIC pays A&O subsidy as a percentage of net book premium, after the AIP submits and FCIC accepts the acreage reports: 21.9% for most additional coverage policies and 18.5% for revenue plans that can increase liability when the harvest price exceeds the planting price, 12.0% for most area-based plans and the supplemental coverage option, 0% A&O but 6.0% CAT LAE for catastrophic coverage. The total A&O across all AIPs is capped by a formula tied to total liability and an inflation factor (1.1085), with a pro rata reduction if the cap binds.
+**Expense payments.** FCIC pays A&O subsidy as a percentage of net book premium, after the AIP submits and FCIC accepts the acreage reports:
+
+- 21.9% for most additional coverage policies
+- 18.5% for revenue plans that can increase liability when the harvest price exceeds the planting price
+- 12.0% for most area-based plans and the supplemental coverage option
+- 0% A&O but 6.0% CAT LAE for catastrophic coverage
+
+The total A&O across all AIPs is capped by a formula tied to total liability and an inflation factor (1.1085), with a pro rata reduction if the cap binds.
 
 ### Worked SRA Settlement
 
@@ -102,7 +109,7 @@ The farmer chooses a coverage level (50% to 85% of the approved yield, in 5% ste
 | 80% to under 85% | 51% |
 | 85% and above | 41% |
 
-Enterprise and whole farm units may receive a higher share, at up to 80% of the premium; beginning and veteran farmers get 10 more percentage points, and beginning farmers further points in their first four years; the supplemental coverage option gets 80%. Additional coverage carries a $30 administrative fee per crop per county.
+Enterprise and whole farm units may receive a higher share, at up to 80% of the premium. Beginning and veteran farmers get 10 more percentage points, and beginning farmers further points in their first four years. The supplemental coverage option gets 80%. Additional coverage carries a $30 administrative fee per crop per county.
 
 ### Worked Revenue Guarantee
 

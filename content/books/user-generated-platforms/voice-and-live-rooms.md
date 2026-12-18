@@ -7,7 +7,7 @@ part = "Communities and Conversation"
 tags = ["user-generated-content", "voice", "webrtc", "sfu", "recording-consent"]
 +++
 
-Voice turns a community from a place people read into a place people hang out. An always-on voice channel lets members drop in and out the way they would walk into a room; a stage turns a few speakers and thousands of listeners into a live show; screen sharing and camera streams sit on the same pipes. It's also the most expensive and least moderatable thing a community platform runs: media flows continuously whether anyone speaks or not, every second costs bandwidth, latency over a few hundred milliseconds breaks conversation, and what was said is gone unless someone recorded it, which brings consent law into the room.
+Voice turns a community from a place people read into a place people hang out. An always-on voice channel lets members drop in and out the way they would walk into a room; a stage turns a few speakers and thousands of listeners into a live show; screen sharing and camera streams sit on the same pipes. It's also the most expensive and least moderatable thing a community platform runs. Media flows continuously whether anyone speaks or not, every second costs bandwidth, and latency over a few hundred milliseconds breaks conversation. What was said is gone unless someone recorded it, and recording brings consent law into the room.
 
 The Gaming volume's [Voice](/books/gaming/social-systems#voice) section covers voice inside games: buying it from vendors, authorizing joins with server-issued tokens, channels mapped to parties and matches, and voice moderation by recording on report. This chapter covers what community platforms add: persistent rooms owned by communities, topologies and the selective forwarding unit, Discord's public account of running its own, regional assignment and failover, end-to-end encryption, stage rooms and their moderation, recording and consent, transcription, and the build-or-rent decision. It attaches room sessions to the voice and stage channels of [Communities, Roles & Permissions](/books/user-generated-platforms/communities-and-permissions#how-to-build-it). One-to-many video broadcast (RTMP ingest, HLS delivery) is the Media part's [Live Streaming: Ingest & Transcoding](/books/user-generated-platforms/live-ingest-and-transcoding#ingest-protocols) and [Live Latency, Playback & VODs](/books/user-generated-platforms/live-latency-and-vods#distribution-at-scale).
 
@@ -19,16 +19,16 @@ The Gaming volume's [Voice](/books/gaming/social-systems#voice) section covers v
 | **Reddit** | Reddit Talk, live audio rooms in communities (2021 to 2023) | A third-party audio vendor | Shut down March 21, 2023, after the vendor shut down its service |
 | **Platforms renting rooms** | Any | LiveKit (open-source SFU), Amazon IVS real-time stages, other real-time vendors | Vendor docs and pricing |
 
-The pattern: **rooms are channels.** On every platform that does voice well, a room is a kind of channel inside a community, with the channel's permissions deciding who can join, speak, share video, and mute or move others. That keeps voice inside the permission model and the moderation model rather than beside them. The other pattern is how often community voice is rented, and how hard that bites when the vendor leaves: Reddit closed Reddit Talk two years after launch because, as reported at the time, its "3rd party audio vendor" was shutting down, which raised the cost of keeping it running, and it limited recording downloads to a few months.
+The pattern: **rooms are channels.** On every platform that does voice well, a room is a kind of channel inside a community, with the channel's permissions deciding who can join, speak, share video, and mute or move others. That keeps voice inside the permission model and the moderation model rather than beside them. The other pattern is how often community voice is rented, and how hard that bites when the vendor leaves. Reddit closed Reddit Talk two years after launch because, as reported at the time, its "3rd party audio vendor" was shutting down, which raised the cost of keeping it running. Recording downloads were limited to a few months.
 
 ## Room Types
 
 - **Persistent voice channels** exist whether or not anyone is in them. Members join and leave freely; there's no host. Discord's channel resource gives voice channels a bitrate (96,000 bits per second on an ordinary server, up to 384,000 on boosted servers) and a user limit of up to 99.
-- **Stages** separate speakers from an audience. A few speakers, moderators who invite and remove them, and listeners who can request to speak; Discord's stage channels allow up to 10,000 listeners at up to 64,000 bits per second, and its permission catalog has a request-to-speak bit. Stages are the community version of a live radio show or an AMA.
+- **Stages** separate speakers from an audience: a few speakers, moderators who invite and remove them, and listeners who can request to speak. Discord's stage channels allow up to 10,000 listeners at up to 64,000 bits per second, and its permission catalog has a request-to-speak bit. Stages are the community version of a live radio show or an AMA.
 - **Calls** are rooms between people rather than in a community: DMs and group DMs.
 - **Video and screen share** ride the same rooms: Discord's Go Live streams a screen or game to a voice channel.
 
-The kind decides the media budget. A voice channel of ten people costs ten upstream audio streams and ninety downstream; a stage of five speakers and five thousand listeners costs five upstream and twenty-five thousand downstream, which is why large stages cap their audio quality and why platforms switch very large audiences to a broadcast pipeline.
+The kind decides the media budget. A voice channel of ten people costs ten upstream audio streams and ninety downstream. A stage of five speakers and five thousand listeners costs five upstream and twenty-five thousand downstream, which is why large stages cap their audio quality and why platforms switch very large audiences to a broadcast pipeline.
 
 ## Topologies
 
@@ -36,9 +36,9 @@ RFC 7667 catalogs the ways to connect participants in a real-time session, and t
 
 - **Mesh:** every participant sends to every other. Upload grows with the room; it works for three or four people and not beyond.
 - **Mixer (MCU):** a server decodes everyone, mixes audio (and tiles video) and sends each participant one combined stream. Cheap for clients, expensive for the server (decode and re-encode per room), and it adds latency.
-- **Selective forwarding unit (SFU):** a server receives each participant's stream and forwards the ones each receiver needs without decoding them. The RFC notes that selective forwarding middleboxes have "extremely low delay" compared with transcoding mixers, and the design pairs with **simulcast** (each sender uploads several qualities) and **scalable video coding** (one stream in layers), so the SFU can send a phone the low layer and a desktop the high one.
+- **Selective forwarding unit (SFU):** a server receives each participant's stream and forwards the ones each receiver needs without decoding them. The RFC notes that selective forwarding middleboxes have "extremely low delay" compared with transcoding mixers. The design pairs with **simulcast** (each sender uploads several qualities) and **scalable video coding** (one stream in layers), so the SFU can send a phone the low layer and a desktop the high one.
 
-Community platforms use SFUs. LiveKit, the most widely used open-source one, describes itself as a distributed WebRTC SFU written in Go on the Pion WebRTC stack, Apache 2.0 licensed, with simulcast and SVC, speaker detection and selective subscription, end-to-end encryption, multi-region deployment and moderation APIs.
+Community platforms use SFUs. LiveKit, the most widely used open-source one, is a distributed WebRTC SFU written in Go on the Pion WebRTC stack, Apache 2.0 licensed, with simulcast and SVC, speaker detection and selective subscription, end-to-end encryption, multi-region deployment and moderation APIs.
 
 ## Running Voice at Community Scale
 
@@ -51,7 +51,7 @@ Discord's 2018 account of its voice system is the most detailed public write-up 
 - **Assign by load, discover by registry.** Voice servers report health and load to etcd; the service that owns a server's state assigns the least-utilized voice server in the chosen region to each server's voice.
 - **Fail over by reassignment.** If the SFU process crashes, signaling restarts it and rebuilds state without client action; if a voice server dies, clients notice the severed connection and the server is reassigned to a new voice server. Under a DDoS attack, the targeted server is taken out of discovery and its rooms moved elsewhere until the attack subsides.
 
-Hiding participant IPs is a safety feature in its own right. Peer-to-peer voice exposes every participant's address to every other, which is how voice-chat users get targeted with denial-of-service attacks and located; relaying all media through the platform's servers closes that.
+Hiding participant IPs is a safety feature in its own right. Peer-to-peer voice exposes every participant's address to every other, which is how voice-chat users get located and hit with denial-of-service attacks. Relaying all media through the platform's servers closes that.
 
 ### Regional Assignment
 
@@ -65,9 +65,9 @@ Capacity is planned per region for the peak hour, with headroom for failover fro
 
 ## Encryption
 
-Transport encryption between client and SFU is standard; the SFU can still see media. End-to-end encryption removes that. Discord's DAVE protocol, announced September 17, 2024, end-to-end encrypts audio and video in DMs, group DMs, voice channels and Go Live streams: clients form a Messaging Layer Security group, derive a per-sender media key, and re-key when anyone joins or leaves; the SFU still forwards every packet but can't decrypt the media inside. Participants can compare a call-wide privacy code out of band, and pairwise verification codes confirm identities. The protocol whitepaper and client library are open source and were audited; Discord said it expected end-to-end encryption to become the default for those call types.
+Transport encryption between client and SFU is standard, but the SFU can still see media. End-to-end encryption removes that. Discord's DAVE protocol, announced September 17, 2024, end-to-end encrypts audio and video in DMs, group DMs, voice channels and Go Live streams. Clients form a Messaging Layer Security group, derive a per-sender media key, and re-key when anyone joins or leaves; the SFU still forwards every packet but can't decrypt the media inside. Participants can compare a call-wide privacy code out of band, and pairwise verification codes confirm identities. The protocol whitepaper and client library are open source and were audited; Discord said it expected end-to-end encryption to become the default for those call types.
 
-The trade-off is moderation. With media opaque to the server, the platform can't record a room for review, transcribe it for automod or sample it for detection; reports have to come from participants' own devices. Text chat stays outside DAVE and under content moderation ([Real-Time Chat](/books/user-generated-platforms/real-time-chat#encryption)). A platform deciding on end-to-end encrypted voice decides at the same time how voice reports work, what evidence exists, and how it will answer a regulator's question about risk to children in calls.
+The trade-off is moderation. With media opaque to the server, the platform can't record a room for review, transcribe it for automod or sample it for detection, so reports have to come from participants' own devices. Text chat stays outside DAVE and under content moderation ([Real-Time Chat](/books/user-generated-platforms/real-time-chat#encryption)). Choosing end-to-end encrypted voice is also choosing how voice reports work, what evidence exists, and how the platform will answer a regulator's question about risk to children in calls.
 
 ## Stage Moderation
 
@@ -85,18 +85,18 @@ Every moderation action in a room is a moderator action with a record ([Voluntee
 Recording a room creates evidence, content and legal exposure at once. The law sets the floor:
 
 - **US federal law is one-party consent.** Under 18 U.S.C. 2511(2)(d) it isn't unlawful for a party to a communication, or someone with one party's prior consent, to intercept it, unless the purpose is a criminal or tortious act.
-- **Some states require all parties.** Washington, for one, prohibits recording a private conversation without first obtaining the consent of all the persons engaged in it, and several other states have all-party rules of their own; a room has participants from many states, so the strictest rule governs in practice.
+- **Some states require all parties.** Washington, for one, prohibits recording a private conversation without first obtaining the consent of all the persons engaged in it, and several other states have all-party rules of their own. A room has participants from many states, so the strictest rule governs in practice.
 - **In the EU and UK,** a recording of identifiable voices is personal data; recording needs a lawful basis, transparency and a retention limit ([GDPR](/docs/compliance/gdpr#lawful-bases)).
 
-The design that satisfies all of them is **notice before capture and a visible indicator throughout:** a participant joining a recorded room sees that it's recorded before their audio is sent, everyone sees an indicator while recording runs, and a participant who doesn't consent can listen without speaking or leave. A consent record per participant per session (shown, accepted, declined) is the evidence the notice was given.
+The design that satisfies all of them is **notice before capture and a visible indicator throughout.** A participant joining a recorded room sees that it's recorded before their audio is sent, everyone sees an indicator while recording runs, and a participant who doesn't consent can listen without speaking or leave. A consent record per participant per session (shown, accepted, declined) is the evidence the notice was given.
 
-The same rules apply to bots. Community platforms let apps join voice channels, and a recording bot is a recording; requiring apps that capture voice to trigger the same indicator and consent prompt as a native recording, and to declare it in their app review, keeps the rule from being bypassed through the developer platform ([Developer Platforms, APIs & Data Access](/books/user-generated-platforms/developer-platforms-and-apis#bots-and-apps)).
+The same rules apply to bots. Community platforms let apps join voice channels, and a recording bot is a recording. Requiring apps that capture voice to trigger the same indicator and consent prompt as a native recording, and to declare it in their app review, keeps the rule from being bypassed through the developer platform ([Developer Platforms, APIs & Data Access](/books/user-generated-platforms/developer-platforms-and-apis#bots-and-apps)).
 
 **Moderation recording** is a separate case: recording for safety review, kept briefly and listened to only on a report. The Gaming volume's [Voice](/books/gaming/player-behavior#voice) coverage describes a published game example with in-client notice, opt-out by region and retention tied to outcome; a community platform adopting it needs the same notice, the same short default retention, and access logging for every listen. With end-to-end encryption, server-side moderation recording isn't possible, and the reporter's device has to supply the clip.
 
-**Transcription and AI summaries** of rooms are recordings by another name: the transcript is personal data with the same consent and retention, and a summary posted to the community publishes what participants said in a room they may have thought ephemeral. Treat both as recording, with the same notice.
+**Transcription and AI summaries** of rooms are recordings by another name, so treat them as recordings, with the same notice. The transcript is personal data with the same consent and retention, and a summary posted to the community publishes what participants said in a room they may have thought ephemeral.
 
-**Retention of shared recordings** is a product promise that outlives the product: when Reddit closed Talk, recordings could be downloaded only until June 1, 2023, and only for talks hosted after September 22, 2022. Decide at launch how long recordings are kept, and what happens to them if the feature ends ([Migrations, Purges & Shutdowns](/books/user-generated-platforms/migrations-and-shutdowns#ending-a-feature-or-a-service)).
+**Retention of shared recordings** is a product promise that outlives the product. When Reddit closed Talk, recordings could be downloaded only until June 1, 2023, and only for talks hosted after September 22, 2022. Decide at launch how long recordings are kept, and what happens to them if the feature ends ([Migrations, Purges & Shutdowns](/books/user-generated-platforms/migrations-and-shutdowns#ending-a-feature-or-a-service)).
 
 ## Build or Rent
 
@@ -106,7 +106,7 @@ The landscape chapter's default holds: [build when it's the product, rent otherw
 - **Self-host an open-source SFU** when costs or control matter: LiveKit and similar projects give the media layer; the platform runs regions, capacity and failover.
 - **Build** when voice is the product at Discord's scale, where a custom SFU, a stripped protocol and bare-metal bandwidth pay for themselves.
 
-Whichever is chosen, keep an exit: room sessions, participants, moderation actions and consents live in the platform's tables, not only in the vendor's dashboard, so a vendor change (or a vendor shutting down) doesn't erase the record.
+Whichever you choose, keep an exit: room sessions, participants, moderation actions and consents live in the platform's tables, not only in the vendor's dashboard, so a vendor change (or a vendor shutting down) doesn't erase the record.
 
 ## How to Build It
 
@@ -180,7 +180,7 @@ CREATE TABLE recording_consents (        -- notice shown and answer, per partici
 
 Notes on the sketch:
 
-- **Joining is a permission check, then a token.** The service evaluates connect (and speak, video, stream) for the member on the channel, then mints a short-lived media token naming the room, the identity and the granted capabilities; the SFU or vendor enforces the token, never the client's claim. The Gaming volume's [token pattern](/books/gaming/social-systems#voice) is the same.
+- **Joining is a permission check, then a token.** The service evaluates connect (and speak, video, stream) for the member on the channel, then mints a short-lived media token naming the room, the identity and the granted capabilities. The SFU or vendor enforces the token, never the client's claim, as in the Gaming volume's [token pattern](/books/gaming/social-systems#voice).
 - **Sessions survive reassignment as new rows.** A failover ends one session with `end_reason = 'reassigned'` and starts another for the same channel, so "who was in the room at 21:04?" spans both.
 - **Server mute and deafen are state on the participant row,** set by moderator actions that are also logged as moderator actions; a timeout or ban from `penalties` ends the participation with `timed_out` or `kicked`.
 - **Recording needs consent rows before audio.** The capture path checks that every speaking participant has an `accepted` consent for the current notice; a participant who declined is forced listen-only. Apps that capture use the same path.

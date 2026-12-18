@@ -117,7 +117,7 @@ Three consequences for the system:
 
 ## Extending a Hosted Checkout
 
-Hosted checkouts used to be extended by editing their templates; they are now extended through defined slots, and the migration has a public history. On Shopify, `checkout.liquid` became unsupported for the information, shipping and payment steps first, and it and "additional scripts" were "sunset for the Thank you and Order status pages on August 28, 2025"; script tags on those pages were sunset for Plus stores on August 28, 2025 and "for non-Plus stores on August 26, 2026." Shopify Scripts, the Ruby customizations for discounts, shipping and payments, stopped publishing on April 15, 2026 and "cease[d] to execute entirely" on June 30, 2026.
+Hosted checkouts used to be extended by editing their templates; they are now extended through defined slots. Shopify's migration is public: `checkout.liquid` became unsupported for the information, shipping and payment steps first, and it and "additional scripts" were "sunset for the Thank you and Order status pages on August 28, 2025"; script tags on those pages were sunset for Plus stores on August 28, 2025 and "for non-Plus stores on August 26, 2026." Shopify Scripts, the Ruby customizations for discounts, shipping and payments, stopped publishing on April 15, 2026 and "cease[d] to execute entirely" on June 30, 2026.
 
 What replaced them is the general shape of checkout extensibility on any platform:
 
@@ -125,7 +125,7 @@ What replaced them is the general shape of checkout extensibility on any platfor
 - **Functions** run the merchant's logic inside the platform's checkout at defined points: Shopify Functions cover discounts, cart transforms (bundles), delivery customization (rename, hide or reorder options), payment customization, fulfillment constraints, order routing and cart and checkout validation. Functions from public App Store apps run on any plan; custom apps with functions are Plus-only.
 - **Pixels** observe checkout events for analytics without touching the page: Shopify's app pixels run in a `strict` sandbox (a web worker with no DOM) and merchants' custom pixels in a `lax` iframe sandbox.
 
-The design principle is worth copying when you build your own checkout: third-party code reads events and returns decisions; it never gets the payment page's DOM. That is what keeps a checkout off the attack surface the PCI DSS script requirements were written for ([PCI DSS Scope](/books/commerce/choosing-a-platform#pci-dss-scope); [Store Security & PCI](/books/commerce/store-security-and-pci)).
+Copy this principle when you build your own checkout: third-party code reads events and returns decisions; it never gets the payment page's DOM. That is what keeps a checkout off the attack surface the PCI DSS script requirements were written for ([PCI DSS Scope](/books/commerce/choosing-a-platform#pci-dss-scope); [Store Security & PCI](/books/commerce/store-security-and-pci)).
 
 ## Placing the Order Exactly Once
 
@@ -141,7 +141,7 @@ If step 4 fails after step 3 succeeded, the system must either finish creating t
 
 ## Abandonment and Recovery
 
-A checkout that stops is abandoned, and platforms define the moment precisely: Shopify considers a checkout abandoned when it "remains incomplete for more than ten minutes after the customer has provided their email information," and its recovery emails go to Online Store and Buy Button checkouts after a delay the merchant sets, not to shoppers who gave only a phone number or whose payment was blocked as high risk. The pattern elsewhere is the same: a recovery message needs a contact, a link back to the same checkout (prices rechecked when it reopens), and a stop as soon as the order is placed through any route.
+Platforms define precisely when a checkout counts as abandoned. Shopify considers a checkout abandoned when it "remains incomplete for more than ten minutes after the customer has provided their email information," and its recovery emails go to Online Store and Buy Button checkouts after a delay the merchant sets, not to shoppers who gave only a phone number or whose payment was blocked as high risk. Elsewhere the pattern is the same: a recovery message needs a contact, a link back to the same checkout (prices rechecked when it reopens), and a stop as soon as the order is placed through any route.
 
 Two rules keep recovery lawful and useful:
 

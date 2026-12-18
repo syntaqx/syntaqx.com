@@ -10,7 +10,7 @@ tags = ["banking", "core-banking", "products", "configuration", "regulation-dd"]
 
 A bank's checking account, its high-yield savings account, its 12-month CD and its personal line of credit are each a **product**: a named set of rules that every account opened under it inherits. The rate and how it's computed, the fees and when they apply, the minimum balance, the limits, what happens at maturity, how long before the account goes dormant, which GL lines it posts to. Cores call the part of themselves that defines these the **product factory** (or product catalog, product builder), and its quality decides how fast a bank can launch, price and change what it sells.
 
-It also decides whether the bank can honor what it told customers. A product's terms are disclosed at account opening and are, in effect, a contract; a change that hurts the customer needs advance notice, and an account opened under old terms may keep them for years. The engineering problem this chapter is about is that **a product is not a row you edit**. It's a sequence of versions, each tied to the disclosures that described it and the accounts that hold it. [Interest, APY & Statements](/books/banking-and-lending/interest-and-statements) is how the rates are applied; [Deposit Accounts & Truth in Savings](/books/banking-and-lending/deposit-accounts) has the account-opening disclosures in full; this chapter is how the terms are modeled and changed.
+It also decides whether the bank can honor what it told customers. A product's terms are disclosed at account opening and are, in effect, a contract: a change that hurts the customer needs advance notice, and an account opened under old terms may keep them for years. So **a product is not a row you edit**. It's a sequence of versions, each tied to the disclosures that described it and the accounts that hold it. This chapter covers how the terms are modeled and changed; [Interest, APY & Statements](/books/banking-and-lending/interest-and-statements) covers how the rates are applied, and [Deposit Accounts & Truth in Savings](/books/banking-and-lending/deposit-accounts) has the account-opening disclosures in full.
 
 ## How the Platforms Do It
 
@@ -40,7 +40,7 @@ A product definition has the same parts across cores, whatever they're called.
 | **Accounting** | GL mappings per transaction type | [The General Ledger and Its Subledgers](/books/banking-and-lending/core-banking-systems#the-general-ledger-and-its-subledgers) |
 | **Disclosures** | The account-opening disclosure, fee schedule and agreement versions it was sold with | 12 CFR 1030.4 |
 
-Mambu's published deposit product configuration is a working example of the list: identity and type, currencies, a maturity period with minimum, maximum and default, withholding tax, `dormancyPeriodDays`, an opening balance range and `maxWithdrawalAmount`, fees each with an amount, a calculation method, a trigger and accounting rules, interest with days-in-year, balance basis, tiered rates as `endingBalance` and `interestRate` pairs and accrual after maturity, overdraft settings, and accounting rules mapping the product's financial resources to GL codes.
+Mambu's published deposit product configuration covers the same list: identity and type, currencies, a maturity period with minimum, maximum and default, withholding tax, `dormancyPeriodDays`, an opening balance range and `maxWithdrawalAmount`, fees each with an amount, a calculation method, a trigger and accounting rules, interest with days-in-year, balance basis, tiered rates as `endingBalance` and `interestRate` pairs and accrual after maturity, overdraft settings, and accounting rules mapping the product's financial resources to GL codes.
 
 Two boundaries keep a product factory sane:
 
@@ -80,7 +80,7 @@ Model every product as a sequence of immutable **versions**, each effective from
 - **Disclosures are generated from versions.** The account-opening disclosure, the fee schedule and the APY a customer saw are rendered from the version and stored with it, so "what did we tell this customer" is a join from the account to the version to the disclosure record (see How to Build It below).
 - **Effective dates are business dates.** A version effective December 1 takes effect at the start of that business day in the core, and accruals for November 30 use the old terms, whatever time the batch runs.
 
-This is the Mambu loan behavior made explicit and extended: changes never reach existing accounts by accident. When a change should reach them (a variable rate, an adverse fee change after notice), it does so as a migration of those accounts to the new version, chosen and recorded, which is the Mambu deposit prompt ("Which accounts should the new interest settings apply to?") turned into data.
+This extends Mambu's loan behavior: changes never reach existing accounts by accident. When a change should reach them (a variable rate, an adverse fee change after notice), the bank migrates those accounts to the new version as a chosen, recorded step. That is Mambu's deposit prompt ("Which accounts should the new interest settings apply to?") turned into data.
 
 ## Changing Terms on Existing Accounts
 
@@ -128,7 +128,7 @@ Track grandfathering as data: the number of accounts and balances on each versio
 
 ## How to Build It
 
-These tables extend `products`, `accounts`, `fee_assessments` and `disclosures` from [The Core Data Model](/books/banking-and-lending/banking-business#the-core-data-model). There, each `products` row is already one version (a stable `code` plus a `version` number, with the terms as JSONB and `valid_during` saying when new accounts may open on it), and `accounts.product_id` names the exact version an account holds. This chapter types the terms the core computes with, adds tiers, fee definitions and promotions, keeps each account's history of versions, and makes a change in terms a record with its notices. Rates are decimal fractions as in `interest_accruals.annual_rate`; amounts are integer minor units.
+These tables extend `products`, `accounts`, `fee_assessments` and `disclosures` from [The Core Data Model](/books/banking-and-lending/banking-business#the-core-data-model). There, each `products` row is already one version (a stable `code` plus a `version` number, with the terms as JSONB and `valid_during` saying when new accounts may open on it), and `accounts.product_id` names the exact version an account holds. The additions type the terms the core computes with, adds tiers, fee definitions and promotions, keeps each account's history of versions, and makes a change in terms a record with its notices. Rates are decimal fractions as in `interest_accruals.annual_rate`; amounts are integer minor units.
 
 ```sql
 -- Typed terms on each version; products.terms keeps the rest, validated per category.

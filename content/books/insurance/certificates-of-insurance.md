@@ -9,7 +9,7 @@ tags = ["insurance", "certificates-of-insurance", "additional-insured", "acord",
 
 A certificate of insurance is a one-page summary of someone else's policies, issued so a third party can see that coverage exists. A general contractor asks every subcontractor for one before letting it on site; a landlord asks a commercial tenant; a hospital asks a vendor; a city asks the company that rents its park. Millions are issued a year, mostly by agents and brokers from their agency management systems, increasingly by carriers' self-service portals for small commercial customers, and they are read by compliance teams and software that check them against contract requirements.
 
-The certificate's legal weakness is its whole design problem. It is evidence, not coverage: it can't add an additional insured, promise notice of cancellation, or change a limit, however it is worded. What protects the certificate holder is an endorsement on the policy itself. So the issuing system has to produce certificates that match the policy and say nothing the policy doesn't, the tracking system has to look past the certificate to the endorsements, and both have to handle renewals, cancellations and the state laws that make misleading certificates illegal. This chapter covers the forms, what a certificate does and doesn't do, additional insured endorsements, the state certificate laws, and issuing and tracking. It extends `policies` and `party_roles` from [The Core Data Model](/books/insurance/insurance-business#the-core-data-model) with `certificates`. The business's side, carrying and tracking its own and its subcontractors' coverage, is in [Bonds and Certificates of Insurance](/books/field-operations/licensing-and-permits#bonds-and-certificates-of-insurance).
+The certificate's legal weakness is its whole design problem. It is evidence, not coverage: however it is worded, it can't add an additional insured, promise notice of cancellation, or change a limit. What protects the certificate holder is an endorsement on the policy itself. So the issuing system has to produce certificates that match the policy and say nothing the policy doesn't, and the tracking system has to look past the certificate to the endorsements. Both have to handle renewals, cancellations and the state laws that make misleading certificates illegal. This chapter covers the forms, what a certificate does and doesn't do, additional insured endorsements, the state certificate laws, and issuing and tracking. It extends `policies` and `party_roles` from [The Core Data Model](/books/insurance/insurance-business#the-core-data-model) with `certificates`. The business's side, carrying and tracking its own and its subcontractors' coverage, is in [Bonds and Certificates of Insurance](/books/field-operations/licensing-and-permits#bonds-and-certificates-of-insurance).
 
 ## How the Platforms Do It
 
@@ -52,7 +52,7 @@ The coverage a certificate holder actually wants lives in endorsements. For gene
 | **CG 20 01** | Primary and noncontributory wording for additional insureds |
 | **CG 24 04** | Waiver of transfer of rights of recovery (waiver of subrogation) |
 
-CG 20 10's current edition is 12 19 (earlier editions 04 13, 07 04 and 10 01 are still on policies), and the current form limits the AI coverage to what the contract requires and does not increase the limits. Edition matters: a contract requiring "CG 20 10 04 13 or equivalent" is satisfied or not depending on the edition on the policy. Blanket endorsements make the certificate holder's status depend on the insured's contract with it, so a tracking system that checks only the endorsement's name misses whether the contract qualifies.
+CG 20 10's current edition is 12 19, and earlier editions (04 13, 07 04 and 10 01) are still on policies. The current form limits the AI coverage to what the contract requires and does not increase the limits. Edition matters: a contract requiring "CG 20 10 04 13 or equivalent" is satisfied or not depending on the edition on the policy. Blanket endorsements make the certificate holder's status depend on the insured's contract with it, so a tracking system that checks only the endorsement's name misses whether the contract qualifies.
 
 ### A Worked Compliance Check
 
@@ -83,7 +83,7 @@ States have legislated against certificates that misstate coverage and against c
 
 Two state laws, as examples:
 
-**New York Insurance Law Article 5** (sections 501 to 504) bars anyone from wilfully requiring, as a condition of a contract, work or payment, a liability certificate on any form other than one promulgated by the issuing insurer, a standard form from an industry standard-setting organization, or one the superintendent approves (502(a)); from requiring terms that state the policy covers what it doesn't (502(b)); and says a certificate may not "amend, extend, or alter the coverage" or confer rights beyond the policy (502(c)). The superintendent may impose $1,000 for a first violation and $2,000 for each later one (503).
+**New York Insurance Law Article 5** (sections 501 to 504) bars anyone from wilfully requiring, as a condition of a contract, work or payment, a liability certificate on any form other than one promulgated by the issuing insurer, a standard form from an industry standard-setting organization, or one the superintendent approves (502(a)). Nobody may require terms that state the policy covers what it doesn't (502(b)), and a certificate may not "amend, extend, or alter the coverage" or confer rights beyond the policy (502(c)). The superintendent may impose $1,000 for a first violation and $2,000 for each later one (503).
 
 **Texas Insurance Code chapter 1811**, in effect since September 1, 2011, makes the form a filing matter: an insurer or agent "may not issue a certificate of insurance" unless the form was filed and approved under section 1811.101 or is a standard form; nobody may "execute, issue, or require the issuance" of a certificate for Texas risks on an unapproved form (1811.052). Standard forms from ACORD, AAIS and ISO are "deemed approved on the date the form is filed with the department" (1811.103). Nobody may require a certificate "that contains any false or misleading information concerning the policy" (1811.054), and "A certificate of insurance may not alter the terms and conditions of the notice required by a policy" (1811.155).
 
@@ -91,7 +91,7 @@ I couldn't confirm a current list of which states have enacted the NCOIL model o
 
 ## Issuing Certificates
 
-The issuer is usually the producer, sometimes the insurer. A certificate must be generated from policy data as it stands on the issue date, never typed freehand, because the laws above make a misleading one a violation and a typed AI box with no endorsement is exactly that. The rules an issuing system enforces:
+The issuer is usually the producer, sometimes the insurer. A certificate must be generated from policy data as it stands on the issue date, never typed freehand: the laws above make a misleading certificate a violation, and a typed AI box with no endorsement behind it is exactly that. The rules an issuing system enforces:
 
 - **Fill from the policy version in force on the issue date:** insurers and NAIC numbers, policy numbers, dates and limits.
 - **Check the AI and subrogation boxes only if an endorsement on the policy grants it** for this holder (scheduled by name, or blanket with the insured's attestation of a qualifying contract).
@@ -99,7 +99,7 @@ The issuer is usually the producer, sometimes the insurer. A certificate must be
 - **Use a filed or standard form** for the state where the risk is.
 - **Record who requested it and for whom,** because renewals and cancellations need the list of holders.
 
-Renewal produces a new certificate for every holder of the expiring one; an endorsement that changes a limit or removes a location produces new certificates for the holders affected; cancellation triggers the notices the policy or endorsements grant to the holders who have notice rights, and nothing for those who don't.
+Renewal produces a new certificate for every holder of the expiring one. An endorsement that changes a limit or removes a location produces new certificates for the holders affected. Cancellation triggers the notices the policy or endorsements grant to the holders who have notice rights, and nothing for those who don't.
 
 ## Tracking Certificates
 

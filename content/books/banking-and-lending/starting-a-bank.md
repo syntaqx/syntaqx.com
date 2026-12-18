@@ -7,9 +7,9 @@ part = "The Business"
 tags = ["banking", "charters", "de-novo", "fintech", "occ", "fdic"]
 +++
 
-Starting a bank takes three approvals, a business plan the regulators will hold the bank to for three years, capital raised before it opens, a management team each agency has cleared by name, and a core, a BSA program and a set of policies that pass a preopening examination before the first deposit. It takes most organizers well over a year and can take several: Varo's path from preliminary approval to opening took about three years and, by its CEO's estimate, nearly $100 million.
+Starting a bank takes three approvals, a business plan the regulators will hold the bank to for three years, capital raised before it opens, and a management team each agency has cleared by name. The core, the BSA program and the policies must pass a preopening examination before the first deposit. Most organizers need well over a year and some need several: Varo's path from preliminary approval to opening took about three years and, by its CEO's estimate, nearly $100 million.
 
-For most of the 2010s almost nobody did it, and fintechs rented charters from sponsor banks instead ([Banking as a Service](/books/banking-and-lending/banking-as-a-service)). That changed in 2025 and 2026: the OCC issued conditional approvals to Nubank, Mercury, Upstart and others, and to a wave of crypto and payments trust banks, and the FDIC approved industrial banks for Ford, GM and Stellantis. This chapter is the path itself, as the OCC's licensing manual, the FDIC's handbook for organizers and the approval letters describe it, then the fintechs that took it and the alternative of buying a bank. The charter types and agencies are in [Charters & Regulators](/books/banking-and-lending/charters-and-regulators).
+For most of the 2010s almost nobody did it, and fintechs rented charters from sponsor banks instead ([Banking as a Service](/books/banking-and-lending/banking-as-a-service)). That changed in 2025 and 2026: the OCC issued conditional approvals to Nubank, Mercury, Upstart and others, and to a wave of crypto and payments trust banks, and the FDIC approved industrial banks for Ford, GM and Stellantis. This chapter covers the path as the OCC's licensing manual, the FDIC's handbook for organizers and the approval letters describe it, the fintechs that took it, and the alternative of buying a bank. The charter types and agencies are in [Charters & Regulators](/books/banking-and-lending/charters-and-regulators).
 
 ## How the Platforms Do It
 
@@ -28,7 +28,7 @@ As of October 2026, from approval letters, agency releases and company announcem
 | Circle | De novo | National trust bank | Conditional approval December 12, 2025; final approval July 10, 2026 | Trust charter: no deposit insurance application |
 | Laser Digital (Nomura) | De novo | National trust bank | Preliminary conditional approval May 29, 2026 | $6.5 million tier 1 capital, liquidity floors, business plan lock (detailed below) |
 
-The pattern: a full-service bank needs the OCC (or a state), the FDIC and usually the Fed; capital floors are set per bank and are far above the statutory minimums for a risky or novel plan; and conditions name specific products the bank may not launch without asking.
+The pattern: a full-service bank needs the OCC (or a state), the FDIC and usually the Fed. Capital floors are set per bank, far above the statutory minimums for a risky or novel plan, and conditions name specific products the bank may not launch without asking.
 
 ## The Path
 
@@ -43,7 +43,7 @@ The OCC grants a national charter "in two steps: preliminary approval and final 
 7. **Preopening examination.** Requested by letter at least 60 days before the planned opening, certifying the bank is "fully operationally ready."
 8. **Final approval and opening.** The charter issues once all conditions are met and the FDIC insurance and any Fed approvals are in place.
 
-Since June 17, 2026 the OCC has said it may "return a filing as materially deficient where it lacks sufficient information" and plans to deny a filing when "a significant supervisory, Community Reinvestment Act (if applicable), or compliance concern exists," so the completeness of the first submission now sets the schedule.
+Since June 17, 2026 the OCC has said it may "return a filing as materially deficient where it lacks sufficient information" and plans to deny a filing when "a significant supervisory, Community Reinvestment Act (if applicable), or compliance concern exists," so a complete first submission now sets the schedule.
 
 ## The FDIC's Statutory Factors
 
@@ -57,13 +57,13 @@ A full-service bank needs deposit insurance, and the FDIC must weigh seven facto
 6. The convenience and needs of the community to be served.
 7. Whether its corporate powers are consistent with the purposes of the FDI Act.
 
-The FDIC's handbook says the soundness of the business plan, the qualifications of the board and management, and the adequacy of capital are its "key considerations in evaluating the overall proposal and the statutory factors," and that applications involving a bank owned by a commercial or financial company, or significantly involved with its parent and affiliates, "present unique characteristics." A fintech applicant is the second kind: its bank will do business with its parent's app, data and servicing, and the FDIC will want those contracts, their pricing and the bank's independence from the parent spelled out (12 CFR Part 354 formalizes this for industrial banks, [Charters & Regulators](/books/banking-and-lending/charters-and-regulators#industrial-loan-companies)).
+The FDIC's handbook says the soundness of the business plan, the qualifications of the board and management, and the adequacy of capital are its "key considerations in evaluating the overall proposal and the statutory factors". It adds that applications involving a bank owned by a commercial or financial company, or significantly involved with its parent and affiliates, "present unique characteristics." A fintech applicant is the second kind. Its bank will do business with its parent's app, data and servicing, so the FDIC will want those contracts, their pricing and the bank's independence from the parent spelled out (12 CFR Part 354 formalizes this for industrial banks, [Charters & Regulators](/books/banking-and-lending/charters-and-regulators#industrial-loan-companies)).
 
 ## Capital, Liquidity and the Three-Year Plan
 
-The OCC has no single minimum capital amount; it expects projected capital to stay at or above well capitalized and "a tier 1 leverage ratio of no less than 8.0 percent for the first three years of operations or until the bank is expected to maintain stable profitability," and it can require more. The FDIC's standard conditions likewise include minimum initial capital and ongoing capital maintenance through the three-year de novo period. In practice the floor rises with the novelty of the plan: 10% for Revolut, 15% for the Utah industrial banks.
+The OCC has no single minimum capital amount. It expects projected capital to stay at or above well capitalized and "a tier 1 leverage ratio of no less than 8.0 percent for the first three years of operations or until the bank is expected to maintain stable profitability," and it can require more. The FDIC's standard conditions likewise include minimum initial capital and ongoing capital maintenance through the three-year de novo period. In practice the floor rises with the novelty of the plan: 10% for Revolut, 15% for the Utah industrial banks.
 
-The business plan covers the first three years with projected balance sheets and income statements, and for those three years the bank must run inside it. The FDIC requires prior approval "for any material change to, or major deviation from, the business plan," and gives examples: a new geographic market, branching, new products or services, "new activities or third-party relationships, growth that significantly exceeds or falls short of projections." The OCC's version is a condition requiring 60 days' notice and a written non-objection before any "significant deviation or change from its business plan or operations," which includes "material changes to the Bank's products and services as well as changes to its risk and operating limits."
+The business plan projects balance sheets and income statements for the first three years, and for those three years the bank must run inside it. The FDIC requires prior approval "for any material change to, or major deviation from, the business plan," and gives examples: a new geographic market, branching, new products or services, "new activities or third-party relationships, growth that significantly exceeds or falls short of projections." The OCC's version is a condition requiring 60 days' notice and a written non-objection before any "significant deviation or change from its business plan or operations," which includes "material changes to the Bank's products and services as well as changes to its risk and operating limits."
 
 A worked example, using the conditions in the OCC's May 2026 approval of Laser Digital National Trust Bank:
 
@@ -74,7 +74,7 @@ A worked example, using the conditions in the OCC's May 2026 approval of Laser D
 | Operating expense reserve | 180 days of operating expenses, in additional Eligible Liquid Assets, not double counted | A wind-down budget of $9 million a year needs about $4.4 million more |
 | Total liquid assets the conditions imply | | About $7.7 million before any customer business |
 
-Eligible Liquid Assets there means unencumbered cash, deposits at insured banks and Treasuries maturing within 90 days, in excess of all liabilities to repay funds, and the operating expense figure counts the costs of "a distressed, wind-down scenario." The point for a builder: a new bank's treasury system has to compute these numbers daily against the conditions, because breaking them is breaking an enforceable order.
+Eligible Liquid Assets there means unencumbered cash, deposits at insured banks and Treasuries maturing within 90 days, in excess of all liabilities to repay funds. The operating expense figure counts the costs of "a distressed, wind-down scenario." A new bank's treasury system has to compute these numbers daily against the conditions, because breaking them is breaking an enforceable order.
 
 ## Standard Conditions
 
@@ -92,7 +92,7 @@ The FDIC's standard conditions add fidelity bond coverage and financial statemen
 
 ## The Organization Phase as a Systems Project
 
-The period between conditional approval and opening is when the bank is built, and the regulators examine the build before it opens. What has to exist by the preopening examination:
+The bank is built between conditional approval and opening, and the regulators examine the build before it opens. By the preopening examination it needs:
 
 - **A core and its satellites.** CEOs of successful de novo banks told the FDIC that the core processing choice is "one of the most important decisions to be made" and the initial contract negotiation "critical," and the handbook asks for a technology plan naming each outsourced function and vendor with diligence, costs and dependency risk, plus "back-up and disaster recovery, incident response, cyber threat intelligence" and independent review of controls. Vendor contracts should be contingent on the charter and insurance approvals ([Core Banking Systems](/books/banking-and-lending/core-banking-systems) covers vendor choice).
 - **BSA, OFAC and CIP running end to end**, from account opening to monitoring to filing ([KYC & Account Opening](/books/banking-and-lending/kyc-and-account-opening), [BSA/AML Programs](/books/banking-and-lending/bsa-aml)).
@@ -100,7 +100,7 @@ The period between conditional approval and opening is when the bank is built, a
 - **Reporting.** The first call report is due 30 days after the first quarter end the bank is open ([Exams, Ratings & Call Reports](/books/banking-and-lending/exams-and-supervision#call-reports)).
 - **Condition monitoring:** the capital, liquidity and business plan metrics the approval set.
 
-A fintech that charters usually has a working product on a sponsor bank, and the hard part is moving it: accounts, card BINs, routing numbers, ledgers and disclosures from the partner to the new bank, often while both run in parallel, inside a business plan the regulators approved and that the migration itself must not deviate from. [Banking as a Service](/books/banking-and-lending/banking-as-a-service) covers moving between banks; the migration discipline is in [Core Modernization & Conversions](/books/banking-and-lending/core-modernization).
+A fintech that charters usually has a working product on a sponsor bank, and the hard part is moving it. Accounts, card BINs, routing numbers, ledgers and disclosures move from the partner to the new bank, often while both run in parallel, and the migration itself must stay inside the business plan the regulators approved. [Banking as a Service](/books/banking-and-lending/banking-as-a-service) covers moving between banks; the migration discipline is in [Core Modernization & Conversions](/books/banking-and-lending/core-modernization).
 
 ## Fintechs That Chartered
 
@@ -114,7 +114,7 @@ Each move trades sponsor dependence for capital, examinations and, above $10 bil
 
 ## Buying a Bank Instead
 
-Acquiring an existing bank replaces the de novo application with change-of-control filings. Anyone acquiring control (the power to direct management or policies, or to vote 25% or more of a class of voting securities) of an insured bank must give the appropriate agency 60 days' prior written notice under the Change in Bank Control Act, which the agency can extend by 30 days and then up to twice more by 45 days; it can disapprove for monopoly, for the "competence, experience, or integrity" of an acquirer, or for an acquirer's financial condition. A company that will control a bank also becomes a bank holding company and needs Federal Reserve approval, which is what SoFi obtained.
+Acquiring an existing bank replaces the de novo application with change-of-control filings. Anyone acquiring control of an insured bank (the power to direct management or policies, or to vote 25% or more of a class of voting securities) must give the appropriate agency 60 days' prior written notice under the Change in Bank Control Act. The agency can extend that by 30 days and then up to twice more by 45 days, and it can disapprove for monopoly, for the "competence, experience, or integrity" of an acquirer, or for an acquirer's financial condition. A company that will control a bank also becomes a bank holding company and needs Federal Reserve approval, which is what SoFi obtained.
 
 What buying gets and costs:
 
@@ -125,7 +125,7 @@ What buying gets and costs:
 
 ## How to Build It
 
-These are deltas against the core model's `institutions` and `programs` ([The Core Data Model](/books/banking-and-lending/banking-business#the-core-data-model)). A bank in organization and in its first three years runs under conditions that are dated, enforceable and measurable, so they are records with owners, metrics and evidence, not a PDF in a shared drive:
+These are deltas against the core model's `institutions` and `programs` ([The Core Data Model](/books/banking-and-lending/banking-business#the-core-data-model)). A bank in organization and in its first three years runs under conditions that are dated, enforceable and measurable, so store them as records with owners, metrics and evidence, not a PDF in a shared drive:
 
 ```sql
 CREATE TABLE regulatory_approvals (        -- charter, insurance, holding company, change in control

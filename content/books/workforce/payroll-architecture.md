@@ -8,9 +8,13 @@ part = "Running the Platform"
 tags = ["payroll", "architecture", "idempotency", "temporal-data", "multi-tenancy", "testing"]
 +++
 
-A payroll platform is a calculation engine wrapped in a scheduler wrapped in a ledger. The engine turns a period's inputs into statements; the scheduler turns statements into liabilities with due dates and fires the money movements, deposits and filings those dates demand; the ledger records what was owed, moved and reported so that a question asked three years later gets the answer that was true then. Each part has one architectural property that the rest of the volume relies on: the engine is a pure function of dated inputs and versioned rules, so any statement can be recomputed and explained; the scheduler works from computed due dates stored with their rule, so a deadline is never a guess; and every movement of money carries one idempotency key, so a retry never pays twice.
+A payroll platform is a calculation engine wrapped in a scheduler wrapped in a ledger. Each part has one architectural property that the rest of the volume relies on:
 
-This chapter covers the pay run engine (deterministic, replayable calculations and versioned rules), effective-dated records and as-of queries, idempotent money movement, liabilities and the tax calendar as schedulers, multi-tenant design for thousands of employers, peak loads (Friday check dates, the deadline hour, year-end), general ledger exports, and testing gross-to-net. The calculation order itself is [Gross-to-Net, Step by Step](/books/workforce/gross-to-net#the-calculation-order); the tax engine as a vendor component is [Tax Engines & Filing Services](/books/workforce/tax-engines-and-filing); the money mechanics are [Funding a Payroll](/books/workforce/funding-a-payroll) and [Client Funds & Impound Accounts](/books/workforce/client-funds-and-impounds). The generic patterns live in the playbook and are linked rather than repeated.
+- **The engine** turns a period's inputs into statements, and it is a pure function of dated inputs and versioned rules, so any statement can be recomputed and explained.
+- **The scheduler** turns statements into liabilities with due dates and fires the money movements, deposits and filings those dates demand. It works from computed due dates stored with their rule, so a deadline is never a guess.
+- **The ledger** records what was owed, moved and reported, so a question asked three years later gets the answer that was true then. Every movement of money carries one idempotency key, so a retry never pays twice.
+
+The calculation order itself is [Gross-to-Net, Step by Step](/books/workforce/gross-to-net#the-calculation-order); the tax engine as a vendor component is [Tax Engines & Filing Services](/books/workforce/tax-engines-and-filing); the money mechanics are [Funding a Payroll](/books/workforce/funding-a-payroll) and [Client Funds & Impound Accounts](/books/workforce/client-funds-and-impounds). The generic patterns live in the playbook and are linked rather than repeated.
 
 ## How the Platforms Do It
 
@@ -219,13 +223,19 @@ Partitioning follows the same seams: statement lines by check date (most reads a
 
 Payroll load isn't spread across the week or the year; the law and the banking calendar concentrate it.
 
-**The week.** Most employers pay on Fridays, and the partners' deadlines put approval days before: a 4-day speed approves on Monday for a Friday check date, and every partner has one time of day (Check's 5pm PT collection, Gusto's 4:00pm PT `payroll_deadline`, Zeal's 2 PM PT batch) when all of that day's approvals close. Worked with invented numbers for a platform with 20,000 employers averaging 40 workers: say 4,000 pay weekly, 12,000 biweekly (half of them each Friday), 3,000 semimonthly and 1,000 monthly. A typical Friday check date carries the weekly employers' 160,000 statements and half the biweekly employers' 6,000 x 40 = 240,000, so 400,000 statements, plus semimonthly on the 15th and last day. If 70% of those runs are approved in the last two hours before Monday's deadline (admins approve late, after the last timesheet), the engine must calculate and lock about 280,000 statements in two hours, roughly 39 per second sustained, while the morning's preview traffic is a fraction of that. Over the year, the same platform produces 4,000 x 40 x 52 + 12,000 x 40 x 26 + 3,000 x 40 x 24 + 1,000 x 40 x 12 = 8,320,000 + 12,480,000 + 2,880,000 + 480,000 = 24,160,000 statements.
+**The week.** Most employers pay on Fridays, and the partners' deadlines put approval days before: a 4-day speed approves on Monday for a Friday check date, and every partner has one time of day (Check's 5pm PT collection, Gusto's 4:00pm PT `payroll_deadline`, Zeal's 2 PM PT batch) when all of that day's approvals close.
+
+Worked with invented numbers for a platform with 20,000 employers averaging 40 workers: say 4,000 pay weekly, 12,000 biweekly (half of them each Friday), 3,000 semimonthly and 1,000 monthly. A typical Friday check date carries the weekly employers' 160,000 statements and half the biweekly employers' 6,000 x 40 = 240,000, so 400,000 statements, plus semimonthly on the 15th and last day.
+
+If 70% of those runs are approved in the last two hours before Monday's deadline (admins approve late, after the last timesheet), the engine must calculate and lock about 280,000 statements in two hours, roughly 39 per second sustained, while the morning's preview traffic is a fraction of that.
+
+Over the year, the same platform produces 4,000 x 40 x 52 + 12,000 x 40 x 26 + 3,000 x 40 x 24 + 1,000 x 40 x 12 = 8,320,000 + 12,480,000 + 2,880,000 + 480,000 = 24,160,000 statements.
 
 **The quarter.** Every quarterly return (941, state withholding, SUI wage reports) for every employer is built from locked statement lines in the month after the quarter ends, all due the same day.
 
 **The year.** Paycom's 10-K puts tax forms and ACA forms in the first quarter and bonus off-cycle runs in the fourth; Paylocity's puts "year-end activities" and client switching in January to March. The last payroll of December carries bonuses, imputed income true-ups and benefit limit catch-ups, December 31 check dates fall on bank holidays' doorsteps, January 1 activates every new tax table and wage base at once, and W-2s for every worker paid during the year (terminated ones included) are due to employees and the SSA together ([The Year-End Close and the January Rush](/books/workforce/year-end-and-w2s#the-year-end-close-and-the-january-rush)).
 
-The design responses: precompute what can be (preview calculations as timesheets arrive, so approval is a lock, not a calculation); admit work by deadline rather than arrival, so runs closest to their cutoff go first ([Priority Classes](/docs/architecture/admission-control#priority-classes)); freeze non-urgent deploys from mid-December to the end of January; and load-test against last year's actual peak day, replayed from snapshots, with the new year's rules.
+The design responses: precompute what you can (preview calculations as timesheets arrive, so approval is a lock, not a calculation); admit work by deadline rather than arrival, so runs closest to their cutoff go first ([Priority Classes](/docs/architecture/admission-control#priority-classes)); freeze non-urgent deploys from mid-December to the end of January; and load-test against last year's actual peak day, replayed from snapshots, with the new year's rules.
 
 ## General Ledger Exports
 
@@ -243,7 +253,13 @@ Worked from the invented run in [The Life of a Pay Run](/books/workforce/workfor
 | Health premiums payable | | $4,800.00 |
 | **Total** | **$171,872.80** | **$171,872.80** |
 
-When the provider debits the employer on Monday, a second entry clears net pay and the taxes and deferrals the provider collected against cash ($167,072.80, the debit in the example); the premiums payable stay until the carrier's invoice is paid. Three choices the export has to make explicit: summary or detail (one line per account, or per department or job for cost allocation); the date (my default posts at the check date, the date the payroll facts exist, and leaves the accrual of earned-but-unpaid wages at month end to the accountant's adjustment); and stability (an export is a batch with an ID, sent once, and a correction run produces its own entry rather than a re-sent original; [One Log Per Sync Batch](/docs/money/accounting#one-log-per-sync-batch), [Idempotent Sync](/docs/money/accounting#idempotent-sync)).
+When the provider debits the employer on Monday, a second entry clears net pay and the taxes and deferrals the provider collected against cash ($167,072.80, the debit in the example); the premiums payable stay until the carrier's invoice is paid.
+
+The export has to make three choices explicit:
+
+- **Summary or detail:** one line per account, or per department or job for cost allocation.
+- **The date:** my default posts at the check date, the date the payroll facts exist, and leaves the accrual of earned-but-unpaid wages at month end to the accountant's adjustment.
+- **Stability:** an export is a batch with an ID, sent once, and a correction run produces its own entry rather than a re-sent original ([One Log Per Sync Batch](/docs/money/accounting#one-log-per-sync-batch), [Idempotent Sync](/docs/money/accounting#idempotent-sync)).
 
 ## Testing Gross-to-Net
 

@@ -84,7 +84,9 @@ Nomad is the case for the last point: an upgrade set its trusted root to a value
 
 ## Governance and Timelocks
 
-On-chain governance turns token holdings into authority over the protocol's code and parameters. Compound's documents the usual shape: an address needs delegated COMP above a proposal threshold (the docs' example is 25,000 COMP) to propose, a proposal then "enters a 2 day review period," "Voting lasts for 3 days," a proposal needs at least 400,000 votes in favor, and a passed proposal "can be implemented 2 days later" through a timelock whose "hard-coded minimum delay ... is the least amount of notice possible for a governance action." OpenZeppelin's `TimelockController` is the common building block: it is "in charge of introducing a delay between a proposal and its execution," with proposers who schedule and cancel and executors who run operations "once the timelock expires."
+On-chain governance turns token holdings into authority over the protocol's code and parameters. Compound's docs show the usual shape. An address needs delegated COMP above a proposal threshold (the docs' example is 25,000 COMP) to propose; a proposal then "enters a 2 day review period," "Voting lasts for 3 days," a proposal needs at least 400,000 votes in favor, and a passed proposal "can be implemented 2 days later" through a timelock whose "hard-coded minimum delay ... is the least amount of notice possible for a governance action."
+
+OpenZeppelin's `TimelockController` is the common building block: it is "in charge of introducing a delay between a proposal and its execution," with proposers who schedule and cancel and executors who run operations "once the timelock expires."
 
 ### Worked numbers: the notice a timelock gives
 
@@ -97,11 +99,13 @@ Under Compound's published rules, a proposal that passes gives anyone watching a
 | 5 to 7 (queued) | Decide to keep or stop routing; publish the decision |
 | 7 (executable) | Re-read the executed calls against the queued ones |
 
-The window only helps if someone uses it. Compound's September 2021 loss passed through this process: per rekt.news, an upgraded rewards contract from Proposal 62 wrongly distributed about $80 million of excess COMP, and a fix needed a new proposal (Proposal 64) and a new delay before it could execute, so the same timelock that protects against bad proposals also slows the fix.
+The window only helps if someone uses it. Compound's September 2021 loss passed through this process. Per rekt.news, an upgraded rewards contract from Proposal 62 wrongly distributed about $80 million of excess COMP, and the fix needed a new proposal (Proposal 64) and a new delay before it could execute: the same timelock that protects against bad proposals also slows the fix.
 
 ### Governance attacks
 
-Votes can be bought, and in DeFi they can be borrowed. Beanstalk's governance had an emergency path (`emergencyCommit`) that could execute a proposal without the usual wait; per rekt.news, an attacker used a flash loan to borrow enough voting power within one transaction, passed a malicious proposal and executed it, taking $181 million, of which the attacker kept $76 million: "a governance attack made possible through the use of flash loans." The defenses are design rules: voting power measured at a past block, not the current one; no execution without a delay longer than any loan; quorums and thresholds that make buying control expensive; and a guardian able to cancel a queued proposal that is obviously malicious.
+Votes can be bought, and in DeFi they can be borrowed. Beanstalk's governance had an emergency path (`emergencyCommit`) that could execute a proposal without the usual wait. Per rekt.news, an attacker used a flash loan to borrow enough voting power within one transaction, then passed and executed a malicious proposal, taking $181 million and keeping $76 million: "a governance attack made possible through the use of flash loans."
+
+The defenses are design rules: voting power measured at a past block, not the current one; no execution without a delay longer than any loan; quorums and thresholds that make buying control expensive; and a guardian able to cancel a queued proposal that is obviously malicious.
 
 ## Exploit Post-Mortems by Class
 

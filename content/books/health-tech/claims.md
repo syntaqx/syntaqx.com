@@ -9,7 +9,15 @@ tags = ["health-tech", "claims", "x12-837", "ncci", "dental-claims", "attachment
 
 A claim is the practice's bill to a payer: who was treated, under which coverage, by whom, where, for what diagnoses, which services on which dates, and what the practice charges for each. It is built from the charges of one encounter (or, for a hospital stay, of an admission), checked against the payer's rules, sent as an X12 837 through a clearinghouse, acknowledged twice, and then adjudicated into a remittance weeks later. Medicare requires initial claims to be electronic, with exceptions for small providers, and the 837 has a version for each of the three kinds of provider: professional (physicians, therapists, most practices), institutional (hospitals, nursing facilities, home health) and dental.
 
-What makes claims software hard is that a claim can be valid X12, accepted by the clearinghouse, accepted by the payer and still wrong, and each of those is a different check with a different response. The file can fail syntax (a 999 says so within minutes); the claim can fail the payer's front-end edits (a 277CA rejects it within a day, and it never entered adjudication, so it must be fixed and resent, not appealed); and the claim can be adjudicated and denied for coding, coverage or documentation (an 835 says so weeks later). A product that conflates "rejected" with "denied" sends the wrong work to the wrong person. This chapter covers the three 837s and the paper forms they replaced, building the claim from charges, scrubbing and the NCCI edits, modifiers, dental claims, attachments, submission and acknowledgments, corrected claims, and timely filing. It extends `claims`, `claim_lines` and `charges` from [The Core Data Model](/books/health-tech/health-tech-business#the-core-data-model). The route the claim takes is [Clearinghouses](/books/health-tech/clearinghouses); what comes back is [Remittance & Posting](/books/health-tech/remittance-and-payment-posting) and [Denials, Appeals & Claim Status](/books/health-tech/denials-and-appeals).
+What makes claims software hard is that a claim can be valid X12, accepted by the clearinghouse, accepted by the payer and still wrong, and each of those is a different check with a different response:
+
+- The file can fail syntax, and a 999 says so within minutes.
+- The claim can fail the payer's front-end edits. A 277CA rejects it within a day, and because it never entered adjudication, it must be fixed and resent, not appealed.
+- The claim can be adjudicated and denied for coding, coverage or documentation, and an 835 says so weeks later.
+
+A product that conflates "rejected" with "denied" sends the wrong work to the wrong person.
+
+This chapter covers the three 837s and the paper forms they replaced, building the claim from charges, scrubbing and the NCCI edits, modifiers, dental claims, attachments, submission and acknowledgments, corrected claims, and timely filing. It extends `claims`, `claim_lines` and `charges` from [The Core Data Model](/books/health-tech/health-tech-business#the-core-data-model). The route the claim takes is [Clearinghouses](/books/health-tech/clearinghouses); what comes back is [Remittance & Posting](/books/health-tech/remittance-and-payment-posting) and [Denials, Appeals & Claim Status](/books/health-tech/denials-and-appeals).
 
 ## How the Platforms Do It
 
@@ -89,7 +97,7 @@ A claim is assembled, not typed. The steps a PMS or billing system runs:
 5. **Price.** Each line carries the practice's full fee, not the expected payment. The contracted rate is the payer's to apply and the practice's to check afterward ([Underpayments](/books/health-tech/denials-and-appeals#underpayments-and-contracts)).
 6. **Scrub,** then **submit**.
 
-The patient control number is the claim's identity across every system, so it is generated once, never reused, short enough for the payer to store (CGS keeps only 20 characters; Stedi recommends 17 or fewer), and unique across resubmissions of the same claim, with the payer's own claim number recorded once it is assigned.
+The patient control number is the claim's identity across every system. Generate it once and never reuse it; keep it short enough for the payer to store (CGS keeps only 20 characters; Stedi recommends 17 or fewer) and unique across resubmissions of the same claim. Record the payer's own claim number once it is assigned.
 
 ## Scrubbing and Edits
 
@@ -97,7 +105,7 @@ A scrubber runs the checks a payer will run, before the payer runs them. Edits c
 
 - **Syntax and the implementation guide:** required fields, valid code values, field lengths. These are what a 999 would catch.
 - **Payer front-end edits:** the payer's companion guide rules, the member and provider on file, valid payer IDs. These produce 277CA rejections.
-- **Coding edits,** most importantly CMS's **National Correct Coding Initiative** (NCCI). Procedure-to-procedure (PTP) edits "prevent improper payment when incorrect code combinations are reported," pairs of codes that shouldn't be billed together on the same day for the same patient by the same provider unless a modifier says why; **medically unlikely edits** (MUEs) cap the units of a code a provider would report for one patient on one day. CMS updates both quarterly and can issue replacement files between updates (an October 14, 2025 PTP replacement file for the fourth quarter of 2025, for example). Medicaid programs use NCCI too, and many commercial payers license similar edit sets.
+- **Coding edits,** most importantly CMS's **National Correct Coding Initiative** (NCCI). Procedure-to-procedure (PTP) edits "prevent improper payment when incorrect code combinations are reported": they list pairs of codes that shouldn't be billed together on the same day for the same patient by the same provider unless a modifier says why. **Medically unlikely edits** (MUEs) cap the units of a code a provider would report for one patient on one day. CMS updates both quarterly and can issue replacement files between updates (an October 14, 2025 PTP replacement file for the fourth quarter of 2025, for example). Medicaid programs use NCCI too, and many commercial payers license similar edit sets.
 - **Medical necessity and coverage:** the diagnosis supports the service under Medicare's national and local coverage determinations, frequency rules, age and sex edits ([Coding, Documentation & Compliance](/books/health-tech/coding-and-documentation#medical-necessity-ncds-and-lcds)).
 
 A scrubber is a rules engine with dated rule sets: NCCI quarterly files, payer-specific edits, practice-specific rules learned from past denials. Each finding is stored with the rule and its version, so "why did this claim hold?" has an answer and a rule that was wrong can be traced to every claim it touched ([Record Which Rule Decided](/docs/building-blocks/rules-as-data#record-which-rule-decided)).
@@ -284,7 +292,7 @@ Design notes:
 - **Claims are built from charges and never edited after submission.** A change after acceptance is a replacement claim that references the original; the original row stays as sent.
 - **Overrides need a reason.** A scrubber error a person overrides records who and why; overrides of NCCI edits are reviewed in compliance audits.
 - **Rule sets are versioned by date.** A claim is scrubbed against the NCCI quarter in effect on its date of service, and the version is recorded.
-- **Status is derived from the latest acknowledgment,** with `rejected_by` saying which layer rejected, with the history kept in `claim_submissions`; a claim's display status never goes backward without a new submission.
+- **Status is derived from the latest acknowledgment.** `rejected_by` says which layer rejected, the history is kept in `claim_submissions`, and a claim's display status never goes backward without a new submission.
 - **Events:** `claim.ready`, `claim.submitted`, `claim.rejected`, `claim.accepted` and `claim.adjudicated` feed the work queues of [The Revenue Cycle](/books/health-tech/revenue-cycle#how-to-build-it).
 
 ## Auditing

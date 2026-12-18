@@ -8,9 +8,16 @@ part = "The Business"
 tags = ["accounts", "iam", "resellers", "multi-tenancy", "suspension"]
 +++
 
-Every provider answers the same three questions with its account model: who pays, who may do what, and where do policies and limits apply. The answers differ in shape. AWS answers with an organization of accounts, Azure with a tenant of management groups and subscriptions billed through a separate billing hierarchy, Google Cloud with an organization of folders and projects linked to billing accounts, DigitalOcean and Vercel with teams of projects, Cloudflare with accounts of zones and a tenant layer for partners, and cPanel with a root server that hands resellers a slice of itself. Underneath, each model separates the payer from the scope from the person, and each one has had to add a layer for the customers who resell to their own customers.
+Every provider's account model answers the same three questions: who pays, who may do what, and where policies and limits apply. The shapes differ. AWS answers with an organization of accounts, Azure with a tenant of management groups and subscriptions billed through a separate billing hierarchy, Google Cloud with an organization of folders and projects linked to billing accounts, DigitalOcean and Vercel with teams of projects, Cloudflare with accounts of zones and a tenant layer for partners, and cPanel with a root server that hands resellers a slice of itself. Underneath, each separates the payer from the scope from the person, and each has had to add a layer for customers who resell to their own customers.
 
-The model matters beyond billing. A suspension for non-payment has to know which resources to stop; an abuse report has to resolve to the account holding an address; a leaked API key has to be scoped tightly enough that its blast radius is one project, not the company; a reseller's customer has to be suspendable without suspending the reseller, and the reseller's unpaid invoice has to be able to stop all of them. This chapter surveys how providers build the hierarchy, the credentials, the reseller layer and account standing, and extends [the core data model](/books/hosting-and-cloud/hosting-and-cloud-business#the-core-data-model) with organizations of projects, members, roles, credentials and reseller agreements.
+The model matters beyond billing:
+
+- A suspension for non-payment has to know which resources to stop.
+- An abuse report has to resolve to the account holding an address.
+- A leaked API key has to be scoped tightly enough that its blast radius is one project, not the company.
+- A reseller's customer has to be suspendable without suspending the reseller, and the reseller's unpaid invoice has to be able to stop all of them.
+
+This chapter surveys how providers build the hierarchy, the credentials, the reseller layer and account standing, and extends [the core data model](/books/hosting-and-cloud/hosting-and-cloud-business#the-core-data-model) with organizations of projects, members, roles, credentials and reseller agreements.
 
 ## How the Providers Do It
 
@@ -38,11 +45,11 @@ Every hierarchy has the same three kinds of node, whatever it calls them:
 - **The scope** holds resources, permissions, quotas and budgets. In this volume it is the `project`: an AWS member account, an Azure subscription, a Google Cloud project, a Vercel or DigitalOcean project, a cPanel account. Scopes nest under organization units (OUs, management groups, folders) for policy, never for payment.
 - **The person or workload** acts. Human users belong to the account through memberships with roles; workloads act through service principals with credentials. Neither is the account: a person can belong to several accounts, and an account outlives every employee who set it up.
 
-The mapping isn't perfect, and the places it strains are the places to decide deliberately. An AWS member account is technically an account with its own root user, so a provider modeling AWS-style isolation gives each project its own credentials boundary even though the payer is above it. An Azure billing profile is a sub-invoice inside one contract; in this model it is an invoice grouping on the account, not a second payer. A DigitalOcean organization consolidating several teams' billing is an account whose teams are sub-accounts billed by the parent, the same shape as a reseller without the markup.
+Where the mapping strains, decide deliberately. An AWS member account is technically an account with its own root user, so a provider modeling AWS-style isolation gives each project its own credentials boundary even though the payer is above it. An Azure billing profile is a sub-invoice inside one contract; in this model it is an invoice grouping on the account, not a second payer. A DigitalOcean organization consolidating several teams' billing is an account whose teams are sub-accounts billed by the parent, the same shape as a reseller without the markup.
 
 ## Identity, IAM and API Keys
 
-The general rules for authentication and authorization are the playbook's ([Authentication](/docs/api-design/authentication), [Authorization](/docs/security/authorization)). What a provider adds is that its credentials can launch infrastructure that costs money by the second and can be abused at the provider's expense, so the industry's defaults have converged on a few hard rules:
+The general rules for authentication and authorization are the playbook's ([Authentication](/docs/api-design/authentication), [Authorization](/docs/security/authorization)). A provider's credentials can launch infrastructure that costs money by the second and can be abused at the provider's expense, so the industry has converged on a few hard rules:
 
 - **The account's original owner credential is for emergencies.** AWS "strongly recommend[s]" not using the root user unless a task requires it, and creating an administrative user for everyday work instead; it advises against creating root access keys at all.
 - **Temporary credentials over long-lived keys.** AWS's IAM best practices require humans to use federation with temporary credentials and workloads to use roles, "relying on temporary credentials instead of creating long-term credentials such as access keys." Google Cloud tells customers to treat user-managed service account keys "as an exception rather than the norm" and to set the organization policy that disables key creation at the organization root.
@@ -70,13 +77,13 @@ Three things decide whether a reseller program holds up:
 
 - **Overselling is a choice, and it should be explicit.** WHM lets the server owner enable overselling per resource; without it, "resellers can only assign quotas that add up to the amount that you set." A provider that allows it has decided to absorb noisy neighbors; one that doesn't has decided to sell capacity it can guarantee.
 - **The accreditation holder stays responsible.** ICANN's contract puts the registrar on the hook for its resellers' conduct: resellers may not use ICANN's logo or claim accreditation (section 3.12.1), their agreements must carry the required terms and name the sponsoring registrar (3.12.2), and the registrar must enforce its agreement to cure a reseller's breach (3.12.6). Carriers treat texting registration the same way, through the ISV. The data model has to record which end customer sits behind each reseller sub-account, because the accredited party must be able to answer for them.
-- **Know-your-customer reaches through resellers, or it doesn't.** The Commerce Department's 2024 proposed rule for infrastructure-as-a-service providers (RIN 0694-AJ35) would have required US providers to verify the identity of foreign customers and to deal only with foreign resellers that maintain their own customer identification programs. The Unified Agenda lists the rulemaking as withdrawn on December 16, 2025, as of October 2026. Nothing requires reseller-level KYC for US IaaS today, but the design question it raised remains: a provider whose sub-accounts are opaque can't screen, attribute abuse or respond to a court order for the people behind them ([Sanctions, Exports & Bulletproof Hosts](/books/hosting-and-cloud/sanctions-and-bulletproof-hosts)).
+- **Know-your-customer reaches through resellers, or it doesn't.** The Commerce Department's 2024 proposed rule for infrastructure-as-a-service providers (RIN 0694-AJ35) would have required US providers to verify the identity of foreign customers and to deal only with foreign resellers that maintain their own customer identification programs. The Unified Agenda lists the rulemaking as withdrawn on December 16, 2025, as of October 2026. Nothing requires reseller-level KYC for US IaaS today, but the design question remains: a provider whose sub-accounts are opaque can't screen, attribute abuse or respond to a court order for the people behind them ([Sanctions, Exports & Bulletproof Hosts](/books/hosting-and-cloud/sanctions-and-bulletproof-hosts)).
 
 The payments version of this problem, with sub-merchants, ISOs and residuals, is in [Payments for Software Platforms](/books/payments/software-platforms#the-hierarchy) and [Partners & Residuals](/books/payments/partners-and-residuals); the hosting version differs mainly in that the reseller's customers run things on the provider's infrastructure, so their abuse is the provider's abuse.
 
 ## Account Standing
 
-Every provider has a ladder from good standing to deletion, and every ladder has the same rungs: a warning, a restriction that stops new spending, a suspension that stops running things, a closure with a window to recover, and deletion. What varies is how long each rung lasts and whether the provider publishes it:
+Every provider has a ladder from good standing to deletion with the same rungs: a warning, a restriction that stops new spending, a suspension that stops running things, a closure with a window to recover, and deletion. What varies is how long each rung lasts and whether the provider publishes it:
 
 | Provider | States or stages | Clocks published, as of October 2026 |
 | --- | --- | --- |
@@ -96,7 +103,9 @@ Two rules make standing safe for resellers:
 
 My default account model is the split every provider at scale converged on: an account that pays and holds standing, projects that hold resources, permissions and quotas, organization units above projects for policy with deny beating allow, and users and service principals that act through memberships and scoped, expiring credentials. Resellers are accounts with children and an agreement, not a separate kind of customer, so a hold, a quota or an abuse case works the same way at every level.
 
-My default ladder for a new provider: restrict new resources the day a payment fails, stop running resources only after notices and a stated grace period, keep data intact and retrievable for at least 30 days after suspension or closure, and publish each clock, because a customer who knows the timeline pays before it ends and a regulator reading the terms can see it's fair. What would change it: a provider that sells only through resellers can leave per-person identity to them, but still has to know which end customer sits behind each sub-account, because the accredited party answers for them.
+My default ladder for a new provider: restrict new resources the day a payment fails, stop running resources only after notices and a stated grace period, keep data intact and retrievable for at least 30 days after suspension or closure, and publish each clock. A customer who knows the timeline pays before it ends, and a regulator reading the terms can see it's fair.
+
+What would change it: a provider that sells only through resellers can leave per-person identity to them, but it still has to know which end customer sits behind each sub-account, because the accredited party answers for them.
 
 ## How to Build It
 
