@@ -2,7 +2,7 @@
 title = "Addresses & Geocoding"
 description = "Capturing, validating, geocoding and storing addresses: the capture flow, what vendor licenses let you keep, and an architecture that scales from day one."
 category = "Fundamentals"
-order = 106
+order = 107
 tags = ["addresses", "geocoding", "data-modeling", "standards", "time-zones"]
 +++
 

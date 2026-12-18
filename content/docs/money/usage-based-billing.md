@@ -3,7 +3,7 @@ title = "Usage-Based Billing & Metering"
 nav_title = "Usage-Based Billing"
 description = "Metering events, aggregation and rating, late events and period close, credits and commitments as a ledger, spend alerts, invoice evidence, and engines."
 category = "Money"
-order = 807
+order = 805
 tags = ["payments", "billing", "metering", "usage-based", "credits", "invoicing"]
 +++
 

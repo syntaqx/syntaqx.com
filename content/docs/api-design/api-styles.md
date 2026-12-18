@@ -2,7 +2,7 @@
 title = "Choosing an API Style"
 description = "REST, GraphQL, gRPC and events: what each one optimizes for, what it costs, and how to pick by who the consumer is rather than by what's fashionable."
 category = "API Design"
-order = 306
+order = 302
 tags = ["api", "rest", "graphql", "grpc", "architecture"]
 +++
 

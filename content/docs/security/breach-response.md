@@ -3,7 +3,7 @@ title = "Security Incidents & Breaches"
 nav_title = "Breach Response"
 description = "A runbook for a breach as it happens: the first hour, who decides what, containing without destroying evidence, scoping, eradication, and the notice clocks."
 category = "Security"
-order = 723
+order = 727
 tags = ["security", "incident-response", "breach", "forensics", "notification"]
 +++
 

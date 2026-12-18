@@ -3,7 +3,7 @@ title = "Support Access & Internal Tools"
 nav_title = "Support Access"
 description = "How staff reach customer data safely: delegation over impersonation, read-only by default, reasons, banners, time limits, approvals and internal consoles."
 category = "Security"
-order = 710
+order = 713
 tags = ["security", "authorization", "support", "internal-tools", "audit"]
 +++
 

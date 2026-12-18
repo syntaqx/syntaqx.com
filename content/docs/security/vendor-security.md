@@ -3,7 +3,7 @@ title = "Vendor Security Reviews"
 nav_title = "Vendor Security"
 description = "Reviewing vendors in proportion to their access: reading a SOC 2 for real, contract terms, OAuth grants as a breach path, AI vendors, and offboarding cleanly."
 category = "Security"
-order = 728
+order = 724
 tags = ["security", "vendors", "third-party-risk", "soc2", "oauth"]
 +++
 

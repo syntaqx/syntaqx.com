@@ -4,7 +4,7 @@ nav_title = "Record Linkage"
 description = "Reconciling one real thing reported by many sources: observations, per-field survivorship, crosswalks, match-before-create, reversible merges and overrides."
 category = "Building Blocks"
 aliases = ["architecture/record-linkage"]
-order = 456
+order = 458
 tags = ["architecture", "data-modeling", "record-linkage", "deduplication", "data-quality"]
 +++
 

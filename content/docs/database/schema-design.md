@@ -2,7 +2,7 @@
 title = "Schema Design"
 description = "Designing OLTP Postgres tables: normalization, constraints as the last line of defense, enums, JSONB, deletes, nulls, join tables and generated columns."
 category = "Database"
-order = 257
+order = 251
 tags = ["database", "postgres", "schema", "constraints", "jsonb"]
 +++
 

@@ -3,7 +3,7 @@ title = "Repositories & Local Development"
 nav_title = "Repos & Local Dev"
 description = "A monorepo by default, split only when complexity or isolation warrants it, trunk-based development, one command from clone to running, and CI-enforced linting."
 category = "Development"
-order = 122
+order = 124
 tags = ["process", "git", "monorepo", "local-development", "tooling"]
 +++
 

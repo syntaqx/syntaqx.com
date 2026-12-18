@@ -3,7 +3,7 @@ title = "Accounting & Revenue Recognition"
 nav_title = "Accounting"
 description = "What the product owes the books: deferred revenue as ledger facts, ASC 606 and IFRS 15 basics, breakage, accounting sync, month-end close and write-offs."
 category = "Money"
-order = 809
+order = 810
 tags = ["payments", "accounting", "revenue-recognition", "ledger", "month-end"]
 aliases = ["payments/accounting"]
 +++

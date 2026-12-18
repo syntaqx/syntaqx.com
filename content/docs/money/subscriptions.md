@@ -3,7 +3,7 @@ title = "Subscriptions & Recurring Billing"
 nav_title = "Subscriptions"
 description = "Subscription states, billing periods and anchors, idempotent renewals, proration, dunning, cancellation, and the automatic renewal laws that govern all of it."
 category = "Money"
-order = 806
+order = 804
 tags = ["payments", "subscriptions", "recurring", "billing", "consumer-protection"]
 aliases = ["payments/subscriptions"]
 +++

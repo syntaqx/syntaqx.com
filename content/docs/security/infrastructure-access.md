@@ -3,7 +3,7 @@ title = "Infrastructure & Employee Access"
 nav_title = "Infrastructure Access"
 description = "How engineers reach production: SSO for every tool, zero trust over VPNs, device posture, cloud roles, short-lived credentials, just-in-time and break-glass."
 category = "Security"
-order = 711
+order = 719
 tags = ["security", "iam", "zero-trust", "access", "compliance"]
 +++
 

@@ -3,7 +3,7 @@ title = "SaaS & Code Host Hardening"
 nav_title = "SaaS Hardening"
 description = "Hardening the SaaS a small company runs on: GitHub organization settings, Google Workspace and Microsoft 365 against CISA SCuBA, chat and the identity provider."
 category = "Security"
-order = 729
+order = 720
 tags = ["security", "saas", "github", "google-workspace", "microsoft-365"]
 +++
 

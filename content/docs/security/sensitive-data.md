@@ -2,7 +2,7 @@
 title = "Sensitive Data"
 description = "Handling card data and PII: keep PCI scope small with tokenization, never log secrets, redact by default, and treat access to sensitive data as an event."
 category = "Security"
-order = 708
+order = 702
 tags = ["payments", "security", "pci", "privacy"]
 aliases = ["payments/sensitive-data", "sensitive-data"]
 +++

@@ -3,7 +3,7 @@ title = "Multi-Region & Active-Active"
 nav_title = "Multi-Region"
 description = "When a second region earns its cost, the four DR patterns, single-writer versus multi-writer data, failover without split brain, cells, and region drills."
 category = "Architecture"
-order = 210
+order = 209
 tags = ["architecture", "multi-region", "active-active", "disaster-recovery", "replication", "reliability"]
 aliases = ["multi-region", "active-active"]
 +++

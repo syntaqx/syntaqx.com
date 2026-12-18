@@ -3,7 +3,7 @@ title = "Code Style & Conventions"
 nav_title = "Code Style"
 description = "Formatters and linters settle style in CI; naming, errors wrapped and mapped at the boundary, structured logs, context passed first, and comments that say why."
 category = "Development"
-order = 132
+order = 125
 tags = ["code-style", "go", "rust", "typescript", "linting", "errors", "process"]
 +++
 
