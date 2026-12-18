@@ -53,7 +53,7 @@ The useful joins are between the vehicle's world and the job's world:
 - **Mileage.** Odometer readings feed vehicle maintenance, fuel tax reporting and mileage reimbursement. Take them from the vehicle, not the phone.
 - **Off the clock.** A vehicle taken home is tracked at night unless the platform says otherwise. Samsara exposes personal conveyance settings; whatever the vendor, decide what location is retained outside working hours, who can see it, and tell drivers.
 
-Vehicles are their own table, not a kind of resource: the scheduler books technicians and crews, and the vehicle is what they drive. The core model in [The Field Operations Business](/books/field-operations/field-operations-business#the-core-data-model) has no vehicle table, so this chapter defines it in [How to Build It](#how-to-build-it), with an effective-dated driver assignment.
+Vehicles are their own table, not a kind of [bookable resource](/docs/building-blocks/scheduling-and-availability#resources-schedules-and-appointment-types): the scheduler books technicians and crews, and the vehicle is what they drive. The core model in [The Field Operations Business](/books/field-operations/field-operations-business#the-core-data-model) has no vehicle table, so this chapter defines it in [How to Build It](#how-to-build-it), with an effective-dated driver assignment.
 
 ## Safety Scores and Dashcams
 

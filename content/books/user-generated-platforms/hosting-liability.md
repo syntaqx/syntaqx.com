@@ -177,7 +177,7 @@ A legal notice is an instruction to remove speech, disclose data or both, so it 
 - **Five private-party removal requests,** allegedly from a US law firm, seeking removal and de-indexing of a thread about a suspected scam, each accompanied by "falsified legal documents (e.g., fake Temporary Restraining Orders)".
 - **Two inauthentic information requests** and **nine fraudulent emergency disclosure requests**.
 
-The defenses are verification steps, recorded on the notice:
+The defenses are verification steps, recorded on the notice (the general intake rules are in [Intake and Verification](/docs/compliance/legal-requests#intake-and-verification)):
 
 - **Verify the issuer through a channel you found yourself.** Check a court order against the court's own docket; confirm an authority's request through contact details from its official site, not the ones in the message. The DSA expects orders to carry what lets a provider "verify the authenticity of the order" (Recital 35), and TCO removal orders use a fixed template; anything that doesn't match is suspect.
 - **Check the domain and the channel.** A compromised government mailbox is still a compromised mailbox: requests that arrive at an unusual address, from a domain whose records changed recently, or outside the channel the authority normally uses, get the second check.

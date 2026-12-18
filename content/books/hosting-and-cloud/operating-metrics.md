@@ -45,11 +45,11 @@ ARR in this industry is almost never a sum of contracts. It is a recent period's
 
 For a usage business the annualized figure is a run rate, not a promise: most of DigitalOcean's customers are month to month, and its 10-K notes that most contracts don't require a specific term, so customers can leave without notice. Contracted revenue is a different number, and the AI-era providers now lead with it: Oracle's remaining performance obligations were $638 billion at May 31, 2026, Microsoft's commercial remaining performance obligations $678 billion at June 30, 2026, and CoreWeave's $60.7 billion at the end of 2025 ([The Neocloud Business](/books/hosting-and-cloud/gpu-and-ai-clouds#the-neocloud-business)). My rule is to report run rate and contracted backlog side by side and never add them.
 
-For a subscription business the annualized figure is MRR from active subscriptions times twelve, and the playbook's subscription model gives it; the hosting twist is that most revenue is prepaid for one to four years and recognized monthly, so bookings and revenue diverge. GoDaddy's 2025 bookings were $5.40 billion against revenue of $4.95 billion.
+For a subscription business ARR is contract value, defined as in [ARR and MRR](/docs/product/business-metrics#arr-and-mrr); the hosting twist is that most revenue is prepaid for one to four years and recognized monthly, so bookings and revenue diverge. GoDaddy's 2025 bookings were $5.40 billion against revenue of $4.95 billion.
 
 ## Net Dollar Retention and Its Variants
 
-Net dollar retention asks what last year's customers spend now. Every provider computes it differently enough that the definition is part of the number:
+Net dollar retention asks what last year's customers spend now; the general formula and its gross counterpart are in [Gross and Net Revenue Retention](/docs/product/business-metrics#gross-and-net-revenue-retention). Every provider computes it differently enough that the definition is part of the number:
 
 | Provider | Name | Cohort | Comparison | Excluded |
 | --- | --- | --- | --- | --- |
@@ -58,9 +58,9 @@ Net dollar retention asks what last year's customers spend now. Every provider c
 | Twilio | Dollar-based net expansion rate | Active customer accounts in the prior-year quarter | Their revenue this quarter over that quarter | New accounts |
 | Fastly | Net retention rate (trailing twelve months) | Customers in the prior period | Trailing revenue comparison; reported with a separate annual revenue retention rate | Not covered here |
 
-The DigitalOcean definition shows the mechanics a provider must decide. Computing monthly then averaging smooths a single bad month; including re-engaged customers lets a customer who left and came back count as retained; restricting to IaaS and PaaS revenue keeps one-off items out. Each choice moves the result by a point or two, and none of them is wrong. Net retention also responds to the provider's own pricing: a price increase on existing products raises it without any customer using more, so Hetzner's April 2026 increase on existing products, driven by memory and SSD costs, would show in a retention metric as expansion.
+The DigitalOcean definition shows the mechanics a provider must decide. Computing monthly then averaging smooths a single bad month; including re-engaged customers lets a customer who left and came back count as retained; restricting to IaaS and PaaS revenue keeps one-off items out. Each choice moves the result by a point or two, and none of them is wrong. A price rise counts as expansion too: Hetzner's April 2026 increase on existing products, driven by memory and SSD costs, would raise its net retention without any customer using more.
 
-Fastly's second number, **annual revenue retention**, is the one that isolates churn: what share of last year's revenue was not lost to customers who left or shrank, before counting expansion. Net retention can be 110% while revenue retention falls, if growth from the largest customers hides losses among the rest.
+Fastly's second number, **annual revenue retention** (98.7% against 110.1% net), is gross revenue retention under its own name: it isolates what was lost to customers who left or shrank, before counting expansion.
 
 ## Customers, Churn and Renewal
 
@@ -70,11 +70,7 @@ Customer counts carry the most definitional risk, because "a customer" can mean 
 - **Redefinitions.** DigitalOcean's fourth-quarter 2025 change removed the customers it had called Builders (over $50 and at most $500 a month) from the total, and it stopped leading with ARPU, which it had reported quarterly ($108.56 in the first quarter of 2025, $111.70 in the second). A redefinition breaks every chart that spans it; the old series has to be kept, labelled, alongside the new.
 - **Errors.** Cloudflare's 10-K discloses that a system error in the first quarter of 2022 overstated paying customers by 5,925. Counts are computed, and computations have bugs; a restatement must be possible.
 
-Churn is the complement, and in a usage business it is rarely reported directly. Cloudflare's risk factors note that churn includes pay-as-you-go customers converting to free plans, so a customer can churn without leaving. DigitalOcean's risk factors warn of "high rates of customer churn" because customers can leave without notice. The usable definitions:
-
-- **Logo churn:** customers active at the start of the period and not at the end, over customers at the start, with the threshold that defines "active" written down.
-- **Revenue churn:** revenue lost from customers who left or shrank, over starting revenue; the complement of revenue retention.
-- **Downgrade to free:** counted separately, because the account still exists and may come back.
+Churn is the complement, and in a usage business it is rarely reported directly. Cloudflare's risk factors note that churn includes pay-as-you-go customers converting to free plans, so a customer can churn without leaving. DigitalOcean's risk factors warn of "high rates of customer churn" because customers can leave without notice. Logo churn and revenue churn (the complement of revenue retention) carry their general definitions ([Logo Churn](/docs/product/business-metrics#logo-churn)); the provider's addition is **downgrade to free**, counted separately because the account still exists and may come back.
 
 Hosting and domains are subscription businesses and report **renewal**:
 
@@ -92,7 +88,7 @@ ARPU is revenue in a period over average customers in it, and in this industry i
 
 ## Gross Margin and Pass-Through
 
-Gross margin is revenue less the cost of serving it, over revenue, and for a provider the cost is mostly depreciation of equipment, data center space and power, bandwidth, third-party licenses and fees passed through to the layer below. The reported figures span a wide range:
+Gross margin is defined in [Gross Margin for Software](/docs/product/business-metrics#gross-margin-for-software); for a provider the cost of revenue is mostly depreciation of equipment, data center space and power, bandwidth, third-party licenses and fees passed through to the layer below. The reported figures span a wide range:
 
 | Provider | Gross margin, 2025 | What drives it |
 | --- | --- | --- |
@@ -101,7 +97,7 @@ Gross margin is revenue less the cost of serving it, over revenue, and for a pro
 | Twilio | 49% GAAP, 51% non-GAAP | Carrier fees, passed through, and international messages at lower margin |
 | Bandwidth | 39% GAAP, 58% non-GAAP | $192.4 million of messaging surcharges collected for carriers |
 
-The CPaaS rows show the distortion the foundation chapter describes ([How the Money Is Made](/books/hosting-and-cloud/hosting-and-cloud-business#how-the-money-is-made)): passing a carrier fee through raises revenue and cost of revenue together, leaving gross profit dollars flat and the percentage lower. A provider that wants a readable margin computes it twice, with and without pass-through SKUs, from the `skus.pass_through` flag.
+The CPaaS rows show the distortion the foundation chapter describes ([How the Money Is Made](/books/hosting-and-cloud/hosting-and-cloud-business#how-the-money-is-made)): a carrier fee passed through lowers the percentage without changing gross profit dollars. A provider that wants a readable margin computes it twice, with and without pass-through SKUs, from the `skus.pass_through` flag.
 
 Segment operating margin is the hyperscalers' equivalent: AWS earned $45.6 billion of operating income on $128.7 billion of net sales in 2025 (about 35%), and Google Cloud $13.9 billion on $58.7 billion (about 24%). Oracle reports infrastructure revenue but not its profit.
 
@@ -243,7 +239,7 @@ Notes on the sketch:
 
 - **The definition carries the footnote.** Population, exclusions, clock, comparison and aggregation are the five places provider definitions differ in the table above; storing them as columns makes "which NDR is this?" answerable from the row.
 - **`revenue_scope` keeps pass-through honest.** Every revenue metric states whether registry, carrier and license fees are in it, using the core `skus.pass_through` flag, so margin and ARPU can be reported both ways from one definition each.
-- **Values freeze and restate.** A number published in an earnings release, filed, or used for a sales commission sets `frozen_at`; a correction (Cloudflare's overstated customer count is the public example) is a new row that supersedes it, and the original stays readable.
+- **Values freeze and restate.** A number published in an earnings release, filed, or used for a [sales commission](/docs/money/commissions-and-revenue-share) sets `frozen_at`; a correction (Cloudflare's overstated customer count is the public example) is a new row that supersedes it, and the original stays readable.
 - **Reconcile before freezing.** `reconciled_to` names the billing or ledger total the value was checked against ([Reconcile to the Source](/docs/data/data-pipelines#reconcile-to-the-source)); a value that can't be reconciled isn't frozen.
 - **Redefinitions are new keys or versions, never edits.** DigitalOcean's customer redefinition is the case: the old definition's series ends on a date, the new one starts, and both stay computable.
 - **Events:** `metric.frozen` and `metric.restated` go through the [outbox](/docs/architecture/events#the-transactional-outbox) to reporting and investor tools.

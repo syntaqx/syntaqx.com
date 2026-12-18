@@ -68,7 +68,7 @@ TikTok Shop's Seller Center help pages describe two kinds, and the split is gene
 - **Targeted plans** invite named creators to promote named products for a period the seller chooses. They can be commission-only, or a flat fee paid through the platform after the seller or the platform approves the videos, which is limited to video.
 - **One rate wins.** A product can sit in several plans at once, but a creator is paid one rate per product, and the targeted rate always supersedes the open rate.
 
-YouTube's affiliate program has the same two layers in different words: seller-set rates for everyone, and custom rates "for certain creators," with elevated rates during campaign windows. The data model consequence is that a plan is a versioned rule with a scope (shop, product), an audience (anyone eligible, or listed creators) and a validity range, and that resolving the rate for an order is a precedence query run at purchase time, not a field copied onto the tag when the creator added it. YouTube states the rule plainly: the payout reflects "the rate on the day of each purchase, not the date you tagged the product."
+YouTube's affiliate program has the same two layers in different words: seller-set rates for everyone, and custom rates "for certain creators," with elevated rates during campaign windows. The data model consequence is that a plan is a versioned rule ([Plans Are Rules as Data](/docs/money/commissions-and-revenue-share#plans-are-rules-as-data)) with a scope (shop, product), an audience (anyone eligible, or listed creators) and a validity range, and that resolving the rate for an order is a precedence query run at purchase time, not a field copied onto the tag when the creator added it. YouTube states the rule plainly: the payout reflects "the rate on the day of each purchase, not the date you tagged the product."
 
 ### Samples
 
@@ -224,7 +224,7 @@ For a platform with cross-border sellers, the consequences are in the order and 
 - **Duty is a line on the order,** with who pays it (the buyer at checkout, the seller from proceeds, or the carrier's account) and who remits it, alongside sales tax and with the same effective-dated rules.
 - **Country of origin is a listing field.** The duty depends on where the goods were made, not where they ship from, and both postal methods in the executive order required the origin to be declared.
 - **Ship-from changes the business.** Sellers moved stock into US warehouses (including platform fulfilment) to sell domestically, so the same product can be a domestic order one month and an import the next; the fulfilment mode and ship-from country belong on the order, not the listing.
-- **The all-in price includes duty** where the buyer pays it at checkout, which brings duties into the price display rules of [All-In Prices](/books/user-generated-platforms/pricing-and-fees#all-in-prices).
+- **The all-in price includes duty** where the buyer pays it at checkout, which brings duties into the price display rules of [All-In Prices](/books/user-generated-platforms/pricing-and-fees#all-in-prices) and [Fees, Prices & Dark Patterns](/docs/compliance/fees-and-pricing-disclosure#what-counts-as-mandatory).
 
 Currency, cross-border card costs and FX on refunds are [Cross-Border & FX](/books/payments/cross-border-and-fx).
 

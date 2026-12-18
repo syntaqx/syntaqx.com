@@ -52,7 +52,7 @@ What indirect lending means for the system: the application comes from a dealer,
 
 ## Dealer Markup and Participation
 
-The CFPB's description is the standard one: the lender sets a risk-based buy rate, lets the dealer mark it up, and pays the dealer a share of the extra interest, called **reserve** or **participation**. Lenders compute and pay it differently (a share of the added finance charge, or a flat fee per contract), and the terms, including whether an early payoff claws the reserve back, live in each lender's dealer agreement, not in public documents.
+The CFPB's description is the standard one: the lender sets a risk-based buy rate, lets the dealer mark it up, and pays the dealer a share of the extra interest, called **reserve** or **participation**. Lenders compute and pay it differently (a share of the added finance charge, or a flat fee per contract), and the terms, including whether an early payoff [claws the reserve back](/docs/money/commissions-and-revenue-share#clawbacks-and-chargeback-recovery), live in each lender's dealer agreement, not in public documents.
 
 **Worked numbers.** A $30,000 contract over 60 months with a buy rate of 6.00% has a payment of $579.98 and a finance charge of $4,798.80. Marked up 1.25 points to 7.25%, the payment is $597.58 and the finance charge $5,854.80: the markup costs the consumer **$17.60 a month and $1,056.00 over the term**, and the dealer's reserve is the share of that $1,056 its agreement sets. The consumer sees one APR; the buy rate isn't on the contract.
 

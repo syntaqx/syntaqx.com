@@ -153,11 +153,7 @@ The screening consequences:
 
 **Income.** Uploaded pay stubs and bank statements are the easiest documents to fake, so the platforms have moved to verification at the source: a consumer-permissioned bank connection that reads deposits, a payroll connection that reads employer records, or a document check when neither is possible. The verification record keeps the method, the provider, the period covered, the computed monthly income by source, and what the applicant consented to share; never the bank credentials. Whatever the method, the criteria define what counts as income and how it's annualized, and the applicant can still submit documents when they have no connectable account: requiring a bank login excludes the unbanked.
 
-**Identity.** The platforms layer identity checks the way payments does ([Rules and Models Together](/docs/building-blocks/risk-scoring#rules-and-models-together)):
-
-- **Passive data checks first:** the name, date of birth, SSN and address agree with each other and with bureau records, and the device and network look ordinary.
-- **Step up when they don't:** a photographed government ID, checked for tampering and read for its data, and a selfie matched to the ID's photo with a **liveness** check that the selfie is a live person rather than a photo or replay.
-- **A person when the machine is unsure,** with the evidence in front of them ([Scores, Bands and the Human Middle](/docs/building-blocks/risk-scoring#scores-bands-and-the-human-middle)).
+**Identity.** The platforms layer identity checks the way payments does ([Rules and Models Together](/docs/building-blocks/risk-scoring#rules-and-models-together)): passive data checks first (the name, date of birth, SSN and address agree with each other and with bureau records, and the device and network look ordinary), a step-up to a photographed ID and a selfie with a liveness check when they don't, and a person when the machine is unsure ([Scores, Bands and the Human Middle](/docs/building-blocks/risk-scoring#scores-bands-and-the-human-middle)). The check types, their weaknesses and step-up in general are in [Identity Verification](/docs/building-blocks/identity-verification#two-ways-to-verify-a-person).
 
 The same identity check can run at the self-guided tour, so the person who toured is the person who applied; that tour flow is in [Leads, CRM, Tours & the Leasing Center](/books/property-tech/leads-crm-and-tours#identity-checks-and-biometric-privacy). Verification failure is not a denial reason by itself: an unverified identity is a step-up or a review, and a denial on it is a decision like any other with a recorded reason.
 
@@ -166,20 +162,14 @@ The same identity check can run at the self-guided tour, so the person who toure
 Application fraud in rental housing takes three forms, each with a different check:
 
 - **Altered documents:** a real pay stub with a bigger number, a bank statement with edited balances. Document forensics reads file metadata, fonts and structure for signs of editing, and Snappt, Entrata and AppFolio each sell it. The check returns a finding per document (clean, edited, inconclusive) with the indicators, never just a yes or no.
-- **Synthetic identities:** an invented person built from a real SSN (often a child's or a dormant one) and a made-up name, with a thin but clean credit file. Identity data that is internally consistent but new, an SSN never associated with the name before, and no history outside the credit file are the signals; the suites market synthetic identity detection as a distinct check.
+- **Synthetic identities:** an invented person built from a real SSN (often a child's or a dormant one) and a made-up name, with a thin but clean credit file. The suites market synthetic identity detection as a distinct check; the signals that catch one are in [Fraud: Synthetic Identities, Deepfakes and Injection](/docs/building-blocks/identity-verification#fraud-synthetic-identities-deepfakes-and-injection).
 - **Borrowed or stolen identities:** a real person's identity with someone else applying. The ID-and-selfie match is the check, and it's why tours and applications use the same verification.
 
 Fraud findings are risk decisions, so they follow [Automated Risk Decisions](/docs/building-blocks/risk-scoring): a band for automatic action, a band for review, labels when a lease later defaults, and appeals. Two cautions specific to housing. A fraud finding that leads to denial is still a decision on information that may come from a consumer report, so the adverse action question has to be asked, not assumed away. And a "fraud" flag is a high-impact label: a document marked inconclusive because the employer's payroll system produces odd PDFs isn't fraud, and the applicant gets a way to supply something else.
 
 ## Biometric Privacy
 
-A selfie match and a liveness check create biometric data, and three states regulate it directly:
-
-- **Illinois.** The Biometric Information Privacy Act (740 ILCS 14, 2008) requires consent before collecting or disclosing biometric identifiers, timely destruction, and gives "any individual aggrieved by a violation" a private right of action with damages of $1,000 per violation, or $5,000 if intentional or reckless. It's the most stringent of the state laws and the one that drives design.
-- **Washington.** RCW 19.375 requires notice and consent, or a mechanism to prevent later commercial use, before enrolling a biometric identifier in a database for a commercial purpose; bars selling or disclosing it without consent outside narrow exceptions; and allows retention "no longer than is reasonably necessary."
-- **Texas** has its own biometric identifier statute.
-
-The design that works everywhere is the strictest one:
+A selfie match and a liveness check create biometric data, and three states regulate it directly: Illinois, whose Biometric Information Privacy Act (740 ILCS 14, 2008) is the most stringent and carries a private right of action, so it drives design; Washington (RCW 19.375), which also bars selling or disclosing an enrolled identifier without consent outside narrow exceptions; and Texas, which has its own biometric identifier statute. What the laws require is in [Biometrics and Retention](/docs/building-blocks/identity-verification#biometrics-and-retention). For an application, the strictest design works everywhere:
 
 - **A separate biometric consent,** in plain words, before the camera opens, naming who processes the image and how long it's kept.
 - **The vendor holds the template,** not the operator.

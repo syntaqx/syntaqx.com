@@ -258,7 +258,7 @@ Design notes:
 - **The relief election in force at the sale's time is the one that applies,** found by the sale's timestamp in `valid_during`; a later change of default doesn't touch earlier sales.
 - **Basis arithmetic is in minor units with explicit remainders.** A lot split three ways for a partial sale or a spinoff allocates cents so the parts sum to the whole.
 - **Per account, always.** No query that relieves lots crosses `account_id`; crypto lots are per account (the broker's custody) and customer-provided lots for transferred-in units are flagged so they never feed covered reporting.
-- **Years close late.** The year's forms run after the 30-day wash window of the last December trade has closed and after the expected issuer statements; anything later is a correction.
+- **Years close late.** The year's forms run after the 30-day wash window of the last December trade has closed and after the expected issuer statements; anything later is a [correction](/docs/money/tax-information-reporting#corrections).
 
 ## Auditing
 

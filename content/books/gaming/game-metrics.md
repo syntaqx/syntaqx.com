@@ -105,7 +105,7 @@ Conversion always carries its window. Daily conversion is what GameAnalytics rep
 
 Revenue comes from the server-side ledger of purchases, never from a client event: a client that says "purchase succeeded" is a claim, the store receipt verified by your backend is a fact ([Inventories, Entitlements & Economies](/books/gaming/economies-and-entitlements)). Both vendors make the same distinction by counting "verified" purchases.
 
-**Lifetime value** has no vendor definition on the pages above, and it is the metric most often presented as a fact when it is a forecast. This book's definitions:
+**Lifetime value** has no vendor definition on the pages above, and it is the metric most often presented as a fact when it is a forecast (the general pitfalls are in [LTV and Its Pitfalls](/docs/product/business-metrics#ltv-and-its-pitfalls)). This book's definitions:
 
 ```text
 realized_LTV(cohort, N) = net_revenue from accounts in cohort, days 0..N
@@ -239,7 +239,7 @@ Two holes to close.
 - **Client events are late, duplicated and mistimed.** Mobile clients send on the next launch, sometimes days later, and a clock wound forward creates future activity. Deduplicate on the event ID ([Retries Without Double Counting](/docs/telemetry/collection#retries-without-double-counting)), bound the device time by the server's ([Two Clocks](/docs/telemetry/collection#two-clocks)), and rebuild a trailing window so late events land in the right cohort ([Late Data](/docs/telemetry/collection#late-data)).
 - **Reconcile money to the ledger.** Daily revenue in the mart matches the purchase ledger and the stores' reports for the same day, within a tolerance, before anyone reads ARPDAU ([Reconcile to the Source](/docs/data/data-pipelines#reconcile-to-the-source)).
 
-Metrics that feed money outside the company (a revenue share with a partner, a creator payout, a publisher royalty) get frozen periods and stamped versions ([Versions, Stamps and Frozen Periods](/docs/data/data-pipelines#versions-stamps-and-frozen-periods)).
+Metrics that feed money outside the company ([a revenue share](/docs/money/commissions-and-revenue-share) with a partner, a creator payout, a publisher royalty) get frozen periods and stamped versions ([Versions, Stamps and Frozen Periods](/docs/data/data-pipelines#versions-stamps-and-frozen-periods)).
 
 ## Auditing
 

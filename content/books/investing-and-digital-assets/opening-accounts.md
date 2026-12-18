@@ -44,7 +44,7 @@ Two consequences for the model. **The person opening is not always the owner.** 
 
 ## CIP for Broker-Dealers
 
-The broker-dealer rule (31 CFR 1023.220) has the bank rule's shape: a written program inside the firm's AML program; four elements before opening (name, date of birth for an individual, an address, and a TIN for a US person or a passport number and country or similar for a non-US person); verification "within a reasonable time before or after the customer's account is opened" by documents, non-documentary methods or both; procedures for when the firm can't form a reasonable belief (when not to open, what the customer may do meanwhile, when to close, when to file a SAR); comparison with designated terrorist lists; and a notice before opening. A customer who has applied for a TIN can open if the firm confirms the application was filed and obtains the number "within a reasonable period of time after the account is opened."
+The broker-dealer rule (31 CFR 1023.220) has the bank rule's shape, a written program inside the firm's AML program; the four elements, verification methods, failure procedures, list checks and notice are laid out in [The CIP Rule as a Template](/docs/building-blocks/identity-verification#the-cip-rule-as-a-template). Verification runs "within a reasonable time before or after the customer's account is opened", and a customer who has applied for a TIN can open if the firm confirms the application was filed and obtains the number "within a reasonable period of time after the account is opened."
 
 Where it differs, the differences come from securities:
 
@@ -122,10 +122,10 @@ FINRA has asked for comment on going further: Regulatory Notice 26-02 (January 8
 
 ## Tax Status: W-9 and W-8BEN
 
-Every account needs a tax certification before it pays income, because the broker withholds on what it can't document:
+Every account needs a tax certification before it pays income, because the broker withholds on what it can't document. The forms themselves (W-9 fields, W-8 expiry, TIN matching, backup withholding and its notice clocks) are covered in [Tax Information Reporting](/docs/money/tax-information-reporting#collect-the-form-before-the-first-payment). For a broker:
 
-- **US persons certify on Form W-9:** TIN, that they are not subject to backup withholding, and US status. A payee who fails to provide a correct TIN, or who fails to certify that they aren't subject to backup withholding for underreporting, is backup withheld at **24%** on "most kinds of payments reported on Forms 1099", including interest (1099-INT), dividends (1099-DIV) and broker proceeds (1099-B).
-- **Nonresident alien individuals certify on Form W-8BEN** to the broker, never to the IRS. Without it the broker withholds "at the foreign-person withholding rate of 30%" on US-source fixed or determinable income (dividends, most interest); a treaty claim on the form reduces the rate. The form generally stays valid from signing through "the last day of the third succeeding calendar year": one signed March 10, 2026 expires December 31, 2029. A change of circumstances must be reported "within 30 days".
+- **US persons certify on Form W-9.** A missing or wrong TIN means backup withholding at **24%** on interest (1099-INT), dividends (1099-DIV) and broker proceeds (1099-B).
+- **Nonresident alien individuals certify on Form W-8BEN.** Without it the broker withholds "at the foreign-person withholding rate of 30%" on US-source fixed or determinable income (dividends, most interest); a treaty claim on the form reduces the rate. The form stays valid through the last day of the third succeeding calendar year: one signed March 10, 2026 expires December 31, 2029.
 
 The certification is a dated document with an expiry and a status, attached to the party (and to each account it covers). Two jobs come from it: an expiry sweep that requests a new W-8BEN before December 31 of the third year, and a withholding decision at every income event that reads the certification valid on the payment date, not the one on file today. Foreign accounts' year-end form (1042-S) is in [Confirms, Statements & Tax Forms](/books/investing-and-digital-assets/statements-and-tax-forms#the-1042-s-for-foreign-accounts) later in this book.
 

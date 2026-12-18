@@ -77,7 +77,7 @@ Executive Order 13984 directed Commerce to require US IaaS providers to verify t
 E.O. 14110 was revoked by E.O. 14148 on January 20, 2025; E.O. 13984 was not in that list and remains in force. The Fall 2025 Unified Agenda lists RIN 0694-AJ35 under completed actions with a timetable of NPRM January 29, 2024, comment period end April 29, 2024, and "Withdrawn 12/16/2025," with no Federal Register citation for the withdrawal; no final rule was published. So as of October 2026, no US rule requires IaaS customer identification, while the executive order that asked for one still stands.
 
 > [!NOTE]
-> The withdrawal removes a compliance deadline, not the problem. Sanctions screening already requires knowing who the customer is and who owns it, and the H200 licensing conditions require screening IaaS users for remote access. A provider that collects identity only where a rule forces it will rebuild the same pipeline the next time one does.
+> The withdrawal removes a compliance deadline, not the problem. Sanctions screening already requires knowing who the customer is and who owns it, and the H200 licensing conditions require screening IaaS users for remote access. A provider that collects identity only where a rule forces it will rebuild the same [identity verification](/docs/building-blocks/identity-verification) pipeline the next time one does.
 
 ## The Alternatives
 

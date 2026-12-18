@@ -111,7 +111,7 @@ revenue share:   residual = (merchant fees - buy-rate cost) x split
 
 Under **markup**, the partner keeps everything it prices above its buy rate; it's the model of [the tree in Payments for Software Platforms](/books/payments/software-platforms#overrides-down-the-tree), where each level's price to the level below is the next level's cost. Under **revenue share**, the provider keeps a share of the margin too, and the split is the negotiated number. The formulas platforms publish are revenue shares: Moov's residual is net income times the revenue share, and Tilled's commission is merchant revenue minus platform cost times the revenue share, per fee type ([Revenue and Cost](/books/payments/payments-metrics#revenue-and-cost)). In ISO contracts the split commonly varies by merchant: Priority Technology's 10-K describes commissions as "a percentage of the net revenues generated from the Company's merchant customers", with percentages that "vary based on the program type and transaction volume of each merchant".
 
-This has two consequences for the engine. First, compute per fee line, not per merchant: basis-point lines and per-item lines have different buy rates, and a partner who disputes its chargeback fee margin needs that line on its own. Second, always compute the margin before applying the split, so that a split change never has to touch the cost side.
+The engine follows the general rules in [A Share Needs Its Base](/docs/money/commissions-and-revenue-share#a-share-needs-its-base): compute per line and take the margin before the split. Here a line is a Schedule A fee line, because basis-point and per-item lines have different buy rates and a partner disputes its chargeback fee margin on its own.
 
 ### Splits Up a Tree
 
@@ -125,10 +125,10 @@ My rule: the provider computes every level of the tree in one run from the same 
 
 ### Minimums, Reserves and Holdbacks
 
-Several terms reduce or delay what the formula produces, and each needs its own line on the statement so the partner can see why the payment is smaller than the margin:
+Several terms reduce or delay what the formula produces, each posted as its own line the way [Holdbacks and Reserves](/docs/money/commissions-and-revenue-share#holdbacks-and-reserves) describes. The residual versions:
 
 - **Minimums.** The Green Sheet describes ISOs that "require that you board a certain number of deals each month" or "maintain a billing or residual minimum on your portfolio", and "When you don't meet this threshold, your residuals will not be paid." The engine evaluates the minimum per period and records the shortfall as a line, never as a silent zero.
-- **Reserves.** The OCC booklet has banks require security deposits from weak ISOs, and the same logic applies down the tree: a share of each residual is held back until a balance is reached, then released on a schedule. It's the partner-level version of a merchant reserve ([Exposure and Reserves](/books/payments/merchant-onboarding#exposure-and-reserves)).
+- **Reserves.** The OCC booklet has banks require security deposits from weak ISOs, and the same logic applies down the tree as a rolling reserve, the partner-level version of a merchant reserve ([Exposure and Reserves](/books/payments/merchant-onboarding#exposure-and-reserves)).
 - **Holdbacks against debts.** Priority's 10-K notes that under its agreements with ISOs it borrowed money to, it "preserves the right to hold back residual payments due to the ISOs and to apply such residuals against future payments due to the Company". A residual is the natural place to collect anything a partner owes.
 
 ### Clawbacks for Merchant Losses
@@ -139,7 +139,7 @@ Most partners don't carry merchant losses. The Green Sheet's ISO-rights column s
 - **Chargebacks and fines** the partner is liable for post as their own lines against the merchant and the dispute that caused them ([Disputes in the Ledger](/books/payments/disputes-and-chargebacks#disputes-in-the-ledger)).
 - **Negative residuals.** When fees don't cover costs, the formula goes negative on its own. Finix says residuals "may be negative if your Merchant Fees are not high enough to cover the Finix Costs", Moov debits the partner's wallet, and Tilled shares a payment link to collect.
 
-My rule: a clawback is a separate line that references the loss event and the agreement term that assigns it, never a reduction hidden inside a fee line. A negative period total carries forward as a receivable from the partner, offset against later residuals first and invoiced only if the relationship ends.
+Each clawback posts as its own line and a negative period total carries forward as a receivable, per [Clawbacks and Chargeback Recovery](/docs/money/commissions-and-revenue-share#clawbacks-and-chargeback-recovery) and [Negative Balances](/docs/money/commissions-and-revenue-share#negative-balances); for a partner, that means offsetting later residuals first and invoicing only if the relationship ends.
 
 ### Ownership, Vesting and Portfolio Sales
 
@@ -165,11 +165,10 @@ Decide once which date assigns a payment to a period and a chain (capture, settl
 
 ### Effective-Dated Agreements
 
-An agreement is rules as data with history, the same discipline as the merchant's fee schedule ([Effective-Dated Rows](/docs/database/temporal-data#effective-dated-rows), [Changing Prices Without Losing the Record](/books/payments/software-platforms#changing-prices-without-losing-the-record)):
+An agreement is a plan in the sense of [Plans Are Rules as Data](/docs/money/commissions-and-revenue-share#plans-are-rules-as-data), versioned like the merchant's fee schedule ([Effective-Dated Rows](/docs/database/temporal-data#effective-dated-rows), [Changing Prices Without Losing the Record](/books/payments/software-platforms#changing-prices-without-losing-the-record)), with changes and retroactive splits handled as in [Retroactive Changes and Late Data](/docs/money/commissions-and-revenue-share#retroactive-changes-and-late-data). What a residual agreement versions:
 
-- **Every term is a versioned row:** the buy rate per fee line, the split, the model, minimums, holdback, liability share, vesting test, and which level's share the split applies to.
-- **A change is a change set** with an author, an approver other than the author, a reason and the signed amendment it implements. A split raised for one partner is money moved from the provider to that partner on every future payment, and it deserves the same approval as a price below cost.
-- **Retroactive changes are explicit.** A renegotiated split effective last month is recorded with its `valid_during` in the past and its `recorded_during` now, and produces adjustment lines in the current run, never a rewritten old statement.
+- **Every term:** the buy rate per fee line, the split, the model, minimums, holdback, liability share, vesting test, and which level's share the split applies to.
+- **Every change set cites the signed amendment it implements,** and has an approver other than its author. A split raised for one partner is money moved from the provider to that partner on every future payment, and it deserves the same approval as a price below cost.
 
 ### The Monthly Run
 
@@ -187,13 +186,13 @@ A residual run is a job over one closed period, with states the provider can sho
 
 A partner checks its statement against its own records, and the trade press tells it to: "Re-calculate your residuals using your Schedule A every month", and "If they don't provide you with enough detail to recalculate your residuals, find a company that will." Disputes have a clock, too: "Processors often require the ISO to challenge a residual payment within a limited time, such as 30 days."
 
-So each line carries everything needed to recompute it without the provider's help: merchant, MID and fee line, volume and count, the merchant fee, the cost basis and whether it was pass-through or buy rate, the buy rate and split with their agreement versions, the result, and for adjustments the line they adjust. Recomputing a line from those fields is arithmetic. Rerunning the whole period from the same ledger entries and agreement versions produces identical lines, and the run stores a hash of its inputs and the engine version to prove it. A dispute then resolves to one of three answers: the line is right, the input was wrong (fix with an adjustment), or the agreement was entered wrong (fix with a change set and an adjustment).
+The general shape of a reproducible statement, a rerun that matches, and the three ways a dispute ends are in [Statements Payees Can Reproduce](/docs/money/commissions-and-revenue-share#statements-payees-can-reproduce) and [Disputes and Adjustments](/docs/money/commissions-and-revenue-share#disputes-and-adjustments). A residual line adds the payments fields: merchant, MID and fee line, volume and count, the merchant fee, the cost basis and whether it was pass-through or buy rate, and the buy rate and split with their agreement versions.
 
 ### Paying Partners and Reporting to the IRS
 
 Residuals go out like any other payout to a counterparty ([Vendor Payouts](/books/payments/vendor-payouts)), usually by ACH credit to a verified account, on a fixed day after the run: Finix normally pays within 30 days of the billing settlement, Moov one business day after the billing period closes, and Tilled on the last day of the month after the activity. A changed partner bank account gets the same scrutiny as a changed vendor account ([Stopping the Changed Bank Account](/books/payments/vendor-payouts#stopping-the-changed-bank-account)), because a redirected residual is a redirected payment like any other.
 
-In the US the provider is an information reporter for what it pays partners. The IRS instructions put "fees, commissions, prizes and awards for services performed as a nonemployee" on Form 1099-NEC, box 1a, at $2,000 or more for tax years beginning after 2025, due to recipients and the IRS by January 31. Payments to corporations are generally exempt, apart from exceptions such as attorneys' fees, so an agent's entity type, from its W-9, decides whether it gets a form. Collect the W-9 at onboarding, TIN-match it, and support backup withholding as a ledger entry, as for vendors ([Tax: W-9s, TIN Matching and 1099s](/books/payments/vendor-payouts#tax-w-9s-tin-matching-and-1099s)). Report what was paid in the calendar year, not what was earned for it: a December residual paid in January belongs to the next year's form.
+In the US the provider is an information reporter for what it pays partners, and the mechanics (W-9 at onboarding, TIN matching, backup withholding, filing) are in [Tax Information Reporting](/docs/money/tax-information-reporting) and the [Tax Reporting Pointer](/docs/money/commissions-and-revenue-share#tax-reporting-pointer). For residuals: the IRS instructions put "fees, commissions, prizes and awards for services performed as a nonemployee" on Form 1099-NEC, box 1a, at $2,000 or more for tax years beginning after 2025, due to recipients and the IRS by January 31. Payments to corporations are generally exempt, so an agent's entity type, from its W-9, decides whether it gets a form, as for vendors ([Tax: W-9s, TIN Matching and 1099s](/books/payments/vendor-payouts#tax-w-9s-tin-matching-and-1099s)). Report what was paid in the calendar year, not what was earned: a December residual paid in January belongs to the next year's form.
 
 ## How the Platforms Do It
 

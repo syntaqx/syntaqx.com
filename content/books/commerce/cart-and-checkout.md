@@ -64,7 +64,7 @@ Most of the table is system behavior, not design taste: costs that appear late (
 My rules for the steps:
 
 - **Email first,** because it identifies the shopper for recognition by wallets, ties a guest's orders together and makes recovery possible; then the address, because shipping and tax depend on it.
-- **Recompute on every change** of address, shipping option, line or code, and show the new total immediately: tax, shipping and fees come from the address, and a total that changes after "Place order" is a support ticket and, for fees, a legal problem ([Fees and Drip Pricing](/books/commerce/online-consumer-protection#fees-and-drip-pricing)).
+- **Recompute on every change** of address, shipping option, line or code, and show the new total immediately: tax, shipping and fees come from the address, and a total that changes after "Place order" is a support ticket and, for fees, a legal problem ([Fees and Drip Pricing](/books/commerce/online-consumer-protection#fees-and-drip-pricing), [Fees, Prices & Dark Patterns](/docs/compliance/fees-and-pricing-disclosure)).
 - **One billing address question:** "same as shipping" checked by default.
 - **Never lose what was typed.** A failed payment returns to the payment step with everything else intact ([Never Lose Work](/docs/frontend/forms#never-lose-work)).
 

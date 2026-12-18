@@ -73,7 +73,7 @@ A worked example shows why the measure exists. A DSP bills an agency for $10,000
 | Receivable from the agency | $13,800 | $13,800 |
 | Payable to the exchanges and the data vendor | $12,000 | $12,000 |
 
-Revenue differs by a factor of 7.7; everything that measures the business (gross profit, cash, receivables, payables) is identical. The rule for the system is the one the volume's other chapters state from their side: **store the buyer's price, each supplier's share and each fee as separate amounts**, per delivery row and invoice line, so either presentation is a query. An SSP that stores only its fee can't produce a gross-booked line for its managed campaigns; one that stores only gross can't show a publisher its share ([SSPs & Ad Exchanges](/books/advertising/ssps-and-exchanges), in Programmatic, makes the same point).
+Revenue differs by a factor of 7.7; everything that measures the business (gross profit, cash, receivables, payables) is identical. The rule for the system is the one the volume's other chapters state from their side: **store the buyer's price, each supplier's share and each fee as separate amounts**, per delivery row and invoice line, so either presentation is a query. An SSP that stores only its fee can't produce a gross-booked line for its managed campaigns; one that stores only gross can't show a publisher its share ([SSPs & Ad Exchanges](/books/advertising/ssps-and-exchanges), in Programmatic, makes the same point, and [Commissions & Revenue Share](/docs/money/commissions-and-revenue-share#accounting-pointers) states it for any platform that pays a share).
 
 ## Recognizing Revenue as Ads Deliver
 

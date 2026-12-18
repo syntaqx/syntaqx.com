@@ -144,7 +144,7 @@ October 1 is on the record as the alert time, and the 14 days between alert and 
 
 ### Confidentiality
 
-A SAR, and "any information that would reveal the existence of a SAR," is confidential (31 CFR 1020.320(e)). The bank may not tell anyone involved in the transaction. It must decline a subpoena for a SAR (citing the rule) and notify FinCEN and its regulator. It may share only as the rule allows: with FinCEN, law enforcement and regulators, with another institution for a joint SAR, within its corporate structure to a head office, controlling company or affiliate subject to a SAR rule, and in certain employment references. The manual notes that a US bank may not share SARs with its own foreign branches. The existence or non-existence of a SAR is itself confidential.
+A SAR, and "any information that would reveal the existence of a SAR," is confidential (31 CFR 1020.320(e)). The bank may not tell anyone involved in the transaction. It must decline a [subpoena](/docs/compliance/legal-requests) for a SAR (citing the rule) and notify FinCEN and its regulator. It may share only as the rule allows: with FinCEN, law enforcement and regulators, with another institution for a joint SAR, within its corporate structure to a head office, controlling company or affiliate subject to a SAR rule, and in certain employment references. The manual notes that a US bank may not share SARs with its own foreign branches. The existence or non-existence of a SAR is itself confidential.
 
 For systems this is the hardest requirement in the chapter:
 

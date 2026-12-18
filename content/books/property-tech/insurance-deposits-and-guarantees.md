@@ -95,7 +95,7 @@ Deposits drive several platform behaviors:
 - **The cap is checked at lease generation,** summing every charge code that counts as security in that jurisdiction, so a deposit, a pet deposit and a "move-in fee" can't exceed it together.
 - **The deposit is a liability, not income,** posted to a deposits-held account on the landlord entity's books and often into a separate bank account; [Trust Accounting & the General Ledger](/books/property-tech/trust-accounting#security-deposit-accounts) owns those accounts, and the [ledger](/books/property-tech/charges-and-resident-ledgers#the-resident-ledger-and-the-general-ledger) keeps deposit charges on a deposit category that never counts as rent.
 - **Interest accrues** where the law requires it, per deposit, at the account's rate less any allowed administrative fee, and is paid annually, credited to rent or returned at move-out, as the jurisdiction and the resident's choice dictate.
-- **Unreturned deposits become unclaimed property** when the resident can't be found, which [Trust Accounting & the General Ledger](/books/property-tech/trust-accounting#unclaimed-property) covers.
+- **Unreturned deposits become unclaimed property** when the resident can't be found, which [Trust Accounting & the General Ledger](/books/property-tech/trust-accounting#unclaimed-property) covers; the general rules are in [Unclaimed Property & Escheatment](/docs/money/unclaimed-property).
 
 ## Deposit Alternatives
 
@@ -247,7 +247,7 @@ Decisions behind it:
 - **Compliance is derived** from requirements and policies by date, and every landlord-placed charge points to the lapse that triggered it.
 - **Carrier notices are events,** idempotent on the carrier's reference, so status is reproducible and a duplicated email doesn't cancel coverage twice.
 - **Claims carry their own itemization** and whether the resident still owes, so the resident's ledger, the provider's recovery and the move-out statement agree.
-- **Commissions live in revenue share entries** on the agency agreement, not in this chapter's tables.
+- **Commissions live in revenue share entries** on the agency agreement ([Commissions & Revenue Share](/docs/money/commissions-and-revenue-share)), not in this chapter's tables.
 
 ## Auditing
 

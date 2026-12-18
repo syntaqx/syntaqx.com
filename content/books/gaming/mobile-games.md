@@ -199,7 +199,7 @@ Notes on the definitions:
 - **The cohort is installs attributed to the campaign,** on the install date, and its revenue is net revenue from the ledger (after store fees and refunds, plus reconciled ad revenue where the game shows ads). ROAS on gross bookings flatters every campaign by the store's cut.
 - **ROAS always carries its day.** "D7 ROAS 30%" and "D30 ROAS 70%" describe the same campaign; ROAS without a day is meaningless. AppsFlyer's glossary gives the common heuristic that users who return "50% or more of their cost by Day 3" are likely to be profitable by day 30; treat that as a vendor's rule of thumb, and fit your own curve from your cohorts.
 - **iOS cohorts are partly modeled.** For non-consenting users, the revenue per campaign comes from conversion values in delayed postbacks, not from your ledger joined to a device ID, so iOS campaign ROAS is an estimate with a model version, like predicted LTV.
-- **Payback is a cash question.** A game can be profitable on a 365-day LTV and still run out of money if payback is 300 days. The finance view joins payback with the store payout schedule, because store revenue arrives weeks after the purchase.
+- **Payback is a cash question.** A game can be profitable on a 365-day LTV and still run out of money if payback is 300 days ([CAC and CAC Payback](/docs/product/business-metrics#cac-and-cac-payback)). The finance view joins payback with the store payout schedule, because store revenue arrives weeks after the purchase.
 
 ## Web Shops Off the Store
 

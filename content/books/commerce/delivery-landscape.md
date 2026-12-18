@@ -152,7 +152,7 @@ Design notes:
 
 ## Auditing
 
-- **Which channel and plan applied.** For every order, the enrollment, delivery mode and commission plan in force when it was placed, since the merchant's statement and any cap complaint are computed from them.
+- **Which channel and plan applied.** For every order, the enrollment, delivery mode and commission plan in force when it was placed, since the merchant's statement and any cap complaint are computed from them (statements a payee can reproduce are in [Commissions & Revenue Share](/docs/money/commissions-and-revenue-share#statements-payees-can-reproduce)).
 - **Which network carried it and at what price.** The provider, its quote and its delivery ID for every first-party or logistics-only order.
 - **Reported figures as queries.** GOV, take rate and orders as published to investors or a board are queries over orders and charges with written definitions, rerun on restatement ([Operating Metrics](/books/user-generated-platforms/operating-metrics#definitions-as-code-restatements-as-rows) shows the pattern).
 

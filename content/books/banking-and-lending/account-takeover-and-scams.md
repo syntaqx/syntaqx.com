@@ -114,7 +114,7 @@ Every scam and takeover payment lands in an account: a **money mule**, opened wi
 
 - **The money is the receiving bank's AML problem.** Many credits from unrelated senders followed by rapid withdrawal or onward transfer is a monitoring scenario, a SAR and, often, a 314(b) conversation with the sending bank ([Transaction Monitoring](/books/banking-and-lending/bsa-aml#transaction-monitoring), [314(a) and 314(b)](/books/banking-and-lending/bsa-aml#314-a-and-314-b)).
 - **Reports from other banks are signals.** A network's or a sending bank's fraud report against a recipient account should restrict outbound activity on it within minutes and open a case, because the next victim's money is on its way.
-- **Opening is the first control.** Mules are opened through the same flow as everyone else, which is why [KYC & Account Opening](/books/banking-and-lending/kyc-and-account-opening#synthetic-identities) links applications by shared devices and contact data.
+- **Opening is the first control.** Mules are opened through the same [verification flow](/docs/building-blocks/identity-verification#fraud-synthetic-identities-deepfakes-and-injection) as everyone else, which is why [KYC & Account Opening](/books/banking-and-lending/kyc-and-account-opening#synthetic-identities) links applications by shared devices and contact data.
 - **Return what can be returned.** Funds still in a mule account after a confirmed report go back through the rail's return or recall process, documented in the case, not by an informal transfer.
 
 ## Elder Financial Exploitation

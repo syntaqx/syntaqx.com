@@ -165,7 +165,7 @@ Cancellations arrive on every channel ([Consumer Protection](/books/field-operat
 
 ## Auditing
 
-The agreement is the record most likely to be subpoenaed, disputed or inspected. The field-specific records, append-only:
+The agreement is the record most likely to be [subpoenaed](/docs/compliance/legal-requests), disputed or inspected. The field-specific records, append-only:
 
 - **The packet as signed:** exact bytes and hash, template and clause versions, the jurisdiction resolution and its inputs, the provider's certificate, and whose device it was signed on.
 - **ESIGN consent and delivery:** the disclosure version, the channel consent was demonstrated on, and where and when the copy and the cancellation notice were delivered.

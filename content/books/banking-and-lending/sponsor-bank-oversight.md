@@ -82,7 +82,7 @@ The consumer law each program brings is the bank's: Reg E error resolution, Reg 
 When a sponsor bank enters an order, its programs feel it within weeks:
 
 - **New programs and products stop** until the regulator approves each, which can take months, so roadmaps freeze.
-- **Lookbacks reach into the program's records.** A CIP lookback samples every customer onboarded since a date, against the procedures then in force; an EFTA lookback reconstructs every dispute's clock. A program whose records hold the inputs, results and timestamps can answer from a query; one that kept only outcomes reconstructs by hand.
+- **Lookbacks reach into the program's records.** A CIP lookback samples every customer onboarded since a date, against the procedures then in force; an EFTA lookback reconstructs every dispute's clock. A program whose records hold the inputs, results and timestamps (for identity checks, see [Store Results, Not Images](/docs/building-blocks/identity-verification#store-results-not-images)) can answer from a query; one that kept only outcomes reconstructs by hand.
 - **Inventories and matrices become formal.** The Sutton and Thread orders required the bank to document each partner's role, and fourth and fifth parties, in a form the regulator reviews.
 - **Exit plans get written,** naming which programs the bank would drop and how. Some programs leave first: Dave began moving new customers from Evolve to Coastal Community Bank in 2025 ([Moving Between Sponsor Banks](/books/banking-and-lending/banking-as-a-service#moving-between-sponsor-banks)).
 

@@ -77,7 +77,7 @@ Beyond the regulation, carriers schedule preventive maintenance by miles, engine
 
 ## Settlements
 
-A settlement is the statement of what a driver or owner-operator earned for a period and what was deducted, and it is computed from the loads and legs they ran.
+A settlement is the statement of what a driver or owner-operator earned for a period and what was deducted, and it is computed from the loads and legs they ran. The generic mechanics of a percentage share, deductions and a statement the payee can reproduce are in [Commissions & Revenue Share](/docs/money/commissions-and-revenue-share); what trucking adds is the federal lease rule below.
 
 **Company drivers** are employees paid through payroll; the carrier TMS supplies the inputs (miles by the pay plan's mileage standard, stops, detention and layover hours, per-load or hourly units, bonuses) and the payroll system computes pay, overtime treatment and taxes. Werner says most of its drivers are paid per mile, with the rate rising with length of service, and Schneider uses pay scales that rise with experience and performance ([Driver Pay, Briefly](/books/logistics/truckload#driver-pay-briefly)); the wage-hour treatment of those plans is the Workforce volume's ([Overtime and the Regular Rate](/books/workforce/overtime-and-the-regular-rate)).
 

@@ -97,7 +97,7 @@ The commerce rules:
 - **Codes leak.** A creator's discount code ends up on coupon sites within days; a commission tied to a code pays whoever posted it. Single-creator codes with use limits, and links preferred to codes, contain it ([Codes, Limits and Budgets](/books/commerce/promotions-and-gift-cards#codes-limits-and-budgets)).
 - **Deduplicate across channels.** Networks resolve last click among their own publishers; the store must decide what happens when a paid social click and an affiliate click both precede the order. Paying both is the default outcome of doing nothing.
 
-Commission plans for people who sell (sales reps, partner channels) are a different mechanism with clawbacks and tiers; Field Operations' [Sales Teams & Commissions](/books/field-operations/sales-teams-and-commissions) and the Payments volume's [Partners & Residuals](/books/payments/partners-and-residuals) cover them.
+Affiliate payouts share their general mechanics (plans as data, holdbacks, reversals, statements) with every revenue share; those are in [Commissions & Revenue Share](/docs/money/commissions-and-revenue-share). Commission plans for people who sell (sales reps, partner channels) are a different mechanism with clawbacks and tiers; Field Operations' [Sales Teams & Commissions](/books/field-operations/sales-teams-and-commissions) and the Payments volume's [Partners & Residuals](/books/payments/partners-and-residuals) cover them.
 
 ## Coupon and Cashback Extensions
 

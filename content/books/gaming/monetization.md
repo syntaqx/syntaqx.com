@@ -174,7 +174,7 @@ The table below gives the drawing's codes as formulas you can compute. Active pl
 
 ARPU on net revenue for the same month would divide the net measure its definition names (N1 less refunds and chargebacks, say) by M1, and the two are never charted under one name.
 
-GameAnalytics computes metrics "within UTC dates/hours" and defines conversion as the "Percentage of daily active users who made a purchase reported per day"; C1 is monthly conversion, a different number from the average of daily ones, so name the window in every metric. Bookings are not revenue: Roblox defers bookings and recognizes them over months ([Accounting for Virtual Currency](/books/gaming/economies-and-entitlements#accounting-for-virtual-currency)). And the store's share varies by store and program, from 12% to 30% on the stores in [Stores, Fees & Payments](/books/gaming/stores-and-payments), so S1 is a weighted sum across stores, not one rate.
+GameAnalytics computes metrics "within UTC dates/hours" and defines conversion as the "Percentage of daily active users who made a purchase reported per day"; C1 is monthly conversion, a different number from the average of daily ones, so name the window in every metric. Bookings are not revenue ([Bookings, Billings and Revenue](/docs/product/business-metrics#bookings-billings-and-revenue)): Roblox defers bookings and recognizes them over months ([Accounting for Virtual Currency](/books/gaming/economies-and-entitlements#accounting-for-virtual-currency)). And the store's share varies by store and program, from 12% to 30% on the stores in [Stores, Fees & Payments](/books/gaming/stores-and-payments), so S1 is a weighted sum across stores, not one rate.
 
 ## Personalized Shops
 

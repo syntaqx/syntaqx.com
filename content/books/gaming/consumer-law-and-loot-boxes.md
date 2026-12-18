@@ -103,7 +103,7 @@ The US has no loot box statute, so the FTC acts through its general power over u
 
 **Cognosphere (HoYoverse), January 17, 2025.** A proposed order with a $20 million penalty. The FTC alleged that players were deceived about their odds of winning the game's top-rarity "five-star" prizes, that event banners and influencer campaigns suggested better odds than existed, and that virtual currency bundles in odd denominations, exchanged through more than one currency, obscured the real cost. The order requires disclosure of loot box odds and "exchange rates for multi-tiered virtual currency," requires that loot boxes be purchasable directly with real money, bans misrepresenting odds, prices or features, and bans selling loot boxes to children under 16 without parental consent.
 
-Read together with the EU principles, the orders describe one design: a confirmation step that can't be triggered by accident, a real-money price at the point of decision, odds that are true and visible, no multi-hop currency, and an account that isn't punished for disputing a charge.
+Read together with the EU principles, the orders describe one design: a confirmation step that can't be triggered by accident, a real-money price at the point of decision, odds that are true and visible, no multi-hop currency, and an account that isn't punished for disputing a charge. The general catalogue of checkout dark patterns, and the rules for them outside games, are in [Fees, Prices & Dark Patterns](/docs/compliance/fees-and-pricing-disclosure#dark-patterns-at-checkout).
 
 ## Refund Rights
 

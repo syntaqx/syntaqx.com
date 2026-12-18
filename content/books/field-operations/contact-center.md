@@ -90,7 +90,7 @@ Outbound is where the center makes money in slow weeks, and where it takes legal
 - **Confirmations.** Calls or texts confirming tomorrow's window. Informational, and usually better as automated texts ([Customer Communications](/books/field-operations/customer-communications)); the CSR calls the ones that didn't confirm.
 - **Renewals and memberships.** Expiring agreements and members due for a tune-up. ServiceTitan's Follow Ups screen keeps them as lists beside unsold estimates, sold estimates, surveys and recurring service events.
 - **Recapture.** Unsold estimates, declined options and lost opportunities ([Outreach Campaigns](/books/field-operations/one-time-services-and-upsells#outreach-campaigns)). Housecall Pro's Pipeline automates the first touches by email or text, "depending on how the estimate was originally delivered."
-- **Schedule fill.** Calling customers with flexible work to fill a cancelled slot, or offering an earlier window.
+- **Schedule fill.** Calling customers with flexible work to fill a cancelled slot, or offering an earlier window ([Waitlists](/docs/building-blocks/scheduling-and-availability#waitlists)).
 
 A call that sells is telemarketing, and the rules follow the purpose of the call, not the job title of the person making it: consent, do-not-call with its established business relationship windows, calling hours in the customer's time zone, and stricter state rules ([Calling Hours and Do-Not-Call](/docs/compliance/consumer-contact#calling-hours-and-do-not-call)). Put the outbound dialer behind the same gate as every other message ([Contacting Customers From the Field](/books/field-operations/consumer-protection#contacting-customers-from-the-field)).
 

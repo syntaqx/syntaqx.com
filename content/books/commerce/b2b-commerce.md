@@ -40,7 +40,7 @@ The rules that make this work:
 
 - **Permissions are role per location.** A regional manager approves for three branches; a site buyer orders for one. `company_contacts` gains a location and a role; the effective permission is a function of both ([Authorization](/docs/security/authorization)).
 - **A person can belong to several companies.** A bookkeeper who buys for two clients, a consultant, a franchisee with two entities. The customer record stays one person; their company memberships are separate, and every cart says which company and location it buys for.
-- **Sales reps act on behalf.** BigCommerce's masquerade lets a rep see the storefront as a buyer and place orders for them. Every such action records both the rep and the buyer, because commission, approvals and audits need to know who did it; commission plans and their clawbacks are Field Operations' [Commission Plans as Data](/books/field-operations/sales-teams-and-commissions#commission-plans-as-data).
+- **Sales reps act on behalf.** BigCommerce's masquerade lets a rep see the storefront as a buyer and place orders for them. Every such action records both the rep and the buyer, because commission, approvals and audits need to know who did it; commission plans and their clawbacks are in [Commissions & Revenue Share](/docs/money/commissions-and-revenue-share) and Field Operations' [Commission Plans as Data](/books/field-operations/sales-teams-and-commissions#commission-plans-as-data).
 - **Onboarding is an application.** A new business buyer applies, the seller checks the business (and its credit, if terms are wanted), approves it and assigns a catalog, terms and a rep. Until then the buyer sees retail prices or nothing.
 
 ## Net Terms and Credit

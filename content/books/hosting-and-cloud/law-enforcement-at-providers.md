@@ -8,7 +8,7 @@ part = "Abuse, Trust and the Law"
 tags = ["law-enforcement", "transparency", "ecpa", "cloud-act", "data-requests"]
 +++
 
-A platform that hosts user posts gets law enforcement requests that name accounts and handles. An infrastructure provider gets requests that name an IP address and a time, a domain, a server, or a company that is itself the provider's customer. The legal framework is the same (the Stored Communications Act's ladder of subpoena, court order and warrant, preservation, emergency disclosure, nondisclosure orders, the CLOUD Act and mutual legal assistance), and the [UGP volume's chapter](/books/user-generated-platforms/law-enforcement-requests) covers it along with the nine-step operating model. Renting infrastructure adds three things:
+A platform that hosts user posts gets law enforcement requests that name accounts and handles. An infrastructure provider gets requests that name an IP address and a time, a domain, a server, or a company that is itself the provider's customer. The legal framework is the same for any provider, and [Subpoenas, Warrants & Legal Orders](/docs/compliance/legal-requests) covers it; the [UGP volume's chapter](/books/user-generated-platforms/law-enforcement-requests) adds the platform's nine-step operating model, which this chapter builds on. Renting infrastructure adds three things:
 
 - The identifier in the request has to be resolved to whoever held it at that instant.
 - Much of what the provider holds belongs to a business customer, which can be asked directly.
@@ -40,7 +40,7 @@ A request to a host or cloud usually reads like "the subscriber assigned 203.0.1
 
 ## Customers Who Are Companies
 
-When the data belongs to an enterprise customer, the provider is a records custodian for someone who can answer for its own data, so the request can go to the customer instead. Microsoft counts that redirection as an outcome, and its numbers show how often requests end there: of 190 enterprise requests in the second half of 2025, 96 ended without Microsoft producing data. Two limits apply. A nondisclosure order under 18 U.S.C. 2705(b) can forbid notice, and the provider has to decide whether to challenge it ([The US Framework](/books/user-generated-platforms/law-enforcement-requests#the-us-framework)). And the CLOUD Act's 2713 requires production of data in the provider's possession, custody or control regardless of where it is stored, so a data center in another country doesn't by itself move the request elsewhere; AWS and Microsoft both report specifically on content stored outside the US.
+When the data belongs to an enterprise customer, the provider is a records custodian for someone who can answer for its own data, so the request can go to the customer instead. Microsoft counts that redirection as an outcome, and its numbers show how often requests end there: of 190 enterprise requests in the second half of 2025, 96 ended without Microsoft producing data. Two limits apply: a [nondisclosure order](/docs/compliance/legal-requests#nondisclosure-orders-and-user-notice) can forbid telling the customer, and the CLOUD Act reaches data in the provider's possession, custody or control wherever it is stored, so a data center in another country doesn't by itself move the request elsewhere. AWS and Microsoft both report specifically on content stored outside the US.
 
 ## What the Provider Can See
 

@@ -158,7 +158,7 @@ Statement cycles are per account, not per bank. A bank that cycles every account
 
 ## Tax Reporting: 1099-INT and 1098
 
-The interest the core credits and collects is also reported once a year to the customer and the IRS.
+The interest the core credits and collects is also reported once a year to the customer and the IRS. TIN collection, backup withholding and corrections work as for any payer ([Tax Information Reporting](/docs/money/tax-information-reporting)); what follows is specific to interest.
 
 **Form 1099-INT** reports interest paid to a depositor. A bank files it for each person paid at least $10 of interest (box 1). Interest counts as paid when it is "credited or set apart" for the person without substantial limitation, which ties the tax year to the crediting date: interest credited on December 31 is that year's income, and interest that accrued in December but is credited on January 1 is next year's. Interest or principal forfeited as an early withdrawal penalty on a time deposit goes in box 2, without reducing box 1. Backup withholding (24%, when the depositor hasn't provided a correct TIN) goes in box 4. Corporations and other exempt recipients don't get one.
 

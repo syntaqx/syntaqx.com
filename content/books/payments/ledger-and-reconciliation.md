@@ -143,7 +143,7 @@ A **break** is anything the engine couldn't match, or matched with a difference.
 A **suspense account** holds money that has definitely arrived but that nobody can yet attribute: a wire with no reference, an ACH credit to the FBO account from an unknown originator, a settlement deposit that doesn't match any forecast. It's a liability, because the money belongs to someone, and never revenue.
 
 - **One suspense account per bank account and currency,** so each item is traceable to where it landed.
-- **Every item in suspense is a break** with an owner and a deadline. Claimed items move to the right merchant or receivable by a transfer that cites the evidence. Unclaimed items go back to the sender after a fixed period, and what can't be returned follows the [unclaimed property](/books/payments/payouts-and-settlement#payout-failures) rules for dormant balances.
+- **Every item in suspense is a break** with an owner and a deadline. Claimed items move to the right merchant or receivable by a transfer that cites the evidence. Unclaimed items go back to the sender after a fixed period, and what can't be returned follows the [unclaimed property](/docs/money/unclaimed-property) rules for dormant balances ([Payout Failures](/books/payments/payouts-and-settlement#payout-failures)).
 - **Suspense is never a plug.** Posting a difference to suspense to make a reconciliation balance hides the break; only money that arrived goes in.
 
 Who works a break depends on where it came from, and naming the owner is half of resolving it:
@@ -159,7 +159,7 @@ Write-offs and manual adjustments need two people: one to propose with evidence,
 
 ## Two Audiences for the Same Numbers
 
-A provider serving software platforms reconciles for two readers at once. A **merchant** reconciles payouts to sales: every payout traces to the payments, refunds, fees and disputes it nets, which is what Stripe's itemized payout and Adyen's settlement details deliver. A **platform** reconciles its revenue: every residual or fee traces to the merchants and transactions that produced it ([Pricing Per Merchant](/books/payments/software-platforms#pricing-per-merchant) has the two fee layers). A residual statement the platform can't recompute from its own records can only be taken on trust. Both views are queries over the same entries, and both tie to the same settlement files. Build the payout-to-transactions link and the fee-to-transaction link into the ledger itself; a report that reconstructs them later will one day reconstruct them differently.
+A provider serving software platforms reconciles for two readers at once. A **merchant** reconciles payouts to sales: every payout traces to the payments, refunds, fees and disputes it nets, which is what Stripe's itemized payout and Adyen's settlement details deliver. A **platform** reconciles its revenue: every residual or fee traces to the merchants and transactions that produced it ([Pricing Per Merchant](/books/payments/software-platforms#pricing-per-merchant) has the two fee layers). A residual [statement](/docs/money/commissions-and-revenue-share#statements-payees-can-reproduce) the platform can't recompute from its own records can only be taken on trust. Both views are queries over the same entries, and both tie to the same settlement files. Build the payout-to-transactions link and the fee-to-transaction link into the ledger itself; a report that reconstructs them later will one day reconstruct them differently.
 
 ## Multi-Currency Ledgers
 

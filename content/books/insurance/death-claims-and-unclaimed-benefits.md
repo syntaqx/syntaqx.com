@@ -202,9 +202,9 @@ When the insurer knows of a death (a death certificate or a validated DMF match 
 - **First payable to beneficiaries.** The benefits plus accrued contractual interest are payable first to the beneficiaries or owners, and escheat to the state only if they can't be found (NCOIL 4C).
 - **When.** Florida presumes funds under a matured or terminated policy or annuity abandoned if unclaimed "for more than 5 years after the date of death of the insured," and treats a policy as matured when the company knows of the death, when a DMF presumption isn't rebutted, at the maturity date, or when the insured has reached the mortality table's limiting age with no activity on the policy in the prior two years (717.107(1), (3)). Other states set their own periods.
 - **Notice and remittance.** At the end of the period the insurer notifies the state's unclaimed property office that no claim was made and its good faith efforts failed, and remits the proceeds with accrued interest (NCOIL 4D, 4E). Statutory interest under the insurance code's late payment statute is not payable as unclaimed property under the model's drafting.
-- **Due diligence and reporting.** The state's unclaimed property law sets the owner notice before reporting and the report format; [Banking & Lending](/books/banking-and-lending/dormancy-and-escheat#due-diligence-and-reporting) covers both for financial accounts, and the insurer's report runs the same way with life-specific property types.
+- **Due diligence and reporting.** The state's unclaimed property law sets the owner notice before reporting and the report format, as for any holder ([Unclaimed Property](/docs/money/unclaimed-property#due-diligence-letters)); the insurer's report uses life-specific property types.
 
-Escheat isn't the end of the claim: a beneficiary who turns up later claims from the state, and the insurer's record of what it paid to which state, when, for whom, is what the state uses to pay them.
+Escheat isn't the end of the claim: a beneficiary who turns up later claims from the state, and the insurer's record of what it remitted, to which state, when and for whom, is what the state uses to pay them.
 
 ## How to Build It
 

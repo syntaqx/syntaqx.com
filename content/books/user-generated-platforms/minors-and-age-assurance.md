@@ -43,10 +43,10 @@ Estimation error is largest near the threshold. Roblox's vendor reported a 1.4-y
 
 Age assurance concentrates identity documents in a few places, and those places get breached. Discord disclosed in October 2025 that a breach at a third-party vendor may have exposed sensitive data of about 70,000 users, including government ID photos that the vendor used to review age-related appeals. The images existed because of the appeals path, not the primary check: Discord says the video selfie for facial estimation never leaves the device and that ID images are deleted after the age group is confirmed, but appeals were handled through a support vendor.
 
-My rules for vendors:
+The general rules (store the result, leave images with the vendor, and hold every path that can receive an ID to the same deletion rule) are in [Store Results, Not Images](/docs/building-blocks/identity-verification#store-results-not-images). My rules for age assurance vendors:
 
-- **The vendor returns a result, not a document.** The platform stores the age band, the method, the vendor's reference and the time; never the image ([Data Minimization for Minors](/docs/compliance/childrens-privacy#data-minimization-for-minors)). Discord's on-device estimation is the strongest version: the image doesn't leave the phone.
-- **Appeals and support are part of the age assurance system.** Every path that can receive an ID (a support ticket, an email attachment, a contractor's queue) gets the same deletion rule and the same contract terms as the primary check.
+- **The vendor returns an age band, not a document.** The platform stores the age band, the method, the vendor's reference and the time ([Data Minimization for Minors](/docs/compliance/childrens-privacy#data-minimization-for-minors)). Discord's on-device estimation is the strongest version: the image doesn't leave the phone.
+- **Appeals and support are part of the age assurance system,** as Discord's breach shows, and get the same contract terms as the primary check.
 - **Contract for deletion and audit it.** Ofcom expects providers using a third-party age assurance vendor to do regular due diligence and published a "vet your vendor" resource in 2026; the FTC's February 2026 COPPA policy statement conditions its forbearance on written assurances of safeguards, limited use and prompt deletion from third parties.
 - **Record which vendor checked whom.** When a vendor is breached, the first question is which users it held data for, and [The Platform Landscape](/books/user-generated-platforms/platform-landscape#auditing) makes "what left the platform" an audit record for this reason.
 

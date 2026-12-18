@@ -149,7 +149,7 @@ My default is a locked price with an explicit migration for increases, because a
 
 ## Churn Economics
 
-The numbers a subscription business watches are all ratios over subscription records:
+The numbers a subscription business watches are all ratios over subscription records. The general definitions and their traps are [Business Metrics & Unit Economics](/docs/product/business-metrics#logo-churn); what a product subscription adds:
 
 - **Churn rate.** Subscriptions ended in a period over subscriptions active at its start, split into **voluntary** (cancelled) and **involuntary** (ended for non-payment). Measured by cohort (subscribers who started in the same month), because a blended rate hides that new subscribers churn far faster than old ones.
 - **Skip rate.** Cycles skipped over cycles due. A skip is deferred revenue at best and a soft cancellation at worst; a rising skip rate predicts churn.

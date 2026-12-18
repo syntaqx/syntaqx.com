@@ -132,7 +132,7 @@ The crypto cases are the clearest statement of what regulators expect from an ex
 
 What the cases share, read as engineering requirements:
 
-- **KYC that was optional or grandfathered** (Binance, BitMEX, KuCoin): verification is a gate on every account that can trade or withdraw, not a tier customers opt into, and a change of policy applies to existing accounts too.
+- **KYC that was optional or grandfathered** (Binance, BitMEX, KuCoin): verification is a gate on every account that can trade or withdraw, not a [tier](/docs/building-blocks/identity-verification#tiers-and-step-up) customers opt into, and a change of policy applies to existing accounts too.
 - **Geofencing that leaked** (Binance, BitMEX): jurisdiction is a property of the customer from KYC, IP and funding source together, not of the session's IP alone ([Beyond the US](/books/investing-and-digital-assets/beyond-the-us) covers resolving it).
 - **A SAR pipeline that didn't exist:** alerts that nobody can escalate to a filing are a program with no outcome; the MSB threshold is $2,000 and the clock is 30 days ([Suspicious Activity Reports](/books/banking-and-lending/bsa-aml#suspicious-activity-reports)).
 - **A monitor with access to systems:** the resolution gave Treasury access to Binance's systems, so the data model has to be explainable to an outsider for five years.

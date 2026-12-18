@@ -109,7 +109,7 @@ Merchants don't pay interchange; they pay their acquirer a merchant discount, an
 - **Fees are collected one of two ways,** and the billing system supports whichever the merchant's contract says. Either they're netted from each payout (how Square handles processing fees, though it still issues a monthly fee invoice as the record). Or they're totaled on a monthly invoice and settled afterward, as with Adyen's monthly invoice, whose fees and adjustments then flow through settlement to the balance.
 - **The statement is a different document from the payout report.** A payout report explains one deposit; the monthly statement or fee invoice summarizes the month's fees and adjustments, and Adyen calls its monthly invoice required for full reconciliation. Merchants need both, and both come from the same ledger ([Operating the Platform](/books/payments/operating-the-platform#statements-and-reports)).
 
-The acquiring entity, or a payfac in its place, also files each merchant's 1099-K, reporting gross amounts without deducting refunds or fees ([Payments for Software Platforms](/books/payments/software-platforms#1099-k-and-taxpayer-data)).
+The acquiring entity, or a payfac in its place, also files each merchant's [1099-K](/docs/money/tax-information-reporting), reporting gross amounts without deducting refunds or fees ([Payments for Software Platforms](/books/payments/software-platforms#1099-k-and-taxpayer-data)).
 
 ## Becoming the Processor
 

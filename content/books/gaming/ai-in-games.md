@@ -120,7 +120,7 @@ A character that only talks is a content feature. One that gives the player an i
 
 Player-facing generation joins the trust and safety system the game already runs ([Player Behavior & Moderation](/books/gaming/player-behavior)), with a difference: the speaker is your product, so you are responsible for every line.
 
-- **Two filters, outside the model.** One on the player's input (to catch abuse and self-harm signals and route them, as Epic's safety layer does), one on each output sentence. Use the same classifiers and policy as player chat, so a word blocked from a player is blocked from a character.
+- **Two filters, outside the model.** One on the player's input (to catch abuse and self-harm signals and route them, as Epic's safety layer does), one on each output sentence. Use the same classifiers and policy as player chat, so [a word blocked](/docs/building-blocks/profanity-filtering) from a player is blocked from a character.
 - **Age-aware by default.** A conversational character is a communication feature, and the protections for younger players apply ([Ratings, Age & Children](/books/gaming/ratings-and-age)): off by default or behind a parental control for children's accounts, as Fortnite gates it.
 - **A report button on the character,** sending the transcript of the reported exchange to review, with a reason code, into the same queue as player reports.
 - **Retain little.** Epic keeps no transcript unless a player reports one. Transcripts and voice are personal data with retention limits ([Recordings and Transcripts Are Personal Data](/docs/building-blocks/ai-agents#recordings-and-transcripts-are-personal-data)); keep what a report or an audit needs, for as long as it needs.

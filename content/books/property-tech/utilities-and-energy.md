@@ -52,7 +52,7 @@ The design questions are the same whichever method:
 - **Service periods don't match months.** A utility's bill covers its own read cycle, which is why utility charges carry a `service_period` different from rent's and post when the provider bill arrives.
 - **Fees.** Billing or administrative fees, late fees on utility bills and setup fees are each regulated, sometimes separately from rent's fees.
 - **One bill or two.** Most platforms post utility charges on the resident ledger so the resident sees one bill with rent; that convenience means the [application rule](/books/property-tech/charges-and-resident-ledgers#payment-application-order) and the late fee rules must know utility charges aren't rent where the law says so.
-- **Disclosure.** Mandatory utility and "utility administration" fees are what regulators look for in advertised prices: the Greystar order named utility administration among the fees disclosed late ([The Property's Money](/books/property-tech/property-business#the-property-s-money)). Colorado's HB25-1090 lets a landlord's total price disclosure exclude the actual amount charged for utilities, but not the existence of the charge.
+- **Disclosure.** Mandatory utility and "utility administration" fees are what regulators look for in [advertised prices](/docs/compliance/fees-and-pricing-disclosure): the Greystar order named utility administration among the fees disclosed late ([The Property's Money](/books/property-tech/property-business#the-property-s-money)). Colorado's HB25-1090 lets a landlord's total price disclosure exclude the actual amount charged for utilities, but not the existence of the charge.
 
 ## Submetering Law and Licensing
 

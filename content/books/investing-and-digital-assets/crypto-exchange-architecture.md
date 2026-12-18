@@ -33,7 +33,7 @@ An exchange is a set of services around two pieces of state, the ledger and the 
 
 | Component | What it does | Fails how | Covered in |
 | --- | --- | --- | --- |
-| **Accounts and identity** | KYC, the account's legal entity and jurisdiction, capabilities (spot, staking, derivatives) | An account served by the wrong entity, or an unverified user trading | [Opening Accounts](/books/investing-and-digital-assets/opening-accounts); the Banking & Lending volume's [KYC & Account Opening](/books/banking-and-lending/kyc-and-account-opening) |
+| **Accounts and identity** | [KYC](/docs/building-blocks/identity-verification), the account's legal entity and jurisdiction, capabilities (spot, staking, derivatives) | An account served by the wrong entity, or an unverified user trading | [Opening Accounts](/books/investing-and-digital-assets/opening-accounts); the Banking & Lending volume's [KYC & Account Opening](/books/banking-and-lending/kyc-and-account-opening) |
 | **Internal ledger** | Double-entry balances in every asset, the source of truth for what customers own | Balances that don't match wallets; negative balances nobody approved | This chapter; [Ledgers, Positions & Buying Power](/books/investing-and-digital-assets/ledgers-and-positions) |
 | **Matching engine** | Price-time priority order book per market, deterministic and replicated | Quorum loss, a stalled market, a bad fill | [Order Books & Matching Engines](/books/investing-and-digital-assets/order-books-and-matching) |
 | **Order management and brokerage** | Simple buys, converts and recurring buys priced from a quote; routing to the book or to liquidity providers | A stale quote, a spread nobody disclosed | [Crypto Trading Products](/books/investing-and-digital-assets/crypto-trading-products) |

@@ -81,7 +81,7 @@ My default design:
 - **A band per item and role.** Each sellable item resolves to a list price and a **floor**; each role has a maximum discount. Inside the band, the rep sells. Below it, the estimate goes to approval.
 - **Approval binds to a hash of the priced estimate.** If anything changes after approval (a line, a quantity, a discount), the approval is void. Salesforce's tracked fields exist for the same reason: an approver must see what they approved.
 - **Approvals must work at the door.** A rep offline in a driveway can't wait for an email. Offer a synchronous approval the approver can grant from their phone, and a queued approval that lets the rep sign the customer conditionally only where the agreement allows it. The alternative, no discounts below the band offline at all, is simpler and loses some sales; pick one deliberately.
-- **Discount reason codes are required,** because "why was this discounted?" is the question finance, commissions and fraud review all ask. FieldRoutes publishes an article on making technicians' commissions ignore a discount, which shows how quickly discounts reach pay ([Sales Teams & Commissions](/books/field-operations/sales-teams-and-commissions)).
+- **Discount reason codes are required,** because "why was this discounted?" is the question finance, commissions and fraud review all ask. FieldRoutes publishes an article on making technicians' commissions ignore a discount, which shows how quickly discounts reach pay ([Sales Teams & Commissions](/books/field-operations/sales-teams-and-commissions)); the plan has to say whether its base is the list price or the discounted one ([A Share Needs Its Base](/docs/money/commissions-and-revenue-share#a-share-needs-its-base)).
 
 ## Rules Engines: Pricing as Configuration
 

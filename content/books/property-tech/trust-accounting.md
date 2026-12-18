@@ -175,12 +175,7 @@ Each account records its holder, the title as the bank shows it (trust designati
 
 Money in a property platform goes unclaimed all the time: a deposit refund check mailed to a former resident's old address and never cashed, a credit balance left on a closed lease, an owner distribution check that bounced back, a vendor payment never deposited. After a dormancy period, state unclaimed property law requires the holder (the manager, or the owner, depending on who holds the funds) to report and remit it to the state, after first trying to reach the owner.
 
-The details differ by state, but the shape is the same:
-
-- **Dormancy periods vary by state and by property type.** Texas, for example, says abandonment "varies according to the property type."
-- **Due diligence notice before reporting.** Texas requires notices by mail or email no later than 60 days before the July 1 report deadline, telling the owner the holder has the property and will deliver it to the state if it isn't claimed.
-- **Report and remit on the state's cycle,** and keep records: Texas asks holders to retain records of their report for at least 10 years.
-- **The voided check isn't the end of the money.** Voiding an uncashed refund check returns the cash to the trust account, but the liability to the resident remains; it moves to an unclaimed liability, not back to the owner, and from there to the state.
+The general mechanics (dormancy by property type, due diligence letters, the report and remit cycle, and why voiding a check doesn't pay it) are in [Unclaimed Property](/docs/money/unclaimed-property). In Texas, for example, dormancy "varies according to the property type", due diligence notices go out by mail or email no later than 60 days before the July 1 report deadline, and holders keep records of their report for at least 10 years. What's specific to a trust account is where the voided check goes. Voiding an uncashed refund check returns the cash to the trust account, but the liability to the resident remains; it moves to an unclaimed liability, not back to the owner, and from there to the state.
 
 So unclaimed property is a lifecycle per item: outstanding payment, stale (past the account's own threshold, and past Arizona's nine months for outstanding checks), voided to unclaimed liability, due diligence sent, reported, remitted, and claimed back if the owner later surfaces with the state. The state that gets it, the dormancy and the notice rules are rules-as-data per state and property type; a ledger entry moves the liability at each step, so the trust reconciliation still ties.
 

@@ -57,7 +57,7 @@ Payers may set a daily or per-transaction limit that applies across all channels
 
 **Verification of Payee** (VoP) is the part that touches every platform. Before a payer authorizes a transfer, their bank checks the payee's name against the IBAN and reports a match, a close match (with the correct name), no match, or that the check wasn't possible, free of charge to the payer. For a provider that means:
 
-- **Payouts are checked against your recipients' names.** A merchant whose bank account is held in a legal name different from the trading name it registered with you will get "close match" or "no match" results on payouts you send. Collect and verify the account holder's legal name at onboarding, as [Merchant Onboarding](/books/payments/merchant-onboarding) collects it for KYB.
+- **Payouts are checked against your recipients' names.** A merchant whose bank account is held in a legal name different from the trading name it registered with you will get "close match" or "no match" results on payouts you send. Collect and verify the account holder's legal name at onboarding, as [Merchant Onboarding](/books/payments/merchant-onboarding) collects it for [KYB](/docs/building-blocks/identity-verification#verifying-a-business-kyb).
 - **Collection accounts are checked against your name.** Customers paying into a provider's collection account (a virtual IBAN per merchant, say) see the name on that account. If it's the provider's name rather than the merchant's, the customer sees a mismatch at the moment of payment, and some will stop. Decide how account names appear before issuing collection accounts at scale.
 - **The result is an input to fraud checks,** on payouts as much as on collections ([Fraud & Risk](/books/payments/fraud-and-risk)).
 

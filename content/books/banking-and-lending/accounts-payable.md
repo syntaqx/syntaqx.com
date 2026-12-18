@@ -96,7 +96,7 @@ So a merchant that runs both buys inventory and pays for it on one set of record
 
 ## Vendor Onboarding and Verification
 
-Before the first payment, a vendor needs: its legal name and taxpayer ID on a W-9 (or a W-8 for a foreign vendor), checked through IRS TIN matching; sanctions screening ([Sanctions Screening](/books/banking-and-lending/sanctions-screening)); a remittance contact; any documents the buyer requires (a certificate of insurance, a security review for a software vendor, a signed contract); and payment details with evidence the account is the vendor's. Ramp collects "W9s, payment details, and compliance documents" before a vendor is approved; Property Tech's vendor compliance is the same idea with insurance and licenses as the gate ([Vendor Compliance](/books/property-tech/vendors-and-payables#vendor-compliance)).
+Before the first payment, a vendor needs: its legal name and taxpayer ID on a W-9 (or a W-8 for a foreign vendor), checked through [IRS TIN matching](/docs/money/tax-information-reporting#tin-matching); sanctions screening ([Sanctions Screening](/books/banking-and-lending/sanctions-screening)); a remittance contact; any documents the buyer requires (a certificate of insurance, a security review for a software vendor, a signed contract); and payment details with evidence the account is the vendor's. Ramp collects "W9s, payment details, and compliance documents" before a vendor is approved; Property Tech's vendor compliance is the same idea with insurance and licenses as the gate ([Vendor Compliance](/books/property-tech/vendors-and-payables#vendor-compliance)).
 
 Bank account verification is where onboarding meets fraud. The controls are the Payments volume's:
 

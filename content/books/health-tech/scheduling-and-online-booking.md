@@ -54,7 +54,7 @@ Slot search runs the schedule forward for a requested appointment type. The publ
 - **NexHealth's slots** are working hours minus calendar unavailabilities, filtered by appointment type: the type's `minutes` sets the length, and only working-hour records mapped to that type count, so an unmapped type returns no slots. Without an `operatory_id` it returns slots for only the first available operatory, which is a trap for any app that wants to show every room.
 - **Open Dental's Web Sched New Patient** considers only "operatories associated with New Pat Appt Types," picks the leftmost open operatory, needs provider schedules to exist, and has a "Prevent double booking" checkbox.
 
-My order of filters for a slot search:
+The general calculation (working hours, exceptions, busy time, then the type's rules) is the playbook's [Computing Availability](/docs/building-blocks/scheduling-and-availability#computing-availability). For a practice, my order of filters is:
 
 1. **The appointment type** decides length, pattern, which providers and operatories qualify, and whether the patient kind (new, existing, recall) may book it.
 2. **Provider schedules** for the qualifying providers, minus their existing appointments' provider time (the `X` units), so a dentist booked in chair 1 can still take a hygiene exam in chair 2 if the patterns interleave.
@@ -109,7 +109,7 @@ A cancelled hygiene appointment tomorrow morning is lost revenue unless someone 
 - **The ASAP list**: patients already scheduled who'd take an earlier time. Open Dental's ASAP List holds "patients who would like to be contacted when an earlier appointment becomes available," built by marking scheduled, planned or unscheduled appointments or recalls as ASAP; staff right-click an open slot and "Text ASAP List," and Web Sched ASAP lets them claim it online.
 - **The waitlist**: people without an appointment who want one (new patients, patients with planned treatment). Weave's waitlist notifies patients on a cancellation; Luma's works "with your schedule rules."
 
-The engineering is a race. Several patients get the same text about one slot; the first to claim it wins and the rest must hear that it's gone, not book on top of it. Treat the offer as a hold contest: each notified patient gets a link to claim, the claim takes the slot with the same constraint as any booking, and the losers get a polite "already taken" and stay on the list. Send in small waves rather than to everyone at once, and stop sending when the slot is too close to fill: a text at 7:55 for an 8:00 cleaning is noise. Moving a scheduled patient earlier must free their old slot in the same transaction, which can start another round.
+The offer is a race, and the playbook's [Waitlists](/docs/building-blocks/scheduling-and-availability#waitlists) covers it: offers in small waves, claims through the normal booking path, losers told and kept on the list, and an earlier move freeing the old slot in the same transaction. For a practice, stop sending when the slot is too close to fill: a text at 7:55 for an 8:00 cleaning is noise.
 
 ## Deliberate Double Booking
 
@@ -120,7 +120,7 @@ Health care double-books on purpose, and a booking engine that treats every over
 - **Overlapping therapy sessions.** Physical therapy clinics see more than one patient at a time, under billing rules covered in this part's [Optometry, PT & Other Specialties](/books/health-tech/specialty-practices#physical-therapy) chapter.
 - **Veterinary drop-offs.** A pet dropped off at 8 for a procedure during the day occupies a kennel and a surgery slot, not a fixed exam time.
 
-So conflicts are defined per resource and per unit: the operatory can't hold two patients at once, a provider can't be needed in two places in the same five minutes, and everything else is policy. The front desk can override, and the override is recorded.
+So conflicts are defined per resource and per unit (the general model of segments and capacity is the playbook's [Multi-Resource Bookings](/docs/building-blocks/scheduling-and-availability#multi-resource-bookings)): the operatory can't hold two patients at once, a provider can't be needed in two places in the same five minutes, and everything else is policy. The front desk can override, and the override is recorded.
 
 ## How the Field Model Maps
 

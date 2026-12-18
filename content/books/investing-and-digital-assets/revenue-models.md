@@ -212,7 +212,7 @@ Design notes:
 - **Payment terms are rules as data with dates.** The 606 report states the terms in force each quarter; the router, the accrual and the report read the same `order_flow_agreements` row, so a change of percentage on a date changes all three ([Rules as Data](/docs/building-blocks/rules-as-data#effective-dates-and-versions)).
 - **Accrue per execution, reconcile per invoice.** The venue pays monthly on its own computation; the platform's per-fill accrual is the control, and a difference is a `recon_breaks` row, not an adjustment.
 - **Keep the quote with the payment.** Best execution reviews compare the price improvement given to the customer with the payment received on the same fill, so both come from the same NBBO snapshot.
-- **Intercompany splits are journal entries between entities.** The 80% pass-through from clearing broker to introducing broker posts in both entities' books under a `revenue_share_agreements` row, so each entity's revenue, capital and the consolidated total can be produced separately.
+- **Intercompany splits are journal entries between entities.** The 80% pass-through from clearing broker to introducing broker posts in both entities' books under a `revenue_share_agreements` row (the share's base and its versioning work as in [Commissions & Revenue Share](/docs/money/commissions-and-revenue-share#a-share-needs-its-base)), so each entity's revenue, capital and the consolidated total can be produced separately.
 - **Interest programs are versioned per rate change.** What the firm earned and what it paid, by day, is how sweep disclosures, the rate table customers see and rate-sensitivity questions are answered from the same rows.
 
 ## Auditing

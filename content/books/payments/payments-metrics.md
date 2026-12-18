@@ -142,9 +142,9 @@ net revenue = fees billed to merchants
             - processor and acquirer fees
 ```
 
-**Take rate:** net revenue over gross volume, in basis points. It's the single number investors ask about and the least useful one operationally, because it moves with mix: more debit, more domestic, more large merchants on negotiated pricing all lower it without anything going wrong. Always report it with its mix (by card type, region and pricing model).
+**Take rate:** net revenue over gross volume, in basis points; the general definition and its gross-or-net traps are in [Take Rate: GMV, TPV and Net Revenue](/docs/product/business-metrics#take-rate-gmv-tpv-and-net-revenue). In payments it's the least useful number operationally, because it moves with mix: more debit, more domestic, more large merchants on negotiated pricing all lower it without anything going wrong. Always report it with its mix (by card type, region and pricing model).
 
-**Residuals.** A platform that sells payments on a processor's rails, rather than being the processor, doesn't compute net revenue alone: the processor computes it too and pays it as a residual or commission. The published definitions share one shape, merchant fees minus the processor's cost, times a revenue share where the contract has one:
+**Residuals.** A platform that sells payments on a processor's rails, rather than being the processor, doesn't compute net revenue alone: the processor computes it too and pays it as a residual or commission. The published definitions share one shape, merchant fees minus the processor's cost, times a [revenue share](/docs/money/commissions-and-revenue-share) where the contract has one:
 
 - **Finix** states it as "Merchant Fees - Finix Costs = Residuals", generated monthly as a billing settlement with a Residual by Merchant report, and negative when the fees didn't cover the costs.
 - **Moov** computes net income as merchant fees minus partner cost and the residual as net income times the revenue share, settled one business day after the billing period closes, with a residuals API and monthly partner statements.

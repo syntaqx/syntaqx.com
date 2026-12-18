@@ -231,7 +231,7 @@ A ranker that scores each candidate independently will happily serve five videos
 | --- | --- | --- |
 | **Not interested** | TikTok, Instagram, Facebook (as "see less"), X | A training label and an immediate filter on similar items |
 | **Hide a creator or sound** | TikTok | A standing filter in every retrieval source |
-| **Keyword filters** | TikTok (over 200 million words filtered globally as of June 2025; AI-extended "smart" filters) | A standing filter on captions, hashtags and transcripts |
+| **Keyword filters** | TikTok (over 200 million words filtered globally as of June 2025; AI-extended "smart" filters) | A standing filter on captions, hashtags and transcripts, with the matching pitfalls of any word list ([Matching That Holds Up](/docs/building-blocks/profanity-filtering#matching-that-holds-up)) |
 | **Topic levels** | TikTok Manage Topics (over 10 topics, June 2025; an AI-generated content control announced for testing in November 2025) | A per-topic weight or budget in mixing; TikTok says it won't eliminate topics entirely |
 | **Sensitive content level** | Instagram (the "more" option unavailable under 18) | An eligibility threshold for unconnected accounts' content |
 | **Refresh or reset** | TikTok Refresh (March 2023); Instagram reset across Explore, Reels and Feed (tested from November 2024) | Discard the learned interest profile and restart as a new user |
@@ -239,6 +239,43 @@ A ranker that scores each candidate independently will happily serve five videos
 | **Non-personalized feed** | TikTok in the EU (August 2023); Facebook Reels through search | Switch to a feed definition without profiling |
 
 Two of these need care. **A reset is not a delete.** TikTok says Refresh shows the feed "as if they just signed up" and that it "won't override any settings you've already chosen to enable," with followed accounts kept; Instagram's reset lets you review follows on the way. Implemented, a reset sets a cutoff before which the viewer's history no longer feeds their profile, reinitializes their embedding, keeps their explicit filters, and is itself recorded; the history may still exist for other lawful purposes ([Data Retention & Deletion](/docs/building-blocks/data-retention#retention-windows)). **An explanation is only as good as the record.** "Why this video" can only state reasons the impression log captured: the candidate source, the matched interest, the region's popularity, an override.
+
+## When the Algorithm Seems Broken
+
+"The algorithm isn't working" and "I'm shadowbanned" are the two common complaints about interest feeds, the first from viewers and the second from creators. Both usually describe a real mechanism the person can't see, and both are easier to answer with a record than with a reassurance.
+
+**Viewers: stale, stuck or suddenly different.** The usual causes:
+
+- **Saturation.** The ranker exploits what it has learned holds you until the topic is worn out, so the feed narrows to a few clusters and near-duplicates. Dispersal and pattern-interruption rules ([above](#diversity-repetition-and-filter-bubbles)) break up runs; they don't widen the profile.
+- **Exploration.** The reserved tryout share ([Distributing New Videos](#distributing-new-videos)) puts deliberately off-profile videos in every feed, and a viewer reads them as misfires.
+- **Stale or misread signals.** The profile records attention, not approval: lingering on a video you disliked, hate-watching a creator or one curious look all count ([The Explicit-Versus-Implicit Problem](#the-explicit-versus-implicit-problem)). Interests that ended months ago keep weight until newer behavior outweighs them.
+- **Someone else's watching.** A shared phone or account trains one profile on several people.
+- **A change upstream.** A new model, new value weights or a new eligibility policy changes every feed at once, which is why "overnight" complaints cluster by date.
+
+The remedies platforms ship are the controls in the table above: Not interested, Refresh or reset, Why this video and a non-profiled feed. Each should take visible effect in the same session, because a control that works only after the next training run looks broken.
+
+**Creators: reach collapse and "shadowbans."** The Center for Democracy & Technology's 2022 report, from a survey of over 1,000 US social media users, found that nearly one in ten believed they had been shadowbanned, defined as having content hidden or reduced in visibility without being informed by the platform; they most often blamed their political views (39%) or positions on social issues (29%). Some users it interviewed felt gaslit by companies' public denials of shadowbanning, while some company employees said it may be necessary to protect a platform's safety and integrity. The report asks platforms to disclose every circumstance in which they moderate content without telling the user. The usual causes of a reach collapse:
+
+- **An eligibility demotion,** the third state from [Manual Levers](#manual-levers): the video is published and visible to followers but not recommended to strangers, or the whole account is limited.
+- **A tryout that stopped early,** because the seed round's completion or early skips lagged same-length peers ([Distributing New Videos](#distributing-new-videos)).
+- **More supply.** Open distribution means each post competes with more new posts for the same attention, so typical reach can fall while nothing about the creator changed.
+- **A format or length shift.** Peers are matched by length and format, so moving from 15-second to 90-second videos changes the cohort a video is judged against.
+- **Account standing.** Strikes or repeated ineligible posts limit everything for a period.
+
+Platforms now show part of this. In February 2023 TikTok began testing telling creators which videos were marked ineligible for recommendation and why, with an appeal, beside a new Account status page; in April 2024 it said it would notify creators, with an appeal, when repeated violations make a whole account temporarily ineligible for For You, and began rolling out Account Check, which audits an account's last 30 posts, including whether content was restricted from the For You feed. Instagram's Account Status shows professional accounts whether their content may be recommended to non-followers, with a sample of the posts or profile elements at issue and, since December 2022, a way to ask for another review; repeated violations can make a whole account ineligible for a period. Instagram's 2023 ranking explainer addresses the word directly: "If anything makes your content less visible, you should know about it and be able to appeal." YouTube Studio's analytics added a "How viewers found this video" report in November 2020, splitting views across notifications, subscriptions, recommendations and channel pages.
+
+**Folk theories fill the gap.** Where a system is invisible, people theorize about it and act on the theories. Bishop's 2019 ethnography of beauty vloggers calls the shared theories "algorithmic gossip" and finds they shape what creators make, such as uploading frequently. Karizat and colleagues (CSCW 2021) interviewed 15 US TikTok users who believed the For You algorithm suppresses content tied to marginalized identities, which the authors named the Identity Strainer Theory, and who changed their own behavior, alone and collectively, to resist it. A denial doesn't settle either theory; only a record the person can check does.
+
+**What to build.** Most of it is already in [How to Build It](#how-to-build-it); the work is showing it:
+
+- **Per-item eligibility** visible to the creator with its reason and an appeal, from `recommendation_eligibility`, and account standing on one page.
+- **A traffic-source breakdown** per item (interest feed, following, search, profile, shares) from `feed_impressions`, and the tryout round it reached, from `distribution_rounds`.
+- **Explanations from the impression record,** never generated after the fact.
+- **Resets as a cutoff** that list the explicit settings they kept.
+- **A measured, stable exploration share,** so off-profile items are a known fraction of every feed.
+- **A dated change log** of ranking and eligibility changes, keyed to `ranking_models.serving_during`, so "what changed on Tuesday" has an answer.
+
+[Auditing](#auditing) covers the counts behind each.
 
 ## The Rules
 
@@ -510,6 +547,10 @@ The loop that ties the tables together, per request and per minute:
 - [Zhao et al.: Recommending What Video to Watch Next, a Multitask Ranking System (RecSys 2019)](https://research.google/pubs/recommending-what-video-to-watch-next-a-multitask-ranking-system/), multiple competing objectives with Multi-gate Mixture-of-Experts and selection bias with Wide & Deep
 - [Zhai et al.: Actions Speak Louder than Words, Trillion-Parameter Sequential Transducers for Generative Recommendations (ICML 2024)](https://arxiv.org/abs/2402.17152), HSTU, 1.5 trillion parameters, the 12.4% online gain, speed against FlashAttention2 and the scaling law
 - [Kuaishou OneRec Team: OneRec Technical Report (2025)](https://arxiv.org/abs/2506.13695), end-to-end generative recommendation, FLOPs, MFU, operating expense, 25% of QPS and stay-time gains
+- [Bishop: Managing visibility on YouTube through algorithmic gossip (New Media & Society, 2019)](https://doi.org/10.1177/1461444819854731), beauty vloggers' shared theories of the recommender and how they shape uploading
+- [Karizat, Delmonaco, Eslami and Andalibi: Algorithmic Folk Theories and Identity, How TikTok Users Co-Produce Knowledge of Identity and Engage in Algorithmic Resistance (CSCW 2021)](https://doi.org/10.1145/3476046), interviews with 15 US TikTok users, the Identity Strainer Theory and individual and collective resistance
+- [Center for Democracy & Technology: Shedding Light on Shadowbanning (April 2022)](https://cdt.org/insights/shedding-light-on-shadowbanning/), the survey of over 1,000 US users, nearly one in ten believing they were shadowbanned, public denials and the recommendation to disclose
+- [Center for Democracy & Technology: CDT report sheds light on social media shadowbanning](https://cdt.org/insights/cdt-report-sheds-light-on-social-media-shadowbanning/), the definition used and the 39% political views and 29% social issues attributions
 
 **Platforms**
 
@@ -522,9 +563,12 @@ The loop that ties the tables together, per request and per minute:
 - [TikTok Community Guidelines: Sensitive and mature themes](https://www.tiktok.com/community-guidelines/en/sensitive-mature-themes), graphic public-interest footage and altercations as adults-only or ineligible for the For You feed
 - [TikTok Community Guidelines: Integrity and authenticity](https://www.tiktok.com/community-guidelines/en/integrity-authenticity), moderate-harm misinformation, unverified crisis information, content under fact-check and unoriginal content as ineligible for the For You feed
 - [TikTok: Learn why a video is recommended For You (December 20, 2022)](https://newsroom.tiktok.com/learn-why-a-video-is-recommended-for-you?lang=en), the Why this video feature and the reasons it shows
+- [TikTok: Supporting creators with an updated account enforcement system (February 2, 2023)](https://newsroom.tiktok.com/supporting-creators-with-an-updated-account-enforcement-system?lang=en), the test notifying creators of videos ineligible for recommendation with a reason and appeal, and the Account status page
+- [TikTok: Community Guidelines update (April 22, 2024)](https://newsroom.tiktok.com/cgupdate?lang=en), notifying creators of restricted accounts with an appeal, and Account Check across the last 30 posts and For You feed restrictions
 - [Douyin via TechNode: Douyin reveals algorithm amid government push (April 1, 2025)](https://technode.com/2025/04/01/bytedances-douyin-reveals-algorithm-amid-government-push-to-tackle-online-platform-issues/), the Safety and Trust Center, Wide&Deep and two-tower models, the regulatory campaign and the January 2025 filter-bubble statement
 - [EqualOcean: Douyin reveals algorithm principles (March 31, 2025)](https://equalocean.com/news/2025033121459-tiktok-reveals-algorithm-principles-first-time), predicted user actions and multi-objective modeling
-- [Instagram: Instagram Ranking Explained (May 31, 2023)](https://about.instagram.com/blog/announcements/instagram-ranking-explained), per-surface ranking, Reels predictions and surveys, reduced visibility for watermarked and reposted reels, Not Interested and the Sensitive Content Control with no "more" option under 18
+- [Instagram: Instagram Ranking Explained (May 31, 2023)](https://about.instagram.com/blog/announcements/instagram-ranking-explained), per-surface ranking, Reels predictions and surveys, reduced visibility for watermarked and reposted reels, Not Interested and the Sensitive Content Control with no "more" option under 18, and its statement on shadowbanning and appeals
+- [Instagram: What creators need to know about Instagram recommendations (August 30, 2022, updated April 25, 2023)](https://creators.instagram.com/blog/instagram-recommendations-eligibility-tips-creators), Account Status, recommendation eligibility for non-followers, account-wide ineligibility and requesting another review
 - [Meta: Instagram Reels Chaining AI system card](https://transparency.meta.com/features/explaining-ranking/ig-reels-chaining/), the roughly 100 candidates and the listed predictions (updated November 11, 2025)
 - [Meta: Facebook Reels AI system card](https://transparency.meta.com/features/explaining-ranking/fb-reels/), predictions, signals, integrity processes and non-personalized Reels through search (updated June 19, 2026)
 - [Instagram: Helping creators of all sizes break through (February 26, 2025)](https://creators.instagram.com/blog/helping-creators-of-all-sizes-break-through), reels shown first to non-followers and widened on engagement
@@ -543,6 +587,8 @@ The loop that ties the tables together, per request and per minute:
 
 - [Gizmodo: Leaked TikTok doc reveals its obvious secret (December 6, 2021)](https://gizmodo.com/leaked-tiktok-doc-reveals-its-obvious-secret-to-an-addi-1848166901), the New York Times' "TikTok Algo 101" report, the formula, retention and time spent, TikTok's confirmation
 - [Social Media Today: YouTube adds more Shorts performance insights (February 22, 2023)](https://www.socialmediatoday.com/news/youtube-adds-more-shorts-performance-insights-updated-chat-moderation-role/643311), the viewed versus swiped away metric in YouTube Studio
+- [Search Engine Journal: YouTube Analytics now reports on traffic sources (November 18, 2020)](https://www.searchenginejournal.com/youtube-analytics-now-reports-on-traffic-sources/388182/), the How viewers found this video report and its sources
+- [TechCrunch: Instagram's new transparency tools will tell you if your content is ineligible to be recommended (December 7, 2022)](https://techcrunch.com/2022/12/07/instagrams-new-transparency-tools-will-tell-you-if-your-content-is-ineligible-to-be-recommended/), Account Status eligibility for professional accounts, sample content and the option to disagree
 - [9to5Mac: How TikTok's algorithm works (July 2021)](https://9to5mac.com/2021/07/28/how-tiktoks-algorithm-works/), the Wall Street Journal bot investigation, watch time, under two hours, the 93% sadness feed after 224 videos, TikTok's response
 - [Tubefilter: TikTok admits it can control which videos are "heating" up (January 23, 2023)](https://tubefilter.com/2023/01/23/tiktok-for-you-page-heating-recommend-videos-algorithm/), the Forbes report of January 20, 2023, the internal definition, the 0.002% and 1% to 2% of views figures, US approvers and self-heating
 - [TikTok: Announcement from the new TikTok USDS Joint Venture LLC (January 2026)](https://newsroom.tiktok.com/announcement-from-the-new-tiktok-usds-joint-venture-llc), ownership, board, retraining on US data, Oracle's cloud and source code review

@@ -89,7 +89,7 @@ Figma's filings give the only audited numbers in the category. From its annual r
 
 - **Revenue** of $1,055.8 million in 2025, up 41% from $749.0 million in 2024.
 - **Gross margin** of 82%, down from 88% in 2024 and 91% in 2023.
-- **Net dollar retention** of 136% for 2025 (134% in 2024, 122% in 2023).
+- **[Net dollar retention](/docs/product/business-metrics#gross-and-net-revenue-retention)** of 136% for 2025 (134% in 2024, 122% in 2023).
 - **Paid customers** with more than $10,000 in annual recurring revenue: 13,861; with more than $100,000: 1,405 (963 a year earlier).
 - **A majority of revenue** from outside the United States, and non-designers at about two-thirds of monthly active users in the last quarter of 2025.
 - **The IPO.** Class A stock began trading on the NYSE as FIG on July 31, 2025; the offering closed August 1 at $33.00 per share, with 12.5 million shares sold by the company for net proceeds of $393.1 million.

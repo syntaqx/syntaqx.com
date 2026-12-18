@@ -54,7 +54,7 @@ Incentives for reviewing are lawful; incentives for a particular rating are not:
 
 ## Moderation and Suppression
 
-Every review program removes some reviews: spam, profanity, personal information, reviews of the wrong product. The FTC rule makes the line between moderation and suppression explicit (16 CFR 465.7):
+Every review program removes some reviews: spam, [profanity](/docs/building-blocks/profanity-filtering), personal information, reviews of the wrong product. The FTC rule makes the line between moderation and suppression explicit (16 CFR 465.7):
 
 - **Suppression by threat is banned:** using unfounded legal threats, physical threats, intimidation, or false public accusations to prevent or remove a review.
 - **Suppression by display is banned:** representing that the reviews shown are all or most of the reviews when some have been withheld based on their rating or sentiment.

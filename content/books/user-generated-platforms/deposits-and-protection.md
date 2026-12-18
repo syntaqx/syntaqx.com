@@ -97,7 +97,7 @@ The plan the host had when the trip was booked governs the claim, even if they s
 
 ### Guest Plans and Driver Eligibility
 
-Guest plans are priced per trip and set the guest's maximum responsibility: Turo's Premier, Standard and Minimum plans leave $0, $500 or $3,000 out of pocket; Outdoorsy's RV packages have deductibles of $1,000 to $4,000 by vehicle value; its car packages range from $2,500 down to $500. A plan is required to book at Outdoorsy (it's part of the mandatory price for all-in display; [Pricing, Fees & All-In Prices](/books/user-generated-platforms/pricing-and-fees)).
+Guest plans are priced per trip and set the guest's maximum responsibility: Turo's Premier, Standard and Minimum plans leave $0, $500 or $3,000 out of pocket; Outdoorsy's RV packages have deductibles of $1,000 to $4,000 by vehicle value; its car packages range from $2,500 down to $500. A plan is required to book at Outdoorsy (it's part of the [mandatory price](/docs/compliance/fees-and-pricing-disclosure#what-counts-as-mandatory) for all-in display; [Pricing, Fees & All-In Prices](/books/user-generated-platforms/pricing-and-fees)).
 
 Eligibility belongs to the plan, not the listing. Outdoorsy requires drivers to be 25 or older, allowing 21 to 24 only on US and Canadian listings under $75,000 that aren't Class A or fifth-wheel, on the Essential or Stationary package, with a $25-a-night young-driver fee; Ride's top car package isn't available to drivers aged 21 to 24. Every driver must be verified (license front and back and a live face capture at Outdoorsy), and unverified drivers have no damage coverage. [Marketplace Fraud & Risk](/books/user-generated-platforms/marketplace-fraud) owns the verification; here it's a precondition the booking checks before pickup.
 

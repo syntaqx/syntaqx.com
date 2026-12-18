@@ -129,13 +129,13 @@ A broker-dealer that fails goes to a SIPA liquidation with a trustee, customer p
 
 ## Unclaimed Property
 
-When an owner stops showing interest in property a firm holds, state law eventually presumes it abandoned and requires the firm to report it and deliver it to the state, which holds it for the owner. For a broker or exchange, the property is securities, cash, uncashed dividend checks and, in states that cover it, virtual currency.
+The general mechanics (dormancy clocks, what counts as owner activity, which state gets the property, due diligence letters and the reporting cycle) are in [Unclaimed Property](/docs/money/unclaimed-property). For a broker or exchange, the property is securities, cash, uncashed dividend checks and, in states that cover it, virtual currency, and the periods and delivery rules for those are what differ.
 
 Delaware's law (Title 12, Chapter 11) is a useful model because many firms are incorporated there and its text names virtual currency:
 
 - **Securities** are presumed abandoned 3 years after the owner's last indication of interest; **virtual currency** 5 years after; property not otherwise listed, the earlier of 5 years after the owner could first demand it or other triggers in the section.
 - **Virtual currency** is defined as "a digital representation of value, including cryptocurrency," with exclusions for game content, loyalty programs and the like.
-- **What counts as interest:** a record communicated by the owner about the property; an oral communication the holder records at the time; presenting a check for a dividend, interest or other distribution; and "activity directed by an owner in the account in which the property is held, including accessing the account." Communications from third parties don't count unless the record shows the owner knew of the property.
+- **What counts as interest** includes presenting a check for a dividend, interest or other distribution, and "activity directed by an owner in the account in which the property is held, including accessing the account." Communications from third parties don't count unless the record shows the owner knew of the property.
 
 California takes a different line on crypto. Sums owed to security holders escheat if unclaimed, without written correspondence, "within three years after the date prescribed for payment or delivery" (Code of Civil Procedure 1516). SB 822 (Statutes of 2025, chapter 660, approved October 11, 2025) added section 1516.5, which works in three parts:
 
@@ -145,10 +145,9 @@ California takes a different line on crypto. Sums owed to security holders esche
 
 A holder's system therefore needs in-kind transfer for California rather than a cash remittance.
 
-Other states set their own periods and contact rules, and California's treatment of securities and crypto isn't in this chapter's sources; a firm generally applies the law of the owner's last known address state, which makes the rules a table, not a constant. The bank-side version, with the priority rules for which state gets the property and a worked dormant account, is the Banking & Lending volume's [Dormancy, Escheat & Closing Accounts](/books/banking-and-lending/dormancy-and-escheat#which-state-gets-it). What the system needs:
+Other states set their own periods and contact rules, which this chapter's sources don't cover; a firm generally applies the law of the owner's last known address state, which makes the rules a table, not a constant. The bank-side version, with a worked dormant account, is the Banking & Lending volume's [Dormancy, Escheat & Closing Accounts](/books/banking-and-lending/dormancy-and-escheat#which-state-gets-it). What a brokerage or exchange system needs on top of the general model:
 
-- **Last owner-directed activity, per account, stored.** A login, a trade, a transfer the owner initiated or a message from the owner resets the clock; automatic activity (dividend reinvestment, a recurring plan the firm runs, a statement mailed) generally doesn't, on my reading of Delaware's "activity directed by an owner." The clock reads the owner's actions, never the account's activity.
-- **Due diligence before reporting.** Holders send notice to the owner's last known address before reporting; a response resets the clock.
+- **Owner activity that ignores the account's own motion.** A login, a trade or a transfer the owner initiated resets the clock; dividend reinvestment, a recurring plan the firm runs or a mailed statement generally doesn't, on my reading of Delaware's "activity directed by an owner."
 - **Report and deliver.** Securities are delivered to the state in kind or liquidated depending on the state's rules; virtual currency may be delivered in kind or converted, per the state. Either way it's a `transfers` row out of the account and a journal entry, and the account shows what was escheated, when, to which state, so the owner can claim it.
 - **Crypto needs a wallet address or an exchange account at the state's custodian,** and a state that requires liquidation fixes the value at the sale date, which the owner may dispute later.
 

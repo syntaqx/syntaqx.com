@@ -34,15 +34,13 @@ Three things stand out. **Dormant and escheatable are separate states with separ
 
 ## Dormant Is Not Abandoned
 
-A bank uses **dormant** or **inactive** for its own purposes: to stop statements, raise fraud controls on an account nobody watches, require identification before the next withdrawal, or (where the agreement and state law allow) charge an inactivity fee or stop interest, as Mambu's dormancy option does. None of it is required, and the bank chooses the period. **Presumed abandoned** is the state's: once an account has had no qualifying owner activity for the statutory period, the balance is presumed abandoned, the bank must try to reach the owner, and if that fails it reports and delivers the funds to the state, which holds them for the owner indefinitely. The owner then claims from the state, not the bank.
+The split between a business's own dormancy status and the state's abandonment clock is general, and it's covered in [Dormancy and Owner Activity](/docs/money/unclaimed-property#dormancy-and-owner-activity). For a deposit account, the bank's **dormant** or **inactive** status stops statements, raises fraud controls on an account nobody watches, or requires identification before the next withdrawal. Where the agreement and state law allow, it can also charge an inactivity fee or stop interest, as Mambu's dormancy option does. None of it is required, and the bank chooses the period. **Presumed abandoned** is the state's status, on the statute's clock, and after escheat the owner claims from the state, not the bank.
 
-The two interact. A bank-side dormancy that stops interest or charges fees must be disclosed in the account terms ([Deposit Accounts & Truth in Savings](/books/banking-and-lending/deposit-accounts#account-disclosures)), and California's statute separately defines the "service charges" imposed because of inactivity. The trap is treating the bank's dormancy flag as the escheat clock: the activity that resets each one differs, and an account can be active for one purpose and inactive for the other.
+The deposit-specific link is disclosure. A bank-side dormancy that stops interest or charges fees must be disclosed in the account terms ([Deposit Accounts & Truth in Savings](/books/banking-and-lending/deposit-accounts#account-disclosures)), and California's statute separately defines the "service charges" imposed because of inactivity. Treating the bank's dormancy flag as the escheat clock is the trap here too: an account can be active for one purpose and inactive for the other.
 
 ## Which State Gets It
 
-Escheat is state law, so every account needs a state, and it isn't the bank's choice. In *Texas v. New Jersey*, 379 U.S. 674 (decided February 1, 1965), the Supreme Court held that an intangible obligation is "subject to escheat only by the State of the last known address of the creditor" as shown in the debtor's records. If the records show no address, or the address state's law doesn't provide for escheat of that property, the debtor's state of incorporation may take it, subject to a later claim by a state that proves a superior right.
-
-For a bank, the depositor is the creditor and the bank is the debtor, so:
+Every account needs a state, and it isn't the bank's choice. Under *Texas v. New Jersey* (1965) it's the state of the creditor's last known address in the debtor's records, with the debtor's state of incorporation as the fallback; the priority rules and their refinements are in [Which State Gets It](/docs/money/unclaimed-property#which-state-gets-it). For a bank, the depositor is the creditor and the bank is the debtor, so:
 
 - **The owner's last known address on the bank's books decides,** which makes the address history in `party_identities` a legal record, not a convenience.
 - **No address, or a foreign one,** falls to the bank's state of incorporation under the second rule, and stays exposed to a claim if an address state turns up.
@@ -62,14 +60,9 @@ The differences are why activity must be recorded as typed events, not a `last_a
 
 ## Due Diligence and Reporting
 
-Before reporting, the holder must try to reach the owner, and each state sets the window, the threshold and the method. Texas is a clear example (Property Code 74.1011 and 74.101):
+Each state sets its own notice window, threshold, report date and format; the state-by-state tables, the NAUPA file and the calendar that follows from them are in [Due Diligence Letters](/docs/money/unclaimed-property#due-diligence-letters) and [The Reporting Cycle](/docs/money/unclaimed-property#the-reporting-cycle). The worked example below uses Texas (Property Code 74.1011 and 74.101): notice to the last known address or by email for property over $250, no later than 60 days before delivery, and a report with delivery by July 1 for property held on March 1, including the account number, the balance and the date of the last transaction with the owner.
 
-- **Notice:** a holder who on March 1 holds property valued at more than $250 must send notice "by mail to the last known address of the owner or by e-mail", not later than the 60th day before delivering the property, saying it holds the property and may have to deliver it to the comptroller on or before July 1 if unclaimed. No notice is required if the holder has no physical or email address.
-- **Report:** due on or before July 1 for property held on March 1, with the owner's identity and last known address, a description and account number, the balance, the date the property became payable and the date of the last transaction with the owner. Items under $25 may be reported in aggregate.
-
-Other states have their own dates and thresholds; the design consequence is a calendar of jurisdictions, each with a notice window, a report date, a delivery date and a format, versioned as the statutes change.
-
-A due diligence letter that the owner answers ends the matter: the response is owner activity, the clock restarts, and the account returns to normal status. One that comes back undeliverable is evidence the owner's location is unknown, which is a condition of abandonment in Texas. Both outcomes are records.
+For a deposit account, an answered letter returns the account to normal status, and one that comes back undeliverable is evidence the owner's location is unknown, which is a condition of abandonment in Texas. Both outcomes are records.
 
 ## Worked Numbers: One Quiet Account
 
@@ -108,7 +101,7 @@ A deceased owner's quiet account is still subject to the unclaimed property cloc
 
 ## How to Build It
 
-These are deltas against [the core data model](/books/banking-and-lending/banking-business#the-core-data-model). Accounts keep the statuses the spine already has (`dormant`, `restricted`, `closed`); the jurisdiction rules are versioned data, owner activity is a typed event stream, and each escheat run, closure and death is a record with its basis.
+These are deltas against [the core data model](/books/banking-and-lending/banking-business#the-core-data-model). Accounts keep the statuses the spine already has (`dormant`, `restricted`, `closed`). The first three tables are the deposit form of the general model in [Modeling It](/docs/money/unclaimed-property#modeling-it), with the account standing in for the owed balance; what's specific to deposits is the related-account rule, passbook and interest-credit activity kinds, and remittance through the bank's journal. Closures, deaths and benefit reclamations are banking's own.
 
 ```sql
 -- Unclaimed property law per jurisdiction and property type, effective-dated.
@@ -218,10 +211,7 @@ How it runs:
 
 Unclaimed property audits look back many years, often across every state at once, and a closure or a death can be litigated long after the account is gone. Keep:
 
-- **The jurisdiction decision per account:** the address relied on, its date and source, and the rule version applied.
-- **The activity history** the presumption was computed from, with event kinds, so "why was this account escheated in 2027" is answered from rows.
-- **Every due diligence letter as sent,** its delivery result, and any response.
-- **Each report and remittance:** the file as filed, the items in it, the journal entries and the state's acknowledgment.
+- **The escheat record per account:** the address relied on (with its date and source) and the rule version applied, the typed activity history, each due diligence letter with its delivery result and any response, and each report as filed, its remittance and journal entries and the state's acknowledgment, so "why was this account escheated in 2027" is answered from rows. The lookback and what auditors ask for are in [Audits and Voluntary Disclosure](/docs/money/unclaimed-property#audits-and-voluntary-disclosure).
 - **Every closure's reason code, policy, decider and notice,** with confidential reasons access-controlled and still retained.
 - **The dates of death, knowledge and agency notice,** and every reclamation with the balance on receipt, the amount returned and the certifications.
 

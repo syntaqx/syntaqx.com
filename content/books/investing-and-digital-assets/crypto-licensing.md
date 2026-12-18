@@ -48,7 +48,7 @@ The last two rows are the distinction the Tornado Cash and Samourai prosecutions
 Once inside the definition, the duties are the MSB rules in 31 CFR part 1022:
 
 - **Register within 180 days** of being established (31 CFR 1022.380), renew every two years by the last day of the prior calendar year, and re-register within 180 days after a change of control that requires state re-licensing, a transfer of more than 10% of voting power or equity, or a more than 50% increase in agents. Registration is not a license: it applies to each MSB "whether or not licensed" by a state.
-- **A written, risk-based AML program** (31 CFR 1022.210) with policies for verifying customers, filing reports, keeping records and responding to law enforcement, a compliance officer, training and independent review by someone other than the compliance officer; an MSB with automated systems should "integrate their compliance procedures with such systems."
+- **A written, risk-based AML program** (31 CFR 1022.210) with policies for [verifying customers](/docs/building-blocks/identity-verification#the-cip-rule-as-a-template), filing reports, keeping records and responding to law enforcement, a compliance officer, training and independent review by someone other than the compliance officer; an MSB with automated systems should "integrate their compliance procedures with such systems."
 - **Suspicious activity reports** on transactions of at least $2,000, filed within 30 calendar days of initial detection, kept five years (31 CFR 1022.320); Banking & Lending's [Suspicious Activity Reports](/books/banking-and-lending/bsa-aml#suspicious-activity-reports) covers the mechanics.
 - **The funds Travel Rule** on transmittals of $3,000 or more (AML & the Travel Rule for Crypto).
 

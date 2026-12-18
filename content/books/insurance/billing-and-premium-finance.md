@@ -90,7 +90,7 @@ Return premium becomes money in four steps:
 3. Route the remainder to the right payee: a PFC first if financed, a mortgage servicer if the premium came from escrow, otherwise the insured.
 4. Pay it by a method that returns money to where it came from, where possible.
 
-The commission on the returned premium is clawed back from the producer ([Commissions & Agency Accounting](/books/insurance/commissions-and-agency-accounting)). Refunds that go uncashed become unclaimed property under state law after the dormancy period, with due diligence before reporting ([Dormancy & Escheat](/books/banking-and-lending/dormancy-and-escheat#due-diligence-and-reporting)).
+The commission on the returned premium is clawed back from the producer ([Commissions & Agency Accounting](/books/insurance/commissions-and-agency-accounting)). Refunds that go uncashed become [unclaimed property](/docs/money/unclaimed-property) under state law after the dormancy period, with due diligence before reporting ([Dormancy & Escheat](/books/banking-and-lending/dormancy-and-escheat#due-diligence-and-reporting)).
 
 ## Escrowed Premiums
 
