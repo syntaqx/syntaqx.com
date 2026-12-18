@@ -17,7 +17,7 @@ Payments has more acronyms than most fields, and several words mean different th
 - **Acquirer:** the merchant's bank, a network member that signs merchants, carries their risk and pays them ([How Card Payments Work](/books/payments/card-payments#the-parties)).
 - **ACSS, Lynx:** Canada's batch clearing system for everyday payments, and its high-value real-time gross settlement system ([Payments in Canada](/books/payments/canada#the-rails)).
 - **ARN (acquirer reference number):** the identifier on each clearing record, cited by disputes and used to trace refunds ([Inside a Processor](/books/payments/inside-a-processor#clearing)).
-- **ARPC:** the issuer's response cryptogram, which the chip checks to confirm the approval really came from its issuer ([Card-Present Payments](/books/payments/card-present#why-the-chip-exists)).
+- **ARPC:** the issuer's response cryptogram, which the chip checks to confirm the approval came from its issuer ([Card-Present Payments](/books/payments/card-present#why-the-chip-exists)).
 - **Authorization:** the issuer's approval of an amount, which places a hold and moves no money ([How Card Payments Work](/books/payments/card-payments#five-events-not-one-payment)).
 - **AVS (address verification):** a check of the billing address, returned as a match result in the authorization ([Fraud & Risk](/books/payments/fraud-and-risk#signals)).
 - **BASE II, IPM:** Visa's and Mastercard's clearing file systems and formats ([Inside a Processor](/books/payments/inside-a-processor#clearing)).

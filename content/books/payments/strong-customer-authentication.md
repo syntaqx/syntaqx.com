@@ -9,7 +9,7 @@ aliases = ["payments/strong-customer-authentication"]
 tags = ["payments", "sca", "3ds", "psd2", "authentication"]
 +++
 
-[Designing the Payments API](/books/payments/payments-api) gave a payment a `requires_action` state and said Strong Customer Authentication is the reason. This chapter is that step. [Onboarding](/books/payments/merchant-onboarding) established who the merchant is; authentication asks whether the person paying is really the cardholder. A card number, an expiry and a CVC prove only that someone has seen a card. Strong Customer Authentication (SCA) closes that gap for online payments in Europe, and 3-D Secure (3DS) is how card payments do it. Treat it as a regulation to bolt on later and you get the worst of it: legitimate European customers declined for "authentication required" with no way to complete the step, and fraud disputes you could have shifted to the bank.
+[Designing the Payments API](/books/payments/payments-api) gave a payment a `requires_action` state and said Strong Customer Authentication is the reason. This chapter is that step. [Onboarding](/books/payments/merchant-onboarding) established who the merchant is; authentication asks whether the person paying is the cardholder. A card number, an expiry and a CVC prove only that someone has seen a card. Strong Customer Authentication (SCA) closes that gap for online payments in Europe, and 3-D Secure (3DS) is how card payments do it. Treat it as a regulation to bolt on later and you get the worst of it: legitimate European customers declined for "authentication required" with no way to complete the step, and fraud disputes you could have shifted to the bank.
 
 ## What SCA Requires
 
@@ -23,7 +23,7 @@ Under PSD2 (the EU's second Payment Services Directive), an electronic payment t
 
 It applies to customer-initiated online payments in the European Economic Area, and the UK kept equivalent rules (the FCA's SCA rules applied from 14 September 2019, with full compliance for online card payments expected by 14 March 2022; across the EEA, supervisors' flexibility for card e-commerce ended on 31 December 2020). If you take payments from European cards, expect issuers to ask for it, whatever your integration assumes. The rest of what changes in Europe (capped interchange, the surcharge ban, instant transfers, direct debit refunds, licensing) is in [Payments in the EU & UK](/books/payments/eu-and-uk).
 
-Two factors from different categories means one stolen thing isn't enough: a phished password without the phone fails, and so does a stolen phone without the PIN. That's what changes the economics of fraud, because stolen card data alone stops being sufficient.
+Two factors from different categories means one stolen thing isn't enough: a phished password without the phone fails, and so does a stolen phone without the PIN. That changes the economics of fraud: stolen card data alone stops being enough.
 
 PSD2's successor, PSD3 and the Payment Services Regulation (PSR), keeps SCA as a core duty. As of December 2026 it isn't adopted, let alone in force. It was politically agreed in November 2025 and the Council adopted its position on October 29, 2026; it now awaits Parliament's second-reading vote, scheduled for December 15, 2026. Where its adoption stands is in [Outside the US](/books/payments/payments-rulebook#outside-the-us), and what it changes for SCA is [below](#beyond-psd2).
 
@@ -56,11 +56,11 @@ Outside Europe, 3-D Secure is mostly optional; [Beyond PSD2](#beyond-psd2) cover
 
 By default the merchant bears the loss on a fraud dispute. When a payment was successfully authenticated with 3DS, the liability typically shifts to the issuer: the bank approved the cardholder's identity, so the bank owns that mistake. That's the business case for 3DS beyond compliance: a merchant selling high-value goods can request authentication on risky orders even where SCA doesn't require it, to move fraud losses off its books.
 
-It's not a guarantee. Stripe's documentation is explicit that networks exempt some business types, merchants in fraud monitoring programs can lose it, and it never covers non-fraud disputes such as "item not received". Checkout.com's ECI reference shows where it stops at the protocol level: a Visa ECI 07, which covers a payment processed under an SCA exemption as well as a failed or unattempted authentication, carries no liability shift, nor does a Mastercard 00. Record the authentication result and the ECI on the payment so the evidence exists when a [dispute](/books/payments/disputes-and-chargebacks) arrives.
+It's not a guarantee. Stripe's documentation says networks exempt some business types, merchants in fraud monitoring programs can lose it, and it never covers non-fraud disputes such as "item not received". Checkout.com's ECI reference shows where it stops at the protocol level: a Visa ECI 07, which covers a payment processed under an SCA exemption as well as a failed or unattempted authentication, carries no liability shift, nor does a Mastercard 00. Record the authentication result and the ECI on the payment so the evidence exists when a [dispute](/books/payments/disputes-and-chargebacks) arrives.
 
 ## Exemptions: When You Can Skip the Step
 
-Authenticating every payment would add friction to low-risk ones that never needed it, so the rules carve out exemptions, and using them well is most of the work of a good integration. The important ones, with the EU thresholds from the regulatory technical standards on SCA (Commission Delegated Regulation (EU) 2018/389) and the UK's as Stripe's SCA guide summarizes them:
+Authenticating every payment would add friction to low-risk ones that never needed it, so the rules carve out exemptions, and using them well is most of a good integration. The important ones, with the EU thresholds from the regulatory technical standards on SCA (Commission Delegated Regulation (EU) 2018/389) and the UK's as Stripe's SCA guide summarizes them:
 
 | Exemption | Applies when | Why it exists |
 | --------- | ------------ | ------------- |
@@ -69,7 +69,7 @@ Authenticating every payment would add friction to low-risk ones that never need
 | **Fixed-amount recurring** (Art. 14) | The same amount to the same merchant, after the first payment was authenticated | The customer authenticated the agreement once; asking again every month adds nothing |
 | **Merchant-initiated** | The customer isn't present, under a mandate they authenticated when the card was saved | Out of scope rather than exempt: there's nobody to authenticate |
 
-Three things make exemptions less straightforward than the table suggests:
+Three things complicate the table:
 
 - **Exemptions are requests, not rights.** You (or your provider) ask; the issuer can refuse and demand authentication anyway, and an integration that can't handle that will decline real customers.
 - **Exemptions you request trade away the liability shift.** A payment exempted at your or your acquirer's request wasn't authenticated, so if it turns out to be fraud, the dispute is yours ([above](#the-liability-shift)). Exemptions the issuer applies on its own, such as a [trusted beneficiary](#who-performs-the-authentication), are the exception and keep it. Skipping friction on a €480 order to save one tap is a bet on your fraud rate.
@@ -117,7 +117,7 @@ ALTER TABLE payment_attempts
 
 ### Authentication-Required Declines
 
-One kind of soft decline ([Stored Cards & Recurring Billing](/books/payments/stored-credentials#declines-and-the-rules-on-retrying) covers the rest) means "try again with authentication", such as Adyen's refusal reason 38, "Authentication required" (the issuer declined the exemption request), or Stripe's `authentication_required`. If the customer is present, run 3DS and retry once, which turns a decline into a sale. If not ([off-session](#on-session-and-off-session-payments)), the payment fails and the customer has to come back on-session. Retrying without authentication is a hard decline in waiting, and repeated unauthenticated retries are exactly what card networks penalize.
+One kind of soft decline ([Stored Cards & Recurring Billing](/books/payments/stored-credentials#declines-and-the-rules-on-retrying) covers the rest) means "try again with authentication", such as Adyen's refusal reason 38, "Authentication required" (the issuer declined the exemption request), or Stripe's `authentication_required`. If the customer is present, run 3DS and retry once, which turns a decline into a sale. If not ([off-session](#on-session-and-off-session-payments)), the payment fails and the customer has to come back on-session. Retrying without authentication is a hard decline in waiting, and repeated unauthenticated retries are what card networks penalize.
 
 ## Beyond PSD2
 

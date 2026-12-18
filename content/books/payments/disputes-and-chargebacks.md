@@ -8,7 +8,7 @@ aliases = ["payments/disputes-and-chargebacks"]
 tags = ["payments", "disputes", "chargebacks", "risk"]
 +++
 
-The fraud that [risk checks](/books/payments/fraud-and-risk) miss comes back as a dispute, and so do unrecognized charges, missing deliveries and unhappy customers. A dispute is the cardholder asking their bank to take money back, and the bank doing it before anyone has proven anything. The funds leave the merchant's balance the day the dispute opens, a fee is charged on top, and the merchant then has a short, fixed window to argue for the money back. Everything about how you handle disputes follows from that asymmetry: the money moves first, the argument comes later, and missing a deadline loses by default. This chapter covers the card process. A bank debit comes back as an [unauthorized return](/books/payments/ach#returns-when-money-is-really-yours), a check as a [warranty claim](/books/payments/checks#returns-fast-and-slow), and a SEPA or Bacs debit under its [scheme's refund rights](/books/payments/wallets-and-local-methods).
+The fraud that [risk checks](/books/payments/fraud-and-risk) miss comes back as a dispute, and so do unrecognized charges, missing deliveries and unhappy customers. A dispute is the cardholder asking their bank to take money back, and the bank doing it before anyone has proven anything. The funds leave the merchant's balance the day the dispute opens, a fee is charged on top, and the merchant then has a short, fixed window to argue for the money back. Dispute handling follows from that asymmetry: the money moves first, the argument comes later, and missing a deadline loses by default. This chapter covers the card process. A bank debit comes back as an [unauthorized return](/books/payments/ach#returns-when-money-is-really-yours), a check as a [warranty claim](/books/payments/checks#returns-fast-and-slow), and a SEPA or Bacs debit under its [scheme's refund rights](/books/payments/wallets-and-local-methods).
 
 ## The Lifecycle
 
@@ -31,7 +31,7 @@ Each step after the response has its own clock too. On Visa's processing-error a
 
 An unanswered inquiry is the most expensive mistake in this table: it's free to resolve with evidence or a refund, and ignoring it can escalate to a chargeback the issuer treats as accepted. Route inquiries to the same queue, with the same urgency, as disputes.
 
-Arbitration is rarely worth it: the loser pays the network's arbitration fee on top of the dispute, so it only makes sense for large amounts with unambiguous evidence. Not every provider offers it (Stripe's docs state that it doesn't support the arbitration phase).
+Arbitration is rarely worth it: the loser pays the network's arbitration fee on top of the dispute, so it makes sense only for large amounts with unambiguous evidence. Not every provider offers it (Stripe doesn't support the arbitration phase).
 
 ### The Dispute Object
 
@@ -39,7 +39,7 @@ A provider exposes each dispute as an object whose states follow the network pro
 
 Stripe's API is a good model, with separate states for inquiries ("warnings") and an evidence block that says when it's due, whether any has been submitted, and whether the deadline passed. Braintree models the stage as a field instead: a dispute's `kind` is retrieval, chargeback or pre-arbitration, and its status runs from open through disputed to won or lost (or accepted, auto-accepted or expired), with `reply_by_date` carrying the merchant's deadline.
 
-Two deadlines matter, and they're different: the network's deadline for the acquirer, and the provider's earlier deadline for the merchant. The merchant sees only the second, in the event that announces the dispute ([Designing the Payments API](/books/payments/payments-api#events)). Evidence is uploaded through the API as files and fields, so platforms can collect it inside their own products.
+Two different deadlines matter: the network's deadline for the acquirer, and the provider's earlier deadline for the merchant. The merchant sees only the second, in the event that announces the dispute ([Designing the Payments API](/books/payments/payments-api#events)). Evidence is uploaded through the API as files and fields, so platforms can collect it inside their own products.
 
 ## Reason Codes Decide the Evidence
 
@@ -69,7 +69,7 @@ Modeling the hold as a transfer to a holding account, instead of marking the pay
 
 On a cross-currency payment, the amount debited for a dispute can differ from what the merchant received for the sale, because it's converted at a different time. Post the difference as an FX gain or loss, as [Multi-Currency](/docs/money/multi-currency#refunds-and-fx-gains-and-losses) does for refunds. Who carries it under the network rules is in [FX Risk on Refunds and Disputes](/books/payments/cross-border-and-fx#fx-risk-on-refunds-and-disputes).
 
-Post each fee as its own entry too, with its own timing. Stripe, for example, debits a fee when a dispute is received that isn't returned on a win, and charges a separate countering fee that is. Payabli debits the disputed amount immediately but collects the chargeback fee in the merchant's end-of-month billing, and charges retrieval requests a fee of their own though they move no funds. Explicit entries are what answer "why is this merchant down a fee on a dispute they won", and a fee that posts weeks after the debit is one more reason the dispute, not the statement, should be the source of both.
+Post each fee as its own entry too, with its own timing. Stripe, for example, debits a fee when a dispute is received that isn't returned on a win, and charges a separate countering fee that is. Payabli debits the disputed amount immediately but collects the chargeback fee in the merchant's end-of-month billing, and charges retrieval requests a fee of their own though they move no funds. Explicit entries answer "why is this merchant down a fee on a dispute they won", and a fee that posts weeks after the debit is one more reason the dispute, not the statement, should be the source of both.
 
 Once a dispute is open, the payment can't be refunded through the normal path. A refund issued anyway would pay the customer twice: once from the dispute, once from the refund. Enforce this in the refund state machine, not in the UI.
 
@@ -127,7 +127,7 @@ On a platform, a lost dispute has to land on someone's balance, and the platform
 - **The merchant bears the loss,** debited from their balance: the default and the fair one, since the merchant made the sale and holds the evidence. When the balance can't cover it, the recovery order in [Payouts & Settlement](/books/payments/payouts-and-settlement#negative-balances) applies, and with Stripe Connect a per-account setting decides whether the platform or Stripe is the backstop. Payabli debits a chargeback from the merchant's funding immediately, nets it into the merchant's next transfer, and debits the merchant's bank account when the net is negative.
 - **Reserves bridge the gap,** so a dispute can be paid from the merchant's own held money after they stop processing ([Payouts & Settlement](/books/payments/payouts-and-settlement)).
 
-The failure to design for: a merchant takes a large volume of payments, is paid out and disappears, and the disputes arrive over the following 120 days, or longer for services paid in advance. Reserves sized to risk, payout delays for new merchants and [onboarding that knows who they are](/books/payments/merchant-onboarding) are what stop that from being the platform's loss.
+The failure to design for: a merchant takes a large volume of payments, is paid out and disappears, and the disputes arrive over the following 120 days, or longer for services paid in advance. Reserves sized to risk, payout delays for new merchants and [onboarding that knows who they are](/books/payments/merchant-onboarding) keep that from being the platform's loss.
 
 Every dispute event reaches merchants through [webhooks](/docs/api-design/webhooks) (`dispute.created`, `dispute.closed`), with the evidence deadline in the payload, because the deadline is the one thing they can't miss.
 

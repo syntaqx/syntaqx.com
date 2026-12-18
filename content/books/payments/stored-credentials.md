@@ -10,7 +10,7 @@ tags = ["payments", "cards", "recurring", "subscriptions", "tokens"]
 
 Most of the card volume on a software platform isn't a customer typing a card into checkout. It's the gym membership billed on the first of the month, the usage-based software invoice charged when it closes, the streaming plan that renews at midnight: a card saved once and charged many times by the merchant, with nobody watching. That changes three things about a payment. You have to prove the customer agreed to future charges, because the issuer will ask. You have to keep the card working as it expires and gets reissued, because a stale card is a lost customer. And you have to retry declines without being fined for it, because the networks count every attempt.
 
-The card networks wrote a framework for exactly this, and following it is most of the job. [3-D Secure](/books/payments/strong-customer-authentication) covers authenticating the customer when they're present; this chapter is about what happens after they leave.
+The card networks wrote a framework for this, and following it is most of the job. [3-D Secure](/books/payments/strong-customer-authentication) covers authenticating the customer when they're present; this chapter is about what happens after they leave.
 
 ## Who Started the Payment
 
@@ -29,15 +29,15 @@ Everything later depends on getting the first transaction right.
 
 1. **Disclose and get consent before you store.** Tell the customer how the card will be used (the amount or how it's determined, the frequency, how to cancel) and record that they agreed. If the terms change later, tell them again.
 2. **Flag the first transaction as the one that stores the credential.** If there's a payment, it's the initial CIT. If there isn't one yet (a trial, a card saved for later), run a zero-amount account verification instead, which is still a CIT and still authenticates the card.
-3. **Store the network transaction ID it returns.** The network assigns the initial transaction an identifier, and each subsequent MIT sends it back. That link is how the issuer recognizes the charge as part of an agreement the cardholder authenticated, instead of a stranger with a card number. Visa's own acceptance documentation tells merchants to store and submit the original or network transaction ID for each billing agreement.
+3. **Store the network transaction ID it returns.** The network assigns the initial transaction an identifier, and each subsequent MIT sends it back. That link is how the issuer recognizes the charge as part of an agreement the cardholder authenticated, instead of a stranger with a card number. Visa's acceptance documentation tells merchants to store and submit the original or network transaction ID for each billing agreement.
 
 A card saved without step 3 is a liability that shows up months later. The renewal is unanchored, so issuers decline more of them, and in Europe they may demand authentication from a customer who isn't there. You find out as involuntary churn.
 
 ## Keeping the Card Alive
 
-Cards expire, get reissued after fraud, get upgraded to a new product. Each one silently breaks a stored credential. There are two network services for this, and a mature platform uses both.
+Cards expire, get reissued after fraud, get upgraded to a new product, and each change silently breaks a stored credential. There are two network services for this, and a mature platform uses both.
 
-**Account updater.** Visa Account Updater (VAU) and Mastercard Automatic Billing Updater (ABU) let issuers publish changes (a new number, a new expiry date, a closed account) and let enrolled merchants, through their acquirer, ask about the cards they hold. Some versions are batch: you send the cards you'll bill this month and get updates back. Visa also offers real-time updating during authorization. Either way, coverage depends on the issuer participating, so an updater lowers expiry declines without eliminating them.
+**Account updater.** Visa Account Updater (VAU) and Mastercard Automatic Billing Updater (ABU) let issuers publish changes (a new number, a new expiry date, a closed account) and let enrolled merchants, through their acquirer, ask about the cards they hold. Some versions are batch: you send the cards you'll bill this month and get updates back. Visa also offers real-time updating during authorization. Coverage depends on the issuer participating, so an updater lowers expiry declines without eliminating them.
 
 **Network tokens.** Visa Token Service (VTS) and Mastercard Digital Enablement Service (MDES) replace the card number with a network-issued token tied to your merchant (or your processor acting for you). The issuer keeps the token current when the card behind it changes, so a reissued card keeps working without an updater lookup, and each transaction carries a cryptogram that proves it came from the token's legitimate holder. Visa reports an 8% authorization uplift in Europe for tokenized e-commerce over card numbers, and an average 28% fraud reduction; those are Visa's own figures, so measure your own.
 
@@ -56,7 +56,7 @@ Declines fall into two groups. A **hard decline** won't succeed no matter how of
 The networks enforce the difference with fees:
 
 - **Visa** groups decline codes into categories. Category 1 means the issuer will never approve (codes like lost, stolen, closed or revoked), and any reattempt at all is excessive. For the other categories, Visa allows a limited number of reattempts per card in a 30-day period: 20 as of October 2026, raised from 15, with a fee on each one past the limit.
-- **Mastercard** returns a Merchant Advice Code (MAC) alongside the decline, and it tells you exactly what to do:
+- **Mastercard** returns a Merchant Advice Code (MAC) alongside the decline, and the code tells you what to do:
 
 | MAC | Meaning | What to do |
 | --- | ------- | ---------- |
@@ -68,7 +68,7 @@ The networks enforce the difference with fees:
 
 Mastercard's Transaction Processing Excellence program charges for excessive retries (more than 10 on a card in 24 hours, or more than 35 in 30 days) and for trying again within 30 days after a `03` or `21`. The thresholds and fees change; your processor's documentation states the current ones, so build to those.
 
-The schedule that works in practice is short and spaced: retry soft declines over days, not minutes, timed to when money tends to arrive (paydays, the start of the month), and stop at a fixed small number. Never retry a hard decline, never change the amount or other data to get a different answer, and never retry a decline the way you'd retry an outage ([Retries & Timeouts](/docs/architecture/retries-and-timeouts) draws that line).
+The schedule that works is short and spaced: retry soft declines over days, not minutes, timed to when money tends to arrive (paydays, the start of the month), and stop at a fixed small number. Never retry a hard decline, never change the amount or other data to get a different answer, and never retry a decline the way you'd retry an outage ([Retries & Timeouts](/docs/architecture/retries-and-timeouts) draws that line).
 
 ## Dunning
 
@@ -86,7 +86,7 @@ Subscriptions draw rules from both the networks and the law.
 
 A subscription charges a fixed price on a schedule. Plenty of recurring bills don't work that way: a usage-based SaaS invoice changes every month, a B2B customer's [open invoices](/books/payments/checkout-and-invoicing#applying-money-to-invoices) add up to whatever they add up to, a clinic's patient balance moves as insurance pays its part, and a customer might pay some of it by hand before the scheduled charge runs. So the other common recurring shape charges, on a schedule, **whatever the account owes**.
 
-Billing systems model it the same way under different names. Zuora's payment runs pick up invoices with auto-pay on and a balance above zero, charge the account's default payment method, and leave a declined balance open for the next run once the method is updated. Stripe Invoicing collects open invoices automatically, retries failed card payments on a schedule, and can mark an invoice paid when a partial payment comes within a set amount of the total. Payabli's balance-driven autopay charges the customer's open balance on the first, the fifteenth or the last day of the month, skips the cycle when the balance is zero, and allows one per customer. The platform maintains that balance through the API, and Payabli only reads it at execution without changing it, so a platform that forgets to lower it after a payment taken by hand charges it again. What they share is the rule that matters: the amount is decided by the ledger at run time, not by the schedule.
+Billing systems model it the same way under different names. Zuora's payment runs pick up invoices with auto-pay on and a balance above zero, charge the account's default payment method, and leave a declined balance open for the next run once the method is updated. Stripe Invoicing collects open invoices automatically, retries failed card payments on a schedule, and can mark an invoice paid when a partial payment comes within a set amount of the total. Payabli's balance-driven autopay charges the customer's open balance on the first, the fifteenth or the last day of the month, skips the cycle when the balance is zero, and allows one per customer. The platform maintains that balance through the API, and Payabli only reads it at execution without changing it, so a platform that forgets to lower it after a payment taken by hand charges it again. All three share the rule that matters: the ledger decides the amount at run time, not the schedule.
 
 - **Compute the amount at execution, not at scheduling.** The customer who paid half by phone this morning owes half tonight. Read the balance in the same transaction that creates the payment, and skip the cycle, recording why, when the balance is zero or in credit.
 - **Cap it.** The customer agreed to pay their bill, not any amount at all. Store a maximum with the authorization, and route anything above it to the customer for approval instead of charging it.

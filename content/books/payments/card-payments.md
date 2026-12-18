@@ -8,9 +8,9 @@ part = "How Money Moves"
 tags = ["payments", "cards", "iso-8583", "authorization", "settlement"]
 +++
 
-A card payment looks like one event: the customer taps, the screen says approved, the merchant has been paid. None of that is true. Approval moves no money, the merchant isn't paid for a day or more, and at least five companies touched the transaction, each with its own system, clock and rules. Almost every hard problem in a payments platform (holds that expire, funding that doesn't match sales, reversals after a timeout, disputes months later) is one of those companies doing exactly what it's supposed to. You can't build reliably on the system until you can draw it.
+A card payment looks like one event: the customer taps, the screen says approved, the merchant has been paid. None of that is true. Approval moves no money, the merchant isn't paid for a day or more, and at least five companies touched the transaction, each with its own system, clock and rules. Almost every hard problem in a payments platform (holds that expire, funding that doesn't match sales, reversals after a timeout, disputes months later) is one of those companies doing what it's supposed to. You can't build reliably on the system until you can draw it.
 
-This chapter is the map the rest of the volume uses. The engineering of money itself (amounts, idempotency, state machines, ledgers) lives in [Payments](/docs/money/amounts); this volume covers the industry those systems plug into, mostly accepting payments and moving money for merchants. Issuing cards, the other end of the same wire, has its own part, starting with [Card Issuing](/books/payments/card-issuing). How a store times authorization and capture around its shipments is the Commerce volume's [Taking Payment in Commerce](/books/commerce/taking-payment). Stablecoins settle on blockchains under their own issuer rules rather than on the card and bank rails, so they get their own chapter, [Stablecoins & Crypto Rails](/books/payments/stablecoins). Terms are defined where they first appear and collected in the [Glossary](/books/payments/glossary).
+This chapter is the map the rest of the volume uses. The engineering of money itself (amounts, idempotency, state machines, ledgers) lives in [Payments](/docs/money/amounts); this volume covers the industry those systems plug into, mostly accepting payments and moving money for merchants. Issuing cards, the other end of the same wire, has its own part, starting with [Card Issuing](/books/payments/card-issuing). How a store times authorization and capture around its shipments is the Commerce volume's [Taking Payment in Commerce](/books/commerce/taking-payment). Stablecoins settle on blockchains under their own issuer rules, not on the card and bank rails, so they get their own chapter, [Stablecoins & Crypto Rails](/books/payments/stablecoins). Terms are defined where they first appear and collected in the [Glossary](/books/payments/glossary).
 
 ## How to Read This Volume
 
@@ -26,7 +26,7 @@ The chapters follow the money, in seven parts:
 
 ## The System You're Building
 
-Read end to end, the volume describes the components of a payment provider. Each has a chapter:
+End to end, the volume describes the components of a payment provider. Each has a chapter:
 
 | Component | What it does | Where |
 | --- | --- | --- |
@@ -72,7 +72,7 @@ Read end to end, the volume describes the components of a payment provider. Each
 
 [The Payments Landscape](/books/payments/payments-landscape) puts company names on each of these roles, and on the layers that have grown around them (embedded payments, bank-rail APIs, orchestration, vaults, fraud vendors).
 
-Visa and Mastercard are **four-party** networks: the network sits between issuers and acquirers it doesn't own. American Express and Discover grew up as **three-party** networks that largely issue and acquire themselves, which is why their pricing and rules differ from Visa's and Mastercard's, as later chapters on pricing, surcharging and disputes show. Since May 18, 2025, Discover has belonged to Capital One, which completed its acquisition that day, so a large card issuer now also owns a network ([Interchange & Pricing](/books/payments/interchange-and-pricing#pricing-models) covers what that changes).
+Visa and Mastercard are **four-party** networks: the network sits between issuers and acquirers it doesn't own. American Express and Discover grew up as **three-party** networks that largely issue and acquire themselves, which is why their pricing and rules differ, as later chapters on pricing, surcharging and disputes show. Capital One completed its acquisition of Discover on May 18, 2025, so a large card issuer now also owns a network ([Interchange & Pricing](/books/payments/interchange-and-pricing#pricing-models) covers what that changes).
 
 Where you sit among these parties is a choice with a price. A software company can refer merchants to a provider, resell one, embed one through a managed payfac program, become a registered payfac, or become a processor or acquirer itself. Each step takes on more risk and more work; [Becoming a Payment Provider](/books/payments/becoming-a-payment-provider#pick-a-model-pick-a-risk) lays out the whole ladder, and [Payments for Software Platforms](/books/payments/software-platforms#four-ways-in) what each rung means for a software company.
 
@@ -80,13 +80,13 @@ Where you sit among these parties is a choice with a price. A software company c
 
 ## Five Events, Not One Payment
 
-What a checkout calls "a payment" is five separate events, each owned by a different party, each with its own timing and failure modes.
+What a checkout calls "a payment" is five events, each owned by a different party, with its own timing and failure modes.
 
 1. **Authorization.** The merchant asks the issuer, through the acquirer and the network, whether this card is good for this amount. The issuer checks the account, its fraud models and any authentication, then approves with an authorization code or declines with a reason. An approval is a **hold**: it reduces the cardholder's available credit and moves no money. Holds expire, on windows the networks set and processors may shorten (below).
-2. **Capture.** The merchant confirms the final amount it will collect: the full amount, less (a partial capture, when an item is out of stock), or occasionally more (a tip, where the rules allow). An authorization that's never captured simply lapses.
+2. **Capture.** The merchant confirms the final amount it will collect: the full amount, less (a partial capture, when an item is out of stock), or occasionally more (a tip, where the rules allow). An authorization that's never captured lapses.
 3. **Clearing.** The acquirer sends captured transactions to the network in batches. The network matches each one to its authorization, works out which **interchange** category (the fee the acquirer pays the issuer on every transaction, the largest part of what acceptance costs) it qualifies for from the data it carries ([Interchange & Pricing](/books/payments/interchange-and-pricing)), and passes it to the issuer, which posts it to the cardholder's statement.
 4. **Settlement.** The network nets every issuer's and acquirer's position for the day and moves money between them: issuers pay, acquirers receive, less interchange.
-5. **Funding.** The acquirer pays the merchant, less its own fees and anything it's holding back (a **reserve**). This is the deposit the merchant actually sees, usually a day or more after the sale, and it's where [Payouts & Settlement](/books/payments/payouts-and-settlement) picks up.
+5. **Funding.** The acquirer pays the merchant, less its own fees and anything it's holding back (a **reserve**). This is the deposit the merchant sees, usually a day or more after the sale, and it's where [Payouts & Settlement](/books/payments/payouts-and-settlement) picks up.
 
 Hold windows depend on the brand, the channel and who started the payment: a **customer-initiated** transaction (CIT) has the cardholder present, a **merchant-initiated** one (MIT) charges a saved card later ([Stored Cards & Recurring Billing](/books/payments/stored-credentials)).
 
@@ -102,17 +102,17 @@ Hold windows depend on the brand, the channel and who started the payment: a **c
 
 The window your system tracks is the shorter of two: the network's rule, or your processor's.
 
-The table is the networks' limits, and Mastercard's are about fees rather than expiry: its Transaction Processing Excellence program charges an integrity fee on a final authorization not cleared or fully reversed within 7 calendar days, and on a pre-authorization not cleared or reversed within 30, with no separate card-present window.
+Mastercard's limits are about fees, not expiry: its Transaction Processing Excellence program charges an integrity fee on a final authorization not cleared or fully reversed within 7 calendar days, and on a pre-authorization not cleared or reversed within 30, with no separate card-present window.
 
-A processor can also enforce shorter windows of its own. Stripe, as of October 2026, holds a standard Visa authorization for 7 days online when the customer initiated it (shorter than the 10 days Visa allows) and 5 days in person or merchant-initiated (exactly 4 days and 18 hours, to leave time for clearing). It holds a standard Mastercard authorization for 7 days online (customer- or merchant-initiated) and 2 days in person; only its extended authorization feature holds longer. Payabli voids any authorization not captured within 10 days and limits partial capture too: a capture can't be for less than 85% of the authorized amount, so a smaller final total means voiding and charging again.
+A processor can enforce shorter windows of its own. Stripe, as of October 2026, holds a standard Visa authorization for 7 days online when the customer initiated it (Visa allows 10) and 5 days in person or merchant-initiated (exactly 4 days and 18 hours, to leave time for clearing). It holds a standard Mastercard authorization for 7 days online (customer- or merchant-initiated) and 2 days in person; only its extended authorization feature holds longer. Payabli voids any authorization not captured within 10 days and limits partial capture too: a capture can't be for less than 85% of the authorized amount, so a smaller final total means voiding and charging again.
 
 Not every authorization is a purchase for a final amount. A **zero-amount verification** checks a card is valid without holding money, when a card is saved; a **partial approval** approves less than requested (common on prepaid cards) and leaves the merchant to collect the rest another way; **estimated** and **incremental** authorizations hold an amount that may change ([Payment States & Ledgers](/docs/money/payment-states#holds-that-change-size); [tips and lodging holds](/books/payments/payments-by-vertical#restaurants-and-hospitality)); and a refund can itself be authorized before it's sent.
 
-The engineering consequence is that each event is a state, not a log line. `authorized` and `captured` are different states with different rules ([Payment States & Ledgers](/docs/money/payment-states)), "approved" never means "paid", and capture has a deadline the system must track rather than hope for. A platform that books revenue at authorization will one day explain to finance why a week of sales evaporated when the holds expired.
+For engineering, each event is a state, not a log line. `authorized` and `captured` are different states with different rules ([Payment States & Ledgers](/docs/money/payment-states)), "approved" never means "paid", and capture has a deadline the system must track rather than hope for. A platform that books revenue at authorization will one day explain to finance why a week of sales evaporated when the holds expired.
 
 ## ISO 8583: What's on the Wire
 
-Between the acquirer's processor and the issuer, most card traffic still travels as **ISO 8583** messages. Modern APIs wrap it in JSON, but its vocabulary leaks through every one of them: decline codes, trace numbers, reversals. An engineer who can read it debugs in minutes what others escalate for days. [Inside a Processor](/books/payments/inside-a-processor) follows one authorization through every system end to end; this section is the vocabulary.
+Between the acquirer's processor and the issuer, most card traffic still travels as **ISO 8583** messages. Modern APIs wrap it in JSON, but its vocabulary leaks through: decline codes, trace numbers, reversals. An engineer who can read it debugs in minutes what others escalate for days. [Inside a Processor](/books/payments/inside-a-processor) follows one authorization through every system; this section is the vocabulary.
 
 Every message starts with a four-digit **message type indicator** (MTI): the version of the standard, the message class, its function, and who sent it. The ones that matter most:
 
@@ -128,11 +128,11 @@ After the MTI, a **bitmap** says which numbered **data elements** follow. A hand
 
 Response codes are the part you'll live with. In the 1987 table that most networks still echo, `00` is approved, `05` is "do not honor", `51` insufficient funds, `54` expired card, and `91` means the issuer couldn't be reached. Networks extend these and the 1993 revision moved to three digits, so treat the processor's documented mapping as the truth and keep the raw code next to your own classification. Issuers choose these codes under Visa's category rules ([Response Codes Mean Something to the Merchant](/books/payments/issuer-processing#response-codes-mean-something-to-the-merchant)).
 
-The distinction your system needs is between a **soft decline** (try again later, or with authentication) and a **hard decline** (don't retry this card). Retrying a hard decline is how merchants end up flagged for excessive retries ([Stored Cards & Recurring Billing](/books/payments/stored-credentials) covers retries properly).
+Your system needs to tell a **soft decline** (try again later, or with authentication) from a **hard decline** (don't retry this card). Retrying a hard decline is how merchants end up flagged for excessive retries ([Stored Cards & Recurring Billing](/books/payments/stored-credentials) covers retries properly).
 
 ### Timeouts Are Unknowns, and Reversals Fix Them
 
-The most important behavior in the protocol is what happens when a response doesn't arrive. The issuer may have approved and placed a hold, and the acquirer can't know. So the acquirer sends a reversal for the original (matched by its STAN, RRN and amount), telling the issuer to release any hold. Without it, the customer sees a pending charge for a purchase that "failed", tries again, and is held twice.
+The most important behavior in the protocol is what happens when a response doesn't arrive. The issuer may have approved and placed a hold, and the acquirer can't know, so it sends a reversal for the original (matched by its STAN, RRN and amount), telling the issuer to release any hold. Without it, the customer sees a pending charge for a purchase that "failed", tries again, and is held twice.
 
 Your system has the same problem one layer up: a timeout from your processor is an unknown outcome, not a failure. Query the processor for the result or void what you sent, using the processor idempotency key derived from yours ([Idempotency](/docs/requests/idempotency)) so a retry can never become a second authorization. Treating a timeout as a decline and charging again is the most common double-charge bug in payments.
 
@@ -144,7 +144,7 @@ The same card behaves differently depending on whether it was physically there.
 - **Card-not-present** payments (online, in-app, by phone) carry only what the customer typed. The issuer leans on the card verification code (CVV2 on Visa, CVC2 on Mastercard, CID on Amex), address verification (AVS, a match result returned in the authorization) and [3-D Secure](/books/payments/strong-customer-authentication) instead. Fraud and interchange are both higher, and the merchant carries the fraud loss unless authentication shifted it. The two **liability shifts** are different: the chip shift moves counterfeit fraud in person onto whoever didn't support chip ([Card-Present Payments](/books/payments/card-present#the-liability-shift)), and the 3-D Secure shift moves fraud online onto the issuer when the cardholder was authenticated.
 - **Key-entered** card-present payments, where the clerk types the number, get the worst of both: present in name, priced and risked like an online payment.
 
-A platform has to record which one each payment was, because interchange, dispute rights and fraud screening all depend on it.
+A platform has to record which each payment was, because interchange, dispute rights and fraud screening all depend on it.
 
 ## Credit, Debit, Prepaid and Commercial
 
@@ -159,7 +159,7 @@ The type also decides what you may charge on top: in the US the networks allow a
 
 ## BINs
 
-The first digits of the card number, the **BIN** (bank identification number, formally the IIN), identify the brand, the issuer, the product, the card type and the country. ISO/IEC 7812-1 moved issuer BINs from six digits to eight, and Visa required acquirers and processors to support eight-digit BINs from April 2022, after which it assigns only eight-digit ones. Existing six-digit BINs still circulate, so both lengths are live. How issuers get BINs and divide them into account ranges is in [BIN Sponsorship](/books/payments/card-issuing#bin-sponsorship).
+The first digits of the card number, the **BIN** (bank identification number, formally the IIN), identify the brand, the issuer, the product, the card type and the country. ISO/IEC 7812-1 moved issuer BINs from six digits to eight, and Visa required acquirers and processors to support eight-digit BINs from April 2022, after which it assigns only eight-digit ones. Existing six-digit BINs still circulate. How issuers get BINs and divide them into account ranges is in [BIN Sponsorship](/books/payments/card-issuing#bin-sponsorship).
 
 BIN data drives real decisions (debit or credit for surcharging, regulated or exempt for pricing, domestic or cross-border for fees and fraud, commercial or consumer for data requirements), so keep it as versioned reference data from your processor or a BIN provider, refreshed on a schedule, with the version recorded on every decision it fed. Store eight digits where the masking rules of [PCI DSS](/docs/compliance/pci-dss) allow, and never assume six identify the issuer. [Running a Card Vault](/books/payments/card-vault#bin-data) covers keeping that table current.
 
@@ -173,14 +173,14 @@ The network knows a merchant by a handful of identifiers the acquirer assigns, a
 
 ## Card Numbers and Tokens
 
-The card number is the **PAN**, the primary account number, and almost everything in payments security is about keeping it out of places it doesn't need to be. Two very different things are both called tokens:
+The card number is the **PAN**, the primary account number, and most of payments security is keeping it out of places it doesn't need to be. Two different things are both called tokens:
 
 - **A vault token** stands in for a PAN inside one provider's or platform's systems. It's random, means nothing outside that vault, and is what keeps everything else out of [PCI scope](/docs/compliance/pci-dss) ([Running a Card Vault](/books/payments/card-vault)).
 - **A network token** is issued by the card network's token service for a specific card and merchant or device, and travels in the authorization in place of the PAN, with a one-time cryptogram. It works at the issuer and survives a card being reissued ([Stored Cards & Recurring Billing](/books/payments/stored-credentials#keeping-the-card-alive)). A **DPAN** is a network token bound to one phone, which is what Apple Pay and Google Pay send ([Wallets & Local Payment Methods](/books/payments/wallets-and-local-methods)).
 
 ## The Core Data Model
 
-Every provider converges on the same handful of objects under different names. Stripe keeps a PaymentIntent for the whole attempt to collect and creates a charge each time it tries the card; Adyen gives the payment one reference and every capture, refund or cancel its own, with the outcome arriving later by webhook. This volume uses one set, and every later chapter's "How to Build It" adds tables and columns to it rather than redefining it:
+Every provider converges on the same handful of objects under different names. Stripe keeps a PaymentIntent for the whole attempt to collect and creates a charge each time it tries the card; Adyen gives the payment one reference and every capture, refund or cancel its own, with the outcome arriving later by webhook. This volume uses one set, and every later chapter's "How to Build It" adds tables and columns to it instead of redefining it:
 
 | Entity | Table | What it is |
 | --- | --- | --- |
@@ -194,7 +194,7 @@ Every provider converges on the same handful of objects under different names. S
 | **payout** | `payouts` | Money leaving a merchant's balance for their bank ([Payouts & Settlement](/books/payments/payouts-and-settlement)) |
 | **ledger** | `ledger_accounts`, `ledger_transactions`, `ledger_entries` | Every balance as the sum of balanced entries ([Payment States & Ledgers](/docs/money/payment-states#double-entry-ledger), [Ledger & Reconciliation](/books/payments/ledger-and-reconciliation)) |
 
-The split that matters most is **payment versus attempt**. The payment is what the merchant asked for and what its customer sees; the attempt is one conversation with one processor. A payment declined on one card and approved on another, retried after a timeout, sent through 3-D Secure, or failed over to a second processor ([Processor Routing](/books/payments/processor-routing)) has several attempts. Each keeps its own raw response code, network transaction ID and BIN data version, because disputes, retries and pricing all look at the attempt that actually went through.
+The split that matters most is **payment versus attempt**. The payment is what the merchant asked for and what its customer sees; the attempt is one conversation with one processor. A payment declined on one card and approved on another, retried after a timeout, sent through 3-D Secure, or failed over to a second processor ([Processor Routing](/books/payments/processor-routing)) has several attempts. Each keeps its own raw response code, network transaction ID and BIN data version, because disputes, retries and pricing all look at the attempt that went through.
 
 Two more rules recur in every chapter. **Refunds and disputes are their own records,** never a status on the payment ([Payment States & Ledgers](/docs/money/payment-states#refunds-and-disputes-are-their-own-objects)), because each has its own lifecycle and can fail. **Amounts on the payment are a convenience; the ledger is the truth.** `amount_captured` and `amount_refunded` make queries cheap, but every movement of money posts a balanced ledger transaction keyed to the event that caused it, and balances are sums of entries.
 
@@ -330,7 +330,7 @@ CREATE TABLE ledger_entries (
 
 The accounts are the [chart of accounts](/docs/money/payment-states#a-chart-of-accounts) the playbook names, and the sum-to-zero rule is enforced by a deferred constraint trigger, not trusted to application code. What's deliberately missing is anything a chapter owns: onboarding requirements, stored-credential agreements, risk decisions, settlement files, bank accounts and routing rules all arrive as deltas in their chapters.
 
-Chapters change tables that already hold rows, so their `ALTER`s are written to run on a live database: checks, required columns and foreign keys on existing columns are added `NOT VALID`, which checks new rows without scanning the old ones, and indexes and unique keys are built `CONCURRENTLY`. Once any backfill is done, each `NOT VALID` constraint is validated under a lock that doesn't block reads or writes ([Zero-Downtime Migrations](/docs/database/zero-downtime-migrations#lock-aware-ddl)). For the check Payments Architecture at Scale adds to `ledger_accounts`:
+Chapters change tables that already hold rows, so their `ALTER`s run on a live database: checks, required columns and foreign keys on existing columns are added `NOT VALID`, which checks new rows without scanning the old ones, and indexes and unique keys are built `CONCURRENTLY`. Once any backfill is done, each `NOT VALID` constraint is validated under a lock that doesn't block reads or writes ([Zero-Downtime Migrations](/docs/database/zero-downtime-migrations#lock-aware-ddl)). For the check Payments Architecture at Scale adds to `ledger_accounts`:
 
 ```sql
 ALTER TABLE ledger_accounts VALIDATE CONSTRAINT ledger_accounts_shard_check;

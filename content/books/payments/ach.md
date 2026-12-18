@@ -40,7 +40,7 @@ ACH is batch and store-and-forward, and the file format shows it: fixed-width te
 | **CCD** | Business-to-business credits and debits | An agreement between the businesses, one addenda record |
 | **CTX** | Business-to-business with remittance detail | Same, with up to 9,999 addenda records |
 
-Pick the code from how the payer actually authorized you, not from what the bank accepts. A debit sent as PPD when the payer clicked a button in your app is a misrepresented entry, and the authorization you can produce on request is what decides a dispute. Nacha's guide says Originators must be able to produce proof of authorization within ten banking days of a request, and recurring consumer debits need terms that tell the payer how to revoke.
+Pick the code from how the payer authorized you, not from what the bank accepts. A debit sent as PPD when the payer clicked a button in your app is a misrepresented entry, and the authorization you can produce on request is what decides a dispute. Nacha's guide says Originators must be able to produce proof of authorization within ten banking days of a request, and recurring consumer debits need terms that tell the payer how to revoke.
 
 Two more families of codes live in other chapters: the check conversion codes (ARC, BOC, POP and RCK) in [Accepting Checks](/books/payments/checks), and the oral authorization rules behind TEL in [Phone Payments](/books/payments/phone-payments). Canada's equivalent of all of this, pre-authorized debits under Payments Canada's Rule H1, is in [Payments in Canada](/books/payments/canada). Health insurers pay providers with CCD+ entries whose addenda carry the trace number that ties each deposit to its 835 remittance ([EFT and Reassociation](/books/health-tech/remittance-and-payment-posting#eft-and-reassociation)).
 
@@ -70,14 +70,14 @@ The RDFI rejects an entry by sending a **return** with a reason code. The codes 
 | R11 | Authorized, but the entry was wrong (amount, date) | 60 calendar days |
 | R51 | A converted check that wasn't eligible for conversion, or was converted improperly | 60 calendar days |
 
-The 60-day codes are what make consumer ACH debits risky. The administrative failures surface within two banking days, so that's the earliest point to treat a debit as probably good. But a consumer can claim it unauthorized for 60 calendar days after settlement, and the RDFI returns it on the consumer's written statement. Banks that offer ACH through an API model this directly: Column, for example, marks a debit settled when no return arrives within two business days and only marks it completed after the 60 days pass.
+The 60-day codes are what make consumer ACH debits risky. The administrative failures surface within two banking days, so that's the earliest point to treat a debit as probably good. But a consumer can claim it unauthorized for 60 calendar days after settlement, and the RDFI returns it on the consumer's written statement. Banks that offer ACH through an API model this directly: Column marks a debit settled when no return arrives within two business days and only marks it completed after the 60 days pass.
 
 So I model an ACH debit's states through the return windows, not the submission:
 
 ![ACH debit states: pending, submitted when sent in a file, settled on the settlement date, available after 2 banking days with no return, final after 60 calendar days. An administrative return within 2 banking days moves a settled debit to returned; an unauthorized return within 60 calendar days moves an available debit to returned. Final and returned are terminal.](/diagrams/ach-states.svg "A settled debit isn't money you have yet. It's probably good once the 2-banking-day window for administrative returns closes, and final only after 60 calendar days; until then a return can take it back.")
 
 - **Never release value at submission.** A digital good, a wallet balance or a payout funded by an ACH debit waits at least for the two-day window, and for a new payer, longer.
-- **Size exposure to the 60-day tail.** For consumer debits the unauthorized-return risk is a credit decision: a hold period, a limit per new account, or a reserve, exactly as [Fraud & Risk](/books/payments/fraud-and-risk) and [Payouts & Settlement](/books/payments/payouts-and-settlement) treat card risk.
+- **Size exposure to the 60-day tail.** For consumer debits the unauthorized-return risk is a credit decision: a hold period, a limit per new account, or a reserve, as [Fraud & Risk](/books/payments/fraud-and-risk) and [Payouts & Settlement](/books/payments/payouts-and-settlement) treat card risk.
 - **A return is a ledger event,** reversing the original entry, never an edit to it. The returned debit's value comes back out of whatever balance it funded.
 - **Retry only what the rules allow.** A returned entry may be reinitiated at most twice, with the same company name, company ID and amount, marked `RETRY PYMT` in the Company Entry Description; that's for insufficient-funds returns, not a general retry loop. An unauthorized return (R05, R07, R10, R29) is never retried: it needs a new authorization. R11 is different: the authorization stands but the entry was wrong, so you may correct the error and send a new entry matching the authorization within 60 days. A loan servicer applies these limits to every scheduled payment it retries ([Autopay and Payment Attempts](/books/banking-and-lending/loan-servicing#autopay-and-payment-attempts)). A broker that credits a deposit before it settles is extending credit across that return window ([Instant Deposits Are Credit](/books/investing-and-digital-assets/funding-and-transfers#instant-deposits-are-credit)).
 
@@ -87,7 +87,7 @@ A return is the RDFI rejecting an entry. A **reversal** is the Originator undoin
 
 - **Five banking days.** The reversing entry must reach the RDFI within five banking days of the erroneous entry's settlement date, with `REVERSAL` in the Company Entry Description and the same company ID, SEC code and amount as the original. A whole file sent in error is reversed within 24 hours of discovering the error, and many banks apply that 24-hour clock to single entries too.
 - **Tell the Receiver** of the reversal and the reason, no later than its settlement date.
-- **It's not a collection tool.** Reversing because a payer turned out not to have paid, or because the Originator failed to fund the original credit, is an improper reversal. Since June 30, 2021 the RDFI can return one: as R11 for a consumer, within the 60-day window, or as R17 for a business account, within two banking days. Nacha can fine egregious cases. A payroll processor reversing employees' pay after a client's funds failed to arrive is the case the Workforce volume walks through in [MyPayrollHR, Step by Step](/books/workforce/when-providers-fail#mypayrollhr-step-by-step).
+- **It's not a collection tool.** Reversing because a payer turned out not to have paid, or because the Originator failed to fund the original credit, is an improper reversal. Since June 30, 2021 the RDFI can return one: as R11 for a consumer, within the 60-day window, or as R17 for a business account, within two banking days. Nacha can fine egregious cases. A payroll processor reversing employees' pay after a client's funds failed to arrive is the Workforce volume's case in [MyPayrollHR, Step by Step](/books/workforce/when-providers-fail#mypayrollhr-step-by-step).
 - **Model it as its own entry,** linked to the one it corrects, with its own states. Banks with ACH APIs treat a reversal as a separate transfer that can itself be returned, and so should your ledger.
 
 ![A business-day timeline from a consumer debit's settlement date: administrative returns close after 2 banking days, when the debit becomes available; the Originator's reversal window runs 5 banking days; unauthorized consumer returns stay open for 60 calendar days, after which the debit is final.](/diagrams/pm-ach-return-windows.svg "Three clocks start at settlement. The bank's administrative returns close in 2 banking days and the Originator's reversals in 5, but a consumer can still return the debit as unauthorized for 60 calendar days.")
@@ -160,7 +160,7 @@ RTP and FedNow are credit push only: the payer's bank sends the money, so there'
 
 ## Anatomy of a Nacha File
 
-Here is a complete, valid file: a private school collecting November tuition from three families by WEB debit, one of them with a remittance addenda. Every routing number in it is fictional, with a valid check digit, and every control total is real.
+A complete, valid file: a private school collecting November tuition from three families by WEB debit, one of them with a remittance addenda. Every routing number in it is fictional, with a valid check digit, and every control total is real.
 
 ```text
 101 12345678012345678902610301405A094101FIRST EXAMPLE BANK     EXAMPLE ACADEMY LLC            
@@ -234,7 +234,7 @@ The return's entry uses transaction code `26` (return of a checking debit), is a
 
 ## How to Build It
 
-ACH adds three things to the [core data model](/books/payments/card-payments#the-core-data-model): the authorization behind a debit, the entries that actually go into files, and the restrictions a return leaves behind. A `payments` row is still the payment; an ACH entry is one attempt to move it, the way a `payment_attempts` row is for cards, and a reversal, prenote or return fee is an entry of its own.
+ACH adds three things to the [core data model](/books/payments/card-payments#the-core-data-model): the authorization behind a debit, the entries that go into files, and the restrictions a return leaves behind. A `payments` row is still the payment; an ACH entry is one attempt to move it, the way a `payment_attempts` row is for cards, and a reversal, prenote or return fee is an entry of its own.
 
 ```sql
 CREATE TABLE ach_authorizations (
