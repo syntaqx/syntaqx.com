@@ -10,7 +10,7 @@ tags = ["insurance", "life-insurance", "tax", "section-7702", "mec", "1099-r"]
 
 Permanent life insurance is the most tax-favored savings vehicle most people can buy. Cash value grows without current tax; the owner can take money out basis first, or borrow it without tax at all; and the death benefit is generally free of income tax. Congress has spent forty years drawing lines around those advantages, and the lines are in two sections of the Internal Revenue Code. Section 7702 decides whether a contract is life insurance at all, by limiting how much cash value it may carry for its death benefit. Section 7702A decides whether a life insurance contract is a **modified endowment contract** (MEC), funded so quickly that its lifetime withdrawals and loans lose their favored treatment. Every universal life and whole life product is designed around both, and every premium, withdrawal, face change and rider change has to be tested against them before it posts.
 
-That makes tax compliance a feature of the administration system, not of the tax department. The insurer computes the limits at issue, recomputes them on every material change, refunds excess premium within the statutory window, flags MECs, tracks the owner's investment in the contract, and reports distributions, exchanges and interest on Forms 1099-R and 1099-INT. This chapter covers the definition of life insurance and its two tests, the cash value corridor worked, what happens when a contract fails, the 7-pay test and MECs with worked numbers, loans, withdrawals and surrenders, death benefits and transfers for value, 1035 exchanges and basis carryover worked, the forms, and the testing engine, with the `tax_tests` and `tax_documents` tables on top of [Life Products as Data](/books/insurance/life-products#how-to-build-it)'s `policy_values`.
+That makes tax compliance a feature of the administration system, not of the tax department. The insurer computes the limits at issue, recomputes them on every material change, refunds excess premium within the statutory window, flags MECs, tracks the owner's investment in the contract, and reports distributions, exchanges and interest on Forms 1099-R and 1099-INT. This chapter works through both tests, the corridor, failed contracts, MECs, distributions, death benefits, 1035 exchanges, the forms and the testing engine, with the `tax_tests` and `tax_documents` tables on top of [Life Products as Data](/books/insurance/life-products#how-to-build-it)'s `policy_values`.
 
 ## How the Platforms Do It
 
@@ -23,7 +23,7 @@ The tax rules are federal and uniform, so what varies is how products and carrie
 | **IRS Form 1099-INT instructions** | Box 1 includes "interest on delayed death benefits paid by a life insurance company" of $600 or more |
 | **IRS Rev. Proc. 2011-38** | Partial annuity exchanges are tax-free if nothing is received from either contract within 180 days, for transfers completed on or after October 24, 2011 |
 
-The pattern is that **the insurer is the tax calculator of record**: it decides which test a product uses at filing, computes the limits per policy, and reports what it paid with the basis it tracked. An owner's tax return is built from the insurer's numbers.
+**The insurer is the tax calculator of record**: it decides which test a product uses at filing, computes the limits per policy, and reports what it paid with the basis it tracked. An owner's tax return is built from the insurer's numbers.
 
 ## The Definition of Life Insurance
 
@@ -103,7 +103,7 @@ How money coming out of a contract is taxed depends on whether it's a MEC:
 | 10% additional tax | none | $1,200 |
 | Remaining investment in the contract | $33,000 | $45,000 |
 
-A full **surrender** is taxable to the extent the amount received (including any loan extinguished) exceeds the investment in the contract, and is reported on Form 1099-R with code 7 for a life insurance contract; the instructions don't require a 1099-R for a surrender when it is reasonable to believe none of the payment is includible in income. A policy that **lapses with a loan** is the painful version: the loan discharged by the lapse counts as an amount received, so an owner with no cash in hand can have taxable income equal to the loan over basis. The values engine knows this before it happens, and the lapse notice is the place to say so.
+A full **surrender** is taxable to the extent the amount received (including any loan extinguished) exceeds the investment in the contract, and is reported on Form 1099-R with code 7 for a life insurance contract; the instructions don't require a 1099-R for a surrender when it is reasonable to believe none of the payment is includible in income. A policy that **lapses with a loan** is the painful version: the loan discharged by the lapse counts as an amount received, so an owner with no cash in hand can owe tax on the loan's excess over basis. The values engine sees this coming, and the lapse notice should say so.
 
 ## Death Benefits and Transfers for Value
 

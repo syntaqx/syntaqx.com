@@ -8,9 +8,11 @@ part = "Accounts and Positions"
 tags = ["investing", "cost-basis", "tax-lots", "wash-sales", "1099-b", "crypto-tax", "rev-proc-2024-28"]
 +++
 
-Every sale has two prices: what the customer got and what the customer paid. The first is on the execution. The second is a reconstruction: which of the customer's purchases this sale used up, what those purchases cost, how that cost was changed by splits, spinoffs, return-of-capital distributions and losses disallowed on earlier sales, and when the holding period started. Since 2011 a US broker has had to report that reconstruction to the IRS for most stock it sells, on the same Form 1099-B the customer files from, and since January 1, 2026 a crypto broker has had to do the same for digital assets on Form 1099-DA. A broker's basis is a number the IRS matches against the customer's return. Getting it wrong costs the customer money or the broker penalties and corrected forms.
+Every sale has two prices: what the customer got and what the customer paid. The first is on the execution. The second is a reconstruction: which of the customer's purchases this sale used up, what those purchases cost, how that cost was changed by splits, spinoffs, return-of-capital distributions and losses disallowed on earlier sales, and when the holding period started. Since 2011 a US broker has had to report that reconstruction to the IRS for most stock it sells, on the same Form 1099-B the customer files from, and since January 1, 2026 a crypto broker has had to do the same for digital assets on Form 1099-DA. The IRS matches the broker's basis against the customer's return, so getting it wrong costs the customer money or the broker penalties and corrected forms.
 
-The record behind it is the **tax lot**: one row per acquisition, with quantity, cost, acquisition date and every adjustment since. The **lot engine** applies each sale to lots by the account's relief method, carries disallowed wash sale losses into replacement lots, rewrites lots through corporate actions, imports lots from other brokers, and produces the realized gains and losses that become the 1099. This chapter covers basis and holding periods, lot relief methods with worked numbers, covered and noncovered securities, wash sales within and across accounts, basis through corporate actions, transferred basis, crypto basis per wallet and per account under the 2024 regulations and Rev. Proc. 2024-28, and the lot engine, on the core model's `tax_lots` and `lot_closings` ([The Core Data Model](/books/investing-and-digital-assets/investing-business#the-core-data-model)). Crypto income events (staking, mining, DeFi) and the wider tax picture are in [Crypto Tax](/books/investing-and-digital-assets/crypto-tax#income-at-receipt) later in this book; harvesting losses on purpose is in [Tax-Loss Harvesting & Direct Indexing](/books/investing-and-digital-assets/tax-loss-harvesting-and-direct-indexing).
+The record behind it is the **tax lot**: one row per acquisition, with quantity, cost, acquisition date and every adjustment since. The **lot engine** applies each sale to lots by the account's relief method, carries disallowed wash sale losses into replacement lots, rewrites lots through corporate actions, imports lots from other brokers, and produces the realized gains and losses that become the 1099.
+
+This chapter covers basis and holding periods, lot relief methods with worked numbers, covered and noncovered securities, wash sales within and across accounts, basis through corporate actions, transferred basis, crypto basis per wallet and per account under the 2024 regulations and Rev. Proc. 2024-28, and the lot engine, on the core model's `tax_lots` and `lot_closings` ([The Core Data Model](/books/investing-and-digital-assets/investing-business#the-core-data-model)). Crypto income events (staking, mining, DeFi) and the wider tax picture are in [Crypto Tax](/books/investing-and-digital-assets/crypto-tax#income-at-receipt) later in this book; harvesting losses on purpose is in [Tax-Loss Harvesting & Direct Indexing](/books/investing-and-digital-assets/tax-loss-harvesting-and-direct-indexing).
 
 ## How the Platforms Do It
 
@@ -53,7 +55,7 @@ When a sale doesn't close a whole position, something has to say which lots it u
 | Highest cost | 50 of L2, 10 of L3 | $8,100.00 | −$1,000.00 (L2) | +$100.00 (L3) | **−$900.00** |
 | Specific ID: 50 of L3, 10 of L1 | 50 of L3, 10 of L1 | $6,300.00 | +$400.00 (L1) | +$500.00 (L3) | **+$900.00** |
 
-The same sale is a $1,800 gain, a $900 loss or a $900 gain, depending on a choice made at or before the trade. Highest cost realizes the loss in L2 (held more than a year, so long-term) and a small short-term gain in L3; the specific identification picks lots the customer wants out of for other reasons. The engine has to record which method applied, from which instruction, at the time of the sale, because a method changed after the trade doesn't change the trade: the regulation's identification is at the time of sale, and the written confirmation is what proves it.
+The same sale is a $1,800 gain, a $900 loss or a $900 gain, depending on a choice made at or before the trade. Highest cost realizes the loss in L2 (held more than a year, so long-term) and a small short-term gain in L3; the specific identification picks lots the customer wants out of for other reasons. The engine has to record which method applied, from which instruction, at the time of the sale. The regulation's identification happens at the time of sale, so changing the method later doesn't change the trade, and the written confirmation is what proves it.
 
 Under average basis, the same 150 shares (if ABC were a mutual fund) average to $16,500 / 150 = $110.00, so the sale's basis is $6,600.00 and its gain $600.00; the holding period still runs lot by lot, first acquired first, so the 50 shares from L1 and 10 from L2 are long-term.
 
@@ -87,7 +89,7 @@ A loss on a sale of "stock or securities" is disallowed if, within a period "beg
 
 ### What the broker reports, and what it doesn't
 
-The broker's reporting duty is narrower than the customer's tax rule. Basis reporting ignores section 1091 unless "the transactions occur in the same account with respect to identical securities" (6045(g)(2)(B)(ii)); the 1099-B instructions: report a disallowed loss "if both the sale and purchase transactions occur in the same account with respect to covered securities", with the same CUSIP number, and "increase the adjusted basis of the acquired securities by the amount of the disallowed loss reported in box 1g." Everything else is the customer's to compute:
+The broker's reporting duty is narrower than the customer's tax rule. Basis reporting ignores section 1091 unless "the transactions occur in the same account with respect to identical securities" (6045(g)(2)(B)(ii)). The 1099-B instructions say to report a disallowed loss "if both the sale and purchase transactions occur in the same account with respect to covered securities", with the same CUSIP number, and "increase the adjusted basis of the acquired securities by the amount of the disallowed loss reported in box 1g." Everything else is the customer's to compute:
 
 - **Across accounts at the same firm.** A loss in the individual account and a purchase in the joint account, or in the customer's IRA, is a wash sale the 1099-B won't show unless the firm chooses to track it.
 - **Across firms and spouses.** No broker sees the other side.
@@ -142,7 +144,12 @@ Before 2025 many crypto holders tracked basis across all their wallets as one po
 
 In March 2025 the customer sells 0.5 BTC at Exchange A for $50,000. Within Exchange A the only units are from the 2024 lot, so the basis is $30,000 and the gain **$20,000**, long-term (held from February 1, 2024). Under the old universal FIFO the same sale would have used the 2021 lot: basis $15,000, gain $35,000. The allocation decided $15,000 of gain, and it was decided once, by a rule written before the year began.
 
-Exchange A's side of this is narrow: it reports units and proceeds, and for these pre-2026 units (noncovered) basis is the customer's. Its lot engine still has to apply the per-account default and honor standing orders from 2025 on, keep lots per account and never pool across a customer's accounts, record customer-provided basis for transferred-in units separately from its own, and start covered basis reporting for units acquired in custody from January 1, 2026.
+Exchange A's side of this is narrow: it reports units and proceeds, and for these pre-2026 units (noncovered) basis is the customer's. Its lot engine still has to:
+
+- apply the per-account default and honor standing orders from 2025 on;
+- keep lots per account and never pool across a customer's accounts;
+- record customer-provided basis for transferred-in units separately from its own;
+- start covered basis reporting for units acquired in custody from January 1, 2026.
 
 ## The Lot Engine
 

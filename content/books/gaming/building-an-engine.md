@@ -45,7 +45,11 @@ alpha = accumulator / dt
 render(lerp(previous, current, alpha))
 ```
 
-Nystrom recommends the same structure: fixed update, variable render, a lag accumulator, a cap on inner iterations, and interpolation for the leftover. Engines expose it directly. Unity runs `FixedUpdate` on its own fixed rate: when the frame rate is higher, "each frame has one fixed update or none at all"; when it's lower, Unity "performs an average of two or three fixed updates per frame to keep up," and "there is a maximum timestep period beyond which Unity will not attempt to catch up." Godot calls `_process()` once per drawn frame, while "physics processing happens at a fixed rate, 60 times per second by default." Networked games fix the step on both ends: Unity's Netcode for Entities sets "the fixed simulation frequency on the server and prediction loop" with `SimulationTickRate`, 60 Hz by default, and "the client can render at a higher or lower rate than this"; Riot's VALORANT netcode post says that game runs movement and physics "with a fixed timestep: exactly 128 times per second," on clients and servers alike.
+Nystrom recommends the same structure: fixed update, variable render, a lag accumulator, a cap on inner iterations, and interpolation for the leftover.
+
+Engines expose it directly. Unity runs `FixedUpdate` on its own fixed rate: when the frame rate is higher, "each frame has one fixed update or none at all"; when it's lower, Unity "performs an average of two or three fixed updates per frame to keep up," and "there is a maximum timestep period beyond which Unity will not attempt to catch up." Godot calls `_process()` once per drawn frame, while "physics processing happens at a fixed rate, 60 times per second by default."
+
+Networked games fix the step on both ends. Unity's Netcode for Entities sets "the fixed simulation frequency on the server and prediction loop" with `SimulationTickRate`, 60 Hz by default, and "the client can render at a higher or lower rate than this"; Riot's VALORANT netcode post says that game runs movement and physics "with a fixed timestep: exactly 128 times per second," on clients and servers alike.
 
 ### Interpolating Render State
 
@@ -92,7 +96,9 @@ The hard part isn't the scheduler, it's data. Two jobs that write the same memor
 
 How the world is represented in memory decides how fast the simulation can run and how easily designers can make new things.
 
-The first instinct is an **inheritance hierarchy**: `Entity`, then `Character`, then `Player` and `Monster`. It fails as soon as behaviors overlap. Nystrom's Component pattern chapter describes the problem (a class that needs two parents' behavior) and the fix: "allow a single entity to span multiple domains without coupling the domains to each other." The entity becomes a container of components: one for rendering, one for physics, one for input. Unreal's model is this: an Actor is "any object that can be placed into a level," built from components, with the transform on its root component; ActorComponents carry "conceptual functionality, like AI or interpreting player input"; and `UObject` underneath provides garbage collection, reflection, serialization and network replication. Godot's version is a tree of nodes in scenes, communicating through signals. These models are friendly to designers and to editors, because an object is a thing you can select, inspect and save.
+The first instinct is an **inheritance hierarchy**: `Entity`, then `Character`, then `Player` and `Monster`. It fails as soon as behaviors overlap. Nystrom's Component pattern chapter describes the problem (a class that needs two parents' behavior) and the fix: "allow a single entity to span multiple domains without coupling the domains to each other." The entity becomes a container of components: one for rendering, one for physics, one for input.
+
+Unreal's model is this: an Actor is "any object that can be placed into a level," built from components, with the transform on its root component; ActorComponents carry "conceptual functionality, like AI or interpreting player input"; and `UObject` underneath provides garbage collection, reflection, serialization and network replication. Godot's version is a tree of nodes in scenes, communicating through signals. These models are friendly to designers and to editors, because an object is a thing you can select, inspect and save.
 
 The cost is memory layout. Each object lives wherever it was allocated, so updating 10,000 of them chases 10,000 pointers, and the CPU spends more time waiting for memory than computing. Nystrom's Data Locality chapter is the short version: "arrange data to take advantage of CPU caching." In his test, laying components out contiguously "made the update loop fifty times faster than the previous version."
 
@@ -153,7 +159,9 @@ My default is to buy physics: Jolt (MIT) and PhysX (BSD-3-Clause) are free, Havo
 
 ## Audio
 
-Audio is the one subsystem with a hard real-time deadline. A late render frame repeats the previous image; a late audio block is a click or a dropout. The mixer fills a ring buffer the device plays from, one block at a time. FMOD's defaults show the scale: blocks of 1024 samples, four of them, so at 48 kHz "the mixer updates every 21.33ms" and the whole buffer is 85.33 ms, with real latency "more like the (number of buffers - 1.5) multiplied by the buffer length." Smaller buffers lower latency "but can lead to stuttering/skipping/unstable sound on slower machines." So the mixer runs on its own thread, and game code sends it commands rather than calling into it; Unreal's MetaSounds are "rendered asynchronously to the main Audio Mixer." My rule: nothing on the mixer thread waits on a lock the game thread holds, allocates from a shared heap, or touches the disk.
+Audio is the one subsystem with a hard real-time deadline. A late render frame repeats the previous image; a late audio block is a click or a dropout. The mixer fills a ring buffer the device plays from, one block at a time. FMOD's defaults show the scale: blocks of 1024 samples, four of them, so at 48 kHz "the mixer updates every 21.33ms" and the whole buffer is 85.33 ms, with real latency "more like the (number of buffers - 1.5) multiplied by the buffer length." Smaller buffers lower latency "but can lead to stuttering/skipping/unstable sound on slower machines."
+
+Because the deadline is hard, the mixer runs on its own thread, and game code sends it commands rather than calling into it; Unreal's MetaSounds are "rendered asynchronously to the main Audio Mixer." My rule: nothing on the mixer thread waits on a lock the game thread holds, allocates from a shared heap, or touches the disk.
 
 A game asks for more sounds than it can mix. The answer is **voice limits with virtualization**: FMOD's virtual voice system lets a game "play hundreds or even thousands" of sounds while only a few produce audio; the rest are "emulated with a simple position and audibility update." A voice goes virtual when it is inaudible or when the limit on real voices is exceeded, and then the lowest-priority, least audible voice goes first. Unreal does the same with Sound Concurrency: a Max Count per group and a resolution rule (stop the oldest, farthest, quietest or lowest-priority sound), with virtualization modes that either restart a looping sound when it becomes audible again or keep it playing silently on a voice. FMOD recommends few priority levels, because audibility-based stealing is the one players don't notice.
 
@@ -181,7 +189,7 @@ With those, the record, replay and compare test in [Finding Desyncs](/books/gami
 
 ## Tools and the Editor
 
-A runtime without tools is a demo. The editor is where a team spends its days, and its quality sets how fast content gets made. What an engine's tools layer needs:
+A runtime without tools is a demo. The editor is where a team spends its days, and its quality sets how fast content gets made. An engine's tools layer needs:
 
 - **Reflection.** The engine has to know the fields of its own types to show them in an inspector, save them, load them, diff them, replicate them and expose them to scripting. Unreal builds this into `UObject` through `UCLASS`, `UPROPERTY` and `UFUNCTION` markup; a custom engine needs its own, usually a code generator or macros.
 - **Serialization with versioning,** so data saved by last month's build still loads after a field is renamed.

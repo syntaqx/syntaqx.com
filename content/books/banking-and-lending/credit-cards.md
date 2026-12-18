@@ -7,9 +7,9 @@ part = "Lending Products"
 tags = ["banking", "lending", "credit-cards", "regulation-z", "card-act", "interest"]
 +++
 
-A credit card is two products sharing a piece of plastic. One is a payment instrument: authorization, clearing, interchange and disputes, which the Payments volume covers from the issuer's side in [Card Issuing](/books/payments/card-issuing#credit) and [Issuer Processing](/books/payments/issuer-processing). The other is an open-end loan that the cardholder draws on with every purchase and repays on their own schedule, subject to a minimum. That second product is where the issuer's revenue and its risk live: in August 2026, commercial banks charged an average 22.36% on card accounts that were assessed interest, and in the second quarter of 2026 US banks charged off card balances at an annualized 3.82%. It's also where most of the law is, because the Credit CARD Act of 2009 rewrote how card issuers may price, bill and change terms, and the Consumer Financial Protection Bureau implemented it in Regulation Z.
+A credit card is two products sharing a piece of plastic. One is a payment instrument: authorization, clearing, interchange and disputes, which the Payments volume covers from the issuer's side in [Card Issuing](/books/payments/card-issuing#credit) and [Issuer Processing](/books/payments/issuer-processing). The other is an open-end loan that the cardholder draws on with every purchase and repays on their own schedule, subject to a minimum. That second product is where the issuer's revenue and risk live: in August 2026, commercial banks charged an average 22.36% on card accounts assessed interest, and in the second quarter of 2026 US banks charged off card balances at an annualized 3.82%. It's also where most of the law is. The Credit CARD Act of 2009 rewrote how card issuers may price, bill and change terms, and the Consumer Financial Protection Bureau implemented it in Regulation Z.
 
-This chapter covers the card as credit: the revolving account and its balance segments, grace periods and the ban on double-cycle billing, how interest is calculated (with worked numbers), minimum payments and the repayment disclosures, the CARD Act's rules on rates, fees and limits, the 2024 late fee rule and its 2025 vacatur, and credit limits from assignment to decrease. Charge cards and commercial cards appear where they differ; corporate card underwriting is [Corporate Cards & Underwriting](/books/banking-and-lending/corporate-cards), and secured cards for building credit are [Credit Builders & Secured Products](/books/banking-and-lending/credit-builders#secured-cards). The economics that frame all of it are in [The Lending Business](/books/banking-and-lending/lending-business).
+This chapter covers the card as credit, including the 2024 late fee rule and its 2025 vacatur. Charge cards and commercial cards appear where they differ; corporate card underwriting is [Corporate Cards & Underwriting](/books/banking-and-lending/corporate-cards), and secured cards for building credit are [Credit Builders & Secured Products](/books/banking-and-lending/credit-builders#secured-cards). The economics that frame all of it are in [The Lending Business](/books/banking-and-lending/lending-business).
 
 ## How the Platforms Do It
 
@@ -52,14 +52,14 @@ Each kind of balance can carry its own rate and its own rules:
 
 ## Grace Periods
 
-A **grace period** is the time between the end of a cycle and the due date during which new purchases accrue no interest, if the consumer pays the statement balance in full. Regulation Z doesn't require one; it governs the one an issuer offers:
+A **grace period** is the time between the end of a cycle and the due date during which new purchases accrue no interest, if the consumer pays the statement balance in full. Regulation Z doesn't require one, but it governs any grace period an issuer offers:
 
 - **Loss of grace can't reach back.** An issuer can't charge interest, because a grace period was lost, on balances for days in billing cycles before the most recent one, or on any part of a grace-eligible balance repaid before the grace period expired (1026.54(a)). This ended **two-cycle (double-cycle) billing**, under which a consumer who stopped paying in full was charged interest on the previous cycle's balance too.
 - **Partial payment still counts.** The regulation's own example: a consumer with $600 of March purchases who pays $500 by the due date can be charged interest in April only on the unpaid $100, not on the $500 repaid within the grace period (comment 54(a)(1)-6.i).
 - **A waiver isn't a grace period.** A grace period exists when the account terms automatically waive interest for a balance paid in full by the due date; an individual waiver of accrued interest doesn't create one (comment 54(a)(1)-2.ii).
 - **Disputes and returned payments** are excepted: adjustments from resolving a billing error or from a returned payment can change what's owed (1026.54(b)).
 
-Grace eligibility is a per-cycle, per-segment state the engine computes at cycle close: was the previous statement balance paid in full by its due date? Lithic tracks it per rate category for the same reason. How many cycles paid in full restore it is the program's rule, stated in the agreement, and the interest that accrues between the statement date and the day a full payment arrives, often called residual or trailing interest, is the item cardholders most often call about.
+Grace eligibility is a per-cycle, per-segment state the engine computes at cycle close: was the previous statement balance paid in full by its due date? Lithic tracks it per rate category for the same reason. How many cycles paid in full restore it is the program's rule, stated in the agreement. The interest that accrues between the statement date and the day a full payment arrives (residual or trailing interest) is the item cardholders most often call about.
 
 ## Interest Calculation Methods
 
@@ -88,7 +88,7 @@ A 30-day billing cycle, a purchase APR of 24.99%, no grace (the previous stateme
 - **Interest:** $1,233.33 × 0.00068466 × 30 = **$25.33**.
 - **With daily compounding** (each day's interest added to the next day's balance), the same cycle produces **$25.59**.
 
-Change one fact and the answer changes. If the previous statement had been paid in full and the account had a grace period, the $300 purchase would accrue nothing this cycle as long as this cycle's statement balance is paid in full by its due date. If the $500 payment had arrived on day 11 instead of day 21, the balance-days would fall by $5,000 and the interest by $3.42. The engine that produces these figures should be able to show the daily balances behind every interest charge, because the "Balance Subject to Interest Rate" on the statement is a number a cardholder, an examiner or a court can ask the issuer to reproduce.
+Change one fact and the answer changes. If the previous statement had been paid in full and the account had a grace period, the $300 purchase would accrue nothing this cycle as long as this cycle's statement balance is paid in full by its due date. If the $500 payment had arrived on day 11 instead of day 21, the balance-days would fall by $5,000 and the interest by $3.42. The engine should be able to show the daily balances behind every interest charge, because a cardholder, an examiner or a court can ask the issuer to reproduce the statement's "Balance Subject to Interest Rate".
 
 ## Minimum Payments
 
@@ -101,7 +101,7 @@ The minimum is the issuer's formula, disclosed in the agreement: commonly a perc
 
 ## The CARD Act Rules
 
-The Credit CARD Act's protections, as implemented in Regulation Z, that a card ledger must enforce rather than merely disclose:
+These are the CARD Act protections, as implemented in Regulation Z, that a card ledger must enforce rather than merely disclose:
 
 - **Ability to pay before opening or raising a limit.** The issuer considers the consumer's ability to make the required minimum payments from income or assets and current obligations, under written policies that use at least one of debt-to-income, debt-to-assets or residual income (1026.51(a)). Under 21, the applicant needs an independent ability to pay or a cosigner, guarantor or joint applicant who is 21 or older, and later limit increases need the same (1026.51(b)).
 - **First-year fees** (other than penalty fees and a few others) can't exceed 25% of the initial credit limit (1026.52(a)).
@@ -226,7 +226,7 @@ CREATE TABLE credit_limit_changes (
 );
 ```
 
-The cycle-close job is the heart of it: for each segment it sums `segment_daily_balances`, posts interest through `interest_accruals` (rounded once, at posting), assesses fees through `fee_assessments` after the late-fee rule's checks, computes the minimum and the repayment disclosure from the same functions, writes the statement, and sets `grace_in_effect` for the next cycle. It runs per account and must be idempotent, because a rerun after a failure can't charge interest twice ([Idempotency Beyond the API](/docs/requests/idempotency#idempotency-beyond-the-api)). Payment allocation reads `balance_segments` in APR order, with the deferred-interest override in the last two cycles before `promo_ends_on`, and writes `payment_allocations` so every dollar's destination is on record. `due_day` and the 5 p.m. floor are constraints, not configuration a product team can set wrong; the statement delivery time is recorded against `due_on` so the 21-day rule is provable per statement. Rate changes and limit changes are append-only with their notices linked, and a scheduled job drives `next_review_due` until each increase is reversed.
+The cycle-close job is the heart of it. For each segment it sums `segment_daily_balances`, posts interest through `interest_accruals` (rounded once, at posting), assesses fees through `fee_assessments` after the late-fee rule's checks, computes the minimum and the repayment disclosure from the same functions, writes the statement, and sets `grace_in_effect` for the next cycle. It runs per account and must be idempotent, because a rerun after a failure can't charge interest twice ([Idempotency Beyond the API](/docs/requests/idempotency#idempotency-beyond-the-api)). Payment allocation reads `balance_segments` in APR order, with the deferred-interest override in the last two cycles before `promo_ends_on`, and writes `payment_allocations` so every dollar's destination is on record. `due_day` and the 5 p.m. floor are constraints, not configuration a product team can set wrong. Recording statement delivery time against `due_on` makes the 21-day rule provable per statement. Rate changes and limit changes are append-only with their notices linked, and a scheduled job drives `next_review_due` until each increase is reversed.
 
 ## Auditing
 

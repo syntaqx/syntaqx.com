@@ -101,7 +101,7 @@ Godot's MIT license means a studio owns its fork outright: it can patch the engi
 | **GameMaker** | Commercial tiers | GML (GameMaker Language) | 2D | Free tier is non-commercial; Professional is a one-time $99.99 for commercial desktop, web and mobile; console export needs the Enterprise subscription (as of October 2026) |
 | **O3DE** (Open 3D Engine) | Apache 2.0, or MIT at your option | C++, Lua, Script Canvas | Large 3D, modular | The Linux Foundation formed the Open 3D Foundation in July 2021; AWS contributed an updated Amazon Lumberyard, released as O3DE |
 
-Two patterns in this table are worth naming. Bevy's release cadence is the honest cost of a young engine: every three months, the code that calls the engine may need to change, so a team adopting it budgets for migrations the way it budgets for features. And the mini-game platforms Cocos targets are a market of their own: games that run inside a super-app, distributed by that app's store rather than by Apple or Google ([Game Clients & Launchers](/books/gaming/game-clients)).
+Bevy's release cadence is the honest cost of a young engine: every three months, the code that calls the engine may need to change, so a team adopting it budgets for migrations the way it budgets for features. The mini-game platforms Cocos targets are a market of their own: games that run inside a super-app, distributed by that app's store rather than by Apple or Google ([Game Clients & Launchers](/books/gaming/game-clients)).
 
 ## Proprietary Engines
 
@@ -152,7 +152,9 @@ An engine is rarely the only runtime library a game licenses. Middleware is a li
 | **NVIDIA PhysX** | Rigid body physics SDK, with Flow (fluids, fire) and Blast (destruction) alongside | BSD-3-Clause | Unity's built-in 3D physics for GameObjects; replaced by Chaos as Unreal's default in UE5 |
 | **SpeedTree** (Unity) | Vegetation modeling, a tree library and a runtime SDK | Subscriptions by funding or revenue: Indie $19 a month under $100k; Pro $899 a year under $1M; Enterprise by quote over $1M, the tier that includes the Runtime SDK | Unity calls its tools "engine agnostic" |
 
-The engines ship their own defaults, and those set the baseline a middleware fee has to beat. Unreal Engine 5 "uses the Chaos Physics engine for physical simulation, replacing PhysX as the default," with Chaos Destruction, Cloth and Vehicles; its audio designers get MetaSounds, "a high-performance audio system"; and Bink comes with the engine. Unity runs PhysX for 3D GameObjects and Box2D for 2D, and data-oriented projects install the Unity Physics package, with Havok as an optional backend. Godot ships Jolt. Ownership moves too: Epic bought RAD in January 2021, with RAD's tools reported to stay available to studios not on Unreal, and Unity bought SpeedTree's maker, IDV, in July 2021.
+The engines ship their own defaults, and those set the baseline a middleware fee has to beat. Unreal Engine 5 "uses the Chaos Physics engine for physical simulation, replacing PhysX as the default," with Chaos Destruction, Cloth and Vehicles. Its audio designers get MetaSounds, "a high-performance audio system", and Bink comes with the engine. Unity runs PhysX for 3D GameObjects and Box2D for 2D, and data-oriented projects install the Unity Physics package, with Havok as an optional backend. Godot ships Jolt.
+
+Ownership of middleware changes too: Epic bought RAD in January 2021, with RAD's tools reported to stay available to studios not on Unreal, and Unity bought SpeedTree's maker, IDV, in July 2021.
 
 What changes the calculus:
 
@@ -169,7 +171,7 @@ License fees are the visible part of an engine's cost, and they're easy to compa
 
 ![A dimensioned plan view of an illustrative game's lifetime gross revenue of 5.00 million dollars, drawn as a bar whose first 1.00 million is hatched as royalty-free and whose remaining 4.00 million is the royalty base, with a centerline at the 2.32 million break-even point K1. A second plan view at ten times the scale compares license cost: the highlighted engine A (Unreal) royalty at 5 percent is 0.200 million, at 3.5 percent 0.140 million, engine B (Unity Pro) seats 0.066 million and engine C (Godot) zero. A variable table defines every code and numbered notes give the license sources.](/diagrams/gm-engine-landscape-cost.svg "At this revenue the Unreal royalty is three times the Unity Pro seats; the break-even is K1 = 2.32 million, and none of it compares with the store's cut or the cost of an engine team.")
 
-The sheet makes three points:
+What the sheet shows:
 
 - **The Unreal royalty scales with success; Unity seats scale with headcount.** Below the break-even K1, seats cost more than the royalty; above it, the royalty costs more. K1 moves with team size and years, so compute it for your own numbers rather than reading it off this sheet.
 - **The royalty base is gross revenue,** before the store's share. A store that takes its cut and an engine royalty on the same gross dollar compound ([Stores, Fees & Payments](/books/gaming/stores-and-payments)).

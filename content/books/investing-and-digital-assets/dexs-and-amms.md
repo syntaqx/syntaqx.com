@@ -9,9 +9,9 @@ tags = ["defi", "dex", "amm", "uniswap", "liquidity", "hyperliquid"]
 
 A decentralized exchange is a contract that holds two tokens and trades them against anyone who calls it. Nobody approves the trader, quotes a price or matches an order: the contract computes how much it will pay out from how much it already holds, checks that a formula still holds after the trade, and transfers. The price is whatever the formula says at that moment, and it moves with every trade. Liquidity providers (LPs) deposit the two tokens and earn the fee, and arbitrageurs keep the pool's price close to the rest of the market by trading against it whenever it drifts. That is the whole design of an automated market maker (AMM), and it moves billions of dollars a day with no operator in the middle.
 
-For a platform the mechanics matter for three reasons. A customer swapping through a self-custody wallet the platform ships is trading against one of these pools, at a price the platform should be able to explain before the customer signs. A platform that marks tokens which trade mostly on chain is reading prices from pools, and pools can be moved. And a platform whose customers provide liquidity has to show them positions whose value depends on a formula, not a market price.
+The mechanics matter to a platform for three reasons. A customer swapping through the platform's self-custody wallet is trading against one of these pools, at a price the platform should be able to explain before the customer signs. A platform marking tokens that trade mostly on chain is reading prices from pools, and pools can be moved. And customers who provide liquidity hold positions valued by a formula, not a market price, and the platform has to show them that value.
 
-This chapter covers the constant product formula with a worked swap, price impact and slippage, concentrated liquidity in Uniswap v3, hooks and the singleton in v4, impermanent loss worked at a 2x move, aggregators and routers, intent-based and batch-auction DEXs, and on-chain order books (Hyperliquid). It adds liquidity pools, pool states, swap quotes and LP positions to [the core data model](/books/investing-and-digital-assets/investing-business#the-core-data-model) in The Investing & Digital Assets Business, under `venues` and `executions`. Tokens and approvals are [Tokens & Token Standards](/books/investing-and-digital-assets/tokens-and-standards#approvals-worked); the ordering games played around a swap are [Oracles & MEV](/books/investing-and-digital-assets/oracles-and-mev); offering swaps to a platform's customers is [DeFi from a Regulated Platform](/books/investing-and-digital-assets/defi-from-a-regulated-platform); perpetuals on Hyperliquid are [Perpetuals & Crypto Derivatives](/books/investing-and-digital-assets/perpetuals-and-crypto-derivatives).
+This chapter works through the pool math, the v3 and v4 designs, impermanent loss, aggregators, intents and on-chain order books (Hyperliquid). It adds liquidity pools, pool states, swap quotes and LP positions to [the core data model](/books/investing-and-digital-assets/investing-business#the-core-data-model) in The Investing & Digital Assets Business, under `venues` and `executions`. Tokens and approvals are [Tokens & Token Standards](/books/investing-and-digital-assets/tokens-and-standards#approvals-worked); the ordering games played around a swap are [Oracles & MEV](/books/investing-and-digital-assets/oracles-and-mev); offering swaps to a platform's customers is [DeFi from a Regulated Platform](/books/investing-and-digital-assets/defi-from-a-regulated-platform); perpetuals on Hyperliquid are [Perpetuals & Crypto Derivatives](/books/investing-and-digital-assets/perpetuals-and-crypto-derivatives).
 
 ## How the Protocols Do It
 
@@ -27,7 +27,7 @@ The main designs, from their whitepapers, documentation and source code, as of N
 | **0x Swap API** | An aggregator over on-chain liquidity | Best route across "150+ sources" | Integrator fee set by the app, 0 to 1,000 bps | Returns a ready transaction and the allowance target to approve |
 | **Hyperliquid** | An order book and matching engine in the chain's own state | Price-time priority on a central limit order book | Maker and taker | HyperBFT consensus; about 200,000 orders a second; a general-purpose HyperEVM alongside |
 
-Three families sit in that table: pools that price by formula (Uniswap and its many forks), orders that are signed off chain and settled by someone competing to fill them (UniswapX, CoW), and order books run as a chain (Hyperliquid). Aggregators sit on top of all of them. A platform that offers swaps usually integrates an aggregator and needs to understand all three, because the route the aggregator picks determines what the customer pays.
+The table holds three families: pools that price by formula (Uniswap and its many forks), orders signed off chain and settled by whoever competes to fill them (UniswapX, CoW), and order books run as a chain (Hyperliquid). Aggregators sit on top of all of them. A platform that offers swaps usually integrates an aggregator, and still needs to understand all three families, because the route the aggregator picks determines what the customer pays.
 
 ## The Constant Product Formula
 
@@ -60,7 +60,7 @@ A pool holds 1,000 ETH and 3,000,000 USDC, so the spot price is 3,000 USDC per E
 | Reserves after | 1,010 ETH and 2,970,385.26 USDC; k ≈ 3,000,089,112, up from 3,000,000,000 |
 | Spot price after | 2,940.98 USDC per ETH |
 
-The trader received 1.28% less than 10 × 3,000 = 30,000. Of the 385.26 USDC shortfall, 88.23 is the fee (the difference from the no-fee output) and 297.03 is price impact: the formula pays less for each successive unit sold. The spot price after the trade, 2,940.98, is 1.97% below where it started, and it stays there until an arbitrageur buys ETH from the pool to bring it back to the market price. That arbitrage trade is how the pool learns the market price at all: the pool has no other source.
+The trader received 1.28% less than 10 × 3,000 = 30,000. Of the 385.26 USDC shortfall, 88.23 is the fee (the difference from the no-fee output) and 297.03 is price impact: the formula pays less for each successive unit sold. The spot price after the trade, 2,940.98, is 1.97% below where it started, and it stays there until an arbitrageur buys ETH from the pool to bring it back to the market price. The pool has no other way to learn the market price.
 
 ### Price impact and slippage
 
@@ -70,7 +70,7 @@ The two words are used loosely, and a quote screen should keep them apart:
 - **Slippage** is the difference between the quoted output and what the trade actually gets when it lands, because other transactions changed the pool in between. Robinhood's wallet documentation puts it as "the difference between the quoted price of a crypto swap and the price at which it executes."
 - **The slippage tolerance** is a minimum output the transaction enforces on chain (`amountOutMin` on a v2 router, `minBuyAmount` in a 0x quote). If the pool moves against the trade by more than the tolerance before it is included, the transaction reverts and the trader pays only gas. A wide tolerance is an invitation: the tolerance is exactly how much a sandwich attacker can take ([Oracles & MEV](/books/investing-and-digital-assets/oracles-and-mev#sandwiches)).
 
-A quote in code: compute the output from the reserves at a known block, apply the fee, and derive the minimum out from the customer's tolerance. Integers throughout, in the tokens' base units, because that is what the contract does.
+To quote in code, compute the output from the reserves at a known block, apply the fee, and derive the minimum out from the customer's tolerance. Use integers in the tokens' base units throughout, because that is what the contract does.
 
 ```go tab="Go"
 // AmountOut mirrors UniswapV2Library.getAmountOut: fee in basis points on the input.
@@ -138,7 +138,7 @@ An LP puts liquidity on an ETH/USDC pool between 2,500 and 3,600 USDC per ETH wh
 | Capital deposited | 10 × 3,000 + 30,000 | $60,000 |
 | Same L in a v2-style full-range position | L/√3,000 ETH and L × √3,000 USDC | 114.77 ETH and 344,317 USDC, $688,634 |
 
-The range position provides the same depth near 3,000 as $688,634 spread across all prices, about 11.5 times the capital efficiency, and so earns about 11.5 times the fees per dollar while the price stays in range. What happens as the price moves:
+Near 3,000 the range position provides the same depth as $688,634 spread across all prices. That is about 11.5 times the capital efficiency, so it earns about 11.5 times the fees per dollar while the price stays in range. As the price moves:
 
 | ETH price | Position holds | Position value | Holding 10 ETH + 30,000 USDC instead | Earning fees |
 | --- | --- | --- | --- | --- |
@@ -147,7 +147,7 @@ The range position provides the same depth near 3,000 as $688,634 spread across 
 | 3,600 and above | 62,863 USDC, no ETH | $62,863 | $66,000 at 3,600, more above | No |
 | 2,500 and below | 20.95 ETH, no USDC | $50,291 at 2,400 | $54,000 at 2,400 | No |
 
-Above the range the LP has sold all its ETH on the way up, at an average of about 3,286, and keeps a fixed amount of USDC however high ETH goes. Below it the LP has bought ETH all the way down and holds only ETH. Concentration multiplies fee income and multiplies the loss against holding, discussed next, by the same factor; a range LP is selling options, and an active one rebalances its range as the price moves, paying gas and realizing that loss each time.
+Above the range the LP has sold all its ETH on the way up, at an average of about 3,286, and keeps a fixed amount of USDC however high ETH goes. Below it the LP has bought ETH all the way down and holds only ETH. Concentration multiplies fee income and the loss against holding (covered next) by the same factor. A range LP is in effect selling options, and an active one rebalances its range as the price moves, paying gas and realizing that loss each time.
 
 ### What a platform shows
 
@@ -155,7 +155,7 @@ A v3 position is an NFT (in Uniswap's periphery) carrying its range and liquidit
 
 ## Hooks and the v4 Singleton
 
-Uniswap v4 changes the architecture more than the math. All pools live in one contract: "`v4-core` uses a singleton-style architecture, where all pool state is managed in the `PoolManager.sol` contract." Integrators call `unlock`, and the manager calls back into the integrator's `unlockCallback`, inside which it can swap, add or remove liquidity, and move tokens across many pools; "Only the net balances owed to the user (positive) or to the pool (negative) are tracked throughout the duration of an unlock," and they must net to zero before the call ends. A multi-hop route through three pools moves tokens only once at the end rather than at each hop.
+Uniswap v4 changes the architecture more than the math. All pools live in one contract: "`v4-core` uses a singleton-style architecture, where all pool state is managed in the `PoolManager.sol` contract." Integrators call `unlock`, and the manager calls back into the integrator's `unlockCallback`, inside which it can swap, add or remove liquidity, and move tokens across many pools. "Only the net balances owed to the user (positive) or to the pool (negative) are tracked throughout the duration of an unlock," and they must net to zero before the call ends. A multi-hop route through three pools moves tokens only once at the end rather than at each hop.
 
 Hooks are contracts a pool names at creation, called before and after initialization, liquidity changes, swaps and donations. They can implement dynamic fees, on-chain limit orders, oracles, KYC gates or anything else, which also means a v4 pool is only as safe as its hook. Two details matter to an integrator:
 
@@ -168,7 +168,7 @@ My rule for a platform routing customer swaps: allow v4 pools with no hook or wi
 
 ### The derivation
 
-An LP in a constant product pool always holds tokens worth equal amounts at the pool price. When the price moves, arbitrageurs trade against the pool until it matches the market, which means the pool sells the token that went up and buys the one that went down. Compared with simply holding the original tokens, the LP ends with less of the winner and more of the loser.
+An LP in a constant product pool always holds equal values of the two tokens at the pool price. When the price moves, arbitrageurs trade against the pool until it matches the market, so the pool sells the token that went up and buys the one that went down. Compared with simply holding the original tokens, the LP ends with less of the winner and more of the loser.
 
 For a v2 position with liquidity L, at price P the LP holds L/√P of the base token and L√P of the quote token, worth 2L√P. Holding the starting amounts instead (bought at P₀) is worth L/√P₀ × P + L√P₀. With r = P / P₀, the ratio of the two is 2√r / (1 + r), so the loss against holding is
 
@@ -188,7 +188,7 @@ An LP deposits 10 ETH and 30,000 USDC into a v2-style pool at 3,000 USDC per ETH
 
 The formula agrees: 2√2 / 3 − 1 = −0.0572. Values for other moves: −0.6% at 1.25x, −2.0% at 1.5x, −5.7% at 2x or 0.5x, −20.0% at 4x or 0.25x. The position needs to earn more than 5.72% of its value in fees over the period for providing liquidity to beat holding. In a concentrated position the same move produces a larger loss relative to capital, as the v3 table shows, because the LP's whole position is in the range where the selling happens.
 
-The loss is a transfer: it is the value LPs give to the arbitrageurs who trade against the pool's stale price every time the market moves. Fees are what pay LPs for it, which is the case for a v4 hook that charges a dynamic fee, higher when prices are moving fast.
+The loss is a transfer: it is the value LPs give to the arbitrageurs who trade against the pool's stale price every time the market moves. Fees pay LPs for it, which is the case for a v4 hook that charges a dynamic fee, higher when prices are moving fast.
 
 ## Aggregators and Routers
 
@@ -207,13 +207,13 @@ Intent-based designs invert the AMM: the user signs what they want, and someone 
 - **UniswapX.** "Swappers generate signed orders which specify the outputs of their swap." The order is a Dutch auction: "the order starts at a maximum price and decays down to a minimum price over time," and "Fillers are specialized participants that monitor signed orders and compete to settle them," using their own inventory or any on-chain route. Permit2 moves the swapper's tokens only "as long as the sent and received amounts match the decay curve." The swapper pays no gas and nothing for a failed attempt, and because there's no public transaction until a filler settles, there's nothing to sandwich.
 - **CoW Protocol.** Users sign "trade intents"; "the protocol groups it alongside other intents in a batch," and third-party solvers work "to find the best execution paths." A solver first looks for a "Coincidence of Wants (CoW) within the existing batch": two users trading opposite directions are matched with each other and pay no pool fee or price impact on the matched amount.
 
-The engineering differences from an AMM swap: the order is an off-chain signature with a deadline, not a transaction; its status lives with the protocol's API until a settlement transaction appears; and the price is decided by competition after the user signs, within the bounds the user signed. A platform integrating intents tracks the order through signed, open, filled or expired, and treats the signature itself as the risky moment, as with any permit ([Permits](/books/investing-and-digital-assets/tokens-and-standards#permits)).
+Unlike an AMM swap, the order is an off-chain signature with a deadline, not a transaction. Its status lives with the protocol's API until a settlement transaction appears, and competition after the user signs decides the price, within the bounds the user signed. A platform integrating intents tracks the order through signed, open, filled or expired, and treats the signature itself as the risky moment, as with any permit ([Permits](/books/investing-and-digital-assets/tokens-and-standards#permits)).
 
 ## On-Chain Order Books: Hyperliquid
 
 An order book can also be the chain. Hyperliquid's HyperCore keeps margin and matching engine state in consensus: it "does not rely on the crutch of off-chain order books," is "secured by HyperBFT, a variant of HotStuff consensus," and "currently supports approximately 200k orders/sec," with "end-to-end latency" of "a median 0.2 seconds and 99th percentile 0.9 seconds" for a co-located client, by its own documentation. "The Hyperliquid state consists of HyperCore and the general purpose HyperEVM," so contracts on the EVM side can interact with the book.
 
-For an integrator this behaves more like a centralized exchange's API than a pool: limit orders, cancels and price-time priority, with a validator set rather than a company running the matching engine. It removes AMM price impact and impermanent loss and brings back the order book's problems: thin books, market maker withdrawal under stress, and liquidations driven by the venue's own marks ([Perpetuals & Crypto Derivatives](/books/investing-and-digital-assets/perpetuals-and-crypto-derivatives)). The matching engine itself is [Order Books & Matching Engines](/books/investing-and-digital-assets/order-books-and-matching).
+For an integrator this behaves more like a centralized exchange's API than a pool: limit orders, cancels and price-time priority, with a validator set rather than a company running the matching engine. It removes AMM price impact and impermanent loss but brings back the order book's problems: thin books, market maker withdrawal under stress, and liquidations driven by the venue's own marks ([Perpetuals & Crypto Derivatives](/books/investing-and-digital-assets/perpetuals-and-crypto-derivatives)). The matching engine itself is [Order Books & Matching Engines](/books/investing-and-digital-assets/order-books-and-matching).
 
 ## How to Build It
 

@@ -24,7 +24,7 @@ What institutions and platforms publish about deposit availability, as of Octobe
 | **Mambu** (core) | Holds on deposit accounts | Holds reduce the available balance only, with "no impact on the ledger or the total balance"; non-card holds placed by account never expire on their own |
 | **Jack Henry** (core) | Remote deposit posting | Memo posting updates the available balance intraday and needs the posting file to hard post; real-time hard posting gives more flexibility in funds availability at the cost of handling more status events |
 
-Three things stand out. **Banks publish faster than the floor:** both institutions above match or beat the regulation's schedule for mobile deposits, which treats them like any check deposit not made in person. **Platforms publish the mechanism, not the schedule:** Unit and Increase expose a clearing period or a hold with a release time, and the schedule behind it is the bank's. Where the end customer's account is a deposit account at that bank, Regulation CC binds the bank whatever a platform's default is, so a standard hold longer than the schedule needs a basis in one of the exceptions below and a notice, which makes it a question for the sponsor bank's compliance team, not a product setting. **A hold is an available-balance object,** separate from the ledger, which is how every core models it.
+Three things stand out. **Banks publish faster than the floor:** both institutions above match or beat the regulation's schedule for mobile deposits, which treats them like any check deposit not made in person. **Platforms publish the mechanism, not the schedule:** Unit and Increase expose a clearing period or a hold with a release time, and the schedule behind it is the bank's. Where the end customer's account is a deposit account at that bank, Regulation CC binds the bank whatever a platform's default is. A standard hold longer than the schedule then needs a basis in one of the exceptions below and a notice, so it's a question for the sponsor bank's compliance team, not a product setting. **A hold is an available-balance object,** separate from the ledger, which is how every core models it.
 
 ## What the Schedule Covers
 
@@ -33,7 +33,13 @@ Regulation CC's availability rules apply to an **account** in its own sense: a d
 - **A business day** is any calendar day other than a Saturday, Sunday or a specified federal holiday. Availability deadlines count business days.
 - **A banking day** is the part of a business day when a bank office is open to the public for substantially all of its banking functions. A deposit is received on a banking day; one made on a non-banking day or after the cutoff counts as received on the next banking day.
 
-The cutoff is the bank's choice within limits: no earlier than 2:00 p.m. local time at a staffed branch, and no earlier than noon at ATMs, contractual branches and off-premises facilities. Mail deposits are received the day the bank receives them; night depository and lockbox deposits the day they're removed and ready for processing; deposits at an off-premises ATM more than 50 feet from the bank, emptied no more than twice a week, the day they're removed, and the ATM has to say which days those are. Funds due on a business day must be available by the later of 9:00 a.m. local time or when the bank's tellers or ATMs open for withdrawals.
+The cutoff is the bank's choice within limits: no earlier than 2:00 p.m. local time at a staffed branch, and no earlier than noon at ATMs, contractual branches and off-premises facilities. When a deposit counts as received depends on how it arrives:
+
+- **Mail:** the day the bank receives it.
+- **Night depository and lockbox:** the day it's removed and ready for processing.
+- **An off-premises ATM** more than 50 feet from the bank, emptied no more than twice a week: the day it's removed, and the ATM has to say which days those are.
+
+Funds due on a business day must be available by the later of 9:00 a.m. local time or when the bank's tellers or ATMs open for withdrawals.
 
 ## The Schedule
 
@@ -52,7 +58,7 @@ The amounts were adjusted for inflation on July 1, 2025, from the change in CPI-
 
 **By the fifth business day:** deposits at a **nonproprietary ATM** (one the bank doesn't own or operate), cash and checks alike, without the $275 next-day amount.
 
-**Two adjustments:** a bank may make check funds available for cash withdrawal one business day later than the schedule, but must make **$550** available for cash or similar means by 5:00 p.m. on the day they'd otherwise be due, on top of the $275. And deposits at branches in Alaska, Hawaii, Puerto Rico and the territories of checks drawn on banks in other states get one more business day.
+**Two adjustments.** A bank may make check funds available for cash withdrawal one business day later than the schedule, but must make **$550** available for cash or similar means by 5:00 p.m. on the day they'd otherwise be due, on top of the $275. And deposits at branches in Alaska, Hawaii, Puerto Rico and the territories of checks drawn on banks in other states get one more business day.
 
 ## Exception Holds
 
@@ -71,9 +77,9 @@ When an exception applies, the bank may extend availability by a **reasonable pe
 
 ### The Notice
 
-An exception hold without a notice is just a late release. The notice gives an account identifier of no more than four digits, the date of the deposit, the amount delayed, the reason the exception was invoked, and when the funds will be available. It's due at the time of deposit; if the deposit wasn't made in person to an employee, or the facts came to light later, it goes out no later than the first business day after the deposit or the discovery, whichever is later. Business accounts that hit the large deposit or redeposited check exception on most deposits can get one notice covering all of them, and repeated overdraft notices go once per period the exception is in effect. Notices of reasonable-cause holds and the reasons for them are kept as records.
+An exception hold without a notice is just a late release. The notice gives an account identifier of no more than four digits, the date of the deposit, the amount delayed, the reason the exception was invoked, and when the funds will be available. It's due at the time of deposit. If the deposit wasn't made in person to an employee, or the facts came to light later, it goes out no later than the first business day after the deposit or the discovery, whichever is later. Business accounts that hit the large deposit or redeposited check exception on most deposits can get one notice covering all of them, and repeated overdraft notices go once per period the exception is in effect. Notices of reasonable-cause holds and the reasons for them are kept as records.
 
-The fee consequence is the part systems miss. If a bank holds a check under the reasonable-cause exception, or case by case beyond its own policy, without giving the written notice at the time of deposit, it can't charge overdraft or returned-item fees that the hold caused, if the check is then paid, unless its notice told the customer about the fees and it refunds them on request. The availability engine and the fee engine in [Overdraft, NSF & Fees](/books/banking-and-lending/overdraft-and-fees) have to share that fact.
+The fee consequence is the part systems miss. Say a bank holds a check under the reasonable-cause exception, or case by case beyond its own policy, without giving the written notice at the time of deposit, and the check is then paid. The bank can't charge overdraft or returned-item fees that the hold caused, unless its notice told the customer about the fees and it refunds them on request. The availability engine and the fee engine in [Overdraft, NSF & Fees](/books/banking-and-lending/overdraft-and-fees) have to share that fact.
 
 ## Disclosures and Policy Changes
 

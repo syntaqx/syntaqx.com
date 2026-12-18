@@ -59,7 +59,11 @@ Software that is a device (software as a medical device, or a software function 
 | **Clinical Decision Support Software** | Final, January 29, 2026 | Below |
 | **General Wellness: Policy for Low Risk Devices** | Final, January 6, 2026 | Above |
 
-What changes in engineering practice: **releases are regulated events** for the device function (a change to the model or its intended use is assessed against the PCCP or for a new submission, and the assessment is a record); **cybersecurity is a premarket deliverable** for cyber devices, which means a software bill of materials, a vulnerability management plan and threat modeling that a reviewer reads ([Threat Modeling](/docs/security/threat-modeling)); and **the device function is separable**, because a platform that contains one device function (an AI read of images, say) alongside non-device functions (scheduling, messaging) wants the device boundary drawn tightly so the rest of the product isn't under device change control.
+What changes in engineering practice:
+
+- **Releases are regulated events** for the device function. A change to the model or its intended use is assessed against the PCCP or for a new submission, and the assessment is a record.
+- **Cybersecurity is a premarket deliverable** for cyber devices: a software bill of materials, a vulnerability management plan and threat modeling that a reviewer reads ([Threat Modeling](/docs/security/threat-modeling)).
+- **The device function is separable.** A platform that contains one device function (an AI read of images, say) alongside non-device functions (scheduling, messaging) wants the device boundary drawn tightly, so the rest of the product isn't under device change control.
 
 ## Clinical Decision Support
 
@@ -70,7 +74,9 @@ CDS is where most health software teams meet FDA. A drug interaction alert, a se
 
 In practice: CDS that shows its inputs, its logic or source, and its reasoning to a clinician with time to check it is likely outside the device definition; CDS that analyzes images or device signals, targets patients rather than clinicians, or drives time-critical action without a reviewable basis is likely a device.
 
-**Certification has its own CDS rule.** ASTP/ONC's certification criterion for decision support interventions (45 CFR 170.315(b)(11)), introduced by HTI-1, required certified health IT to support source attributes that describe predictive and evidence-based interventions so users can judge them. HTI-5, published October 28, 2026 and effective December 28, 2026, "reduces the scope of the 'decision support interventions' certification criterion," removing the source attribute requirements in (b)(11)(iv) and (v); the criterion is revised, not removed, among 14 criteria removed and 7 revised. So as of October 2026, an EHR's obligation to expose model cards to its users is ending for certification purposes, while FDA's CDS criteria are unchanged. My default stays the same either way: every decision support intervention carries a record of its source, inputs, version, intended users and known limitations, because the FDA analysis, the customer's AI governance committee and any liability question all ask for it ([Automated and AI Decisions](/docs/building-blocks/audit-trails#automated-and-ai-decisions)). The certification detail belongs to [Cures Act, Information Blocking & Certification](/books/health-tech/information-blocking-and-certification#the-certification-program).
+**Certification has its own CDS rule.** ASTP/ONC's certification criterion for decision support interventions (45 CFR 170.315(b)(11)), introduced by HTI-1, required certified health IT to support source attributes that describe predictive and evidence-based interventions so users can judge them. HTI-5, published October 28, 2026 and effective December 28, 2026, "reduces the scope of the 'decision support interventions' certification criterion," removing the source attribute requirements in (b)(11)(iv) and (v). The criterion itself stays: it is one of the 7 criteria HTI-5 revised, not among the 14 it removed. So as of October 2026, an EHR's obligation to expose model cards to its users is ending for certification purposes, while FDA's CDS criteria are unchanged.
+
+My default stays the same either way: every decision support intervention carries a record of its source, inputs, version, intended users and known limitations, because the FDA analysis, the customer's AI governance committee and any liability question all ask for it ([Automated and AI Decisions](/docs/building-blocks/audit-trails#automated-and-ai-decisions)). The certification detail belongs to [Cures Act, Information Blocking & Certification](/books/health-tech/information-blocking-and-certification#the-certification-program).
 
 ## Wearables and Phone Health Data
 
@@ -89,7 +95,7 @@ The FTC's Health Breach Notification Rule (16 CFR part 318) covers "vendors of p
 - **A breach includes an unauthorized disclosure,** not only a security intrusion. Sharing health data with an advertising platform without the consumer's authorization is a breach of security under the rule.
 - **Notice is due "without unreasonable delay and in no case later than 60 calendar days after the discovery"** to affected individuals, and for breaches of 500 or more people, to the FTC at the same time.
 
-The FTC's first action under the rule was GoodRx in 2023 ([Advertising and Privacy Enforcement](/books/health-tech/telehealth#advertising-and-privacy-enforcement)). For an engineer the operative fact is the disclosure definition: an SDK or pixel that sends health events to a third party without authorization is a breach, so the data inventory (what each SDK receives) and the consent record (what the consumer authorized) are the controls, and a change to either is reviewed like a security change ([The Consent Ledger](/docs/building-blocks/notifications#the-consent-ledger)). HIPAA's own breach rules, for covered entities and business associates, are the playbook's ([The Three Rules](/docs/compliance/hipaa#the-three-rules)).
+The FTC's first action under the rule was GoodRx in 2023 ([Advertising and Privacy Enforcement](/books/health-tech/telehealth#advertising-and-privacy-enforcement)). For an engineer the operative fact is the disclosure definition: an SDK or pixel that sends health events to a third party without authorization is a breach. So the controls are the data inventory (what each SDK receives) and the consent record (what the consumer authorized), and a change to either is reviewed like a security change ([The Consent Ledger](/docs/building-blocks/notifications#the-consent-ledger)). HIPAA's own breach rules, for covered entities and business associates, are the playbook's ([The Three Rules](/docs/compliance/hipaa#the-three-rules)).
 
 ## Digital Therapeutics and How They Get Paid
 
@@ -98,7 +104,7 @@ A digital therapeutic is software that is itself the treatment: a CBT program fo
 - **Digital mental health treatment.** The CY2025 Physician Fee Schedule finalized payment for digital mental health treatment devices "furnished incident to professional behavioral health services," used with ongoing treatment under a care plan, with three new HCPCS codes; the devices must be cleared under 510(k) or granted De Novo authorization. The CY2026 rule expanded the policy to devices "used in the treatment of Attention Deficit Hyperactivity Disorder (ADHD)."
 - **Remote monitoring.** RPM and RTM pay for device-based monitoring, and the device "must meet the definition of a medical device defined by FDA," which is why wellness wearables can't be billed for RPM even when they measure the same thing.
 
-The build consequence is that a digital therapeutic sits in both worlds: it is a device with a regulatory record, and it is an order with a prescriber, a patient, an activation, engagement data and a claim. The order and claim reuse the core records; the device side needs its own.
+For the build, a digital therapeutic sits in both worlds: it is a device with a regulatory record, and it is an order with a prescriber, a patient, an activation, engagement data and a claim. The order and claim reuse the core records; the device side needs its own.
 
 ## How to Build It
 

@@ -120,7 +120,7 @@ The rules for the layer:
 
 ## A Reference Architecture
 
-Built yourself, for one company or as a platform, the system this volume describes is a short list of parts. Each is the owning chapter's tables behind a module interface:
+Whether you build it for one company or as a platform, the system this volume describes comes down to a short list of parts, each the owning chapter's tables behind a module interface:
 
 - **A transactional core.** One relational database holding the contexts as modules: parties, orders and planning, rating, tendering, execution, freight money, compliance and customs. The tender acceptance, the load's carrier, the estimated payables and the outbox row commit together.
 - **An ingestion tier.** Receivers for EDI, webhooks, polled APIs and documents, writing raw messages and normalized `shipment_events` at whatever rate partners send. It scales with trucks and partners, not users, and it is the first thing to split out.
@@ -237,7 +237,7 @@ ALTER TABLE outbox_events
 
 `network_identities`, `tenant_links`, `movement_links` and `cross_tenant_deliveries` are platform tables, outside row-level security, and only the cross-tenant delivery worker and platform tooling read them ([Tenant Context](/docs/architecture/multi-tenancy#tenant-context): cross-tenant operations are separate code paths with their own audit trail).
 
-The cross-tenant worker consumes each outbox event, finds active links for its subject, and projects it under the link's field policy. Allowed fields only: a field the policy doesn't name never crosses, so adding `buy_rate` to an event later can't leak it. The sketches below leave out the event, link and movement-link types, which mirror the tables above.
+The cross-tenant worker consumes each outbox event, finds active links for its subject, and projects it under the link's field policy. The policy is an allow list: a field it doesn't name never crosses, so adding `buy_rate` to an event later can't leak it. The sketches below leave out the event, link and movement-link types, which mirror the tables above.
 
 ```go tab="Go"
 type FieldPolicy map[string][]string // topic -> allowed top-level fields

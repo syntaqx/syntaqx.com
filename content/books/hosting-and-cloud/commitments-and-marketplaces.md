@@ -80,7 +80,7 @@ Spot capacity is the provider selling its idle buffer with a recall clause. The 
 | **Azure Spot VMs** | Variable | Up to 30 seconds through Scheduled Events, best effort | Variable; a maximum price of `-1` means never evicted for price and never charged above standard | "There's no SLA for these VMs"; eviction deallocates (default) or deletes |
 | **DigitalOcean spot GPU Droplets** | Listed per GPU | Reclaimable at any time | Locked at creation | None |
 
-For the billing system, spot is a purchase option on the resource (`virtual_machines.purchase_option = 'spot'` in the core model) rated against a spot price version, plus an interruption event that ends the resource's billing (in clusters, node autoscalers buy and replace it: [Spot Capacity in Clusters](/books/hosting-and-cloud/autoscaling-and-cost#spot-capacity-in-clusters)). The interruption record matters later: a customer disputing an interrupted batch job, or a capacity planner measuring how much buffer was sold, needs the reason and the notice given. Spot is also the one product with no SLA anywhere, which [SLAs & Service Credits](/books/hosting-and-cloud/slas-and-service-credits#exclusions-and-sole-remedy) treats as an exclusion.
+For the billing system, spot is a purchase option on the resource (`virtual_machines.purchase_option = 'spot'` in the core model) rated against a spot price version, plus an interruption event that ends the resource's billing. In clusters, node autoscalers buy and replace spot capacity ([Spot Capacity in Clusters](/books/hosting-and-cloud/autoscaling-and-cost#spot-capacity-in-clusters)). The interruption record matters later: a customer disputing an interrupted batch job, or a capacity planner measuring how much buffer was sold, needs the reason and the notice given. Spot is also the one product with no SLA anywhere, which [SLAs & Service Credits](/books/hosting-and-cloud/slas-and-service-credits#exclusions-and-sole-remedy) treats as an exclusion.
 
 ## GPU Capacity Reservations
 
@@ -91,7 +91,7 @@ For GPUs the scarce thing is capacity, so the reservation products sell certaint
 - **Google's Dynamic Workload Scheduler Calendar mode** reserves capacity for up to 90 days, viewable up to 60 days ahead for GPUs, with at least 87 hours of lead time; charges begin when the request is fulfilled at its start time.
 - **DigitalOcean** sells reserved GPU capacity on 12-month contracts and bills GPU Droplets per second with a five-minute minimum.
 
-A capacity reservation is a `commitments` row of kind `resource` with the reserved quantity, place and term, and a prepaid or hourly fee; [GPU & AI Clouds](/books/hosting-and-cloud/gpu-and-ai-clouds#buying-capacity) covers the products, and this chapter the billing: a reservation produces usage for every reserved unit-hour, matched first by running instances and billed as unused for the rest, exactly as Azure describes its own.
+A capacity reservation is a `commitments` row of kind `resource` with the reserved quantity, place and term, and a prepaid or hourly fee. [GPU & AI Clouds](/books/hosting-and-cloud/gpu-and-ai-clouds#buying-capacity) covers the products; for billing, a reservation produces usage for every reserved unit-hour, matched first by running instances and billed as unused for the rest, exactly as Azure describes its own.
 
 ## Marketplaces
 

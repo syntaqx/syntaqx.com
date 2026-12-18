@@ -11,7 +11,7 @@ A transparency report is a platform describing its own moderation in public: how
 
 The difficulty is that the same platform now publishes several reports that must agree. A voluntary half-yearly report, a DSA report in the Commission's template, an Ofcom notice response and a state filing are cut differently (by policy, by member state, by legal ground, by quarter) from the same decisions. If each is assembled by hand from dashboards, they drift, and a regulator who compares them finds the drift. The fix is the one the playbook states for any report: decisions recorded with enough detail that every report is a query, with definitions as code ([Transparency Reporting](/docs/building-blocks/trust-and-safety#transparency-reporting)).
 
-This chapter covers what the platforms count and how their choices differ, the mandated formats (DSA Articles 15, 24 and 42 and the harmonised templates, Online Safety Act section 77 notices, Australian notices, New York's filings), and how to build the reporting so the numbers can be defended. It reads the moderation tables from [The Core Data Model](/books/user-generated-platforms/platform-business#the-core-data-model) with the DSA columns from [Regulators & Enforcement](/books/user-generated-platforms/regulators-and-enforcement#how-to-build-it), the legal request tables from [Law Enforcement Requests & User Data](/books/user-generated-platforms/law-enforcement-requests#how-to-build-it), and the metric definitions from [Operating Metrics](/books/user-generated-platforms/operating-metrics#how-to-build-it), and adds tables for the published reports themselves. Figures are as published by each platform, dated; none of it is legal advice.
+The mandated formats here are DSA Articles 15, 24 and 42 with the harmonised templates, Online Safety Act section 77 notices, Australian notices and New York's filings. The chapter reads the moderation tables from [The Core Data Model](/books/user-generated-platforms/platform-business#the-core-data-model) with the DSA columns from [Regulators & Enforcement](/books/user-generated-platforms/regulators-and-enforcement#how-to-build-it), the legal request tables from [Law Enforcement Requests & User Data](/books/user-generated-platforms/law-enforcement-requests#how-to-build-it), and the metric definitions from [Operating Metrics](/books/user-generated-platforms/operating-metrics#how-to-build-it), and adds tables for the published reports themselves. Figures are as published by each platform, dated; none of it is legal advice.
 
 ## How the Platforms Do It
 
@@ -81,7 +81,14 @@ What the templates demand that voluntary reports don't:
 
 ## US State Filings
 
-New York's Stop Hiding Hate Act requires social media companies with more than $100 million in annual gross revenue to file reports with the Attorney General twice a year: the current terms of service and changes since the last report, whether the terms define hate speech or racism, extremism or radicalization, disinformation or misinformation, harassment, and foreign political interference, how automated systems and human review are used, how user reports are handled, and enforcement data including the total number of flagged posts, posts actioned and posts where action was taken against the responsible user, with how each was flagged and what action followed (removal, demonetization, deprioritization). Penalties reach $15,000 per violation per day after a 30-day cure period. The Attorney General's public list of filings includes Reddit, Discord, Twitch (filed by Amazon), Kick, Snap, TikTok, X and Roblox.
+New York's Stop Hiding Hate Act requires social media companies with more than $100 million in annual gross revenue to file reports with the Attorney General twice a year. Each report gives:
+
+- the current terms of service and changes since the last report;
+- whether the terms define hate speech or racism, extremism or radicalization, disinformation or misinformation, harassment, and foreign political interference;
+- how automated systems and human review are used, and how user reports are handled;
+- enforcement data, including the total number of flagged posts, posts actioned and posts where action was taken against the responsible user, with how each was flagged and what action followed (removal, demonetization, deprioritization).
+
+Penalties reach $15,000 per violation per day after a 30-day cure period. The Attorney General's public list of filings includes Reddit, Discord, Twitch (filed by Amazon), Kick, Snap, TikTok, X and Roblox.
 
 The New York filing introduces a dimension the others don't: **the terms of service as a versioned document with defined categories.** If the policy is versioned data ([Policy Is the Specification](/docs/building-blocks/trust-and-safety#policy-is-the-specification)), "changes since the last report" is a diff and "does the policy define harassment?" is a lookup. If the policy is a web page edited in place, both are archaeology.
 

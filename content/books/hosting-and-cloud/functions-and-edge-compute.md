@@ -10,7 +10,7 @@ tags = ["serverless", "functions", "edge-compute", "webassembly", "pricing"]
 
 A function platform sells compute by the event. The customer uploads code, names a trigger (an HTTP request, a queue message, a file landing in a bucket, a timer), and pays for each invocation and for how long or how hard it ran, with nothing billed while nothing happens. The provider owns everything a VM customer would: the runtime, the operating system, the placement, the scaling from zero to thousands of concurrent copies and back, and the wall between one customer's function and the next. In exchange, the provider gets to pack the code of millions of customers onto shared fleets and to charge per millisecond for capacity a VM customer would have rented by the hour and left idle.
 
-Three families now share the name. **Regional functions** (AWS Lambda, Cloud Run functions, Azure Functions) run in a cloud region in a microVM or container, take minutes of wall time and gigabytes of memory, and bill memory multiplied by duration. **Isolates and Wasm at the edge** (Cloudflare Workers, Fastly Compute) run in hundreds of locations inside a language runtime, start in milliseconds or microseconds, cap memory near 128 MB, and bill CPU time or requests. **CDN functions** (CloudFront Functions and Lambda@Edge) run on a CDN's request path with tight limits and a per-invocation price. Platforms like Vercel and Netlify sell functions on top of one of these underlays ([PaaS & Frontend Clouds](/books/hosting-and-cloud/paas-and-frontend-clouds)). This chapter tells how the model arrived, how a function actually runs and why cold starts happen, how isolates and Wasm work, what WASI and the component model add, and compares limits and prices across providers as of October 2026. The walls underneath are [Sandboxes & MicroVMs](/books/hosting-and-cloud/sandboxes-and-microvms); deploying functions is [Platforms Take Over the Deploy](/books/hosting-and-cloud/platform-deploys); data stores built for functions are [Serverless & Edge Databases](/books/hosting-and-cloud/serverless-and-edge-databases); and free function tiers used for cryptomining are [Free-Tier Fraud & Stolen Keys](/books/hosting-and-cloud/free-tier-fraud-and-stolen-keys#cryptomining).
+Three families now share the name. **Regional functions** (AWS Lambda, Cloud Run functions, Azure Functions) run in a cloud region in a microVM or container, take minutes of wall time and gigabytes of memory, and bill memory multiplied by duration. **Isolates and Wasm at the edge** (Cloudflare Workers, Fastly Compute) run in hundreds of locations inside a language runtime, start in milliseconds or microseconds, cap memory near 128 MB, and bill CPU time or requests. **CDN functions** (CloudFront Functions and Lambda@Edge) run on a CDN's request path with tight limits and a per-invocation price. Platforms like Vercel and Netlify sell functions on top of one of these underlays ([PaaS & Frontend Clouds](/books/hosting-and-cloud/paas-and-frontend-clouds)). The walls underneath are [Sandboxes & MicroVMs](/books/hosting-and-cloud/sandboxes-and-microvms); deploying functions is [Platforms Take Over the Deploy](/books/hosting-and-cloud/platform-deploys); data stores built for functions are [Serverless & Edge Databases](/books/hosting-and-cloud/serverless-and-edge-databases); and free function tiers used for cryptomining are [Free-Tier Fraud & Stolen Keys](/books/hosting-and-cloud/free-tier-fraud-and-stolen-keys#cryptomining).
 
 ## How the Providers Do It
 
@@ -55,7 +55,7 @@ On December 1, 2020, AWS "reduced the billing granularity for Lambda function du
 
 ### 2024 to 2026: consolidation and the next interface
 
-WASI 0.2 launched January 25, 2024, "officially based on the Wasm component model," with a CLI world and an HTTP proxy world. Google renamed Cloud Functions to Cloud Run functions on August 21, 2024, "We've unified the Cloud Functions infrastructure with Cloud Run." SnapStart reached Python and .NET on November 18, 2024 and container-image functions on September 2, 2026. AWS began billing the INIT phase for all Lambda configurations from August 1, 2025, ending the exception for managed runtimes packaged as ZIP files. WASI 0.3.0 was released June 11, 2026, moving asynchronous I/O into the component model itself. Deno Deploy Classic was shut down on July 20, 2026 in favor of a new Deno Deploy with "a full Deno 2.0 runtime." Azure plans to retire Linux hosting on its Consumption plan on September 30, 2028, steering new apps to Flex Consumption.
+WASI 0.2 launched January 25, 2024, "officially based on the Wasm component model," with a CLI world and an HTTP proxy world. Google renamed Cloud Functions to Cloud Run functions on August 21, 2024: "We've unified the Cloud Functions infrastructure with Cloud Run." SnapStart reached Python and .NET on November 18, 2024 and container-image functions on September 2, 2026. AWS began billing the INIT phase for all Lambda configurations from August 1, 2025, ending the exception for managed runtimes packaged as ZIP files. WASI 0.3.0 was released June 11, 2026, moving asynchronous I/O into the component model itself. Deno Deploy Classic was shut down on July 20, 2026 in favor of a new Deno Deploy with "a full Deno 2.0 runtime." Azure plans to retire Linux hosting on its Consumption plan on September 30, 2028, steering new apps to Flex Consumption.
 
 ## How a Function Runs
 
@@ -63,11 +63,11 @@ WASI 0.2 launched January 25, 2024, "officially based on the Wasm component mode
 
 Lambda's lifecycle is the reference model. A request that finds no idle environment triggers **INIT**: Lambda creates an execution environment, starts extensions, bootstraps the runtime and runs the function's static code, with a 10-second limit. **INVOKE** runs the handler. After the handler returns, Lambda freezes the environment "and may keep it for an unspecified time"; a later request that lands on it is a warm start and skips INIT. **SHUTDOWN** ends it. Underneath, each environment is a Firecracker microVM in a slot used "for a single function, and a single concurrent invocation of that function," recycled within 12 hours.
 
-Two things follow for the provider. First, a cold start is the INIT phase plus whatever it took to get a slot, and the provider controls only the second half; a function that loads a framework at startup is slow because of its own code. Second, idle environments are the provider's cost. The Firecracker paper's arithmetic is that idle slots should cost 40% of busy ones, since memory is about 40% of a server's capital cost and an idle slot holds memory but not CPU.
+Two things follow for the provider. First, a cold start is the INIT phase plus whatever it took to get a slot, and the provider controls only the second half; a function that loads a framework at startup is slow because of its own code. Second, idle environments are the provider's cost: the Firecracker paper reckons an idle slot should cost 40% of a busy one, since memory is about 40% of a server's capital cost and an idle slot holds memory but not CPU.
 
 ### Concurrency per environment
 
-Products differ in how many requests one environment serves, and it changes what the customer pays for:
+How many requests one environment serves changes what the customer pays for:
 
 - **One request per environment** (Lambda functions): concurrency equals environments, each request pays for its own memory, and the account's default limit is 1,000 concurrent executions per Region, with each function able to add 1,000 environments every 10 seconds.
 - **Many requests per instance** (Cloud Run, up to 1,000 concurrent requests per instance; Azure Flex Consumption with per-instance concurrency; Vercel's Fluid compute, where "each instance can handle multiple requests"): requests share an instance's memory, so I/O-bound work gets cheaper, and one request's crash or memory leak can affect its neighbors.
@@ -82,13 +82,20 @@ Products differ in how many requests one environment serves, and it changes what
 | Snapshots | Initialize once at publish, resume new environments from a snapshot | The customer, for caching and restore (Python and .NET), free for Java | Lambda SnapStart |
 | A lighter wall | Start an isolate or Wasm instance instead of a VM | Paid for in language restrictions | Workers, Fastly Compute |
 
-SnapStart shows the trade in its documentation. Lambda "takes a Firecracker MicroVM snapshot of the memory and disk state of the initialized execution environment, encrypts the snapshot, and intelligently caches it," and resumes new environments from it, but because one snapshot seeds many environments, unique IDs, secrets and random seeds created during initialization aren't unique any more, and network connections opened then aren't guaranteed. SnapStart works only on published versions and not with provisioned concurrency or EFS. Caching is billed for at least 3 hours per active version and each restore is billed, for Python and .NET; for Java there's "no additional cost."
+SnapStart's documentation shows the trade. Lambda "takes a Firecracker MicroVM snapshot of the memory and disk state of the initialized execution environment, encrypts the snapshot, and intelligently caches it," and resumes new environments from it. Because one snapshot seeds many environments, unique IDs, secrets and random seeds created during initialization aren't unique any more, and network connections opened then aren't guaranteed. SnapStart works only on published versions and not with provisioned concurrency or EFS. Caching is billed for at least 3 hours per active version and each restore is billed, for Python and .NET; for Java there's "no additional cost."
 
 ## Isolates, Wasm and CDN Functions
 
 ### V8 isolates
 
-An isolate is a separate heap and execution context inside one V8 process. Cloudflare's documentation says an isolate "can start around a hundred times faster than a Node process on a container or virtual machine" and uses "an order of magnitude less memory" at startup, and that isolates can be "spun down and evicted" for resource pressure, limits or suspicious behavior, so code mustn't rely on global state. Because tenants share a process, the isolate alone isn't the wall. Workers' security model adds trust cordons (Free-plan tenants don't share processes with high-trust ones), a process sandbox using Linux namespaces and seccomp with no filesystem or network access, outbound traffic through a proxy that blocks internal addresses, a frozen `Date.now()` and no multithreading to frustrate timing attacks, moving suspicious or CPU-heavy Workers into their own process, and V8 patches deployed within 24 hours.
+An isolate is a separate heap and execution context inside one V8 process. Cloudflare's documentation says an isolate "can start around a hundred times faster than a Node process on a container or virtual machine" and uses "an order of magnitude less memory" at startup, and that isolates can be "spun down and evicted" for resource pressure, limits or suspicious behavior, so code mustn't rely on global state. Because tenants share a process, the isolate alone isn't the wall. Workers' security model adds:
+
+- trust cordons, so Free-plan tenants don't share processes with high-trust ones;
+- a process sandbox using Linux namespaces and seccomp, with no filesystem or network access;
+- outbound traffic through a proxy that blocks internal addresses;
+- a frozen `Date.now()` and no multithreading, to frustrate timing attacks;
+- moving suspicious or CPU-heavy Workers into their own process;
+- V8 patches deployed within 24 hours.
 
 The limits follow from the model: 128 MB per isolate, a startup budget of 1 second, a CPU-time limit per invocation (10 ms on Free, configurable to 5 minutes on Paid) and no limit on wall time for HTTP requests. Billing CPU time rather than duration is the point: a Worker waiting on an upstream API isn't charged for the wait, because the isolate isn't holding a VM's worth of memory while it waits.
 
@@ -98,7 +105,7 @@ Fastly Compute runs request handlers in WebAssembly sandboxes on Wasmtime, compi
 
 ### CDN functions
 
-AWS offers two function products on CloudFront, and the comparison is a clean statement of the trade between wall and capability:
+AWS's two function products on CloudFront make the trade between wall and capability plain:
 
 | | CloudFront Functions | Lambda@Edge |
 | --- | --- | --- |
@@ -117,7 +124,7 @@ The first is for cache-key normalization, header changes, redirects and token ch
 
 WebAssembly gives a sandbox with no ambient access: a module can touch only memory it was given and functions it imports. WASI defines the imports for running outside a browser, and since WASI 0.2 (January 25, 2024) they are defined as component-model interfaces in WIT, grouped into worlds such as `wasi-cli` ("loosely analogous to POSIX") and `wasi-http`, "an HTTP proxy world, organized around requests and responses." WASI 0.3.0 (June 11, 2026) moved async into the component model with `async func`, `stream<T>` and `future<T>`, removed `wasi:io`, made HTTP handlers and clients async, and replaced the `proxy` world with `service` plus a new `middleware` world.
 
-For a provider, the component model is the possibility of one deployable unit across edge platforms: a component targeting `wasi:http` could run on any runtime that hosts that world. As of October 2026 that's a direction rather than a fact, because platforms still ship their own SDKs and APIs, and 0.3's guest-language support is still arriving.
+For a provider, the component model promises one deployable unit across edge platforms: a component targeting `wasi:http` could run on any runtime that hosts that world. As of October 2026 that's a direction rather than a fact, because platforms still ship their own SDKs and APIs, and 0.3's guest-language support is still arriving.
 
 ## The Meters Compared
 
@@ -145,7 +152,7 @@ The wall-time meter charges the waiting; the CPU meter doesn't; the split meter 
 
 ## My Default
 
-My default for a provider building a function product is two products, not one. Regional functions in Firecracker microVMs, billed per request plus a split meter (active CPU plus memory held), with snapshots and a warm pool for cold starts; and an edge tier on isolates or Wasm for request-path code, billed on CPU time. The facts above support both halves. A microVM per slot is what lets arbitrary languages and binaries run safely (Lambda's own design), and the GB-second meter alone overcharges the I/O-bound work that dominates function traffic, which is why Cloudflare bills CPU and Vercel split its meter. Isolates and Wasm are the only walls that start fast enough to run per request at the edge, and they're safe to offer only with the language restrictions and the extra process layers Cloudflare documents.
+My default for a provider building a function product is two products, not one: regional functions in Firecracker microVMs, billed per request plus a split meter (active CPU plus memory held), with snapshots and a warm pool for cold starts; and an edge tier on isolates or Wasm for request-path code, billed on CPU time. A microVM per slot is what lets arbitrary languages and binaries run safely (Lambda's own design), and the GB-second meter alone overcharges the I/O-bound work that dominates function traffic, which is why Cloudflare bills CPU and Vercel split its meter. Isolates and Wasm are the only walls that start fast enough to run per request at the edge, and they're safe to offer only with the language restrictions and the extra process layers Cloudflare documents.
 
 As a customer, I'd put event glue and APIs on the regional functions of the cloud that holds the data, move I/O-heavy request handling to a CPU-metered edge runtime, and leave anything that runs longer than a few minutes or needs more than a few gigabytes to a serverless container.
 

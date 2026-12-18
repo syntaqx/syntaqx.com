@@ -8,9 +8,9 @@ part = "Properties, Owners and Investors"
 tags = ["property-tech", "budgeting", "capital-projects", "job-costing", "fixed-assets"]
 +++
 
-Every autumn, a property manager writes down what next year will look like, line by line, and the owner holds them to it. The budget is not a spreadsheet exercise that ends in December: it's the authority the manager spends under all year, the baseline every monthly variance report is measured against, the starting point of the valuation the owner's lender and investors see, and, under many management agreements, a contractual deadline with a tolerance for overspending. Capital projects sit beside it: replacing a roof, renovating units to raise rents, building a clubhouse. They're budgeted, contracted, invoiced, funded (sometimes by a lender, one draw at a time), and finally recorded as assets that depreciate for decades.
+Every autumn, a property manager writes down what next year will look like, line by line, and the owner holds them to it. The budget doesn't end in December. It's the authority the manager spends under all year, the baseline for every monthly variance report, the starting point of the valuation the owner's lender and investors see, and, under many management agreements, a contractual deadline with a tolerance for overspending. Capital projects sit beside it: replacing a roof, renovating units to raise rents, building a clubhouse. They're budgeted, contracted, invoiced, funded (sometimes by a lender, one draw at a time), and finally recorded as assets that depreciate for decades.
 
-This chapter covers the planning and building side of the owner's money: the annual budget cycle and how budgets are built from the property's own data, reforecasts and variance, multi-year pro formas, allocating shared costs, the line between a repair and a capital improvement, job costing for projects, renovations that take units offline, lender draws and lien waivers, replacement reserves, and the fixed asset register. The manager's approval limits come from [Owners & Management Agreements](/books/property-tech/owners-and-management-agreements#the-management-agreement); the ledger these post to is in [Trust Accounting & the General Ledger](/books/property-tech/trust-accounting).
+This chapter covers that planning and building side of the owner's money, from the annual budget cycle through job costing, lender draws, reserves and the fixed asset register. The manager's approval limits come from [Owners & Management Agreements](/books/property-tech/owners-and-management-agreements#the-management-agreement); the ledger these post to is in [Trust Accounting & the General Ledger](/books/property-tech/trust-accounting).
 
 ## How the Platforms Do It
 
@@ -61,7 +61,7 @@ A **reforecast** is actuals for closed months plus a new forecast for the rest o
 
 ## Pro Formas
 
-A **pro forma** is a multi-year projection of a property's operations and capital, used to buy, refinance or sell it, and to value it ([Valuations](/books/property-tech/investors-and-asset-management#valuations)). It's built like a budget at lower resolution (years rather than months, drivers rather than contracts) and adds a capital plan, debt service, and, for a sale, an exit value. Entrata's version runs 2 to 10 years from live ledger data. The platform's job is to keep the assumptions explicit (rent growth, expense growth, occupancy, capital spending, cap rate at exit) and versioned, so that an acquisition's underwriting can be compared with what actually happened three years later, which is the comparison asset managers and investors ask for.
+A **pro forma** is a multi-year projection of a property's operations and capital, used to buy, refinance or sell it, and to value it ([Valuations](/books/property-tech/investors-and-asset-management#valuations)). It's built like a budget at lower resolution (years rather than months, drivers rather than contracts) and adds a capital plan, debt service, and, for a sale, an exit value. Entrata's version runs 2 to 10 years from live ledger data. The platform's job is to keep the assumptions explicit (rent growth, expense growth, occupancy, capital spending, cap rate at exit) and versioned. Asset managers and investors will ask how an acquisition's underwriting compares with what actually happened three years later, and versioned assumptions are what let you answer.
 
 ## Allocations and Shared Costs
 
@@ -112,7 +112,7 @@ Renovations and new construction are often financed by a lender that funds the w
 - **Lien waivers** from contractors and suppliers.
 - **The owner's certification** and, at the lender's option, an inspector's confirmation of percent complete.
 
-**Lien waivers** exist because a contractor or supplier who isn't paid can file a mechanic's lien against the property. Waivers come in kinds: conditional (effective only when the payment clears) or unconditional, and progress (through a date) or final. Their form and legal effect are matters of state law, so the form is chosen per state, and a draw that pays a contractor should collect the conditional waiver for this payment and the unconditional waiver for the last one. The platform tracks, per contract and per payment, which waiver is due, which was received, its kind, its through date and its amount, and refuses to release retention without a final waiver.
+**Lien waivers** exist because a contractor or supplier who isn't paid can file a mechanic's lien against the property. A waiver is conditional (effective only when the payment clears) or unconditional, and progress (through a date) or final. Form and legal effect are matters of state law, so the form is chosen per state. A draw that pays a contractor should collect the conditional waiver for this payment and the unconditional waiver for the last one. The platform tracks, per contract and per payment, which waiver is due, which was received, its kind, its through date and its amount, and refuses to release retention without a final waiver.
 
 ## Replacement Reserves
 
@@ -128,7 +128,7 @@ An owner's own operating reserve under the management agreement is a different t
 
 ## Fixed Assets
 
-Capitalized costs become **fixed assets**, each with a cost, a placed-in-service date, a location (property, building, unit) and a component. For US tax purposes, IRS Publication 527 says residential rental buildings (where 80% or more of gross rental income comes from dwelling units) are depreciated over 27.5 years under the general depreciation system, improvements are depreciated as separate property items over the period that would apply to the original property, and land is not depreciable. Book depreciation follows the owner's accounting policy and can differ.
+Capitalized costs become **fixed assets**, each with a cost, a placed-in-service date, a location (property, building, unit) and a component. For US tax, IRS Publication 527 sets the rules: residential rental buildings (where 80% or more of gross rental income comes from dwelling units) are depreciated over 27.5 years under the general depreciation system; improvements are depreciated as separate property items over the period that would apply to the original property; and land is not depreciable. Book depreciation follows the owner's accounting policy and can differ.
 
 The register matters operationally as well as for tax:
 

@@ -10,9 +10,11 @@ tags = ["logistics", "migration", "cutover", "edi", "wms", "erp"]
 
 A logistics system is replaced while freight keeps moving. A broker switching TMS has loads on the road that were tendered in the old system, carriers waiting to be paid from it, and shippers sending 204s to an address it owns. A distributor switching WMS has inventory on every shelf whose location, lot and license plate live only in the old system's database, and trucks arriving tomorrow with ASNs the old system acknowledged. A manufacturer switching ERP has open purchase orders with suppliers, open sales orders with customers, inventory valued at a cost the new system must agree with, and a month-end close that doesn't move. And every trading partner, carrier API and visibility network the old system talked to has to be connected again, tested, and switched without a day of missed tenders or duplicate invoices.
 
-Public filings show what a bad cutover costs. Lamb Weston said its North American ERP transition "temporarily reduced the visibility of finished goods inventories located at distribution centers," and it estimated the transition reduced net sales by "approximately $135 million" and net income by "approximately $72 million" in its fiscal third quarter of 2024. CONMED said its fourth quarter 2022 results were "significantly disrupted by the implementation of a new warehouse management system." Lands' End attributed an 8.5% revenue decline in its first quarter of fiscal 2026 "primarily" to "the rollout of a new warehouse management system and the deliberate pacing of shipments as the distribution centers ramped back to normal capacity." This chapter covers why replacements fail, choosing a cutover strategy, the TMS, WMS and ERP cutovers, re-onboarding partners, EDI cutover and parallel runs, data migration with ID maps and reconciliation, and rollback. It extends `documents`, uses the `external_refs` that `parties` and `facilities` already carry, and adds `migration_runs`, `migration_id_maps`, `migration_reconciliations`, `partner_cutovers` and `edi_dual_run_diffs`.
+Public filings show what a bad cutover costs. Lamb Weston said its North American ERP transition "temporarily reduced the visibility of finished goods inventories located at distribution centers," and it estimated the transition reduced net sales by "approximately $135 million" and net income by "approximately $72 million" in its fiscal third quarter of 2024. CONMED said its fourth quarter 2022 results were "significantly disrupted by the implementation of a new warehouse management system." Lands' End attributed an 8.5% revenue decline in its first quarter of fiscal 2026 "primarily" to "the rollout of a new warehouse management system and the deliberate pacing of shipments as the distribution centers ramped back to normal capacity."
 
-The general method (strangling instead of rewriting, big bang or phased or parallel, crosswalks, loading with side effects off, dark launches, reconciliation, rollback windows and archives) is the playbook's [Replacing a System](/docs/architecture/replacing-systems), and this chapter states each rule once and links it. The store version is the Commerce volume's [Replatforming & Migration](/books/commerce/replatforming), whose [Cutover Plans](/books/commerce/replatforming#cutover-plans) and [Validation and Reconciliation](/books/commerce/replatforming#validation-and-reconciliation) have the same shape with different objects.
+This chapter covers why replacements fail, choosing a cutover strategy, the TMS, WMS and ERP cutovers, re-onboarding partners, EDI cutover and parallel runs, data migration with ID maps and reconciliation, and rollback. It extends `documents`, uses the `external_refs` that `parties` and `facilities` already carry, and adds `migration_runs`, `migration_id_maps`, `migration_reconciliations`, `partner_cutovers` and `edi_dual_run_diffs`.
+
+The general method (strangling instead of rewriting, big bang or phased or parallel, crosswalks, loading with side effects off, dark launches, reconciliation, rollback windows and archives) is the playbook's [Replacing a System](/docs/architecture/replacing-systems); this chapter states each rule once and links it. The store version is the Commerce volume's [Replatforming & Migration](/books/commerce/replatforming), whose [Cutover Plans](/books/commerce/replatforming#cutover-plans) and [Validation and Reconciliation](/books/commerce/replatforming#validation-and-reconciliation) have the same shape with different objects.
 
 ## How the Platforms Do It
 
@@ -35,7 +37,7 @@ Three patterns run through the table:
 
 ## Why Replacements Fail
 
-From the filings above and the method in the playbook, the failures fall into a few kinds:
+The filings and the playbook point to five kinds of failure:
 
 - **Inventory the new system can't see or doesn't trust.** Balances migrated without a count, locations mapped wrong, lots or license plates dropped: the WMS directs a picker to an empty slot, the ERP promises stock it can't find, and the order waits. Lamb Weston's lost visibility of finished goods at distribution centers is this failure at ERP level.
 - **Open work dropped between systems.** A load tendered in the old TMS and delivered after cutover belongs to neither unless someone decided which; an ASN acknowledged by the old WMS is unknown to the new one when the truck arrives.
@@ -56,7 +58,13 @@ The options and their costs are [Big Bang, Phased or Parallel](/docs/architectur
 | **ERP** | A legal entity or a plant | Books close by entity; MRP plans by plant | Intercompany orders and transfers between migrated and unmigrated entities |
 | **EDI** | One trading partner at a time | Each partner has its own maps, IDs and certification | Partners on the new system while the system behind them is still the old one |
 
-My rules for the calendar: never cut over a WMS or TMS in the weeks before a customer's peak (for a retail distributor, the run-up to the holidays; for a produce shipper, its harvest), never cut over an ERP in the days around a period close, and never move a broker's or shipper's TMS during the annual bid when lane rates are being loaded. A big bang is right only when the business is one cohort anyway (a single warehouse, a small brokerage), and then it gets a full rehearsal (a mock cutover with real data, timed) and a written go or no-go decision, the "well-informed go/no-go decision" Microsoft's guide says its go-live readiness assessments exist to support.
+My rules for the calendar:
+
+- Never cut over a WMS or TMS in the weeks before a customer's peak (for a retail distributor, the run-up to the holidays; for a produce shipper, its harvest).
+- Never cut over an ERP in the days around a period close.
+- Never move a broker's or shipper's TMS during the annual bid, when lane rates are being loaded.
+
+A big bang is right only when the business is one cohort anyway (a single warehouse, a small brokerage). Then it gets a full rehearsal (a mock cutover with real data, timed) and a written go or no-go decision, the "well-informed go/no-go decision" Microsoft's guide says its go-live readiness assessments exist to support.
 
 ## TMS Cutover
 

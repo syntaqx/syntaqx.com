@@ -53,7 +53,7 @@ When you buy rather than build, ask each vendor four questions: which entities a
 The record shape is the playbook's ([What a Record Holds](/docs/building-blocks/audit-trails#what-a-record-holds)): typed actor, before and after values, two timestamps, source, reason and the rules in force. Field work stresses three parts of it.
 
 - **Where means GPS.** A field event carries the device's position and its accuracy, not just an IP address. "Were you even here?" is the first question in a service dispute, and a position with a 2,000-meter accuracy radius answers it differently from one at 8 meters.
-- **When means two clocks.** The device records when it happened; the server records when it arrived. Offline work makes them differ by hours, and both matter. Minnesota, for one, requires a structural pest control application record to be completed no later than five days after the application, so the clock starts at the application time the device recorded, and the server's arrival time shows whether the record made it.
+- **When means two clocks.** The device records when it happened; the server records when it arrived. Offline work makes them differ by hours, and both matter. Minnesota, for one, requires a structural pest control application record to be completed no later than five days after the application. That clock starts at the application time the device recorded, and the server's arrival time shows whether the record made it.
 - **Who includes rules that ran.** FieldRoutes marks system changes with employee ID 0. Better is a typed actor that distinguishes a trigger rule, a scheduled job, an import, an AI agent and support staff acting for a user ([Typed Actors](/docs/building-blocks/audit-trails#typed-actors)).
 
 A manager correcting a technician's clock-out, the edit that wage claims turn on:
@@ -85,7 +85,7 @@ Capture follows the playbook: an application audit entry in the same transaction
 
 ![Every write produces an audit record in the same transaction: the application writes the business change and an audit entry with actor and reason, while row-level capture records before and after values. Both feed an append-only audit store that chains each record to the previous one by hash, then a write-once archive with retention by record type and legal holds. Reads of sensitive data are logged into the same store, and exports for an inspection or lawsuit come from it with a manifest of hashes.](/diagrams/fo-audit-trails-and-records-capture.svg "Two capture layers, one append-only store. Application entries carry intent and actor; row-level capture guarantees nothing is missed; the archive makes the history tamper-evident and holdable.")
 
-The field-specific rule is that the technician app uploads its own events with `device_recorded_at`, a sequence number and location, and the server adds `received_at`; how sync and conflict resolution work is in [Offline-First Sync](/docs/building-blocks/offline-sync) and [The Technician App](/books/field-operations/technician-app).
+The field-specific rule: the technician app uploads its own events with `device_recorded_at`, a sequence number and location, and the server adds `received_at`. How sync and conflict resolution work is in [Offline-First Sync](/docs/building-blocks/offline-sync) and [The Technician App](/books/field-operations/technician-app).
 
 ## Snapshot What Changes Underneath You
 
@@ -102,13 +102,13 @@ A record that points at mutable data changes when the data does, so field record
 
 The evidence list for a signature (the document as presented and its hash, the consent record, signer identity evidence, timestamps, device, event trail, provider certificate and delivery) is in [Electronic Signatures & Records](/docs/compliance/electronic-signatures#what-the-evidence-holds). Two things are specific to the field.
 
-**Consent before the cooling-off notice.** A door-to-door sale requires the cancellation notice in writing. Delivering it electronically needs the consumer's prior consent under ESIGN, given in a way that shows they can open the electronic form that will be used, so the consent comes first in the signing flow and its record keeps the disclosure version, the channel it was demonstrated on and the time ([Consumer Consent Comes First](/docs/compliance/electronic-signatures#consumer-consent-comes-first), [Signing the Agreement](/books/field-operations/signing-the-agreement)).
+**Consent before the cooling-off notice.** A door-to-door sale requires the cancellation notice in writing. Delivering it electronically needs the consumer's prior consent under ESIGN, given in a way that shows they can open the electronic form that will be used. So the consent comes first in the signing flow, and its record keeps the disclosure version, the channel it was demonstrated on and the time ([Consumer Consent Comes First](/docs/compliance/electronic-signatures#consumer-consent-comes-first), [Signing the Agreement](/books/field-operations/signing-the-agreement)).
 
 **Location and the rep's device.** A sale signed on the rep's tablet on the customer's porch is evidence of where the sale happened, which decides whether the Cooling-Off Rule applies. Record the device's GPS position and accuracy at signing, the rep who held the device, and the device ID, alongside the server timestamp.
 
 ## Retention by Record Type
 
-Retention is a schedule keyed by record type, with the longest applicable rule winning and clocks that start at different events; the mechanics (trigger dates, schedules as data, legal holds) are in [Retention Schedules by Record Type](/docs/building-blocks/data-retention#retention-schedules-by-record-type). The field records and their federal and sample state minimums:
+Retention is a schedule keyed by record type: the longest applicable rule wins, and clocks start at different events. The mechanics (trigger dates, schedules as data, legal holds) are in [Retention Schedules by Record Type](/docs/building-blocks/data-retention#retention-schedules-by-record-type). The field records and their federal and sample state minimums:
 
 | Record | Minimum | Rule |
 | ------ | ------- | ---- |

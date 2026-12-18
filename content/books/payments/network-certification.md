@@ -39,7 +39,7 @@ Every processor that exposes a host interface, rather than a modern REST API, ce
 
 ## Card Network Certification
 
-An acquirer processor, one that connects directly to the networks, certifies its host with each of them. The U.S. Payments Forum's testing white paper (version 5.0, September 2023) describes the shape, and says host testing is done once per platform, and again for any new acquirer processor endpoint:
+An acquirer processor, one that connects directly to the networks, certifies its host with each of them. Host testing is done once per platform, and again for any new acquirer processor endpoint, according to the U.S. Payments Forum's testing white paper (version 5.0, September 2023):
 
 - **Mastercard's Network Interface Validation (NIV)** validates the interface between the customer's host and Mastercard's network "with particular emphasis" on ISO 8583 interfaces and on contact and contactless chip transactions, covering authorization and clearing. Mastercard's project team picks the test cases for the session, reviews the simulator logs, and confirms a pass with a Testing Acknowledgement Notification letter that later projects can cite as proof.
 - **Visa's acquirer host certification** validates full chip data (field 55 and the related fields) in V.I.P. authorization and full financial messages, for contact and contactless, on each unique host platform, using Visa's host test scripts and a production-ready chip device. Level 3 terminal testing has to be done before host testing can begin.
@@ -48,13 +48,18 @@ Each network's simulator (Mastercard's Authorization Simulator, for one) becomes
 
 ## Card-Present: EMV Levels 1, 2 and 3
 
-A terminal certifies in three layers, which EMVCo defines and which are worth knowing by name because every terminal conversation uses them:
+A terminal certifies in three layers, defined by EMVCo. Every terminal conversation uses them by name:
 
 - **Level 1** covers the hardware: the electrical, mechanical and radio interfaces between the card and the device.
 - **Level 2** covers the software kernel that runs the EMV contact and contactless logic. EMVCo approves Levels 1 and 2 together as "Terminal Type Approval", and this is the terminal vendor's job.
 - **Level 3** validates the device integrated with its acceptance infrastructure, end to end through your host to the network. It's the acquirer's job, and it's where your software lives.
 
-Level 3 is network by network, but the tooling has converged. EMVCo defined an L3 testing framework: it qualifies third-party test tools, and each network ships its test cases and card images to those tools in one standard format, so one tool can run every network's tests. Visa's own toolkits, the Acquirer Device Validation Toolkit (ADVT) for contact and CDET for contactless, were the long-standing way to do it; in January 2021 Visa made its EMV-format L3 test files the production route outside the US, keeping the old toolkits as a secondary option during the transition, while US testing still referenced the US versions of ADVT and CDET. Under the framework, Visa testing runs on an EMVCo-qualified, Visa-confirmed tool against a host connected to Visa's certification service or a Visa-confirmed simulator, and Visa issues no letter of approval: the confirmation email from its Chip Compliance Reporting Tool is the evidence. Mastercard's Terminal Integration Process (M-TIP) tests each combination of Level 2 kernel and payment application intended for the field, on EMVCo-qualified L3 tools, and only after the host has passed NIV. Either way, the trigger to test again is change: new hardware, a new kernel, new payment software, a configuration change that affects the payment application, or a change to how chip data travels between terminal, acquirer and network. [Card-Present Payments](/books/payments/card-present) covers what those terminals do.
+Level 3 is network by network, but the tooling has converged. EMVCo defined an L3 testing framework that qualifies third-party test tools. Each network ships its test cases and card images to those tools in one standard format, so one tool can run every network's tests.
+
+- **Visa.** Its own toolkits, the Acquirer Device Validation Toolkit (ADVT) for contact and CDET for contactless, were the long-standing route. In January 2021 Visa made its EMV-format L3 test files the production route outside the US, keeping the old toolkits as a secondary option during the transition, while US testing still referenced the US versions of ADVT and CDET. Under the framework, Visa testing runs on an EMVCo-qualified, Visa-confirmed tool against a host connected to Visa's certification service or a Visa-confirmed simulator. Visa issues no letter of approval: the confirmation email from its Chip Compliance Reporting Tool is the evidence.
+- **Mastercard.** Its Terminal Integration Process (M-TIP) tests each combination of Level 2 kernel and payment application intended for the field, on EMVCo-qualified L3 tools, and only after the host has passed NIV.
+
+Either way, the trigger to test again is change: new hardware, a new kernel, new payment software, a configuration change that affects the payment application, or a change to how chip data travels between terminal, acquirer and network. [Card-Present Payments](/books/payments/card-present) covers what those terminals do.
 
 ## 3-D Secure and Tokens
 

@@ -9,7 +9,7 @@ tags = ["banking", "lending", "embedded-finance", "merchant-cash-advance", "plat
 
 A payment processor knows more about a small merchant's business than any bank the merchant has ever applied to: every sale, every refund, every chargeback, how many customers come back, and whether this month is better than last. It also controls the merchant's money on its way out, because sales settle into the processor's books before they're paid out. Put those two facts together and lending becomes a feature: offer a sum sized to the merchant's sales, collect by keeping a percentage of each day's payout, and never send a bill. Shopify, Stripe, Square, PayPal and the software platforms behind restaurants, salons and delivery couriers all do some version of it. Few of them are the lender. A bank partner (or, for Square, its own industrial bank) makes the loan, a specialist may buy receivables instead of lending, and the platform's role is the offer, the data and the withholding.
 
-This chapter covers who does what in an embedded lending program, how offers come from processing data, withholding from payouts and the minimums and milestones behind it, loans and merchant cash advances on one engine, the state commercial financing disclosure laws, and how a platform or provider records it. The products themselves (term loans, lines, MCAs, the purchase-or-loan question) are in [Small Business Lending](/books/banking-and-lending/small-business-lending); the payout mechanics it rides on are the Payments volume's [Payouts & Settlement](/books/payments/payouts-and-settlement); the platform structure is [Software Platforms](/books/payments/software-platforms).
+This chapter covers who does what in an embedded lending program, how processing data becomes an offer, withholding from payouts and the minimums and milestones behind it, loans and merchant cash advances on one engine, the state commercial financing disclosure laws, and how a platform or provider records it all. The products themselves (term loans, lines, MCAs, the purchase-or-loan question) are in [Small Business Lending](/books/banking-and-lending/small-business-lending); the payout mechanics it rides on are the Payments volume's [Payouts & Settlement](/books/payments/payouts-and-settlement); the platform structure is [Software Platforms](/books/payments/software-platforms).
 
 ## How the Platforms Do It
 
@@ -51,7 +51,7 @@ Business credit offered this way is credit under the Equal Credit Opportunity Ac
 
 ## Withholding From Payouts
 
-The processor withholds a fixed percentage of each transaction (Stripe calls it the **repayment rate**) before the merchant's share is paid out, and applies it to the loan. Mechanically, this is a deduction on the payout, posted as its own ledger entry against the merchant's balance, exactly as the platform's own fees are ([Fees Are Separate Entries](/books/payments/payouts-and-settlement#fees-are-separate-entries)). In the lender's books, each withholding on a loan is a `loan_payments` row with `method = 'payout_withholding'`, allocated like any other payment; on an MCA it's a remittance `transactions` row against the purchase account.
+The processor withholds a fixed percentage of each transaction (Stripe calls it the **repayment rate**) before the merchant's share is paid out, and applies it to the loan. It's a deduction on the payout, posted as its own ledger entry against the merchant's balance, exactly as the platform's own fees are ([Fees Are Separate Entries](/books/payments/payouts-and-settlement#fees-are-separate-entries)). In the lender's books, each withholding on a loan is a `loan_payments` row with `method = 'payout_withholding'`, allocated like any other payment; on an MCA it's a remittance `transactions` row against the purchase account.
 
 The design questions are about what a withholding competes with:
 
@@ -81,7 +81,7 @@ A merchant accepts $20,000 with a $2,000 flat fee: $22,000 to repay at a 15% rep
 | 121 to 180 | $60,000 | $9,000 | $3,000 | $0 | $1,000 |
 | 181 to 187 | about $7,000 | $1,000 | | | $0 |
 
-Projected from its history, the loan would have been repaid in 147 days, an estimated APR of 47.9%; it was actually repaid in 187 days, a realized APR of 37.1%. Both APRs discount daily payments to the $20,000 advanced on a 365-day year; the figures are my arithmetic and the terms illustrative. The flat fee is fixed in dollars, so a slower repayment costs the merchant less per year, and the provider's yield falls with it. That gap between estimated and realized APR is why New York's disclosure law makes a provider that projects its own sales volume (rather than using the merchant's history) report estimated APRs against the actual ones every year.
+Projected from its history, the loan would have been repaid in 147 days, an estimated APR of 47.9%; it was actually repaid in 187 days, a realized APR of 37.1%. Both APRs discount daily payments to the $20,000 advanced on a 365-day year; the figures are my arithmetic and the terms illustrative. Because the flat fee is fixed in dollars, a slower repayment costs the merchant less per year, and the provider's yield falls with it. That gap between estimated and realized APR is why New York makes a provider that projects its own sales volume (rather than using the merchant's history) report estimated APRs against actual ones every year.
 
 ## Loans and Advances on One Engine
 
@@ -100,7 +100,7 @@ My rule: the engine that computes and posts withholdings knows nothing about the
 
 ## State Commercial Financing Disclosure Laws
 
-Business credit has no Truth in Lending Act, and since 2022 a growing set of states has written their own disclosure rules for commercial financing, aimed first at MCAs. They differ on the point that matters most to a provider: whether the disclosure must include an annual percentage rate.
+Business credit has no Truth in Lending Act, and since 2022 a growing set of states has written its own disclosure rules for commercial financing, aimed first at MCAs. They differ on the point that matters most to a provider: whether the disclosure must include an annual percentage rate.
 
 | State | Law | In effect | Covers | Ceiling | APR | Registration | Notable |
 | --- | --- | --- | --- | --- | --- | --- | --- |

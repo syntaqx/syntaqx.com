@@ -32,7 +32,7 @@ The sections that follow give each row its sources and caveats.
 
 ## Steam
 
-Valve's Steamworks documentation states the costs of getting onto Steam plainly. Steam Direct charges "$100 USD (or equivalent)" for each new app, non-refundable, and "recoupable in the payment made after your product has at least $1,000.00 Adjusted Gross Revenue." The revenue share isn't stated on those pages; TechCrunch's report of Valve's "New Revenue Share Tiers" announcement (3 December 2018) gives the tiers: "30 percent cut on sales under $10 million, then a 25 percent cut on sales between $10 million and $50 million, then a 20 percent cut on sales above $50 million." Contemporary reports disagreed on whether the lower rates apply to all sales once a threshold is crossed or only to sales above it, so confirm with your distribution agreement before modeling revenue above $10 million.
+Steam Direct charges "$100 USD (or equivalent)" for each new app, non-refundable, and "recoupable in the payment made after your product has at least $1,000.00 Adjusted Gross Revenue." Valve's pages don't state the revenue share. TechCrunch's report of Valve's "New Revenue Share Tiers" announcement (3 December 2018) gives it: "30 percent cut on sales under $10 million, then a 25 percent cut on sales between $10 million and $50 million, then a 20 percent cut on sales above $50 million." Reports at the time disagreed on whether the lower rates apply to all sales once a threshold is crossed or only to sales above it, so confirm with your distribution agreement before modeling revenue above $10 million.
 
 Steam's microtransaction model is the clearest example of a store that is the seller. Its documentation says "Steam is providing services as a payment processor" and "Steam customers can only make purchases from the Steam Wallet", through the microtransaction API. The flow, from the implementation guide:
 
@@ -51,7 +51,7 @@ Epic's announcement of 1 May 2025, as quoted by GameFromScratch, set the terms: 
 
 ## Microsoft Store and Xbox
 
-Microsoft publishes its store terms. The Microsoft Store App Developer Agreement version 8.11 (published 17 March 2026, effective 17 April 2026) sets the Store Fee in Section 6(b):
+Microsoft publishes its store terms: the Microsoft Store App Developer Agreement version 8.11 (published 17 March 2026, effective 17 April 2026) sets the Store Fee in Section 6(b):
 
 - "Fifteen percent (15%) of Net Receipts for any Apps" not listed under the 30% rule.
 - "Twelve percent (12%) of Net Receipts for any Games (and any in-App Products in such Games)" not listed under the 30% rule.
@@ -97,7 +97,7 @@ The seven-day window is an attribution requirement. To pay the right commission,
 
 ## Google Play
 
-Google Play changed its fee structure in 2026. Its service-fee page, as of October 2026, describes a new structure in Australia, the EEA, Japan, the UK and the US. Whether a player counts as a new or existing install depends on their first install or update relative to the regional rollout date: 30 June 2026 for the EEA, UK and US, and 30 September 2026 for Australia and Japan.
+Google Play's service-fee page, as of October 2026, describes a new fee structure introduced in 2026 in Australia, the EEA, Japan, the UK and the US. Whether a player counts as a new or existing install depends on their first install or update relative to the regional rollout date: 30 June 2026 for the EEA, UK and US, and 30 September 2026 for Australia and Japan.
 
 | Transaction | New installs | Existing installs |
 | --- | --- | --- |
@@ -159,7 +159,13 @@ My default: keep store billing in the game and offer the web store as a link whe
 
 ## Regional Pricing
 
-A game priced at $59.99 everywhere is unaffordable in much of the world and invites key resellers to arbitrage the gap. Stores provide tools; the policy is yours. Steam's pricing documentation offers three conversion methods for suggested regional prices: "Exchange rate conversion only", "Purchasing power conversion only", using "public data about the purchasing power of customers within a given country and/or region", and "Multi-variable conversion", which also weighs comparable entertainment costs. Steam's rules are the kind every pricing system ends up needing:
+A game priced at $59.99 everywhere is unaffordable in much of the world and invites key resellers to arbitrage the gap. Stores provide tools; the policy is yours. Steam's pricing documentation offers three conversion methods for suggested regional prices:
+
+- "Exchange rate conversion only".
+- "Purchasing power conversion only", using "public data about the purchasing power of customers within a given country and/or region".
+- "Multi-variable conversion", which also weighs comparable entertainment costs.
+
+Steam's rules are the kind every pricing system ends up needing:
 
 - Partners set prices, and Valve reviews initial prices and changes, "usually processed within one or two business days."
 - Prices should change only "after 30 days from release", and discounts generally can't start within 30 days of release.
@@ -167,7 +173,7 @@ A game priced at $59.99 everywhere is unaffordable in much of the world and invi
 - The base price "must be at least equivalent to Steam's Multi-Variable Conversion method for the $0.99 USD tier."
 - Where Steam has no local currency it prices in USD, with optional discounted USD region groups (USD_CIS, USD_LATAM, USD_MENA and USD_SASIA).
 
-So a price is a row keyed by product, store, currency or region, and validity range, with the reason for the price (conversion method, promotion) and the rule that cools it down: the `offer_prices` table in [Personalized Shops](/books/gaming/monetization#personalized-shops), with the cooldown and floor checked when a new row is proposed rather than when it goes live. In-game currency packs need the same per-region prices, and the item prices in currency stay the same everywhere, which is one reason games sell currency. Mismatches between a player's account country and payment currency are a fraud signal: Steam suggests comparing the wallet currency from `GetUserInfo` with the user's country, while noting that travel can explain a mismatch. Converting and storing both currencies is covered in [Multi-Currency](/docs/money/multi-currency).
+So a price is a row keyed by product, store, currency or region, and validity range, with the reason for the price (conversion method, promotion) and the rule that cools it down. That's the `offer_prices` table in [Personalized Shops](/books/gaming/monetization#personalized-shops); check the cooldown and floor when a new row is proposed rather than when it goes live. In-game currency packs need the same per-region prices, while item prices in currency stay the same everywhere, which is one reason games sell currency. Mismatches between a player's account country and payment currency are a fraud signal: Steam suggests comparing the wallet currency from `GetUserInfo` with the user's country, while noting that travel can explain a mismatch. Converting and storing both currencies is covered in [Multi-Currency](/docs/money/multi-currency).
 
 Whether a price includes tax is the other regional decision. EU and UK consumer prices are usually shown tax-inclusive, so a price that's identical across countries yields different net revenue as VAT rates differ ([VAT and GST on Digital Goods](/docs/money/sales-tax#vat-and-gst-on-digital-goods)).
 
@@ -187,7 +193,7 @@ Every store has a refund policy, and most of them put the decision with the stor
 
 Steam's policy also shows a rule worth knowing: "If you have been banned by VAC (the Valve Anti-Cheat system) on a game, you lose the right to refund that game." Store terms sit under consumer law, not over it: in Germany the Higher Regional Court of Frankfurt confirmed in January 2022 that the 14-day right of withdrawal applied to digital pre-orders that couldn't yet be played, and Nintendo changed its eShop order form in Germany and Norway.
 
-On your own web store, refunds are your policy within consumer law ([Refund Rights](/books/gaming/consumer-law-and-loot-boxes#refund-rights)), and chargebacks follow the card networks' timelines ([Disputes & Chargebacks](/books/payments/disputes-and-chargebacks)). The gaming twist is friendly fraud: a virtual item was delivered and used before the dispute arrives, so keep the evidence (the account, the device, the session, the grant and the play time after it) for the dispute ([Reason Codes Decide the Evidence](/books/payments/disputes-and-chargebacks#reason-codes-decide-the-evidence)). Revoke what the payment bought, never lock the account for disputing ([The FTC's Orders](/books/gaming/consumer-law-and-loot-boxes#the-ftc-s-orders)), and handle abuse through the penalty system. The clawback for items and currency already used is one algorithm for every store, in [Refunds, Chargebacks and Clawbacks](/books/gaming/economies-and-entitlements#refunds-chargebacks-and-clawbacks); on your own store you can also refund only the unspent part in the first place, which avoids the question.
+On your own web store, refunds are your policy within consumer law ([Refund Rights](/books/gaming/consumer-law-and-loot-boxes#refund-rights)), and chargebacks follow the card networks' timelines ([Disputes & Chargebacks](/books/payments/disputes-and-chargebacks)). The gaming twist is friendly fraud: the virtual item was delivered and used before the dispute arrives, so keep the evidence (the account, the device, the session, the grant and the play time after it) for the dispute ([Reason Codes Decide the Evidence](/books/payments/disputes-and-chargebacks#reason-codes-decide-the-evidence)). Revoke what the payment bought, but never lock the account for disputing ([The FTC's Orders](/books/gaming/consumer-law-and-loot-boxes#the-ftc-s-orders)); handle abuse through the penalty system. Clawing back items and currency already used is one algorithm for every store, in [Refunds, Chargebacks and Clawbacks](/books/gaming/economies-and-entitlements#refunds-chargebacks-and-clawbacks). On your own store you can sidestep the question by refunding only the unspent part in the first place.
 
 ## Taxes
 

@@ -65,7 +65,7 @@ CREATE TABLE support_tickets (
 
 ## Classify, Route, Answer
 
-Few studios publish support numbers. Riot's post on its support bot, "Blitzcrank Bot" (June 1, 2017), is the one with a full set: around 12,000 requests a day, responses taking up to 25 hours and resolution up to 3 days before automation, about 70% resolved at the first agent touch, and players picking the right issue category about 80% of the time. The drawing below keeps them as one dated baseline; the design rules after it rest on the helpdesk and bot platforms as well.
+Few studios publish support numbers. Riot's post on its support bot, "Blitzcrank Bot" (June 1, 2017), is the one with a full set: around 12,000 requests a day, responses taking up to 25 hours and resolution up to 3 days before automation, about 70% resolved at the first agent touch, and players picking the right issue category about 80% of the time. The drawing below treats them as one dated baseline; the design rules after it also draw on helpdesk and bot platforms.
 
 ![A dimensional drawing of a day of support requests in 2017: 12,000 requests pass intake and a per-language classifier and split into 2,400 routed or answered by a bot and 9,600 left for agents, above a timeline of one ticket before automation with first response up to 25 hours and resolution up to 72 hours.](/diagrams/gm-player-support-intake.svg "A fifth of the intake handled by a bot was the daily work of about 50 agents, and the slow part of a ticket was the queue before anyone answered.")
 
@@ -97,9 +97,7 @@ Language-model agents make the conversational part easier and the risks larger: 
 
 "I paid and didn't get it" and "I want my money back" are the tickets with money attached, and they're where support, the store and the [entitlements](/books/gaming/economies-and-entitlements) system meet.
 
-**Who refunds depends on who sold it.** A purchase on a console store, Steam or a mobile app store is the platform's transaction, under the platform's refund policy; the game finds out through the platform's notifications and has to revoke what it granted. A purchase in the game's own web store is yours. [Stores, Fees & Payments](/books/gaming/stores-and-payments) covers the stores and their notifications; support needs a view that shows, for any purchase, which store sold it, its state there and what was granted.
-
-**Platform policies set expectations.** Each store's refund rules are in [Stores, Fees & Payments](/books/gaming/stores-and-payments#refunds-and-chargebacks); what support needs is those rules in the help center, in the agent's macros, and in the purchase view, so an agent can say which store decides before the player asks the wrong one.
+**Who refunds depends on who sold it.** A purchase on a console store, Steam or a mobile app store is the platform's transaction, under the platform's refund policy; the game finds out through the platform's notifications and has to revoke what it granted. A purchase in the game's own web store is yours. [Stores, Fees & Payments](/books/gaming/stores-and-payments) covers the stores and their notifications. Support needs a view that shows, for any purchase, which store sold it, its state there and what was granted. It also needs each store's [refund rules](/books/gaming/stores-and-payments#refunds-and-chargebacks) in the help center, the agent's macros and that purchase view, so an agent can say which store decides before the player asks the wrong one.
 
 **Support applies the clawback rule; it doesn't invent one.** An agent's refund button calls the one algorithm in [Refunds, Chargebacks and Clawbacks](/books/gaming/economies-and-entitlements#refunds-chargebacks-and-clawbacks), with the policy for spent currency decided before launch; every grant, revocation and goodwill credit is an entitlement or [ledger](/books/gaming/economies-and-entitlements#wallets-are-ledgers) entry with a reason, never a balance edit. A chargeback is never by itself a reason to lock the account ([The FTC's Orders](/books/gaming/consumer-law-and-loot-boxes#the-ftc-s-orders)).
 
@@ -107,9 +105,9 @@ Language-model agents make the conversational part easier and the risks larger: 
 
 ## Account Recovery
 
-Account recovery is the ticket where support can do the most damage. Riot's bot post singles it out as a category worth its own classifier: at launch, it identified 52% of account recovery tickets with about 93% accuracy. Game accounts are shared, sold, forgotten and stolen, and their value (rare items, rank, years of purchases) makes them targets.
+Account recovery is the ticket where support can do the most damage, because support is the easiest way to take over an account. Game accounts are shared, sold, forgotten and stolen, and their value (rare items, rank, years of purchases) makes them targets: "I lost access, please change the email to this one" is the attacker's script as often as the owner's. Riot's bot post singles recovery out as a category worth its own classifier: at launch, it identified 52% of account recovery tickets with about 93% accuracy.
 
-The danger is that support is the easiest way to take over an account. "I lost access, please change the email to this one" is the attacker's script as often as the owner's. The rules in [Recovery Is the Real Login](/docs/security/authentication#recovery-is-the-real-login) apply, and [Accounts, Identity & Cross-Platform](/books/gaming/accounts-and-identity) covers how game accounts link to platform identities:
+The rules in [Recovery Is the Real Login](/docs/security/authentication#recovery-is-the-real-login) apply, and [Accounts, Identity & Cross-Platform](/books/gaming/accounts-and-identity) covers how game accounts link to platform identities:
 
 - **Self-service first.** Most recovery should never reach a person: reset through the verified email or phone, or sign in through a linked platform identity (console, Steam, mobile) that proves ownership on its own.
 - **Agents verify, they don't decide by sympathy.** Recovery by an agent uses evidence the attacker is unlikely to have: purchase receipts with transaction IDs, the original email, past payment details, devices and regions the account has used. Score the evidence against a written threshold, record what was checked, and require a second person for high-value accounts.
@@ -186,9 +184,7 @@ A weekly review of operations per agent against peers (grant value, grants to th
 
 ## Measuring Support
 
-The general set (response and resolution time as distributions, first-contact resolution, satisfaction, reopen rate) is in [Metrics](/docs/operations/customer-support#metrics). The 2017 figures above are one public baseline (a response tail of up to 25 hours, about 70% first-contact resolution for agents), and satisfaction split by resolver, bot or agent, is the measure that shows which answers to automate. The game-specific number is **contact rate per active player** around launches, patches and outages, joined to [telemetry](/books/gaming/telemetry), so a spike in "lost items" tickets after a patch reads as a bug report, not a staffing problem.
-
-That one is the most valuable. Support tickets are the best bug tracker a live game has, and the [live operations](/books/gaming/live-operations) team should see ticket volume by category on the same dashboard as crash rates.
+The general set (response and resolution time as distributions, first-contact resolution, satisfaction, reopen rate) is in [Metrics](/docs/operations/customer-support#metrics). The 2017 figures above are one public baseline (a response tail of up to 25 hours, about 70% first-contact resolution for agents), and satisfaction split by resolver, bot or agent, is the measure that shows which answers to automate. The game-specific number, and the most valuable, is **contact rate per active player** around launches, patches and outages, joined to [telemetry](/books/gaming/telemetry), so a spike in "lost items" tickets after a patch reads as a bug report, not a staffing problem. Support tickets are the best bug tracker a live game has, and the [live operations](/books/gaming/live-operations) team should see ticket volume by category on the same dashboard as crash rates.
 
 ## What This Means for the System You Build
 

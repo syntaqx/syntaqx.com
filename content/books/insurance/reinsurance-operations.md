@@ -108,9 +108,9 @@ What this asks of the ledger is the same as Schedule P: figures by counterparty 
 
 ## Renewals and Brokers
 
-Treaties renew on a few industry dates, and the operations calendar runs around them: the market's rate indexes are read at the January 1, April 1 and June and July renewals, and June 1 is Florida's, matching the Florida Hurricane Catastrophe Fund's contract year of June 1 to May 31 (Universal's and HCI's 2026-2027 programs both incepted June 1, 2026). The cycle for each: exposure snapshot and model runs ([Catastrophe Models & Their Regulators](/books/insurance/catastrophe-models)), a submission through the broker, quotes, the firm order terms, signed lines from each reinsurer, the contract wording, and loading the terms into the system before inception.
+Treaties renew on a few industry dates, and the operations calendar runs around them. The market's rate indexes are read at the January 1, April 1 and June and July renewals. June 1 is Florida's, matching the Florida Hurricane Catastrophe Fund's contract year of June 1 to May 31 (Universal's and HCI's 2026-2027 programs both incepted June 1, 2026). The cycle for each: exposure snapshot and model runs ([Catastrophe Models & Their Regulators](/books/insurance/catastrophe-models)), a submission through the broker, quotes, the firm order terms, signed lines from each reinsurer, the contract wording, and loading the terms into the system before inception.
 
-Price moves across the cycle. Guy Carpenter's US property catastrophe rate-on-line index, as Artemis reports it, fell 6.2% at January 1, 2025 and 6.7% by mid-year 2025, then 12% at January 1, 2026, 14% after April 1 and 16% after the June and July 2026 renewals, the largest annual decline for the index since 2014, leaving it about 22% below the 2024 peak and still about 62% above the 2017 low.
+Price moves across the cycle. Guy Carpenter's US property catastrophe rate-on-line index, as Artemis reports it, fell 6.2% at January 1, 2025 and 6.7% by mid-year 2025. It then fell 12% at January 1, 2026, 14% after April 1 and 16% after the June and July 2026 renewals, the index's largest annual decline since 2014. That leaves it about 22% below the 2024 peak and still about 62% above the 2017 low.
 
 ## How to Build It
 

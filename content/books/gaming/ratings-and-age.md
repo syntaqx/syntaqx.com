@@ -9,7 +9,7 @@ tags = ["gaming", "ratings", "esrb", "pegi", "coppa", "children", "parental-cont
 
 Every game that ships through a store carries an age rating, and every online game has to decide what it does when the player is a child. The two questions sound related and are handled by different people under different rules. A rating describes the **content** (violence, language, gambling themes) and, increasingly, the **interactive risks** (purchases, random items, chat). Children's privacy and safety law governs what the **service** does with a young player: what it collects, who they can talk to, what they can buy and who has to agree first.
 
-This chapter covers both from a game's point of view: the rating systems and their purchase labels (ESRB, PEGI and IARC, then China, Japan, South Korea, Brazil, Australia and Germany), the age signals platforms now pass to games, COPPA as it applies to games, the FTC's orders against game companies, the parental controls players already have on their consoles and PCs, and how to build ratings and age rules as data. The general law of children's privacy (COPPA's text, consent methods, the UK Children's Code, age assurance and state app-store laws) is in the playbook's [Children's Privacy & Age Assurance](/docs/compliance/childrens-privacy); this chapter links to it rather than repeating it. Loot box regulation beyond ratings is in [Loot Boxes & Consumer Law](/books/gaming/consumer-law-and-loot-boxes). Dates are as of October 2026, and none of this is legal advice.
+This chapter covers both from a game's point of view, ending with how to build ratings and age rules as data. The general law of children's privacy (COPPA's text, consent methods, the UK Children's Code, age assurance and state app-store laws) is in the playbook's [Children's Privacy & Age Assurance](/docs/compliance/childrens-privacy); this chapter links to it rather than repeating it. Loot box regulation beyond ratings is in [Loot Boxes & Consumer Law](/books/gaming/consumer-law-and-loot-boxes). Dates are as of October 2026, and none of this is legal advice.
 
 ## Two Kinds of Rule
 
@@ -61,7 +61,7 @@ PEGI differs from the ESRB on exactly the point the ESRB set aside: since 2026, 
 
 On October 6, 2026, PEGI announced that existing digital-only games rated PEGI 3, 7 or 12 with paid random items are being re-rated to **PEGI 16** with the "Paid random items" descriptor, across all storefronts that use PEGI ratings. PEGI's stated reason was to "avoid that our age ratings over time become inconsistent" as online games stay live for years.
 
-For a live game, that turns a monetization decision into a rating decision. A mobile game rated PEGI 7 that adds a paid gacha banner in Europe is now a PEGI 16 game, which changes who the stores will show it to and which parental control settings block it. A battle pass whose missions expire and take progress with them sits at PEGI 12 at least. The numbers are in the sheet below.
+For a live game, that turns a monetization decision into a rating decision. A mobile game rated PEGI 7 that adds a paid gacha banner in Europe is now a PEGI 16 game, which changes who the stores will show it to and which parental control settings block it. A battle pass whose missions expire and take progress with them sits at PEGI 12 at least.
 
 ![Age-line sheet: a horizontal age axis from 0 to 18 at 30 px a year, with one row per regime. COPPA marks a child as under 13; Utah's app-store law splits ages into child under 13, 13 to 15 and 16 to 17; the UK Children's Code treats everyone under 18 as a child; the FTC's HoYoverse order requires parental consent for loot boxes under 16; ESRB thresholds fall at 10, 13, 17 and 18; PEGI's at 3, 7, 12, 16 and 18, with 16 highlighted as the default for paid random items. A dimension chain gives A1 = 13, A2 = 3 and A3 = 2, closing to A0 = 18.](/diagrams/gm-ratings-and-age-lines.svg "The lines that matter fall at 13, 16 and 18. Store age as a band that can answer each regime's question, not as a single is-child flag.")
 
@@ -236,7 +236,7 @@ Evaluation takes every rule that matches the feature, the band and any jurisdict
 | Behavioral ads and third-party data sharing | Off (separate COPPA consent required) | Off | Off where DSA Article 28 applies |
 | Public profile and precise location | Off | Off by default | Off by default |
 
-That table is opinion, not law, and it's stricter than some regimes require. It's built to satisfy the strictest regimes in this chapter at once, so that a player's location doesn't have to be known precisely to be safe. Creators have their own age floors and payout rules, and content built by creators carries its own maturity labels ([Age Rules for Creators and Players](/books/gaming/creator-economies#age-rules-for-creators-and-players)).
+That table is opinion, not law. It's stricter than some regimes require because it satisfies the strictest regimes in this chapter at once, so that a player's location doesn't have to be known precisely to be safe. Creators have their own age floors and payout rules, and content built by creators carries its own maturity labels ([Age Rules for Creators and Players](/books/gaming/creator-economies#age-rules-for-creators-and-players)).
 
 ### Failing Safe
 

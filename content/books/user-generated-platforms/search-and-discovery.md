@@ -29,7 +29,7 @@ The pattern: **community search is three searches.** People search for content (
 
 The search index is a projection of the content tables, fed by their life-cycle events. The index engine (Elasticsearch, OpenSearch, Vespa, or a database's own full-text search at small scale) is a commodity; the platform builds what goes in, how it's ranked, and how fast it changes, which is the [Build, Buy or Rent](/books/user-generated-platforms/platform-landscape#build-buy-or-rent) default of building the ranking and renting the engine.
 
-What makes community search different is that **deletion latency is a safety property.** A removed post that stays searchable for an hour is still published for that hour. The pipeline rules:
+What sets community search apart is that **deletion latency is a safety property.** A removed post that stays searchable for an hour is still published for that hour. The pipeline rules:
 
 - **Index from events, not from polling.** `content.published`, `content.edited`, `content.removed`, `content.deleted` and `content.restored` from the outbox drive index updates ([Events & Async Messaging](/docs/architecture/events#the-transactional-outbox)), and so do changes that alter visibility without touching the item: a community going private or banned, an author's account suspended or closed, a label applied.
 - **Removals jump the queue.** Index updates that remove or hide documents go through a separate, higher-priority path than additions, with their own latency target and alert.
@@ -72,7 +72,7 @@ Translation changes the moderation surface. A translated post is a derived rende
 
 ## AI Answers over Community Content
 
-An AI answer engine retrieves threads relevant to a question and has a model compose an answer from them, with citations back to the threads. Reddit Answers is the reference case: tested from December 2024, upgraded with Google's Gemini through Vertex AI in April 2025, and integrated into Reddit's core search during 2025, with rollout to languages beyond English, per its 10-K. Reddit's licensing partnership with Google in February 2024 also included using Vertex AI to improve search on Reddit.
+An AI answer engine retrieves threads relevant to a question and has a model compose an answer from them, with citations back to the threads. Reddit Answers is the reference case: tested from December 2024, upgraded with Google's Gemini through Vertex AI in April 2025, and, per its 10-K, integrated into Reddit's core search during 2025, with rollout to languages beyond English. Reddit's licensing partnership with Google in February 2024 also included using Vertex AI to improve search on Reddit.
 
 The design rules follow from what can go wrong:
 

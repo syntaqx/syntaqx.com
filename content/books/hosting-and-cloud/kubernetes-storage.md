@@ -8,9 +8,15 @@ part = "Kubernetes"
 tags = ["kubernetes", "storage", "csi", "statefulsets", "operators", "backup"]
 +++
 
-Kubernetes was designed around workloads that can die and be replaced anywhere, and storage is the one thing that can't follow them. A pod rescheduled to another node arrives in seconds; the disk it was writing to is a block volume attached to one virtual machine in one zone, which has to be detached from the old node, attached to the new one, and mounted before the pod can start, and which can't move to another zone at all. Everything Kubernetes added for state (persistent volumes and claims, storage classes, StatefulSets, snapshots, the Container Storage Interface) exists to make that physical fact look like a declarative API, and every part of the abstraction leaks somewhere: in a pod stuck `Pending` because its volume is in the wrong zone, in a node that can't take another pod because it has run out of disk attachment slots, in a reclaim policy that deleted the data along with the claim.
+Kubernetes was designed around workloads that can die and be replaced anywhere, and storage is the one thing that can't follow them. A pod rescheduled to another node arrives in seconds. The disk it was writing to is a block volume attached to one virtual machine in one zone: it has to be detached from the old node, attached to the new one, and mounted before the pod can start, and it can't move to another zone at all. Everything Kubernetes added for state (persistent volumes and claims, storage classes, StatefulSets, snapshots, the Container Storage Interface) exists to make that physical fact look like a declarative API, and every part of the abstraction leaks somewhere: in a pod stuck `Pending` because its volume is in the wrong zone, in a node that can't take another pod because it has run out of disk attachment slots, in a reclaim policy that deleted the data along with the claim.
 
-For a provider the stakes are larger than for its customers. A claim in a customer's cluster creates a billable volume in the provider's block storage, through a driver the provider writes and ships as a managed add-on; the provider's per-instance attachment limits become the customer's scheduling limits; and a volume orphaned by a deleted cluster is the provider's to find, bill or credit. Providers that run customer workloads on Kubernetes themselves meet the hardest version of the problem: Gitpod, which ran developer environments on Kubernetes for six years, identified storage as "the crucial element" in why it left.
+For a provider the stakes are larger than for its customers:
+
+- A claim in a customer's cluster creates a billable volume in the provider's block storage, through a driver the provider writes and ships as a managed add-on.
+- The provider's per-instance attachment limits become the customer's scheduling limits.
+- A volume orphaned by a deleted cluster is the provider's to find, bill or credit.
+
+Providers that run customer workloads on Kubernetes themselves meet the hardest version of the problem: Gitpod, which ran developer environments on Kubernetes for six years, identified storage as "the crucial element" in why it left.
 
 This chapter covers the move from in-tree volume plugins to CSI, the claim, volume and class objects, binding and topology, provider CSI drivers and their per-node limits, StatefulSets, database and storage operators, backup and restore with Velero, and when state belongs outside the cluster. It links claims in [Kubernetes Architecture](/books/hosting-and-cloud/kubernetes-architecture)'s `clusters` to the `volumes` side table of [Storage: Block, File & Object](/books/hosting-and-cloud/storage#block-volumes), which owns volume types, snapshots and their billing. Backup policies and restores are [Backups, Restores & Migrations](/books/hosting-and-cloud/backups-and-migrations); managed databases as a product are [Managed Databases](/books/hosting-and-cloud/managed-databases); the playbook's [Disaster Recovery](/docs/operations/disaster-recovery) owns backup rules in general.
 
@@ -43,7 +49,9 @@ The Container Storage Interface took storage out of the tree. Its objective is f
 | **Controller** | The controller plugin, run anywhere | `CreateVolume`, `DeleteVolume`, `ControllerPublishVolume` (attach to a node, which "MUST NOT assume" it runs on that node), `ControllerUnpublishVolume`, `CreateSnapshot`, `ControllerExpandVolume` |
 | **Node** | The node plugin, a DaemonSet on every node | `NodeStageVolume` (format and mount once per node), `NodePublishVolume` (bind-mount into the pod), `NodeGetInfo` (the node's topology and how many volumes it can hold) |
 
-A volume moves through `CREATED` (after `CreateVolume`), `NODE_READY` (after `ControllerPublishVolume`), `VOL_READY` (after `NodeStageVolume`) and `PUBLISHED` (after `NodePublishVolume`), and back out in reverse. Kubernetes connects the API to these calls with sidecar containers that run beside the driver: the external-provisioner "watches the Kubernetes API server for `PersistentVolumeClaim` objects" and calls `CreateVolume`, or `DeleteVolume` when a claim with a delete policy goes; the external-attacher watches `VolumeAttachment` objects and calls `ControllerPublishVolume` and `ControllerUnpublishVolume`; the external-resizer, external-snapshotter, node-driver-registrar and livenessprobe cover expansion, snapshots, registration with the kubelet and health.
+A volume moves through `CREATED` (after `CreateVolume`), `NODE_READY` (after `ControllerPublishVolume`), `VOL_READY` (after `NodeStageVolume`) and `PUBLISHED` (after `NodePublishVolume`), and back out in reverse.
+
+Kubernetes connects the API to these calls with sidecar containers that run beside the driver. The external-provisioner "watches the Kubernetes API server for `PersistentVolumeClaim` objects" and calls `CreateVolume`, or `DeleteVolume` when a claim with a delete policy goes. The external-attacher watches `VolumeAttachment` objects and calls `ControllerPublishVolume` and `ControllerUnpublishVolume`. The external-resizer, external-snapshotter, node-driver-registrar and livenessprobe cover expansion, snapshots, registration with the kubelet and health.
 
 The dated path:
 
@@ -74,13 +82,16 @@ The fields with consequences:
 | Expansion | Stable 1.24, including in-use claims | Only up: no driver shrinks; AKS needs the disk detached to grow Standard and Premium SSD past 4 TiB |
 | Phases | `Available`, `Bound`, `Released`, `Failed` | A finalizer (storage object in use protection) keeps a claim used by a pod, and a volume bound to a claim, from being deleted |
 
-Snapshots follow the same split: a `VolumeSnapshotClass` names a driver and a `deletionPolicy`, a `VolumeSnapshot` in the namespace points at a claim, and a `VolumeSnapshotContent` is the provider snapshot. A snapshot can only seed a new claim; the API can't revert a claim in place, and it promises nothing about application consistency, so a database must be quiesced or its own backup used. On AKS, a snapshot class parameter chooses full or incremental Azure snapshots; on EKS, snapshots need the snapshot controller installed first. The provider snapshot itself, its storage and its bill are Storage: Block, File & Object's.
+Snapshots follow the same split: a `VolumeSnapshotClass` names a driver and a `deletionPolicy`, a `VolumeSnapshot` in the namespace points at a claim, and a `VolumeSnapshotContent` is the provider snapshot. A snapshot can only seed a new claim: the API can't revert a claim in place. It also promises nothing about application consistency, so a database must be quiesced or its own backup used. On AKS, a snapshot class parameter chooses full or incremental Azure snapshots; on EKS, snapshots need the snapshot controller installed first. The provider snapshot itself, its storage and its bill are Storage: Block, File & Object's.
 
 ## Binding, Topology and Attach Limits
 
-A zonal disk can only attach to a node in its zone. With `volumeBindingMode: Immediate`, the default when the field is unset, the volume is provisioned when the claim is created, "without knowledge of the Pod's scheduling requirements," which "may result in unschedulable Pods": the disk lands in one zone and the pod's affinity, taints or resources put it in another. `WaitForFirstConsumer` delays binding and provisioning until a pod using the claim is scheduled, so the volume is created where the scheduler put the pod, honoring its node selectors, affinity and tolerations. Two rules follow from the docs: don't set `nodeName` on such a pod, because it bypasses the scheduler and leaves the claim `Pending` (use a `kubernetes.io/hostname` node selector), and use `allowedTopologies` with `topology.kubernetes.io/zone` only to restrict classes to zones, as the replacement for the old `zone` and `zones` parameters.
+A zonal disk can only attach to a node in its zone. With `volumeBindingMode: Immediate`, the default when the field is unset, the volume is provisioned when the claim is created, "without knowledge of the Pod's scheduling requirements," which "may result in unschedulable Pods": the disk lands in one zone and the pod's affinity, taints or resources put it in another. `WaitForFirstConsumer` delays binding and provisioning until a pod using the claim is scheduled, so the volume is created where the scheduler put the pod, honoring its node selectors, affinity and tolerations. Two rules follow from the docs:
 
-Late binding fixes creation, not movement. Once created, the volume stays in its zone, so the pod that owns it can only ever be rescheduled into that zone; a zone outage strands it, and a cluster autoscaler has to add a node in that particular zone to run it. Zone-redundant disks, which AKS uses for its built-in classes in zonal clusters from 1.29, replicate synchronously across zones at a higher price.
+- Don't set `nodeName` on such a pod, because it bypasses the scheduler and leaves the claim `Pending`. Use a `kubernetes.io/hostname` node selector instead.
+- Use `allowedTopologies` with `topology.kubernetes.io/zone` only to restrict classes to zones, as the replacement for the old `zone` and `zones` parameters.
+
+Late binding fixes creation, not movement. Once created, the volume stays in its zone, so the pod that owns it can only ever be rescheduled into that zone. A zone outage strands it, and a cluster autoscaler has to add a node in that particular zone to run it. Zone-redundant disks, which AKS uses for its built-in classes in zonal clusters from 1.29, replicate synchronously across zones at a higher price.
 
 The attach limit is the other constraint the scheduler has to know. Every provider caps the volumes one machine can hold, and the cap is a property of its instance types:
 
@@ -89,7 +100,16 @@ The attach limit is the other constraint the scheduler has to know. Every provid
 - DigitalOcean allows 15 volumes per Droplet; Akamai between 8 and 64 per Linode, by memory.
 - From 1.37, a driver can set `preventPodSchedulingIfMissing` (beta, behind `VolumeLimitScaling`) so pods aren't placed on nodes where it isn't running yet; the default is off because Cluster Autoscaler may not account for CSI limits unless run with `--enable-csi-node-aware-scheduling=true`.
 
-Detach is the slowest step and the least visible. When a node dies or a volume is unmounted uncleanly, the attach/detach controller waits six minutes before force-detaching, which is why the EBS driver enables a PreStop hook by default to unmount cleanly during drains. Gitpod's list of reasons for leaving Kubernetes starts here: "unpredictable attachment and detachment timing, leading to unpredictable workspace startup times," reliability problems "especially noticeable on Google Cloud (in 2022)," limits on disks per instance that capped workspaces per node, and zone locality that made balancing across zones harder. Its other options were no better for its workload: local SSDs in RAID 0 were fast but tied data to one node and lost it with one disk, and backing up local disks to S3 as tar archives took most of a node's CPU to compress.
+Detach is the slowest step and the least visible. When a node dies or a volume is unmounted uncleanly, the attach/detach controller waits six minutes before force-detaching, which is why the EBS driver enables a PreStop hook by default to unmount cleanly during drains.
+
+Gitpod's list of reasons for leaving Kubernetes starts here:
+
+- "unpredictable attachment and detachment timing, leading to unpredictable workspace startup times"
+- reliability problems "especially noticeable on Google Cloud (in 2022)"
+- limits on disks per instance that capped workspaces per node
+- zone locality that made balancing across zones harder
+
+Its other options were no better for its workload. Local SSDs in RAID 0 were fast but tied data to one node and lost it with one disk, and backing up local disks to S3 as tar archives took most of a node's CPU to compress.
 
 ## StatefulSets
 
@@ -99,9 +119,12 @@ A Deployment's pods are interchangeable; a StatefulSet's are not. The Workloads 
 - **Stable storage.** `volumeClaimTemplates` create one claim per pod (`www-web-0`, `www-web-1`), and a rescheduled pod reattaches the same claim. The docs' own example recommends `ReadWriteOncePod` for production.
 - **Ordering.** With the default `podManagementPolicy: OrderedReady`, pods are created, scaled and terminated one at a time, each waiting for its predecessor to be ready; `Parallel` drops the ordering but keeps identity.
 
-Updates use `RollingUpdate`, with a `partition` that updates only ordinals at or above it (a canary for a replicated database) and `maxUnavailable` (beta in 1.35, default 1). Two behaviors bite operators. Deleting or scaling down a StatefulSet doesn't delete its claims, "to protect data," unless `persistentVolumeClaimRetentionPolicy` (`whenDeleted`, `whenScaled`, each `Retain` by default or `Delete`; stable in 1.32) says otherwise; the retained claims are retained volumes on the customer's bill. And with `OrderedReady`, a bad template that never becomes ready stalls the rollout in a state reverting the template doesn't fix: because of a known issue, the controller keeps waiting for the broken pod, and someone must delete it by hand.
+Updates use `RollingUpdate`, with a `partition` that updates only ordinals at or above it (a canary for a replicated database) and `maxUnavailable` (beta in 1.35, default 1). Two behaviors bite operators:
 
-A StatefulSet gives identity and storage, not replication, failover or backup. It doesn't know which pod is the primary, how to promote a replica, or how to restore one. That knowledge is what operators add.
+- **Claims outlive the set.** Deleting or scaling down a StatefulSet doesn't delete its claims, "to protect data," unless `persistentVolumeClaimRetentionPolicy` (`whenDeleted`, `whenScaled`, each `Retain` by default or `Delete`; stable in 1.32) says otherwise. The retained claims are retained volumes on the customer's bill.
+- **A bad rollout sticks.** With `OrderedReady`, a bad template that never becomes ready stalls the rollout, and reverting the template doesn't fix it: because of a known issue, the controller keeps waiting for the broken pod, and someone must delete it by hand.
+
+A StatefulSet gives identity and storage, not replication, failover or backup. It doesn't know which pod is the primary, how to promote a replica, or how to restore one; operators add that knowledge.
 
 ## Operators for Databases and Storage
 
@@ -110,13 +133,13 @@ An operator is a CRD plus a controller that encodes how to run one piece of soft
 - **CloudNativePG** is a Postgres operator. EDB released it as open source and applied to the CNCF Sandbox on May 12, 2022 (first release v1.15.0, April 21, 2022); the CNCF accepted it on January 21, 2025. Apache 2.0. A `Cluster` resource declares "one primary, with optional multiple hot standby replicas," kept current by Postgres streaming replication; the operator creates `-rw` (primary only), `-ro` (standbys only) and `-r` (any instance) Services, and on failover "automatically updates the `-rw` service to point to the promoted primary." Its storage advice inverts the block-storage default: instances "should not share the storage and preferably use local volumes attached to the node they run on," and the project recommends "against storage-level replication with PostgreSQL," because Postgres replicates itself.
 - **Rook** is the "open source cloud native storage orchestrator for Kubernetes," and in practice the Ceph operator: it deploys, configures, scales, upgrades and monitors Ceph clusters that provide block, file and object storage to the cluster, through Ceph's CSI drivers. The Ceph operator was declared stable with v0.9 in December 2018; the CNCF accepted Rook on January 29, 2018, moved it to incubating on September 25, 2018, and graduated it on October 7, 2020.
 
-The provider's choice is whether to let customers bring operators for state or to sell the database. An operator in the customer's cluster is the customer's to upgrade and the customer's data to lose; it consumes the provider's block storage, attach limits and zones like any other workload; and, for CloudNativePG's local-volume advice, it wants node-local disks that the provider's managed node pools may not offer.
+The provider's choice is whether to let customers bring operators for state or to sell the database. An operator in the customer's cluster is the customer's to upgrade and the customer's data to lose. It consumes the provider's block storage, attach limits and zones like any other workload. And if it follows CloudNativePG's local-volume advice, it wants node-local disks that the provider's managed node pools may not offer.
 
 ## Backup and Restore
 
 Cluster backup has two halves: the Kubernetes objects (the StatefulSet, its Services, Secrets, claims) and the data in the volumes. A volume snapshot alone restores a disk with no workload to mount it; a manifest export alone restores a workload with empty disks.
 
-Velero does both at the Kubernetes API layer. It began at Heptio as Ark; the v0.11.0 release notes say "Heptio Ark is now Velero! This release is the first one to use the new name." Heptio went to VMware, VMware to Broadcom, and Broadcom contributed Velero to the CNCF, which lists it as accepted to the Sandbox on March 11, 2026; the project's announcement is dated July 30, 2026, with maintainers from Broadcom, Red Hat and Microsoft and consensus governance with supermajority votes. How it works:
+Velero does both at the Kubernetes API layer. It began at Heptio as Ark; the v0.11.0 release notes say "Heptio Ark is now Velero! This release is the first one to use the new name." Heptio went to VMware, VMware to Broadcom, and Broadcom contributed Velero to the CNCF, which lists it as accepted to the Sandbox on March 11, 2026. The project's announcement is dated July 30, 2026, with maintainers from Broadcom, Red Hat and Microsoft and consensus governance with supermajority votes. How it works:
 
 - The client creates a `Backup` object; the BackupController queries the API server for the selected resources and uploads them as a tarball to object storage at a backup storage location, then snapshots persistent volumes unless told not to (`--snapshot-volumes=false`).
 - For CSI volumes, a plugin picks a `VolumeSnapshotClass` by driver and the `velero.io/csi-volumesnapshot-class` label and creates a `VolumeSnapshot` in the claim's namespace. Only the snapshot objects go into the tarball; "only Kubernetes objects are uploaded to the object storage, not the data in snapshots," which stays in the provider's snapshot store, in that provider and usually that region. Moving snapshot data out is a separate data mover; the CSI plugin has been part of Velero since 1.14.
@@ -124,7 +147,7 @@ Velero does both at the Kubernetes API layer. It began at Heptio as Ark; the v0.
 - A `Restore` fetches the backup, preprocesses resources for the target cluster and restores them one at a time, skipping objects that already exist unless `--existing-resource-policy=update`. A backup storage location can be made read-only during a restore so nothing is created or deleted.
 - Backups "are not strictly atomic": objects changed during a backup can be missed.
 
-For a provider the second bullet is the one to explain to customers. A snapshot-based cluster backup sits in the same provider as the cluster, so it survives a deleted namespace but not a closed account or a lost region; the playbook's [3-2-1 and immutable copy](/docs/operations/disaster-recovery#backups) rules need the data moved elsewhere, and [restores are what matter](/docs/operations/disaster-recovery#restores-are-what-matter). Database operators bring their own backups (WAL archiving to object storage for Postgres), which are usually better than a volume snapshot of a running database, because the API's snapshots make no consistency promise. Backup records, policies and restore drills as a provider product are [Backups, Restores & Migrations](/books/hosting-and-cloud/backups-and-migrations#restores).
+For a provider, the snapshot behavior is the one to explain to customers. A snapshot-based cluster backup sits in the same provider as the cluster, so it survives a deleted namespace but not a closed account or a lost region. The playbook's [3-2-1 and immutable copy](/docs/operations/disaster-recovery#backups) rules need the data moved elsewhere, and [restores are what matter](/docs/operations/disaster-recovery#restores-are-what-matter). Database operators bring their own backups (WAL archiving to object storage for Postgres), which are usually better than a volume snapshot of a running database, because the API's snapshots make no consistency promise. Backup records, policies and restore drills as a provider product are [Backups, Restores & Migrations](/books/hosting-and-cloud/backups-and-migrations#restores).
 
 ## When State Belongs Outside the Cluster
 
@@ -147,9 +170,18 @@ The signals that state has outgrown the cluster are the ones Gitpod listed: atta
 
 ## My Default
 
-For a provider, my default managed cluster ships its own CSI driver as a supported add-on with default classes that use `WaitForFirstConsumer`, `allowVolumeExpansion: true` and a `Retain` class beside the default `Delete` one, the snapshot CRDs and controller installed, and the attach limit reported dynamically, because each of those is a support ticket the provider otherwise receives. I'd show customers the per-node attach limit of every node type next to its CPU and memory, and record every claim, volume and attachment so a deleted cluster's volumes are found and either billed with notice or deleted, never silently left running.
+For a provider, my default managed cluster ships with:
 
-For customers, my default is stateless clusters with state in managed services: managed databases, object storage and a managed cache, reached over the VPC. I'd put a database in a cluster only behind an operator such as CloudNativePG, on node-local or dedicated disks, with the operator's own backups to object storage in another account or provider, and never as a bare StatefulSet whose failover is a person. Velero is my default for backing up the cluster's objects and for migrations between clusters, with snapshot data moved off the provider for anything that needs to survive an account or region loss. The tradeoff that would change this is cost and control at scale: a team running many large Postgres instances with in-house expertise can beat managed pricing in a cluster, and should then treat the operator, the disks and the restore drills as a product of its own.
+- Its own CSI driver as a supported add-on.
+- Default classes that use `WaitForFirstConsumer` and `allowVolumeExpansion: true`, with a `Retain` class beside the default `Delete` one.
+- The snapshot CRDs and controller installed.
+- The attach limit reported dynamically.
+
+Each of those is a support ticket the provider otherwise receives. I'd show customers the per-node attach limit of every node type next to its CPU and memory, and record every claim, volume and attachment so a deleted cluster's volumes are found and either billed with notice or deleted, never silently left running.
+
+For customers, my default is stateless clusters with state in managed services: managed databases, object storage and a managed cache, reached over the VPC. I'd put a database in a cluster only behind an operator such as CloudNativePG, on node-local or dedicated disks, with the operator's own backups to object storage in another account or provider, and never as a bare StatefulSet whose failover is a person. Velero is my default for backing up the cluster's objects and for migrations between clusters, with snapshot data moved off the provider for anything that needs to survive an account or region loss.
+
+The tradeoff that would change this is cost and control at scale: a team running many large Postgres instances with in-house expertise can beat managed pricing in a cluster, and should then treat the operator, the disks and the restore drills as a product of its own.
 
 ## How to Build It
 

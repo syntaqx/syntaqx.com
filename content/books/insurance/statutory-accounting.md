@@ -48,7 +48,17 @@ The largest of these in practice is acquisition cost: an insurer growing quickly
 
 ## Admitted and Nonadmitted Assets
 
-An admitted asset is one the regulator counts as available to pay policyholders; everything else is nonadmitted and reduces surplus. The NAIC describes the principle as assets that cannot readily pay claims being "excluded from the balance sheet and instead reduce surplus," and state statutes list the categories. Florida's (Fla. Stat. 625.031) is typical: trade names, patents, agreements not to compete "and other like intangible assets"; advances to officers, directors, employees and agents on personal security; the insurer's own stock; "Furniture, fixtures, furnishings, safes, vehicles, libraries, stationery, literature, and supplies" (with exceptions for data processing and accounting systems); investments carried above their statutory value; mortgage-secured debt in default; and "Prepaid and deferred expenses." Uncollected premium and agents' balances are admitted only within an aging limit, the "ninety-day rule" of SSAP No. 6, paragraph 9: premiums receivable from policyholders or agents more than 90 days past due are nonadmitted. The NAIC has granted one-time extensions of that rule only for named events, such as hurricanes and COVID-19 ([NAIC: INT 20-02, Extension of Ninety-Day Rule for the Impact of COVID-19 (PDF)](https://content.naic.org/sites/default/files/inline-files/INT%2020-02.pdf)), which is why billing aging feeds the statutory ledger.
+An admitted asset is one the regulator counts as available to pay policyholders; everything else is nonadmitted and reduces surplus. The NAIC describes the principle as assets that cannot readily pay claims being "excluded from the balance sheet and instead reduce surplus," and state statutes list the categories. Florida's (Fla. Stat. 625.031) is typical:
+
+- Trade names, patents, agreements not to compete "and other like intangible assets"
+- Advances to officers, directors, employees and agents on personal security
+- The insurer's own stock
+- "Furniture, fixtures, furnishings, safes, vehicles, libraries, stationery, literature, and supplies" (with exceptions for data processing and accounting systems)
+- Investments carried above their statutory value
+- Mortgage-secured debt in default
+- "Prepaid and deferred expenses."
+
+Uncollected premium and agents' balances are admitted only within an aging limit, the "ninety-day rule" of SSAP No. 6, paragraph 9: premiums receivable from policyholders or agents more than 90 days past due are nonadmitted. That is why billing aging feeds the statutory ledger. The NAIC has granted one-time extensions of the rule only for named events, such as hurricanes and COVID-19 ([NAIC: INT 20-02, Extension of Ninety-Day Rule for the Impact of COVID-19 (PDF)](https://content.naic.org/sites/default/files/inline-files/INT%2020-02.pdf)).
 
 ### Worked Numbers: From GAAP Equity to Statutory Surplus
 
@@ -67,7 +77,11 @@ The 18.5% gap is the regulator's margin of conservatism, and every item in it co
 
 ## Unearned Premium Under Statute
 
-The core data model earns premium pro rata by time, day by day, from `premium_entries` ([The Core Data Model](/books/insurance/insurance-business#the-core-data-model)). Statutes allow coarser methods, and the statutory unearned premium reserve must follow the one the insurer has adopted. Florida's (Fla. Stat. 625.051) shows the range: unless the office requires otherwise, a policy with a term of one year or less reserves one-half of its premium regardless of when in the year it was written (longer terms reserve declining fractions by policy year, and terms over five years are pro rata); the office may instead require "the unearned portion of the gross premiums ... computed on each respective risk"; and an insurer may elect to compute all reserves "on a monthly or more frequent pro rata basis," after which it may not change methods without the domiciliary regulator's approval.
+The core data model earns premium pro rata by time, day by day, from `premium_entries` ([The Core Data Model](/books/insurance/insurance-business#the-core-data-model)). Statutes allow coarser methods, and the statutory unearned premium reserve must follow the one the insurer has adopted. Florida's (Fla. Stat. 625.051) shows the range:
+
+- **One-half:** unless the office requires otherwise, a policy with a term of one year or less reserves one-half of its premium regardless of when in the year it was written. Longer terms reserve declining fractions by policy year, and terms over five years are pro rata.
+- **Per risk:** the office may instead require "the unearned portion of the gross premiums ... computed on each respective risk".
+- **Pro rata by election:** an insurer may elect to compute all reserves "on a monthly or more frequent pro rata basis," after which it may not change methods without the domiciliary regulator's approval.
 
 ### Worked Numbers: Daily Pro Rata Versus One-Half
 
@@ -225,7 +239,11 @@ CREATE TABLE statement_values (            -- the filed numbers, cell by cell
 );
 ```
 
-Three rules make it work. **Stamp the statement line at posting** from the mapping in effect on the transaction's accounting date; a mapping change applies to new entries, and restating history is a deliberate reclass entry, not a recomputation. **Freeze runs at a recorded-time cut:** `data_as_of` plus the versioned queries mean the filed statement can be reproduced exactly a year later, even after late corrections in the operating data (those land in the next period as prior-year development, which is how statutory accounting wants them). **Tie out before filing:** written premium on the Underwriting and Investment Exhibit must equal the sum of premium entries for the year by line, and the State Page must sum to the countrywide total; a run doesn't leave `draft` until the checks pass.
+Three rules make it work:
+
+- **Stamp the statement line at posting** from the mapping in effect on the transaction's accounting date. A mapping change applies to new entries, and restating history is a deliberate reclass entry, not a recomputation.
+- **Freeze runs at a recorded-time cut:** `data_as_of` plus the versioned queries mean the filed statement can be reproduced exactly a year later, even after late corrections in the operating data (those land in the next period as prior-year development, which is how statutory accounting wants them).
+- **Tie out before filing:** written premium on the Underwriting and Investment Exhibit must equal the sum of premium entries for the year by line, and the State Page must sum to the countrywide total; a run doesn't leave `draft` until the checks pass.
 
 ## Auditing
 

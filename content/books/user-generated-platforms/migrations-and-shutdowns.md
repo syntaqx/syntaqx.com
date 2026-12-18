@@ -10,9 +10,9 @@ tags = ["user-generated-content", "data-retention", "portability", "shutdowns", 
 
 Everything a user-generated platform stores, it stores on someone else's behalf, and sooner or later it stops storing some of it. A new owner decides anonymous uploads from a decade ago aren't worth paying for. A policy change bans a category of content that millions of posts belong to. A storage cap arrives for free accounts. A country's law makes serving it uneconomic, or its network fees do. A product line closes, or the whole service. Each time, the platform is deleting or hiding things that other people made, that other websites link to and embed, that users may never have backed up, and that the law may require it to keep.
 
-These events are rare for any one platform and routine across the industry: Tumblr's 2018 adult content ban, Flickr's 2018 cap on free accounts, Imgur's 2023 purge of anonymous uploads and explicit content, Google's 2023 inactive account policy, Twitch's 2025 storage cap and its 2024 exit from Korea, Imgur's 2025 exit from the UK, Google+'s 2019 shutdown. They share a shape: an announcement with a date, a way for users to save what they want, a bulk change run in batches, a tombstone for what's gone, exceptions for what must be kept, and broken links across the web afterwards.
+These events are rare for any one platform and routine across the industry; the table below lists eight of them. They share a shape: an announcement with a date, a way for users to save what they want, a bulk change run in batches, a tombstone for what's gone, exceptions for what must be kept, and broken links across the web afterwards.
 
-This chapter covers policy-driven purges, storage caps, link rot and what a removed URL should serve, country withdrawals as an operation, data exports and portability, and ending a feature or a service. The decision to block a country is [Regulators & Enforcement](/books/user-generated-platforms/regulators-and-enforcement#geoblocking-withholding-and-withdrawal)'s, and its `geo_restrictions` table holds it; storage economics and dedup are covered in [Storage, Dedup & Delivery Economics](/books/user-generated-platforms/storage-and-delivery); generic migration technique is the playbook's [Replacing a System](/docs/architecture/replacing-systems) and retention is [Data Retention & Deletion](/docs/building-blocks/data-retention). The chapter extends `content_items` and `media_assets` from [The Core Data Model](/books/user-generated-platforms/platform-business#the-core-data-model) with purge policies and runs, tombstones, exports and sunsets.
+The decision to block a country is [Regulators & Enforcement](/books/user-generated-platforms/regulators-and-enforcement#geoblocking-withholding-and-withdrawal)'s, and its `geo_restrictions` table holds it; storage economics and dedup are covered in [Storage, Dedup & Delivery Economics](/books/user-generated-platforms/storage-and-delivery); generic migration technique is the playbook's [Replacing a System](/docs/architecture/replacing-systems) and retention is [Data Retention & Deletion](/docs/building-blocks/data-retention). The chapter extends `content_items` and `media_assets` from [The Core Data Model](/books/user-generated-platforms/platform-business#the-core-data-model) with purge policies and runs, tombstones, exports and sunsets.
 
 ## How the Platforms Do It
 
@@ -29,7 +29,13 @@ The events in the order this chapter covers them (purges and caps, country withd
 | **Imgur in the UK** | UK access blocked after the ICO's notice of intent to fine | Not covered here | Request a copy of data or deletion under UK GDPR | UK users can't log in, view or upload; embeds don't display to UK visitors |
 | **Google+ consumer shutdown** | Shutdown moved up from August 2019 to April 2019 after an API bug exposed profile data of about 52.5 million users (announced December 10, 2018) | About four months | Download and migrate data, with tools promised in the following months | Service ended; APIs shut within 90 days |
 
-The patterns: **purges target what nobody can vouch for** (anonymous uploads, inactive accounts, the least viewed highlights), because no owner complains and the risk and cost are concentrated there; **notice periods range from two weeks to six months,** and the short ones produce the worst press; **"private" is a common middle state** between visible and deleted (Tumblr's adult posts); **a cap excludes what drives the business** (Twitch kept clips and past broadcasts; Google spared accounts with YouTube videos); and **a withdrawal breaks the rest of the web,** because embeds and links outlive the platform's decision.
+The patterns:
+
+- **Purges target what nobody can vouch for** (anonymous uploads, inactive accounts, the least viewed highlights), because no owner complains and the risk and cost are concentrated there.
+- **Notice periods range from two weeks to six months,** and the short ones produce the worst press.
+- **"Private" is a common middle state** between visible and deleted (Tumblr's adult posts).
+- **A cap excludes what drives the business** (Twitch kept clips and past broadcasts; Google spared accounts with YouTube videos).
+- **A withdrawal breaks the rest of the web,** because embeds and links outlive the platform's decision.
 
 ## Policy-Driven Purges
 
@@ -78,7 +84,14 @@ Rules for tombstones:
 
 ## Leaving a Country
 
-A country exit is a shutdown with a border. Imgur's UK block from September 30, 2025, as The Register reported it, shows the parts: UK users couldn't log in, view or upload; embeds stopped displaying to UK visitors on every third-party page; visitors first got a bare 400 error, later a page saying content "is not available in your region" with an explainer; and users could still request a copy of their data or its deletion under UK GDPR, while Imgur said it might keep limited data where necessary and lawful, such as to defend legal claims. The ICO said leaving didn't end its investigation and fined the owner months later ([Regulators & Enforcement](/books/user-generated-platforms/regulators-and-enforcement#withdrawals)). Twitch's Korea exit had a different cause (network fees about ten times other countries', after a peer-to-peer delivery trial and a 720p source cap didn't close the gap) and a longer runway (twelve weeks), and Twitch said it would help Korean streamers move their communities to other services.
+A country exit is a shutdown with a border. Imgur's UK block from September 30, 2025, as The Register reported it, shows the parts:
+
+- UK users couldn't log in, view or upload.
+- Embeds stopped displaying to UK visitors on every third-party page.
+- Visitors first got a bare 400 error, later a page saying content "is not available in your region" with an explainer.
+- Users could still request a copy of their data or its deletion under UK GDPR, while Imgur said it might keep limited data where necessary and lawful, such as to defend legal claims.
+
+The ICO said leaving didn't end its investigation and fined the owner months later ([Regulators & Enforcement](/books/user-generated-platforms/regulators-and-enforcement#withdrawals)). Twitch's Korea exit had a different cause and a longer runway (twelve weeks). Network fees were about ten times other countries', and a peer-to-peer delivery trial and a 720p source cap didn't close the gap; Twitch said it would help Korean streamers move their communities to other services.
 
 The operation:
 
@@ -98,7 +111,9 @@ The open networks show what real portability takes:
 - **Mastodon:** a profile move redirects followers to the new account automatically (in batches), after the user sets an alias on the new account; posts don't move (they can be downloaded as an Activity Streams archive once every seven days, but not imported); follows, blocks, mutes and lists move by CSV export and import; another move must wait 30 days.
 - **Industry tooling:** the Data Transfer Initiative, a nonprofit since 2023 that grew from the 2018 Data Transfer Project, builds open-source tools and schemas for moving data between services.
 
-What an export should contain on these platforms: the account's profile and settings, every item the user published (with revisions they authored and media originals, not just variants), their votes and saves, messages they sent and received with the other party identified only as far as the user could see them, community roles and moderation actions they took as a moderator, purchases, payouts and tax documents, and verification status (without the documents). Build it as a resumable [long-running operation](/docs/requests/long-running-operations) with an expiring download, rate-limited per account, and re-authenticated, because an export is the most valuable thing an account takeover can steal.
+What an export should contain on these platforms: the account's profile and settings, every item the user published (with revisions they authored and media originals, not just variants), their votes and saves, messages they sent and received with the other party identified only as far as the user could see them, community roles and moderation actions they took as a moderator, purchases, payouts and tax documents, and verification status (without the documents).
+
+Build it as a resumable [long-running operation](/docs/requests/long-running-operations) with an expiring download, rate-limited per account, and re-authenticated, because an export is the most valuable thing an account takeover can steal.
 
 ## Ending a Feature or a Service
 

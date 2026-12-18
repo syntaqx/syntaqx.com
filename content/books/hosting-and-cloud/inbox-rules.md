@@ -9,7 +9,7 @@ tags = ["email", "deliverability", "dmarc", "bimi", "feedback-loops", "enforceme
 
 Mailbox providers are to email what carriers are to texting: private gatekeepers whose rules bind harder than the law. Since February 2024, Gmail and Yahoo have required bulk senders to authenticate with SPF, DKIM and DMARC, offer one-click unsubscribe and keep complaint rates below 0.3%; Outlook.com followed in May 2025 and rejects non-compliant bulk mail outright. Gmail began ramping enforcement in November 2025 with temporary and permanent rejections. For an email sending platform, these rules apply twice. Its own infrastructure (IPs, shared domains, return paths) must comply, and so must every customer it sends for, because a customer whose complaint rate crosses Gmail's line damages the shared pool the platform's other customers rely on. So the platform enforces the mailbox providers' rules on its customers before the mailbox providers enforce them on the platform. A store meets the same rules as a sender, in the Commerce volume's [Deliverability](/books/commerce/email-sms-and-lifecycle#deliverability).
 
-This chapter covers the rules from the platform's side: how they came to be mandatory, what each mailbox provider requires and how it enforces, feedback loops, BIMI, blocklists, and how an ESP measures and enforces on its own customers. The mechanics of SPF, DKIM, DMARC and RFC 8058 one-click unsubscribe, and why a sender separates its streams, are the playbook's [Email: Authentication and Streams](/docs/building-blocks/notifications#email-authentication-and-streams); the platforms and their IP pools are [Email Sending Platforms](/books/hosting-and-cloud/email-sending-platforms).
+This chapter covers the rules from the platform's side. The mechanics of SPF, DKIM, DMARC and RFC 8058 one-click unsubscribe, and why a sender separates its streams, are the playbook's [Email: Authentication and Streams](/docs/building-blocks/notifications#email-authentication-and-streams); the platforms and their IP pools are [Email Sending Platforms](/books/hosting-and-cloud/email-sending-platforms).
 
 ## How the Mailbox Providers Do It
 
@@ -43,8 +43,6 @@ Authentication standards existed for nearly two decades before mailbox providers
 | May 2026 | DMARC is republished on the standards track (RFC 9989, with aggregate reporting in RFC 9990) | DMARC as a Proposed Standard | New RFC numbers to cite and implement |
 | June 2026 | Microsoft moves SNDS to a new portal (June 8, per a vendor's account) | A replacement for the old SNDS site | Network access that expires and must be renewed |
 
-The later steps mostly turned the earlier ones from guidance into enforcement.
-
 ## What the Rules Require, as a Platform Sees Them
 
 For the platform, the requirements split into what it controls and what its customers control:
@@ -59,7 +57,7 @@ For the platform, the requirements split into what it controls and what its cust
 | Unsubscribes honored within 2 days | Shared | Suppresses immediately on the stream and forwards to the customer |
 | Spam rate below 0.3% | The customer's sending practices | Measures complaints per customer and enforces its own lower thresholds |
 
-The DMARC alignment requirement is the one that most changed ESPs. Before 2024, many customers sent with the ESP's own domain in the DKIM signature and return path; aligned DMARC means the customer's own domain must authenticate, so the ESP's onboarding now includes domain verification, DNS records the customer must publish, and a check that they stay published.
+The DMARC alignment requirement is the one that most changed ESPs. Before 2024, many customers sent with the ESP's own domain in the DKIM signature and return path. Aligned DMARC means the customer's own domain must authenticate, so the ESP's onboarding now includes domain verification, DNS records the customer must publish, and a check that they stay published.
 
 ## How Mailbox Providers Enforce
 
@@ -115,7 +113,7 @@ Three design points from the providers' documentation:
 
 - **Measure over representative volume.** SES computes rates over a per-account "representative volume" rather than a fixed window, so a small sender's one bad day doesn't trip a pause and a large sender's bad hour does.
 - **Count what is the sender's fault.** SES counts only hard bounces to unverified domains; blocks (the sender's authentication) are a different problem from bounces (the sender's list).
-- **Pause the smallest unit that contains the problem.** SES's tenant policies pause a tenant ("Standard ... pauses sending for high-impact findings," "Strict ... for any reputation finding") without pausing the account, while an account-level pause doesn't emit an EventBridge event and must be detected by polling `GetAccount` for its `EnforcementStatus`. A platform that sends for many customers through one ESP account needs tenant-level enforcement, or one customer's list takes everyone down.
+- **Pause the smallest unit that contains the problem.** SES's tenant policies pause a tenant ("Standard ... pauses sending for high-impact findings," "Strict ... for any reputation finding") without pausing the account. An account-level pause doesn't emit an EventBridge event and must be detected by polling `GetAccount` for its `EnforcementStatus`. A platform that sends for many customers through one ESP account needs tenant-level enforcement, or one customer's list takes everyone down.
 
 The ladder I'd build follows the abuse desk pattern ([Suspension Versus Takedown](/books/user-generated-platforms/abuse-desks#suspension-versus-takedown)): measure per customer and stream, warn at a review threshold with the data, move the sender to a quarantine pool or throttle it at a higher one, pause the stream (not the account) at the pause threshold, and require a remediation plan to resume. A customer pausing for complaints keeps its transactional stream running whenever the complaints came from broadcast. Every step is a dated hold with its evidence.
 

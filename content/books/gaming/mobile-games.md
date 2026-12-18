@@ -10,7 +10,7 @@ tags = ["gaming", "mobile", "attribution", "user-acquisition", "ad-mediation", "
 
 Mobile is the largest segment of the games market, more than half of it by Newzoo's 2025 estimate ([How Big It Is](/books/gaming/games-business#how-big-it-is)), and it runs on hardware the studio controls even less than a PC. A phone game ships to thousands of device models through two stores that review every build, runs in a process the operating system will suspend or kill without asking, shares a battery and a heat budget with everything else on the device, and in most cases is free to download, so its business is buying installs and earning them back. None of that changes the core of a game backend; all of it changes the client, the release process and the analytics that decide whether the game survives.
 
-This chapter is the mobile layer on top of the rest of the volume: device fragmentation and tiers, the memory, thermal and battery budgets, the OS lifecycle and what it means for saving, store review and size limits, device testing and crash reporting, and then the money side that is specific to mobile: user acquisition, attribution after Apple's App Tracking Transparency, ad mediation and rewarded ads, and the unit economics (CPI, ROAS, payback) that [Game Metrics](/books/gaming/game-metrics) builds on. Store fees and billing rules are in [Stores, Fees & Payments](/books/gaming/stores-and-payments), asset delivery mechanics in [Patching & Content Delivery](/books/gaming/patching#mobile), and the release process every mobile app shares (trains, phased rollouts, forced upgrades) in [Mobile Releases](/docs/delivery/mobile-releases).
+This chapter is the mobile layer on top of the rest of the volume. It covers the device side (tiers, memory, thermal and battery budgets, the OS lifecycle, store review and size limits, testing and crashes) and then the money side specific to mobile: user acquisition, attribution after Apple's App Tracking Transparency, ad mediation and rewarded ads, and the unit economics (CPI, ROAS, payback) that [Game Metrics](/books/gaming/game-metrics) builds on. Store fees and billing rules are in [Stores, Fees & Payments](/books/gaming/stores-and-payments), asset delivery mechanics in [Patching & Content Delivery](/books/gaming/patching#mobile), and the release process every mobile app shares (trains, phased rollouts, forced upgrades) in [Mobile Releases](/docs/delivery/mobile-releases).
 
 ## How the Platforms Do It
 
@@ -27,13 +27,13 @@ Two operating systems and their stores define the platform, and a set of third p
 | Attribution | App Tracking Transparency, AdAttributionKit and SKAdNetwork | Advertising ID, Play Install Referrer; Privacy Sandbox being phased out | Mobile measurement partners such as AppsFlyer and Adjust |
 | Ads | | AdMob | Mediation such as AppLovin MAX and Unity LevelPlay |
 
-The pattern is that the platform owns everything close to the device and the store, and publishes enough to let you measure it; the parts that decide your economics (where installs came from, which ad network fills a slot) are run by third parties integrated into the client.
+The platform owns everything close to the device and the store, and publishes enough to let you measure it. The parts that decide your economics (where installs came from, which ad network fills a slot) are run by third parties integrated into the client.
 
 ## Device Fragmentation and Tiers
 
 On PC the minimum spec is a line on the store page. On mobile it is a policy the game enforces on itself, because the store will happily install a 3D game on a phone with a fraction of the memory it needs. Google Play lets you exclude devices from the store listing: you "can create targeting rules based on RAM size or System on Chip (SoC)", such as excluding "devices with less than 512 MB RAM", and those rules use the device's total memory as reported, "not the branded memory." Exclusions override what the manifest declares.
 
-Exclusion handles the floor. Above it, the game has to look and run differently on a five-year-old budget phone and this year's flagship, and the tool for that is a **device tier**: a small number of named quality levels (I use three or four), each with a bundle of settings (resolution scale, frame rate cap, texture quality, shadow and effect levels, how many players are drawn in full), and a rule that assigns each device to one.
+Exclusion handles the floor. Above it, the game has to look and run differently on a five-year-old budget phone and this year's flagship. The tool for that is a **device tier**: a small number of named quality levels (I use three or four), each with a bundle of settings (resolution scale, frame rate cap, texture quality, shadow and effect levels, how many players are drawn in full), and a rule that assigns each device to one.
 
 Where the tier comes from:
 
@@ -49,7 +49,9 @@ My rule: the tier is data with a version, served from the backend, logged on eve
 
 A console game has a fixed memory budget; a phone game has one that the OS sets per device, changes at runtime and enforces by killing the process.
 
-**Memory.** On iOS, "The memory limit that triggers the exception depends on the device, and once an app exceeds this limit, iOS terminates it." `os_proc_available_memory()` returns "The number of bytes the app may allocate before it hits its memory limit," and Apple warns that limits "can change during the app life cycle and don't necessarily correspond to the amount of physical memory available on the device." When the system needs memory it terminates apps; Apple calls this a jetsam event, and "If the system jettisons your app due to memory pressure while the app is visible, it will look like your app crashed." Low-memory warnings are "best-effort," and an app that "does not release enough memory during low-memory conditions" may be terminated outright. On Android, the system calls `onTrimMemory()` first and then the low-memory killer picks processes, "Background apps are first to be killed." Android vitals now measures a user-perceived LMK rate, and Google says "An LMK rate above 1% indicates a critical need for immediate action."
+**Memory.** On iOS, "The memory limit that triggers the exception depends on the device, and once an app exceeds this limit, iOS terminates it." `os_proc_available_memory()` returns "The number of bytes the app may allocate before it hits its memory limit," and Apple warns that limits "can change during the app life cycle and don't necessarily correspond to the amount of physical memory available on the device." When the system needs memory it terminates apps; Apple calls this a jetsam event, and "If the system jettisons your app due to memory pressure while the app is visible, it will look like your app crashed." Low-memory warnings are "best-effort," and an app that "does not release enough memory during low-memory conditions" may be terminated outright.
+
+On Android, the system calls `onTrimMemory()` first and then the low-memory killer picks processes, "Background apps are first to be killed." Android vitals now measures a user-perceived LMK rate, and Google says "An LMK rate above 1% indicates a critical need for immediate action."
 
 What this means for a game:
 
@@ -69,7 +71,9 @@ The general rule (budgets are measured on target hardware and enforced in CI) is
 
 A mobile game doesn't decide when it stops. The player takes a call, switches to a chat app or locks the phone, and the OS takes over.
 
-On iOS, "When the user exits a foreground app, that app moves to the background state briefly before UIKit suspends it," and the system "terminates background apps as needed." The legacy `applicationDidEnterBackground` callback has "approximately five seconds to perform any tasks and return"; apps using scenes get `sceneDidEnterBackground` instead, and Apple's list of things to do on deactivation includes "Save user data to disk" and "Pause gameplay automatically." On Android, a cached process "is not currently needed, so the system is free to kill it as needed," apps "should cease all work while in the cached state," and "onDestroy() is not guaranteed to be called in the case that a process is killed by the system." Android's activity documentation adds that `onPause` "is very brief and does not necessarily offer enough time to perform save operations," and points heavier shutdown work to `onStop`.
+On iOS, "When the user exits a foreground app, that app moves to the background state briefly before UIKit suspends it," and the system "terminates background apps as needed." The legacy `applicationDidEnterBackground` callback has "approximately five seconds to perform any tasks and return"; apps using scenes get `sceneDidEnterBackground` instead, and Apple's list of things to do on deactivation includes "Save user data to disk" and "Pause gameplay automatically."
+
+On Android, a cached process "is not currently needed, so the system is free to kill it as needed," apps "should cease all work while in the cached state," and "onDestroy() is not guaranteed to be called in the case that a process is killed by the system." Android's activity documentation adds that `onPause` "is very brief and does not necessarily offer enough time to perform save operations," and points heavier shutdown work to `onStop`.
 
 So every mobile game has to assume that leaving the foreground may be the last thing that happens to the process. The rules I build to:
 
@@ -81,7 +85,7 @@ So every mobile game has to assume that leaving the foreground may be the last t
 
 ## App Review and Store Rules
 
-Every mobile build passes store review before players get it. Apple says App Review "typically" reviews "at least 50% of submissions in less than 24 hours and 90% in less than 48 hours," so a hotfix is a day or two away, not an hour; that delay is the reason mobile games lean so heavily on server-side configuration and kill switches ([Mobile Releases](/docs/delivery/mobile-releases)).
+Every mobile build passes store review before players get it. Apple says App Review "typically" reviews "at least 50% of submissions in less than 24 hours and 90% in less than 48 hours," so a hotfix is a day or two away, not an hour. That delay is why mobile games lean so heavily on server-side configuration and kill switches ([Mobile Releases](/docs/delivery/mobile-releases)).
 
 The rules that touch games most often, beyond billing (fees, IAP requirements and link-outs are in [Stores, Fees & Payments](/books/gaming/stores-and-payments#apple-app-store)):
 
@@ -152,7 +156,7 @@ Google had planned a replacement: the Privacy Sandbox on Android, with the Attri
 
 ### Measurement Partners
 
-In practice almost every mobile game uses a **mobile measurement partner** (MMP), such as AppsFlyer or Adjust, an SDK in the client and a service that receives ad clicks and impressions from networks, matches installs to them, collects the iOS postbacks the networks forward, and reports per campaign. Their defaults are the industry's: AppsFlyer opens "a click lookback window" with "a default duration of 7 days" (configurable from 1 to 30) and calls seven days "the industry standard"; Adjust's click-based window also defaults to 7 days, with 24 hours for impression-based attribution. How an MMP is built, self-attributing networks and postback forwarding included, is the Advertising volume's [Mobile Measurement Partners](/books/advertising/mobile-measurement-partners#the-architecture).
+Almost every mobile game uses a **mobile measurement partner** (MMP) such as AppsFlyer or Adjust. An MMP is an SDK in the client plus a service that receives ad clicks and impressions from networks, matches installs to them, collects the iOS postbacks the networks forward, and reports per campaign. Their defaults are the industry's: AppsFlyer opens "a click lookback window" with "a default duration of 7 days" (configurable from 1 to 30) and calls seven days "the industry standard"; Adjust's click-based window also defaults to 7 days, with 24 hours for impression-based attribution. How an MMP is built, self-attributing networks and postback forwarding included, is the Advertising volume's [Mobile Measurement Partners](/books/advertising/mobile-measurement-partners#the-architecture).
 
 What the MMP doesn't do is own your numbers. My rules:
 
@@ -201,7 +205,11 @@ Notes on the definitions:
 
 Mobile publishers now sell outside the stores directly. Supercell runs a Supercell Store with stores for Brawl Stars, Clash of Clans, Clash Royale, Hay Day and Boom Beach, signed in with Supercell ID and with "Store-only special offers"; the Pokémon GO Web Store, operated by Scopely as of October 2026, sells PokéCoins from 110 to 15,500. Both put the purchase on the publisher's own account rather than a device, which is the prerequisite.
 
-The legal status of in-app links to those shops differs by store and region, and in the US it is still in court: as of December 2026, the Supreme Court has granted Apple's petition in *Apple Inc. v. Epic Games* (No. 25-1311), limited to one question, both parties have filed their briefs, and argument is set for 11 January 2027. The commission rules, the EU terms, Google's US programs and the attribution windows for link-outs are in [Stores, Fees & Payments](/books/gaming/stores-and-payments#web-stores-and-direct-payments). For the mobile backend, a web shop adds three things: a link token from the app to the checkout so the purchase lands on the right account and the commission window can be applied, a grant that reaches the device on its next sync or by push, and the same ledger, refund and fraud handling as the in-app store.
+The legal status of in-app links to those shops differs by store and region, and in the US it is still in court: as of December 2026, the Supreme Court has granted Apple's petition in *Apple Inc. v. Epic Games* (No. 25-1311), limited to one question, both parties have filed their briefs, and argument is set for 11 January 2027. The commission rules, the EU terms, Google's US programs and the attribution windows for link-outs are in [Stores, Fees & Payments](/books/gaming/stores-and-payments#web-stores-and-direct-payments). For the mobile backend, a web shop adds three things:
+
+- **A link token** from the app to the checkout, so the purchase lands on the right account and the commission window can be applied.
+- **A grant that reaches the device** on its next sync or by push.
+- **The same ledger, refund and fraud handling** as the in-app store.
 
 ## How to Build It
 

@@ -10,7 +10,7 @@ tags = ["invoicing", "dunning", "suspension", "data-retention", "billing"]
 
 A provider's invoice is the last step of a pipeline and the first step of a collection. Upstream, usage events have been rated, allowances netted, commitments and credits applied ([The Bill Pipeline](/books/hosting-and-cloud/metering-and-rating#the-bill-pipeline)); the invoice run turns that into numbered, taxed documents for every account at once. Downstream, the payment either arrives or doesn't, and if it doesn't, the provider is in an unusual position for a creditor: it is still supplying the service, by the second, to a customer who isn't paying, and the resources it would stop are the customer's running business. A shop that isn't paid stops shipping. A cloud that isn't paid has to decide when to stop a database, and when to delete it.
 
-So the shapes differ from other subscription businesses. Usage is billed in arrears, prepaid hosting terms in advance and enterprise contracts on net terms, sometimes all on one account. New or risky accounts are charged mid-cycle when their balance crosses a threshold, because a month of unbilled GPU time is a fraud loss before it is a receivable. And the end of dunning is not a lapsed subscription but a sequence of holds with clocks: no new resources, then stopped resources, then termination, then deletion, each of which the customer should be able to see coming. This chapter covers the invoice run, payment terms, thresholds, failed payments, the clocks providers publish, data after termination and the reseller cascade. The invoice document itself, numbering, applications and receipts are the Payments volume's ([Checkout, Invoicing & Payment Links](/books/payments/checkout-and-invoicing#the-invoice-lifecycle)); card retries and updaters are [Stored Cards & Recurring Billing](/books/payments/stored-credentials#declines-and-the-rules-on-retrying); the standing ladder is [Account Standing](/books/hosting-and-cloud/accounts-and-resellers#account-standing). This chapter adds what infrastructure does to them.
+So the shapes differ from other subscription businesses. Usage is billed in arrears, prepaid hosting terms in advance and enterprise contracts on net terms, sometimes all on one account. New or risky accounts are charged mid-cycle when their balance crosses a threshold, because a month of unbilled GPU time is a fraud loss before it is a receivable. And the end of dunning is not a lapsed subscription but a sequence of holds with clocks: no new resources, then stopped resources, then termination, then deletion, each of which the customer should be able to see coming. The invoice document itself, numbering, applications and receipts belong to the Payments volume ([Checkout, Invoicing & Payment Links](/books/payments/checkout-and-invoicing#the-invoice-lifecycle)); card retries and updaters to [Stored Cards & Recurring Billing](/books/payments/stored-credentials#declines-and-the-rules-on-retrying); the standing ladder to [Account Standing](/books/hosting-and-cloud/accounts-and-resellers#account-standing). This chapter adds what infrastructure does to them.
 
 ## How the Providers Do It
 
@@ -87,7 +87,7 @@ A threshold charge is the provider choosing not to extend a month of credit. The
 
 ## Failed Payments and Dunning
 
-The general shape, retries, notices and grace, is the playbook's ([Dunning](/docs/money/subscriptions#dunning)), and the card rules (Visa's reattempt limits, Mastercard's Merchant Advice Codes, account updaters and network tokens) are the Payments volume's ([Declines, and the Rules on Retrying](/books/payments/stored-credentials#declines-and-the-rules-on-retrying), [Keeping the Card Alive](/books/payments/stored-credentials#keeping-the-card-alive)). What infrastructure adds:
+The general shape (retries, notices and grace) is the playbook's ([Dunning](/docs/money/subscriptions#dunning)), and the card rules (Visa's reattempt limits, Mastercard's Merchant Advice Codes, account updaters and network tokens) are the Payments volume's ([Declines, and the Rules on Retrying](/books/payments/stored-credentials#declines-and-the-rules-on-retrying), [Keeping the Card Alive](/books/payments/stored-credentials#keeping-the-card-alive)). What infrastructure adds:
 
 - **A schedule per billing mode.** A self-serve card account dunned by retries (Namecheap at days 2 and 5, Cloudflare five times over five days) and an invoiced enterprise account dunned by statements and calls (Twilio's 15-day notice before interest and suspension) need different schedules, both stored as rows with offsets from the due date.
 - **The backup method before the hold.** Google tries the backup card on a decline; DigitalOcean's auto-reload tries the backup method second. A second payment method is cheaper than any notice.
@@ -108,7 +108,7 @@ As of October 2026, from the providers' pages:
 
 ## Suspension and Deletion Clocks
 
-[Account Standing](/books/hosting-and-cloud/accounts-and-resellers#account-standing) has the ladder and the clocks AWS, Azure, Google Cloud and DigitalOcean publish; the rows above add Hetzner, Vercel, Netlify, Cloudflare, Twilio and Namecheap. Read together, the published clocks fall into a few shapes:
+[Account Standing](/books/hosting-and-cloud/accounts-and-resellers#account-standing) has the ladder and the clocks AWS, Azure, Google Cloud and DigitalOcean publish; the rows above add Hetzner, Vercel, Netlify, Cloudflare, Twilio and Namecheap. Together, the published clocks fall into three shapes:
 
 | Shape | Who | What the customer can count on |
 | --- | --- | --- |
@@ -118,12 +118,12 @@ As of October 2026, from the providers' pages:
 
 Two rules make the clocks safe:
 
-- **Suspension clocks and deletion clocks are different clocks.** Stopping resources ends the outage risk to the provider's money; deleting data ends the customer's ability to recover. A provider that runs them on one timer deletes data a customer would have paid to retrieve. AWS keeps them separate: fees accrue during suspension, content survives 30 days past termination.
+- **Suspension clocks and deletion clocks are different clocks.** Stopping resources protects the provider's money; deleting data ends the customer's ability to recover. A provider that runs them on one timer deletes data a customer would have paid to retrieve. AWS keeps them separate: fees accrue during suspension, content survives 30 days past termination.
 - **Every clock is stored on the hold.** The hold that stops resources carries when termination will happen and when data will be deleted, so the notice, the console banner and the support agent read the same dates, and changing the policy doesn't silently change the date a customer was told. Billing state is not the only input: holds for abuse, fraud and legal orders carry their own clocks ([Abuse on Infrastructure](/books/hosting-and-cloud/abuse-on-infrastructure#three-tiers-of-service)).
 
 ## Data After Termination
 
-What survives the end of a contract is a term (a product the provider shuts down has its own export window: [Data Export and Getting Out](/books/hosting-and-cloud/migrations-and-end-of-life#data-export-and-getting-out)), and the published ones, as of October 2026:
+What survives the end of a contract is set by its terms. A product the provider shuts down has its own export window ([Data Export and Getting Out](/books/hosting-and-cloud/migrations-and-end-of-life#data-export-and-getting-out)). The published terms, as of October 2026:
 
 - **AWS:** for 30 days after termination (unless AWS terminated for cause under 5.2(b)) AWS won't delete content as a result of termination, and retrieval requires all amounts paid; a closed account has a 90-day post-closure period before content is deleted ([Account Standing](/books/hosting-and-cloud/accounts-and-resellers#account-standing)).
 - **Azure:** a cancelled subscription's data is kept 30 to 90 days, without charge, and the subscription is deleted automatically 90 days after cancellation; an unpaid subscription's data is deleted 90 days after the service ends.
@@ -161,7 +161,7 @@ A reseller's unpaid invoice is the provider's receivable, and its customers' res
 
 ## My Default
 
-My default for a developer cloud is postpaid monthly billing in arrears for usage with a per-account threshold that starts low and rises with payment history, recurring charges billed in advance on the same invoice, and invoiced net-30 terms only by contract above a spend floor. I'd dun self-serve accounts with a backup method first, then a small number of retries spaced over days, then holds that escalate on published clocks: `no_new_resources` on the first failure, `stop_resources` after notices and a stated grace period of about two weeks, termination after another stated period, and deletion no sooner than 30 days after termination with read-only retrieval in between. Every notice names the next step and its date; every hold stores its clocks.
+My default for a developer cloud is postpaid monthly billing in arrears for usage, with a per-account threshold that starts low and rises with payment history. Recurring charges are billed in advance on the same invoice, and invoiced net-30 terms are offered only by contract above a spend floor. I'd dun self-serve accounts with a backup method first, then a few retries spaced over days, then holds that escalate on published clocks: `no_new_resources` on the first failure, `stop_resources` after notices and a stated grace period of about two weeks, termination after another stated period, and deletion no sooner than 30 days after termination with read-only retrieval in between. Every notice names the next step and its date; every hold stores its clocks.
 
 I'd publish those clocks in the docs, as Namecheap, Vercel and Azure do. What would change this: a product whose usage can run up faster than any threshold can collect, such as GPU instances or SMS to premium destinations, where prepaid balances or hard caps (Twilio's model) are worth the outage risk; or a hosting business on prepaid terms, where dunning is concentrated at renewal and the clocks are the renewal chapter's.
 

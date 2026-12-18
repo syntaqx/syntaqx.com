@@ -7,7 +7,7 @@ part = "The Business"
 tags = ["banking", "charters", "regulators", "occ", "fdic", "preemption"]
 +++
 
-A charter is the license to be a bank, and it decides almost everything else: which agency examines the institution, which state laws apply to its products, whether it can export its home state's interest rates, whether its parent company is supervised by the Federal Reserve, whether its deposits are insured and whether it can take them at all. The United States runs a dual banking system: the federal government and every state charter banks, each charter has a primary federal regulator, and several agencies with overlapping jurisdiction sit on top for insurance, consumer protection, anti-money laundering and the holding company.
+A charter is the license to be a bank, and it decides almost everything else: which agency examines the institution, which state laws apply to its products, whether it can export its home state's interest rates, whether its parent company is supervised by the Federal Reserve, whether its deposits are insured and whether it can take them at all. The United States runs a dual banking system: the federal government and every state charter banks, and each charter has a primary federal regulator. On top of that, several agencies with overlapping jurisdiction cover insurance, consumer protection, anti-money laundering and the holding company.
 
 For an engineer, the charter is configuration with legal weight. A program on a national bank and the same program on a state nonmember bank face different examiners, different state-law exposure and different enforcement histories, and a lender's rate on a loan to a borrower in another state may be lawful or void depending on which bank made it. This chapter maps the charters, the agencies and who examines whom, then preemption, the doctrine that decides which state rules a bank can ignore. Getting a charter is in [Starting a Bank](/books/banking-and-lending/starting-a-bank), and what the examiners do with it is in [Exams, Ratings & Call Reports](/books/banking-and-lending/exams-and-supervision).
 
@@ -70,15 +70,21 @@ Credit unions report quarterly to NCUA on their own call report rather than the 
 
 ## Industrial Loan Companies
 
-An industrial loan company (also called an industrial bank) is a state-chartered, FDIC-insured institution whose parent can be a commercial company without becoming a bank holding company. The Bank Holding Company Act defines a "bank" as an institution that both accepts demand deposits and makes commercial loans, and 12 USC 1841(c)(2)(H) excludes an ILC chartered in a state that required FDIC insurance on March 5, 1987, if it doesn't accept demand deposits withdrawable by check for third-party payments, or has under $100 million in assets, or hasn't changed control since August 10, 1987; it loses the exemption if it lets affiliates overdraw. In practice Utah charters most of them.
+An industrial loan company (also called an industrial bank) is a state-chartered, FDIC-insured institution whose parent can be a commercial company without becoming a bank holding company. The Bank Holding Company Act defines a "bank" as an institution that both accepts demand deposits and makes commercial loans. 12 USC 1841(c)(2)(H) excludes an ILC chartered in a state that required FDIC insurance on March 5, 1987, if it meets any one of three tests:
 
-The result is the one route by which a retailer, an automaker or a fintech can own an insured bank without Federal Reserve supervision of the parent, which is why ILC applications are contested. The FDIC's rule for ILCs with parents outside Fed consolidated supervision (12 CFR Part 354) instead requires written agreements with the parent covering examinations, reports, records, an independent annual audit, a board less than half made up of parent-affiliated directors, capital and liquidity maintenance and, possibly, a contingency plan, plus FDIC approval of material business plan changes and of board and senior officer changes in the first three years.
+- it doesn't accept demand deposits withdrawable by check for third-party payments,
+- it has under $100 million in assets, or
+- it hasn't changed control since August 10, 1987.
+
+It loses the exemption if it lets affiliates overdraw. In practice Utah charters most ILCs.
+
+The result is the one route by which a retailer, an automaker or a fintech can own an insured bank without Federal Reserve supervision of the parent, which is why ILC applications are contested. In place of Fed supervision, the FDIC's rule for ILCs with parents outside Fed consolidated supervision (12 CFR Part 354) requires written agreements with the parent covering examinations, reports, records, an independent annual audit, a board less than half made up of parent-affiliated directors, capital and liquidity maintenance and, possibly, a contingency plan. The FDIC must also approve material business plan changes, and board and senior officer changes in the first three years.
 
 As of October 2026:
 
 - **Fintech ILCs:** Square Financial Services (Block's bank) and Nelnet Bank were approved in 2020 ([Neobanks & Consumer Fintech](/books/banking-and-lending/neobanks) covers what Block does with its bank).
 - **Policy:** on July 15, 2025 the FDIC withdrew its August 2024 proposal to tighten Part 354 for ILC parents, said it no longer intends to finalize it, and opened a request for information on how it reviews ILC filings against the statutory factors.
-- **The 2026 wave:** the FDIC conditionally approved deposit insurance for Ford Credit Bank and GM Financial Bank on January 22, 2026, both based in Salt Lake City to buy auto retail installment contracts and fund with online savings and time deposits, each to be established within 12 months and to hold a tier 1 leverage ratio of at least 15%. Initial paid-in capital was set at $667 million for GM Financial Bank and $1.5 billion for Ford Credit Bank, and conditional approvals followed for Stellantis Bank and Edward Jones Bank.
+- **The 2026 wave:** the FDIC conditionally approved deposit insurance for Ford Credit Bank and GM Financial Bank on January 22, 2026. Both are based in Salt Lake City and will buy auto retail installment contracts, funded with online savings and time deposits. Each must be established within 12 months and hold a tier 1 leverage ratio of at least 15%. Initial paid-in capital was set at $667 million for GM Financial Bank and $1.5 billion for Ford Credit Bank, and conditional approvals followed for Stellantis Bank and Edward Jones Bank.
 
 ## Trust Banks and Novel Charters
 
@@ -98,9 +104,9 @@ Most banks are owned by a holding company, and the Federal Reserve supervises ba
 
 **The FDIC** insures deposits at every insured bank and savings institution, not only the state nonmember banks it supervises day to day, approves deposit insurance for every new bank, and is receiver when one fails ([When Banks Fail](/books/banking-and-lending/bank-failures)).
 
-**The CFPB** has "exclusive authority to require reports and conduct examinations on a periodic basis" for federal consumer financial law at insured banks and credit unions with more than $10 billion in assets, and their affiliates (12 USC 5515), with primary enforcement authority over those laws. Below $10 billion, the prudential regulator examines consumer compliance. The statute requires the CFPB and the prudential regulator to coordinate schedules, conduct simultaneous examinations unless the institution asks otherwise, share draft reports with at least 30 days to comment, and gives the institution an appeal to a governing panel if their findings conflict. The $10 billion line therefore changes a bank's examiners as well as its debit interchange. The CFPB's own rules (Regulations E, Z, B, DD and the rest) apply to every bank regardless of size; what changes at $10 billion is who checks.
+**The CFPB** has "exclusive authority to require reports and conduct examinations on a periodic basis" for federal consumer financial law at insured banks and credit unions with more than $10 billion in assets, and their affiliates (12 USC 5515), with primary enforcement authority over those laws. Below $10 billion, the prudential regulator examines consumer compliance. The statute requires the CFPB and the prudential regulator to coordinate schedules, conduct simultaneous examinations unless the institution asks otherwise, and share draft reports with at least 30 days to comment. If their findings conflict, the institution can appeal to a governing panel. The CFPB's own rules (Regulations E, Z, B, DD and the rest) apply to every bank regardless of size; what changes at $10 billion is who checks, along with the bank's debit interchange.
 
-**FinCEN** holds "overall authority for enforcement and compliance" with the Bank Secrecy Act and delegates examination to the OCC, the Federal Reserve, the FDIC and NCUA for the institutions they examine (31 CFR 1010.810), which is why a bank's AML program is reviewed by its usual examiners and why FinCEN, the agency and sometimes the Justice Department each act in a large case ([BSA/AML Programs](/books/banking-and-lending/bsa-aml)).
+**FinCEN** holds "overall authority for enforcement and compliance" with the Bank Secrecy Act and delegates examination to the OCC, the Federal Reserve, the FDIC and NCUA for the institutions they examine (31 CFR 1010.810). That's why a bank's AML program is reviewed by its usual examiners, and why FinCEN, the agency and sometimes the Justice Department each act in a large case ([BSA/AML Programs](/books/banking-and-lending/bsa-aml)).
 
 **OFAC**, also at Treasury, administers sanctions, which apply to every US person, bank or not ([Sanctions Screening](/books/banking-and-lending/sanctions-screening)).
 
@@ -123,7 +129,7 @@ Examinations, ratings and their cycles are in [Exams, Ratings & Call Reports](/b
 
 ## Preemption
 
-Preemption decides when federal banking law displaces a state law, and it is the difference between one national product and fifty state variants. For national banks and federal savings associations, Dodd-Frank codified the standard in 12 USC 25b: a state consumer financial law is preempted only if it discriminates against national banks, if it "prevents or significantly interferes with the exercise by the national bank of its powers" (the Supreme Court's 1996 Barnett Bank test), or if another federal law preempts it. The determination is made by a court, or by the OCC by regulation or order case by case, after consulting the CFPB when extending it to another state's equivalent law, and the OCC must review each determination every five years.
+Preemption decides when federal banking law displaces a state law, and it is the difference between one national product and fifty state variants. For national banks and federal savings associations, Dodd-Frank codified the standard in 12 USC 25b: a state consumer financial law is preempted only if it discriminates against national banks, if it "prevents or significantly interferes with the exercise by the national bank of its powers" (the Supreme Court's 1996 Barnett Bank test), or if another federal law preempts it. A court makes the determination, or the OCC does, case by case, by regulation or order, after consulting the CFPB when it extends a determination to another state's equivalent law. The OCC must review each determination every five years.
 
 Two limits shape program design:
 
@@ -138,7 +144,7 @@ The escrow question then became the test case. As of October 2026:
 - **August 11, 2026:** New York and nine other states sued the OCC, arguing both rules exceed the limits Dodd-Frank set on preemption and violate the Administrative Procedure Act.
 - **October 5, 2026:** the Supreme Court invited the Solicitor General's views in all three cases rather than granting review.
 
-State banks don't get the National Bank Act's preemption; they get parity on interest rates through 12 USC 1831d, state "wild card" statutes that give them national bank powers, and their home state's law, and they remain subject to host states' consumer laws in ways national banks may not be. That difference is a reason fintechs pick sponsor banks carefully and a reason several sought national charters.
+State banks don't get the National Bank Act's preemption. They get parity on interest rates through 12 USC 1831d, state "wild card" statutes that give them national bank powers, and their home state's law, and they remain subject to host states' consumer laws in ways national banks may not be. That difference is one reason fintechs pick sponsor banks carefully and several sought national charters.
 
 ## How to Build It
 

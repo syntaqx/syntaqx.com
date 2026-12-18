@@ -39,7 +39,7 @@ A feed starts from the viewer's graph, and the edge types behave differently:
 - **Memberships** in communities come from [Communities, Roles & Permissions](/books/user-generated-platforms/communities-and-permissions#membership-invites-and-gates).
 - **Blocks and mutes** are one-way filters. A block hides each from the other everywhere: feeds, replies, search, mentions, recommendations, chat. A mute hides the target from the muter's own feeds without telling anyone. Both must be enforced in every service, not only in the feed; the Gaming volume's [social graph](/books/gaming/social-systems#the-social-graph) covers the same rules for game social layers.
 
-Teen defaults reach the graph too. Pinterest made accounts of users under 16 private and not discoverable in 2023 and in 2025 made 13-to-15-year-olds private with no option to go public; a private account doesn't appear as a candidate in strangers' recommendations at all. Which defaults the law requires is [Minors, Age Assurance & US State Law](/books/user-generated-platforms/minors-and-age-assurance#defaults-by-age)'s.
+Teen defaults reach the graph too. Pinterest made accounts of users under 16 private and not discoverable in 2023 and in 2025 made 13-to-15-year-olds private with no option to go public; a private account doesn't appear as a candidate in strangers' recommendations at all. [Minors, Age Assurance & US State Law](/books/user-generated-platforms/minors-and-age-assurance#defaults-by-age) covers which defaults the law requires.
 
 ## Fan-Out on Write, Fan-Out on Read
 

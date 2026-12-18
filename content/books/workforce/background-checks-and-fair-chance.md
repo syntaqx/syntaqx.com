@@ -97,7 +97,7 @@ For a system, cannabis rules change the test panel and the result routing, not o
 
 ## Continuous Monitoring and Rechecks
 
-Checks don't stop at hire. Employers recheck drivers' motor vehicle records, licensed professionals and people in regulated roles, and CRAs sell continuous monitoring: Checkr's Continuous Check runs monthly for pointers to new criminal or motor vehicle records and produces a full report only when it finds something reportable. Each recheck is a new consumer report, so:
+Checks don't stop at hire. Employers recheck drivers' motor vehicle records, licensed professionals and people in regulated roles, and CRAs sell continuous monitoring, such as Checkr's monthly Continuous Check (above). Each recheck is a new consumer report, so:
 
 - **The authorization must cover it.** The FTC says an authorization meant to cover the whole employment should say so clearly; otherwise each recheck needs a new disclosure and authorization.
 - **The adverse action steps apply to employees.** A pre-adverse notice with the report and the Summary of Rights, a wait, and a final notice before disciplining or discharging an employee because of the report.

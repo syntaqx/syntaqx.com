@@ -11,7 +11,7 @@ An audit log in workplace software is the customer's record of who did what to w
 
 It is hard for four reasons. **Coverage**: an event the product never emits can't be investigated, and products grow features faster than they grow audit events. **Reads**: logging that a setting changed is cheap; logging every time a message or mail item is read is expensive, and it is exactly what an intrusion investigation needs. **Retention**: vendors keep logs for months, investigations and regulations want years, so the customer has to run its own copy. **Actors**: a person, an admin acting on a person, an app using a person's token, a bot, a service principal, an AI agent and the vendor's own support engineer all show up in the same log, and a record that can't tell them apart answers nothing. This chapter is the workplace side of the playbook's [Audit Trails](/docs/building-blocks/audit-trails); the generic record design lives there.
 
-The inversion that runs through this volume shows up plainly here. On a consumer platform the platform reads its own logs to police its users. In a workplace product the logs belong to the customer organization: its admins decide who may read them, how long they are kept beyond the vendor's window, and where they are sent. The vendor's duty is to emit complete, accurate, timely records and to hand them over in a usable form ([Workplace Chat Inverts the Duties](/books/user-generated-platforms/real-time-chat#workplace-chat-inverts-the-duties)).
+This is where the volume's inversion is plainest. On a consumer platform the platform reads its own logs to police its users. In a workplace product the logs belong to the customer organization: its admins decide who may read them, how long they are kept beyond the vendor's window, and where they are sent. The vendor's duty is to emit complete, accurate, timely records and to hand them over in a usable form ([Workplace Chat Inverts the Duties](/books/user-generated-platforms/real-time-chat#workplace-chat-inverts-the-duties)).
 
 ## How the Platforms Do It
 
@@ -26,7 +26,7 @@ As of October 2026, from each vendor's documentation:
 | **Notion** | Workspace and organization audit logs | Enterprise | Up to 365 days | CSV export; a SIEM webhook (one per workspace) with partners such as Splunk, Datadog, Panther and Sumo Logic |
 | **GitHub Enterprise Cloud** | Enterprise audit log and Git events | Enterprise | A paused stream buffers seven days | Streaming to Amazon S3, Azure Blob Storage, Azure Event Hubs, Datadog, Google Cloud Storage and Splunk |
 
-Four patterns are worth stating before the details:
+Four patterns stand out:
 
 - **The audit log is a tier boundary.** Atlassian stores no organization-level events at all without Guard or Enterprise, and upgrading "doesn't recover earlier events"; Notion's log starts at the Enterprise upgrade date; Slack's API is Enterprise-only. A customer that buys late has no history from before it bought.
 - **Retention in the product is short.** Six months (Google, Microsoft Standard), 180 days (Atlassian), a year (Notion, Microsoft Premium's default for core workloads). Anything longer is the customer's own store.
@@ -67,7 +67,12 @@ Two rules follow for anyone building a workplace product:
 
 ## Lag, Order and Completeness
 
-Audit logs are not real-time streams with transactional guarantees, and the vendors say so. Google's data retention and lag times page lists most log events (Admin, Drive, Gmail, Chat, Meet, SAML) as near real time; Calendar, Groups and user account events in tens of minutes, sometimes up to a couple of hours; token events in a couple of hours; OAuth and Cloud Search events up to a few hours; and admin console reports in one to three days. It adds that some events may be delayed beyond these times and "in rare cases events might not be reported at all." Atlassian's webhooks are unordered ("Event B may arrive before Event A"), at-least-once, retried up to three times, with no public delivery SLO. GitHub's streaming is at-least-once with a seven-day buffer when paused, resumes from a week back after a longer pause, and starts over with no backfill after three weeks; it runs a health check every 24 hours and expects a misconfigured stream to be fixed within six days. Notion retries its SIEM webhook up to seven times over about 24 hours, sends no page content and doesn't send organization-level events at all.
+Audit logs are not real-time streams with transactional guarantees, and the vendors say so.
+
+- **Google's** data retention and lag times page lists most log events (Admin, Drive, Gmail, Chat, Meet, SAML) as near real time; Calendar, Groups and user account events in tens of minutes, sometimes up to a couple of hours; token events in a couple of hours; OAuth and Cloud Search events up to a few hours; and admin console reports in one to three days. It adds that some events may be delayed beyond these times and "in rare cases events might not be reported at all."
+- **Atlassian's** webhooks are unordered ("Event B may arrive before Event A"), at-least-once, retried up to three times, with no public delivery SLO.
+- **GitHub's** streaming is at-least-once with a seven-day buffer when paused, resumes from a week back after a longer pause, and starts over with no backfill after three weeks; it runs a health check every 24 hours and expects a misconfigured stream to be fixed within six days.
+- **Notion** retries its SIEM webhook up to seven times over about 24 hours, sends no page content and doesn't send organization-level events at all.
 
 What the consumer has to do with that:
 

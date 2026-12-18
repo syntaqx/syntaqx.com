@@ -7,9 +7,9 @@ part = "In the Field"
 tags = ["field-operations", "proof-of-service", "proof-of-delivery", "evidence", "disputes", "mobile"]
 +++
 
-A field service business gets paid for something the customer usually doesn't watch. The technician treats the perimeter while the homeowner is at work, services the pool on a Tuesday morning, replaces a capacitor on a rooftop unit, tests a backflow assembly in a commercial basement, cleans an office overnight, inspects fire extinguishers in a building the property manager never visits. Months later someone asks: was anyone actually there, and what did they do? The customer disputing a charge, the card network deciding that dispute, a state inspector reviewing pesticide records, a water utility checking a test report, a property manager auditing a contract, a manufacturer reviewing a warranty claim, a technician claiming a commission. **Proof of service** is the evidence, captured at the moment of the work, that answers them. It can't be reconstructed later, and evidence that could have been edited afterwards is worth much less than evidence that couldn't.
+A field service business gets paid for work the customer usually doesn't watch: a perimeter treated while the homeowner is at work, a capacitor replaced on a rooftop unit, a backflow assembly tested in a commercial basement, an office cleaned overnight, fire extinguishers inspected in a building the property manager never visits. Months later someone asks whether anyone was actually there and what they did. It might be the customer disputing a charge, the card network deciding that dispute, a state inspector reviewing pesticide records, a water utility checking a test report, a property manager auditing a contract, a manufacturer reviewing a warranty claim, or a technician claiming a commission. **Proof of service** is the evidence, captured at the moment of the work, that answers them. It can't be reconstructed later, and evidence that could have been edited afterwards is worth much less than evidence that couldn't.
 
-Delivery platforms have worked on this problem longer than field service platforms have, under the name proof of delivery, and their public APIs are the clearest documentation of how to model it. This chapter takes the useful parts of both.
+Delivery platforms have worked on this problem longer, under the name proof of delivery, and their public APIs are the clearest documentation of how to model it. This chapter takes the useful parts of both.
 
 ## What Counts as Proof
 
@@ -26,7 +26,7 @@ No single artifact proves a visit. Proof is a bundle, and each piece answers a d
 | Readings and products applied | What was measured and used, in regulated detail | Typed in, so plausibility checks matter |
 | Customer PIN or ID check | That the right person received it | Needs the recipient present |
 
-The design goal is a record where several independent signals agree. A pest visit completed at 10:42 from a location 20 meters from the property, with three in-app photos between 10:21 and 10:39, two bait stations scanned and a product log that matches the label rate. An HVAC repair with a photo of the failed part and the data plate, pressures and temperatures before and after, and the replacement part's serial. A cleaning shift with clock-in inside the geofence and photos of the critical items on the inspection list. Any one of those can be faked; all of them together are hard to fake and easy to check.
+The design goal is a record where several independent signals agree. Any one of them can be faked; all of them together are hard to fake and easy to check. A pest visit completed at 10:42 from a location 20 meters from the property, with three in-app photos between 10:21 and 10:39, two bait stations scanned and a product log that matches the label rate. An HVAC repair with a photo of the failed part and the data plate, pressures and temperatures before and after, and the replacement part's serial. A cleaning shift with clock-in inside the geofence and photos of the critical items on the inspection list.
 
 ## How the Platforms Do It
 
@@ -54,7 +54,7 @@ When nobody is home to sign, the handoff type (safe place, neighbor, locker) and
 
 ## Required Evidence, Configured per Task
 
-"Always require a photo" is wrong for most businesses. A quarterly exterior pest treatment needs a photo of the treated area; a monthly bait-station check needs scans; a termite inspection needs a diagram and a signed report; a water heater replacement needs photos of the old and new data plates and the venting; a backflow test needs the readings and the gauge's calibration date; a skipped stop needs a photo of the locked gate. The platforms let requirements vary: Onfleet per task, eLogii per pickup, delivery and failure, Bringg per step in a flow with a timing rule.
+"Always require a photo" is wrong for most businesses, because the right evidence depends on the work. A quarterly exterior pest treatment needs a photo of the treated area; a monthly bait-station check needs scans; a termite inspection needs a diagram and a signed report; a water heater replacement needs photos of the old and new data plates and the venting; a backflow test needs the readings and the gauge's calibration date; a skipped stop needs a photo of the locked gate. The platforms let requirements vary: Onfleet per task, eLogii per pickup, delivery and failure, Bringg per step in a flow with a timing rule.
 
 Build requirements as rules resolved from general to specific, with the most specific winning:
 
@@ -88,7 +88,7 @@ A few rules make requirements enforceable without making technicians hate the ap
 
 ## When the Work Can't Be Done
 
-A visit that didn't happen needs as much evidence as one that did, often more: it decides whether the customer is billed, whether the work is rescheduled, and whether the customer is told. Which end state applies (`completed` with the work order on hold, `not_completed` or `cancelled`), the one `status_reason` catalog, and why `part_needed` and `weather` can land on either side of the line are defined once in [The Core Data Model](/books/field-operations/field-operations-business#the-core-data-model). This section adds what each reason has to prove and what it sets off.
+A visit that didn't happen needs as much evidence as one that did, often more, because it decides whether the customer is billed, whether the work is rescheduled, and whether the customer is told. The end states (`completed` with the work order on hold, `not_completed` or `cancelled`), the one `status_reason` catalog, and why `part_needed` and `weather` can land on either side of the line are defined in [The Core Data Model](/books/field-operations/field-operations-business#the-core-data-model). This section adds what each reason has to prove and what it sets off.
 
 Delivery platforms model failure as a first-class outcome with a reason catalog. Onfleet drivers select "Failure" and a reason (driver or vehicle incident, destination unreachable, recipient unavailable, refused, unable to locate, or other); higher plans add admin-defined reasons that can require notes, and edits to them "don't apply to completed tasks." eLogii lets operators fail tasks from the dashboard with a required reason, stores reasons in task history, and reports failed reasons by period, team, driver and customer.
 
@@ -120,7 +120,7 @@ Contract signatures, with disclosures and cancellation rights, are a heavier cer
 
 ## Photos and Location
 
-Photos are the most persuasive evidence and the easiest to undermine. A photo picked from the camera roll could be from last year or from a different house. The platforms that describe their photos (Locate2u's "timestamped, geotagged, and attached to the job record," Swept's timestamp-embedded photos) are describing the same remedy: take photos inside the app and bind them to the visit at capture.
+Photos are the most persuasive evidence and the easiest to undermine, since a photo picked from the camera roll could be from last year or from a different house. The remedy is to take photos inside the app and bind them to the visit at capture, which is what the platforms that describe their photos are doing (Locate2u's "timestamped, geotagged, and attached to the job record," Swept's timestamp-embedded photos).
 
 - **Capture in the app** where evidence matters, and record whether a photo came from the camera or the library.
 - **Hash on the device** at capture, store the hash in the visit record, and upload the file separately. The hash proves the file the server holds is the one taken on site, even if the upload finishes hours later.
@@ -150,7 +150,7 @@ Build a dispute package generator that assembles these from the record by paymen
 
 ## Edits After Completion
 
-Records get corrected. A technician forgets a product, picks the wrong reason, or completes the wrong visit. The question is not whether completed visits can change but how the change is kept, and the general answer (seal what's final, amend by new version with a required reason, tighten who may amend as the record ages) is in [Amend, Don't Overwrite](/docs/building-blocks/audit-trails#amend-don-t-overwrite).
+Records get corrected: a technician forgets a product, picks the wrong reason, or completes the wrong visit. The question is not whether completed visits can change but how the change is kept. The general answer (seal what's final, amend by new version with a required reason, tighten who may amend as the record ages) is in [Amend, Don't Overwrite](/docs/building-blocks/audit-trails#amend-don-t-overwrite).
 
 The platforms show the range of what "completed" means:
 

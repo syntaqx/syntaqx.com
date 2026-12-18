@@ -7,7 +7,7 @@ part = "Communications Platforms"
 tags = ["fraud", "sms-pumping", "toll-fraud", "irsf", "geo-permissions"]
 +++
 
-Most fraud against a cloud steals compute; telecom fraud steals money directly, through the platform's own billing. A fraudster who can make a platform send texts or place calls to numbers that pay per message or per minute earns a share of every one, and the bill goes to the platform's customer, who then asks the platform to forgive it. The two classic forms are SMS pumping, where bots trigger one-time passcodes or app links to blocks of numbers on a small carrier that shares the termination revenue, and international revenue share fraud, where calls are pumped to premium or high-cost numbers abroad. Both look like ordinary usage until the invoice arrives. A third form treats the platform itself as the target: the accounts, staff and admin tools that control thousands of customers' numbers.
+Most fraud against a cloud steals compute; telecom fraud steals money directly, through the platform's own billing. A fraudster who can make a platform send texts or place calls to numbers that pay per message or per minute earns a share of every one. The bill goes to the platform's customer, who then asks the platform to forgive it. The two classic forms are SMS pumping, where bots trigger one-time passcodes or app links to blocks of numbers on a small carrier that shares the termination revenue, and international revenue share fraud, where calls are pumped to premium or high-cost numbers abroad. Both look like ordinary usage until the invoice arrives. A third form treats the platform itself as the target: the accounts, staff and admin tools that control thousands of customers' numbers.
 
 This chapter covers telecom fraud from the platform's side: how the problem grew, how SMS pumping and toll fraud work and what stops them, the platform as a target, the controls the providers ship (geo permissions, prefix blocking, conversion monitoring), who pays, and how to model the controls. Stolen API keys and free-tier abuse across the whole provider are [Free-Tier Fraud & Stolen Keys](/books/hosting-and-cloud/free-tier-fraud-and-stolen-keys#stolen-keys) in the Abuse, Trust and the Law part; carrier fines for customers' content are in [Sending a Text](/books/hosting-and-cloud/sending-a-text#filtering-and-carrier-fines).
 
@@ -41,9 +41,9 @@ The lesson running through the table is that the fraud follows whatever can be t
 
 ## SMS Pumping
 
-SMS pumping (also called artificially inflated traffic, AIT) abuses any form that sends a text to a phone number the visitor types: sign-up verification, password reset, "text me the app link." Twilio's description of the scheme: fraudsters use those fields to send messages to blocks of numbers on a mobile network operator and take a revenue share of the termination fees, with small operators complicit or unwitting. The platform's customer pays for every message; the platform pays the termination fee to the carrier chain; the fraudster is paid by someone in that chain.
+SMS pumping (also called artificially inflated traffic, AIT) abuses any form that sends a text to a phone number the visitor types: sign-up verification, password reset, "text me the app link." As Twilio describes it, fraudsters use those fields to send messages to blocks of numbers on a mobile network operator and take a revenue share of the termination fees, with small operators complicit or unwitting. The platform's customer pays for every message; the platform pays the termination fee to the carrier chain; the fraudster is paid by someone in that chain.
 
-The signals are distinctive once looked for:
+The signals are distinctive once you look for them:
 
 - **Spikes to sequential or adjacent numbers** in one country or on one network.
 - **Verifications that never complete:** codes sent, never entered. A legitimate sign-up flow converts a high share of its codes; a pumped one converts almost none.
@@ -75,13 +75,13 @@ The controls mirror messaging's:
 
 ## The Platform as a Target
 
-A CPaaS holds the numbers, credentials and message streams of thousands of companies, which makes its staff and admin tools a target in their own right. Twilio's August 2022 incident is the public case: employees received texts pointing to fake login pages, attackers used the stolen credentials to reach internal admin tools, and data of 209 customers and 93 Authy users was accessed; Twilio linked it to a June 29, 2022 voice phishing incident and moved all staff to FIDO2 keys. Its July 2024 Authy disclosure showed the other surface: an unauthenticated endpoint that let attackers confirm which phone numbers had Authy accounts.
+A CPaaS holds the numbers, credentials and message streams of thousands of companies, which makes its staff and admin tools a target in their own right. Twilio's August 2022 incident is the public case: employees received texts pointing to fake login pages, attackers used the stolen credentials to reach internal admin tools, and data of 209 customers and 93 Authy users was accessed. Twilio linked it to a June 29, 2022 voice phishing incident and moved all staff to FIDO2 keys. Its July 2024 Authy disclosure showed the other surface: an unauthenticated endpoint that let attackers confirm which phone numbers had Authy accounts.
 
 The defenses are the provider-wide ones in this volume ([Identity, IAM and API Keys](/books/hosting-and-cloud/accounts-and-resellers#identity-iam-and-api-keys)): phishing-resistant authentication for staff, scoped and audited admin tools, rate limits and authentication on every endpoint that confirms whether a number or account exists, and leak detection for customers' API keys. A stolen customer key is how most pumping and toll fraud begins on an account that didn't build a vulnerable form.
 
 ## Who Pays
 
-The tariff-era answer was clear: under AT&T's tariffs, the FCC held a customer "liable for unauthorized calls" made through its own phone system, and the carrier sold protection plans that capped that liability. The CPaaS-era answer is mostly contractual, and the providers' terms put the usage on the customer: traffic generated with the customer's credentials, through the customer's form or trunk, is the customer's bill. Twilio's August 2026 change states the principle in product form: the safer default is on, and an account that turns it off "bears the cost."
+The tariff-era answer was clear: under AT&T's tariffs, the FCC held a customer "liable for unauthorized calls" made through its own phone system, and the carrier sold protection plans that capped that liability. The CPaaS-era answer is mostly contractual, and the providers' terms put the usage on the customer. Traffic generated with the customer's credentials, through the customer's form or trunk, is the customer's bill. Twilio's August 2026 change states the principle in product form: the safer default is on, and an account that turns it off "bears the cost."
 
 In practice, the cost lands in three places, and the platform's design decides the split:
 

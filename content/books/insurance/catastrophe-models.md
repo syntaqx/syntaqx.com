@@ -25,7 +25,7 @@ As of November 2026, the main US catastrophe models and where public records sho
 | **KatRisk** | Inland flood and storm surge model used for Risk Rating 2.0 | |
 | **Oasis Loss Modelling Framework** | Open source platform with a web interface, API and the ktools execution engine | Not-for-profit, driven by the (re)insurance community; reports more than 18 suppliers covering over 90 models |
 
-Two patterns. A primary insurer typically licenses one or two vendor models, runs them in-house or through its reinsurance broker, and blends or selects results; a reinsurer runs several and adjusts them to its own view of risk. FEMA's Risk Rating 2.0 build is a public example of the second: Milliman modeled average annual losses for the NFIP's in-force policies with the AIR, CoreLogic and KatRisk models, Guy Carpenter compared them to the NFIP's historical experience and selected adjustment factors to rescale them, and the selected rating factors averaged the indications of the three models.
+Primary insurers and reinsurers use them differently. A primary insurer typically licenses one or two vendor models, runs them in-house or through its reinsurance broker, and blends or selects results. A reinsurer runs several and adjusts them to its own view of risk. FEMA's Risk Rating 2.0 build is a public example of the second approach: Milliman modeled average annual losses for the NFIP's in-force policies with the AIR, CoreLogic and KatRisk models, Guy Carpenter compared them to the NFIP's historical experience and selected adjustment factors to rescale them, and the selected rating factors averaged the indications of the three models.
 
 ## What a Model Does
 
@@ -74,7 +74,7 @@ For the occurrence EP curve, treat events as independent Poisson arrivals: the p
 
 The **1-in-100 OEP PML** is the largest loss with an exceedance probability of at least 1%: here $300 million, because a $300 million loss is exceeded with 1.39% probability and the next point, $600 million, with 0.40%. In a real model, with a continuous curve, the 1% point falls between and is interpolated; with this coarse table the answer is a step. The 1-in-250 PML is $600 million.
 
-The same table prices reinsurance. A layer of $100 million in excess of $50 million pays min(max(L − 50, 0), 100) for each event: nothing for E1 and E2, 10 for E3, 100 for E4, E5 and E6. Its expected annual loss is 0.05 × 10 + 0.02 × 100 + 0.01 × 100 + 0.004 × 100 = **$3.9 million**, a loss on line of 3.9%; a reinsurer quoting a rate on line of 9% is charging 2.3 times the modeled expected loss for volatility, capital and expenses ([Reinsurance Structures](/books/insurance/reinsurance-structures) works through a program).
+The same table prices reinsurance. A layer of $100 million in excess of $50 million pays min(max(L − 50, 0), 100) for each event: nothing for E1 and E2, 10 for E3, 100 for E4, E5 and E6. Its expected annual loss is 0.05 × 10 + 0.02 × 100 + 0.01 × 100 + 0.004 × 100 = **$3.9 million**, a loss on line of 3.9%. A reinsurer quoting a rate on line of 9% is charging 2.3 times the modeled expected loss for volatility, capital and expenses ([Reinsurance Structures](/books/insurance/reinsurance-structures) works through a program).
 
 And it feeds the rate. Spread over 40,000 policies, the $14.4 million AAL is $360 per policy of catastrophe pure premium before loss adjustment expense, the net cost of reinsurance and a risk load. In a Florida filing the hurricane portion of that number has to come from a commission-accepted model; in California, wildfire may come from a reviewed model only under the conditions below.
 
@@ -127,7 +127,7 @@ pub fn oep(elt: &[Event], x: f64) -> f64 {
 }
 ```
 
-Production models carry a loss distribution per event, not a mean, and compute EP curves by simulation over the year loss table, so secondary uncertainty and multiple events in a year are reflected; the mean-loss version is the one to unit-test against.
+Production models carry a loss distribution per event, not a mean, and compute EP curves by simulation over the year loss table, so they capture secondary uncertainty and multiple events in a year. The mean-loss version is the one to unit-test against.
 
 ## Florida's Commission
 
@@ -139,7 +139,7 @@ Florida created the **Florida Commission on Hurricane Loss Projection Methodolog
 - **Timing.** An insurer may keep using a model in a rate filing until 120 days after the commission's acceptance of it expires. Hurricane standards are revised every odd-numbered year; flood standards, first adopted by July 1, 2017, at least every four years. For flood filings an insurer may use a straight average of model results.
 - **Trade secrets.** Meeting portions discussing privately provided trade secrets in loss models are closed to the public and recorded.
 
-For the system, the commission's regime means every Florida residential rate filing names a model version and its acceptance, every hurricane loss factor in the rate tables traces to a run of that version, and a model whose acceptance lapses has a hard 120-day horizon after which filings using it can't be made. The commission's reports list accepted models by standards year rather than by date. As of November 1, 2025, the hurricane models found acceptable under the 2023 standards were Cotality (formerly CoreLogic), the Florida Public Hurricane Loss Model, Impact Forecasting, Karen Clark & Company, Moody's and Verisk, with Applied Research Associates' last acceptance under the 2021 standards ([FCHLPM: Hurricane Standards Report of Activities as of November 1, 2025 (PDF)](https://fchlpm.sbafla.com/media/vjophvvg/2025-hurricane-roa.pdf)); the flood models found acceptable were the Florida Public Flood Loss Model, Impact Forecasting and Karen Clark & Company, all under the 2021 flood standards ([FCHLPM: Flood Standards Report of Activities as of November 1, 2025 (PDF)](https://fchlpm.sbafla.com/media/hkpfuq1t/2025-flood-roa.pdf)).
+For the system, this means every Florida residential rate filing names a model version and its acceptance, every hurricane loss factor in the rate tables traces to a run of that version, and a model whose acceptance lapses has a hard horizon: filings can't use it more than 120 days after the acceptance expires. The commission's reports list accepted models by standards year rather than by date. As of November 1, 2025, the hurricane models found acceptable under the 2023 standards were Cotality (formerly CoreLogic), the Florida Public Hurricane Loss Model, Impact Forecasting, Karen Clark & Company, Moody's and Verisk, with Applied Research Associates' last acceptance under the 2021 standards ([FCHLPM: Hurricane Standards Report of Activities as of November 1, 2025 (PDF)](https://fchlpm.sbafla.com/media/vjophvvg/2025-hurricane-roa.pdf)); the flood models found acceptable were the Florida Public Flood Loss Model, Impact Forecasting and Karen Clark & Company, all under the 2021 flood standards ([FCHLPM: Flood Standards Report of Activities as of November 1, 2025 (PDF)](https://fchlpm.sbafla.com/media/hkpfuq1t/2025-flood-roa.pdf)).
 
 ## California's Regulation
 
@@ -156,10 +156,10 @@ The Department of Insurance opened model reviews on January 2, 2025, and by its 
 
 ## Exposure Data
 
-The model's input is the insurer's exposure: every location with its coordinates, values and characteristics. Problems here change results more than the choice between vendors:
+The model's input is the insurer's exposure: every location with its coordinates, values and characteristics. Problems here move results more than the choice of vendor does:
 
 - **Geocoding.** A rooftop coordinate versus a ZIP centroid can move a coastal home miles from the shore in the model. Store the geocode's precision with the coordinate.
-- **Replacement value.** Coverage A limits understate rebuilding cost when values lag inflation; FEMA's Risk Rating 2.0 work used replacement cost values already gathered for its reinsurance placement, and flattened its coverage value factors partly because of limits in the quality of the replacement cost data on historical exposures.
+- **Replacement value.** Coverage A limits understate rebuilding cost when values lag inflation. FEMA's Risk Rating 2.0 work used replacement cost values already gathered for its reinsurance placement, and flattened its coverage value factors partly because the replacement cost data on historical exposures was of limited quality.
 - **Primary characteristics.** Construction, occupancy, year built, stories and square footage. Unknowns default to the model's average for the region, which hides both good and bad risks.
 - **Secondary modifiers.** Roof cover, roof age, roof-to-wall connections, opening protection, first floor height, foundation type, defensible space. Florida's wind mitigation credits and Risk Rating 2.0's first floor height factors are the rating side of the same data.
 - **Policy terms.** Percentage deductibles, sublimits and exclusions must reach the financial module as filed; a model run that applies a flat $1,000 deductible to a book with 2% hurricane deductibles overstates losses.

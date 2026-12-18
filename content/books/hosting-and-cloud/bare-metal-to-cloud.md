@@ -8,9 +8,18 @@ part = "The Business"
 tags = ["history", "virtualization", "cloud", "containers", "infrastructure-as-code"]
 +++
 
-Hosting has been reinvented roughly every seven years, and each reinvention solved the last one's most expensive problem while creating a new one. Racking your own server meant waiting weeks for hardware; renting a dedicated server meant one customer per box; virtualization packed many customers onto one box but made each one a whole operating system to patch; the cloud made machines appear in a minute but billed every second of them; containers made the application the unit instead of the machine but needed a scheduler; functions removed the server from the customer's view and charged per request; and the bill for all of it sent some companies back to owning hardware, now run with the cloud's tools. Deployment and infrastructure as code moved in step: from copying files to a host, to scripting the copy, to converging servers on a declared state, to baking images, to declaring the whole estate in code.
+Hosting has been reinvented roughly every seven years, and each reinvention solved the last one's most expensive problem while creating a new one:
 
-The same path shows up at the scale of one person, and this volume follows it in that order. A server in a closet at home becomes a quarter rack in colocation when the upload link, the single line or the power isn't enough ([From Homelab to Colocation](/books/hosting-and-cloud/homelab-to-colocation)); the cabinet fills with owned or rented bare metal; capacity moves to a cloud when the hardware isn't worth owning; the cloud reaches back into the customer's own building as hybrid; and for some steady workloads the arithmetic turns over and the path ends at owned metal again ([Repatriation](/books/hosting-and-cloud/repatriation)). The eras below are the industry's version of that path: homelab, colocation, cloud, hybrid, and back. Every milestone is dated to its original paper, announcement, release or filing; the chapters that tell each layer in full are named in [The Map](#the-map), and the business they produced is in [The Provider Landscape](/books/hosting-and-cloud/provider-landscape).
+- Racking your own server meant waiting weeks for hardware, and renting a dedicated server meant one customer per box.
+- Virtualization packed many customers onto one box but made each one a whole operating system to patch.
+- The cloud made machines appear in a minute but billed every second of them.
+- Containers made the application the unit instead of the machine but needed a scheduler.
+- Functions removed the server from the customer's view and charged per request.
+- The bill for all of it sent some companies back to owning hardware, now run with the cloud's tools.
+
+Deployment and infrastructure as code moved in step: from copying files to a host, to scripting the copy, to converging servers on a declared state, to baking images, to declaring the whole estate in code.
+
+The same path shows up at the scale of one person, and this volume follows it in that order. A server in a closet at home becomes a quarter rack in colocation when the upload link, the single line or the power isn't enough ([From Homelab to Colocation](/books/hosting-and-cloud/homelab-to-colocation)). The cabinet fills with owned or rented bare metal, capacity moves to a cloud when the hardware isn't worth owning, and the cloud reaches back into the customer's own building as hybrid. For some steady workloads the arithmetic then turns over and the path ends at owned metal again ([Repatriation](/books/hosting-and-cloud/repatriation)). Every milestone below is dated to its original paper, announcement, release or filing. The chapters that tell each layer in full are named in [The Map](#the-map), and the business they produced is in [The Provider Landscape](/books/hosting-and-cloud/provider-landscape).
 
 ## How the Providers Do It
 
@@ -29,7 +38,7 @@ No provider lived through all the eras in one form, and the ones that survived c
 
 The first hosting businesses sold what a company couldn't build alone: power, cooling, physical security and carrier density in one building. Colocation rented the space; dedicated hosting rented the machine in it. Equinix was incorporated on June 22, 1998 to run neutral buildings where networks meet, and Rackspace's operations began the same year as a limited partnership renting managed servers. The Uptime Institute's tiers, still the vocabulary of the industry, define the redundancy a facility sells, with Tier III as "concurrently maintainable."
 
-Getting code onto those machines meant copying files. FTP, standardized in RFC 959 in October 1985, sent credentials and data in the clear. Andrew Tridgell and Paul Mackerras's rsync algorithm (an ANU technical report, 1996) sent only the changed blocks, which made mirroring a build to many servers practical over slow links. Isolation between customers on one shared server was the Unix process model and its file permissions, and the oldest container, `chroot`, appeared in Version 7 AT&T UNIX; FreeBSD 4.0 added jails, described by Poul-Henning Kamp and Robert Watson in "Jails: Confining the omnipotent root" (2000), explicitly motivated by hosting.
+Getting code onto those machines meant copying files. FTP, standardized in RFC 959 in October 1985, sent credentials and data in the clear. Andrew Tridgell and Paul Mackerras's rsync algorithm (an ANU technical report, 1996) sent only the changed blocks, which made mirroring a build to many servers practical over slow links. Isolation between customers on one shared server was the Unix process model and its file permissions. The oldest container, `chroot`, appeared in Version 7 AT&T UNIX. FreeBSD 4.0 added jails, which Poul-Henning Kamp and Robert Watson described in "Jails: Confining the omnipotent root" (2000) and which were explicitly motivated by hosting.
 
 Configuration management began here too. CFEngine, which Mark Burgess began in 1993, converged many machines on a declared state instead of hand-editing each one.
 
@@ -37,7 +46,7 @@ Configuration management began here too. CFEngine, which Mark Burgess began in 1
 
 ## Era 2: Many Customers per Machine (1998 to 2008)
 
-Virtualization made the machine divisible. VMware was incorporated in 1998 and shipped its first product in 1999; Carl Waldspurger's "Memory Resource Management in VMware ESX Server" (OSDI, December 2002) described the ballooning and page sharing that let a host promise guests more memory than it had, which is what makes virtual machine density pay. Xen, published at SOSP in October 2003 by Barham and colleagues at Cambridge, used paravirtualization to avoid the cost of binary translation and targeted "hosting up to 100 virtual machine instances simultaneously on a modern server" at an overhead of "at most a few percent."
+Virtualization made the machine divisible. VMware was incorporated in 1998 and shipped its first product in 1999. Carl Waldspurger's "Memory Resource Management in VMware ESX Server" (OSDI, December 2002) described the ballooning and page sharing that let a host promise guests more memory than it had, which is what makes virtual machine density pay. Xen, published at SOSP in October 2003 by Barham and colleagues at Cambridge, used paravirtualization to avoid the cost of binary translation and targeted "hosting up to 100 virtual machine instances simultaneously on a modern server" at an overhead of "at most a few percent."
 
 Two branches of the virtual private server grew from this. One shared a kernel: Virtuozzo for Linux was released in January 2002, and OpenVZ released its core under the GPL in 2005, which is why many early VPS plans were containers by another name. The other gave each customer a kernel: Intel shipped the first hardware virtualization support for desktop PCs in the Pentium 4 662 and 672 on November 14, 2005, and KVM, which needs those extensions, was merged into Linux 2.6.20, released February 5, 2007, making Linux itself a hypervisor. Solaris Zones (Price and Tucker, LISA 2004) gave Solaris the shared-kernel model.
 
@@ -89,7 +98,7 @@ The tools' ownership changed under their users. HashiCorp moved future releases 
 
 ## The Map
 
-The volume reads the eras as one path. It starts at home, before any of them, climbs from a colocation cabinet through each era's layer to the cloud and then hybrid, builds the businesses and rules on top, and ends back at owned metal. The chapters that tell each stage:
+The chapters that tell each stage:
 
 | Era | Chapters that tell it |
 | --- | --- |
@@ -102,7 +111,7 @@ The volume reads the eras as one path. It starts at home, before any of them, cl
 | 6. Back toward owning | [Hybrid & On-Prem Cloud](/books/hosting-and-cloud/hybrid-and-on-prem-cloud); [Open Source & the Clouds](/books/hosting-and-cloud/open-source-and-the-clouds); [Testing, Policy, Secrets & IaC Platforms](/books/hosting-and-cloud/iac-testing-policy-and-secrets); [Governance, Guardrails & the Resource Catalog](/books/hosting-and-cloud/governance-and-catalog); [GPU & AI Clouds](/books/hosting-and-cloud/gpu-and-ai-clouds); [Where AI Runs: Home, Colo, Cloud or Frontier](/books/hosting-and-cloud/where-ai-runs); [Total Cost of Ownership](/books/hosting-and-cloud/total-cost-of-ownership); [Repatriation](/books/hosting-and-cloud/repatriation) |
 | All eras | [Observability Platforms](/books/hosting-and-cloud/observability-platforms); [Continuous Delivery Platforms](/books/hosting-and-cloud/continuous-delivery-platforms); [Multi-Tenancy, Policy & Security](/books/hosting-and-cloud/kubernetes-multi-tenancy-and-policy) |
 
-Read in the volume's order, the map is its through-line. The Homelab part runs the whole path at the scale of one operator (hardware, storage, hypervisors, networks and routing, self-hosted apps, exposing services, models on home GPUs) and ends where a residence gives way to colocation. The Stack, Bottom to Top picks up in that cabinet, climbs through eras 1 to 5 to regions and cells, and ends in hybrid; the managed services, deploy and IaC parts, the businesses and the rules are built on top. Running the Provider ends where era 6 does, with [Total Cost of Ownership](/books/hosting-and-cloud/total-cost-of-ownership) pricing every stage and [Repatriation](/books/hosting-and-cloud/repatriation) taking some workloads back to owned metal.
+In the volume's order, the map is one path. The Homelab part runs the whole path at the scale of one operator (hardware, storage, hypervisors, networks and routing, self-hosted apps, exposing services, models on home GPUs) and ends where a residence gives way to colocation. The Stack, Bottom to Top picks up in that cabinet, climbs through eras 1 to 5 to regions and cells, and ends in hybrid; the managed services, deploy and IaC parts, the businesses and the rules are built on top. Running the Provider ends where era 6 does, with [Total Cost of Ownership](/books/hosting-and-cloud/total-cost-of-ownership) pricing every stage and [Repatriation](/books/hosting-and-cloud/repatriation) taking some workloads back to owned metal.
 
 ## My Default
 
@@ -138,7 +147,7 @@ The timeline adds no tables. It explains why [the core data model](/books/hostin
 - **Plan for tool ownership to change:** licenses and owners of hypervisors and IaC tools changed in this timeline, and will again.
 - **Keep an exit** for every rented layer, priced.
 
-The timeline is the volume's path in dates: a closet, a colocation cabinet, machines and then functions rented by the second, the cloud's racks back in the customer's building, and, for the workloads whose numbers say so, owned metal again. Dropbox's S-1 and 37signals' deleted AWS account mark where that path has led two companies; the eras' costs are why every later chapter prices its layer both ways before choosing one.
+The eras' costs are why every later chapter prices its layer both ways before choosing one; Dropbox's S-1 and 37signals' deleted AWS account show where that arithmetic led two companies.
 
 ## References
 

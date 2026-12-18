@@ -9,7 +9,7 @@ tags = ["field-operations", "fsm-software", "vendors", "build-vs-buy", "market-m
 
 Field service software is a crowded market with no single winner, because the businesses it serves don't agree on what the hard problem is. A two-truck plumber needs to quote, book and get paid from a phone by Friday. A pool company with forty routes needs the same stops every week, chemistry readings and autopay. A multi-branch lawn or pest operator needs a year of recurring visits generated, routed and billed every night, with records each state will accept. A national appliance repair network needs an optimizer that respects service levels across thousands of technicians, and a furniture retailer needs two-hour delivery windows re-planned through the day. Each of those buyers found vendors built for them, and each vendor's product carries the shape of its first customers in its data model.
 
-That makes choosing hard in a specific way. Feature lists converge (everyone has scheduling, a mobile app, invoicing and texting), while the things that decide fit are buried in the help center: whether recurring visits are generated ahead or one at a time, whether the app works offline and who wins a conflict, whether regulated records export in your state's format, whether the API can do what your other systems need. A wrong choice shows up a year later as a migration. This chapter maps the market by class, says what each class optimizes for, records recent moves under a dated heading, and ends with when to buy, extend or build. [The Field Operations Business](/books/field-operations/field-operations-business) describes the business models these products serve.
+That makes choosing hard. Feature lists converge (everyone has scheduling, a mobile app, invoicing and texting), while the things that decide fit are buried in the help center: whether recurring visits are generated ahead or one at a time, whether the app works offline and who wins a conflict, whether regulated records export in your state's format, whether the API can do what your other systems need. A wrong choice shows up a year later as a migration. This chapter maps the market by class, says what each class optimizes for, records recent moves under a dated heading, and ends with when to buy, extend or build. [The Field Operations Business](/books/field-operations/field-operations-business) describes the business models these products serve.
 
 ## The Map
 
@@ -35,13 +35,15 @@ They're thinner in any one trade: Housecall Pro says offline editing "is not sup
 
 ### Trade suites
 
-Trade suites are built around the repair ticket and the sale that follows it. Their center of gravity shows in what they document most deeply. ServiceTitan's documentation runs deepest on memberships with recurring service and deferred revenue, arrival windows and capacity, good-better-best proposal templates, call scoring and marketing attribution. The flat-rate pricebook sits at the center of all of them; how the suites and third-party books build it is in [Pricebooks: Where Prices Come From](/books/field-operations/pricing-and-sales-rules#pricebooks-where-prices-come-from), and the repair job around it in [Repair, Install & Commercial Work](/books/field-operations/repair-and-installation).
+Trade suites are built around the repair ticket and the sale that follows it, and it shows in what they document most deeply: ServiceTitan's documentation runs deepest on memberships with recurring service and deferred revenue, arrival windows and capacity, good-better-best proposal templates, call scoring and marketing attribution. The flat-rate pricebook sits at the center of all of them; how the suites and third-party books build it is in [Pricebooks: Where Prices Come From](/books/field-operations/pricing-and-sales-rules#pricebooks-where-prices-come-from), and the repair job around it in [Repair, Install & Commercial Work](/books/field-operations/repair-and-installation).
 
 Commercial suites add the contract layer: ServiceTrade turns inspection findings into deficiency quotes, and BuildOps tracks margin per service agreement. What suites optimize less is the dense recurring route: ServiceTitan's documented route optimization reorders one technician's day, up to 70 jobs, rather than building multi-day routes for a book of recurring customers.
 
 ### Vertical property care
 
-Property care vendors start from the agreement and the route. In pest, FieldRoutes generates due work into a job pool, routes it with drive time, skills and vehicle constraints, tracks product capacity per route, and exports state chemical reports in several states' formats; PestPac has technicians complete state-specific material reports in the field (California and Arizona among them) and projects chemical needs from scheduled jobs. Pool vendors add chemistry: Pool Brain calculates dosing from the technician's readings and tracks chemical cost per body of water, and Skimmer prices "monthly, per service location." Cleaning tools center on the frequency (Launch27's weekly or biweekly bookings, ZenMaid's "2nd Friday of every month") and on paying cleaners by the hour or by revenue share. Lawn vendors diverge again: Aspire treats renewal as a re-quote with recalculated prices, and LMN builds every estimate from the company's budget and overhead recovery.
+Property care vendors start from the agreement and the route. In pest, FieldRoutes generates due work into a job pool, routes it with drive time, skills and vehicle constraints, tracks product capacity per route, and exports state chemical reports in several states' formats; PestPac has technicians complete state-specific material reports in the field (California and Arizona among them) and projects chemical needs from scheduled jobs.
+
+Pool vendors add chemistry: Pool Brain calculates dosing from the technician's readings and tracks chemical cost per body of water, and Skimmer prices "monthly, per service location." Cleaning tools center on the frequency (Launch27's weekly or biweekly bookings, ZenMaid's "2nd Friday of every month") and on paying cleaners by the hour or by revenue share. Lawn vendors diverge again: Aspire treats renewal as a re-quote with recalculated prices, and LMN builds every estimate from the company's budget and overhead recovery.
 
 ### Enterprise platforms
 
@@ -86,7 +88,7 @@ Almost nobody should build these. The work is in the glue, which has rules of it
 
 ## Recent Moves, as of October 2026
 
-Dated facts age fast; this is the market as of October 2026, from each company's announcement or the press coverage cited.
+Dated facts age fast. Each entry comes from the company's announcement or the press coverage cited.
 
 | Date | Move | Why it matters |
 | --- | --- | --- |
@@ -122,7 +124,7 @@ Public documentation differs a lot in depth, so this table records only what eac
 
 ## Build, Buy or Extend
 
-Most field businesses should buy, and the market above is the reason: someone has already built for almost every trade and size. The real decision is narrower.
+Most field businesses should buy, because someone has already built for almost every trade and size. The real decision is narrower.
 
 **Buy** when your operating model matches a vendor's first customers. The test isn't the demo; it's reading the help center for the five things that are expensive to change: how recurring work is generated (ahead, rolling window, or next on completion), how billing frequency relates to service frequency, offline behavior and conflict handling, regulatory exports for your states, and the API's coverage and rate limits. Also read who owns your stored payment cards if you leave, and what export the vendor provides ([Switching Platforms](/books/field-operations/switching-platforms)).
 

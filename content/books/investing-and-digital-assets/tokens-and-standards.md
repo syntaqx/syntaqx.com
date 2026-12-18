@@ -8,7 +8,7 @@ part = "Chains and Wallets"
 tags = ["tokens", "erc-20", "erc-721", "spl", "stablecoins", "smart-contracts"]
 +++
 
-A chain's native asset (BTC, ETH, SOL) is part of the protocol: its balances are kept by the chain itself, and it pays the fees. Almost everything else a platform lists is a token, and a token is a program. USDC on Ethereum is a contract at one address whose storage holds a table of balances and whose code decides who may move them, and that code can blacklist an address, pause every transfer, or be replaced with different code by whoever holds the admin key. Standards like ERC-20 fix the interface (the function names and events every wallet and exchange calls) but not the behavior behind it, and the most widely held dollar token on Ethereum doesn't follow the standard's return values. A platform that lists a token is trusting its contract, its issuer and its admin keys, and has to integrate with the token as written, not as specified.
+A chain's native asset (BTC, ETH, SOL) is part of the protocol: its balances are kept by the chain itself, and it pays the fees. Almost everything else a platform lists is a token, and a token is a program. USDC on Ethereum is a contract at one address whose storage holds a table of balances and whose code decides who may move them. That code can blacklist an address, pause every transfer, or be replaced with different code by whoever holds the admin key. Standards like ERC-20 fix the interface (the function names and events every wallet and exchange calls) but not the behavior behind it, and the most widely held dollar token on Ethereum doesn't follow the standard's return values. A platform that lists a token is trusting its contract, its issuer and its admin keys, and has to integrate with the token as written, not as specified.
 
 This chapter covers native assets against tokens, ERC-20 in depth (the interface, decimals, approvals with a worked call, permits), the nonstandard tokens that break integrations (USDT, fee-on-transfer and rebasing tokens), NFTs under ERC-721 and ERC-1155, Solana's SPL tokens and Token Extensions, upgradeable proxies and admin keys, freeze and blacklist functions, and token metadata and spoofed tokens. It extends `instruments` and `asset_networks` from [the core data model](/books/investing-and-digital-assets/investing-business#the-core-data-model) in The Investing & Digital Assets Business, where one instrument (USDC) has one `asset_networks` row per chain. The issuer's side of freezes, and the law behind them, is [Freezes, Blacklists & Seizures](/books/investing-and-digital-assets/freezes-and-onchain-compliance); deciding whether to list a token at all is [Listing & Delisting Assets](/books/investing-and-digital-assets/listing-assets); in-game tokens and NFTs are Gaming's [Trading and Real-Money Markets](/books/gaming/economies-and-entitlements#trading-and-real-money-markets).
 
@@ -58,7 +58,7 @@ The standard says three things integrators forget. "Callers MUST handle `false` 
 
 ### Decimals
 
-A token's `decimals` is a display exponent: a balance of 250,000,000 base units in a 6-decimal token is 250 tokens. USDC and USDT use 6; most tokens use 18. The exponent is per `asset_networks` row, not per instrument, because the same asset can have different decimals on different chains, and the platform's ledger stores base units with the exponent from a table ([Exponents Come From a Table](/docs/money/amounts#exponents-come-from-a-table)). Getting it wrong by twelve places turns a deposit of 250 USDC into 250 trillion, or into 0.00000000025; the defense is to read `decimals` once at listing, verify it against the issuer's documentation, store it, and refuse to credit a token whose stored exponent is missing.
+A token's `decimals` is a display exponent: a balance of 250,000,000 base units in a 6-decimal token is 250 tokens. USDC and USDT use 6; most tokens use 18. The exponent is per `asset_networks` row, not per instrument, because the same asset can have different decimals on different chains, and the platform's ledger stores base units with the exponent from a table ([Exponents Come From a Table](/docs/money/amounts#exponents-come-from-a-table)). Getting it wrong by twelve places turns a deposit of 250 USDC into 250 trillion, or into 0.00000000025. The defense is to read `decimals` once at listing, verify it against the issuer's documentation, store it, and refuse to credit a token whose stored exponent is missing.
 
 ### Approvals, worked
 
@@ -82,7 +82,11 @@ Three risks live in that flow:
 
 ### Permits
 
-EIP-2612 adds `permit(owner, spender, value, deadline, v, r, s)`, which sets an allowance from an off-chain signature over the typed struct `Permit(address owner,address spender,uint256 value,uint256 nonce,uint256 deadline)`, so the owner pays no gas and needs no ETH. The EIP notes that a permit can be front-run (harmlessly, since the result is the same) and that the owner can limit exposure by setting a near `deadline`. Uniswap's Permit2 generalizes the idea: each token gets one standard approval to the Permit2 contract, after which spenders are authorized by signatures, either a standing allowance that carries "their own `expiration`" or a one-time transfer that "leaves no standing allowance." Permits move the dangerous moment from an on-chain transaction, which a wallet shows with a destination and a fee, to a signature over structured data, which many users approve without reading. Smart contract wallets such as Safe can't produce these signatures at all, per OpenZeppelin, so contracts that accept permits also need a plain `approve` path.
+EIP-2612 adds `permit(owner, spender, value, deadline, v, r, s)`, which sets an allowance from an off-chain signature over the typed struct `Permit(address owner,address spender,uint256 value,uint256 nonce,uint256 deadline)`, so the owner pays no gas and needs no ETH. The EIP notes that a permit can be front-run (harmlessly, since the result is the same) and that the owner can limit exposure by setting a near `deadline`.
+
+Uniswap's Permit2 generalizes the idea: each token gets one standard approval to the Permit2 contract, after which spenders are authorized by signatures, either a standing allowance that carries "their own `expiration`" or a one-time transfer that "leaves no standing allowance."
+
+Permits move the dangerous moment from an on-chain transaction, which a wallet shows with a destination and a fee, to a signature over structured data, which many users approve without reading. Smart contract wallets such as Safe can't produce these signatures at all, per OpenZeppelin, so contracts that accept permits also need a plain `approve` path.
 
 ## Nonstandard Tokens
 
@@ -112,7 +116,7 @@ For a platform, an NFT is an instrument whose identity includes the token ID, wh
 
 ## SPL Tokens and Token Extensions
 
-Solana keeps a token's definition in a **mint account** (supply, decimals, mint and freeze authorities) and each holder's balance in a separate **token account** owned by the token program. The associated token account program makes the holder's account predictable: its address is derived from "a user's main System account address and a token mint address," and a sender can create the recipient's account so a transfer doesn't fail for lack of one. A deposit to a Solana wallet is therefore a deposit to the associated token account for that mint, and a platform must watch token accounts, not only wallet addresses; a sender paying a wallet that has no account for the mint creates one at its own cost.
+Solana keeps a token's definition in a **mint account** (supply, decimals, mint and freeze authorities) and each holder's balance in a separate **token account** owned by the token program. The associated token account program makes the holder's account predictable: its address is derived from "a user's main System account address and a token mint address," and a sender can create the recipient's account so a transfer doesn't fail for lack of one. A deposit to a Solana wallet is therefore a deposit to the associated token account for that mint, so a platform must watch token accounts, not only wallet addresses. A sender paying a wallet that has no account for the mint creates one at its own cost.
 
 The Token Extensions program (Token-2022) adds behaviors chosen at mint creation. The ones that change custody and crediting:
 
@@ -130,7 +134,7 @@ An upgrade can change anything: add a fee, add a blacklist, change decimals in e
 
 - **Know who holds the admin key** (a multisig, a timelock, an issuer's custody) for every token it lists, and record it.
 - **Watch the slots and events.** An unannounced `Upgraded` on a listed token is an incident: pause deposits of that token until someone has read the new implementation.
-- **Disclose it.** Customers holding a token through the platform carry the issuer's admin risk; the risk disclosure says so; upgradeability as an exploit class is [Smart Contract Risk & Exploits](/books/investing-and-digital-assets/smart-contract-risk#upgradeability-and-admin-keys).
+- **Disclose it.** Customers holding a token through the platform carry the issuer's admin risk, and the risk disclosure says so. Upgradeability as an exploit class is [Smart Contract Risk & Exploits](/books/investing-and-digital-assets/smart-contract-risk#upgradeability-and-admin-keys).
 
 ## Freeze and Blacklist Functions
 

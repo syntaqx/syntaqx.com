@@ -28,7 +28,7 @@ The pattern: **the employer's systems produce the qualifying event and the cover
 
 COBRA "generally applies to all private sector group health plans maintained by employers that had at least 20 employees on more than 50 percent of its typical business days in the previous calendar year." Part-time employees count as fractions: "a part-time employee who works 20 hours per week counts as half of a full-time employee" where full-time is 40 (DOL's employer guide). The tax code's version of the exception is the plan of an employer that "normally employed fewer than 20 employees on a typical business day" in the prior year (26 USC 4980B(d)(1)). Employers below the line are where state continuation laws apply.
 
-Each group health plan the person loses (medical, dental, vision, each as its own plan) is its own continuation offer and its own election. Life and disability insurance aren't continued under COBRA; their portability and conversion rights are [Insurance's](/books/insurance/group-life-and-disability#conversion-and-portability). A health FSA has a limited obligation: when its benefits are excepted benefits and the most it can charge for a year of COBRA "equals or exceeds the maximum benefit available under the health FSA for the year," it "is not obligated to make COBRA continuation coverage available for any subsequent plan year," and within the current year it owes an offer only to a beneficiary who could still receive more than that charge (26 CFR 54.4980B-2, Q&A-8). HRA continuation I leave to the plan document and the administrator.
+Each group health plan the person loses (medical, dental, vision, each as its own plan) is its own continuation offer and its own election. Life and disability insurance aren't continued under COBRA; their portability and conversion rights are [Insurance's](/books/insurance/group-life-and-disability#conversion-and-portability). A health FSA has a limited obligation (26 CFR 54.4980B-2, Q&A-8). When its benefits are excepted benefits and the most it can charge for a year of COBRA "equals or exceeds the maximum benefit available under the health FSA for the year," it "is not obligated to make COBRA continuation coverage available for any subsequent plan year". Within the current year it owes an offer only to a beneficiary who could still receive more than that charge. HRA continuation I leave to the plan document and the administrator.
 
 ## Qualifying Events and Beneficiaries
 
@@ -44,7 +44,7 @@ A qualifying event counts only "if they cause the covered employee to lose cover
 
 Each qualified beneficiary "has an independent right to elect continuation coverage": an employee can decline while the spouse elects, though "the covered employee or the covered employee's spouse" can elect for everyone. A child "born to or adopted by a covered employee during a period of continuation coverage" is automatically a qualified beneficiary and must be allowed onto the coverage.
 
-The reduction in hours deserves a rule of its own. An hourly employee whose hours fall below the plan's eligibility threshold loses coverage without leaving, which is a qualifying event the termination workflow never sees. The benefits eligibility job that ends coverage for lost eligibility has to open the COBRA event too.
+The reduction in hours needs a rule of its own. An hourly employee whose hours fall below the plan's eligibility threshold loses coverage without leaving, a qualifying event the termination workflow never sees, so the benefits eligibility job that ends coverage has to open the COBRA event too.
 
 ## The Notices and Their Clocks
 
@@ -78,13 +78,13 @@ The model notices are DOL's; "Use of the model notice is not mandatory," but a p
 | First premium due, at the earliest | December 16 | At least 45 days after the election; covers September through December |
 | Maximum period ends | February 13, 2029 | 18 months from the event |
 
-Two things the table shows. Between August 31 and November 1 the family had no active coverage at the carrier and a right to make it retroactive; a claim incurred in October is pended or denied and then reprocessed when they elect and pay, which is why carriers want COBRA elections fast and why the carrier connection needs a reinstatement path (`025`). And the employer's 30 days and the administrator's 14 add to the 44-day single deadline, which is the same budget whether the employer outsources or not.
+The table shows two things. First, between August 31 and November 1 the family had no active coverage at the carrier but a right to make it retroactive. A claim incurred in October is pended or denied, then reprocessed when they elect and pay, which is why carriers want COBRA elections fast and why the carrier connection needs a reinstatement path (`025`). Second, the employer's 30 days and the administrator's 14 add up to the 44-day single deadline, so the budget is the same whether the employer outsources or not.
 
 ## Elections and Premiums
 
 **The election.** Plans must give "at least 60 days to choose," starting from the later of the election notice and the date coverage would be lost. A waiver can be revoked before the election period ends, in which case "the plan may make continuation coverage begin on the date the waiver was revoked." Continuation coverage "must be identical" to what similarly situated active participants have, including the right to change options at open enrollment.
 
-**The premium.** The plan may charge up to 102% of the applicable premium, the 2% being "for administrative costs," and up to 150% during the 11-month disability extension; payments may be monthly, and the first can't be required "before the 45th day after" the initial election (29 USC 1162). Every later payment is timely if made "within 30 days after the date due," and a payment short by no more than the lesser of $50 and 10 percent of the amount due counts as full unless the plan notifies the beneficiary, who then gets 30 days to pay the difference (26 CFR 54.4980B-8). The applicable premium is "computed and fixed" before each 12-month determination period, so it changes at most once a year.
+**The premium.** The plan may charge up to 102% of the applicable premium, the 2% being "for administrative costs," and up to 150% during the 11-month disability extension. Payments may be monthly, and the first can't be required "before the 45th day after" the initial election (29 USC 1162). Every later payment is timely if made "within 30 days after the date due," and a payment short by no more than the lesser of $50 and 10 percent of the amount due counts as full unless the plan notifies the beneficiary, who then gets 30 days to pay the difference (26 CFR 54.4980B-8). The applicable premium is "computed and fixed" before each 12-month determination period, so it changes at most once a year.
 
 Worked with my own numbers for the family above, with a plan cost of $1,900.00 a month for family coverage:
 
@@ -96,7 +96,7 @@ Worked with my own numbers for the family above, with a plan cost of $1,900.00 a
 | A $1,900.00 January payment | Short $38.00, under the lesser of $50 and 10% ($193.80) | Full payment, unless the plan sends a shortfall notice; then $38.00 within 30 days |
 | Disability extension, months 19 to 29 | $1,900.00 × 150% | $2,850.00 |
 
-The 2% is the administrator's margin or the employer's cost recovery, and the rest is a liability to the carrier (insured) or to the plan (self-funded). For a self-funded plan, the applicable premium is a computed figure, not a carrier rate, which makes the determination period's computation a record to keep.
+The 2% is the administrator's margin or the employer's cost recovery, and the rest is a liability to the carrier (insured) or to the plan (self-funded). For a self-funded plan the applicable premium is a computed figure, not a carrier rate, so the determination period's computation is a record to keep.
 
 ## Durations, Extensions and Early Termination
 
@@ -112,7 +112,7 @@ Losing coverage also opens other doors the notice should name: special enrollmen
 
 ## State Continuation
 
-States fill the gap below 20 employees, and some add time on top of federal COBRA. They regulate insurance, so they reach insured plans, not self-funded ones, and several put the administration on the carrier rather than the employer. As state sources describe them, as of November 2026:
+States fill the gap below 20 employees, and some add time on top of federal COBRA. Because they regulate insurance, they reach insured plans, not self-funded ones, and several put the administration on the carrier rather than the employer. As state sources describe them, as of November 2026:
 
 | State | Who it covers | Duration | Premium cap | Who administers |
 | --- | --- | --- | --- | --- |
@@ -126,11 +126,11 @@ States fill the gap below 20 employees, and some add time on top of federal COBR
 
 California's Cal-COBRA (small employers, and an extension of federal COBRA to 36 months) is the largest of these programs. Health and Safety Code 1366.21 covers "an employer with 2 to 19 eligible employees" (measured as employing that many "on at least 50 percent of its working days during the preceding calendar year"), 1366.27 runs coverage to "36 months after the date the qualified beneficiary's benefits under the contract" would otherwise have ended, and 1366.26 caps the premium at "not more than 110 percent of the applicable rate." The Illinois and New Jersey rows are from statute text as republished by FindLaw (current as of January 1, 2025 and January 1, 2024), because Illinois's own statute site failed a certificate check; New Jersey's size threshold is from its Department of Banking and Insurance.
 
-The design consequence: continuation is a rule set keyed by the plan's funding (insured or self-funded), the policy's situs state, the employer's size, and the event, producing a law, a duration, a cap and an administrator. An employer with 15 employees and an insured Florida plan has no federal COBRA obligation and a carrier-run state one; the same employer with 25 employees has federal COBRA and nothing extra from Florida.
+For the system, continuation is a rule set keyed by the plan's funding (insured or self-funded), the policy's situs state, the employer's size, and the event, producing a law, a duration, a cap and an administrator. An employer with 15 employees and an insured Florida plan has no federal COBRA obligation and a carrier-run state one; the same employer with 25 employees has federal COBRA and nothing extra from Florida.
 
 ## Penalties
 
-The tax code imposes an excise of $100 per qualified beneficiary for each day of noncompliance, capped at $200 a day when more than one beneficiary has the same event, with no tax for failures not discovered with reasonable diligence or corrected within 30 days for reasonable cause, and an annual cap for unintentional failures of the lesser of 10% of the employer's prior-year group health plan spending or $500,000 (26 USC 4980B). A worked example of my own: an election notice for the family above sent 20 days late, with the employee, spouse and a child as qualified beneficiaries of the same event, is 20 days × $200 = $4,000 of excise tax before any argument about correction. The larger exposure is usually the claim: a beneficiary who never got a valid notice and later needed coverage can claim the plan owes the benefits, which is why proof of mailing matters more than the excise. ERISA adds its own penalty for administrators who fail to give notices: under section 502(c)(1) a court may award up to $110 a day, the maximum 29 CFR 2575.502c-1 "increased from $100 a day to $110 a day" for violations after July 29, 1997.
+The tax code imposes an excise of $100 per qualified beneficiary for each day of noncompliance, capped at $200 a day when more than one beneficiary has the same event (26 USC 4980B). There is no tax for failures not discovered with reasonable diligence or corrected within 30 days for reasonable cause, and unintentional failures are capped each year at the lesser of 10% of the employer's prior-year group health plan spending or $500,000. A worked example of my own: an election notice for the family above sent 20 days late, with the employee, spouse and a child as qualified beneficiaries of the same event, is 20 days × $200 = $4,000 of excise tax before any argument about correction. The larger exposure is usually the claim. A beneficiary who never got a valid notice and later needed coverage can claim the plan owes the benefits, which is why proof of mailing matters more than the excise. ERISA adds its own penalty for administrators who fail to give notices: under section 502(c)(1) a court may award up to $110 a day, the maximum 29 CFR 2575.502c-1 "increased from $100 a day to $110 a day" for violations after July 29, 1997.
 
 ## How to Build It
 
@@ -265,7 +265,7 @@ Design notes:
 
 ## Auditing
 
-COBRA records are what a former employee's lawyer, the DOL and the IRS ask for when coverage was lost:
+These are the records a former employee's lawyer, the DOL and the IRS ask for when coverage was lost:
 
 - **Every qualifying event** with its source, its date, the loss of coverage date, and the law chosen.
 - **Every notice as sent,** with its due date, sent date, addressees, address and proof of mailing.

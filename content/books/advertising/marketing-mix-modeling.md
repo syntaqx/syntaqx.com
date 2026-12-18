@@ -9,9 +9,18 @@ tags = ["advertising", "ad-tech", "measurement", "marketing-mix-modeling", "stat
 
 A marketing mix model (MMM) estimates how much of an outcome (sales, sign-ups, installs) each marketing channel produced, from aggregate time series: spend or exposure by channel by week (and often by region), the outcome by week, and the things besides marketing that move the outcome, such as price, promotions, seasonality, distribution and the economy. It needs no user-level data, no cookies and no click IDs, which is why it came back. Once a consultancy deliverable built every year or two, it is now open-source software that an advertiser, an agency or a platform can run weekly: Google's Meridian, Meta's Robyn and PyMC Labs' PyMC-Marketing are three widely used open frameworks.
 
-It is hard because it is a regression asked to answer a causal question from a few hundred observations. Channels move together (budgets rise in the fourth quarter for every channel at once), so their effects are confounded with each other and with seasonality; advertising works with a lag and wears off, so this week's sales depend on spend from weeks ago; returns diminish, so the effect of the next dollar is not the average effect; and the model has more parameters than the data can pin down, so its answer depends on choices (priors, hyperparameter ranges, which controls to include) that a different analyst would make differently. The defenses are structure (adstock and saturation), regularization or priors, geo-level data for more observations, and calibration with experiments, which turn a correlation into something budgets can be moved on.
+It is hard because it is a regression asked to answer a causal question from a few hundred observations. Four features of the problem make that harder:
 
-This chapter covers the model's structure (baseline, adstock, saturation, controls), Bayesian and regularized estimation, the three open frameworks compared, the data a model needs and what platforms supply, calibration with lift experiments, validation, outputs (contributions, ROI, marginal ROI, response curves, budget allocation), what the MRC's outcomes standard requires disclosed, and the records that make a model run reproducible. It extends `delivery_daily` and `conversions` from [The Core Data Model](/books/advertising/advertising-business#the-core-data-model). The advertiser's use of MMM next to attribution and lift is Commerce's [Marketing Mix Modeling](/books/commerce/acquisition-and-attribution#marketing-mix-modeling); experiments that calibrate it are [Incrementality & Lift](/books/advertising/incrementality-and-lift); and the platform's own per-conversion attribution is [Attribution](/books/advertising/attribution). Running notebooks and models as production systems is the playbook's [Data Science Platforms](/docs/data/data-science-platforms).
+- Channels move together (budgets rise in the fourth quarter for every channel at once), so their effects are confounded with each other and with seasonality.
+- Advertising works with a lag and wears off, so this week's sales depend on spend from weeks ago.
+- Returns diminish, so the effect of the next dollar is not the average effect.
+- The model has more parameters than the data can pin down, so its answer depends on choices (priors, hyperparameter ranges, which controls to include) that a different analyst would make differently.
+
+The defenses are structure (adstock and saturation), regularization or priors, geo-level data for more observations, and calibration with experiments, which turn a correlation into something budgets can be moved on.
+
+This chapter covers the model's structure (baseline, adstock, saturation, controls), Bayesian and regularized estimation, the three open frameworks compared, the data a model needs and what platforms supply, calibration with lift experiments, validation, outputs (contributions, ROI, marginal ROI, response curves, budget allocation), what the MRC's outcomes standard requires disclosed, and the records that make a model run reproducible. It extends `delivery_daily` and `conversions` from [The Core Data Model](/books/advertising/advertising-business#the-core-data-model).
+
+The advertiser's use of MMM next to attribution and lift is Commerce's [Marketing Mix Modeling](/books/commerce/acquisition-and-attribution#marketing-mix-modeling). The experiments that calibrate it are [Incrementality & Lift](/books/advertising/incrementality-and-lift), and the platform's own per-conversion attribution is [Attribution](/books/advertising/attribution). Running notebooks and models as production systems is the playbook's [Data Science Platforms](/docs/data/data-science-platforms).
 
 ## How the Platforms Do It
 
@@ -40,7 +49,7 @@ The pieces, which Jin, Wang, Sun, Chan and Koehler's 2017 Google paper on Bayesi
 - **Saturation (shape).** The tenth million dollars buys less than the first. The Hill function is the common form, with a shape parameter and an inflection point (Robyn's alpha and gamma): `hill(a) = a^α / (a^α + γ^α)`.
 - **Controls.** Price, promotions, distribution (a new retailer), competitor activity, macro conditions, weather where it matters. Leaving out a control that moves with spend credits its effect to the media.
 
-Each channel's effect is the area under its transformed curve times its coefficient; its **contribution** is that effect summed over the period; its **ROI** is contribution value over spend; and its **marginal ROI** is the slope of the response curve at current spend, which is the number a budget reallocation actually needs (the next dollar's return, not the average dollar's).
+Each channel's effect is the area under its transformed curve times its coefficient. Its **contribution** is that effect summed over the period, and its **ROI** is contribution value over spend. Its **marginal ROI** is the slope of the response curve at current spend: the next dollar's return, not the average dollar's, which is the number a budget reallocation actually needs.
 
 ## Estimation: Priors or Penalties
 
@@ -51,7 +60,7 @@ The model has a coefficient, an adstock parameter and two saturation parameters 
 
 The difference shows up in operations. A Bayesian run produces posterior samples, convergence diagnostics and intervals, and needs a GPU or patience; a Robyn run produces many candidate models, and the selection among them is a human decision that must be recorded, since a different pick gives a different budget.
 
-**Geo-level data** is the most effective structural fix: Meridian supports "geo-level data, which contains more statistical information," modeling each region's response with shared parameters, so 50 regions of two years give thousands of observations instead of a hundred, and regional variation in spend helps separate channels that move together nationally.
+**Geo-level data** is the most effective structural fix. Meridian supports "geo-level data, which contains more statistical information," modeling each region's response with shared parameters. Fifty regions over two years give thousands of observations instead of a hundred, and regional variation in spend helps separate channels that move together nationally.
 
 ## Data the Model Needs
 

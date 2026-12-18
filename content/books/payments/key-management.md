@@ -9,9 +9,9 @@ tags = ["payments", "security", "cryptography", "hsm", "pci", "keys"]
 
 [Running a Card Vault](/books/payments/card-vault) treated its key service as a box: wrap this data key, unwrap that one. This chapter opens the box.
 
-Most engineering teams meet cryptography as a library call: pick AES-GCM, get a key from a key management service, move on. Payments cryptography doesn't work like that. The keys that protect PINs and card data are governed by their own standards (PCI PIN, ANSI X9, ISO 9564), they live in certified hardware that does nothing else, they're exchanged between companies under procedures written for auditors, and the algorithms are decades old because every terminal and every bank on the other end of the wire has to agree on them. A provider that gets this wrong doesn't get a bug report. It fails a PCI PIN assessment, or it can't connect to a network at all.
+Most engineering teams meet cryptography as a library call: pick AES-GCM, get a key from a key management service, move on. Payments cryptography doesn't work like that. The keys that protect PINs and card data are governed by their own standards (PCI PIN, ANSI X9, ISO 9564) and live in certified hardware that does nothing else. They're exchanged between companies under procedures written for auditors, and the algorithms are decades old because every terminal and every bank on the other end of the wire has to agree on them. A provider that gets this wrong doesn't get a bug report: it fails a PCI PIN assessment, or it can't connect to a network at all.
 
-This chapter is the working knowledge: what an HSM is for, how a key hierarchy is built, which formats the industry has settled on, and what a platform needs even if it never sees a PIN.
+This chapter covers what an HSM is for, how a key hierarchy is built, which formats the industry has settled on, and what a platform needs even if it never sees a PIN.
 
 ## Why an HSM
 
@@ -73,7 +73,9 @@ Some keys have to be moved by people: the first ZMK with a network, the master k
 - **Ceremonies:** a scripted, witnessed, logged procedure in a controlled room, where custodians enter their components, every step is recorded, and the record is signed.
 - **Key check values:** each component, and the assembled key, is verified by its check value, a short fingerprint made by encrypting a block of zeros with the key. Custodians compare check values to confirm they entered the right component and the parties built the same key, without anyone revealing the key itself. A component whose check value doesn't match is never used.
 
-PCI DSS requires split knowledge and dual control for any manual cleartext key operation on keys that protect stored card data (requirement 3.7.6), and PCI PIN applies the same principles to every PIN key. The engineering goal is to need ceremonies as rarely as possible: remote key loading and electronic key exchange replace most of them, which is why they're worth the effort. On September 14, 2026 the PCI SSC published **Key Management and Operations (KMO) v1.0**, a standard of its own for the whole lifecycle of a key, from generation to destruction. Its initial focus is the key management behind PIN and P2PE, so one KMO assessment can cover both kinds of key; expect assessors to start asking against it. The crypto version, generating and storing cold wallet keys, is in [Hot, Warm & Cold Wallets](/books/investing-and-digital-assets/hot-and-cold-wallets#cold-storage-ceremonies).
+PCI DSS requires split knowledge and dual control for any manual cleartext key operation on keys that protect stored card data (requirement 3.7.6), and PCI PIN applies the same principles to every PIN key. The engineering goal is to need ceremonies as rarely as possible, which is why remote key loading and electronic key exchange are worth the effort: they replace most of them.
+
+On September 14, 2026 the PCI SSC published **Key Management and Operations (KMO) v1.0**, a standard of its own for the whole lifecycle of a key, from generation to destruction. Its initial focus is the key management behind PIN and P2PE, so one KMO assessment can cover both kinds of key; expect assessors to start asking against it. The crypto version, generating and storing cold wallet keys, is in [Hot, Warm & Cold Wallets](/books/investing-and-digital-assets/hot-and-cold-wallets#cold-storage-ceremonies).
 
 ### Loading Terminals
 
@@ -81,7 +83,11 @@ A terminal needs its initial keys before it can take a PIN. Traditionally that m
 
 ## Cryptoperiods and Rotation
 
-Every key has a **cryptoperiod**: how long it may be used, set by its strength, its exposure and what it protects. PCI DSS requires a defined cryptoperiod for each key type and a process for changing keys at the end of it (requirement 3.7.4), service providers must document their whole cryptographic architecture, including each key's strength and expiry, and must not reuse production keys in test (3.6.1.1), and secret keys are stored in as few places and forms as possible (3.6.1.2). NIST SP 800-57 is the reference for choosing the periods.
+Every key has a **cryptoperiod**: how long it may be used, set by its strength, its exposure and what it protects. NIST SP 800-57 is the reference for choosing the periods. PCI DSS requires three things here:
+
+- a defined cryptoperiod for each key type and a process for changing keys at the end of it (requirement 3.7.4);
+- for service providers, a documented cryptographic architecture, including each key's strength and expiry, with no production keys reused in test (3.6.1.1);
+- secret keys stored in as few places and forms as possible (3.6.1.2).
 
 Rotation is easy to promise and hard to do, so design for it:
 

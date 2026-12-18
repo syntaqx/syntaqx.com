@@ -9,7 +9,7 @@ tags = ["workplace", "ediscovery", "export", "litigation", "privilege", "gdpr"]
 
 eDiscovery is how electronically stored information gets from the systems where people work into the hands of lawyers: identified, preserved, collected, processed, reviewed and produced to the other side or a regulator. Workplace software is now where most of that information lives. A dispute that would once have turned on email turns on Slack channels, Teams chats, Google Docs comment threads, Jira tickets and meeting transcripts, and every one of those has to come out of the vendor's product in a form a review platform can read and a court will accept.
 
-The inversion is complete here. A litigant asks the employer for its employees' messages, not the vendor; the employer's legal team runs the search, decides what is responsive and privileged, and produces it; the vendor supplies the tools and, when someone tries to go around the employer with a subpoena, tells them to ask the customer ([Workplace Chat Inverts the Duties](/books/user-generated-platforms/real-time-chat#workplace-chat-inverts-the-duties)). What makes it hard:
+The employer, not the vendor, answers for this data. A litigant asks the employer for its employees' messages; the employer's legal team runs the search, decides what is responsive and privileged, and produces it. The vendor supplies the tools and, when someone tries to go around the employer with a subpoena, tells them to ask the customer ([Workplace Chat Inverts the Duties](/books/user-generated-platforms/real-time-chat#workplace-chat-inverts-the-duties)). What makes it hard:
 
 - **Chat isn't a document.** A message makes sense only with the messages around it, its thread, its edits, its reactions and its attachments. Review tools were built for email, one item at a time.
 - **Links aren't attachments.** A Slack message that points to a Google Doc refers to a file that has changed since; which version was "attached"?
@@ -32,10 +32,10 @@ As of October 2026, from each vendor's documentation:
 | **Zoom** | Chat legal hold exports | Archiving to third-party archivers ([Regulated Communications & Archiving](/books/workplace-and-collaboration/regulated-communications)) | CSV, split into files of at most 1 GB, generated weekly after the hold starts |
 | **Relativity** | Not a source; the review platform many exports land in | Publishes the Relativity Short Message Format (RSMF) for chat | An RFC 5322 email wrapping a zip with `rsmf_manifest.json` |
 
-Two observations before the details:
+Two things hold across all of them:
 
-- **Collection is a premium feature everywhere.** Slack's private-channel exports require an application and a paid plan, its Discovery API requires Enterprise; Purview's threading and review sets require E5; Vault is in the higher Workspace editions. Courts have taken notice of what the plan permits (Laub, below).
-- **Exports expire fast.** Fourteen days in Purview, 15 in Vault, 30 for Notion's PDFs. Collection is a job whose output the customer must move into its own controlled store immediately, with hashes, or redo.
+- **Collection is a premium feature everywhere.** Slack's private-channel exports require an application and a paid plan, and its Discovery API requires Enterprise; Purview's threading and review sets require E5; Vault is in the higher Workspace editions. Courts have taken notice of what the plan permits (Laub, below).
+- **Exports expire fast.** Fourteen days in Purview, 15 in Vault, 30 for Notion's PDFs. The customer must move a collection into its own controlled store immediately, with hashes, or run it again.
 
 ## The EDRM
 
@@ -57,7 +57,7 @@ The vendor's surface is preservation and collection; everything after is in tool
 
 ## Form, Proportionality and the Chat Cases
 
-Federal Rule 26(b)(1) limits discovery to nonprivileged matter "relevant to any party's claim or defense and proportional to the needs of the case," weighing the importance of the issues, the amount in controversy, the parties' relative access to information and their resources, the importance of the discovery, and whether its burden or expense outweighs its likely benefit. Rule 26(f)(3)(C) requires the parties' discovery plan to address "any issues about disclosure, discovery, or preservation of electronically stored information, including the form or forms in which it should be produced." Rule 34 lets a request specify the form for ESI; if it doesn't, a party "must produce it in a form or forms in which it is ordinarily maintained or in a reasonably usable form or forms," and "need not produce the same electronically stored information in more than one form." The Sedona Principles add that responding parties "are best situated to evaluate the procedures, methodologies, and technologies appropriate for preserving and producing their own electronically stored information" (Principle 6).
+Three federal rules and the Sedona Principles frame chat discovery. Federal Rule 26(b)(1) limits discovery to nonprivileged matter "relevant to any party's claim or defense and proportional to the needs of the case," weighing the importance of the issues, the amount in controversy, the parties' relative access to information and their resources, the importance of the discovery, and whether its burden or expense outweighs its likely benefit. Rule 26(f)(3)(C) requires the parties' discovery plan to address "any issues about disclosure, discovery, or preservation of electronically stored information, including the form or forms in which it should be produced." Rule 34 lets a request specify the form for ESI; if it doesn't, a party "must produce it in a form or forms in which it is ordinarily maintained or in a reasonably usable form or forms," and "need not produce the same electronically stored information in more than one form." The Sedona Principles add that responding parties "are best situated to evaluate the procedures, methodologies, and technologies appropriate for preserving and producing their own electronically stored information" (Principle 6).
 
 Two magistrate judges' rulings in the Central District of California show how this plays out for Slack:
 
@@ -91,14 +91,18 @@ The design choices a producer of RSMF (or any review format) has to make:
 
 ### Links and modern attachments
 
-Email attachments are copies frozen at send time. A chat message, a Jira comment or a Teams post usually links to a file in Drive, SharePoint, Box or Confluence, and the linked file keeps changing. Slack exports carry only the link. Purview's search export can collect "cloud attachments," treating a SharePoint or OneDrive link in a message as an attachment of that message, with a choice of the latest version, the last 10 or 100, or all versions; with Microsoft's "versions as shared" feature enabled, it retrieves the version of the document when it was shared. Courts and parties argue about whether a hyperlinked file (a "modern attachment") is an attachment that must be produced with its message and, if so, which version. Two federal rulings mark the range:
+Email attachments are copies frozen at send time. A chat message, a Jira comment or a Teams post usually links to a file in Drive, SharePoint, Box or Confluence, and the linked file keeps changing. Slack exports carry only the link.
+
+Purview's search export can collect "cloud attachments," treating a SharePoint or OneDrive link in a message as an attachment of that message, with a choice of the latest version, the last 10 or 100, or all versions; with Microsoft's "versions as shared" feature enabled, it retrieves the version of the document when it was shared.
+
+Courts and parties argue about whether a hyperlinked file (a "modern attachment") is an attachment that must be produced with its message and, if so, which version. Two federal rulings mark the range:
 
 - ***Nichols v. Noom*** (No. 20-cv-3677, S.D.N.Y.). Magistrate Judge Katharine Parker's March 11, 2021 order found that "a hyperlinked document is not the same as an attachment," that the parties' ESI protocol didn't address hyperlinked documents, and that re-collecting documents already gathered would be "redundant and unnecessarily increase costs"; the defendant could produce relevant linked Google Drive documents separately and identify specific ones on request. District Judge Lorna Schofield overruled the plaintiffs' objections on April 30, 2021, describing the order as a proportionality ruling.
 - ***In re StubHub Refund Litigation*** (No. 20-md-02951, N.D. Cal.). The parties' ESI order defined child files to include "hyperlinks to internal or nonpublic documents." On May 20, 2024 Magistrate Judge Thomas Hixson removed that requirement for good cause: StubHub had shown that, despite hundreds of hours and an outside vendor, it was "technologically impossible to fulfill most of the time," and both sides agreed no commercially available program could collect all the linked documents.
 
 Read together, the rulings say a producing party is judged on proportionality and on what its tools can actually do, and an ESI protocol that promises link-as-attachment production is a promise the source systems may not let it keep.
 
-The technical answer a vendor can give, and the one Microsoft's versions-as-shared option points to, is to make the link resolvable to a version: record, with each message, the target item and its `item_versions` id at the time the link was shared (or the first time it was rendered), and let collection pull that version alongside the current one. A product that can answer "what did this link point to on March 3" turns a discovery fight into a lookup.
+The technical answer, and the one Microsoft's versions-as-shared option points to, is to make each link resolvable to a version: record, with each message, the target item and its `item_versions` id at the time the link was shared (or the first time it was rendered), and let collection pull that version alongside the current one. A product that can answer "what did this link point to on March 3" turns a discovery fight into a lookup.
 
 ## Privilege and Clawback
 

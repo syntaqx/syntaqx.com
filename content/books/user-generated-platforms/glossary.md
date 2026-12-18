@@ -8,7 +8,9 @@ part = "Reference"
 tags = ["user-generated-content", "glossary", "reference"]
 +++
 
-Platforms where users supply the content or the inventory borrow their words from publishing, video engineering, payments, insurance, criminal law and regulation, and the same word shifts with context: a channel is a community on a streaming site and a room inside a server on a chat platform, a hold is a held chat message in one chapter and a card authorization or a legal preservation in others, and a label can be a content warning, an ad suitability tier or an AI disclosure. Entries are grouped by the part of the volume that explains them, alphabetized within each group, and each is one line and a link to the chapter that owns the idea; a word with two meanings appears once per meaning, qualified. The volume's own names for the core records (account, profile, community, content item, content revision, media asset, stream, listing, booking, moderation case) are the ones in [The Core Data Model](/books/user-generated-platforms/platform-business#the-core-data-model).
+Platforms where users supply the content or the inventory borrow their words from publishing, video engineering, payments, insurance, criminal law and regulation, and the same word shifts with context. A channel is a community on a streaming site but a room inside a server on a chat platform; a hold is a held chat message in one chapter and a card authorization or a legal preservation in others; a label can be a content warning, an ad suitability tier or an AI disclosure.
+
+Entries are grouped by the part of the volume that explains them and alphabetized within each group. Each is one line with a link to the chapter that owns the idea, and a word with two meanings appears once per meaning, qualified. The volume's names for the core records (account, profile, community, content item, content revision, media asset, stream, listing, booking, moderation case) are the ones in [The Core Data Model](/books/user-generated-platforms/platform-business#the-core-data-model).
 
 ## The Business
 

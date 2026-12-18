@@ -30,7 +30,7 @@ As of November 2026, from annual reports, vendor documentation and program pages
 
 Four patterns:
 
-- **The issuer is paid by the merchant, the customer or the spread.** WEX records a net payment processing rate of 1.32% of fuel spend from merchants in 2025 (net of customer discounts and network fees) (on an average U.S. fuel price of $3.32 a gallon in its data) and says over-the-road customers pay "a flat fee derived from each fuel purchase transaction"; Corpay earns some revenue as a percentage of the purchase and some from the spread between the price charged and the merchant's cost. Fuel price moves revenue in every model, which is why both report it as a risk.
+- **The issuer is paid by the merchant, the customer or the spread.** In 2025 WEX earned a net payment processing rate of 1.32% of fuel spend from merchants, net of customer discounts and network fees, on an average U.S. fuel price of $3.32 a gallon, and it says over-the-road customers pay "a flat fee derived from each fuel purchase transaction"; Corpay earns some revenue as a percentage of the purchase and some from the spread between the price charged and the merchant's cost. Fuel price moves revenue in every model, which is why both report it as a risk.
 - **The card is a data capture device.** Both large issuers sell the transaction record (driver, vehicle, odometer, product, location) as much as the payment, and the ELD vendors consume it to compute tax-paid fuel.
 - **IFTA mileage comes from the ELD.** Samsara and Motive both expose jurisdiction distance by vehicle and period as a product, which is the trip record a carrier used to keep by hand.
 - **Tolls are aggregated.** Toll agencies are many and interoperable only in groups; fleets buy one account from an aggregator or a card company and reconcile one statement.
@@ -60,7 +60,7 @@ Fuel is bought at three kinds of price: the pump (retail) price, a discount off 
 
 Fuel card losses come in three shapes: stolen card data (skimmed at the pump or phished from a driver) used at another pump; a legitimate driver buying fuel for a vehicle that isn't the tractor (a personal pickup, another truck, jugs for resale); and fuel bought as the wrong product, such as reefer fuel pumped into the tractor's tank or the reverse. The first is the issuer's fraud problem; the second and third are the carrier's, and the controls above exist for them. The tax rules turn misuse into a second loss: IFTA allows no "tax-paid credit for any fuel placed into a vehicle other than a qualified motor vehicle" (Procedures Manual P550.210), and only fuel placed in the supply tank used to propel the vehicle is reportable as taxable fuel (Articles of Agreement R820), so reefer fuel must be kept apart on the record.
 
-My rule: compare every transaction with the truck. Gallons above the tank's capacity, an odometer prompt that disagrees with the ECM odometer for that tractor at that time, a station far from the tractor's last ELD position, or two fill-ups closer together than the miles allow are exceptions a reviewer clears, and the ELD data that drives IFTA is the evidence that makes these checks cheap.
+My rule: compare every transaction with the truck. A reviewer clears any of these exceptions: gallons above the tank's capacity, an odometer prompt that disagrees with the tractor's ECM odometer at that time, a station far from the tractor's last ELD position, or two fill-ups closer together than the miles allow. The ELD data that drives IFTA is the evidence that makes these checks cheap.
 
 ## Fuel on the Books and the Settlement
 
@@ -98,11 +98,15 @@ net taxable gallons  = taxable gallons (j) - tax-paid gallons bought in j
 tax due (j)          = net taxable gallons x j's rate for the quarter   (negative is a credit)
 ```
 
-A credit in one jurisdiction offsets tax owed to another on the same return, and unused credits carry forward until offset or for eight quarters (R1120). Late filing or underpayment draws a penalty of "$50.00 or 10 percent of delinquent taxes, whichever is greater" (R1220), and interest for a US-based fleet runs at two points above the IRS underpayment rate, accruing monthly at a twelfth of it (R1230.100). Refunds due are paid within 90 days of a request or draw interest (R1150). Rates change by quarter: each member notifies IFTA, Inc., which distributes the converted rates to the members by the first Monday of the quarter (P1120), and the fourth-quarter 2026 matrix was marked "not final until December 4, 2026." A rate can also change inside a quarter: the same matrix carries a second Ohio row dated October 4, 2026, for a rate holiday that its footnote runs to January 2, 2027. A rate is therefore data keyed by jurisdiction, fuel type, quarter and the date it takes effect, loaded from the matrix and never typed in ([Effective Dates and Versions](/docs/building-blocks/rules-as-data#effective-dates-and-versions)). Some jurisdictions add a **surcharge**, shown as its own row: the 4Q2026 matrix has surcharge rows for Indiana, Kentucky and Virginia. A surcharge is computed on taxable gallons with no credit for gallons bought in the jurisdiction: West Virginia's IFTA return instructions say "The surcharge is calculated on Taxable Gallons," "DO NOT DEDUCT TAX PAID GALLONS," and it "is always a tax due amount, never a tax credit"; California's IFTA guide gives the reason, "Surcharges are not collected at the pump." I haven't found the rule in the IFTA governing documents themselves; it lives in the members' return instructions.
+A credit in one jurisdiction offsets tax owed to another on the same return, and unused credits carry forward until offset or for eight quarters (R1120). Late filing or underpayment draws a penalty of "$50.00 or 10 percent of delinquent taxes, whichever is greater" (R1220), and interest for a US-based fleet runs at two points above the IRS underpayment rate, accruing monthly at a twelfth of it (R1230.100). Refunds due are paid within 90 days of a request or draw interest (R1150).
+
+Rates change by quarter: each member notifies IFTA, Inc., which distributes the converted rates to the members by the first Monday of the quarter (P1120), and the fourth-quarter 2026 matrix was marked "not final until December 4, 2026." A rate can also change inside a quarter: the same matrix carries a second Ohio row dated October 4, 2026, for a rate holiday that its footnote runs to January 2, 2027. A rate is therefore data keyed by jurisdiction, fuel type, quarter and the date it takes effect, loaded from the matrix and never typed in ([Effective Dates and Versions](/docs/building-blocks/rules-as-data#effective-dates-and-versions)).
+
+Some jurisdictions add a **surcharge**, shown as its own row: the 4Q2026 matrix has surcharge rows for Indiana, Kentucky and Virginia. A surcharge is computed on taxable gallons with no credit for gallons bought in the jurisdiction: West Virginia's IFTA return instructions say "The surcharge is calculated on Taxable Gallons," "DO NOT DEDUCT TAX PAID GALLONS," and it "is always a tax due amount, never a tax credit"; California's IFTA guide gives the reason, "Surcharges are not collected at the pump." I haven't found the rule in the IFTA governing documents themselves; it lives in the members' return instructions.
 
 ### A Worked Return
 
-A fleet runs 120,000.0 miles in a quarter and puts 18,750.000 gallons of diesel in its tractors, a fleet MPG of 6.40. The fleet, its miles and gallons are invented, and so are the rates: they are illustrative, not the 4Q2026 matrix (which has Illinois special diesel at $0.7380 and Indiana at $0.6300, for example):
+A fleet runs 120,000.0 miles in a quarter and puts 18,750.000 gallons of diesel in its tractors, a fleet MPG of 6.40. The fleet and its numbers are invented, and the rates are illustrative, not the 4Q2026 matrix (which has Illinois special diesel at $0.7380 and Indiana at $0.6300, for example):
 
 | Jurisdiction | Taxable miles | Taxable gallons | Tax-paid gallons | Net gallons | Rate (illustrative) | Tax |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -232,7 +236,16 @@ The cab card lists the jurisdictions and weights the vehicle is registered for, 
 
 ## The Heavy Vehicle Use Tax
 
-A highway vehicle with a taxable gross weight of 55,000 pounds or more owes the federal heavy vehicle use tax, filed on IRS Form 2290. The tax is $100 a year plus $22 for each 1,000 pounds over 55,000, up to $550 over 75,000 pounds, and applies to use before October 1, 2029 (26 U.S.C. 4481). The period runs July 1 to June 30 (July 1, 2026 to June 30, 2027 for the current return); the return is due by "the last day of the month following the month of first use"; electronic filing is required for 25 or more vehicles; a vehicle expected to run 5,000 miles or less (7,500 for agricultural vehicles) can have the tax suspended; records are kept at least 3 years; and the stamped Schedule 1 is the proof of payment a state asks for at registration (2026 instructions). That last link is what ties it to IRP: the Texas DMV, for one, requires proof of HVUT payment to register a vehicle of 55,000 pounds or more and keeps a unit whose 2290 hasn't been paid off the apportioned fleet, so the system stores the Schedule 1 per vehicle and tax period and blocks renewal without it.
+A highway vehicle with a taxable gross weight of 55,000 pounds or more owes the federal heavy vehicle use tax, filed on IRS Form 2290. The tax is $100 a year plus $22 for each 1,000 pounds over 55,000, up to $550 over 75,000 pounds, and applies to use before October 1, 2029 (26 U.S.C. 4481). Per the 2026 Form 2290 instructions:
+
+- The period runs July 1 to June 30 (July 1, 2026 to June 30, 2027 for the current return).
+- The return is due by "the last day of the month following the month of first use".
+- Electronic filing is required for 25 or more vehicles.
+- A vehicle expected to run 5,000 miles or less (7,500 for agricultural vehicles) can have the tax suspended.
+- Records are kept at least 3 years.
+- The stamped Schedule 1 is the proof of payment a state asks for at registration.
+
+That last point ties HVUT to IRP: the Texas DMV, for one, requires proof of HVUT payment to register a vehicle of 55,000 pounds or more and keeps a unit whose 2290 hasn't been paid off the apportioned fleet, so the system stores the Schedule 1 per vehicle and tax period and blocks renewal without it.
 
 ## Tolls
 

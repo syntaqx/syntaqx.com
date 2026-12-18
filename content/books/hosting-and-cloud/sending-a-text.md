@@ -7,9 +7,17 @@ part = "Communications Platforms"
 tags = ["sms", "messaging", "throughput", "delivery-receipts", "opt-out", "carriers"]
 +++
 
-A send call to a CPaaS looks like one request: a from number, a to number and a body. Behind it the platform has to decide what the message costs before it leaves (how many segments, in which encoding), whether the sender may send it now (which campaign the number belongs to, how much of each carrier's limit is left), which carrier the recipient is on (a lookup, since numbers port), whether the recipient has opted out of this sender, and which upstream route to use. After it leaves, the platform waits for the carrier to say what happened, translates the answer into a status and an error code the customer can act on, bills the segments and the carrier's fee, and handles a STOP reply that arrives minutes later. When the carrier decides the content was spam, the platform may be fined, and it passes the fine on.
+A send call to a CPaaS looks like one request: a from number, a to number and a body. Before the message leaves, the platform has to work out:
 
-This chapter follows a text through that path from the platform's side: how the format came to be, segments and encoding, throughput, delivery receipts and errors, opt-outs at the platform layer, filtering and carrier fines, and how to model messages. It assumes the sender is registered ([Business Texting Registration](/books/hosting-and-cloud/texting-registration)) and leaves the law of consent and revocation to the playbook ([TCPA Consent](/docs/compliance/consumer-contact#tcpa-consent), [Revoking Consent](/docs/compliance/consumer-contact#revoking-consent)) and the application's outbound gate and message log to [Notifications & Consent](/docs/building-blocks/notifications#one-outbound-gate).
+- what it costs (how many segments, in which encoding);
+- whether the sender may send it now (which campaign the number belongs to, how much of each carrier's limit is left);
+- which carrier the recipient is on (a lookup, since numbers port);
+- whether the recipient has opted out of this sender;
+- which upstream route to use.
+
+After it leaves, the platform waits for the carrier to say what happened, translates the answer into a status and an error code the customer can act on, bills the segments and the carrier's fee, and handles a STOP reply that arrives minutes later. When the carrier decides the content was spam, the platform may be fined, and it passes the fine on.
+
+This chapter follows a text through that path from the platform's side. It assumes the sender is registered ([Business Texting Registration](/books/hosting-and-cloud/texting-registration)) and leaves the law of consent and revocation to the playbook ([TCPA Consent](/docs/compliance/consumer-contact#tcpa-consent), [Revoking Consent](/docs/compliance/consumer-contact#revoking-consent)) and the application's outbound gate and message log to [Notifications & Consent](/docs/building-blocks/notifications#one-outbound-gate).
 
 ## How the Providers Do It
 
@@ -74,7 +82,7 @@ A US text is limited on several scopes at once, and each is set by someone diffe
 
 So the sender needs token buckets at every scope a message touches, counted in the unit that scope uses: an AT&T recipient draws from the campaign's per-minute bucket, a T-Mobile recipient from the brand's daily segment bucket, an MMS from the brand's per-second bucket, and every message from the number's and the account's. The carrier is known only after the lookup, so the order is: resolve the recipient's carrier, then check the buckets for that carrier.
 
-What happens at the limit is the platform's choice, and it should be explicit. Exceeding a carrier's limit risks filtering or rejection at the carrier, so the platform should hold the message in its own queue rather than send it, with a maximum age after which it fails with a clear error instead of arriving hours late. A one-time passcode that arrives after ten minutes is worse than one that fails, because the user has already given up. My default is per-message priority and a time-to-live set by the customer, with passcodes and alerts ahead of marketing in every queue they share.
+What happens at the limit is the platform's choice, and it should be explicit. Exceeding a carrier's limit risks filtering or rejection, so the platform should hold the message in its own queue rather than send it, with a maximum age after which it fails with a clear error instead of arriving hours late. A one-time passcode that arrives after ten minutes is worse than one that fails, because the user has already given up. My default is per-message priority and a time-to-live set by the customer, with passcodes and alerts ahead of marketing in every queue they share.
 
 ## Delivery Receipts and Errors
 
@@ -124,7 +132,7 @@ A platform also filters for itself, because a carrier fine or a mass block of it
 
 ## When Delivery Breaks
 
-Delivery failures are often carrier-specific, and customers need to know which carrier. Twilio's status page shows the pattern: "SMS and MMS Delivery Delays from Twilio to Verizon United States," first posted May 27, 2026 at 10:13 PDT and resolved May 28 at 22:54 PDT, about 36.7 hours, affecting long code, short code, toll-free and Zipwhip traffic, with updates saying the cause was identified and no further detail. A status page for a CPaaS needs components per carrier and per number type, and the sender needs to keep accepting and queueing during a carrier delay rather than failing, within each message's time-to-live. Status page design is in [Outages, Post-Mortems & Status Pages](/books/hosting-and-cloud/outages-and-status-pages#status-pages) in the Running the Provider part.
+Delivery failures are often carrier-specific, and customers need to know which carrier. Twilio's status page shows the pattern: "SMS and MMS Delivery Delays from Twilio to Verizon United States" was first posted May 27, 2026 at 10:13 PDT and resolved May 28 at 22:54 PDT, about 36.7 hours. It affected long code, short code, toll-free and Zipwhip traffic, and the updates said the cause was identified, with no further detail. A CPaaS status page needs components per carrier and per number type. During a carrier delay the sender should keep accepting and queueing rather than failing, within each message's time-to-live. Status page design is in [Outages, Post-Mortems & Status Pages](/books/hosting-and-cloud/outages-and-status-pages#status-pages) in the Running the Provider part.
 
 ## The Alternatives
 

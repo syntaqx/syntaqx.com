@@ -54,7 +54,9 @@ For the system, prescription release is a workflow with a clock:
 
 ### Optical Orders and Vision Plans
 
-An eyewear order is a small manufacturing job: frame, lenses (material, design, coatings), measurements (pupillary distance, segment height), sent to a lab and tracked to pickup. The optical system tracks inventory by frame, job status, and the lab's return, and sends the "your glasses are ready" message. Vision benefits are usually separate from medical insurance (vision plans such as VSP and EyeMed cover exams and materials allowances), so one visit can bill a vision plan for the refraction and materials and the patient's medical insurance for a medical eye problem found during the exam. The encounter records which coverage each line goes to.
+An eyewear order is a small manufacturing job: frame, lenses (material, design, coatings) and measurements (pupillary distance, segment height), sent to a lab and tracked to pickup. The optical system tracks frame inventory, job status and the lab's return, and sends the "your glasses are ready" message.
+
+Vision benefits are usually separate from medical insurance: vision plans such as VSP and EyeMed cover exams and materials allowances. So one visit can bill a vision plan for the refraction and materials, and the patient's medical insurance for a medical eye problem found during the exam. The encounter records which coverage each line goes to.
 
 ## Physical Therapy
 
@@ -80,11 +82,15 @@ For the system, minutes are the record and units are computed:
 
 ### Thresholds
 
-Medicare doesn't cap therapy, but it requires a **KX modifier** on claims above an annual amount per beneficiary, attesting that the services are medically necessary. CMS lists the CY 2026 amounts as "$2,480 for PT and SLP services combined" and "$2,480 for OT services." Above $3,000 for PT and SLP combined, or for OT, claims may be selected for targeted medical review; CMS says the $3,000 threshold applies each year until 2028, after which it is indexed annually by the MEI. Because the amounts accrue across every provider the patient sees in the year, the clinic can't know exactly where a patient stands from its own claims; it estimates from its own charges and Medicare's eligibility data, and the system warns as the threshold approaches so documentation supports the KX attestation.
+Medicare doesn't cap therapy, but it requires a **KX modifier** on claims above an annual amount per beneficiary, attesting that the services are medically necessary. CMS lists the CY 2026 amounts as "$2,480 for PT and SLP services combined" and "$2,480 for OT services." Above $3,000 for PT and SLP combined, or for OT, claims may be selected for targeted medical review; CMS says the $3,000 threshold applies each year until 2028, after which it is indexed annually by the MEI.
+
+The amounts accrue across every provider the patient sees in the year, so the clinic can't know exactly where a patient stands from its own claims. It estimates from its own charges and Medicare's eligibility data, and the system warns as the threshold approaches so documentation supports the KX attestation.
 
 ### Direct Access
 
-APTA's state summary says "all 50 states, the District of Columbia and the U.S. Virgin Islands, provide some form of direct access to physical therapist services," with provisions and limitations (time limits, visit limits, or a referral after a period) that differ by jurisdiction, in data it dates July 2025. FSBPT's Jurisdiction Licensure Reference Guide, open without a login and citing each practice act, sorts 53 jurisdictions by level of patient access: 20 "Unrestricted," 4 "Limited" (Alabama, Illinois, Mississippi, Texas), 28 with "Provisions" such as a visit or time limit, and Puerto Rico "None" (the table carries no as-of date). Payers, Medicare included, may still require the physician's certification to pay. The intake flow records whether a referral exists and the payer's referral rule, and the scheduler knows when a self-referred patient needs a referral before the next visit.
+Patients can see a physical therapist without a referral almost everywhere, within limits that vary by state. APTA's state summary says "all 50 states, the District of Columbia and the U.S. Virgin Islands, provide some form of direct access to physical therapist services," with provisions and limitations (time limits, visit limits, or a referral after a period) that differ by jurisdiction, in data it dates July 2025. FSBPT's Jurisdiction Licensure Reference Guide, open without a login and citing each practice act, sorts 53 jurisdictions by level of patient access: 20 "Unrestricted," 4 "Limited" (Alabama, Illinois, Mississippi, Texas), 28 with "Provisions" such as a visit or time limit, and Puerto Rico "None" (the table carries no as-of date).
+
+Payers, Medicare included, may still require the physician's certification to pay. So the intake flow records whether a referral exists and the payer's referral rule, and the scheduler knows when a self-referred patient needs a referral before the next visit.
 
 ### Home Exercise and Engagement
 
@@ -96,7 +102,9 @@ Medicare Part B "only covers adjustments of the spine by a chiropractor to corre
 
 ## Behavioral Health
 
-Behavioral health practices (therapists, psychologists, psychiatrists, counseling groups) carry the most sensitive records in ambulatory care, and some carry records under a separate federal regime. A program that holds itself out as providing substance use disorder (SUD) treatment and is federally assisted is a **Part 2 program** under 42 CFR part 2. HHS's 2024 final rule (published February 16, 2024, effective April 16, 2024, with compliance required by February 16, 2026) aligned Part 2 more closely with HIPAA: a patient may now give a single consent for all future uses and disclosures for treatment, payment and health care operations, valid "until such time as the patient revokes such consent in writing," and a HIPAA covered entity or business associate receiving records under that consent may redisclose them under HIPAA, "except for uses and disclosures for civil, criminal, administrative, and legislative proceedings against the patient." [Part 2: Substance Use Disorder Records](/books/health-tech/state-health-privacy#part-2-substance-use-disorder-records) covers the rule; what it means for the practice software:
+Behavioral health practices (therapists, psychologists, psychiatrists, counseling groups) carry the most sensitive records in ambulatory care, and some carry records under a separate federal regime. A program that holds itself out as providing substance use disorder (SUD) treatment and is federally assisted is a **Part 2 program** under 42 CFR part 2.
+
+HHS's 2024 final rule (published February 16, 2024, effective April 16, 2024, with compliance required by February 16, 2026) aligned Part 2 more closely with HIPAA: a patient may now give a single consent for all future uses and disclosures for treatment, payment and health care operations, valid "until such time as the patient revokes such consent in writing," and a HIPAA covered entity or business associate receiving records under that consent may redisclose them under HIPAA, "except for uses and disclosures for civil, criminal, administrative, and legislative proceedings against the patient." [Part 2: Substance Use Disorder Records](/books/health-tech/state-health-privacy#part-2-substance-use-disorder-records) covers the rule; what it means for the practice software:
 
 - **Part 2 records are flagged at the record level,** not the practice level, because a general practice may hold a few. The flag travels with every disclosure and export.
 - **Consent is a record with a scope and a revocation,** checked before a disclosure ([Part 2 Consent](/books/health-tech/consent-and-authorization#part-2-consent) has the model).

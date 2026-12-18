@@ -73,7 +73,9 @@ A worked example with an observed win curve for one supply context, value $10.00
 | $5.00 | 0.40 | $2.00 |
 | $4.00 | 0.20 | $1.20 |
 
-The shaded bid is $6.00: it wins less often than $10.00 but earns the most per opportunity. Shading is the reason a DSP keeps every loss and every minimum-to-win: without them the win curve is a guess. Two cautions. Shading works on the advertiser's money only when the DSP passes the savings on (a DSP that bills the advertiser the unshaded bid and pays the exchange the shaded one is keeping the difference, which is a disclosure question: the MRC's auction transparency standards require auctioneers to disclose how bids convert to clearing prices and how fees apply). And a dominant buyer's shading changes the auction for everyone: the US court described Google's "Project Poirot" (2017), under which DV360 lowered its bids on rival exchanges, and found that after a second version in late 2018, DV360 bids on rivals fell by up to 90% and rivals' DV360 revenue fell 15% on average (the court did not count Poirot among the conduct it held unlawful, because DV360 sits outside the markets in the case).
+The shaded bid is $6.00: it wins less often than $10.00 but earns the most per opportunity. Shading is the reason a DSP keeps every loss and every minimum-to-win: without them the win curve is a guess.
+
+Two cautions. First, shading saves the advertiser money only when the DSP passes the savings on. A DSP that bills the advertiser the unshaded bid and pays the exchange the shaded one keeps the difference, which is a disclosure question: the MRC's auction transparency standards require auctioneers to disclose how bids convert to clearing prices and how fees apply. Second, a dominant buyer's shading changes the auction for everyone. The US court described Google's "Project Poirot" (2017), under which DV360 lowered its bids on rival exchanges, and found that after a second version in late 2018, DV360 bids on rivals fell by up to 90% and rivals' DV360 revenue fell 15% on average. The court did not count Poirot among the conduct it held unlawful, because DV360 sits outside the markets in the case.
 
 The shading step in code: pick the bid that maximizes expected surplus over a set of candidate prices from the win curve, never above value or the line item's maximum, never below the floor.
 
@@ -153,7 +155,9 @@ The inputs are public files and the DSP's own logs:
 - **Duplicates.** `source.tid` is the same transaction ID across every copy of one opportunity, so the DSP can count how many paths offered the same impression.
 - **Cost and quality per path.** The exchange's fee (where disclosed), win rates, clearing prices, the share of spend that becomes viewable, non-invalid impressions, and the share that reaches the publisher.
 
-The policies follow: prefer DIRECT paths, cap the number of hops, prefer exchanges with lower fees for the same inventory, block paths through unknown or confidential sellers, and drop made-for-advertising and invalid-traffic-heavy supply. The industry measurement shows why this matters: the ANA and TAG TrustNet benchmark for the third quarter of 2025 measured 47.1% of participants' programmatic spend reaching publishers, up 11 points since 2023, and 81.6% of spend in private marketplaces; by the first quarter of 2026, made-for-advertising exposure had risen to 1.1%, from 0.4-0.6% through 2025. The ISBA and PwC 2020 study found 15% of UK spend in an "unknown delta" that couldn't be traced; the second study cut it to 3%. [Take Rates & Supply Quality](/books/advertising/take-rates-and-supply-quality) covers the studies; the DSP's job is to turn them into supply rules it can apply per bid request.
+The policies follow: prefer DIRECT paths, cap the number of hops, prefer exchanges with lower fees for the same inventory, block paths through unknown or confidential sellers, and drop made-for-advertising and invalid-traffic-heavy supply.
+
+Industry measurement shows why this matters. The ANA and TAG TrustNet benchmark for the third quarter of 2025 measured 47.1% of participants' programmatic spend reaching publishers, up 11 points since 2023, and 81.6% of spend in private marketplaces; by the first quarter of 2026, made-for-advertising exposure had risen to 1.1%, from 0.4-0.6% through 2025. The ISBA and PwC 2020 study found 15% of UK spend in an "unknown delta" that couldn't be traced; the second study cut it to 3%. [Take Rates & Supply Quality](/books/advertising/take-rates-and-supply-quality) covers the studies; the DSP's job is to turn them into supply rules it can apply per bid request.
 
 DSPs also sell shorter paths as products: The Trade Desk's OpenPath connects it "directly" to publishers, and Yahoo's Backstage is "a direct path to top-tier supply." For an engineer, these are additional supply sources with their own connection, and the same records apply.
 
@@ -165,7 +169,7 @@ A DSP's money has three layers, and the records must keep them apart:
 - **Data and add-on costs.** Third-party audience segments, verification and brand-safety pre-bid filters, measurement, each priced per thousand impressions or as a share of media by its vendor, which the DSP passes through.
 - **The DSP's platform fee.** A percentage of spend or a CPM, by contract.
 
-The advertiser is billed the sum. The Trade Desk defines gross spend as client spend on inventory, value-added services and data plus the platform fee, and recognizes only its fee as revenue, "as an agent on a net basis"; it records receivables at gross billings, and it "typically pay[s] suppliers in advance of collections from our clients", so a DSP's working capital carries the media money between paying the exchange and collecting from the agency. Two holding companies each represented more than 10% of its gross billings in 2025, which is the credit risk [Advertiser Payments & Credit](/books/advertising/advertiser-payments-and-credit) covers. [Advertising Revenue Accounting](/books/advertising/advertising-revenue-accounting) covers gross versus net.
+The advertiser is billed the sum. The Trade Desk defines gross spend as client spend on inventory, value-added services and data plus the platform fee, and recognizes only its fee as revenue, "as an agent on a net basis". It records receivables at gross billings and "typically pay[s] suppliers in advance of collections from our clients", so a DSP's working capital carries the media money between paying the exchange and collecting from the agency. Two holding companies each represented more than 10% of its gross billings in 2025, which is the credit risk [Advertiser Payments & Credit](/books/advertising/advertiser-payments-and-credit) covers. [Advertising Revenue Accounting](/books/advertising/advertising-revenue-accounting) covers gross versus net.
 
 For $10,000 of media won at clearing prices, with a $1.00 CPM data segment on 2,000,000 impressions and a 15% platform fee on media and data (example rates), the advertiser's invoice reads:
 
@@ -180,13 +184,22 @@ The DSP's revenue is $1,800; the data vendor is owed $2,000 and the exchanges $1
 
 ## Microsoft's Exit and Amazon's Consolidation
 
-Microsoft announced on May 14, 2025 that it would stop media buying through its DSP, Microsoft Invest, from February 28, 2026, and on October 7, 2025 named Amazon DSP the preferred transition partner, with Microsoft Monetize joining Amazon's Certified Supply Exchange; Microsoft keeps the Microsoft Advertising Platform, Monetize (its SSP) and Curate. Amazon, meanwhile, folded Amazon DSP into Amazon Ads Agent: its page now says Amazon DSP "was Amazon Ads' programmatic advertising solution", that "Programmatic capabilities are available through DVA+", and that "All campaign settings, audience segments, creative assets, deal management, and performance history are carried forward into DVA+ advanced in Amazon Ads Agent." Amazon announced the change on September 29, 2026, "bringing together the ads console and Amazon DSP into a single buying surface we call Amazon Ads Agent", with DVA+ (Display, Video, and Audio campaigns) in extended closed beta in the US, open beta expected from late October 2026 and general availability in 35 markets targeted for Q1 2027.
+Microsoft announced on May 14, 2025 that it would stop media buying through its DSP, Microsoft Invest, from February 28, 2026, and on October 7, 2025 named Amazon DSP the preferred transition partner, with Microsoft Monetize joining Amazon's Certified Supply Exchange; Microsoft keeps the Microsoft Advertising Platform, Monetize (its SSP) and Curate.
+
+Amazon, meanwhile, folded Amazon DSP into Amazon Ads Agent. Its page now says Amazon DSP "was Amazon Ads' programmatic advertising solution", that "Programmatic capabilities are available through DVA+", and that "All campaign settings, audience segments, creative assets, deal management, and performance history are carried forward into DVA+ advanced in Amazon Ads Agent." Amazon announced the change on September 29, 2026, "bringing together the ads console and Amazon DSP into a single buying surface we call Amazon Ads Agent", with DVA+ (Display, Video, and Audio campaigns) in extended closed beta in the US, open beta expected from late October 2026 and general availability in 35 markets targeted for Q1 2027.
 
 For an engineer, a DSP closing or renaming is a migration: seats, deals, creative approvals and audience segments move from one platform's IDs to another's. The records that survive it are the ones that keep external IDs as attributes of stable internal rows (a deal is the same deal under a new buyer seat), which is the [crosswalk](/docs/building-blocks/record-linkage#crosswalks-of-external-ids) pattern.
 
 ## How to Build It
 
-A DSP adds four things to the core model: its seats as a hierarchy that names whose money each sub-seat bids, the supply it will and won't buy (by exchange, seller account and property), its fees as rows of `fee_terms` ([Take Rates & Supply Quality](/books/advertising/take-rates-and-supply-quality#how-to-build-it)), the one table for every fee one party charges another, and, on each bid, the value and shading that produced the price. The callouts arrive as `bid_requests` rows from the exchange's perspective; on the DSP side the same table records requests received, with `bidder_org_id` set to the DSP itself.
+A DSP adds four things to the core model:
+
+- its seats as a hierarchy that names whose money each sub-seat bids;
+- the supply it will and won't buy, by exchange, seller account and property;
+- its fees as rows of `fee_terms` ([Take Rates & Supply Quality](/books/advertising/take-rates-and-supply-quality#how-to-build-it)), the one table for every fee one party charges another;
+- on each bid, the value and shading that produced the price.
+
+The callouts arrive as `bid_requests` rows from the exchange's perspective; on the DSP side the same table records requests received, with `bidder_org_id` set to the DSP itself.
 
 ```sql
 ALTER TABLE buyer_seats

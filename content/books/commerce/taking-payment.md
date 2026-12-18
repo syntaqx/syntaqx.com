@@ -10,7 +10,7 @@ tags = ["commerce", "payments", "authorization", "capture", "bnpl"]
 
 A store's payment problem is timing. The shopper pays when they order, but the goods leave days later, sometimes in pieces, sometimes not at all, and sometimes in a different quantity or at a different total than was ordered. A card payment is several events (authorization, capture, refund), and commerce spreads them across the life of the order: authorize at checkout, capture as the goods ship, release what never ships, refund what comes back. Every one of those events has a clock set by the card networks and the processor, and the order management system has to run inside them.
 
-This chapter is the commerce twist on payments: capture policies and when each fits, split shipments and partial capture, what happens when an authorization expires before the goods ship, order edits that change the total, wallets and buy now, pay later at checkout, and fraud screening with chargeback guarantees. The rails themselves are the [Payments](/books/payments/card-payments) volume's: the five events of a card payment ([Five Events, Not One Payment](/books/payments/card-payments#five-events-not-one-payment)), the hold windows by brand and channel, saved cards ([Stored Cards & Recurring Billing](/books/payments/stored-credentials)), disputes ([Disputes & Chargebacks](/books/payments/disputes-and-chargebacks)) and fraud ([Fraud & Risk](/books/payments/fraud-and-risk)). The state machine is the playbook's [Payment States & Ledgers](/docs/money/payment-states). The chapter extends `order_payments` and `fulfillments` in [The Core Data Model](/books/commerce/commerce-business#the-core-data-model) and adds `capture_plans`.
+This chapter covers what commerce adds on top of the rails. The rails themselves are the [Payments](/books/payments/card-payments) volume's: the five events of a card payment ([Five Events, Not One Payment](/books/payments/card-payments#five-events-not-one-payment)), the hold windows by brand and channel, saved cards ([Stored Cards & Recurring Billing](/books/payments/stored-credentials)), disputes ([Disputes & Chargebacks](/books/payments/disputes-and-chargebacks)) and fraud ([Fraud & Risk](/books/payments/fraud-and-risk)). The state machine is the playbook's [Payment States & Ledgers](/docs/money/payment-states). The chapter extends `order_payments` and `fulfillments` in [The Core Data Model](/books/commerce/commerce-business#the-core-data-model) and adds `capture_plans`.
 
 ## How the Platforms Do It
 
@@ -24,7 +24,7 @@ As of October 2026, from vendor documentation:
 | **Adobe Commerce** | Gateway set to authorize only (orders stay Pending until invoiced and captured) or authorize and capture (an invoice is generated at once) | The gateway's | The gateway's, through partial invoices |
 | **commercetools Checkout** | Through the payment connector (Adyen, PayPal, Stripe) | The connector's provider | The provider's |
 
-What the table shows: the platform default is usually to capture at checkout, because it is simplest and the money settles soonest. Capturing later is a setting, and only some combinations of plan, pricing and processor support capturing one authorization in pieces.
+The platform default is usually to capture at checkout, because it is simplest and the money settles soonest. Capturing later is a setting, and only some combinations of plan, pricing and processor support capturing one authorization in pieces.
 
 ## Capture Policies
 
@@ -41,7 +41,9 @@ The commerce default I use is **capture at fulfillment**. Charging when goods sh
 
 ## Authorization Windows
 
-An authorization is a hold that expires. The networks set the maximum and processors may set less: Visa allows 10 days for a card-not-present, customer-initiated authorization (in force since April 13, 2024, from Visa's published framework), Mastercard's rules are expressed as integrity fees after 7 days for a final authorization and 30 for a pre-authorization, and Stripe applies 7 days to the same Visa authorization that Visa allows 10. The full table is the Payments volume's ([Card Payments](/books/payments/card-payments#five-events-not-one-payment)), and the rule for the system is the playbook's: store the deadline as `capture_before` when the authorization succeeds, using the **shorter** of the network's and the processor's window ([Authorizations Expire](/docs/money/payment-states#authorizations-expire)).
+An authorization is a hold that expires. The rule for the system is the playbook's: when the authorization succeeds, store the deadline as `capture_before`, using the **shorter** of the network's and the processor's window ([Authorizations Expire](/docs/money/payment-states#authorizations-expire)).
+
+The networks set the maximum, and processors may set less. Visa allows 10 days for a card-not-present, customer-initiated authorization (in force since April 13, 2024, under Visa's published framework), yet Stripe applies 7 days to the same authorization. Mastercard expresses its rules as integrity fees after 7 days for a final authorization and 30 for a pre-authorization. The full table is the Payments volume's ([Card Payments](/books/payments/card-payments#five-events-not-one-payment)).
 
 For a store, the window is a fulfillment constraint:
 
@@ -88,17 +90,17 @@ Apple Pay, Google Pay and Shop Pay at checkout are, for capture purposes, cards:
 
 ## BNPL at Checkout
 
-Buy now, pay later at checkout splits the purchase into installments financed by a lender (Affirm, Klarna, Afterpay, PayPal Pay Later), while the merchant is paid in full, less a fee, and the lender carries the credit risk. The Payments volume covers the model ([Buy Now, Pay Later](/books/payments/wallets-and-local-methods#buy-now-pay-later)) and the Banking & Lending volume the credit product and its law ([Buy Now, Pay Later](/books/banking-and-lending/buy-now-pay-later)); for the store:
+Buy now, pay later at checkout splits the purchase into installments financed by a lender (Affirm, Klarna, Afterpay, PayPal Pay Later). The merchant is paid in full, less a fee, and the lender carries the credit risk. The Payments volume covers the model ([Buy Now, Pay Later](/books/payments/wallets-and-local-methods#buy-now-pay-later)) and the Banking & Lending volume the credit product and its law ([Buy Now, Pay Later](/books/banking-and-lending/buy-now-pay-later)). For the store:
 
 - **It has an authorization and a capture.** Affirm's default authorization window is 30 days, with split captures allowed inside it and uncaptured amounts "refunded to the customer's loan" after it; Klarna's standard authorization is 28 days, configurable up to 180 at onboarding and extendable from the extension date within 180 days of the order. Capture at fulfillment works the same way as for cards, on the lender's clock.
 - **Fees are higher than cards and not always returned.** Square publishes Afterpay at 6% + 30¢. Shop Pay Installments, financed by Affirm, is limited to orders of $35 to $30,000 in the US (and set ranges in Canada, the UK and Australia), requires Shopify Payments, pays the merchant one to three business days after capture, and doesn't return its fee on a refund.
-- **The regulatory status moved.** In May 2024 the CFPB interpreted pay-in-four lenders as card issuers under Regulation Z, with dispute and refund rights; on May 12, 2025 it "withdrew several guidance documents, including the 2024 BNPL Interpretive Rule." Refund and dispute handling is therefore each lender's terms plus general law, and a merchant refunds through the lender, never in cash.
-- **Refunds go back through the lender,** which adjusts the shopper's loan; a partial return reduces the installments, and the merchant's ledger records a refund against the BNPL payment like any other.
+- **The regulatory status moved.** In May 2024 the CFPB interpreted pay-in-four lenders as card issuers under Regulation Z, with dispute and refund rights; on May 12, 2025 it "withdrew several guidance documents, including the 2024 BNPL Interpretive Rule." Refund and dispute handling is therefore each lender's terms plus general law.
+- **Refunds go back through the lender, never in cash.** The lender adjusts the shopper's loan; a partial return reduces the installments, and the merchant's ledger records a refund against the BNPL payment like any other.
 - **A decline is the lender's to explain.** A shopper the lender declines, or approves for less, is owed the lender's notice, not the store's ([When a Notice Is Owed](/books/banking-and-lending/adverse-action#when-a-notice-is-owed), [Counteroffers](/books/banking-and-lending/decision-engines#counteroffers)), and whether the loan shows on their credit report is the lender's furnishing ([BNPL Reporting](/books/banking-and-lending/credit-reporting#bnpl-reporting)).
 
 ## Fraud Screening and Chargeback Guarantees
 
-Card-not-present fraud is screened between authorization and capture, which is one more reason to capture at fulfillment: an order flagged after authorization can be voided before anything ships. The models, signals and decisions are the Payments volume's ([Rules, Models and Decisions](/books/payments/fraud-and-risk#rules-models-and-decisions)); the commerce product is the **chargeback guarantee**, where a vendor decides approve or decline and pays the fraud chargebacks on orders it approved:
+Card-not-present fraud is screened between authorization and capture, which is one more reason to capture at fulfillment: an order flagged after authorization can be voided before anything ships. The models, signals and decisions are the Payments volume's ([Rules, Models and Decisions](/books/payments/fraud-and-risk#rules-models-and-decisions)). The commerce product is the **chargeback guarantee**: a vendor approves or declines each order and pays the fraud chargebacks on the orders it approved.
 
 - **Signifyd** says approved orders "are backed by a 100% financial guarantee," with reimbursement within 48 hours; it "charges a percentage of the order total when an order is approved," with no fee on orders it declines for fraud and custom rates.
 - **Forter** "will contractually guarantee the performance of your approval and chargeback rates," with covered and uncovered agreements.
@@ -109,7 +111,7 @@ What the guarantee changes in the system:
 
 - **The vendor's decision is a record.** Approve, decline or review, with the vendor's reference, stored on the order before capture; a guaranteed order whose chargeback arrives later is a claim against the vendor, filed with that reference.
 - **Its conditions become order rules.** Guarantees have conditions (ship to the screened address, within the time window, with tracking); an address change after screening voids the guarantee, so the order system must re-screen or flag it.
-- **Guarantees cover fraud, not disputes.** "Item not received" and "not as described" chargebacks are the merchant's to win with tracking and descriptions ([Reason Codes Decide the Evidence](/books/payments/disputes-and-chargebacks#reason-codes-decide-the-evidence)); Visa's Compelling Evidence 3.0 lets a merchant answer a fraud dispute (condition 10.4) with two prior undisputed transactions from the same payment method 120 to 365 days earlier that match on IP address, device or account details, which is why order records keep those signals.
+- **Guarantees cover fraud, not disputes.** "Item not received" and "not as described" chargebacks are the merchant's to win with tracking and descriptions ([Reason Codes Decide the Evidence](/books/payments/disputes-and-chargebacks#reason-codes-decide-the-evidence)). Visa's Compelling Evidence 3.0 lets a merchant answer a fraud dispute (condition 10.4) with two prior undisputed transactions from the same payment method 120 to 365 days earlier that match on IP address, device or account details, which is why order records keep those signals.
 
 ## How to Build It
 

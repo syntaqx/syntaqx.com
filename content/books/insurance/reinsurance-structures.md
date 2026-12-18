@@ -50,7 +50,7 @@ The share applies to premium and to every loss on that risk: an $800,000 fire on
 
 ### Ceding Commission
 
-The commission is a percentage of ceded premium. A **flat** commission is fixed. A **sliding scale** commission moves inversely with the ceded loss ratio between a minimum and a maximum; a worked scale, mine: provisional 32% at a 60% loss ratio, plus 0.5 point for each point the loss ratio falls below 60% (to a maximum of 37% at 50%), minus 0.5 point for each point above (to a minimum of 27% at 70%). The commission is paid provisionally and adjusted when the loss ratio is known, sometimes years later; a **profit commission** shares the reinsurer's margin back instead. Ceding commission is accounted against the cedent's acquisition expense, and its calculation reads the same ceded premium and ceded losses as the cessions ([Reinsurance Operations](/books/insurance/reinsurance-operations)).
+The commission is a percentage of ceded premium. A **flat** commission is fixed. A **sliding scale** commission moves inversely with the ceded loss ratio between a minimum and a maximum. A worked scale, mine: provisional 32% at a 60% loss ratio, plus 0.5 point for each point the loss ratio falls below 60% (to a maximum of 37% at 50%), minus 0.5 point for each point above (to a minimum of 27% at 70%). The commission is paid provisionally and adjusted when the loss ratio is known, sometimes years later. A **profit commission** shares the reinsurer's margin back instead. Ceding commission is accounted against the cedent's acquisition expense, and its calculation reads the same ceded premium and ceded losses as the cessions ([Reinsurance Operations](/books/insurance/reinsurance-operations)).
 
 ## Excess of Loss
 
@@ -65,7 +65,7 @@ A program **layers** XoL: separate contracts stacked one above the other, each w
 
 ### Reinstatements
 
-A cat layer's limit is used up by a loss. **Reinstatement** restores it for the rest of the period so the next event is covered, usually for an additional premium: "one reinstatement at 100%" means one restoration, at 100% of the original premium, **pro rata as to amount** (in proportion to the limit used) and sometimes also **pro rata as to time** (in proportion to the time left). A layer with one reinstatement provides twice its limit in the period at most. **Reinstatement premium protection** (RPP), which both Universal and HCI disclose buying, is a separate cover that pays the reinstatement premium the cedent would owe, so a first event doesn't cost new premium to keep the second event covered.
+A loss uses up a cat layer's limit. **Reinstatement** restores it for the rest of the period so the next event is covered, usually for an additional premium: "one reinstatement at 100%" means one restoration, at 100% of the original premium, **pro rata as to amount** (in proportion to the limit used) and sometimes also **pro rata as to time** (in proportion to the time left). A layer with one reinstatement provides twice its limit in the period at most. **Reinstatement premium protection** (RPP), which both Universal and HCI disclose buying, is a separate cover that pays the reinstatement premium the cedent would owe, so a first event doesn't cost new premium to keep the second event covered.
 
 ### Inuring Order
 

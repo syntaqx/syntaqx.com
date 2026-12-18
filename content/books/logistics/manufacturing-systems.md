@@ -9,7 +9,7 @@ tags = ["logistics", "manufacturing", "erp", "mes", "isa-95", "opc-ua", "mqtt", 
 
 A plant runs on a stack of systems that each see the same production at a different speed. The ERP sees a sales order, a planned order and a purchase order, and plans in days and weeks; the manufacturing execution system (MES) sees a work order released to a line, the operator who started it, the components scanned in and the quantity reported good, in minutes; the supervisory layer (SCADA, a historian) sees a machine's states and tag values in seconds; and the programmable logic controllers (PLCs) close control loops in milliseconds. Freight touches every layer: the inbound truck that carries resin is a purchase order receipt in the ERP, a material lot staged to a line in the MES, a silo level on a SCADA screen, and the finished pallets that leave on Thursday are a work order's output, an ASN and a shipment.
 
-It is hard because the boundary between these systems is a contract nobody wrote down. Which system creates the work order, which one owns the lot number, which one decides that a component was consumed, which one's clock counts when a machine went down, and what happens to the ERP's plan when the floor makes 940 of 1,000: every plant answers differently, and two plants of the same company often answer differently from each other. The standard that names the layers, ISA-95, describes the information exchange and deliberately leaves the product choices open; the products themselves overlap (an ERP with shop-floor screens, an MES with scheduling, a SCADA with batch records), so the same function can live in two systems with two answers.
+It is hard because the boundary between these systems is a contract nobody wrote down. Which system creates the work order, which one owns the lot number, which one decides that a component was consumed, which one's clock counts when a machine went down, and what happens to the ERP's plan when the floor makes 940 of 1,000: every plant answers differently, and two plants of the same company often answer differently from each other. The standard that names the layers, ISA-95, describes the information exchange and deliberately leaves the product choices open. The products themselves overlap (an ERP with shop-floor screens, an MES with scheduling, a SCADA with batch records), so the same function can live in two systems with two answers.
 
 This chapter covers the ISA-95 levels and what each owns, the ERP's role in a manufacturer, the MES and the manufacturing operations it runs, the plant-floor protocols (OPC UA, MQTT and Sparkplug) that carry machine data upward, the integration between levels 3 and 4, and the vendors, with figures from their filings. It extends `facilities`, `items` and `orders` from [The Core Data Model](/books/logistics/logistics-business#the-core-data-model). A merchant's ERP sync (orders, inventory and accounting between a storefront and an ERP) is Commerce's [ERP & Integrations](/books/commerce/erp-and-integrations#what-an-erp-owns); this chapter is the manufacturer's ERP and the plant beneath it. Bills of materials are [BOMs, PLM & Engineering Change](/books/logistics/boms-and-engineering-change); planning and work orders are [MRP, Scheduling & Work Orders](/books/logistics/production-planning).
 
@@ -82,7 +82,18 @@ The MES runs what happens between a work order's release and its completion:
 - **Performance:** machine states, downtime reasons and OEE; AVEVA's MES measures "OEE KPIs and schedule adherence in real time."
 - **The record of how each unit or lot was made,** which traceability and recalls later read ([Lot & Serial Traceability](/books/logistics/lot-traceability) is where that genealogy is modeled).
 
-Dynamics 365's production life cycle shows the hand-offs the two levels share, whichever system runs them: created (manually or by "firming planned orders"), estimated (material and resource consumption calculated), scheduled ("operations scheduling" for a "rough, long-term plan" or "job scheduling" for "a detailed plan" with finite capacity), released (after a material availability check, which in Dynamics also releases the BOM lines to warehouse management), picked, started (where consumption can be posted automatically, "known as preflushing, forward flushing, or autoconsumption"), reported as finished (where unreported consumption can be "automatically allocated through back-flushing"), quality assessment, put away, and ended (estimated costs "reversed and replaced with actual costs").
+Dynamics 365's production life cycle shows the hand-offs the two levels share, whichever system runs them:
+
+1. **Created,** manually or by "firming planned orders".
+2. **Estimated:** material and resource consumption calculated.
+3. **Scheduled:** "operations scheduling" for a "rough, long-term plan" or "job scheduling" for "a detailed plan" with finite capacity.
+4. **Released,** after a material availability check, which in Dynamics also releases the BOM lines to warehouse management.
+5. **Picked.**
+6. **Started,** where consumption can be posted automatically, "known as preflushing, forward flushing, or autoconsumption".
+7. **Reported as finished,** where unreported consumption can be "automatically allocated through back-flushing".
+8. **Quality assessment.**
+9. **Put away.**
+10. **Ended:** estimated costs "reversed and replaced with actual costs".
 
 ## Plant-Floor Protocols
 

@@ -8,11 +8,11 @@ part = "Communities and Conversation"
 tags = ["user-generated-content", "posts", "comments", "voting", "ranking"]
 +++
 
-Posts and comments are the inventory of a community platform, and votes are how the community prices them. A post goes up in a community, people reply, replies get replies, and every reader's up or down arrow (or heart, or like) feeds a score that decides what the next reader sees. The mechanics look simple and carry most of the product: the sort order of a comment thread decides whether a thoughtful reply or a fast joke wins, the ranking formula decides whether a community favors news or evergreen material, and the difference between "deleted" and "removed" decides whether a moderator's decision is visible to the people it affects.
+Posts and comments are the inventory of a community platform, and votes are how the community prices them. A post goes up, people reply, replies get replies, and every reader's up or down arrow (or heart, or like) feeds a score that decides what the next reader sees. The mechanics look simple and carry most of the product: the sort order of a comment thread decides whether a thoughtful reply or a fast joke wins, the ranking formula decides whether a community favors news or evergreen material, and the difference between "deleted" and "removed" decides whether a moderator's decision is visible to the people it affects.
 
 They're also where manipulation pays. A vote is cheap to cast and valuable in aggregate, so vote rings, purchased upvotes, brigades from other communities and sockpuppet accounts follow any platform where votes move attention. The ranking design and the defenses have to be built together.
 
-This chapter covers post types and reposts, threading and its storage, the content state machine with removal versus deletion, edits, labels for mature content, votes and karma, the published ranking formulas (hot, confidence, controversy), viral galleries, and vote manipulation. It extends `content_items` and `content_revisions` from [The Core Data Model](/books/user-generated-platforms/platform-business#the-core-data-model) and adds votes, scores and labels. Feeds built from these scores are [Feeds & Recommendations](/books/user-generated-platforms/feeds-and-recommendations); account farms and coordinated campaigns are [Spam, Bots & Inauthentic Behavior](/books/user-generated-platforms/spam-and-bots#account-farms); image processing for media posts is [Images at Scale](/books/user-generated-platforms/images-at-scale).
+This chapter extends `content_items` and `content_revisions` from [The Core Data Model](/books/user-generated-platforms/platform-business#the-core-data-model) and adds votes, scores and labels. Feeds built from these scores are [Feeds & Recommendations](/books/user-generated-platforms/feeds-and-recommendations); account farms and coordinated campaigns are [Spam, Bots & Inauthentic Behavior](/books/user-generated-platforms/spam-and-bots#account-farms); image processing for media posts is [Images at Scale](/books/user-generated-platforms/images-at-scale).
 
 ## How the Platforms Do It
 
@@ -92,7 +92,7 @@ A vote is one account's judgment of one item: up, down, or withdrawn. The design
 
 ## Ranking Formulas
 
-Reddit published its sort functions in its open-source codebase, and they remain the clearest public reference for ranking voted content. How Reddit ranks today isn't public; the formulas are worth knowing because every community platform needs a version of each.
+Reddit published its sort functions in its open-source codebase, and they remain the clearest public reference for ranking voted content. How Reddit ranks today isn't public, but the formulas are worth knowing because every community platform needs a version of each.
 
 **Hot** ranks by score and age together:
 
@@ -103,7 +103,7 @@ sign  = 1 if s > 0, -1 if s < 0, else 0
 hot   = round(sign * order + (posted_at_epoch - 1134028003) / 45000, 7)
 ```
 
-Two choices carry the design. The score enters as a logarithm, so the first 10 votes count as much as the next 90 and the next 900; and age enters linearly in units of 45,000 seconds (12.5 hours). A post needs ten times the net score to keep its rank against a post 12.5 hours newer. The constant 1134028003 is an epoch offset (December 2005) that keeps the numbers small; because time is measured from a fixed point rather than from now, a post's hot value never changes unless its votes do, so the list can be kept in an index and only re-sorted on votes. Tuning the 45,000 changes a community's character: smaller favors news, larger favors durable posts.
+Two choices carry the design. The score enters as a logarithm, so the first 10 votes count as much as the next 90 and the next 900. Age enters linearly in units of 45,000 seconds (12.5 hours), so a post needs ten times the net score to keep its rank against a post 12.5 hours newer. The constant 1134028003 is an epoch offset (December 2005) that keeps the numbers small. Because time is measured from a fixed point rather than from now, a post's hot value never changes unless its votes do, so the list can be kept in an index and only re-sorted on votes. Tuning the 45,000 changes a community's character: smaller favors news, larger favors durable posts.
 
 **Confidence** ("best") ranks by the lower bound of the Wilson score interval for the share of upvotes:
 

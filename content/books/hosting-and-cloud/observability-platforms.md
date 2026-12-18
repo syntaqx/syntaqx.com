@@ -7,9 +7,9 @@ part = "Managed Services"
 tags = ["observability", "monitoring", "opentelemetry", "pricing", "cardinality"]
 +++
 
-An observability platform sells the ability to see what software is doing: metrics, logs, traces and profiles collected from the customer's systems, stored, indexed and queried. It is a managed service with an unusual cost structure, because the customer's bill grows with the customer's own success and verbosity. More hosts, more requests, more tags on a metric, a debug log left on: each becomes more data the platform ingests, stores and indexes, and the platform bills for all of it. It is one of the few products in this volume where a single tag added by an engineer on a Friday can change the monthly invoice by an order of magnitude.
+An observability platform sells the ability to see what software is doing: metrics, logs, traces and profiles collected from the customer's systems, stored, indexed and queried. Its cost structure is unusual because the customer's bill grows with the customer's own success and verbosity. More hosts, more requests, more tags on a metric, a debug log left on: each is more data the platform ingests, stores, indexes and bills. It is one of the few products in this volume where one tag an engineer adds on a Friday can change the monthly invoice by an order of magnitude.
 
-The market has three layers. Independent platforms sell the whole stack as a service (Datadog, New Relic, Dynatrace, Honeycomb, Grafana Cloud, Elastic, Splunk inside Cisco, Chronosphere inside Palo Alto Networks). Each cloud bundles its own monitoring into its bill (CloudWatch, Azure Monitor, Google Cloud Observability). And open standards and open-source engines (Prometheus, OpenTelemetry, Grafana's Loki, Tempo and Mimir) set the data formats underneath and give every customer a credible threat to run it themselves. This chapter covers how the platforms got here, how they work, how each prices, OpenTelemetry, the cardinality problem, the public bill-shock cases, sampling and pipelines as cost control, consolidation, and extends [the core data model](/books/hosting-and-cloud/hosting-and-cloud-business#the-core-data-model) with ingest, host and cardinality meters.
+The market has three layers. Independent platforms sell the whole stack as a service (Datadog, New Relic, Dynatrace, Honeycomb, Grafana Cloud, Elastic, Splunk inside Cisco, Chronosphere inside Palo Alto Networks). Each cloud bundles its own monitoring into its bill (CloudWatch, Azure Monitor, Google Cloud Observability). And open standards and open-source engines (Prometheus, OpenTelemetry, Grafana's Loki, Tempo and Mimir) set the data formats underneath and give every customer a credible threat to run it themselves. This chapter covers the platforms' history, how they work and price, OpenTelemetry, cardinality, the public bill-shock cases, sampling and pipelines as cost control, and consolidation, and extends [the core data model](/books/hosting-and-cloud/hosting-and-cloud-business#the-core-data-model) with ingest, host and cardinality meters.
 
 The engineering of instrumenting a system is the playbook's: the [Observability](/docs/observability/overview) section for request IDs, [OpenTelemetry instrumentation](/docs/observability/opentelemetry), [the Collector](/docs/observability/collector), traces, logs and metrics, [SLOs & Error Budgets](/docs/operations/slos) for alerting on what users feel, [On-Call](/docs/operations/on-call) and [Incident Response](/docs/operations/incident-response) for what happens when an alert fires, and [Cost & FinOps](/docs/operations/cost-and-finops) for budgets and anomaly alerts. This chapter is the vendor side: what is sold, and how it is metered.
 
@@ -63,7 +63,7 @@ Every platform has the same five stages, and the bill attaches to them:
 4. **Query.** Dashboards, alerts and ad hoc queries. Some platforms bill queries directly (Dynatrace by GiB scanned, Azure Basic Logs per GB queried); others include them and charge for the index that makes them fast.
 5. **Retention.** How long each tier keeps data, usually priced per GB-month or per GB-day past an included window.
 
-The key engineering fact for pricing is that a metric is not one thing. Prometheus defines a time series by "metric name and key-value labels," and its naming guide is direct about the consequence: "every unique combination of key-value label pairs represents a new time series," so "do not use labels to store dimensions with high cardinality ... such as user IDs, email addresses." Each series is a stream the database has to index and store forever. A platform priced per series is priced by cardinality.
+For pricing, the key engineering fact is that a metric is not one thing. Prometheus defines a time series by "metric name and key-value labels," and its naming guide is direct about the consequence: "every unique combination of key-value label pairs represents a new time series," so "do not use labels to store dimensions with high cardinality ... such as user IDs, email addresses." Each series is a stream the database has to index and store forever. A platform priced per series is priced by cardinality.
 
 ## Datadog: The Benchmark Business
 
@@ -100,7 +100,7 @@ Each cloud's own monitoring is billed on its invoice and priced by its own units
 - **Azure Monitor:** Analytics Logs at $2.30 per GB ingested after the first 5 GB a month (East US), commitment tiers from 100 to 50,000 GB a day, Basic Logs with 30-day retention and per-GB query charges, Analytics retention free for 31 days and up to 12 years paid, standard metrics and activity logs free.
 - **Google Cloud Observability:** logs at $0.50 per GiB with the first 50 GiB per project per month free and 30 days of retention included, $0.01 per GiB-month beyond; monitoring by MiB ingested in tiers from $0.2580; Managed Service for Prometheus at $0.06 per million samples for the first 50 billion; traces at $0.20 per million spans after 2.5 million free. Google has announced alerting charges ($0.35 a month per metric reference plus $0.50 per million points) effective 1 Sep 2027.
 
-The cloud's monitoring is the default because it is already collecting: every managed service emits metrics into it, and it is the only place some data exists. Its weakness is the same as its strength: it sees one cloud.
+The cloud's monitoring is the default because it is already collecting: every managed service emits metrics into it, and some data exists nowhere else. The weakness is the flip side: it sees one cloud.
 
 ## OpenTelemetry
 
@@ -108,7 +108,7 @@ OpenTelemetry is the vendor-neutral instrumentation standard: APIs and SDKs for 
 
 Status by signal (the specification's status page, as of October 2026): tracing API, SDK and protocol stable; metrics API and protocol stable, SDK mixed; logs bridge API, SDK and protocol stable; baggage stable; the profiles protocol in development; each language SDK has its own status.
 
-What OpenTelemetry changes for the market is switching cost. When instrumentation is vendor-specific (an agent and SDK per platform), leaving a vendor means re-instrumenting every service. With OpenTelemetry, the code emits OTLP to a Collector, and changing vendors is a Collector configuration change. Once instrumentation is vendor-neutral, the competition moves to storage, query and price, and the Collector becomes the place the customer controls cost.
+What OpenTelemetry changes for the market is switching cost. With vendor-specific instrumentation (an agent and SDK per platform), leaving a vendor means re-instrumenting every service. With OpenTelemetry, the code emits OTLP to a Collector, and changing vendors is a Collector configuration change. Competition then moves to storage, query and price, and the Collector becomes where the customer controls cost.
 
 ## Pricing by Host, Gigabyte and Cardinality
 
@@ -125,7 +125,7 @@ The units, and the behavior each one rewards and punishes:
 | Per GB scanned | Dynatrace queries, Azure Basic Logs | Narrow queries | Broad dashboards over long ranges |
 | Per user | New Relic full users, Grafana visualization users | Few people with access | Giving the whole company access |
 
-A worked cardinality example shows why the custom-metric unit is the dangerous one. Take one latency metric reported as a distribution with percentiles from 100 hosts, tagged with 50 endpoints and 5 status classes. If every combination reports in a given hour, that is 100 x 50 x 5 = 25,000 tag combinations, and at ten billable metrics per combination for a distribution with percentiles, 250,000 custom metrics. On Datadog Pro, 100 hosts include 10,000; the other 240,000 at the list price of $5 per 100 would be about $12,000 a month for one metric. Adding a `customer_id` tag with a few thousand values multiplies that again. The real count is lower when not every combination reports every hour (the count is of combinations actually seen, averaged over the month), which is also why it is hard to predict. The same metric in Honeycomb is one event per request whatever its fields; in Grafana Cloud it is billed by active series, with the same cardinality math under a different rate.
+The custom-metric unit is the dangerous one. Take one latency metric reported as a distribution with percentiles from 100 hosts, tagged with 50 endpoints and 5 status classes. If every combination reports in a given hour, that is 100 x 50 x 5 = 25,000 tag combinations, and at ten billable metrics per combination for a distribution with percentiles, 250,000 custom metrics. On Datadog Pro, 100 hosts include 10,000; the other 240,000 at the list price of $5 per 100 would be about $12,000 a month for one metric. Adding a `customer_id` tag with a few thousand values multiplies that again. The real count is lower when not every combination reports every hour (the count is of combinations actually seen, averaged over the month), which is also why it is hard to predict. The same metric in Honeycomb is one event per request whatever its fields; in Grafana Cloud it is billed by active series, with the same cardinality math under a different rate.
 
 ## Bill Shock
 
@@ -139,11 +139,11 @@ The public cases, each from the source that reported it:
 
 Vendor comparisons are marketing and read that way. ClickHouse's 2 Apr 2024 post estimated its own internal logging volume would cost "$26M" a month at Datadog list prices against about $150,000 on its own platform, a comparison at list price with no discounts, by a competitor. Honeycomb's Charity Majors wrote that she has "seen a single custom metric cost $30k per month." Neither is an audited bill.
 
-The pattern across the cases is the same three steps: usage grows silently because the unit grows with the business and with engineers' tags; the bill arrives at a level nobody approved; and the customer either rebuilds on open source or negotiates, and the vendor restructures the contract to keep it. A provider's defense is the same as for any surprise bill: show the cost driver before the invoice, per tag and per service, and let the customer cap it. The customer's side is the playbook's [Budgets and Anomaly Alerts](/docs/operations/cost-and-finops#budgets-and-anomaly-alerts) and the [Cost Data, FinOps & Surprise Bills](/books/hosting-and-cloud/finops-and-surprise-bills) chapter.
+The cases follow the same three steps: usage grows silently because the unit grows with the business and with engineers' tags; the bill arrives at a level nobody approved; and the customer either rebuilds on open source or negotiates, and the vendor restructures the contract to keep it. A provider's defense is the same as for any surprise bill: show the cost driver before the invoice, per tag and per service, and let the customer cap it. The customer's side is the playbook's [Budgets and Anomaly Alerts](/docs/operations/cost-and-finops#budgets-and-anomaly-alerts) and the [Cost Data, FinOps & Surprise Bills](/books/hosting-and-cloud/finops-and-surprise-bills) chapter.
 
 ## Sampling and Pipelines
 
-The cost lever every vendor and customer reaches for is to send less, and to decide what before it reaches the meter.
+The cost lever every vendor and customer reaches for is sending less, and deciding what to drop before the data reaches the meter.
 
 - **Head sampling** decides at the start of a trace (for example, by trace-ID ratio). It is cheap and consistent, but it can't keep "every trace with an error," because it decides before the error happens.
 - **Tail sampling** decides after seeing most of a trace's spans, so it keeps errors and slow traces; it is stateful, harder to run and often vendor-specific. The OpenTelemetry Collector has both tail-sampling and probabilistic-sampling processors, and high-volume systems combine them ([Head or Tail Sampling](/docs/observability/tracing#head-or-tail-sampling)).
@@ -158,7 +158,7 @@ Prometheus's own documentation draws the line on what metrics are for: it is "no
 - **Francisco Partners and TPG and New Relic:** completed 8 Nov 2023; New Relic's stock "ceased trading."
 - **Palo Alto Networks and Chronosphere:** announced 19 Nov 2025 for "a total consideration of $3.35 billion, to be paid in cash and replacement equity awards"; completed 29 Jan 2026, with founder Martin Mao joining as SVP and general manager of observability.
 
-Two of three buyers are security companies. Security operations and observability collect the same telemetry from the same hosts, and the buyer's argument in each case was that one pipeline and one store should serve both.
+Two of the three buyers are security companies. Security operations and observability collect the same telemetry from the same hosts, and each buyer argued that one pipeline and one store should serve both.
 
 ## The Alternatives
 
@@ -179,7 +179,7 @@ The tradeoff that would change this is scale and staff. Past a certain volume, t
 
 ## How to Build It
 
-This chapter adds the meters an observability product bills, an hourly series count that turns cardinality into a billable number, ingest rules that apply before the meter, and per-tier retention, on top of [the core data model](/books/hosting-and-cloud/hosting-and-cloud-business#the-core-data-model). Telemetry is usage, not a resource: the chapter adds no resource kind or side table, bills against the core's `projects`, and points meters at the monitored resource where there is one. Everything here hangs off `usage_events` and `skus`.
+On top of [the core data model](/books/hosting-and-cloud/hosting-and-cloud-business#the-core-data-model), this chapter adds the meters an observability product bills, an hourly series count that turns cardinality into a billable number, ingest rules applied before the meter, and per-tier retention. Telemetry is usage, not a resource, so the chapter adds no resource kind or side table. Everything hangs off `usage_events` and `skus` and bills against the core's `projects`, and each meter points at the monitored resource where there is one.
 
 | Meter | Unit | Counted as |
 | --- | --- | --- |

@@ -51,7 +51,7 @@ each render frame:
   if waiting on a player longer than T: show "waiting for player"; adjust D
 ```
 
-D is the input delay in turns, K the checksum interval. Input order must be fixed (by player id), never arrival order, or two machines apply the same inputs differently.
+D is the input delay in turns and K the checksum interval. The fixed player-id order matters because two machines applying inputs in arrival order would apply the same inputs differently.
 
 Lockstep's costs are structural:
 
@@ -66,7 +66,9 @@ Topology varies. Peers can send inputs to each other directly, through a host, o
 
 Determinism fails in a small number of well-understood ways. Each needs a rule, and each rule needs a tool that catches violations, because code review won't.
 
-**Floating point.** Fiedler's survey of practitioners ("Floating Point Determinism," 2010) lands on "yes, if...": the same binary on the same CPU architecture with the same floating point settings is reliable, while naive C or C++ can't be expected to match across compilers, architectures, or even debug and release builds. The hazards it collects: x87 extended precision versus SSE, rounding mode and precision settings that a DLL can change underneath you, fused multiply-add contraction by the compiler (Microsoft documents that strict mode disables contractions), and transcendental functions (`sin`, `cos`) that differ between CPU vendors. The usual rules: ship one build per platform and compile with strict floating point, set and assert the FPU state each frame, avoid or wrap transcendental functions, and if the game must be deterministic across different architectures (a PC and a console playing together), use fixed-point or integer math for the simulation. Photon Quantum, a commercial deterministic engine for Unity, takes the last option by default: its `FP` type, Q48.16 fixed point stored in a `long`, "completely replaces all usages of `floats` and `doubles` to ensure cross-platform determinism."
+**Floating point.** Fiedler's survey of practitioners ("Floating Point Determinism," 2010) lands on "yes, if...": the same binary on the same CPU architecture with the same floating point settings is reliable, while naive C or C++ can't be expected to match across compilers, architectures, or even debug and release builds. The hazards it collects: x87 extended precision versus SSE, rounding mode and precision settings that a DLL can change underneath you, fused multiply-add contraction by the compiler (Microsoft documents that strict mode disables contractions), and transcendental functions (`sin`, `cos`) that differ between CPU vendors.
+
+The usual rules: ship one build per platform and compile with strict floating point, set and assert the FPU state each frame, avoid or wrap transcendental functions, and if the game must be deterministic across different architectures (a PC and a console playing together), use fixed-point or integer math for the simulation. Photon Quantum, a commercial deterministic engine for Unity, takes the last option by default: its `FP` type, Q48.16 fixed point stored in a `long`, "completely replaces all usages of `floats` and `doubles` to ensure cross-platform determinism."
 
 **Randomness.** Every random number in the simulation must come from a seeded generator whose state is part of the game state, and every machine must make the same calls in the same order. GGPO's guide: "you must ensure that they are fully deterministic," with the same seed at frame 0 and the generator's state included in saved state. Age of Empires' programmers had to keep the number of random calls identical across machines. Factorio reimplements Lua's `math.random()` "to be deterministic," drawing at runtime from a shared generator seeded with the map seed; League of Legends unified its generators into one XOR-shift generator seeded with the game's unique id. Cosmetic randomness (particles, sound variations) uses a separate generator that the simulation never reads.
 
@@ -97,7 +99,9 @@ My rule: a determinism test (record, replay, compare checksums) runs on every bu
 
 ## Rollback
 
-Lockstep makes everyone wait for inputs. Rollback doesn't wait. GGPO, the SDK that "pioneered the use of rollback networking in peer-to-peer games" in 2009, describes the difference: "traditional techniques account for network transmission time by adding delay to a players input," which feels sluggish, while "rollback networking uses input prediction and speculative execution to send player inputs to the game immediately," giving "the illusion of a zero-latency network." GGPO is open source under the MIT License. The model isn't limited to two-player peer-to-peer: Photon Quantum runs predict/rollback for any player count, with "an advanced rollback system" re-simulating mispredictions and a game-agnostic server that synchronizes clocks and manages input latency, so "clients never need to wait for a slower client."
+Lockstep makes everyone wait for inputs. Rollback doesn't wait. GGPO, the SDK that "pioneered the use of rollback networking in peer-to-peer games" in 2009, describes the difference: "traditional techniques account for network transmission time by adding delay to a players input," which feels sluggish, while "rollback networking uses input prediction and speculative execution to send player inputs to the game immediately," giving "the illusion of a zero-latency network." GGPO is open source under the MIT License.
+
+The model isn't limited to two-player peer-to-peer: Photon Quantum runs predict/rollback for any player count, with "an advanced rollback system" re-simulating mispredictions and a game-agnostic server that synchronizes clocks and manages input latency, so "clients never need to wait for a slower client."
 
 The mechanism, per frame:
 

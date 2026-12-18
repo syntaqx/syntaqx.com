@@ -11,7 +11,7 @@ A small business that buys hosting and a domain expects `name@theirbusiness.com`
 
 The three products have the same customer and very different economics. Bundled mail costs the host disk, an IP address's reputation and abuse-desk time, and earns nothing directly. Pro email is a margin product with an intro price and a renewal price. Resale earns a partner margin on someone else's service and hands the host the billing and first-line support. All three depend on the same DNS records the host usually manages for the customer, and all three leave the host answerable when a hosted mailbox or a compromised site starts sending spam.
 
-This chapter covers how the providers sell mail, how email hosting got here, how panel mail works (Exim, Dovecot, Roundcube, SpamAssassin and the relay limits), the DNS a mailbox host owns, outbound limits and why clouds block port 25, pro email and resale, moving mail, and extends [the core data model](/books/hosting-and-cloud/hosting-and-cloud-business#the-core-data-model) with the `mailboxes` side table and the tables around it. Sending mail at volume, as a platform for other companies' messages, is [Email Sending Platforms](/books/hosting-and-cloud/email-sending-platforms); Gmail, Yahoo and Microsoft's rules for bulk senders and their enforcement are [Inbox Rules](/books/hosting-and-cloud/inbox-rules). SPF, DKIM, DMARC and message streams for an application that sends its own mail are the playbook's [Email: Authentication and Streams](/docs/building-blocks/notifications#email-authentication-and-streams), and the marketing-email law is [Email: CAN-SPAM](/docs/compliance/consumer-contact#email-can-spam).
+This chapter covers panel mail (Exim, Dovecot, Roundcube, SpamAssassin and the relay limits), the DNS a mailbox host owns, outbound limits and why clouds block port 25, pro email, resale and moving mail. It extends [the core data model](/books/hosting-and-cloud/hosting-and-cloud-business#the-core-data-model) with the `mailboxes` side table and the tables around it. Sending mail at volume, as a platform for other companies' messages, is [Email Sending Platforms](/books/hosting-and-cloud/email-sending-platforms); Gmail, Yahoo and Microsoft's rules for bulk senders and their enforcement are [Inbox Rules](/books/hosting-and-cloud/inbox-rules). SPF, DKIM, DMARC and message streams for an application that sends its own mail are the playbook's [Email: Authentication and Streams](/docs/building-blocks/notifications#email-authentication-and-streams), and the marketing-email law is [Email: CAN-SPAM](/docs/compliance/consumer-contact#email-can-spam).
 
 ## How the Providers Do It
 
@@ -106,7 +106,7 @@ The limits matter twice. They cap the damage of a compromise, and they are the a
 
 ## Pro Email
 
-The paid mailbox add-on exists because bundled mail is a cost center and customers will pay for a better one. The public pages show the shape:
+The paid mailbox add-on exists because bundled mail is a cost center and customers will pay for a better one. The public pages show what it looks like:
 
 - **Priced like hosting.** Intro and renewal prices (Bluehost $1.99 to $2.99, Hostinger $0.39 to $1.59 on a 48-month term), monthly and yearly options (DreamHost), and trials that convert to paid. The disclosure and consent rules for trials and renewals are [Subscriptions, Renewals & Cancellation Law](/books/hosting-and-cloud/renewals-and-cancellation-law)'s.
 - **Bigger mailboxes, separate limits.** 5 to 100 GB per mailbox, against bundled caps of 100 MB (Bluehost Starter) or 10 GB per account (Namecheap shared).
@@ -129,7 +129,7 @@ Three consequences for a reseller's systems:
 
 ## Migrating Mail
 
-Mail is the part of a hosting migration customers notice. Hostinger states it outright: "Email is not part of website migration." WHM's Live Transfer is the exception that carries it, updating MX records (unless the domain uses remote mail servers) and proxying mail to the destination until DNS catches up. Everywhere else, a mail move is: create the mailboxes at the destination, copy existing mail over IMAP, lower the MX TTL ahead, switch MX, copy again until the old server stops receiving, then switch clients' settings and retire the old mailboxes. Google notes new MX records can take up to 72 hours to be recognized, which is the window in which mail arrives at both. The DNS sequence is [DNS and MX Cutover](/books/hosting-and-cloud/backups-and-migrations#dns-and-mx-cutover).
+Mail is the part of a hosting migration customers notice. Hostinger states it outright: "Email is not part of website migration." WHM's Live Transfer is the exception that carries it, updating MX records (unless the domain uses remote mail servers) and proxying mail to the destination until DNS catches up. Everywhere else, a mail move goes like this: create the mailboxes at the destination, copy existing mail over IMAP, lower the MX TTL ahead, switch MX, copy again until the old server stops receiving, then switch clients' settings and retire the old mailboxes. Google notes new MX records can take up to 72 hours to be recognized, which is the window in which mail arrives at both. The DNS sequence is [DNS and MX Cutover](/books/hosting-and-cloud/backups-and-migrations#dns-and-mx-cutover).
 
 ## The Alternatives
 

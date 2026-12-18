@@ -89,7 +89,7 @@ Container controls are cheaper, more predictable and less noisy than content ins
 
 ## False Positives and User Friction
 
-Every vendor's documentation carries the same advice in different words, which is the strongest evidence that it matters:
+Every vendor's documentation gives the same advice in different words:
 
 - **Simulate first.** Purview: "plan your policies and deploy them in simulation mode, and evaluate their impact, before running them in more restrictive modes," using policy tips during simulation to raise awareness. Actions aren't applied in simulation, so the policy can safely cover every workload while it is tuned.
 - **Tune scope, conditions and definitions.** Purview lists the dials: people and places in or out of scope, the conditions that decide a match, the sensitive information definitions, new controls and restricted sites.
@@ -118,7 +118,7 @@ Permission-aware retrieval and oversharing remediation belong to [AI Assistants 
 
 ## Encryption Limits Inspection
 
-Strong encryption and DLP pull in opposite directions. Google says DLP scans "can't access client-side encrypted content in files or email" and can scan only unencrypted metadata such as the file title and Drive labels. Microsoft's Double Key Encryption content can't be processed by SharePoint and OneDrive, so DLP and search don't work on it there. A label that applies end-to-end or client-side encryption therefore removes the item from content inspection, and the label itself (in clear-text metadata) becomes the only signal DLP can act on. That trade is the subject of [Encryption & Customer-Managed Keys](/books/workplace-and-collaboration/encryption-and-customer-keys); the DLP consequence is that the highest-sensitivity content must be governed by label and container rules, because content rules can't see it.
+Strong encryption and DLP pull in opposite directions. Google says DLP scans "can't access client-side encrypted content in files or email" and can scan only unencrypted metadata such as the file title and Drive labels. Microsoft's Double Key Encryption content can't be processed by SharePoint and OneDrive, so DLP and search don't work on it there. A label that applies end-to-end or client-side encryption therefore removes the item from content inspection, and the label itself (in clear-text metadata) becomes the only signal DLP can act on. So the highest-sensitivity content must be governed by label and container rules, because content rules can't see it. The encryption side of that trade is [Encryption & Customer-Managed Keys](/books/workplace-and-collaboration/encryption-and-customer-keys).
 
 ## How to Build It
 

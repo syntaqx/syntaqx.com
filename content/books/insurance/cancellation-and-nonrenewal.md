@@ -8,9 +8,9 @@ part = "Policy Administration"
 tags = ["insurance", "policy-administration", "cancellation", "nonrenewal", "notice-law", "return-premium"]
 +++
 
-An insured can end a policy whenever they like. An insurer can't. Every state limits why an insurer may cancel a personal auto or homeowners policy midterm, how much notice it must give, how the notice must be delivered and proved, what reasons it must state, and how much premium it must return; most also limit why and with how much notice it may decline to renew. The rules differ by state, by line, by reason (nonpayment gets the shortest notice almost everywhere) and by how long the policy has been in force (the first 60 days are often an underwriting period with fewer restrictions). A notice mailed a day late is not a notice: the cancellation fails, coverage continues, and a claim in the gap is covered. That is why cancellation and nonrenewal are the most deadline-dense code in a policy system, and why the dates must be computed from rules with citations, stored, and proven.
+An insured can end a policy whenever they like. An insurer can't. Every state limits why an insurer may cancel a personal auto or homeowners policy midterm, how much notice it must give, how the notice must be delivered and proved, what reasons it must state, and how much premium it must return; most also limit why and with how much notice it may decline to renew. The rules differ by state, by line, by reason (nonpayment gets the shortest notice almost everywhere) and by how long the policy has been in force (the first 60 days are often an underwriting period with fewer restrictions). A notice mailed a day late is not a notice: the cancellation fails, coverage continues, and a claim in the gap is covered. So cancellation and nonrenewal are the most deadline-dense code in a policy system, and their dates must be computed from rules with citations, stored, and proven.
 
-This chapter covers who may cancel and on what grounds, notice periods by state and reason with a worked calculation across states, proof of mailing and electronic delivery, return premium (pro rata versus short rate, with the numbers), reinstatement and lapse, and notices to lienholders and mortgagees. Premium finance cancellations, which run through a finance company's power of attorney, are in [Billing & Premium Finance](/books/insurance/billing-and-premium-finance); renewal offers and conditional renewal are in [Endorsements, Renewals & the Policy Transaction Model](/books/insurance/endorsements-and-renewals#renewals).
+Premium finance cancellations, which run through a finance company's power of attorney, are in [Billing & Premium Finance](/books/insurance/billing-and-premium-finance); renewal offers and conditional renewal are in [Endorsements, Renewals & the Policy Transaction Model](/books/insurance/endorsements-and-renewals#renewals).
 
 ## How the Platforms Do It
 
@@ -22,7 +22,11 @@ As of November 2026, from public documentation:
 | **Socotra** | Cancellation and Reinstatement are transaction types, alongside Reversal |
 | **North Carolina Rate Bureau** | The bureau's amendatory endorsement sets the refund method (short rate when the insured or a premium finance company cancels, pro rata when the insurer cancels) and nonrenewal notice periods; the manual carries pro rata and short rate tables |
 
-The model the vendors share, and the one to copy: a cancellation is a transaction with a source (insured, insurer, finance company), a reason, and an effective date that is computed from the notice rule when the insurer initiates it; a pending cancellation is a scheduled transaction that payment can rescind; and the notice is a document with its own deadline and proof.
+The model the vendors share, and the one to copy:
+
+- a cancellation is a transaction with a source (insured, insurer, finance company), a reason, and an effective date that is computed from the notice rule when the insurer initiates it;
+- a pending cancellation is a scheduled transaction that payment can rescind;
+- the notice is a document with its own deadline and proof.
 
 ## Who May Cancel, and When
 
@@ -56,7 +60,7 @@ The notice periods, each from the state's statute or the bureau form, as of Nove
 | **North Carolina** | Personal auto: liability, medical payments, UM/UIM | At least 15 days | 60 days | At least 60 days |
 | **North Carolina** | Personal auto: other coverages | At least 10 days | At least 10 days | At least 10 days |
 
-New York's personal lines cancellation notice days are not in 3425 (which sets grounds, reasons, the 15-day payment window and proof). For auto they come from the Vehicle and Traffic Law: cancellation takes effect at least 20 days after mailing, with 15 days enough for nonpayment, and the insurer files the termination with the motor vehicle commissioner within 30 days after it takes effect ([N.Y. VTL 313](https://www.nysenate.gov/legislation/laws/VAT/313)). For homeowners the floor is the standard fire policy's cancellation clause, which lets the company cancel "by giving to the insured a five days' written notice of cancellation" ([N.Y. Ins. Law 3404(e)](https://www.nysenate.gov/legislation/laws/ISC/3404)); the department's Office of General Counsel reads that five-day notice as applying to all homeowners policies, and for other non-auto personal lines it said that, absent a contrary contract or statute, a 3425 cancellation notice "may take effect immediately," subject to the 15-day nonpayment window ([NY DFS: OGC Opinion No. 05-09-15, September 16, 2005](https://www.dfs.ny.gov/insurance/ogco2005/rg050915.htm)).
+New York's personal lines cancellation notice days are not in 3425 (which sets grounds, reasons, the 15-day payment window and proof). For auto they come from the Vehicle and Traffic Law: cancellation takes effect at least 20 days after mailing, with 15 days enough for nonpayment, and the insurer files the termination with the motor vehicle commissioner within 30 days after it takes effect ([N.Y. VTL 313](https://www.nysenate.gov/legislation/laws/VAT/313)). For homeowners the floor is the standard fire policy's cancellation clause, which lets the company cancel "by giving to the insured a five days' written notice of cancellation" ([N.Y. Ins. Law 3404(e)](https://www.nysenate.gov/legislation/laws/ISC/3404)). The department's Office of General Counsel reads that five-day notice as applying to all homeowners policies. For other non-auto personal lines it said that, absent a contrary contract or statute, a 3425 cancellation notice "may take effect immediately," subject to the 15-day nonpayment window ([NY DFS: OGC Opinion No. 05-09-15, September 16, 2005](https://www.dfs.ny.gov/insurance/ogco2005/rg050915.htm)).
 
 ## A Notice-Date Calculation Across States
 
@@ -71,7 +75,7 @@ Two worked examples, mine, using the rules above. "At least N days before" an ef
 | Texas | By the 60th day before | April 2, 2027 |
 | New York | 45 to 60 days before | No earlier than April 2 and no later than April 17, 2027 |
 
-A carrier writing all four states runs its homeowners nonrenewal underwriting at least four months before expiration in Florida and can wait until mid-April in New York, but in New York it also can't mail early: a notice mailed March 25 is outside the window. And a renewal job that creates renewals 60 days ahead, fine for Texas, has already missed Florida and California. My rule: **the renewal lead time is the longest notice period the product's states can need, plus processing time**, computed from the rule table, not chosen by feel.
+A carrier writing all four states runs its homeowners nonrenewal underwriting at least four months before expiration in Florida and can wait until mid-April in New York. In New York it also can't mail early: a notice mailed March 25 is outside the window. A renewal job that creates renewals 60 days ahead, fine for Texas, has already missed Florida and California. My rule: **the renewal lead time is the longest notice period the product's states can need, plus processing time**, computed from the rule table, not chosen by feel.
 
 **Nonpayment cancellation of a personal auto policy, notice mailed Wednesday, March 3, 2027:**
 
@@ -132,7 +136,7 @@ pub fn earliest_effective(r: &NoticeRule, mailed: NaiveDate) -> NaiveDate {
 // mail_by(&NoticeRule { days: 120, .. }, 2027-06-01) == 2027-02-01
 ```
 
-Calendar days are the norm in these statutes; a rule that counts business days (Texas's premium finance rule gives the insurer until the 2nd business day to notify third parties) needs a holiday calendar per state, which is another table.
+Calendar days are the norm in these statutes. A rule that counts business days (Texas's premium finance rule gives the insurer until the 2nd business day to notify third parties) needs a holiday calendar per state, which is another table.
 
 ## Proof of Mailing and Delivery
 
@@ -157,7 +161,7 @@ The last row is New York Banking Law 576: the insurer returns gross unearned pre
 
 ## Reinstatement and Lapse
 
-A **reinstatement** puts a cancelled policy back in force, usually with no gap if the insured pays before or soon after the cancellation date. Rules vary: North Carolina's manual says that if an auto or coverage cancelled at the insured's request is reinstated within 30 days, "the premium shall be the same as the amount that was returned at the time of cancellation"; California requires an insurer to accept or reject a reinstatement request after a finance company cancellation within 15 days (Ins. Code 673(k)); Guidewire and Socotra both model reinstatement as its own transaction. If the insurer reinstates with a gap, the reinstatement's effective date is later than the cancellation's, and the policy version for the gap has no coverage, which a claim on a gap date must see. My rule: **a reinstatement is a new transaction, never the deletion of the cancellation**, and with a gap it records a no-known-loss statement for the gap.
+A **reinstatement** puts a cancelled policy back in force, usually with no gap if the insured pays before or soon after the cancellation date. Rules vary. North Carolina's manual says that if an auto or coverage cancelled at the insured's request is reinstated within 30 days, "the premium shall be the same as the amount that was returned at the time of cancellation". California requires an insurer to accept or reject a reinstatement request after a finance company cancellation within 15 days (Ins. Code 673(k)). Guidewire and Socotra both model reinstatement as its own transaction. If the insurer reinstates with a gap, the reinstatement's effective date is later than the cancellation's, and the policy version for the gap has no coverage, which a claim on a gap date must see. My rule: **a reinstatement is a new transaction, never the deletion of the cancellation**, and with a gap it records a no-known-loss statement for the gap.
 
 A **lapse** is the end of coverage because a renewal wasn't paid, not because anyone cancelled. It needs no cancellation notice in most states (the expiration was on the declarations) but often has a grace rule: the NFIP's flood policy requires the renewal premium within 30 days of the expiration date. Lapse status matters downstream: state insurance verification systems for auto, mortgagees and lenders, and the next insurer's prior insurance question.
 
@@ -222,7 +226,7 @@ CREATE TABLE notices (                     -- each required notice, its deadline
 );
 ```
 
-An insurer-initiated cancellation is computed backward from the rules: for each recipient, find the governing rule (state, line, coverage, action, reason, policy age, effective date), compute the earliest lawful effective date from the planned mailing date, and set the cancellation's effective date to the latest across recipients. The pending transaction and its notices are created together; payment received before the effective date rescinds both. A daily job finds notices about to miss their date:
+An insurer-initiated cancellation is computed backward from the rules. For each recipient, find the governing rule (state, line, coverage, action, reason, policy age, effective date) and compute the earliest lawful effective date from the planned mailing date; the cancellation's effective date is the latest across recipients. The pending transaction and its notices are created together; payment received before the effective date rescinds both. A daily job finds notices about to miss their date:
 
 ```sql
 SELECT n.id, n.policy_id, n.must_mail_by, r.citation

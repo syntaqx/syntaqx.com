@@ -10,7 +10,7 @@ tags = ["payroll", "payroll-tax", "state-tax", "remote-work", "reciprocity", "mu
 
 A worker who lives and works in one state is one row of tax setup. Everyone else is a policy question with dates: an employee who lives in New Jersey and works in Pennsylvania, a salesperson based in Illinois who spends a third of the year in Indiana and Wisconsin, an engineer who moved from the company's New York office to a home in Connecticut and still has a desk in Manhattan, a new hire who lives in a state where the employer has never had anyone. Two states can each claim the same wages, one by residence and one by source, and the rules that sort it out (reciprocity agreements, credits for taxes paid to another state, the convenience-of-the-employer rule, day thresholds for travelers) are each state's own, published in its own place.
 
-This chapter covers resident and work states and the default withholding pattern, reciprocity agreements and their certificates, the resident credit and how withholding reflects it, New York's convenience rule and its bona fide office test, mobile workforce day thresholds, the remote hire in a new state and the registration duty it triggers, unemployment localization for multi-state workers, and allocating wages by workdays, including stock compensation earned across states. Local taxes and the address lookup are in [State & Local Payroll Taxes](/books/workforce/state-and-local-tax); unemployment's localization tests are worked in [FICA, FUTA & SUTA](/books/workforce/fica-futa-and-suta#which-state-gets-the-unemployment-wages); equity in payroll (the taxable event and its withholding) is in [Supplemental Wages & Imputed Income](/books/workforce/supplemental-wages-and-imputed-income).
+This chapter covers the default withholding pattern and the resident credit, reciprocity and its certificates, New York's convenience rule, mobile workforce day thresholds, remote hires in new states, unemployment for multi-state workers, and allocating wages (including stock compensation) by workdays. Local taxes and the address lookup are in [State & Local Payroll Taxes](/books/workforce/state-and-local-tax); unemployment's localization tests are worked in [FICA, FUTA & SUTA](/books/workforce/fica-futa-and-suta#which-state-gets-the-unemployment-wages); equity in payroll (the taxable event and its withholding) is in [Supplemental Wages & Imputed Income](/books/workforce/supplemental-wages-and-imputed-income).
 
 ## How the Platforms Do It
 
@@ -23,7 +23,13 @@ What engines and embedded APIs publish about multi-state workers, as of November
 | **Check** | Embedded payroll API | Employees work at `workplaces` and have residence addresses; employee tax parameters per jurisdiction are read and updated through tax parameter endpoints |
 | **Gusto Embedded** | Embedded payroll API | Separate home address and work address webhooks and resources, and per-employee state tax answers (`state_taxes`) for each state the employee is set up in |
 
-Two things stand out. **The engines decide from two addresses; the worker's days are yours.** Both engines take a home location and a work location and apply reciprocity and nonresident rules between them; neither knows that the worker spent 40 days at a client site in another state unless the payroll system allocates the wages by day and sends each portion with its work location. **The certificate is an input, not an inference.** Reciprocity relief depends on the employee filing the state's exemption certificate with the employer; without it, the employer withholds for the work state. My rule is that every multi-state worker has dated `worker_tax_locations` rows for each resident and work jurisdiction, the certificate that changes the default as a document, and, for anyone who travels, a day allocation built from time records.
+Two things stand out.
+
+**The engines decide from two addresses; the worker's days are yours.** Both engines take a home location and a work location and apply reciprocity and nonresident rules between them. Neither knows the worker spent 40 days at a client site in another state unless the payroll system allocates the wages by day and sends each portion with its work location.
+
+**The certificate is an input, not an inference.** Reciprocity relief depends on the employee filing the state's exemption certificate with the employer; without it, the employer withholds for the work state.
+
+My rule is that every multi-state worker has dated `worker_tax_locations` rows for each resident and work jurisdiction, the certificate that changes the default as a document, and, for anyone who travels, a day allocation built from time records.
 
 ## Resident State and Work State
 
@@ -34,7 +40,8 @@ States tax their residents on all income and nonresidents on income from sources
 - **No double withholding by default.** Without an agreement or a rule saying otherwise, an employer doesn't withhold the full amount for both states.
 
 The resident state's credit is what makes this work: a resident who paid tax to a work state claims a credit on the resident return, usually limited to the resident state's tax on the same income. Wisconsin's guidance shows the limitation and its exceptions: the cap of the credit at the Wisconsin tax on the income taxed by the other state "does not apply to income that is taxed by Minnesota, Illinois, Iowa, or Michigan." The credit is the employee's to claim; the employer's job is to withhold in a pattern that doesn't leave the employee with a large balance due in the resident state.
-Two resident states' guides I opened show the range. Wisconsin's Withholding Tax Guide (Publication W-166, January 2026) says wages paid to Wisconsin residents "are subject to Wisconsin withholding, whether paid for services performed entirely in Wisconsin, partly in and partly outside Wisconsin, or entirely outside Wisconsin," with a special arrangement under which Wisconsin withholding isn't required on a resident's Minnesota wages that are subject to Minnesota withholding. Illinois's Publication 130 (February 2026) works the other way in its examples: a Missouri-based employer whose Illinois-resident employee works in Illinois fewer than 31 days isn't required to withhold Illinois tax, Illinois gives the employee a credit for the other state's tax, and if that doesn't cover the Illinois liability the employee "may need to make estimated income tax payments to Illinois."
+
+Two resident states' guides show the range. Wisconsin's Withholding Tax Guide (Publication W-166, January 2026) says wages paid to Wisconsin residents "are subject to Wisconsin withholding, whether paid for services performed entirely in Wisconsin, partly in and partly outside Wisconsin, or entirely outside Wisconsin," with a special arrangement under which Wisconsin withholding isn't required on a resident's Minnesota wages that are subject to Minnesota withholding. Illinois's Publication 130 (February 2026) works the other way. In its examples, a Missouri-based employer whose Illinois-resident employee works in Illinois fewer than 31 days isn't required to withhold Illinois tax, Illinois gives the employee a credit for the other state's tax, and if that doesn't cover the Illinois liability the employee "may need to make estimated income tax payments to Illinois."
 <!-- source-gap: wf-resident-credit-withholding | missing | the resident-state withholding rule for states other than Wisconsin and Illinois when the work state's tax is lower | closes with: each resident state's employer withholding guide | checked: 2026-12-14 --> I haven't opened the other resident states' guides, so beyond those two the excess-withholding rule is a per-state row to fill from each state's guide.
 
 ## Reciprocity Agreements
@@ -54,10 +61,14 @@ A reciprocity agreement between two states says each will not tax the other's re
 - **Montana's** side of the North Dakota agreement covers only personal services income; a North Dakota resident working in Montana claims the exemption on Form MW-4, renewed annually.
 - **West Virginia's** Form IT-104NR, Certificate of Nonresidence, covers residents of Kentucky, Maryland, Ohio, Pennsylvania and Virginia whose only West Virginia income is wages.
 
-The agreements aren't always symmetric on their terms (Virginia's daily-commute condition for Kentucky, Kentucky's S corporation exception for Ohio), so each direction is its own rule row. Michigan's MI-W4 is its certificate: line 8b lets an employee claim exemption as "a resident of one of the following reciprocal states while working in Michigan: Illinois, Indiana, Kentucky, Minnesota, Ohio, or Wisconsin." Ohio's certificate is the IT 4 (Rev. 01/24), which since December 7, 2020 replaces the IT 4NR, "Employees' Statement of Residency in a Reciprocity State": in its Section III withholding waiver the employee checks "I am a full-year resident of Indiana, Kentucky, Michigan, Pennsylvania, or West Virginia," and its instructions say such a resident working in Ohio should "have your employer withhold income tax for your resident state" (R.C. 5747.05(A)(2)); the employer keeps the form, which isn't filed with the Department. I couldn't open the District of Columbia's page, so its certificate and partners aren't stated here, and the list changes when a state ends an agreement.
+The agreements aren't always symmetric on their terms (Virginia's daily-commute condition for Kentucky, Kentucky's S corporation exception for Ohio), so each direction is its own rule row.
+
+Michigan's certificate is the MI-W4: line 8b lets an employee claim exemption as "a resident of one of the following reciprocal states while working in Michigan: Illinois, Indiana, Kentucky, Minnesota, Ohio, or Wisconsin." Ohio's certificate is the IT 4 (Rev. 01/24), which since December 7, 2020 replaces the IT 4NR, "Employees' Statement of Residency in a Reciprocity State". In its Section III withholding waiver the employee checks "I am a full-year resident of Indiana, Kentucky, Michigan, Pennsylvania, or West Virginia," and its instructions say such a resident working in Ohio should "have your employer withhold income tax for your resident state" (R.C. 5747.05(A)(2)). The employer keeps the form, which isn't filed with the Department.
+
+I couldn't open the District of Columbia's page, so its certificate and partners aren't stated here, and the list changes when a state ends an agreement.
 <!-- source-gap: wf-reciprocity-list | missing | reciprocity agreements and exemption certificates as published by DC | closes with: DC's Form D-4A, opened (otr.cfo.dc.gov returned Access denied in a browser on 2026-11-22; a guessed 2024 D-4A PDF path returned 404 on 2026-12-14) | checked: 2026-12-14 -->
 
-Three implementation consequences:
+For the system, that means:
 
 - **Reciprocity is conditional on the certificate.** Until the employee files it, the employer withholds for the work state; the certificate's date is the date withholding switches, and it is a `documents` row referenced by `worker_tax_locations.certificate_document_id`.
 - **Reciprocity is state income tax only.** Local taxes in the work state (a Pennsylvania EIT, an Ohio municipal tax) are separate, and a reciprocity certificate doesn't stop them.
@@ -65,7 +76,7 @@ Three implementation consequences:
 
 ### Worked Numbers: A Missing Certificate
 
-An invented employee lives in New Jersey and starts work at a Pennsylvania office on March 2, 2026, paid $4,000 biweekly. Pennsylvania's flat rate is 3.07% (per the Tax Foundation's 2026 table). Without a REV-419EX, the employer withholds Pennsylvania tax of $122.80 a payday ($4,000 × 3.07%). The employee files the certificate on May 11; from the next payday, Pennsylvania withholding stops and the employer withholds New Jersey tax by New Jersey's method. The Pennsylvania tax withheld for the paydays before the certificate isn't refunded by the employer (it was correctly withheld on the facts it had); the employee recovers it from Pennsylvania. The record that makes this explainable is the certificate's received date against the pay dates.
+An invented employee lives in New Jersey and starts work at a Pennsylvania office on March 2, 2026, paid $4,000 biweekly. Pennsylvania's flat rate is 3.07% (per the Tax Foundation's 2026 table). Without a REV-419EX, the employer withholds Pennsylvania tax of $122.80 a payday ($4,000 × 3.07%). The employee files the certificate on May 11; from the next payday, Pennsylvania withholding stops and the employer withholds New Jersey tax by New Jersey's method. The employer doesn't refund the Pennsylvania tax withheld before the certificate (it was correctly withheld on the facts it had); the employee recovers it from Pennsylvania. The record that makes this explainable is the certificate's received date against the pay dates.
 
 ## The Convenience of the Employer Rule
 
@@ -112,7 +123,14 @@ An invented Illinois-based technician is expected to spend 20 days in Indiana in
 
 ## Remote Employees in a New State
 
-A remote hire in a state where the employer has no one else creates obligations the day wages are paid: state income tax withholding (if the state has one), state unemployment (the localization tests usually point to the state where a fully remote employee works), local taxes for the home address, and often state paid leave or disability contributions. Each needs a registration with that state's agencies before the first payroll, or as soon as the state allows; registering late means returns and deposits that the employer owes but can't file. The registration task comes from the same set difference [State & Local Payroll Taxes](/books/workforce/state-and-local-tax#registrations) describes: jurisdictions the workers resolve to, minus jurisdictions with a registration.
+A remote hire in a state where the employer has no one else creates obligations the day wages are paid:
+
+- state income tax withholding, if the state has one
+- state unemployment (the localization tests usually point to the state where a fully remote employee works)
+- local taxes for the home address
+- often state paid leave or disability contributions
+
+Each needs a registration with that state's agencies before the first payroll, or as soon as the state allows. Registering late means returns and deposits that the employer owes but can't file. The registration task comes from the same set difference [State & Local Payroll Taxes](/books/workforce/state-and-local-tax#registrations) describes: jurisdictions the workers resolve to, minus jurisdictions with a registration.
 
 Three rules follow for the system:
 
@@ -126,7 +144,7 @@ State unemployment insurance doesn't split wages by days the way income tax does
 
 ## Allocating Wages by Day, Including Equity
 
-Day-based allocation (New York's formula is the model) needs a day ledger: for each working day, where the employee worked and whether the day counts as a working day and as worked in the state. Pay that is earned over a period longer than a pay period, chiefly stock compensation and some bonuses, needs the ledger over its earning period, not the payday. Equity is the common case: restricted stock that vests after four years was earned over the four years, and a state that sources it by the workdays in the state over the grant-to-vest period taxes a share of it even if the employee left the state years before vesting. The payroll system records the taxable event in the vest year and needs the employee's work-state history back to the grant date to allocate it.
+Day-based allocation (New York's formula is the model) needs a day ledger: for each working day, where the employee worked and whether the day counts as a working day and as worked in the state. Pay earned over longer than a pay period, chiefly stock compensation and some bonuses, needs the ledger over its earning period, not the payday. Equity is the common case: restricted stock that vests after four years was earned over the four years, and a state that sources it by the workdays in the state over the grant-to-vest period taxes a share of it even if the employee left the state years before vesting. The payroll system records the taxable event in the vest year and needs the employee's work-state history back to the grant date to allocate it.
 
 New York writes the periods down (20 NYCRR 132.24). The New York share is a fraction whose numerator is "the number of days worked within New York State for the grantor" during the allocation period and whose denominator is "the number of days worked both within and without New York State" in it. The period depends on the instrument:
 
