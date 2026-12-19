@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, type ReactNode, type RefObject } from "react";
+import { useEffect, useId, useRef, useState, type ReactNode, type RefObject } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import * as Accordion from "@radix-ui/react-accordion";
@@ -22,6 +22,8 @@ export interface SidebarItem {
   number?: number;
   /** Pages below this one (a glossary's parts) count as this one too. */
   nested?: boolean;
+  /** The subheading it sits under, in a long section. */
+  part?: string;
 }
 
 export interface SidebarSection {
@@ -35,6 +37,17 @@ export interface SidebarGroup {
   /** null: sections at the top, with no band above them. */
   name: string | null;
   sections: SidebarSection[];
+}
+
+/** A section's items as runs under the same subheading. */
+function itemParts(items: SidebarItem[]) {
+  const parts: { title?: string; items: SidebarItem[] }[] = [];
+  for (const item of items) {
+    if (!parts.length || parts.at(-1)!.title !== item.part)
+      parts.push({ title: item.part, items: [] });
+    parts.at(-1)!.items.push(item);
+  }
+  return parts;
 }
 
 const sectionKey = (s: SidebarSection) => s.id ?? s.name;
@@ -334,6 +347,7 @@ function Section({
   current: boolean;
   onNavigate?: () => void;
 }) {
+  const id = useId();
   return (
     <Accordion.Item
       value={sectionKey(section)}
@@ -369,34 +383,49 @@ function Section({
         </div>
       </Accordion.Header>
       <Accordion.Content className="acc-content overflow-hidden">
-        <ul className="flex flex-col gap-0.5 px-2 pt-1.5 pb-2">
-          {section.items.map((item) => {
-            const active = isActive(item, pathname);
-            return (
-              <li key={item.href}>
-                <Link
-                  href={item.href}
-                  onClick={onNavigate}
-                  aria-current={pathname === item.href ? "page" : undefined}
-                  // Unnumbered, the title lines up with the section's name.
-                  className={cn(rowClass(active), item.number === undefined && "pl-7.5")}
+        <div className="px-2 pt-1.5 pb-2">
+          {itemParts(section.items).map(({ title, items }, i) => (
+            <div key={title ?? i} className="not-first:mt-3">
+              {title && (
+                // Not a heading, for the same reason as the section's name.
+                <p
+                  id={`${id}-${i}`}
+                  className="py-1 pr-2.5 pl-7.5 text-xs font-semibold text-foreground"
                 >
-                  {item.number !== undefined && (
-                    <span
-                      className={cn(
-                        "w-5 shrink-0 font-mono text-[0.7rem] tabular-nums",
-                        active ? "text-primary" : "text-muted-foreground",
-                      )}
-                    >
-                      {String(item.number).padStart(2, "0")}
-                    </span>
-                  )}
-                  <span className="min-w-0 flex-1 truncate">{item.title}</span>
-                </Link>
-              </li>
-            );
-          })}
-        </ul>
+                  {title}
+                </p>
+              )}
+              <ul aria-labelledby={title && `${id}-${i}`} className="flex flex-col gap-0.5">
+                {items.map((item) => {
+                  const active = isActive(item, pathname);
+                  return (
+                    <li key={item.href}>
+                      <Link
+                        href={item.href}
+                        onClick={onNavigate}
+                        aria-current={pathname === item.href ? "page" : undefined}
+                        // Unnumbered, the title lines up with the section's name.
+                        className={cn(rowClass(active), item.number === undefined && "pl-7.5")}
+                      >
+                        {item.number !== undefined && (
+                          <span
+                            className={cn(
+                              "w-5 shrink-0 font-mono text-[0.7rem] tabular-nums",
+                              active ? "text-primary" : "text-muted-foreground",
+                            )}
+                          >
+                            {String(item.number).padStart(2, "0")}
+                          </span>
+                        )}
+                        <span className="min-w-0 flex-1 truncate">{item.title}</span>
+                      </Link>
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
+          ))}
+        </div>
       </Accordion.Content>
     </Accordion.Item>
   );

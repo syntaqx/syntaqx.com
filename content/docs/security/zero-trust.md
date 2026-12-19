@@ -3,7 +3,8 @@ title = "Zero Trust & Segmentation"
 nav_title = "Zero Trust"
 description = "Zero trust in plain words, then the network behind it: identity-aware access, private subnets, allowlist security groups, service identity and egress."
 category = "Security"
-order = 718
+part = "Infrastructure"
+order = 720
 tags = ["security", "zero-trust", "network", "segmentation", "egress"]
 +++
 

@@ -3,6 +3,7 @@ title = "Entitlements & Plan Limits"
 nav_title = "Entitlements"
 description = "What a customer may use right now, and why: plans, limits and overrides as dated grants, one check in product code, counting, trials, downgrades and support."
 category = "Building Blocks"
+part = "Records & Rules"
 order = 454
 tags = ["architecture", "entitlements", "plans", "pricing", "limits", "saas", "postgres"]
 +++

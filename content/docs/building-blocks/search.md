@@ -2,6 +2,7 @@
 title = "Search"
 description = "Product search: Postgres full-text and trigrams first, when to add a search engine, keeping it in sync, relevance, tenant filtering, hybrid search and quality."
 category = "Building Blocks"
+part = "Records & Rules"
 order = 458
 tags = ["architecture", "search", "postgres", "full-text", "relevance", "vector-search"]
 +++

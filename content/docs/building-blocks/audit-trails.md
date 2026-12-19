@@ -2,6 +2,7 @@
 title = "Audit Trails"
 description = "Recording who did what, when and why: typed actors, before and after values, same-transaction capture, snapshots, tamper evidence, access logs and exports."
 category = "Building Blocks"
+part = "Records & Rules"
 order = 451
 tags = ["architecture", "audit", "compliance", "security", "records"]
 aliases = ["architecture/audit-trails", "audit-trails", "audit-log"]

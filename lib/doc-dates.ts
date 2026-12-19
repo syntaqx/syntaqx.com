@@ -20,7 +20,7 @@ const RAW_PREFIX = /^:\S+ \S+ \S+ \S+ /;
 const NUMSTAT = /^\d+\t\d+\t/;
 
 // Frontmatter that only places a page in the sidebar.
-const SIDEBAR_LINES = "^(order|nav_title) = ";
+const SIDEBAR_LINES = "^(order|nav_title|category|part) = ";
 
 /**
  * Parse `git log --format=<SEP>%H<SEP>%cI --raw -M` output, newest first,

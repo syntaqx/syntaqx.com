@@ -55,6 +55,7 @@ export default function DocsPage() {
               href: `/docs/${d.slug}`,
               title: d.title,
               description: d.description,
+              part: d.part,
             })),
           })),
           {

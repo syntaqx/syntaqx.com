@@ -1,7 +1,7 @@
 +++
 title = "Units & Quantities"
 description = "Measured quantities with their units: one canonical unit per column, conversion only at the edges, locale-aware display, affine temperatures and data sizes."
-category = "Fundamentals"
+category = "Common Data Types"
 order = 104
 tags = ["units", "si", "ucum", "data-modeling", "standards", "databases"]
 +++

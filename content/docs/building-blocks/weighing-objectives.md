@@ -3,6 +3,7 @@ title = "Weighing Competing Objectives"
 nav_title = "Weighing Objectives"
 description = "Folding many goals into one solver score: levels or weighted sums, hard and soft constraints, money as the unit, integer scaling, replay and explanations."
 category = "Building Blocks"
+part = "Records & Rules"
 aliases = ["architecture/weighing-objectives"]
 order = 457
 tags = ["architecture", "optimization", "solvers", "scheduling", "routing"]

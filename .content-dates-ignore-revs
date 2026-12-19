@@ -1,6 +1,6 @@
 # Commits that don't count as an edit for a doc's "Updated" date (lib/doc-dates.ts):
-# link rewrites after moves, no change to what a page says. Changes to only the
-# `order` or `nav_title` frontmatter are skipped automatically and don't belong here.
+# link rewrites after moves, no change to what a page says. Changes to only sidebar
+# frontmatter (order, nav_title, category, part) are skipped automatically.
 # Same format as .git-blame-ignore-revs: one full SHA per line, # for comments.
 
 # #220 split Building Blocks out of Architecture (moves, link rewrites)

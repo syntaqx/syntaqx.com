@@ -12,7 +12,7 @@ import {
   getDocBySlug,
   getDocsByCategory,
 } from "@/lib/docs";
-import { BOOKS, getBook } from "@/lib/books";
+import { BOOKS, bookParts, getBook } from "@/lib/books";
 import { glossaryIndex, glossaryPartDescription, glossaryParts, isGlossary } from "@/lib/glossary";
 import { contactChannels, contactIntro } from "@/lib/contact";
 import { PUBLIC_CONTACT, resume as cv } from "@/lib/resume";
@@ -126,9 +126,13 @@ const MARKDOWN_HINT =
 function docsIndex(): string {
   const sections = getDocsByCategory().map(
     (c) =>
-      `## ${c.name}\n\n${c.docs
-        .map((d) => bullet(d.title, url(`/docs/${d.slug}`), d.description))
-        .join("\n")}`,
+      `## ${c.name}\n\n${bookParts(c.docs)
+        .map(
+          ({ title, docs }) =>
+            (title ? `### ${title}\n\n` : "") +
+            docs.map((d) => bullet(d.title, url(`/docs/${d.slug}`), d.description)).join("\n"),
+        )
+        .join("\n\n")}`,
   );
   return [
     "# Docs",
