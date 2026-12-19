@@ -1,23 +1,26 @@
 import { describe, it, expect } from "vitest";
 import { markdownRewrites, sectionRedirects } from "./next.config";
 
-// The .md suffix rules answer whatever the Accept header says.
+// The .md suffix and llms.txt rules answer whatever the Accept header says.
 const suffix = markdownRewrites.beforeFiles.filter((r) => !("has" in r));
 const all = [...markdownRewrites.beforeFiles, ...markdownRewrites.fallback].filter(
   (r) => "has" in r,
 );
 
-describe("Markdown .md URLs", () => {
-  it("serve docs and books at their path plus .md, never on the API host", () => {
+describe("Markdown .md and llms.txt URLs", () => {
+  it("serve docs and books at their path plus .md and their indexes at llms.txt, never on the API host", () => {
     expect(suffix.map(({ source, destination }) => ({ source, destination }))).toEqual([
       { source: "/docs/:path*.md", destination: "/md/docs/:path*" },
       { source: "/books/:path*.md", destination: "/md/books/:path*" },
+      { source: "/docs/llms.txt", destination: "/md/docs" },
+      { source: "/books/llms.txt", destination: "/md/books" },
+      { source: "/books/:book/llms.txt", destination: "/md/books/:book" },
     ]);
     for (const r of suffix) {
       expect(r.missing).toEqual([{ type: "host", value: "api.syntaqx.com" }]);
     }
     // Ahead of the Accept rewrites, which would send /docs/x.md to /md/docs/x.md.
-    expect(markdownRewrites.beforeFiles.slice(0, 2)).toEqual(suffix);
+    expect(markdownRewrites.beforeFiles.slice(0, suffix.length)).toEqual(suffix);
   });
 });
 

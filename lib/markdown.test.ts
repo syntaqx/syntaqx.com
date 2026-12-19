@@ -170,6 +170,26 @@ describe("llms.txt", () => {
     for (const link of links) expect(link).toMatch(/\/books\/[a-z-]+\)$/);
   });
 
+  it("points to the section indexes, which follow the same layout", () => {
+    const root = renderLlmsTxt();
+    for (const path of ["/docs", "/books", "/books/payments"]) {
+      expect(root, path).toContain(`https://www.syntaqx.com${path}/llms.txt`);
+    }
+    for (const path of ["/docs", "/books", ...BOOKS.map((b) => `/books/${b.slug}`)]) {
+      const { body } = renderMarkdownPage(path);
+      const lines = body.split("\n");
+      expect(lines[0], path).toMatch(/^# \S/);
+      expect(lines[2], path).toMatch(/^> \S/);
+      expect(body.match(/^# /gm), path).toHaveLength(1);
+      const sections = lines.slice(lines.findIndex((l) => l.startsWith("## ")));
+      const items = sections.filter((l) => l.startsWith("- "));
+      expect(items.length, path).toBeGreaterThan(0);
+      for (const line of items) {
+        expect(line, path).toMatch(/^- \[[^\]]+\]\(https:\/\/[^)\s]+\)(: .+)?$/);
+      }
+    }
+  });
+
   it("is served as text/plain", async () => {
     const res = llmsRoute();
     expect(res.headers.get("Content-Type")).toBe("text/plain; charset=utf-8");
