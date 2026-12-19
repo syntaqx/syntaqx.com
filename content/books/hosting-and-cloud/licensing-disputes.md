@@ -1,6 +1,6 @@
 +++
 title = "Licensing Disputes"
-description = "Microsoft's Listed Providers rule and the CISPE settlement, Broadcom's VMware licensing changes and the lawsuits and complaints they drew, as of October 2026."
+description = "Microsoft's Listed Providers rule and the CISPE settlement, Broadcom's VMware licensing changes and the lawsuits and complaints they drew, as of December 2026."
 category = "Hosting & Cloud Industry"
 order = 2206
 part = "Market Rules and Compliance"
@@ -12,14 +12,14 @@ A cloud's price is partly someone else's software. Windows Server, SQL Server an
 - **Microsoft's 2019 restriction** on bringing licenses to the largest rival clouds, which European providers took to the European Commission and settled in 2024.
 - **Broadcom's 2023 to 2026 rebuild** of VMware's licensing and partner program after its acquisition, which drew lawsuits from customers and a court challenge to the merger's clearance.
 
-This chapter tells both with dates and current status, as of October 2026. Open source license changes (MongoDB, Elastic, Redis, HashiCorp) are [Open Source & the Clouds](/books/hosting-and-cloud/open-source-and-the-clouds); control panel licensing is [Control Panel Licensing & the Alternatives](/books/hosting-and-cloud/control-panel-licensing); the regulators' wider cases are [Competition Cases](/books/hosting-and-cloud/competition-cases). It adds `byol_declarations` to [the core data model](/books/hosting-and-cloud/hosting-and-cloud-business#the-core-data-model).
+This chapter tells both with dates and current status, as of December 19, 2026. Open source license changes (MongoDB, Elastic, Redis, HashiCorp) are [Open Source & the Clouds](/books/hosting-and-cloud/open-source-and-the-clouds); control panel licensing is [Control Panel Licensing & the Alternatives](/books/hosting-and-cloud/control-panel-licensing); the regulators' wider cases are [Competition Cases](/books/hosting-and-cloud/competition-cases). It adds `byol_declarations` to [the core data model](/books/hosting-and-cloud/hosting-and-cloud-business#the-core-data-model).
 
 ## How the Providers Do It
 
-| Licensor | What changed | Who it hit | Status, October 2026 |
+| Licensor | What changed | Who it hit | Status, December 2026 |
 | --- | --- | --- | --- |
-| **Microsoft** | From October 1, 2019, licenses without License Mobility rights can't be redeployed on "Listed Providers'" dedicated servers: Microsoft, Alibaba, Amazon (including VMware Cloud on AWS) and Google. October 2022 terms added the Flexible Virtualization Benefit for other outsourcers | Customers bringing their own licenses to AWS and Google Cloud; European providers on the other side of the line | CISPE's complaint withdrawn under a July 11, 2024 settlement; its monitor rates Microsoft "Green" (September 2026). Google's complaint withdrawn November 28, 2025 |
-| **Broadcom (VMware)** | After closing the acquisition on November 22, 2023: end of perpetual licenses and support renewals announced December 11, 2023; the cloud service provider program and white-label model phased out in the EEA from October 31, 2025 | Enterprises on perpetual licenses; hosting providers reselling VMware | AT&T suit settled November 2024; Tesco suit pending with trial listed for late 2027; CISPE's challenge to the merger clearance (T-503/25) pending; CISPE complaint to the Commission filed March 19, 2026; Japan's competition authority closed its probe with no action on July 3, 2026 |
+| **Microsoft** | From October 1, 2019, licenses without License Mobility rights can't be redeployed on "Listed Providers'" dedicated servers: Microsoft, Alibaba, Amazon (including VMware Cloud on AWS) and Google. October 2022 terms added the Flexible Virtualization Benefit for other outsourcers | Customers bringing their own licenses to AWS and Google Cloud; European providers on the other side of the line | CISPE's complaint withdrawn under a July 11, 2024 settlement; its monitor rates Microsoft "Green" (September 2026). Google's complaint withdrawn November 28, 2025. A UK class action over Windows Server on rival clouds was certified April 21, 2026, with Microsoft seeking to appeal |
+| **Broadcom (VMware)** | After closing the acquisition on November 22, 2023: end of perpetual licenses and support renewals announced December 11, 2023; the cloud service provider program and white-label model phased out in the EEA from October 31, 2025 | Enterprises on perpetual licenses; hosting providers reselling VMware | AT&T suit settled November 2024; T-Mobile won a support injunction that ran to August 3, 2026; Tesco suit pending with a trial window opening November 1, 2027; CISPE's challenge to the merger clearance (T-503/25) pending; Commission investigating under case AT.40924, with no charges announced; Japan's competition authority closed its probe with no action on July 3, 2026 |
 
 Both cases turn on the same asymmetry: the software is a small share of what the provider sells but can't be swapped out in a contract cycle. Windows workloads need Windows licenses, and a VMware estate needs a migration project to leave.
 
@@ -36,7 +36,7 @@ Both cases turn on the same asymmetry: the software is a small share of what the
 - **July 24, 2025:** CISPE filed an action at the EU General Court to annul the Commission's 2023 clearance of Broadcom's acquisition of VMware (T-503/25).
 - **October 31, 2025:** Broadcom began phasing out the VMware cloud service provider program and white-label model in the EEA.
 - **November 2025:** the Commission opened its DMA cloud investigations, and Google withdrew its complaint on November 28.
-- **2026:** VCSP contracts not renewed after January 26; CISPE's complaint to DG COMP on March 19; JFTC closure on July 3; ECCO's fourth report in September.
+- **2026:** VCSP contracts not renewed after January 26; the Commission's formal information request to Broadcom on February 26; CISPE's complaint to DG COMP on March 19; the UK class action against Microsoft certified on April 21; JFTC closure on July 3; the EU General Court's refusal to suspend the information request on August 3; ECCO's fourth report in September.
 
 ## Microsoft and the Listed Providers
 
@@ -54,15 +54,26 @@ The monitor, the European Cloud Competition Observatory (ECCO), tracked delivery
 
 Google pursued its own complaint, made public in September 2024, and withdrew it on November 28, 2025, after the Commission opened the DMA investigations that ended in AWS and Azure being designated gatekeepers on December 8, 2026 ([The EU: DMA Gatekeeper Designation](/books/hosting-and-cloud/competition-cases#the-eu-dma-gatekeeper-designation)). The UK CMA's cloud decision treated licensing in an appendix and folded it into its SMS investigation of Microsoft's business software ecosystem.
 
+**The UK class action.** Customers are suing too. In *Stasi v Microsoft*, the Competition Appeal Tribunal certified a claim on April 21, 2026 for UK organizations that licensed Windows Server from Listed Providers and say Microsoft's licensing left them overcharged. The tribunal refused Microsoft permission to appeal on May 20, and the Court of Appeal has listed a hearing on its renewed application. A case management conference set for December 4 was vacated by consent, with no new date ([CAT case 1696/7/7/24](https://www.catribunal.org.uk/cases/16967724-dr-maria-luisa-stasi)). Certification decides that the claims can be heard together, not that they're right.
+
 ## Broadcom and VMware
 
 Broadcom's changes after closing the VMware deal reached customers first, then providers, and drew a challenge to the deal itself.
 
-**Customers.** On December 11, 2023 Broadcom announced the end of perpetual licenses and of support renewals for perpetual offerings, moving customers to subscriptions. AT&T sued Broadcom in New York state court on August 29, 2024, arguing that its contract entitled it to renew support for its perpetual licenses; the parties told the court on November 21, 2024 that they had a settlement in principle, with terms not disclosed. Tesco sued Broadcom, VMware and its reseller Computacenter in the UK High Court in 2025; as of June 2026 the trial was listed for a window from November 1, 2027 to February 25, 2028.
+**Customers.** On December 11, 2023 Broadcom announced the end of perpetual licenses and of support renewals for perpetual offerings, moving customers to subscriptions. AT&T sued Broadcom in New York state court on August 29, 2024, arguing that its contract entitled it to renew support for its perpetual licenses; the parties told the court on November 21, 2024 that they had a settlement in principle, with terms not disclosed. Tesco sued Broadcom, VMware and its reseller Computacenter in the UK High Court in 2025; as of June 2026 the trial was listed for a window from November 1, 2027 to February 25, 2028. I found no later change. Broadcom stopped supporting Tesco's estate in January 2026, and Tesco is paying for third-party support while it migrates.
+
+Courts have ordered Broadcom to keep supporting customers while they leave, which matters to anyone still holding perpetual licenses:
+
+- **Rijkswaterstaat.** In June 2025 a court in The Hague ordered up to two years of support for the Dutch infrastructure agency during its migration, at a reasonable price, with fines of up to €25 million for failing to provide it ([The Register, June 30, 2025](https://www.theregister.com/software/2025/06/30/vmware-must-support-dutch-govt-agencys-migration-judge/1261808)).
+- **T-Mobile.** A New York court made Broadcom honor an option for extended support, with T-Mobile paying $5.28 million and posting a $500,000 undertaking. The injunction was due to expire on August 3, 2026 ([The Register, July 1, 2026](https://www.theregister.com/virtualization/2026/07/01/t-mobile-appears-to-be-quitting-vmware-and-fighting-a-very-familiar-battle-for-support-rights-on-the-way-out/5264750)). I found no report of what followed. <!-- source-gap: hc-tmobile-broadcom-after-injunction | status | What happened in T-Mobile USA v. Broadcom (N.Y. Sup. Ct. 654741/2025) after the support injunction's August 3, 2026 expiry | closes with: a docket entry, ruling or press report dated after August 3, 2026 | checked: 2026-12-19 -->
+
+Broadcom sues as well. VMware brought a copyright case against Siemens in Delaware in March 2025, and at the end of September 2026 a judge dismissed its claims against several Siemens companies for lack of jurisdiction, without reaching the merits ([Bloomberg Law, October 1, 2026](https://news.bloomberglaw.com/ip-law/siemens-avoids-delaware-copyright-suit-over-data-center-software)).
 
 **Providers.** Broadcom phased out the VMware Cloud Service Provider program and its white-label model in the EEA from October 31, 2025: no VCSP contract renewals after January 26, 2026, open opportunities to close by March 31, 2026, and a new program by invitation only. For a hosting provider reselling VMware-based private cloud, that meant either qualifying for the new program, buying licenses directly at enterprise terms, or migrating to another hypervisor. [Epilogue: Broadcom and VMware](/books/hosting-and-cloud/virtualization-and-vps#epilogue-broadcom-and-vmware) covers where the hosts went.
 
-**The challenge.** CISPE filed an action at the EU General Court on July 24, 2025 to annul the Commission's 2023 clearance of the merger (Case T-503/25); the Commission's decision summary had been published on May 13, 2025, which is the date sometimes mistaken for the decision. CISPE lodged its reply to the Commission's defence on December 3, 2025. On March 19, 2026 CISPE filed a complaint with the Commission's competition directorate asking for interim measures against Broadcom's licensing practices. ECCO's September 2026 report said no formal investigation had been announced, while describing a Commission request for information that Broadcom sought to suspend. In Japan, the Fair Trade Commission closed its VMware probe on July 3, 2026 without action, according to press reports.
+**The challenge.** CISPE filed an action at the EU General Court on July 24, 2025 to annul the Commission's 2023 clearance of the merger (Case T-503/25); the Commission's decision summary had been published on May 13, 2025, which is the date sometimes mistaken for the decision. CISPE lodged its reply to the Commission's defence on December 3, 2025. In late October 2026 the court refused Broadcom's request to see the names of the members backing CISPE, which must "remain confidential vis-à-vis Broadcom" ([CISPE, November 2, 2026](https://www.cispe.cloud/eu-general-court-finds-for-cispe/)). The case itself is undecided, and I found no hearing date.
+
+**The Commission's investigation.** On March 19, 2026 CISPE filed a complaint with the Commission's competition directorate asking for interim measures against Broadcom's licensing practices. The Commission was already asking questions. On February 26 it had sent Broadcom a formal request for information in case AT.40924, VMware software licensing. Broadcom went to court over having to hand over in-house legal advice that US law protects, and on August 3 the President of the General Court refused to suspend the request ([order in T-280/26 R](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=celex%3A62026TO0280%2801%29)). Its action to annul the request is still pending. The request concerns possible tying or bundling, abusive prices, limits on interoperability and unfair contract terms ([Macfarlanes, September 7, 2026](https://www.macfarlanes.com/insights/102o0cz/broadcom-vmware-eu-general-court-again-weighs-in-favour-of-commissions-broad-in/)). As of December 2026 I found no statement of objections and no interim measures. In Japan, the Fair Trade Commission closed its VMware probe on July 3, 2026 without action, according to press reports.
 
 ## The Alternatives
 
@@ -128,7 +139,7 @@ Notes on the sketch:
 - **Sell licensed software as pass-through SKUs** so a licensor's change is a price version, not a margin crisis.
 - **Record BYOL declarations** with basis, tenancy and the terms version.
 - **Expect Listed Provider-style restrictions** to follow the licensor's competitive position, and the settlement terms to exclude the largest rivals.
-- **Track the open cases** (T-503/25, Tesco, the Commission complaint) as dated risks to VMware-based products.
+- **Track the open cases** (T-503/25, AT.40924, Tesco) as dated risks to VMware-based products.
 
 ## References
 
@@ -143,6 +154,7 @@ Notes on the sketch:
 - [CISPE: ECCO highlights new phase in agreement with Microsoft](https://cispe.cloud/ecco-highlights-new-phase-in-agreement-with-microsoft/), May 16, 2025, the product phase ending and the July 10 deadline
 - [CISPE: Fourth ECCO report](https://www.cispe.cloud/website_cispe/wp-content/uploads/2026/09/2026_09-Fourth-ECCO-Report-FINAL.pdf), September 2026, Microsoft Green, Broadcom Red, the Commission request for information
 - [PYMNTS: Google withdraws EU antitrust complaint](https://www.pymnts.com/antitrust/2025/google-withdraws-european-union-antitrust-complaint-targeting-microsoft-cloud-business/), November 28, 2025
+- [Competition Appeal Tribunal: 1696/7/7/24, Stasi v Microsoft](https://www.catribunal.org.uk/cases/16967724-dr-maria-luisa-stasi), the certification, the appeal application and the vacated December 2026 conference
 
 **Broadcom and VMware**
 
@@ -151,8 +163,14 @@ Notes on the sketch:
 - [VMware: VMware by Broadcom business transformation](https://news.vmware.com/company/vmware-by-broadcom-business-transformation), December 11, 2023, end of perpetual licenses and support renewals
 - [The Register: Broadcom and VMware cloud partners](https://www.theregister.com/2026/01/31/broadcom_vmware_cloud_partners/), the EEA VCSP phase-out dates
 - [Legal Dive: Broadcom and AT&T settle](https://www.legaldive.com/news/broadcom-att-vmware-settlement-licensing-support-lawsuit/733955/), November 22, 2024, the filing and the settlement in principle
-- [The Register: Tesco v. Broadcom trial window](https://www.theregister.com/a/5256133), June 17, 2026
+- [The Register: Tesco v. Broadcom trial window](https://www.theregister.com/a/5256133), June 17, 2026, the trial window, the end of support and the migration
+- [The Register: VMware must support Dutch government agency's migration](https://www.theregister.com/software/2025/06/30/vmware-must-support-dutch-govt-agencys-migration-judge/1261808), June 30, 2025, the Rijkswaterstaat ruling
+- [The Register: T-Mobile appears to be quitting VMware](https://www.theregister.com/virtualization/2026/07/01/t-mobile-appears-to-be-quitting-vmware-and-fighting-a-very-familiar-battle-for-support-rights-on-the-way-out/5264750), July 1, 2026, the injunction, its terms and its expiry
+- [Bloomberg Law: Siemens avoids Delaware copyright suit](https://news.bloomberglaw.com/ip-law/siemens-avoids-delaware-copyright-suit-over-data-center-software), October 1, 2026, the dismissal for lack of jurisdiction
 - [CISPE: Action to annul the Broadcom and VMware clearance](https://www.cispe.cloud/?p=24784), July 24, 2025, Case T-503/25
 - [CISPE: Reply to the Commission's defence](https://www.cispe.cloud/?p=25170), December 3, 2025, and the summary publication date
 - [CISPE: Complaint to DG COMP](https://www.cispe.cloud/?p=25724), March 19, 2026, interim measures
+- [CISPE: EU General Court finds for CISPE](https://www.cispe.cloud/eu-general-court-finds-for-cispe/), November 2, 2026, the confidentiality order in T-503/25
+- [EUR-Lex: Order in Case T-280/26 R, Broadcom and VMware v Commission](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=celex%3A62026TO0280%2801%29), August 3, 2026, the information request in AT.40924 and the refusal to suspend it
+- [Macfarlanes: Broadcom/VMware and the Commission's information gathering powers](https://www.macfarlanes.com/insights/102o0cz/broadcom-vmware-eu-general-court-again-weighs-in-favour-of-commissions-broad-in/), September 7, 2026, what the request covers and the pending main action
 - [PYMNTS: Japan closes Broadcom VMware antitrust probe](https://www.pymnts.com/cpi-posts/japan-closes-broadcom-vmware-antitrust-probe/), July 4, 2026, the July 3 closure
