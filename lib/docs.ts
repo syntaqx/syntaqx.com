@@ -17,6 +17,8 @@ export interface DocData {
   slug: string;
   /** Short label for sidebars: frontmatter `nav_title`, or the title. */
   navTitle: string;
+  /** The title search results show, where people search for other words: frontmatter `search_title`. */
+  searchTitle?: string;
   /** The section folder ("payments"), or "" for a doc at the root. */
   section: string;
   /** Former slugs, permanently redirected to this doc. */
@@ -184,6 +186,7 @@ function readDocsUncached(directory: string): DocData[] {
         aliases: (data.aliases as string[]) ?? [],
         title: (data.title as string) ?? slug,
         navTitle: (data.nav_title as string) ?? (data.title as string) ?? slug,
+        searchTitle: data.search_title as string | undefined,
         description: (data.description as string) ?? "",
         category: (data.category as string) ?? "General",
         order: (data.order as number) ?? 99,

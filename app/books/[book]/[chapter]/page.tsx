@@ -38,7 +38,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const image = { url: `/og/books/${chapter.slug}`, width: 1200, height: 630, alt: chapter.title };
   const modified = docLastModified(chapter.slug, "books");
   return {
-    title: titleIn(chapter.title, book.name),
+    title: titleIn(chapter.searchTitle ?? chapter.title, book.name),
     description: chapter.description,
     alternates: markdownAlternates(`/books/${chapter.slug}`),
     openGraph: {

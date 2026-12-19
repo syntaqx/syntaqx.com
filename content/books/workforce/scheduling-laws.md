@@ -1,7 +1,8 @@
 +++
 title = "Fair Workweek & Scheduling Laws"
 nav_title = "Scheduling Laws"
-description = "Fair workweek laws as rules: advance notice, predictability pay, rest between shifts, on-call shifts, minors' hours, and premiums as earning codes."
+search_title = "Predictive Scheduling & Fair Workweek Laws"
+description = "Fair workweek rules in Oregon, Seattle and other US cities: 14 days' notice, predictability pay, rest between shifts, on-call shifts and minors' hours."
 category = "Workforce Industry"
 order = 2633
 part = "Time and Wage-Hour"
