@@ -17,7 +17,10 @@ export interface DocData {
   slug: string;
   /** Short label for sidebars: frontmatter `nav_title`, or the title. */
   navTitle: string;
-  /** The section folder ("payments"), or "" for a doc at the root. */
+  /**
+   * The section folder ("payments"), or "" for a doc at the root. Usually one
+   * folder per category, but a page can change category and keep its URL.
+   */
   section: string;
   /** Former slugs, permanently redirected to this doc. */
   aliases: string[];
@@ -25,7 +28,10 @@ export interface DocData {
   description: string;
   category: string;
   order: number;
-  /** A book chapter's part of the book, e.g. "How Money Moves". */
+  /**
+   * A book chapter's part of the book, e.g. "How Money Moves", or a doc's
+   * subheading in a long category, e.g. "Messaging".
+   */
   part?: string;
   tags: string[];
   /** Minutes to read, not counting code or the References list. */

@@ -3,6 +3,7 @@ title = "Red, Blue & Purple Teams"
 nav_title = "Red & Blue Teams"
 description = "What red, blue and purple teams do, how a red team differs from a pen test or a scan, rules of engagement, ATT&CK emulation, and when to build or buy."
 category = "Security"
+part = "Testing & Program"
 order = 729
 tags = ["security", "red-team", "blue-team", "purple-team", "detection"]
 +++

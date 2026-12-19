@@ -2,6 +2,7 @@
 title = "Rules as Data"
 description = "Policies that vary by jurisdiction, channel and date as versioned, sourced data: stages, final checks, precedence, stored deadlines and decision records."
 category = "Building Blocks"
+part = "Records & Rules"
 aliases = ["architecture/rules-as-data"]
 order = 455
 tags = ["architecture", "rules", "compliance", "configuration"]

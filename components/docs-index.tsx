@@ -1,12 +1,15 @@
-import type { ReactNode } from "react";
+import { Fragment, type ReactNode } from "react";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { DocsHeader } from "@/components/docs-header";
+import { bookParts } from "@/lib/books";
 
 export interface DocsIndexEntry {
   href: string;
   title: string;
   description: string;
+  /** The subheading it sits under, in a long section. */
+  part?: string;
 }
 
 export interface DocsIndexCategory {
@@ -52,11 +55,16 @@ export function DocsIndex({
               <h2 className="eyebrow">{category.name}</h2>
               <span className="inst text-muted-foreground">{category.docs.length}</span>
             </div>
-            <ul className="grid sm:grid-cols-2 sm:gap-x-10">
-              {category.docs.map((doc) => (
-                <DocRow key={doc.href} doc={doc} />
-              ))}
-            </ul>
+            {bookParts(category.docs).map(({ title, docs }) => (
+              <Fragment key={title}>
+                {title && <h3 className="mt-8 text-sm font-semibold text-foreground">{title}</h3>}
+                <ul className="grid sm:grid-cols-2 sm:gap-x-10">
+                  {docs.map((doc) => (
+                    <DocRow key={doc.href} doc={doc} />
+                  ))}
+                </ul>
+              </Fragment>
+            ))}
           </section>
         ))}
       </div>

@@ -1,8 +1,8 @@
 +++
 title = "REST & HTTP Verbs"
 description = "What GET, QUERY, POST, PUT, PATCH and DELETE promise to clients, caches and retries, and why breaking those promises causes real outages."
-category = "Fundamentals"
-order = 109
+category = "API Design"
+order = 301
 tags = ["api", "rest", "http"]
 aliases = ["rest-http-verbs"]
 +++

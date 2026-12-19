@@ -4,7 +4,7 @@ import { usePathname } from "next/navigation";
 import { MobileSidebar, SidebarNav, type SidebarGroup } from "@/components/sidebar-nav";
 
 interface DocsSidebarProps {
-  categories: { name: string; docs: { slug: string; navTitle: string }[] }[];
+  categories: { name: string; docs: { slug: string; navTitle: string; part?: string }[] }[];
 }
 
 /** The playbook's sections, then the API reference. */
@@ -20,7 +20,7 @@ function DocsTree({ categories, onNavigate }: DocsSidebarProps & { onNavigate?: 
         .filter((c) => c.docs.length > 1)
         .map((c) => ({
           name: c.name,
-          items: c.docs.map((d) => ({ href: `/docs/${d.slug}`, title: d.navTitle })),
+          items: c.docs.map((d) => ({ href: `/docs/${d.slug}`, title: d.navTitle, part: d.part })),
         })),
     },
     {

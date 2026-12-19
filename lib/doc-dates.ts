@@ -20,7 +20,7 @@ const RAW_PREFIX = /^:\S+ \S+ \S+ \S+ /;
 const NUMSTAT = /^\d+\t\d+\t/;
 
 // Frontmatter that only places a page in the sidebar.
-const SIDEBAR_LINES = "^(order|nav_title) = ";
+const SIDEBAR_LINES = "^(order|nav_title|category|part) = ";
 
 /**
  * Parse `git log --format=<SEP>%H<SEP>%cI --raw -M` output, newest first,
@@ -51,10 +51,9 @@ export function parseFirstAdded(
 }
 
 /**
- * `ignored` commits (.content-dates-ignore-revs), and single files in a commit
- * ("<sha> <path>", from sidebarOnly), aren't edits, like a pure move: a file
- * keeps the date of its last real change, or the ignored commit's date when it
- * has no other.
+ * `ignored` changes ("<sha> <path>", from sidebarOnly) aren't edits, like a
+ * pure move: a file keeps the date of its last real change, or the ignored
+ * one's date when it has no other.
  */
 function parseHistory(
   log: string,
@@ -98,7 +97,7 @@ function parseHistory(
     }
     if (dates.has(line) || unknown.has(line)) continue;
     if (shallowBoundaries.has(commit)) unknown.add(line);
-    else if (ignored.has(commit) || ignored.has(`${commit} ${path}`)) {
+    else if (ignored.has(`${commit} ${path}`)) {
       if (!fallback.has(line)) fallback.set(line, date);
     } else dates.set(line, date);
   }
@@ -131,20 +130,6 @@ export function sidebarOnly(log: string): Set<string> {
 
 // The resume's data: /resume's structured data dates from its last change.
 const RESUME = "lib/resume.ts";
-
-// Commits that aren't edits (link rewrites).
-const IGNORE_REVS = ".content-dates-ignore-revs";
-
-/** Full SHAs from a .git-blame-ignore-revs style file; none if it's missing. */
-function readRevs(file: string): Set<string> {
-  if (!existsSync(file)) return new Set();
-  return new Set(
-    readFileSync(file, "utf8")
-      .split("\n")
-      .map((s) => s.replace(/#.*/, "").trim())
-      .filter(Boolean),
-  );
-}
 
 let cache: { modified: Map<string, string>; added: Map<string, string> } | undefined;
 
@@ -182,7 +167,7 @@ export function docDates(): { modified: Map<string, string>; added: Map<string, 
       "content/books",
       RESUME,
     ]);
-    cache = parseHistory(log, boundaries, new Set([...readRevs(IGNORE_REVS), ...sidebarOnly(log)]));
+    cache = parseHistory(log, boundaries, sidebarOnly(log));
   } catch {
     // No git (or no repository) where this runs: show no dates.
     cache = { modified: new Map(), added: new Map() };

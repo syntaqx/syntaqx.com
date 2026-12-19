@@ -2,7 +2,8 @@
 title = "Social Engineering"
 description = "Phishing, help desk resets, MFA fatigue, SIM swaps, payment fraud, fake hires and deepfakes: why training fails and which procedures and factors actually hold."
 category = "Security"
-order = 725
+part = "Company & Vendors"
+order = 724
 tags = ["security", "phishing", "social-engineering", "mfa", "fraud"]
 +++
 

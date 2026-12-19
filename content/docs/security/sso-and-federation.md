@@ -3,6 +3,7 @@ title = "SSO & Identity Federation"
 nav_title = "SSO & Federation"
 description = "Signing people in through someone else's identity provider: OIDC with PKCE, validating ID tokens, SAML for enterprises, per-tenant SSO, SCIM and logout."
 category = "Security"
+part = "Identity & Access"
 order = 707
 tags = ["security", "authentication", "sso", "oidc", "saml", "scim"]
 +++

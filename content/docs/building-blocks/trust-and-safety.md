@@ -2,6 +2,7 @@
 title = "Trust & Safety"
 description = "Moderation for any product where people post, chat or trade: policies, report queues, automated detection with review, penalties, appeals and reporting duties."
 category = "Building Blocks"
+part = "Trust & Abuse"
 aliases = ["security/trust-and-safety"]
 order = 476
 tags = ["security", "trust-and-safety", "moderation", "abuse", "child-safety", "audit"]

@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { describe, it, expect } from "vitest";
-import { getAllBookChapters, getAllDocs, type DocData } from "./docs";
+import { getAllBookChapters, getAllDocs, getDocsByCategory, type DocData } from "./docs";
 import { docRedirects } from "./doc-redirects";
 import { slugifyTag } from "./posts";
 import { BOOKS, bookParts } from "./books";
@@ -48,6 +48,9 @@ const navWidth = (label: string) =>
  * takes on Windows, less 4px for kerning.
  */
 const NAV_MAX = 164;
+
+/** Docs whose category changed while the URL, and so the folder, stayed. */
+const MOVED_CATEGORY = new Set(["fundamentals/rest-http-verbs"]);
 
 /** The rules every page of Markdown content follows, in /docs and in /books. */
 function contentRules(all: DocData[]) {
@@ -115,6 +118,7 @@ function contentRules(all: DocData[]) {
   it("groups pages into section folders that share one category", () => {
     const bySection = new Map<string, Set<string>>();
     for (const doc of all) {
+      if (MOVED_CATEGORY.has(doc.slug)) continue;
       bySection.set(doc.section, (bySection.get(doc.section) ?? new Set()).add(doc.category));
     }
     for (const [section, categories] of bySection) {
@@ -136,6 +140,20 @@ function contentRules(all: DocData[]) {
 
 describe("playbook docs", () => {
   contentRules(docs);
+
+  it("puts all of a category's pages under subheadings or none, each kept together", () => {
+    for (const { name, docs: own } of getDocsByCategory()) {
+      const titles = bookParts(own).map((p) => p.title);
+      expect(new Set(titles).size, `${name}: ${titles.join(", ")}`).toBe(titles.length);
+      if (titles.length > 1) expect(titles, name).not.toContain("");
+      for (const title of titles) expect(navWidth(title), title).toBeLessThanOrEqual(NAV_MAX);
+    }
+  });
+
+  it("gives every category its own anchor on /docs", () => {
+    const sections = getDocsByCategory().map((c) => c.section);
+    expect(new Set(sections).size, sections.join(", ")).toBe(sections.length);
+  });
 
   it("keeps only the playbook's start at the root", () => {
     expect(docs.filter((d) => !d.section).map((d) => d.slug)).toEqual(["playbook"]);
