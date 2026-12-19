@@ -3,7 +3,7 @@ title = "Offline-First Sync"
 description = "Apps that work without a network: a scoped local store, commands in a device outbox, attachments apart, two clocks, and conflict rules decided per command type."
 category = "Building Blocks"
 aliases = ["architecture/offline-sync"]
-order = 467
+order = 469
 tags = ["architecture", "offline", "sync", "mobile", "conflicts"]
 +++
 

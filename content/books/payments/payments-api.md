@@ -65,7 +65,7 @@ After a payment is authorized, everything else is a request against it: capture 
 
 **Void before capture, refund after.** Cancelling before capture (a void) releases the hold and never reaches the cardholder's statement; a refund after capture is a new credit, and most providers keep their fees on the original sale.
 
-**A refund is a transaction of its own.** It isn't an undo. On a card it's a credit sent back through the network, which the issuer can decline if the card is closed, and it's funded from the merchant's balance, which may not cover it. So a refund has states (pending, succeeded, failed), a failure path that needs a person to choose another way to return the money, and a ledger entry against the merchant's balance that can take it negative ([Payouts & Settlement](/books/payments/payouts-and-settlement#negative-balances)). Refunds go back to the instrument that paid, which Visa's rules require where possible ([Payment States & Ledgers](/docs/money/payment-states#append-only-records)), and on bank rails a refund is a new credit, not a reversal of the debit.
+**A refund is a transaction of its own.** It isn't an undo. On a card it's a credit sent back through the network, which the issuer can decline if the card is closed, and it's funded from the merchant's balance, which may not cover it. Its ledger entry can take that balance negative ([Payouts & Settlement](/books/payments/payouts-and-settlement#negative-balances)), and on bank rails it's a new credit, not a reversal of the debit. Its states, limits and failure path are in [Refunds, Credits and Adjustments](/docs/money/payment-states#refunds-credits-and-adjustments).
 
 ## Keys and the Client
 

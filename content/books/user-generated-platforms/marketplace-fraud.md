@@ -67,7 +67,7 @@ Airbnb describes an identity graph of about 7 billion nodes and 11 billion edges
 - **Rings:** many accounts sharing few devices or cards, booking or listing in a pattern.
 - **Payout concentration:** many hosts paid to one bank account.
 
-Link with evidence and review the uncertain middle; never merge two people because they share a household router ([Review Bands](/docs/building-blocks/record-linkage#review-bands); [Merges, Recorded and Reversible](/docs/building-blocks/record-linkage#merges-recorded-and-reversible)). The account link records themselves are owned by [Spam, Bots & Inauthentic Behavior](/books/user-generated-platforms/spam-and-bots#how-to-build-it), which covers detection across the platform; this chapter reads them.
+Link with evidence and review the uncertain middle ([What Linked Accounts Prove](/docs/building-blocks/abuse-and-account-takeover#what-linked-accounts-prove); [Review Bands](/docs/building-blocks/record-linkage#review-bands); [Merges, Recorded and Reversible](/docs/building-blocks/record-linkage#merges-recorded-and-reversible)). The account link records themselves are owned by [Spam, Bots & Inauthentic Behavior](/books/user-generated-platforms/spam-and-bots#how-to-build-it), which covers detection across the platform; this chapter reads them.
 
 ## Takeover of Hosts and Sellers
 

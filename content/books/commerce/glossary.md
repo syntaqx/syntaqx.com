@@ -282,7 +282,7 @@ Commerce borrows its words from restaurants, grocery, logistics, payments and co
 - **UCP (Universal Commerce Protocol):** the open protocol Google announced in January 2026, co-developed with retailers and Shopify, for agents to discover a business's capabilities and run checkout and orders ([Agentic & AI Shopping](/books/commerce/agentic-commerce#agentic-checkout-protocols)).
 - **Valid tracking rate:** the share of seller-fulfilled shipments with a tracking number the carrier recognizes; above 95% on Amazon, 99% on Walmart ([Walmart, eBay, Etsy, TikTok Shop & Others](/books/commerce/other-marketplaces#performance-standards-compared)).
 - **Vendor (1P) purchase order:** Amazon's order to a vendor, acknowledged line by line as accepted, backordered or rejected, then shipped and invoiced ([Selling on Amazon](/books/commerce/selling-on-amazon#1p-vendor-central)).
-- **Verified purchase:** a review tied to a delivered, unrefunded order line; computed from the link, never set by hand ([Reviews & Ratings](/books/commerce/reviews-and-ratings#collecting-reviews)).
+- **Verified purchase:** a review tied to a delivered order line, refunded or not; computed from the link, never set by hand ([Reviews & Ratings](/books/commerce/reviews-and-ratings#collecting-reviews)).
 - **Web Bot Auth:** signing an agent's HTTP requests with keys published in a directory, so a site can verify which operator sent them ([Agentic & AI Shopping](/books/commerce/agentic-commerce#agent-identity-and-access)).
 
 ## Wholesale and B2B

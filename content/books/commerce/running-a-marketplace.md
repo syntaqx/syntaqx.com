@@ -232,7 +232,7 @@ Design notes:
 - **Every seller's verification history,** per regime, with the data as collected (in its vault), the checks run, and each suspension and reinstatement; INFORM, the DSA and payments KYC all ask for it.
 - **Seller agreements as accepted,** with the terms version and commission package, so a fee dispute is answered from the contract.
 - **Commission on every order** with the rule version that computed it, and every reversal.
-- **Statements and payouts** reconciled to orders, charges and refunds per period ([Ledger & Reconciliation](/books/payments/ledger-and-reconciliation)).
+- **Statements and payouts** reconciled to orders, charges and refunds per period ([Reconciliation](/docs/money/reconciliation)).
 - **Removal orders, illegal-product findings and buyer notices,** with their receipt time, deadline and completion time.
 - **Featured offer decisions** with the inputs and rule version, so a seller's complaint about ranking has an answer.
 

@@ -90,7 +90,7 @@ The shipping step turns the cart, the address and the merchant's rules into a sh
 
 What the checkout must do with them:
 
-- **Quote, store, then honor.** Each option shown is a `shipping_quotes` row with its price, promise and expiry; the selected quote is what the order is charged and what the merchant has promised. A shipping charge recomputed at fulfillment, after the shopper agreed to the quoted one, is an error.
+- **Quote, store, then honor.** Each option shown is a `shipping_quotes` row with its price, promise and expiry; the selected quote is what the order is charged and what the merchant has promised. A shipping charge recomputed at fulfillment, after the shopper agreed to the quoted one, is an error ([From Quote to Invoice, the Number Holds](/docs/money/price-lists-and-quotes#from-quote-to-invoice-the-number-holds)).
 - **Treat the promise as a representation.** "Arrives by Friday" is a shipping statement under the FTC's Mail Order Rule, and the merchant needs "a reasonable basis" for it ([Shipping Promises: the Mail Order Rule](/books/commerce/online-consumer-protection#shipping-promises-the-mail-order-rule)). Promise only what the fulfillment location's cutoffs and the carrier's transit times support.
 - **Show delivery speed early.** "Delivery was too slow" is the second-largest reason in Baymard's table; a product page that shows an estimated arrival lets a shopper decide before checkout, not during it.
 
@@ -221,7 +221,7 @@ WHERE c.status IN ('processing', 'failed')
 Design notes:
 
 - **The version is the contract.** Every edit to lines, address, shipping or codes bumps `checkouts.version`; quotes and the tax calculation record the version they were computed for, and placing the order checks that the selected quote and the tax match the current version. A quote from version 3 on a version 5 checkout is stale by construction.
-- **The checkout's key is the order's key.** Reusing `idempotency_key` for the authorization and the order makes a retry after any failure safe, and the query above is the reconciliation that catches the remaining case, matched against the processor's authorizations by the same key ([Reconciliation](/docs/money/payment-states#reconciliation)).
+- **The checkout's key is the order's key.** Reusing `idempotency_key` for the authorization and the order makes a retry after any failure safe, and the query above is the reconciliation that catches the remaining case, matched against the processor's authorizations by the same key ([Reconciliation](/docs/money/reconciliation)).
 - **Keep every quote shown, not only the chosen one.** A shopper who says they were shown free shipping, or a promise of Friday, is answered from these rows; the selected quote's promise becomes the order's shipping promise in [Consumer Protection Online](/books/commerce/online-consumer-protection#how-to-build-it).
 - **Contact starts the clock.** `contact_captured_at` is when recovery becomes possible, and a recovery job selects open checkouts past the merchant's delay with consent to contact, stamping `recovery_sent_at` so one checkout gets one sequence.
 - **Expire checkouts and carts on read,** and purge expired ones on a schedule; a cart is personal data for as long as it holds an email ([Retention Windows](/docs/building-blocks/data-retention#retention-windows)).

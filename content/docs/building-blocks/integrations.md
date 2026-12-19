@@ -3,13 +3,13 @@ title = "Third-Party Integrations"
 nav_title = "Integrations"
 description = "Being a client of other companies' APIs: connections per tenant, OAuth with PKCE, token refresh races, sync with cursors and webhooks, their limits."
 category = "Building Blocks"
-order = 460
+order = 461
 tags = ["architecture", "integrations", "oauth", "webhooks", "sync"]
 +++
 
 Every product eventually connects to others: the CRM the sales team lives in, the accounting system, a technician's calendar, the storefront sending orders. Each starts as "pull their contacts in" and a weekend of code. A year later there are forty connected customers, tokens expiring at 3 a.m., a provider that changed a field's type in a new API version, and a sync that silently stopped for one tenant in March. Nobody can say which.
 
-The shape that holds up: **a connection is a record with a status, tokens are secrets with one refresher, changes arrive through one idempotent path whatever their source, and their API is a budget you spend deliberately.** This chapter is the client side; sending webhooks is in [Webhooks](/docs/api-design/webhooks), being an OAuth provider in [API Authentication](/docs/api-design/authentication#oauth-2-0-for-delegated-access), and signing in through another identity provider in [SSO & Federation](/docs/security/sso-and-federation).
+The shape that holds up: **a connection is a record with a status, tokens are secrets with one refresher, changes arrive through one idempotent path whatever their source, and their API is a budget you spend deliberately.** This chapter is the client side of an API; partners who exchange files instead are in [File & Batch Exchange](/docs/building-blocks/file-exchange), sending webhooks is in [Webhooks](/docs/api-design/webhooks), being an OAuth provider in [API Authentication](/docs/api-design/authentication#oauth-2-0-for-delegated-access), and signing in through another identity provider in [SSO & Federation](/docs/security/sso-and-federation).
 
 ## A Connection Is a Record
 

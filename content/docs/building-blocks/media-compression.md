@@ -3,7 +3,7 @@ title = "Media Compression"
 description = "Lossless and lossy coding, the pipeline image and video codecs share, generation loss, formats by content class, perceptual metrics, and what encoding costs."
 category = "Building Blocks"
 aliases = ["architecture/media-compression"]
-order = 462
+order = 464
 tags = ["architecture", "images", "video", "compression", "performance"]
 +++
 

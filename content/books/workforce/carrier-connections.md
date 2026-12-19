@@ -83,7 +83,7 @@ The dependent (`INS*N*19`) is an addition (`021`) for a birth (`02`), keyed to t
 
 The 834 implementation guide states the trade plainly: "The most efficient and preferred method for regular maintenance of enrollment files is to use 'Change (Update)' transactions. Periodic audit files can be used to verify synchronization," and "'Verify' should not be used for regular, daily, processing. It is recommended that this be used no more frequently than monthly." Public guides show the cadences in use: the Wisconsin state employee program sends a daily eligibility file and receives a monthly "Full File Compare" back from health plans; DC Health Link's small business exchange sends changes as they occur and an audit full file "Weekly/Monthly"; New York's Medicaid system sends "a file whenever there is activity on an enrollee" and lets plans request a full verification file "2 times per year"; the CMS exchange sends twice daily.
 
-What the sender has to design for:
+The general trade, and the danger of deletes inferred from absence, is in [Full Files and Change Files](/docs/building-blocks/file-exchange#full-files-and-change-files). What the sender of an 834 has to design for:
 
 - **A change file is a diff, so it needs a base.** The sender keeps, per carrier connection, the last state it sent for every member and computes the change against that, not against yesterday's database. A member whose change failed at the carrier is still different, and the next file must carry it again or the full file will.
 - **Some carriers want the whole member on every change.** New York's guide says "Change transactions will have all the information for the member in each change transaction"; others want only changed elements. That's a per-connection setting.
@@ -94,7 +94,7 @@ What the sender has to design for:
 
 ## Acknowledgments
 
-Three layers answer a file, and only the last one says the enrollment worked:
+Three [layers of acknowledgment](/docs/building-blocks/file-exchange#layers-of-acknowledgment) answer a file, and only the last one says the enrollment worked:
 
 | Layer | What it says | From the guides |
 | --- | --- | --- |
@@ -140,7 +140,7 @@ A worked example of my own, for one medical plan's March invoice:
 | C | Family from March 17 (birth) | $1,900.00 after the catch-up | $1,140.00 (employee plus spouse) | Carrier -$760.00 | The subscriber tier change wasn't sent with the dependent add |
 | D | Employee only, $700.00 | $560.00 | $700.00 | Payroll -$140.00 | A short check put the employee share in arrears |
 
-Each difference has a different fix: B is a retroactive termination request and a credit on a later bill (subject to the carrier's retro limits); C is a corrected change file and a higher next bill; D is an arrears balance in payroll, not a carrier problem. A reconciliation that only compares totals sees $1,900.00 + $700.00 + $1,140.00 + $700.00 = $4,440.00 billed against $4,500.00 expected and $4,360.00 collected. A bill $60.00 under the enrollment record looks like a rounding question, and it hides an overcharge of $700.00, an undercharge of $760.00 and a $140.00 payroll shortfall. So the match is per employee, plan and coverage month, and its output is a work queue, not a number.
+Each difference has a different fix: B is a retroactive termination request and a credit on a later bill (subject to the carrier's retro limits); C is a corrected change file and a higher next bill; D is an arrears balance in payroll, not a carrier problem. A reconciliation that only compares totals sees $1,900.00 + $700.00 + $1,140.00 + $700.00 = $4,440.00 billed against $4,500.00 expected and $4,360.00 collected. A bill $60.00 under the enrollment record looks like a rounding question, and it hides an overcharge of $700.00, an undercharge of $760.00 and a $140.00 payroll shortfall. So the match is per employee, plan and coverage month ([Pick the Grain and the Key](/docs/money/reconciliation#pick-the-grain-and-the-key)), and its output is a work queue, not a number.
 
 The match supports each of the common practices: an employer pays the bill as issued and takes credits later, pays its own computed amount (self-billing, where the carrier allows), or holds disputed lines. Whichever the policy, the employer's liability to the carrier is the enrollment record's amount, recorded per pay run as liabilities and remitted against the invoice ([One liability table for everyone a run owes](/books/workforce/workforce-business#extended-by)).
 
@@ -254,9 +254,9 @@ WHERE last.sent_state IS DISTINCT FROM
 
 Design notes:
 
-- **The unit is the member change, not the file.** Files are envelopes; each `edi_834_members` row has its own state from sent to applied or rejected, and a rejected change reappears in the next file or a work queue until resolved ([Payment States](/docs/money/payment-states#reconciliation) is the same pattern for money).
+- **The unit is the member change, not the file.** Files are envelopes; each `edi_834_members` row has its own state from sent to applied or rejected, and a rejected change reappears in the next file or a work queue until resolved ([Reconciliation](/docs/money/reconciliation#a-break-is-a-record) is the same pattern for money).
 - **Build files from an as-of snapshot,** stored on the file, so a disputed termination can be shown as "this is what we sent, on this date, from this state" ([As-Of Queries](/docs/database/temporal-data#as-of-queries)).
-- **Hold suspicious full files.** A full file whose member count drops more than a threshold against the last one is held for review before transmission, because a carrier that terminates missing members turns an extract bug into lost coverage.
+- **Hold suspicious full files.** A full file whose member count drops more than a threshold against the last one is held for review before transmission.
 - **Treat a connection like a deployment,** with stages, a test log and a go-live date, and queue changes made before go-live for the first production file.
 - **Reconcile per employee, plan and month,** with a cause and a resolution on every difference; never net the totals.
 - **Map, don't duplicate, the neighbors' records.** A carrier's `member_enrollments` row with `source = 'x12_834'` in Health Tech's payer model is the receiving end of an `edi_834_members` row ([How to Build It](/books/health-tech/payer-operations#how-to-build-it)); Insurance's `group_census` is the carrier-side copy of the same enrollment for life and disability.

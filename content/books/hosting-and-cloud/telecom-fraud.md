@@ -59,7 +59,7 @@ The defenses, in the order I'd apply them:
 5. **Line type and carrier lookups** before sending a code, to refuse destinations that aren't mobile numbers where mobile is expected.
 6. **A safe list** for numbers the customer knows are good, exempt from automatic blocks.
 
-What doesn't work is relying on the customer's application alone: the customer's form is the attack surface, and the customer usually learns of the attack from the platform's invoice.
+The customer's side of these defenses is the playbook's [SMS Pumping](/docs/building-blocks/abuse-and-account-takeover#sms-pumping). Relying on it alone doesn't work: the customer's form is the attack surface, and the customer usually learns of the attack from the platform's invoice.
 
 ## Toll Fraud and International Revenue Share
 

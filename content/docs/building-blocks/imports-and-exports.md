@@ -2,7 +2,7 @@
 title = "Imports & Exports"
 description = "Spreadsheet import as a product feature: encodings, mapping, row-level errors, dry runs, re-import and undo, plus safe CSV and XLSX exports and portability."
 category = "Building Blocks"
-order = 459
+order = 460
 tags = ["architecture", "imports", "exports", "csv", "xlsx", "gdpr"]
 +++
 
@@ -55,7 +55,7 @@ Mapping turns the old system's headers into your fields. People repeat it monthl
 - **Every column is mapped or explicitly ignored.** Unmapped required fields block the next stage with a clear message; unmapped columns are listed, not dropped.
 - **Custom fields are targets** like built-in ones, validated against their definitions ([Custom Fields](/docs/building-blocks/custom-fields#validating-against-definitions)).
 - **Values get mapped too.** "Y," "Yes," "TRUE" and "1" become `true`; the old system's status labels become your option keys; "Residential" becomes `residential`. Show each distinct enumerated value with its mapping, and require a decision for those that don't match.
-- **Save the mapping as a template,** named and keyed by its set of headers. Files with those headers get it automatically, so nightly drops (an SFTP folder, an email inbox) run unattended.
+- **Save the mapping as a template,** named and keyed by its set of headers. Files with those headers get it automatically. Scheduled files from another company need more than a template: [File & Batch Exchange](/docs/building-blocks/file-exchange).
 
 Declare formats where data is ambiguous: is `03/04/2026` the 3rd of April or the 4th of March, is `1.234` one thousand or one point two, what time zone are the times in? Infer from the whole column (`25/04/2026` settles date order), ask when that fails, and store the answer in the template.
 

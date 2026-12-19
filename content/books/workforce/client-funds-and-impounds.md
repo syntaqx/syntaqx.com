@@ -112,7 +112,7 @@ The return is balance times yield; the risks are what earn it:
 
 ## Reconciling Funds Held to Obligations
 
-The control that matters is daily and simple to state. For each employer, cash collected less cash paid out equals obligations open plus net pay in flight. Across the pool, the bank and custody balances equal the sum of every employer's position plus the provider's own funding of shortfalls. A difference is a break with an owner. The core model states this as a design note (funds held equal liabilities open), and [Reconciliation](/docs/money/payment-states#reconciliation) covers the mechanics. The breaks that recur:
+The control that matters is daily and simple to state. For each employer, cash collected less cash paid out equals obligations open plus net pay in flight. Across the pool, the bank and custody balances equal the sum of every employer's position plus the provider's own funding of shortfalls. A difference is a break with an owner. The core model states this as a design note (funds held equal liabilities open), and [Reconciliation](/docs/money/reconciliation) covers the mechanics. The breaks that recur:
 
 - **A returned client debit** after the credits went out: the employer's position goes negative; book the receivable, don't net it against other employers.
 - **A returned employee credit:** cash came back into the pool for one worker; it is an obligation to that worker until resolved.
@@ -207,7 +207,7 @@ ORDER BY li.due_on;
 
 Design notes:
 
-- **Positions are derived, not typed.** `client_fund_positions` is computed each day from settled movements and liabilities; the CHECK enforces the identity, and a row that can't satisfy it is a break, not a fix ([Reconciliation](/docs/money/payment-states#reconciliation)).
+- **Positions are derived, not typed.** `client_fund_positions` is computed each day from settled movements and liabilities; the CHECK enforces the identity, and a row that can't satisfy it is a break, not a fix ([Reconciliation](/docs/money/reconciliation)).
 - **Provider funding is its own column.** A shortfall fronted for one employer is a receivable from that employer on the provider's books, so it never hides inside another employer's position.
 - **Policy at purchase is data.** Every holding records which version of the investment policy it passed and how; a policy change doesn't rewrite old holdings ([Record Which Rule Decided](/docs/building-blocks/rules-as-data#record-which-rule-decided)).
 - **Forecast from liabilities.** The borrowing plan reads `liabilities.due_on`, which the deposit and remittance rules computed, so treasury and payroll share one calendar.

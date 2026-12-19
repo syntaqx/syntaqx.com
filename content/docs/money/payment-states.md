@@ -1,7 +1,7 @@
 +++
 title = "Payment States & Ledgers"
 nav_title = "Payment States"
-description = "Explicit state machines for financial objects, append-only records, and a double-entry ledger, so every balance can be explained and nothing is ever edited."
+description = "State machines for payments, append-only records, a double-entry ledger, and refunds, credits and adjustments, so every balance can be explained."
 category = "Money"
 order = 802
 tags = ["payments", "state-machines", "ledger", "database"]
@@ -112,7 +112,7 @@ Financial rows are inserted, never updated in place, never deleted.
 - **Corrections are reversals.** A wrong fee is fixed by an entry reversing it and another with the right amount. The original stays, so the books show the mistake and the fix, and last month's report can still be reproduced.
 - **Status history is a table,** not an overwritten column. The current `status` is a cached projection of the latest transition, never the source of truth.
 - **Moving a misapplied payment is a transfer.** Rent posted to the wrong unit, or a payment to the wrong invoice, is corrected by moving money between ledger accounts with a reason, never by editing the payment's account. The payment keeps its original payer of record, because a return, dispute or refund still belongs to the instrument it came from.
-- **Refunds go back where the money came from.** A card refund credits the same card, which Visa's rules require "to the extent possible", falling back to another method only when that card is closed or declines the credit; an ACH payment is refunded to the account it was debited from. A refund to a different instrument is a payout, with a payout's checks and fraud risk.
+- **Refunds go back where the money came from.** A card refund credits the same card, which Visa's rules require "to the extent possible", falling back to another method only when that card is closed or declines the credit; an ACH payment is refunded to the account it was debited from. A refund to a different instrument is a payout, with a payout's checks and fraud risk ([below](#a-refund-can-fail)).
 - **No hard deletes.** Retention archives, with an audit trail. (Destroying a card number's encryption key in a [vault](/books/payments/card-vault#storing-the-number) doesn't delete a financial row: the payment and its ledger entries stay.) See [Data Retention & Deletion](/docs/building-blocks/data-retention) for how that coexists with privacy erasure.
 
 The test: for any balance, you can list every row that produced it. If an `UPDATE` ever changed an amount, you can't.
@@ -164,13 +164,117 @@ A payment records money that moved; an **application** records what it paid for.
 - **Underpayments leave charges partially paid,** each with its own remaining balance, so late fees and dunning act on what's actually outstanding.
 - **Moving a payment changes its application, not the payment,** as above, so the payer of record stays intact for returns and refunds.
 
+## Refunds, Credits and Adjustments
+
+"Give them their money back" can mean several different records. Choosing the wrong one leaves a customer paid twice, revenue overstated or a balance nobody can explain. Decide two things first: did money already move, and does the original charge stand?
+
+| Record | Use it when | What it changes |
+| --- | --- | --- |
+| **Void** | The payment was authorized and not captured | The hold is released; no money moved |
+| **Credit note** | An issued invoice is wrong, or part of it is being given up | What the customer owes, paid or not |
+| **Refund** | Money moved and is going back to the payer | Cash, by a new movement in the other direction |
+| **Account credit** | You owe the customer, and both agree it stays for later charges | A liability, used up by future invoices |
+| **Goodwill credit** | The charge was right, and you're giving something anyway | A discount or a cost, with its own reason and budget |
+| **Write-off** | The charge was right and won't be collected | The receivable, as a loss ([Write-Offs](/docs/money/accounting#write-offs)) |
+
+A credit note and a refund are often needed together, and they aren't the same thing. The note says the invoice should have been smaller; the refund moves the cash. In Stripe, issuing a credit note "doesn't automatically refund the customer's payment method", and on a paid invoice you choose a refund, a credit to the customer's balance or a refund made elsewhere ([Stripe: Issue credit notes](https://docs.stripe.com/invoicing/dashboard/credit-notes)). A write-off isn't a courtesy: forgiving a disputed charge as bad debt hides that the charge was wrong.
+
+### What Can Still Be Refunded
+
+The limit is what was captured, minus every refund that succeeded **or is still pending**, minus anything already taken back by a dispute. Two support agents clicking at once, or a retry beside a manual refund, will pass a check made in application code. Lock the payment, then check and insert in the same transaction:
+
+```sql
+CREATE TABLE payments (
+  id         UUID PRIMARY KEY,
+  status     TEXT NOT NULL,
+  amount     BIGINT NOT NULL CHECK (amount > 0),
+  currency   CHAR(3) NOT NULL
+);
+
+CREATE TABLE refunds (
+  id              UUID PRIMARY KEY,
+  payment_id      UUID NOT NULL REFERENCES payments (id),
+  amount          BIGINT NOT NULL CHECK (amount > 0),
+  status          TEXT NOT NULL DEFAULT 'pending'
+                  CHECK (status IN ('pending', 'succeeded', 'failed', 'cancelled')),
+  reason          TEXT NOT NULL,
+  requested_by    UUID NOT NULL,
+  idempotency_key TEXT NOT NULL UNIQUE,
+  created_at      TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+
+BEGIN;
+
+SELECT id FROM payments WHERE id = $1 FOR UPDATE;
+
+INSERT INTO refunds (id, payment_id, amount, reason, requested_by, idempotency_key)
+SELECT $2, p.id, $3::bigint, $4, $5, $6
+FROM payments p
+WHERE p.id = $1
+  AND p.status IN ('captured', 'settled')
+  AND $3::bigint + (
+    SELECT COALESCE(SUM(r.amount), 0)
+    FROM refunds r
+    WHERE r.payment_id = p.id AND r.status IN ('pending', 'succeeded')
+  ) <= p.amount;
+
+COMMIT;
+```
+
+No row inserted means there isn't enough left, and the caller says so. The lock and the insert are separate statements on purpose: under Postgres's default isolation, the second sees refunds committed while the first was waiting. Call the processor only after the commit, with the same idempotency key.
+
+**Don't refund a payment with an open dispute.** The bank is already returning the money, so answer the dispute or accept it. Stripe blocks the second movement: "While the dispute is open, you can't issue a separate refund for the payment" ([Stripe: How disputes work](https://docs.stripe.com/disputes/how-disputes-work)). Check on your side too, because the same customer may be asking support and the bank on the same day.
+
+### Computing a Partial Refund
+
+Refund lines, not a number someone typed. Each invoice line already stores its share of discounts and tax, so the refund is those stored amounts in reverse, never a recalculation at today's price or tax rate.
+
+An order has a $60.00 item and a $40.00 item, with $10.00 off the order and 8% tax:
+
+| Line | Price | Discount share | Net | Tax at 8% | Paid |
+| --- | --- | --- | --- | --- | --- |
+| Item A | $60.00 | -$6.00 | $54.00 | $4.32 | $58.32 |
+| Item B | $40.00 | -$4.00 | $36.00 | $2.88 | $38.88 |
+| **Total** | **$100.00** | **-$10.00** | **$90.00** | **$7.20** | **$97.20** |
+
+Returning item B refunds $38.88. Refunding its $40.00 list price gives back a discount the customer already had, and leaving out the $2.88 keeps tax on a sale that no longer exists.
+
+- **The last refund takes the remainder.** When one line is refunded in pieces, rounding each piece can leave a cent over or short. Round the first ones, and make the final refund whatever is left of the line ([Money & Amounts](/docs/money/amounts)).
+- **Decide whether a discount survives.** If "spend $100, save $10" falls to $60 after a return, either the discount stays or it's taken back. My default is to let it stay, because clawing it back costs more goodwill than it saves. Whichever you choose, write it in the terms before the sale.
+- **Fees are a separate decision.** Shipping, service and processing fees each need a rule for full and partial refunds. A surcharge goes back in proportion with the payment ([Surcharging & Fees](/books/payments/surcharging-and-fees#what-this-means-for-the-system-you-build)). Your own cost may not come back: Stripe's "processing fees from the original transaction aren't returned" ([Stripe: Refund and cancel payments](https://docs.stripe.com/refunds)).
+
+### A Refund Can Fail
+
+A refund is `pending` until the rail confirms it, and some never arrive. A closed bank account can send the money back to you, which Stripe says can take up to 30 days. A processor balance too low to cover a refund leaves a card refund pending at Stripe, and it fails after 45 days ([Stripe: Refund and cancel payments](https://docs.stripe.com/refunds)).
+
+- **Tell the customer it was sent, not that it arrived,** with the amount, the method and when to expect it.
+- **A failed refund is still owed.** Reverse its ledger entries, put the amount back on the customer's account as a liability, and open a task to pay it another way. If nobody collects it, it can become [unclaimed property](/docs/money/unclaimed-property).
+- **Sending it elsewhere is a payout.** Verify who you're paying first: "my card is closed, send it to this account" is also how refund fraud sounds ([Abuse & Account Takeover](/docs/building-blocks/abuse-and-account-takeover)).
+
+### Undo What the Payment Caused
+
+A charge sets off other work, and a refund that returns only the cash leaves the rest standing. Go through each with the payment's ID as the key, so a repeated event can't undo it twice:
+
+- **Access.** Full refunds usually end it; partial ones usually don't ([Entitlements & Plan Limits](/docs/building-blocks/entitlements)).
+- **Other people's shares.** Commissions, seller payouts and partner fees are recovered by their own entries ([Clawbacks and Chargeback Recovery](/docs/money/commissions-and-revenue-share#clawbacks-and-chargeback-recovery)).
+- **Tax and revenue.** Both are reversed in the period the refund happens, not by reopening the original month ([Closed Periods Stay Closed](/docs/money/accounting#closed-periods-stay-closed)).
+- **Points, credits and stock.** Earned points come off and spent credits go back to the balance they came from. Stock returns only when the goods do.
+
+Publish refunds as [events](/docs/architecture/events) and let each owner reverse its own work. One refund function that knows about every downstream system will miss the next one added.
+
+### Who May Give Money Back
+
+Refunds and credits are the easiest way for an employee, or someone holding an employee's session, to take money. Every one needs:
+
+- **A reason from a fixed list,** plus a note. Reasons separate "our mistake" from "customer changed their mind" from "goodwill", which have different fixes and different budgets.
+- **A limit per role,** by amount and by total per day, with a second person above it ([Approvals, and Nobody Approves Their Own](/docs/security/support-access#approvals-and-nobody-approves-their-own)).
+- **The same rules for credits.** An account credit spends like cash, so a screen that requires approval for a $200 refund and none for a $200 credit has no limit at all.
+
+Report refunds by reason, product and who issued them. A rising reason is a product defect; a rising name is a conversation.
+
 ## Reconciliation
 
-Every external system is wrong sometimes, including yours: processors drop transactions from settlement files, banks post late, your code has bugs. Reconciliation finds out before a merchant does. How a provider runs it at scale, matching its ledger to processor files and bank statements daily, is in [Ledger & Reconciliation at Provider Scale](/books/payments/ledger-and-reconciliation).
-
-- **Reconcile daily** against processor settlement files and bank statements. A break found the next day has one day of context; at month end, thirty.
-- **Breaks are tracked, not patched.** A mismatch becomes a record with an owner, resolved by a correcting entry, so the fix is as auditable as the mistake.
-- **Reconciliation runs on its own data path.** If it reads the same tables through the same code as the payment flow, a bug there hides itself in the check.
+Every external system is wrong sometimes, including yours: processors drop transactions from settlement files, banks post late, your code has bugs. Compare the ledger with processor files and bank statements every day, over a data path the payment code doesn't share. A mismatch becomes a tracked break with an owner, resolved by a correcting entry. Matching, tolerances, timing differences and working breaks are in [Reconciliation](/docs/money/reconciliation); running it as a provider is in [Ledger & Reconciliation at Provider Scale](/books/payments/ledger-and-reconciliation).
 
 ## Timestamps
 
@@ -193,4 +297,7 @@ Each transition records when it happened at the source (`authorized_at`, from th
 - [Martin Fowler: Accounting Narrative](https://martinfowler.com/eaaDev/AccountingNarrative.html), corrections as reversing entries
 - [Modern Treasury: Transaction status and balances](https://docs.moderntreasury.com/ledgers/docs/transaction-status-and-balances), pending, posted and archived transactions, and posted, pending and available balances
 - [Stripe: Incremental authorization](https://docs.stripe.com/payments/incremental-authorization), [Multicapture](https://docs.stripe.com/payments/multicapture) and [Overcapture](https://docs.stripe.com/payments/overcapture), the network variations as a provider exposes them
+- [Stripe: Refund and cancel payments](https://docs.stripe.com/refunds), pending and failed refunds, fees kept, refunds only to the original method
+- [Stripe: Issue credit notes](https://docs.stripe.com/invoicing/dashboard/credit-notes), credit notes against open and paid invoices, and how discounts spread over lines
+- [Stripe: How disputes work](https://docs.stripe.com/disputes/how-disputes-work), no separate refund while a dispute is open
 - [Stripe: Customer cash balance reconciliation](https://docs.stripe.com/payments/customer-balance/reconciliation), matching received funds to invoices and holding what doesn't match

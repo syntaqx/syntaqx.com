@@ -29,11 +29,11 @@ Three pricing methods coexist:
 
 A worked flat-rate task shows the mechanism (the numbers are illustrative). An HVAC company prices "replace run capacitor" from a standard time of 0.5 hours at a $180 billable hour, which already carries overhead, so $90 of labor. The capacitor costs $18, and the margin matrix marks parts in that cost tier up three times, so $54. The task is $144, rounded by the book's rule to $149. The technician doesn't add time if the job runs long, and the customer doesn't get a refund if it runs short. The company carries the variance, which is why standard times are tuned from completed jobs and why flat rate needs a diagnostic step that decides which task applies. Diagnostics, parts on the truck and warranty work are in [Repair & Installation](/books/field-operations/repair-and-installation).
 
-**Margin and markup aren't the same number,** and pricebooks offer both. A 50% markup on a $100 cost gives $150, a 33% margin; a 50% gross margin gives $200. ServiceTitan lets each cost range use gross margin, percent markup, dollar markup or a multiplier. Store the method with the rule and compute in minor units with a written rounding rule ([Money & Amounts](/docs/money/amounts)).
+**Margin and markup aren't the same number,** and pricebooks offer both. ServiceTitan lets each cost range use gross margin, percent markup, dollar markup or a multiplier, so store the method with the rule. [Cost, Margin and Markup](/docs/money/price-lists-and-quotes#cost-margin-and-markup) works the difference.
 
 **Visibility is part of the pricebook.** ServiceTitan suggests office-only categories, hidden from the mobile app, for items such as manager discounts; FieldPulse sets visibility per role.
 
-Version the pricebook. A price is computed from a pricebook version, a cost snapshot and a rule version, and the estimate stores all three references plus the computed amounts ([Temporal Data](/docs/database/temporal-data#versioned-entities)). ServiceTitan notes that editing a Dynamic Pricing rule updates pricing on all new estimates; existing estimates must keep the price they showed the customer. My rule for supplier cost feeds: a change beyond a set percentage goes to a review queue instead of the book, because a bad feed can reprice the whole book overnight.
+Version the pricebook. A price is computed from a pricebook version, a cost snapshot and a rule version, and the estimate stores all three references plus the computed amounts ([Temporal Data](/docs/database/temporal-data#versioned-entities)). ServiceTitan notes that editing a Dynamic Pricing rule updates pricing on all new estimates; existing estimates must keep the price they showed the customer. Hold large changes from a supplier cost feed for review before they reach the book.
 
 ## Good-Better-Best and Proposals
 
@@ -60,7 +60,7 @@ The data model is an estimate with options, each option with its own lines:
 }
 ```
 
-Snapshot every line: item name, description, unit price, cost and tax code as presented, not as references alone. The pricebook will change; the estimate the customer signed must not. Store the selected and declined options (declined options drive follow-ups and tier tuning), and an expiry that protects margin when costs move.
+Snapshot every line (item name, description, unit price, cost and tax code as presented), and give the estimate an expiry and versions like any quote ([A Quote Is a Versioned Document](/docs/money/price-lists-and-quotes#a-quote-is-a-versioned-document)). Store the selected and declined options; the declined ones drive follow-ups and tier tuning.
 
 ## Recurring Prices
 
@@ -76,7 +76,7 @@ In a sales-led business the rep negotiates, so discounts need bounds. ServiceTit
 
 ![State diagram of a priced estimate: a draft is priced; a price inside the rep's band goes straight to presented, a price below the band goes to pending approval, which is approved and presented or rejected back to draft; presented ends in accepted, declined or expired, and any edit after approval returns the estimate to priced.](/diagrams/fo-pricing-and-sales-rules-approval.svg "Approval belongs to a specific price. Any edit after approval re-prices the estimate and, if it falls below the band again, asks again.")
 
-My default design:
+My default design, which applies the general [authority limits](/docs/money/price-lists-and-quotes#authority-limits) to field sales:
 
 - **A band per item and role.** Each sellable item resolves to a list price and a **floor**; each role has a maximum discount. Inside the band, the rep sells. Below it, the estimate goes to approval.
 - **Approval binds to a hash of the priced estimate.** If anything changes after approval (a line, a quantity, a discount), the approval is void. Salesforce's tracked fields exist for the same reason: an approver must see what they approved.
@@ -96,7 +96,7 @@ A **market** here is a pricing zone, a named group of territories that share a p
 The rules that transfer from CPQ to any field build:
 
 - **Fixed stages, ordered rules within a stage.** The stages are the waterfall (base, member or contract, promotion, rep discount, final checks). CPQ's own trap is the reason for the second half: within an evaluation event "every condition is evaluated before any actions are taken," so a rule that depends on a value another rule sets in the same stage may never fire. No rule reads what its own stage writes ([Rules as Data](/docs/building-blocks/rules-as-data#stages-and-ordered-rules)).
-- **Quantity tiers are a declared choice.** CPQ distinguishes range schedules (one tier's rate for every unit) from slab schedules (each portion at its own tier's rate). Commercial work meets this: per-unit pricing for a 40-unit apartment complex or a 12-site restaurant chain's hood cleaning differs materially between the two, so the schedule says which.
+- **Quantity tiers are a declared choice.** CPQ's range and slab schedules are [volume and graduated tiers](/docs/money/price-lists-and-quotes#quantity-breaks-volume-or-graduated). Commercial work meets this: per-unit pricing for a 40-unit apartment complex or a 12-site restaurant chain's hood cleaning differs materially between the two, so the schedule says which.
 - **Final checks run last** and no rule can override them. CPQ's nearest equivalent is the validation product rule, which "shows a message to your sales reps about a problem they must fix before they're allowed to save the configuration or quote." What they check is the business's to define. They live in code, because they protect against bad rule data ([Rules as Data](/docs/building-blocks/rules-as-data#final-checks)).
 - **Effective-dated, versioned rules,** with each priced line recording the rule IDs and versions that touched it, and a **price trace** per line, so "why is this price $129?" is a lookup.
 

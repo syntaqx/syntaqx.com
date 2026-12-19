@@ -104,7 +104,7 @@ A dark launch ends when a cohort's mismatch rate is zero or every difference is 
 
 ## Reconciliation
 
-Prove each cohort correct before go-live. Reconciliation reads the legacy export and the new system's tables independently, never through the loader's code, so a loader bug can't hide itself ([Reconciliation](/docs/money/payment-states#reconciliation)).
+Prove each cohort correct before go-live. Reconciliation reads the legacy export and the new system's tables independently, never through the loader's code, so a loader bug can't hide itself ([Reconciliation](/docs/money/reconciliation)).
 
 - **Counts by type and status.** Active accounts, open contracts by plan, assets, open invoices, payment methods, users by role: legacy versus new, every difference explained.
 - **Sums to the cent.** Open receivables, receivables by aging bucket, prepaid and credit balances, deferred revenue, recurring value by plan ([Money & Amounts](/docs/money/amounts)).

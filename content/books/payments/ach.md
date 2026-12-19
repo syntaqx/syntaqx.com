@@ -296,7 +296,7 @@ An ACH program is audited from two sides: your ODFI's Rules compliance audit rea
 
 ## What This Means for the System You Build
 
-- **Generate files idempotently.** Every entry has a stable internal ID and a trace number, and a file is built from entries not yet submitted, so rebuilding it can't double them. See [Idempotency](/docs/requests/idempotency).
+- **Generate files idempotently.** Every entry has a stable internal ID and a trace number, and a file is built from entries not yet submitted, so rebuilding it can't double them. See [Sending Files](/docs/building-blocks/file-exchange#sending-files).
 - **Never resubmit a file blindly.** If a transmission fails ambiguously, ask the bank what it received before sending again. A duplicate file debits every payer in it twice, and every one of those comes back as a return against your rates.
 - **Reconcile daily against the bank's return and NOC files,** and against settlement, as [Payouts & Settlement](/books/payments/payouts-and-settlement) describes. An entry that never settled and never returned is a bug, not a delay.
 - **Store authorizations as records:** what the payer agreed to, when, how (the SEC code's justification), and the revocation terms, with the evidence an electronic acceptance needs ([What the Evidence Holds](/docs/compliance/electronic-signatures#what-the-evidence-holds)). Producing it in 10 days is the requirement; producing it in 10 seconds is the goal.

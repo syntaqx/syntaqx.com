@@ -9,7 +9,7 @@ tags = ["health-tech", "reviews", "reputation", "hipaa", "ftc", "listings", "dat
 
 A new patient choosing a dentist, an optometrist or a vet usually starts with a map search, and the practices with more and better reviews get the call. So review requests are a standard feature of patient engagement platforms, and the review count and star rating on a practice's Google listing are numbers office managers watch weekly. Asking for reviews follows the same rules as any business (the FTC's rule on consumer reviews, Google's and Yelp's policies), plus health care's extra caution about texting patients. Answering is where health care differs, because HIPAA constrains it in a way no restaurant faces: a practice that replies to a one-star review with "as we discussed at your appointment, you declined the treatment we recommended" has just disclosed that the reviewer is its patient and something about their care, and the Office for Civil Rights has fined practices for exactly that.
 
-This chapter covers reviews for practices: how the platforms do it, asking for reviews, gating and private feedback, the FTC rule as it applies to a practice, replying without disclosing, gag clauses and the Consumer Review Fairness Act, and listings and health directories. It extends `communications` and `locations` from [The Core Data Model](/books/health-tech/health-tech-business#the-core-data-model). The FTC rule in full, review moderation, suppression and syndication are the Commerce volume's [Reviews & Ratings](/books/commerce/reviews-and-ratings); review requests in field service are the Field Operations volume's [Reviews and Surveys](/books/field-operations/customer-communications#reviews-and-surveys); the texting rules review requests travel under are [Two-Way Texting & Messaging](/books/health-tech/patient-texting).
+This chapter covers reviews for practices: how the platforms do it, asking for reviews, gating and private feedback, the FTC rule as it applies to a practice, replying without disclosing, gag clauses and the Consumer Review Fairness Act, and listings and health directories. It extends `communications` and `locations` from [The Core Data Model](/books/health-tech/health-tech-business#the-core-data-model). The general practice and the FTC rule in full are the playbook's [Reviews & Ratings](/docs/building-blocks/reviews-and-ratings); product reviews and syndication are the Commerce volume's [Reviews & Ratings](/books/commerce/reviews-and-ratings); review requests in field service are the Field Operations volume's [Reviews and Surveys](/books/field-operations/customer-communications#reviews-and-surveys); the texting rules review requests travel under are [Two-Way Texting & Messaging](/books/health-tech/patient-texting).
 
 ## How the Platforms Do It
 
@@ -30,7 +30,7 @@ Every vendor sends the request by text shortly after the visit, because that's w
 The request is a message with its own purpose. It isn't an appointment message: it falls outside the TCPA health care exemption's listed purposes ([The TCPA Healthcare Exemption](/books/health-tech/patient-texting#the-tcpa-healthcare-exemption)), it promotes the practice on a public site, and the core model gives it its own `communications.purpose` of `review_request`. My rules:
 
 - **Send under consent, not the exemption.** A review request goes to patients whose texting consent covers it, from a template marked as a review request, never appended to a reminder or a receipt.
-- **Ask everyone eligible, the same way.** Eligibility is about the visit (a completed appointment, not a no-show, not a patient with an open complaint or a balance dispute), never about how the patient is expected to rate it. The FTC rule's ban on incentives conditioned on sentiment and Google's ban on selective solicitation (below) both turn on this.
+- **Ask everyone eligible, the same way** ([Ask Everyone, the Same Way](/docs/building-blocks/reviews-and-ratings#ask-everyone-the-same-way)). Eligibility is about the visit (a completed appointment, not a no-show), never about how the patient is expected to rate it. An open complaint or balance dispute delays the request until it closes; it doesn't cancel it.
 - **Cap frequency.** A recall patient seen twice a year can be asked once a year; a physical therapy patient on a twelve-visit plan of care shouldn't be asked after every session. The Field Operations volume's cap of one request per customer per period carries over ([Reviews and Surveys](/books/field-operations/customer-communications#reviews-and-surveys)).
 - **No pressure in the office.** Google's policy says merchants should not "require or pressure users to leave ratings or write reviews while on the premises," which rules out the tablet at checkout that won't let the patient leave until they've rated the visit. A link sent while the patient is still there is fine; standing over them isn't.
 - **Respect sensitive practices.** A review request from a psychiatric, addiction or fertility practice is itself a reminder that the patient was there; some patients will want none, and a neutral sender name helps ([Minimum Necessary in a Text](/books/health-tech/patient-texting#minimum-necessary-in-a-text)).
@@ -38,11 +38,7 @@ The request is a message with its own purpose. It isn't an appointment message: 
 
 ## Gating and Private Feedback
 
-**Review gating** is asking patients first how they'd rate the visit, then sending only happy ones to a public review site and routing unhappy ones to a private form. It is the most common reputation tactic and the riskiest:
-
-- **Google prohibits it.** Its policy for merchants says they may not "discourage or prohibit negative reviews, or selectively solicit positive reviews from customers." A flow that sends the Google link only to patients who rated 4 or 5 stars is selective solicitation.
-- **The FTC rule reaches the practice's own site.** 16 CFR 465.7(b) prohibits misrepresenting that the reviews a business displays are all or most of the reviews submitted when some are suppressed by rating or sentiment; a "testimonials" page fed only by the happy branch of a gate is that misrepresentation, unless the page says how it's selected.
-- **Incentives can't depend on sentiment.** 465.4 prohibits compensation or incentives "conditioned expressly or by implication on, the writing or creation of consumer reviews expressing a particular sentiment," and Google prohibits incentives for reviews at all.
+**Review gating**, asking patients how the visit went and sending only the happy ones to a public site, is the most common reputation tactic and the riskiest. Google's policy prohibits it, and the FTC says it could violate the FTC Act ([Ask Everyone, the Same Way](/docs/building-blocks/reviews-and-ratings#ask-everyone-the-same-way)). In a practice it shows up in two places: the text whose Google link appears only after a 4 or 5, and the website's "testimonials" page fed only by the happy branch, which misrepresents what patients said unless the page says how it's selected.
 
 A **private feedback channel** is not gating when it's offered to everyone alongside the public link, rather than instead of it. Weave's Private Review option lets patients send feedback directly so the practice can "address their complaints offline"; built so every patient sees both choices, it's a complaint channel; built so only unhappy patients see the private form, it's gating. My rule: every patient who gets a request gets the public link, the private option is beside it, and no answer to a rating question changes which links appear.
 
@@ -50,15 +46,15 @@ Gating is tempting because a practice's rating visibly rises and the vendor's pr
 
 ## The FTC Rule in a Practice
 
-The rule itself (16 CFR part 465, effective October 21, 2024) is summarized in the Commerce volume's [Fake Reviews and the FTC Rule](/books/commerce/reviews-and-ratings#fake-reviews-and-the-ftc-rule); civil penalties for knowing violations reach $53,088 per violation, the level the FTC cited in its December 22, 2025 warning letters to ten companies. What it means for a practice:
+The rule itself is explained in [The FTC Rule, Section by Section](/docs/building-blocks/reviews-and-ratings#the-ftc-rule-section-by-section). What it catches in a practice:
 
-| Section | What it prohibits | The practice version |
-| --- | --- | --- |
-| **465.2** | Fake or false reviews and testimonials, including AI-generated | A practice writing reviews for itself, or a marketing agency "seeding" its listing |
-| **465.4** | Buying reviews: incentives conditioned on sentiment | "Leave us a five-star review for a free whitening"; any incentive offered only to happy patients |
-| **465.5** | Undisclosed insider reviews; managers soliciting reviews from staff and family without disclosure | Hygienists, the office manager's relatives and the dentist's friends reviewing the practice without saying so |
-| **465.6** | Company-controlled review sites presented as independent | A "best dentists in town" site the practice or its marketing vendor runs |
-| **465.7** | Suppression through legal threats, intimidation or false accusations; misrepresenting displayed reviews as all or most | Threatening a patient with a lawsuit to take down a review; a curated testimonials page presented as complete |
+| Section | The practice version |
+| --- | --- |
+| **465.2,** fake reviews | A practice writing reviews for itself, or a marketing agency "seeding" its listing |
+| **465.4,** bought sentiment | "Leave us a five-star review for a free whitening"; any incentive offered only to happy patients |
+| **465.5,** insiders | Hygienists, the office manager's relatives and the dentist's friends reviewing the practice without saying so |
+| **465.6,** controlled review sites | A "best dentists in town" site the practice or its marketing vendor runs |
+| **465.7,** suppression | Threatening a patient with a lawsuit to take down a review; a curated testimonials page presented as complete |
 
 Two health care notes. The rule's neutral criteria for withholding reviews from a business's own site include reviews that contain "the personal information or likeness of another individual" (465.7(b)(1)(iii)), which gives a practice hosting reviews a lawful reason to withhold a review in which a patient names another patient. And patient testimonials on a practice's own site raise HIPAA as well: using a patient's name, photo or story to promote the practice is a use of PHI outside treatment, payment and operations, which takes the patient's written authorization ([Signatures and Consent](/books/health-tech/digital-intake-and-forms#signatures-and-consent)).
 
@@ -84,7 +80,7 @@ Three of the four are dental practices and the fourth a psychiatric practice. Th
 
 ## Gag Clauses and the Consumer Review Fairness Act
 
-Some practices once put clauses in new-patient paperwork prohibiting negative reviews or assigning the patient's copyright in any review to the practice so it could demand takedowns. The Consumer Review Fairness Act (15 USC 45b, enacted December 14, 2016) voids form-contract provisions that restrict a consumer's reviews, impose penalties or fees for them, or require transferring intellectual property in review content (a non-exclusive license is allowed), and makes offering such a contract unlawful, enforceable by the FTC and state attorneys general. The act keeps the business's ability to bar or remove content that discloses "personnel and medical files" and similar private information, trade secrets and unlawful content. For a forms product: no template in the intake packet should contain a review restriction, and a template library is where one would hide ([The Intake Packet](/books/health-tech/digital-intake-and-forms#the-intake-packet)). State dental and medical boards also have rules on testimonials and advertising, which vary by state and which I haven't surveyed here. <!-- source-gap: state-board-testimonial-rules | missing | state dental, medical and veterinary board rules on patient testimonials and reviews in advertising | closes with: a survey of state board advertising rules or the boards' own regulations | checked: 2026-12-14 -->
+Some practices once put clauses in new-patient paperwork prohibiting negative reviews or assigning the patient's copyright in any review to the practice so it could demand takedowns. The Consumer Review Fairness Act voids such terms in form contracts and makes offering them unlawful ([The Law](/docs/building-blocks/reviews-and-ratings#the-law)). It keeps the business's ability to bar or remove content that discloses "personnel and medical files" and similar private information. For a forms product: no template in the intake packet should contain a review restriction, and a template library is where one would hide ([The Intake Packet](/books/health-tech/digital-intake-and-forms#the-intake-packet)). State dental and medical boards also have rules on testimonials and advertising, which vary by state and which I haven't surveyed here. <!-- source-gap: state-board-testimonial-rules | missing | state dental, medical and veterinary board rules on patient testimonials and reviews in advertising | closes with: a survey of state board advertising rules or the boards' own regulations | checked: 2026-12-14 -->
 
 ## Listings and Health Directories
 
@@ -170,7 +166,7 @@ CREATE TABLE review_replies (
 Notes on the sketch:
 
 - **The request records what was offered,** to whom and under which eligibility rule, so the practice can show that every patient got the same sites and that no link depended on a rating answer. `rating_asked_first` exists so a flow that asks first can be audited for exactly that.
-- **Eligibility is visit-based.** Rules look at the appointment (completed, not disputed, not too recent a request), versioned, never at a predicted or asked sentiment.
+- **Eligibility is visit-based.** Rules look at the appointment (completed, with no request too recent), versioned, never at a predicted or asked sentiment.
 - **The patient link on a review is internal.** Staff may want to know who wrote a review to follow up privately; `internal_patient_id` is PHI kept inside the practice's system, never fed to a reply drafter and never shown in any public surface.
 - **Replies need a named approver.** Every posted reply has `approved_by`, and the PHI check (names, dates, procedures, conditions, appointment and billing words, anything from the patient's record) runs before approval; a model may draft, but only a person posts.
 - **Listings are facts to reconcile.** `listed_facts` against the location's own record shows drift, and `solicit_reviews` keeps request flows away from sites that forbid asking.
@@ -199,11 +195,7 @@ Notes on the sketch:
 **Regulation and enforcement**
 
 - [Cornell LII: 16 CFR part 465](https://www.law.cornell.edu/cfr/text/16/part-465), the FTC's rule on consumer reviews and testimonials, by section
-- [Cornell LII: 16 CFR 465.4](https://www.law.cornell.edu/cfr/text/16/465.4), incentives conditioned on review sentiment
-- [Cornell LII: 16 CFR 465.5](https://www.law.cornell.edu/cfr/text/16/465.5), insider reviews and solicitation from employees and relatives
 - [Cornell LII: 16 CFR 465.7](https://www.law.cornell.edu/cfr/text/16/465.7), review suppression, displayed-review misrepresentation and the neutral criteria
-- [FTC: Final rule banning fake reviews and testimonials (August 14, 2024)](https://www.ftc.gov/news-events/news/press-releases/2024/08/federal-trade-commission-announces-final-rule-banning-fake-reviews-testimonials), the rule's announcement
-- [FTC: Warning letters to ten businesses (December 2025)](https://ftc.gov/business-guidance/blog/2025/12/warning-letter-or-ten-businesses-comply-ftcs-consumer-review-rule), the December 22, 2025 letters and the $53,088 penalty level
 - [Cornell LII: 15 USC 45b](https://www.law.cornell.edu/uscode/text/15/45b), the Consumer Review Fairness Act and its exceptions
 - [HHS OCR: Elite Dental Associates](https://www.hhs.gov/hipaa/for-professionals/compliance-enforcement/agreements/elite/index.html), $10,000 for disclosures in replies on Yelp, announced October 2, 2019
 - [HHS OCR: Dr. U. Phillip Igbinadolor, D.M.D. & Associates](https://www.hhs.gov/hipaa/for-professionals/compliance-enforcement/agreements/upi/index.html), a $50,000 civil money penalty for PHI posted in response to a negative review

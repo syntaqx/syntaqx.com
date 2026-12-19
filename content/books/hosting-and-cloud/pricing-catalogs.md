@@ -63,7 +63,7 @@ Most prices are flat: a unit price times the quantity. The rest take one of a fe
 | **Package** | Price per block, partial blocks rounded up | n/a | n/a | Hetzner traffic overage in 100 MB blocks; credit packs |
 | **Capped** | Flat until a period ceiling per resource | n/a | n/a | DigitalOcean's 672-hour Droplet cap, Linode and Hetzner monthly caps |
 
-Under volume pricing, Stripe notes, "the total might decrease": 5 units cost $35 but 6 cost $39 at the lower rate, while 10 units cost $65 and 11 cost $66. Infrastructure providers almost always choose graduated tiers for that reason, because a customer should never save money by using more.
+Under volume pricing, Stripe notes, "the total might decrease." These tiers are too shallow for that (10 units cost $65 and 11 cost $66), but steeper ones have a cliff ([Quantity Breaks](/docs/money/price-lists-and-quotes#quantity-breaks-volume-or-graduated)). Infrastructure providers almost always choose graduated tiers for that reason, because a customer should never save money by using more.
 
 **A graduated example from a live catalog.** Azure's Retail Prices API lists Service Bus Standard messaging operations in East US as four rows of the same meter, distinguished by `tierMinimumUnits`: 0 at $0.00, 13 at $0.80, 100 at $0.50 and 2,500 at $0.20, all per million operations and all effective since August 15, 2017, plus the $10 monthly base unit. The tier boundaries are the lower bounds of each band, in millions. A month of 300 million operations prices at 13 million free, 87 million at $0.80 ($69.60) and 200 million at $0.50 ($100.00): $169.60 of operations. The same API lists brokered connections with their own graduated tiers starting after 1,000 free.
 

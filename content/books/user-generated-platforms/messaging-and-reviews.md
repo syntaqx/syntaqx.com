@@ -10,7 +10,7 @@ tags = ["marketplaces", "messaging", "reviews", "reputation", "off-platform"]
 
 Strangers transact on a marketplace because of two things it keeps: the conversation and the reputation. The conversation is how a guest asks whether the RV has a generator, how a host explains the propane valve, how both agree that the late return is fine; when something goes wrong it's the only record of what was promised. The reputation is the accumulated answer to "did this go well last time," written by people who were there, and it decides who gets booked next. Both are user-generated content with the problems of any: abuse, spam, fakes, coercion and moderation. Both also carry the marketplace's biggest commercial threat, because the easiest way for two people who trust each other to skip the platform's fee is to exchange phone numbers in a message.
 
-This chapter extends `bookings` and `listings` from [The Core Data Model](/books/user-generated-platforms/platform-business#the-core-data-model). Product reviews on a store or a retailer, where only the buyer reviews and brands syndicate them, are the Commerce volume's [Reviews & Ratings](/books/commerce/reviews-and-ratings). Chat infrastructure in general (gateways, presence, storage at scale) is [Real-Time Chat](/books/user-generated-platforms/real-time-chat#the-gateway); the moderation machinery is the playbook's [Trust & Safety](/docs/building-blocks/trust-and-safety).
+This chapter extends `bookings` and `listings` from [The Core Data Model](/books/user-generated-platforms/platform-business#the-core-data-model). Product reviews on a store or a retailer, where only the buyer reviews and brands syndicate them, are the Commerce volume's [Reviews & Ratings](/books/commerce/reviews-and-ratings). Requests, scoring, moderation and the law for any kind of review are the playbook's [Reviews & Ratings](/docs/building-blocks/reviews-and-ratings). Chat infrastructure in general (gateways, presence, storage at scale) is [Real-Time Chat](/books/user-generated-platforms/real-time-chat#the-gateway); the moderation machinery is the playbook's [Trust & Safety](/docs/building-blocks/trust-and-safety).
 
 ## How the Platforms Do It
 
@@ -94,16 +94,7 @@ Reviews attract every kind of manipulation: hosts reviewing themselves from seco
 
 ### The FTC Consumer Reviews and Testimonials Rule
 
-The FTC's rule (16 CFR Part 465), effective October 21, 2024, prohibits, among other things:
-
-- **Fake or false reviews and testimonials** (writing, selling or buying them, including brokering).
-- **Buying reviews conditioned on sentiment:** incentives for reviews that must be positive or negative. Incentives for reviews as such aren't banned.
-- **Undisclosed insider reviews** from employees, executives and others with a material relationship.
-- **Company-controlled review sites** presented as independent.
-- **Review suppression** through false accusations, intimidation or unfounded legal threats.
-- **Fake social media indicators** such as bot followers, where the business knew or should have known.
-
-For a marketplace two parts matter most. First, the rule has a hosting exception: a business that merely hosts consumer reviews isn't liable for them unless it wrote them or bought reviews it knew or should have known were fake. The exception doesn't require screening, but reviews the platform features in its marketing become testimonials and lose it. Second, the rule reaches the platform's users who are businesses. A host or seller who pays for positive reviews, conditions a refund on a good one, or threatens a reviewer is a violator, and the platform's own records (messages, reviews, refunds) are where it shows. Courts may impose civil penalties for knowing violations; the rule creates no private right of action.
+The FTC's rule (16 CFR Part 465) bans fake reviews, incentives conditioned on sentiment, undisclosed insider reviews, controlled review sites and suppression by threat or by display; its sections, penalties and cases are in [The FTC Rule, Section by Section](/docs/building-blocks/reviews-and-ratings#the-ftc-rule-section-by-section). For a marketplace two parts matter most. First, the rule has a hosting exception: a business that merely hosts consumer reviews isn't liable for them unless it wrote them or bought reviews it knew or should have known were fake. The exception doesn't require screening, but reviews the platform features in its marketing become testimonials and lose it. Second, the rule reaches the platform's users who are businesses. A host or seller who pays for positive reviews, conditions a refund on a good one, or threatens a reviewer is a violator, and the platform's own records (messages, reviews, refunds) are where it shows. The rule creates no private right of action.
 
 The system consequences:
 
@@ -281,7 +272,7 @@ Design decisions behind it:
 
 **Law and regulation**
 
-- [FTC: Consumer Reviews and Testimonials Rule, questions and answers](https://www.ftc.gov/business-guidance/resources/consumer-reviews-testimonials-rule-questions-answers), the October 21, 2024 effective date, the prohibited practices, the hosting exception and its limits, civil penalties, no private right of action
+- [FTC: Consumer Reviews and Testimonials Rule, questions and answers](https://www.ftc.gov/business-guidance/resources/consumer-reviews-testimonials-rule-questions-answers), the prohibited practices, the hosting exception and its limits, no private right of action
 - [15 U.S.C. 45f: INFORM Consumers Act](https://www.law.cornell.edu/uscode/text/15/45f), the suspicious-activity reporting channel on high-volume sellers' listings
 
 **Platform documentation**

@@ -49,7 +49,7 @@ The three models differ in what is tracked and what ends:
 
 The hyperscalers combine them: AWS's free plan is a credit grant, a trial clock and a set of always-free allowances on one account, with the clock ending at the earlier of six months or a zero balance. So the model needs the three pieces separately: the allowance is a plan term, the clock is a subscription period, and the balance is a grant. A design that keeps one "free tier" flag on the account can't express "the trial ended but the always-free VM keeps running," which Oracle and Google both promise.
 
-Trial restrictions are where the fraud controls live. Google's trial forbids GPUs, Marketplace purchases, quota increases and Windows Server VMs; Azure's free account requires a pay-as-you-go upgrade before quota increases; AWS's free plan blocks "some services that large enterprises typically use"; Railway restricts outbound network until verification. Each is a quota or a permission ceiling that the conversion lifts, so in the model they are `quotas` rows with `source = 'risk'` that end when the plan changes, not code paths that check a flag.
+Trial restrictions are where the fraud controls live. Google's trial forbids GPUs, Marketplace purchases, quota increases and Windows Server VMs; Azure's free account requires a pay-as-you-go upgrade before quota increases; AWS's free plan blocks "some services that large enterprises typically use"; Railway restricts outbound network until verification. Each is a quota or a permission ceiling that the conversion lifts, so in the model they are `quotas` rows with `source = 'risk'` that end when the plan changes, not code paths that check a flag ([Entitlements & Plan Limits](/docs/building-blocks/entitlements#trials)).
 
 How a trial converts is a separate legal question. Google states that there are no automatic charges; Azure and AWS require an explicit upgrade; Railway and Fly.io require a card to continue. A trial that converts to a paid subscription without a new affirmative act is an automatic renewal under state law, and [Subscriptions, Renewals & Cancellation Law](/books/hosting-and-cloud/renewals-and-cancellation-law) owns the rules ([The Law of Automatic Renewal](/docs/money/subscriptions#the-law-of-automatic-renewal)).
 
@@ -118,7 +118,7 @@ Microsoft's online services SLA adds a cross-chapter rule: its service levels do
 
 ## Fraud Exposure
 
-A free account is a bet that the person behind it will become a customer, and the people least likely to are the ones who signed up to take the credit. The terms show what providers have learned:
+A free account is a bet that the person behind it will become a customer, and the people least likely to are the ones who signed up to take the credit ([Design Offers That Aren't Worth Farming](/docs/building-blocks/abuse-and-account-takeover#design-offers-that-aren-t-worth-farming)). The terms show what providers have learned:
 
 - **Mining is named in the terms.** AWS's promotional credit terms exclude "any Services for mining for cryptocurrency," DigitalOcean's exclude mining, and Google's trial prohibits it outright.
 - **One account per person, enforced through payment.** Google requires never having been a paying customer and never having had a trial, a card or other payment method, and an authorization hold of $0 to $1; Azure requires a phone number, a non-prepaid card and one free account per customer; DigitalOcean requires a payment method before resources; Railway verifies through GitHub account history.

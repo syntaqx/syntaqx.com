@@ -3,7 +3,7 @@ title = "Trust & Safety"
 description = "Moderation for any product where people post, chat or trade: policies, report queues, automated detection with review, penalties, appeals and reporting duties."
 category = "Building Blocks"
 aliases = ["security/trust-and-safety"]
-order = 473
+order = 476
 tags = ["security", "trust-and-safety", "moderation", "abuse", "child-safety", "audit"]
 +++
 
@@ -129,7 +129,7 @@ CREATE TABLE penalties (
 
 Enforcement reads penalties where they matter (sign-in, posting, messaging, joining a session), not just in the moderation console, caching briefly with explicit invalidation when a penalty starts or is revoked.
 
-Every ban invites evasion through new accounts, so a ban without links to devices, payment instruments and other signals is a speed bump. Linking accounts to one person is a [Matching & Merging](/docs/building-blocks/record-linkage) problem with the usual rule: link with evidence, review the uncertain middle, never merge two people because they share a household router.
+Every ban invites evasion through new accounts, so a ban without links to devices, payment instruments and other signals is a speed bump. Linking accounts to one person is a [Matching & Merging](/docs/building-blocks/record-linkage) problem with the usual rule: link with evidence, review the uncertain middle, never merge two people because they share a household router ([What Linked Accounts Prove](/docs/building-blocks/abuse-and-account-takeover#what-linked-accounts-prove)).
 
 ## Notices and Statements of Reasons
 

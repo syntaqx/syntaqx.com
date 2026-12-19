@@ -143,7 +143,7 @@ A metric's period date is local to the business: a sale at 23:30 in Chicago belo
 
 ### Reconcile to the Source
 
-A metric is only as complete as its pipeline. Check daily that the warehouse's counts (completed orders, payments, active subscriptions) match the source system's totals for the same business date; a gap means dropped or duplicated changes, caught before a payout uses the number.
+A metric is only as complete as its pipeline. Check daily that the warehouse's counts (completed orders, payments, active subscriptions) match the source system's totals for the same business date; a gap means dropped or duplicated changes, caught before a payout uses the number. Comparing two records in general, with tolerances and owned breaks, is [Reconciliation](/docs/money/reconciliation).
 
 The classic hole is deletes. Log-based CDC "can capture deletes" and needs no "Last Updated" column ([Debezium: Features](https://debezium.io/documentation/reference/stable/features.html)); a polling extract or a vendor connector's incremental sync without delete capture never learns a row is gone. A hard-deleted cancelled order then stays in the warehouse as live, and the completion rate quietly rises. When syncing from a system you don't control, check per table whether deletes are captured, and where they aren't, schedule periodic full re-imports to find what disappeared.
 

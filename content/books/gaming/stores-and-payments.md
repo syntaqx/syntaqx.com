@@ -276,7 +276,7 @@ The grants themselves go into the core `entitlements` and inventory tables with 
 
 A store transaction is money, and the questions about it come from finance, the stores, card networks and players:
 
-- **Did this purchase grant exactly once, and was it taken back when reversed?** One `store_transactions` row per store transaction ID, its state history from events, and the entitlement or ledger rows whose `source_ref` names it. A transaction that is `reversed` with live grants, or `acknowledged` with none, is a reconciliation break with an owner ([Reconciliation](/docs/money/payment-states#reconciliation)).
+- **Did this purchase grant exactly once, and was it taken back when reversed?** One `store_transactions` row per store transaction ID, its state history from events, and the entitlement or ledger rows whose `source_ref` names it. A transaction that is `reversed` with live grants, or `acknowledged` with none, is a reconciliation break with an owner ([Reconciliation](/docs/money/reconciliation)).
 - **What fee was expected, and what did the store take?** `store_fee_rate_id` names the published rate the estimate used; the store's report is the truth, and the difference is posted, not overwritten.
 - **Why was this purchase rejected?** Verification and fraud failures keep the store's response and the check that failed, so a player's "it charged me and gave me nothing" can be answered, and a store auto-refund can be told apart from an explicit revoke.
 - **What price and terms did the player see?** The offer and its price row in force at purchase time, and for EU link-outs the `link_token` that ties a purchase to the link that started it.

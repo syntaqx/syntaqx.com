@@ -74,7 +74,7 @@ An **agent** in advertising is software that acts in buying or selling systems o
 
 The Trade Desk's Q3 2026 release describes "new agentic AI capabilities" in Kokai Zuma and notes that "Olyzon launched an agentic orchestration platform, with agents live across DSPs including The Trade Desk". As of November 2026 the protocols are new, adoption is uneven, and which will become the industry's standard is not settled; what is settled is the shape of the records any of them needs.
 
-What an agent-facing platform has to build, whichever protocol it speaks:
+What an agent-facing platform has to build, whichever protocol it speaks, on top of the general rules in [Building for Agents](/docs/api-design/building-for-agents):
 
 - **Agent identity separate from user identity.** An agent acts for a principal (an advertiser, an agency, a publisher) and is authenticated as itself, with the principal's grant attached. Commerce's [Agent Identity and Access](/books/commerce/agentic-commerce#agent-identity-and-access) covers the store-side version; the playbook's [Identity Before Account Actions](/docs/building-blocks/ai-agents#identity-before-account-actions) is the rule.
 - **A mandate with limits, as data.** What the agent may do (create buys, change budgets, upload creatives), for which accounts, up to what spend per buy and in total, within what flight dates and products, until when. Actions outside the mandate are rejected or escalated, never executed.

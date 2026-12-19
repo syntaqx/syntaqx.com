@@ -134,7 +134,7 @@ Google Play's Payments policy requires Google Play's billing system for digital 
 
 The design consequences hold while the rules move:
 
-- **Keep entitlements on your server,** computed across store and web purchases, so the app can sell through the store, the web, or both without a rewrite. [Subscriptions](/docs/money/subscriptions#app-store-subscriptions) maps store subscriptions onto your billing states.
+- **Keep [entitlements](/docs/building-blocks/entitlements) on your server,** computed across store and web purchases, so the app can sell through the store, the web, or both without a rewrite. [Subscriptions](/docs/money/subscriptions#app-store-subscriptions) maps store subscriptions onto your billing states.
 - **Make the payment path per storefront a configuration,** not a code path baked into the release.
 - **No downloaded features.** Guideline 2.5.2 forbids downloading code "which introduces or changes features or functionality of the app"; [Mobile Releases](/docs/delivery/mobile-releases#over-the-air-updates-within-the-rules) covers what over-the-air updates may still do.
 - **Account deletion in the app,** sign-in only where it's needed, and Sign in with Apple wherever social login is offered, as above.

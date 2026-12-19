@@ -114,7 +114,7 @@ Mobile stores add their own rules. Apple's App Store Review Guideline 4.8 says a
 
 ## Account Security
 
-Game accounts are worth stealing: they hold purchased cosmetics, ranks that sell, and currency. They're attacked with credential stuffing, phishing and support social engineering, the same as any consumer account ([Authentication](/docs/security/authentication#credential-stuffing-and-enumeration)).
+Game accounts are worth stealing: they hold purchased cosmetics, ranks that sell, and currency. They're attacked with credential stuffing, phishing and support social engineering, the same as any consumer account ([Account Takeover, End to End](/docs/building-blocks/abuse-and-account-takeover#account-takeover-end-to-end)).
 
 The typical consumer setup offers a second factor by email code, a publisher's own mobile app or a standard authenticator app; Riot's support pages describe all three, with an option to ask for a code only every 30 days on a trusted device (page dated May 15, 2026).
 

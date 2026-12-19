@@ -3,7 +3,7 @@ title = "Rules as Data"
 description = "Policies that vary by jurisdiction, channel and date as versioned, sourced data: stages, final checks, precedence, stored deadlines and decision records."
 category = "Building Blocks"
 aliases = ["architecture/rules-as-data"]
-order = 454
+order = 455
 tags = ["architecture", "rules", "compliance", "configuration"]
 +++
 
@@ -83,7 +83,7 @@ Most-specific-wins is for values that *replace* rather than *limit*. It's wrong 
 
 ## Stages and Ordered Rules
 
-Some decisions are a sequence, each rule reading the last one's result. Pricing is the canonical case: list price, contract or member price, promotions, a rep's discount, tax. The trap every rule system hits is a rule whose condition depends on a value set in the same step: it may never fire. Salesforce CPQ runs price rules in four evaluation events (On Initialization, Before Calculate, On Calculate, After Calculate) with an order within each, and documents why: "Every condition is evaluated before any actions are taken in a given evaluation event" ([Salesforce Trailhead: Sequence Price Rules](https://trailhead.salesforce.com/content/learn/modules/price-rules-in-salesforce-cpq/sequence-price-rules-for-correct-calculations)).
+Some decisions are a sequence, each rule reading the last one's result. [Pricing](/docs/money/price-lists-and-quotes) is the canonical case: list price, contract or member price, promotions, a rep's discount, tax. The trap every rule system hits is a rule whose condition depends on a value set in the same step: it may never fire. Salesforce CPQ runs price rules in four evaluation events (On Initialization, Before Calculate, On Calculate, After Calculate) with an order within each, and documents why: "Every condition is evaluated before any actions are taken in a given evaluation event" ([Salesforce Trailhead: Sequence Price Rules](https://trailhead.salesforce.com/content/learn/modules/price-rules-in-salesforce-cpq/sequence-price-rules-for-correct-calculations)).
 
 The design that holds up:
 

@@ -31,7 +31,7 @@ Three patterns run through it:
 
 ## The Attack Paths
 
-The takeover sequence (get a credential, get past the second factor, make it stick, prepare the exit, move the value) is the same as at a bank ([Account Takeover](/books/banking-and-lending/account-takeover-and-scams#account-takeover)). Brokers and exchanges add their own versions of each step:
+The takeover sequence (get a credential, get past the second factor, make it stick, prepare the exit, move the value) is the same as at a bank ([Account Takeover](/books/banking-and-lending/account-takeover-and-scams#account-takeover)), and the general defenses are the playbook's ([Account Takeover, End to End](/docs/building-blocks/abuse-and-account-takeover#account-takeover-end-to-end)). Brokers and exchanges add their own versions of each step:
 
 - **Credential phishing and stuffing.** Look-alike login pages for exchanges, and passwords reused from other breaches; a rate-limiting and detection problem first ([Credential Stuffing and Enumeration](/docs/security/authentication#credential-stuffing-and-enumeration)).
 - **SIM swaps and port-outs.** An attacker persuades a carrier to move the victim's number, then receives the SMS codes. The FCC's 2023 order requires carriers to authenticate customers securely before redirecting a number and to notify them immediately of SIM change or port-out requests; the platform still treats SMS as the weakest factor it accepts and never as the only one for a withdrawal or a security change.

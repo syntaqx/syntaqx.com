@@ -175,7 +175,7 @@ Coding agents are now regular, unforgiving readers: when the README is wrong, an
 - **Same rules as every other doc:** in the repository, reviewed, owned, corrected when wrong. When an agent makes the same mistake twice, the fix is a line in this file.
 - **Good human docs are good agent docs.** Explicit commands, one home per fact and no tribal knowledge help both. An agent exposes a gap immediately, which makes it a useful test.
 
-What goes in the file, and how it fits with CI checks and escalation rules, is in [AI-Assisted Development](/docs/development/ai-assisted-development#standards-live-in-the-repo).
+What goes in the file, and how it fits with CI checks and escalation rules, is in [AI-Assisted Development](/docs/development/ai-assisted-development#standards-live-in-the-repo). Public docs that customers' agents read are covered in [Building for Agents](/docs/api-design/building-for-agents#docs-an-agent-can-use).
 
 ## Measuring Usefulness
 

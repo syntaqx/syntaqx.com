@@ -53,7 +53,7 @@ For the system, EDI is a reporting engine driven by claim events:
 1. A claim event (decision, first payment, rate change, suspension, closure) is recorded on the claim.
 2. The state's event table, for the version in effect on the event date, says whether it triggers a report, which transaction, and by when.
 3. The report is built from the claim, validated against the state's element requirements, and sent through the state's receiver or its data collection agent.
-4. The acknowledgment is matched back; rejections become tasks with the errors.
+4. The acknowledgment is matched back; rejections become tasks with the errors ([Reject the File or the Record](/docs/building-blocks/file-exchange#reject-the-file-or-the-record)).
 5. Late or rejected reports are tracked against the deadline, because states fine late filing and measure carriers' timeliness.
 
 ## Indemnity Benefits

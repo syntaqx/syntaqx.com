@@ -75,7 +75,7 @@ An **invoice** bills specific work: one visit, one period, one round, one stage 
 
 Rules that hold across vendors and accounting practice:
 
-- **An invoice is immutable once finalized.** Corrections are credit notes, voids and reissues, never edits, so a printed invoice and the database always agree.
+- **An invoice is immutable once finalized.** Corrections are [credit notes](/docs/money/payment-states#refunds-credits-and-adjustments), voids and reissues, never edits, so a printed invoice and the database always agree.
 - **Line items carry their origin.** A visit line points at the visit; a fee line at the policy that created it; a discount at the offer; an SLA credit at the work order that missed. That's what lets support answer "what is this charge."
 - **Payments are applied, not assigned.** A payment lands on the account and is applied to invoices by a rule, as [Payment States & Ledgers](/docs/money/payment-states#payments-are-applied-not-assigned) describes. The common default is oldest first: QuickBooks Online's mobile app, for example, applies a received payment to the oldest open invoice first, then the next oldest, leaving any excess unapplied. Override it when the customer names the invoice (a commercial remittance that lists invoice numbers, a portal payment against one invoice). Partial payments and credits make anything simpler wrong.
 - **Money is integers in minor units** ([Money](/docs/money/amounts)), with a rule for where the leftover cent of a divided price goes.

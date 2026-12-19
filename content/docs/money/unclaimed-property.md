@@ -3,7 +3,7 @@ title = "Unclaimed Property & Escheatment"
 nav_title = "Unclaimed Property"
 description = "Unclaimed property: what counts, dormancy and owner activity, which state, gift card exemptions, due diligence, NAUPA reports, audits and the data model."
 category = "Money"
-order = 809
+order = 811
 tags = ["payments", "unclaimed-property", "escheat", "compliance", "ledger"]
 +++
 

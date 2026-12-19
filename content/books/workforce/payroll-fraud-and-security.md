@@ -44,7 +44,7 @@ The controls that work, in the order they stop the fraud:
 
 - **Step-up authentication on the change.** A bank account change in a portal requires a fresh second factor, not just an active session ([Step-Up for Sensitive Actions](/docs/security/authentication#step-up-for-sensitive-actions)).
 - **Out-of-band verification for changes requested by message.** An administrator never changes an account because of an email; the employee makes the change in the portal, or the administrator confirms by calling a number already on file, which is IC3's "secondary channels."
-- **Notify the old contacts.** Every account change sends a notice to the employee's previous email and phone on file, not only the current ones, so a takeover that changed the email also gets seen.
+- **Notify the old contacts.** Every account change sends a notice to the employee's previous email and phone on file, not only the current ones ([Notices That Help](/docs/building-blocks/abuse-and-account-takeover#notices-that-help)).
 - **Lock destinations at approval.** A change after a run is approved applies to the next run, never the current one.
 - **Hold or split the first payroll to a new account.** A first deposit to a changed account within a few days of the check date goes to verification, or pays a small amount to the new account and the rest to the old one, or is paid by check.
 - **Watch the receiving side.** Several employees changing to accounts at the same bank, routing number or prepaid program in one week is a campaign, not a coincidence.
@@ -93,7 +93,7 @@ The control is a periodic master file review: every manager confirms their activ
 
 There are two portals and two kinds of takeover. **Employee self-service** takeovers redirect one paycheck, as above. **Administrator** takeovers are worse: an attacker in an employer's admin account can add workers, change any account, approve an off-cycle run and, in the extreme, change the employer's own funding account. ADP's alert describes the entry: credentials typed into a fake login page reached through a paid search ad. Credential stuffing (passwords reused from other breaches) is the other common route ([Credential Stuffing and Enumeration](/docs/security/authentication#credential-stuffing-and-enumeration)).
 
-The defenses are the playbook's authentication controls, applied with payroll's priorities:
+The defenses are the playbook's ([Account Takeover, End to End](/docs/building-blocks/abuse-and-account-takeover#account-takeover-end-to-end)), applied with payroll's priorities:
 
 - **Strong authentication for administrators by default:** passkeys or MFA required, not offered ([Passkeys First](/docs/security/authentication#passkeys-first), [Multi-Factor Authentication](/docs/security/authentication#multi-factor-authentication)).
 - **Recovery as hard as login.** Resetting an admin's MFA by a support call is the takeover; the recovery path needs the same verification as the original enrollment ([Recovery Is the Real Login](/docs/security/authentication#recovery-is-the-real-login)).

@@ -2,7 +2,7 @@
 title = "Sales Tax & VAT"
 description = "Indirect tax as data: a tax code per item, tax as a quote until the invoice finalizes, engines, exemptions, sourcing, US nexus and VAT on digital sales."
 category = "Money"
-order = 806
+order = 808
 tags = ["payments", "tax", "vat", "invoicing"]
 aliases = ["payments/sales-tax"]
 +++

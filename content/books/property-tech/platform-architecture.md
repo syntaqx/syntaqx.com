@@ -97,7 +97,7 @@ The industry's integrations come through five models that differ in who grants a
 | **API as a plan feature** | The customer buys API access with its plan and creates its own keys; no partnership for the customer's own integrations | AppFolio's Database API (read-only on Plus, read and write on Max); Buildium's Open API on Premium; Rent Manager's API and read-only Open Access |
 | **AI connectors** | An MCP server that an AI client connects to with the user's own sign-in, so the model sees what the user may see | Yardi's Virtuoso Connector, on Anthropic's marketplace since February 2026; RealPage's Lumina Connect, "user permissioned and authenticated" |
 
-Two more paths sit beside them: **nightly files** and **data shares** (Data Out, below). A third-party integrator notes that with the large suites "many integrations end up as CSV or XML files dropped on an SFTP server overnight," and RealPage's Registered Vendor track says some integrations "require configuration of an SFTP process."
+Two more paths sit beside them: **nightly files** ([File & Batch Exchange](/docs/building-blocks/file-exchange)) and **data shares** (Data Out, below). A third-party integrator notes that with the large suites "many integrations end up as CSV or XML files dropped on an SFTP server overnight," and RealPage's Registered Vendor track says some integrations "require configuration of an SFTP process."
 
 ### Licensed interfaces
 

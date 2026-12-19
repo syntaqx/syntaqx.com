@@ -2,7 +2,7 @@
 title = "Scheduling & Availability"
 description = "Booking people, rooms and equipment: working hours, availability with buffers and travel, slots, recurrence, time zones, calendar sync, no-shows and waitlists."
 category = "Building Blocks"
-order = 469
+order = 471
 tags = ["architecture", "scheduling", "availability", "booking", "calendars", "time-zones"]
 +++
 

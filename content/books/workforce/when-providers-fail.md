@@ -144,7 +144,7 @@ Design notes:
 - **Every deposit carries the agency's reference.** The EFT trace number on `remittances` is what the employer matches in EFTPS; a remittance without one isn't confirmed.
 - **Invite the employer into the check.** A screen that lists each deposit with its EFT number and asks the employer to confirm it in their own EFTPS account turns the IRS's advice into a workflow; `deposit_verifications` records the answer.
 - **Compare with the agency, not with yourself.** `independent_tax_checks` reads what the agency shows (a transcript under an 8821, a state portal, a notice) and compares it with what the provider recorded; agreement with the provider's own ledger proves nothing about the agency's.
-- **Past-due impounds page someone.** The query above is an alert with an owner, run daily, and an employer whose deposit is late hears from the provider before the IRS ([Reconciliation](/docs/money/payment-states#reconciliation)).
+- **Past-due impounds page someone.** The query above is an alert with an owner, run daily, and an employer whose deposit is late hears from the provider before the IRS ([Reconciliation](/docs/money/reconciliation)).
 - **Changes to where money goes are audited and dual-controlled.** Settlement accounts, collection accounts and processor routing are configuration with an approval trail, and a file whose settlement instructions differ from the configured ones doesn't leave the building ([Audit Trails](/docs/building-blocks/audit-trails#make-it-tamper-evident)).
 
 ## Auditing

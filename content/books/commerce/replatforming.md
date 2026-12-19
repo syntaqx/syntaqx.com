@@ -105,7 +105,7 @@ A subscription business moves its subscribers or loses them. Each subscription h
 
 ## Reviews
 
-Reviews move to the new platform or review app with their original ratings, text, media, dates, reviewer names as displayed and verified-purchase status, linked to the migrated products through the crosswalk in `record_mappings` ([Reviews & Ratings](/books/commerce/reviews-and-ratings#how-to-build-it), where imported reviews carry `source = 'imported'`). The content doesn't change in transit. Dropping the negative ones during a migration is review suppression, which the FTC's rule treats as misrepresenting the reviews that remain ([Fake Reviews and the FTC Rule](/books/commerce/reviews-and-ratings#fake-reviews-and-the-ftc-rule)). Marking imported reviews "verified" when the new system can't verify them misstates what the badge means.
+Reviews move to the new platform or review app with their original ratings, text, media, dates, reviewer names as displayed and verified-purchase status, linked to the migrated products through the crosswalk in `record_mappings` ([Reviews & Ratings](/books/commerce/reviews-and-ratings#how-to-build-it), where imported reviews carry `source = 'imported'`). The content doesn't change in transit. Dropping the negative ones during a migration is review suppression, which the FTC's rule treats as misrepresenting the reviews that remain ([The FTC Rule, Section by Section](/docs/building-blocks/reviews-and-ratings#the-ftc-rule-section-by-section)). Marking imported reviews "verified" when the new system can't verify them misstates what the badge means.
 
 ## URLs, Redirects and SEO
 

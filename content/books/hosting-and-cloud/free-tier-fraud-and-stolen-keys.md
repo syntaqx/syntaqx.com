@@ -37,7 +37,7 @@ Four responses, in rising order of cost to honest users: **terms** that make the
 
 A free tier is a marketing budget that attackers can spend. The attack is volume: many accounts, each staying under the limits, created with disposable email addresses, prepaid or stolen cards, and rotating IPs. What they run is whatever converts to money or to cover: miners, proxies and VPN exits, spam relays, scanners, phishing pages on the provider's trusted domain, and bots for other platforms' sign-up flows. The fraud shows up in the provider's own numbers as accounts that never convert and resources that run at full utilization from minute one.
 
-The controls, from cheapest to most intrusive:
+The general approach to farmed signups is in [Fake and Bulk Signups](/docs/building-blocks/abuse-and-account-takeover#fake-and-bulk-signups). The controls for compute, from cheapest to most intrusive:
 
 - **Make the free offer smaller where abuse concentrates.** Allowances by product, not one pool of credits that can buy GPUs; outbound mail blocked by default; no GPU or large instance types on trial accounts. AWS's 2025 change moved new accounts to a time-boxed credit plan that expires and then deletes the account if not upgraded, which caps the value of a farmed account.
 - **Verify at sign-up in proportion to what the account can do.** A card check, a phone check, or both; stronger checks before quota increases. The quotas a new account gets are the real limit, so they belong to the risk system, not only the capacity planner.
