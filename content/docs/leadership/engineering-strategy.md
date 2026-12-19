@@ -3,7 +3,7 @@ title = "Engineering Strategy & Planning"
 nav_title = "Strategy & Planning"
 description = "Engineering strategy as diagnosis, guiding policy and coherent action, kept short and current, and the plan it drives: capacity, headcount, budget, the board."
 category = "Leadership"
-order = 1310
+order = 150
 tags = ["leadership", "strategy", "planning", "budget", "headcount"]
 +++
 

@@ -3,7 +3,7 @@ title = "Security Headers & CSP"
 description = "The response headers every site should send, a strict Content Security Policy, and how to roll CSP out safely with Report-Only mode before enforcing it."
 category = "Security"
 part = "Application Security"
-order = 713
+order = 834
 tags = ["security", "csp", "headers", "browser"]
 +++
 

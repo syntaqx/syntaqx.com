@@ -4,7 +4,7 @@ nav_title = "Software Updates"
 description = "An updater that survives a hostile network: TUF's threat model, keys split by role, signed monotonic manifests, verified chunks and deltas, and staged rollout."
 category = "Security"
 part = "Application Security"
-order = 715
+order = 836
 tags = ["security", "updates", "signing", "supply-chain", "tuf"]
 +++
 

@@ -51,7 +51,7 @@ MAU(day)              = count(distinct accounts active on any of the 30 days end
 stickiness(day)       = DAU(day) / MAU(day)
 ```
 
-The "named list" is the general rule from [Active Users and Stickiness](/docs/telemetry/product-analytics#active-users-and-stickiness), which also explains why stickiness hides churn while new users arrive (Unity's glossary gives the same warning). In a game, failed logins, background launcher pings and push notifications that open the app for a second don't count; activity is a match started, a level loaded, a session longer than a threshold. Read stickiness beside the share of DAU that installed in the last seven days. Rolling MAU (30 days ending on each day) is smoother and comparable day to day; calendar MAU is what finance reports. Pick one per audience and name it.
+The "named list" is the general rule from [Active Users and Stickiness](/docs/product-analytics/analyzing-product-data#active-users-and-stickiness), which also explains why stickiness hides churn while new users arrive (Unity's glossary gives the same warning). In a game, failed logins, background launcher pings and push notifications that open the app for a second don't count; activity is a match started, a level loaded, a session longer than a threshold. Read stickiness beside the share of DAU that installed in the last seven days. Rolling MAU (30 days ending on each day) is smoother and comparable day to day; calendar MAU is what finance reports. Pick one per audience and name it.
 
 ## Retention and Cohorts
 
@@ -69,12 +69,12 @@ R_N(d)              = count(accounts in cohort(d) retained_N) / count(cohort(d))
 
 Four decisions turn this into a definition you can defend.
 
-- **Exact day or unbounded.** The two variants and their trade-off are in [Cohorts and Retention Curves](/docs/telemetry/product-analytics#cohorts-and-retention-curves); exact-day is why the player in detail A, active on days 6 and 8, is not retained on day 7. Report exact-day retention as the headline, because it matches the vendors and partners you'll be compared with, and name the variant when you show the other.
+- **Exact day or unbounded.** The two variants and their trade-off are in [Cohorts and Retention Curves](/docs/product-analytics/analyzing-product-data#cohorts-and-retention-curves); exact-day is why the player in detail A, active on days 6 and 8, is not retained on day 7. Report exact-day retention as the headline, because it matches the vendors and partners you'll be compared with, and name the variant when you show the other.
 - **What is day zero.** The first gameplay day, not the install or account creation. A player who installs on Friday and first plays on Sunday is in Sunday's cohort, or every slow first launch looks like churn.
 - **Which day boundary.** UTC (as the vendors use) or the player's local day. A player in Sydney who plays every evening appears on two UTC dates some weeks and none on others. Whatever you choose, assign the date once in staging ([Assign the Business Date Once](/docs/data/data-pipelines#assign-the-business-date-once)) and never recompute it in a dashboard.
 - **Which accounts are in.** Bots, internal testers, banned cheaters and accounts merged into another are excluded by rule, with the rule in the definition. A ban wave on day 3 otherwise lowers D7 for reasons that have nothing to do with the game.
 
-**Cohort tables** put install days in rows and N in columns, where a bad patch shows up as a diagonal ([Cohorts and Retention Curves](/docs/telemetry/product-analytics#cohorts-and-retention-curves)). Segment cohorts by acquisition source, platform and country before comparing them, because a change in the marketing mix moves retention more than most game changes do.
+**Cohort tables** put install days in rows and N in columns, where a bad patch shows up as a diagonal ([Cohorts and Retention Curves](/docs/product-analytics/analyzing-product-data#cohorts-and-retention-curves)). Segment cohorts by acquisition source, platform and country before comparing them, because a change in the marketing mix moves retention more than most game changes do.
 
 ## Revenue: ARPDAU, ARPPU, Conversion and LTV
 
@@ -171,13 +171,13 @@ The histogram is collected on the client ([Crash, Performance and Network Teleme
 
 ## Experiments
 
-Running an experiment on a live game (variants delivered through remote config, mutually exclusive audiences, no balance tests in ranked queues, prices reviewed first) is in [Live Operations](/books/gaming/live-operations#experiments), and the method (sticky hashed assignment, sample size, no peeking) is general, in [Experimentation & A/B Testing](/docs/telemetry/experimentation). This section is the readout: what a game measures, and what makes the result wrong.
+Running an experiment on a live game (variants delivered through remote config, mutually exclusive audiences, no balance tests in ranked queues, prices reviewed first) is in [Live Operations](/books/gaming/live-operations#experiments), and the method (sticky hashed assignment, sample size, no peeking) is general, in [Experimentation & A/B Testing](/docs/product-analytics/experimentation). This section is the readout: what a game measures, and what makes the result wrong.
 
-- **The unit is the account,** so a player sees the same variant on every device and platform, with the assignment recorded server-side in `experiment_assignments` below ([Randomization Units and Assignment](/docs/telemetry/experimentation#randomization-units-and-assignment)). My default is to analyze from first exposure (the first session that reached the screen or rule the change touches, logged the same way in control, where nothing changed), not from assignment, so players who never got there don't dilute the effect. Exposure logged only in the treatment arm compares two different populations.
-- **Crashes cause mismatches.** PlayFab Experiments flags a split that is "way off," "often caused by a treatment causing crashes or affecting logging" ([Sample Ratio Mismatch](/docs/telemetry/experimentation#sample-ratio-mismatch)). A mismatch is a bug alarm, read before any result.
-- **Game guardrails:** crash rate, frame time, queue time and refunds on every experiment ([Guardrail Metrics](/docs/telemetry/experimentation#guardrail-metrics)). A store layout that raises conversion and doubles the crash rate on low-end phones is a loss.
+- **The unit is the account,** so a player sees the same variant on every device and platform, with the assignment recorded server-side in `experiment_assignments` below ([Randomization Units and Assignment](/docs/product-analytics/experimentation#randomization-units-and-assignment)). My default is to analyze from first exposure (the first session that reached the screen or rule the change touches, logged the same way in control, where nothing changed), not from assignment, so players who never got there don't dilute the effect. Exposure logged only in the treatment arm compares two different populations.
+- **Crashes cause mismatches.** PlayFab Experiments flags a split that is "way off," "often caused by a treatment causing crashes or affecting logging" ([Sample Ratio Mismatch](/docs/product-analytics/experimentation#sample-ratio-mismatch)). A mismatch is a bug alarm, read before any result.
+- **Game guardrails:** crash rate, frame time, queue time and refunds on every experiment ([Guardrail Metrics](/docs/product-analytics/experimentation#guardrail-metrics)). A store layout that raises conversion and doubles the crash rate on low-end phones is a loss.
 - **Retention tests wait.** A D7 test counts only players who entered at least seven days ago, so it can't be read on day 3.
-- **Shared assignment changes the arithmetic.** When a change is assigned by party, region or server because players in one match share it ([Interference and Network Effects](/docs/telemetry/experimentation#interference-and-network-effects)), the cluster is the unit of analysis: compute variance over clusters, not players, or the readout claims significance it doesn't have.
+- **Shared assignment changes the arithmetic.** When a change is assigned by party, region or server because players in one match share it ([Interference and Network Effects](/docs/product-analytics/experimentation#interference-and-network-effects)), the cluster is the unit of analysis: compute variance over clusters, not players, or the readout claims significance it doesn't have.
 
 ## How to Build It
 
@@ -236,7 +236,7 @@ CREATE TABLE experiment_assignments (
 
 Two holes to close.
 
-- **Client events are late, duplicated and mistimed.** Mobile clients send on the next launch, sometimes days later, and a clock wound forward creates future activity. Deduplicate on the event ID ([Retries Without Double Counting](/docs/telemetry/collection#retries-without-double-counting)), bound the device time by the server's ([Two Clocks](/docs/telemetry/collection#two-clocks)), and rebuild a trailing window so late events land in the right cohort ([Late Data](/docs/telemetry/collection#late-data)).
+- **Client events are late, duplicated and mistimed.** Mobile clients send on the next launch, sometimes days later, and a clock wound forward creates future activity. Deduplicate on the event ID ([Retries Without Double Counting](/docs/product-analytics/collection#retries-without-double-counting)), bound the device time by the server's ([Two Clocks](/docs/product-analytics/collection#two-clocks)), and rebuild a trailing window so late events land in the right cohort ([Late Data](/docs/product-analytics/collection#late-data)).
 - **Reconcile money to the ledger.** Daily revenue in the mart matches the purchase ledger and the stores' reports for the same day, within a tolerance, before anyone reads ARPDAU ([Reconcile to the Source](/docs/data/data-pipelines#reconcile-to-the-source)).
 
 Metrics that feed money outside the company ([a revenue share](/docs/money/commissions-and-revenue-share) with a partner, a creator payout, a publisher royalty) get frozen periods and stamped versions ([Versions, Stamps and Frozen Periods](/docs/data/data-pipelines#versions-stamps-and-frozen-periods)).

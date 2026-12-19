@@ -4,7 +4,7 @@ nav_title = "Detection"
 description = "Logging that answers what an attacker touched and what left, keeping those logs out of reach, and the few detections worth waking someone up for."
 category = "Security"
 part = "Detection & Response"
-order = 726
+order = 847
 tags = ["security", "logging", "detection", "siem", "incident-response"]
 +++
 

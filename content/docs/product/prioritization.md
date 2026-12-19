@@ -22,10 +22,10 @@ A team can ship every output and move nothing. Acceptance criteria answer whethe
 Each bet names three kinds of number before anyone builds:
 
 - **The outcome metric.** The behavior that should change, for whom, from what baseline, by how much. "Customers rescheduling without calling support" with today's rate beside it, not "launch self-service rescheduling." It comes from the "How will we know it's better?" line of the [problem statement](/docs/product/problem-statements#what-a-problem-statement-holds).
-- **A leading indicator.** Most outcomes that matter (retention, revenue, churn) lag by months. Pick a signal visible within weeks that plausibly drives the lagging one: activation of the new flow, funnel completion, repeat use in the first week. [North-Star and Guardrail Metrics](/docs/telemetry/product-analytics#north-star-and-guardrail-metrics) covers how inputs relate to the number a product steers by.
-- **Guardrails.** What must not get worse while the outcome improves: support contacts, error rates, refunds, latency, another team's metric. A bet that hits its number by breaking a guardrail hasn't paid off; it moved the cost elsewhere. [Guardrail Metrics](/docs/telemetry/experimentation#guardrail-metrics) covers the standing set.
+- **A leading indicator.** Most outcomes that matter (retention, revenue, churn) lag by months. Pick a signal visible within weeks that plausibly drives the lagging one: activation of the new flow, funnel completion, repeat use in the first week. [North-Star and Guardrail Metrics](/docs/product-analytics/analyzing-product-data#north-star-and-guardrail-metrics) covers how inputs relate to the number a product steers by.
+- **Guardrails.** What must not get worse while the outcome improves: support contacts, error rates, refunds, latency, another team's metric. A bet that hits its number by breaking a guardrail hasn't paid off; it moved the cost elsewhere. [Guardrail Metrics](/docs/product-analytics/experimentation#guardrail-metrics) covers the standing set.
 
-With randomizable changes and enough traffic, an experiment is the cleanest proof; [Experimentation](/docs/telemetry/experimentation) covers when that works and when the numbers say it can't. When it can't, say so in the bet and decide what before-and-after evidence will count.
+With randomizable changes and enough traffic, an experiment is the cleanest proof; [Experimentation](/docs/product-analytics/experimentation) covers when that works and when the numbers say it can't. When it can't, say so in the bet and decide what before-and-after evidence will count.
 
 ## Cost of Delay
 
@@ -102,9 +102,9 @@ A bet is done when someone has checked whether the outcome moved, not when it sh
 
 - **Review date set with the bet.** When the leading indicator should show something, usually a few weeks after general availability, and again when the lagging metric should. [Release Stages](/docs/product/release-stages#ask-the-right-questions-at-each-stage) hands the question to product analytics at GA.
 - **Three possible verdicts.** It worked: keep it, and stop investing unless there's more to win. Moving but not enough: iterate, as a new bet with its own outcome metric. No movement, or a broken guardrail: kill it, and remove the code rather than maintain a feature nobody uses.
-- **Most bets miss.** That's normal; [Expect Small Effects](/docs/telemetry/experimentation#expect-small-effects) shows how small typical wins are even at companies that test everything. A team whose bets all succeed isn't measuring or isn't taking risks.
+- **Most bets miss.** That's normal; [Expect Small Effects](/docs/product-analytics/experimentation#expect-small-effects) shows how small typical wins are even at companies that test everything. A team whose bets all succeed isn't measuring or isn't taking risks.
 - **Credit the learning.** A bet that missed, was measured honestly and was killed cheaply is a good result. A feature shipped on time and never checked is the bad one.
-- **Look at the portfolio, too.** Once a quarter, read the bets together: hit rate, how far off the estimates were, which kind keeps missing. That calibrates the next round of cost-of-delay guesses. [Holdouts](/docs/telemetry/experimentation#holdouts) can check that a quarter of wins added up.
+- **Look at the portfolio, too.** Once a quarter, read the bets together: hit rate, how far off the estimates were, which kind keeps missing. That calibrates the next round of cost-of-delay guesses. [Holdouts](/docs/product-analytics/experimentation#holdouts) can check that a quarter of wins added up.
 
 ## A Bet, on One Page
 

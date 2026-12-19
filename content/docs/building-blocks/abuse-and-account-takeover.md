@@ -285,7 +285,7 @@ Fraud prevention is a legitimate reason to process personal data, and not an unl
 - **Prefer signals that identify less.** Apple's DeviceCheck stores two bits per device for a developer, and suggests using them to mark a device that has already taken a promotional offer ([Apple: DeviceCheck](https://developer.apple.com/documentation/devicecheck)). That answers the trial question without a profile.
 - **Keep abuse data for abuse.** A device signal collected to stop takeovers must not reach marketing or pricing. Give it a separate store, its own access list and a short [retention window](/docs/building-blocks/data-retention#retention-windows).
 - **Be wary of sharing.** Shared blocklists spread your mistakes to companies the person can't appeal to. Share attack patterns freely, share facts about people only under a contract with correction and deletion terms, and treat a vendor's bad score as a reason to look, never as a verdict.
-- **Disclose it.** Say in the privacy notice that you use device and behavior data to prevent abuse, and which vendors receive it. [Consent & Privacy](/docs/telemetry/consent-and-privacy) covers the consent side.
+- **Disclose it.** Say in the privacy notice that you use device and behavior data to prevent abuse, and which vendors receive it. [Consent & Privacy](/docs/product-analytics/consent-and-privacy) covers the consent side.
 
 ## Running It as a Team
 

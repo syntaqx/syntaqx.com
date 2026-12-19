@@ -1,6 +1,6 @@
 // Consent gates time: a first page view with four purpose lanes, then the
 // lifetimes of an analytics identifier and of a refusal, and the variable
-// table. Embedded in content/docs/telemetry/consent-and-privacy.md.
+// table. Embedded in content/docs/product-analytics/consent-and-privacy.md.
 import { sheet, widthOf } from "../kit.mjs";
 
 const W1 = 6; // s, illustrative wait for a choice

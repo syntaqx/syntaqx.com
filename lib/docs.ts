@@ -40,8 +40,31 @@ export interface DocCategory {
   name: string;
   /** The section folder, also the category's anchor on /docs. */
   section: string;
+  /** The sidebar band it sits in; none for the playbook's start. */
+  band?: string;
   docs: DocData[];
 }
+
+/** The sidebar's bands and their section folders, in the order docs are numbered. */
+export const DOC_BANDS: Record<string, string[]> = {
+  "Plan & Lead": ["product", "development", "leadership"],
+  Build: [
+    "architecture",
+    "database",
+    "data-types",
+    "api-design",
+    "requests",
+    "frontend",
+    "building-blocks",
+    "money",
+  ],
+  Protect: ["security", "compliance"],
+  "Ship & Run": ["quality", "delivery", "observability", "operations"],
+  Measure: ["product-analytics", "data"],
+};
+
+const bandOf = (section: string) =>
+  Object.keys(DOC_BANDS).find((band) => DOC_BANDS[band].includes(section));
 
 /** Parse +++ TOML frontmatter */
 function parseTomlFrontmatter(fileContents: string): {
@@ -184,6 +207,7 @@ export function getDocsByCategory(): DocCategory[] {
   return Array.from(categoryMap.entries()).map(([name, docs]) => ({
     name,
     section: docs[0].section || "start-here",
+    band: bandOf(docs[0].section),
     docs,
   }));
 }

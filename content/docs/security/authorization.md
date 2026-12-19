@@ -3,7 +3,7 @@ title = "Authorization"
 description = "Deciding what an authenticated caller may do: RBAC, ABAC and relationship-based models, where checks belong, object-level access, and testing deny-by-default."
 category = "Security"
 part = "Identity & Access"
-order = 708
+order = 829
 tags = ["security", "authorization", "access-control", "api"]
 +++
 

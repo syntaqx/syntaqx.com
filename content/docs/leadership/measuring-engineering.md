@@ -2,7 +2,7 @@
 title = "Measuring Engineering"
 description = "Engineering metrics that improve the system, not rank people: DORA, SPACE and DevEx, developer surveys, PR flow, and measuring AI-assisted work honestly."
 category = "Leadership"
-order = 1309
+order = 149
 tags = ["leadership", "metrics", "dora", "developer-experience"]
 +++
 

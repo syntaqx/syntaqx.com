@@ -92,7 +92,7 @@ Production code isn't the code you wrote. JavaScript is bundled and minified, An
 
 ### PII and Scrubbing
 
-Error events carry whatever was in scope: request bodies, headers, local variables, the user. The tracker becomes a personal data store unless designed not to be ([Sensitive Data](/docs/security/sensitive-data), [Consent & Privacy in Telemetry](/docs/telemetry/consent-and-privacy)).
+Error events carry whatever was in scope: request bodies, headers, local variables, the user. The tracker becomes a personal data store unless designed not to be ([Sensitive Data](/docs/security/sensitive-data), [Consent & Privacy in Telemetry](/docs/product-analytics/consent-and-privacy)).
 
 - **Scrub in the process first.** A `before_send` hook (or `beforeSend`) "can return a modified event object or `null`," so card numbers, tokens and free-text fields never leave the machine.
 - **Keep the SDK's PII collection off** unless a specific field is needed. Sentry is moving this flag from `sendDefaultPii` to a `data_collection` option with defaults it calls "more permissive," so read the defaults when upgrading.

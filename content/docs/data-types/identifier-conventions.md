@@ -2,7 +2,7 @@
 title = "Identifier Conventions"
 description = "What identifiers are, why UUID v7 is my default and v4 used to be, and when integers, other UUIDs, ULIDs, Snowflakes, ObjectIds or short codes fit better."
 category = "Common Data Types"
-order = 102
+order = 262
 tags = ["ids", "uuid", "ulid", "mongodb", "database"]
 aliases = ["identifier-conventions", "fundamentals/identifier-conventions"]
 +++

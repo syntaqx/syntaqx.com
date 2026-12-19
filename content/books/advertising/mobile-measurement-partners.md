@@ -98,10 +98,10 @@ The records that matter are the rejections. Adjust's rejected install and reattr
 The MMP receives device identifiers, IP addresses and in-app behavior from the advertiser's users and shares some of it with networks, so it is at the center of the app's privacy obligations:
 
 - **ATT.** On iOS, Apple's definition of tracking includes "advertising measurement purposes," with examples including a third-party SDK that combines user data across developers' apps "to target advertising or measure advertising efficiency"; device-level attribution across apps needs the user's permission; AdAttributionKit works without it.
-- **Consent before the SDK runs.** In the EU and UK, the MMP SDK runs only within the consent the user gave, the playbook's [Gating SDKs](/docs/telemetry/consent-and-privacy#gating-sdks) and [Consent Before Collection](/docs/telemetry/consent-and-privacy#consent-before-collection).
+- **Consent before the SDK runs.** In the EU and UK, the MMP SDK runs only within the consent the user gave, the playbook's [Gating SDKs](/docs/product-analytics/consent-and-privacy#gating-sdks) and [Consent Before Collection](/docs/product-analytics/consent-and-privacy#consent-before-collection).
 - **Opt-outs reach postbacks.** A user who opted out of sale or sharing under a US state law isn't the subject of a postback carrying identifiers to a network.
 - **Children.** Child-directed apps can't use these identifiers for advertising measurement without the parental consent the amended COPPA Rule requires ([The 2025 Amendments](/docs/compliance/childrens-privacy#the-2025-amendments)); [Children, Teens & Advertising](/books/advertising/children-and-teens) covers ad-specific rules.
-- **Retention.** Engagement logs (clicks with IP addresses and user agents) are needed only for the attribution windows and fraud analysis; keep them for that and truncate or drop identifiers after ([Pseudonymous Is Not Anonymous](/docs/telemetry/consent-and-privacy#pseudonymous-is-not-anonymous)).
+- **Retention.** Engagement logs (clicks with IP addresses and user agents) are needed only for the attribution windows and fraud analysis; keep them for that and truncate or drop identifiers after ([Pseudonymous Is Not Anonymous](/docs/product-analytics/consent-and-privacy#pseudonymous-is-not-anonymous)).
 
 ## How to Build It
 

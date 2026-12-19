@@ -1,12 +1,13 @@
 +++
-title = "Product Analytics"
+title = "Analyzing Product Data"
 description = "What product analytics answers and how: funnels, cohorts and retention curves, active users and stickiness, segments, attribution, north stars and pitfalls."
-category = "Telemetry & Analytics"
+category = "Product Analytics"
 order = 1254
 tags = ["analytics", "metrics", "retention", "funnels", "cohorts", "telemetry"]
+aliases = ["telemetry/product-analytics"]
 +++
 
-Product analytics turns a product's events into answers: how many came, how far they got, whether they came back, and which of them did better. It sits between [collecting events](/docs/telemetry/collection) and deciding what to build. The charts are easy; the failure is two teams reading the "same" retention chart built on two different definitions. The examples span a SaaS app, a store, a game, a field service platform and a banking app: the same five questions with different nouns.
+Product analytics turns a product's events into answers: how many came, how far they got, whether they came back, and which of them did better. It sits between [collecting events](/docs/product-analytics/collection) and deciding what to build. The charts are easy; the failure is two teams reading the "same" retention chart built on two different definitions. The examples span a SaaS app, a store, a game, a field service platform and a banking app: the same five questions with different nouns.
 
 ## The Questions It Answers
 
@@ -16,7 +17,7 @@ Almost every product analytics question is one of these:
 - **How far?** Of the people who started a flow (signup, checkout, onboarding, booking a visit, opening an account), what share finished each step. That is a funnel.
 - **Did they come back?** Of the people who started in a given week, what share was still active a week, a month, a quarter later. That is retention, measured on cohorts.
 - **Who?** Which segments (plan, platform, country, acquisition channel, device class) behave differently on any of the above.
-- **Why?** Which change, campaign or feature caused a difference. Analytics only suggests an answer; proving it takes a controlled experiment ([Experimentation & A/B Testing](/docs/telemetry/experimentation)), and understanding it takes [talking to users](/docs/product/discovery).
+- **Why?** Which change, campaign or feature caused a difference. Analytics only suggests an answer; proving it takes a controlled experiment ([Experimentation & A/B Testing](/docs/product-analytics/experimentation)), and understanding it takes [talking to users](/docs/product/discovery).
 
 Keeping the last one separate is the field's most useful discipline. Users of feature X retaining better than those who never touched it is correlation: the users who found X were probably more engaged to begin with.
 
@@ -92,7 +93,7 @@ A **north-star metric** is the one number a product team steers by. Amplitude, w
 
 Examples of the shape, not prescriptions: weekly active projects with at least two collaborators (SaaS), weekly purchasing customers (commerce), weekly players who complete a match (games), completed visits per active customer (field service), monthly customers who pay a bill through the app (fintech).
 
-**Guardrail metrics** must not get worse while the north star improves: refunds, support contacts, crash rate, unsubscribes, page latency, complaints, cancellations inside a cooling-off window. A notification change that lifts weekly actives and doubles unsubscribes has borrowed engagement from the future. Every metric review shows the north star with its guardrails, and every experiment checks them ([Guardrail Metrics](/docs/telemetry/experimentation#guardrail-metrics)).
+**Guardrail metrics** must not get worse while the north star improves: refunds, support contacts, crash rate, unsubscribes, page latency, complaints, cancellations inside a cooling-off window. A notification change that lifts weekly actives and doubles unsubscribes has borrowed engagement from the future. Every metric review shows the north star with its guardrails, and every experiment checks them ([Guardrail Metrics](/docs/product-analytics/experimentation#guardrail-metrics)).
 
 ## Tools: Vendors or the Warehouse
 
@@ -116,8 +117,8 @@ My default: **the warehouse is the source of truth for every metric that leaves 
 
 Funnels say *where* people drop off; a replay shows *why*. Session replay records the page's DOM changes and input events and plays them back as a video-like reconstruction; heatmaps aggregate clicks, taps and scroll depth across many sessions on one screen. Use them to watch the sessions behind a leaking funnel step, reproduce a reported bug, or spot rage clicks on something that looks clickable and isn't. They don't replace metrics, and nobody should watch replays at random to "find insights."
 
-- **Mask by default, unmask by exception.** Replay is the most sensitive telemetry a product collects: it captures whatever was on screen. Defaults differ: Sentry's replay SDK masks all text, masks input values and blocks media, "on the client, before it is sent to the server" ([Sentry: Session Replay privacy](https://docs.sentry.io/platforms/javascript/session-replay/privacy/)); PostHog's web SDK masks inputs but says "General text is not masked by default" ([PostHog: Session replay privacy controls](https://posthog.com/docs/session-replay/privacy)). Whatever the tool, I turn on full text masking, unmask specific static regions after review, and never record payment fields, messages or health data. More rules: [Collect Less](/docs/telemetry/consent-and-privacy#collect-less).
-- **Consent first.** Where consent is required, a replay SDK doesn't load until the person agrees, and withdrawal stops it ([Consent Before Collection](/docs/telemetry/consent-and-privacy#consent-before-collection)). Say in the privacy notice that sessions may be recorded.
+- **Mask by default, unmask by exception.** Replay is the most sensitive telemetry a product collects: it captures whatever was on screen. Defaults differ: Sentry's replay SDK masks all text, masks input values and blocks media, "on the client, before it is sent to the server" ([Sentry: Session Replay privacy](https://docs.sentry.io/platforms/javascript/session-replay/privacy/)); PostHog's web SDK masks inputs but says "General text is not masked by default" ([PostHog: Session replay privacy controls](https://posthog.com/docs/session-replay/privacy)). Whatever the tool, I turn on full text masking, unmask specific static regions after review, and never record payment fields, messages or health data. More rules: [Collect Less](/docs/product-analytics/consent-and-privacy#collect-less).
+- **Consent first.** Where consent is required, a replay SDK doesn't load until the person agrees, and withdrawal stops it ([Consent Before Collection](/docs/product-analytics/consent-and-privacy#consent-before-collection)). Say in the privacy notice that sessions may be recorded.
 - **Sample.** Recording every session costs money and multiplies what you hold. Sentry separates a session sample rate ("Complete sessions from the start, error or not") from an on-error rate that buffers the last 60 seconds in memory and uploads them only on an error ([Sentry: Session Replay](https://docs.sentry.io/platforms/javascript/session-replay/)). My default is a small session sample, error-triggered replays at full rate, and a short retention window for recordings.
 - **Restrict access.** Replays are personal data; viewing them is a logged permission, not something every analytics login gets.
 

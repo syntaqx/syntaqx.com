@@ -121,7 +121,7 @@ A trace is kept if any policy says keep. My default:
 
 - **Head-sample at the edge** at a rate the pipeline can always absorb, and **tail-sample after it** to keep every surviving error and slow trace, the combination OpenTelemetry's [sampling guide](https://opentelemetry.io/docs/concepts/sampling/) describes for high-volume systems.
 - **Keep everything for what's rare:** a canary, a new release, a pilot customer, a debug flag on a single request.
-- **Record the rate.** The probability sampler writes its threshold into `tracestate`'s OpenTelemetry entry (`ot=th:...`); weight any span-derived count by it, as with [sampling product events](/docs/telemetry/collection#sampling). Request and error rates come from metrics, never from counting sampled traces.
+- **Record the rate.** The probability sampler writes its threshold into `tracestate`'s OpenTelemetry entry (`ot=th:...`); weight any span-derived count by it, as with [sampling product events](/docs/product-analytics/collection#sampling). Request and error rates come from metrics, never from counting sampled traces.
 - **Make the request ID independent of sampling.** Every request still gets a `Request-Id` and its log lines, so a ticket can be followed through logs when its trace wasn't kept.
 
 ## Trace-Based Testing

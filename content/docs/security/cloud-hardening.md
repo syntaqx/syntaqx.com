@@ -3,7 +3,7 @@ title = "Cloud Account Hardening"
 description = "The day-one baseline for AWS, GCP and Azure: sealed root accounts, an organization with guardrails, an account per environment, central audit logs, posture."
 category = "Security"
 part = "Infrastructure"
-order = 716
+order = 837
 tags = ["security", "cloud", "aws", "gcp", "azure", "iam"]
 +++
 

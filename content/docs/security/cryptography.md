@@ -3,7 +3,7 @@ title = "Cryptography & TLS"
 description = "Crypto you configure, not build: TLS profiles, certificate automation for 47-day lifetimes, internal PKI, algorithms to retire and post-quantum first steps."
 category = "Security"
 part = "Threats & Data"
-order = 701
+order = 822
 tags = ["security", "cryptography", "tls", "certificates", "pki", "post-quantum"]
 +++
 

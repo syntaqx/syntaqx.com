@@ -10,7 +10,7 @@ tags = ["data", "analytics", "pipelines", "cdc", "warehouse"]
 
 Every company eventually asks questions its production database wasn't built to answer: revenue by cohort, conversion by channel, churn by plan. Whether analytics is trusted or a pile of dashboards nobody believes rarely depends on tools; it depends on treating the pipeline as software, with contracts, tests, owners and the ability to rebuild from scratch.
 
-Why analytics never queries production, and where read replicas stop helping, is in [Separating Production from Analytics](/docs/data/separating-production-and-analytics); which store to load into is in [Warehouses, Lakes & Lakehouses](/docs/data/warehouses-and-lakes). Client-sent product events follow [Event Design & Instrumentation](/docs/telemetry/event-design).
+Why analytics never queries production, and where read replicas stop helping, is in [Separating Production from Analytics](/docs/data/separating-production-and-analytics); which store to load into is in [Warehouses, Lakes & Lakehouses](/docs/data/warehouses-and-lakes). Client-sent product events follow [Event Design & Instrumentation](/docs/product-analytics/event-design).
 
 ## ELT, Not ETL
 

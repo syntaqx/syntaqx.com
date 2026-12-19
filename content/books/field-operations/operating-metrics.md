@@ -140,7 +140,7 @@ revenue_per_visit =
 
 Booking rate and the marketing numbers that feed the top of the sales funnel are in [Calls and Leads](#calls-and-leads) below.
 
-Door-to-door teams run a [funnel](/docs/telemetry/product-analytics#funnels) instead (SPOTIO lists doors knocked, contact rate, conversation to demo, demo to close and deal size). The rate that matters most is the one the funnel leaves out: the share of sales that are still paying customers after the first service and after a fixed window the business picks, because a sale that cancels early still cost the commission and the visit. [Sales Teams & Commissions](/books/field-operations/sales-teams-and-commissions) covers clawbacks against that number.
+Door-to-door teams run a [funnel](/docs/product-analytics/analyzing-product-data#funnels) instead (SPOTIO lists doors knocked, contact rate, conversation to demo, demo to close and deal size). The rate that matters most is the one the funnel leaves out: the share of sales that are still paying customers after the first service and after a fixed window the business picks, because a sale that cancels early still cost the commission and the visit. [Sales Teams & Commissions](/books/field-operations/sales-teams-and-commissions) covers clawbacks against that number.
 
 ## Calls and Leads
 
@@ -202,7 +202,7 @@ Report cost per booked job beside cost per lead: two sources with the same cost 
 
 ## Retention and Churn
 
-Stripe defines **subscriber churn rate** as churned subscribers in the past 30 days divided by active subscribers 30 days ago plus new subscribers in the past 30 days. FieldRoutes' **Cxl Rate** is cancelled subscriptions over active subscriptions per period, and its Retention Calendar groups cancellations by the period the subscription was added, which is a cohort view ([Cohorts and Retention Curves](/docs/telemetry/product-analytics#cohorts-and-retention-curves)).
+Stripe defines **subscriber churn rate** as churned subscribers in the past 30 days divided by active subscribers 30 days ago plus new subscribers in the past 30 days. FieldRoutes' **Cxl Rate** is cancelled subscriptions over active subscriptions per period, and its Retention Calendar groups cancellations by the period the subscription was added, which is a cohort view ([Cohorts and Retention Curves](/docs/product-analytics/analyzing-product-data#cohorts-and-retention-curves)).
 
 The definitions that work for field service:
 

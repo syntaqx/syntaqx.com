@@ -97,7 +97,7 @@ The general practice of feature flags (types, lifetimes, progressive rollout, cl
 
 ## Experiments
 
-An experiment is remote config with a control group: assign players to variants, give each variant different values, and compare outcomes. The statistics are general ([Experimentation & A/B Testing](/docs/telemetry/experimentation)), and the game-specific measurement (the account as the unit, crash-driven sample ratio mismatches, game guardrails, `experiment_assignments`) is in [Game Metrics](/books/gaming/game-metrics#experiments). What live ops owns is how a variant reaches the game:
+An experiment is remote config with a control group: assign players to variants, give each variant different values, and compare outcomes. The statistics are general ([Experimentation & A/B Testing](/docs/product-analytics/experimentation)), and the game-specific measurement (the account as the unit, crash-driven sample ratio mismatches, game guardrails, `experiment_assignments`) is in [Game Metrics](/books/gaming/game-metrics#experiments). What live ops owns is how a variant reaches the game:
 
 - **A variant is a config overlay.** It names config keys and values, layered over the published config version for the players assigned to it, so an experiment ships, pauses and ends through the same path as any config change, with the same schema checks.
 - **One owner per key.** Two experiments that override the same key at once interact; the config service refuses to start the second, which is the mechanical version of the mutually exclusive audiences managed platforms recommend.

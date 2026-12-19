@@ -346,7 +346,7 @@ Design notes:
 - **One row per awarded slot.** Search blocks, carousels of sponsored products and video pods sell several positions per auction; `auction_slots` holds each with its price, unit and basis. A single-slot exchange auction can skip it and use `auctions.clearing_cpm_micros`. Pods share the shape, and [Server-Side Ad Insertion & Ad Pods](/books/advertising/server-side-ad-insertion) adds what pods need beyond it (duration, competitive separation).
 - **A slot's price is not revenue until the unit happens.** A CPC auction's slot price is charged only on a click, and a click is validated before it bills ([Counting Impressions & Clicks](/books/advertising/counting-impressions-and-clicks)); revenue comes from billable events rolled into `delivery_daily`, never from `auction_slots`.
 - **The reserve is one value per auction.** `floor_cpm_micros` (hard) and `soft_reserve_micros` are on `auctions`, not on bids, so a per-buyer reserve has nowhere to live; `reserve_source` names the static rule or the model version that set a dynamic one.
-- **Logs are partitioned and sampled the way the core's are.** `auction_slots` is partitioned by hour like `auctions`; the MRC allows sampled reporting if the sample is disclosed and representative, and the retention period follows the longest dispute or audit window that applies ([Retention](/docs/telemetry/consent-and-privacy#retention)).
+- **Logs are partitioned and sampled the way the core's are.** `auction_slots` is partitioned by hour like `auctions`; the MRC allows sampled reporting if the sample is disclosed and representative, and the retention period follows the longest dispute or audit window that applies ([Retention](/docs/product-analytics/consent-and-privacy#retention)).
 
 ## Auditing
 

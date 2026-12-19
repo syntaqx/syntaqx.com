@@ -2,6 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { describe, it, expect } from "vitest";
 import {
+  DOC_BANDS,
   getAllBookChapters,
   getAllDocs,
   getDocBySlug,
@@ -151,6 +152,11 @@ describe("playbook docs", () => {
       if (titles.length > 1) expect(titles, name).not.toContain("");
       for (const title of titles) expect(navWidth(title), title).toBeLessThanOrEqual(NAV_MAX);
     }
+  });
+
+  it("numbers the sections in the order of the sidebar's bands", () => {
+    const sections = getDocsByCategory().map((c) => c.section);
+    expect(sections).toEqual(["start-here", ...Object.values(DOC_BANDS).flat()]);
   });
 
   it("gives every category its own anchor on /docs", () => {

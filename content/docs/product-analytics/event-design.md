@@ -2,14 +2,15 @@
 title = "Event Design & Instrumentation"
 nav_title = "Event Design"
 description = "What to track and why: questions before events, object_action names, properties and context, versioned schemas, tracking plans as code, and identity stitching."
-category = "Telemetry & Analytics"
+category = "Product Analytics"
 order = 1251
 tags = ["telemetry", "analytics", "events", "tracking-plan", "schemas", "identity"]
+aliases = ["telemetry/event-design"]
 +++
 
 Instrumentation usually starts as one `track()` call, added by whoever needed a number that week: which teams finish onboarding in a SaaS app, where a store's checkout loses people, which level players quit on. A few years later there are hundreds of event names, several spellings of "signed up", and a funnel nobody trusts.
 
-Bad instrumentation doesn't break the product; it breaks decisions, and nobody notices until two dashboards disagree in a planning meeting. My approach: start from questions, name and shape events by one convention, hold every event to a versioned schema, keep the tracking plan in the repository, and get identity right before the first dashboard. [Collecting Events](/docs/telemetry/collection) covers getting events off the device reliably, and [Consent & Privacy in Telemetry](/docs/telemetry/consent-and-privacy) covers what you may collect at all.
+Bad instrumentation doesn't break the product; it breaks decisions, and nobody notices until two dashboards disagree in a planning meeting. My approach: start from questions, name and shape events by one convention, hold every event to a versioned schema, keep the tracking plan in the repository, and get identity right before the first dashboard. [Collecting Events](/docs/product-analytics/collection) covers getting events off the device reliably, and [Consent & Privacy in Telemetry](/docs/product-analytics/consent-and-privacy) covers what you may collect at all.
 
 ## Questions Before Events
 
@@ -77,12 +78,12 @@ Amplitude draws the same line between event properties, "attributes that describ
 
 The playbook's conventions apply:
 
-- **IDs are opaque [UUID v7](/docs/data-types/identifier-conventions),** including the client-generated event ID, so retries can be deduplicated ([Collecting Events](/docs/telemetry/collection)).
+- **IDs are opaque [UUID v7](/docs/data-types/identifier-conventions),** including the client-generated event ID, so retries can be deduplicated ([Collecting Events](/docs/product-analytics/collection)).
 - **Times are [RFC 3339 in UTC](/docs/data-types/time)** and end in `_at`. A business date ends in `_on` and is assigned in the business's zone, not the device's.
 - **Money is an integer amount in minor units with a `currency`,** per [Money & Amounts](/docs/money/amounts). `total: 45.99` in an event is how revenue dashboards drift from the ledger.
 - **Units go in the name** when they aren't obvious: `duration_ms`, `distance_m`, `file_size_bytes`.
 - **Enumerations are lowercase strings from a declared list,** never free text. Free text is where personal data leaks in unnoticed, and where `Card`, `card` and `credit card` become three payment methods.
-- **No personal data in properties by default.** Reference the user by ID. An email, name, phone number or free-text search query needs a stated purpose and goes through [Consent & Privacy in Telemetry](/docs/telemetry/consent-and-privacy).
+- **No personal data in properties by default.** Reference the user by ID. An email, name, phone number or free-text search query needs a stated purpose and goes through [Consent & Privacy in Telemetry](/docs/product-analytics/consent-and-privacy).
 
 Context also holds the product's own dimensions. A game adds the build, match and map version ([Telemetry & Analytics in games](/books/gaming/telemetry#gameplay-events)); a multi-tenant SaaS adds the `tenant_id` ([Multi-Tenancy](/docs/architecture/multi-tenancy)); a field app adds the job and the device's connectivity state. Decide them once per product and set them in the SDK wrapper so no call site has to remember them.
 

@@ -11,7 +11,7 @@ A payments platform is run from a short list of numbers: how many attempts were 
 
 A store's numbers (conversion, AOV, contribution margin, return rate) get the same treatment in the Commerce volume's [Commerce Metrics](/books/commerce/commerce-metrics), and a bank's or lender's (deposits, margin, credit, servicing) in the Banking & Lending volume's [Banking & Lending Metrics](/books/banking-and-lending/banking-metrics).
 
-This chapter gives one definition per metric, with its formula, and says whose definition it is: a network's, a vendor's or this book's. It covers how each number is computed; watching them in real time is in [Operating the Platform](/books/payments/operating-the-platform#watching-approval-rates-and-latency). The general practice of defining a metric once, versioning it and stamping its outputs is in [One Definition per Metric](/docs/data/data-pipelines#one-definition-per-metric); funnels, cohorts and segmentation are in [Product Analytics](/docs/telemetry/product-analytics); service level objectives are in [SLOs](/docs/operations/slos).
+This chapter gives one definition per metric, with its formula, and says whose definition it is: a network's, a vendor's or this book's. It covers how each number is computed; watching them in real time is in [Operating the Platform](/books/payments/operating-the-platform#watching-approval-rates-and-latency). The general practice of defining a metric once, versioning it and stamping its outputs is in [One Definition per Metric](/docs/data/data-pipelines#one-definition-per-metric); funnels, cohorts and segmentation are in [Analyzing Product Data](/docs/product-analytics/analyzing-product-data); service level objectives are in [SLOs](/docs/operations/slos).
 
 ## Why the Same Metric Disagrees
 
@@ -77,7 +77,7 @@ The classification lives in versioned reference data, with the raw issuer code, 
 
 **Retry recovery rate** (this book's): of the purchases whose first attempt was soft-declined, how many succeeded on a later attempt within the retry window, and after how many attempts. It's the honest measure of a retry strategy, because it counts purchases recovered rather than approvals added.
 
-**Checkout conversion** (this book's): of checkout sessions that reached the payment step, how many ended in an authorized payment. It belongs to the funnel analysis in [Funnels](/docs/telemetry/product-analytics#funnels), and it's where false declines show up: a customer declined by a risk rule abandons, and the decline never appears in any fraud report ([The Two Costs](/books/payments/fraud-and-risk#the-two-costs)). Report it beside the block rate, so a stricter rule's cost is visible.
+**Checkout conversion** (this book's): of checkout sessions that reached the payment step, how many ended in an authorized payment. It belongs to the funnel analysis in [Funnels](/docs/product-analytics/analyzing-product-data#funnels), and it's where false declines show up: a customer declined by a risk rule abandons, and the decline never appears in any fraud report ([The Two Costs](/books/payments/fraud-and-risk#the-two-costs)). Report it beside the block rate, so a stricter rule's cost is visible.
 
 ## Fraud
 

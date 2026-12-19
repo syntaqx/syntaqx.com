@@ -1,7 +1,7 @@
 // Two clocks, one event: a device clock running ahead, an event queued
 // offline, and the server deriving its time from receivedAt minus the time
 // in queue. Plan view on one true-time axis, the transit in detail, and the
-// variable table. Embedded in content/docs/telemetry/collection.md (Two Clocks).
+// variable table. Embedded in content/docs/product-analytics/collection.md (Two Clocks).
 import { sheet, widthOf } from "../kit.mjs";
 
 // Illustrative values in seconds [3]; true time from an arbitrary zero.

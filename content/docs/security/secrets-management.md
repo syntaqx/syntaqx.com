@@ -3,7 +3,7 @@ title = "Secrets Management"
 description = "Where secrets live and how few you need: one manager, workload identity instead of keys, rotation as routine, scanning, and what to do when one leaks."
 category = "Security"
 part = "Threats & Data"
-order = 703
+order = 824
 tags = ["security", "secrets", "credentials", "rotation", "supply-chain"]
 +++
 

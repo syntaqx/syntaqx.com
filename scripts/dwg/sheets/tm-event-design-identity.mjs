@@ -1,6 +1,6 @@
 // Identity stitching for one person on two devices: anonymous IDs linked to
 // the user at login, and a reset at logout. Plan view on a day axis and the
-// variable table. Embedded in content/docs/telemetry/event-design.md (Identity).
+// variable table. Embedded in content/docs/product-analytics/event-design.md (Identity).
 import { sheet, widthOf } from "../kit.mjs";
 
 // Illustrative timeline in days [4].

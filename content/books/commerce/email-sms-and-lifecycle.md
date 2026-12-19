@@ -314,7 +314,7 @@ Design notes:
 - **Exits are events from the order book.** `order.placed` from every channel, `subscription.created`, `return.created`; a flow listening only to the web store's events will remind phone and store buyers.
 - **Version flows like code.** A live flow's change creates a new version; enrollments keep the version they entered, so a complaint about a message sent in March can be answered with March's flow.
 - **Hash for deletion reach.** A privacy deletion redacts the customer but keeps a suppression on a hash of the address if the law allows keeping it, so a re-import from an old CSV doesn't resubscribe them; record the basis ([Erasure vs Append-Only Records](/docs/building-blocks/data-retention#erasure-vs-append-only-records)).
-- **Emit events:** `flow.enrolled`, `message.sent`, `message.skipped`, `suppression.added`, consumed by analytics and attribution ([Event Design](/docs/telemetry/event-design)).
+- **Emit events:** `flow.enrolled`, `message.sent`, `message.skipped`, `suppression.added`, consumed by analytics and attribution ([Event Design](/docs/product-analytics/event-design)).
 
 ## Auditing
 

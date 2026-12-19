@@ -56,7 +56,7 @@ Both move quality work away from a single gate before release. They're complemen
 - **Observability.** Errors, latency and business events watched per release. See [Observability](/docs/observability/overview).
 - **Canaries.** A small slice of traffic on the new version, [judged automatically](/docs/delivery/deployment-strategies#let-the-canary-be-judged-automatically).
 - **Feature flags.** Code deployed dark, released gradually, and turned off in seconds. See [Feature Flags](/docs/delivery/feature-flags).
-- **Experiments.** Measuring whether a change made things better, with [guardrail metrics](/docs/telemetry/experimentation#guardrail-metrics) that catch the ones that made things worse.
+- **Experiments.** Measuring whether a change made things better, with [guardrail metrics](/docs/product-analytics/experimentation#guardrail-metrics) that catch the ones that made things worse.
 
 Shift left finds the defects you can anticipate; shift right finds the ones you can't and limits how many users meet them. A team doing only the first ships surprises to everyone at once; one doing only the second uses customers as its test suite.
 

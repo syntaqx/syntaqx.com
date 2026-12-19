@@ -67,7 +67,7 @@ Weights are set by experiment, not by meeting:
 
 ## Replay and Shadow Testing
 
-Most optimization changes can't be A/B tested: splitting a day's work between two weight sets makes the halves compete for the same people, vehicles or inventory (the interference problem in [Experimentation](/docs/telemetry/experimentation#interference-and-network-effects)). Two methods avoid it:
+Most optimization changes can't be A/B tested: splitting a day's work between two weight sets makes the halves compete for the same people, vehicles or inventory (the interference problem in [Experimentation](/docs/product-analytics/experimentation#interference-and-network-effects)). Two methods avoid it:
 
 - **Replay** (above) answers "what would this have done on days we've seen?" It can't capture how people react to different plans.
 - **Shadow runs** answer "what would this do today?" Run the candidate beside the live configuration on live inputs, publish only the live plan, and compare both against what happened. After a few weeks, switch on an effective date.

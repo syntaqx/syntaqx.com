@@ -3,7 +3,7 @@ title = "AI & LLM Security"
 description = "Building with LLMs and agents safely: the OWASP Top 10 for LLM Applications, why prompt injection is unsolved, and designing so it can't do damage."
 category = "Security"
 part = "Application Security"
-order = 714
+order = 835
 tags = ["security", "ai", "llm", "agents"]
 +++
 

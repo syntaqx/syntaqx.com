@@ -9,7 +9,7 @@ tags = ["compliance", "privacy", "ccpa", "state-law", "gpc", "health-data"]
 
 The US has no comprehensive federal privacy law. As of December 10, 2026, nineteen states have comprehensive consumer privacy laws in force, three more take effect in 2027, a fourth in 2028, and consumer health data laws sit on top. Built from a handful of templates, they agree on most things and disagree on the details that change code: who is covered, whether sensitive data needs consent, which opt-out signals to honor, how teenagers are treated, and how long you get to cure a violation.
 
-California basics (the CCPA, the CPRA amendments, its rights) are in [GDPR & Privacy](/docs/compliance/gdpr); honoring Global Privacy Control in a telemetry pipeline is [Consent & Privacy](/docs/telemetry/consent-and-privacy); children under 13 and age assurance are [Children's Privacy & Age Assurance](/docs/compliance/childrens-privacy). For an ad system's view, see [US State Privacy Law for Advertising](/books/advertising/us-state-privacy-law).
+California basics (the CCPA, the CPRA amendments, its rights) are in [GDPR & Privacy](/docs/compliance/gdpr); honoring Global Privacy Control in a telemetry pipeline is [Consent & Privacy](/docs/product-analytics/consent-and-privacy); children under 13 and age assurance are [Children's Privacy & Age Assurance](/docs/compliance/childrens-privacy). For an ad system's view, see [US State Privacy Law for Advertising](/books/advertising/us-state-privacy-law).
 
 I'm not a lawyer, and this isn't legal advice: which laws reach you depends on where your users are and what you collect and do with it, which is a question for counsel. Dates and thresholds change every session, so keep them as data, not code.
 
@@ -104,7 +104,7 @@ A universal opt-out mechanism is a signal a browser or device sends for the user
 
 Alabama's law covers a signal conflicting with a loyalty program but never requires honoring the signal; Indiana's attorney general lists no signal duty in its guide.
 
-On the browser side, California's **AB 566, the Opt Me Out Act**, signed October 8, 2025, "requires browsers operating in California to offer easy-to-use opt-out preference signals," from January 2027, per the CPPA. GPC has come mostly from privacy-focused browsers and extensions; once mainstream browsers offer it, more traffic carries the signal, and any gap in honoring it grows. Reading the signal at the edge and applying it to pseudonymous profiles and the linked account is in [Consent & Privacy](/docs/telemetry/consent-and-privacy); carrying it through an ad chain is [GPP, GPC & US Opt-Outs](/books/advertising/gpp-gpc-and-us-opt-outs).
+On the browser side, California's **AB 566, the Opt Me Out Act**, signed October 8, 2025, "requires browsers operating in California to offer easy-to-use opt-out preference signals," from January 2027, per the CPPA. GPC has come mostly from privacy-focused browsers and extensions; once mainstream browsers offer it, more traffic carries the signal, and any gap in honoring it grows. Reading the signal at the edge and applying it to pseudonymous profiles and the linked account is in [Consent & Privacy](/docs/product-analytics/consent-and-privacy); carrying it through an ad chain is [GPP, GPC & US Opt-Outs](/books/advertising/gpp-gpc-and-us-opt-outs).
 
 ### Teens
 
@@ -124,7 +124,7 @@ COPPA covers children under 13 ([Children's Privacy & Age Assurance](/docs/compl
 | Virginia | Social media platforms must limit users under 16 to one hour a day unless a parent changes it (2025 amendment) |
 | Vermont (2028), Alabama (2027) | Vermont: no targeted ads or sale for 13 to 17; Alabama: consent for 13 to 15 |
 
-Maryland's "should have known" bites hardest: inferring a teen-shaped interest profile and targeting ads to it is exactly what it reaches. The strictest-denominator rule (no targeted ads or sale for any known or likely minor, a restricted mode driven by the age signal) satisfies all of them, and matches the restricted mode [Consent & Privacy](/docs/telemetry/consent-and-privacy) describes for analytics.
+Maryland's "should have known" bites hardest: inferring a teen-shaped interest profile and targeting ads to it is exactly what it reaches. The strictest-denominator rule (no targeted ads or sale for any known or likely minor, a restricted mode driven by the age signal) satisfies all of them, and matches the restricted mode [Consent & Privacy](/docs/product-analytics/consent-and-privacy) describes for analytics.
 
 ## California's Newer Rules
 
