@@ -2,7 +2,7 @@
 title = "Building for Agents"
 description = "Making a product AI agents can use safely: Markdown docs, errors that say what to do next, few MCP tools, delegated access, bot policy and evals."
 category = "API Design"
-order = 310
+order = 711
 tags = ["api", "ai", "agents", "mcp", "developer-experience"]
 +++
 

@@ -2,7 +2,7 @@
 title = "Defects & Triage"
 description = "A good bug report, severity and priority as separate axes, triage that keeps the backlog honest, a regression test for every fix, and escaped-defect reviews."
 category = "Quality"
-order = 1059
+order = 2209
 tags = ["quality", "bugs", "triage", "process"]
 +++
 
@@ -74,7 +74,7 @@ When unsure, pick the higher one; downgrading costs nothing. Anything touching m
 
 An unexamined bug isn't in the backlog, it's in a pile. Triage turns the pile into decisions.
 
-- **Who:** the owning team, by rotation, using [code ownership](/docs/development/code-ownership) to reroute misfiled bugs. One person per week runs triage, with the product owner joining for priority calls. A rotation spreads knowledge of what's breaking; a permanent triager becomes the bottleneck.
+- **Who:** the owning team, by rotation, using [code ownership](/docs/technical-decisions/code-ownership) to reroute misfiled bugs. One person per week runs triage, with the product owner joining for priority calls. A rotation spreads knowledge of what's breaking; a permanent triager becomes the bottleneck.
 - **How often:** a first look within one business day, S1s immediately (see [below](#when-a-bug-is-an-incident)). Short sessions two or three times a week clear the rest. Daily suits a busy product; weekly lets the queue rot.
 - **Every bug leaves triage with one outcome:**
 
@@ -140,7 +140,7 @@ Both work because they force a decision on every bug instead of letting "later" 
 
 ## Bugs Versus Tech Debt
 
-A bug is wrong behavior. [Tech debt](/docs/development/tech-debt) is a design that makes correct behavior expensive to change. They're funded differently: the product owner prioritizes bugs against features, while debt is paid from the team's standing capacity share.
+A bug is wrong behavior. [Tech debt](/docs/technical-decisions/tech-debt) is a design that makes correct behavior expensive to change. They're funded differently: the product owner prioritizes bugs against features, while debt is paid from the team's standing capacity share.
 
 - **A bug fix stays a bug fix.** Don't smuggle a refactor in; land the refactor first as its own change, then the fix.
 - **A recurring bug is debt.** If an area produces a third bug of the same kind, the escaped-defect review says so, and the fix is a debt item with the bugs linked as its interest.

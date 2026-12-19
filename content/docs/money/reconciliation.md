@@ -2,7 +2,7 @@
 title = "Reconciliation"
 description = "Compare two independent records of the same thing, sort timing from real breaks, and fix what's wrong with a correcting entry, so no mistake is hidden."
 category = "Money"
-order = 803
+order = 1903
 tags = ["payments", "reconciliation", "ledger", "data-quality", "controls"]
 +++
 

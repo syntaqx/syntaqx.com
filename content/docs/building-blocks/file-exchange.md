@@ -2,9 +2,8 @@
 title = "File & Batch Exchange"
 nav_title = "File Exchange"
 description = "Trading files with another company on a schedule: SFTP and AS2, control totals, acknowledgments, duplicates, missing files, full and change files, resends."
-category = "Building Blocks"
-part = "Files & Integrations"
-order = 462
+category = "Data Exchange"
+order = 1303
 tags = ["architecture", "integrations", "files", "edi", "sftp", "batch"]
 +++
 

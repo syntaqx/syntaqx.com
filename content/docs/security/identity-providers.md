@@ -4,7 +4,7 @@ nav_title = "Identity Providers"
 description = "Hosted platforms, self-hosted servers and in-app libraries for sign-in: Auth0, Clerk, WorkOS, Cognito, Keycloak, FusionAuth, Better Auth, and how to choose."
 category = "Security"
 part = "Identity & Access"
-order = 827
+order = 2007
 tags = ["security", "authentication", "identity", "sso", "keycloak", "better-auth", "go"]
 +++
 

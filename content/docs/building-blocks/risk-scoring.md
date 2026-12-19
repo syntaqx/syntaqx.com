@@ -1,10 +1,9 @@
 +++
 title = "Automated Risk Decisions"
 description = "Rules and models that decide about people: score bands with a human middle, decision records, late labels, holdouts, error costs, fail-open or closed, appeals."
-category = "Building Blocks"
-part = "Trust & Abuse"
+category = "Trust & Abuse"
 aliases = ["architecture/risk-scoring"]
-order = 474
+order = 1702
 tags = ["architecture", "risk", "fraud", "machine-learning", "decisions", "rules"]
 +++
 

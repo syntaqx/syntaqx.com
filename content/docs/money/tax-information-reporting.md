@@ -3,7 +3,7 @@ title = "Tax Information Reporting"
 nav_title = "Tax Reporting"
 description = "What a product that pays people owes tax authorities: W-9 and W-8 forms, TIN matching, backup withholding, the right 1099, IRIS and state filing, and DAC7."
 category = "Money"
-order = 810
+order = 1910
 tags = ["payments", "tax", "form-1099", "backup-withholding", "tin-matching", "dac7", "payouts"]
 +++
 

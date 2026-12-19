@@ -3,7 +3,7 @@ title = "Usage-Based Billing & Metering"
 nav_title = "Usage-Based Billing"
 description = "Metering events, aggregation and rating, late events and period close, credits and commitments as a ledger, spend alerts, invoice evidence, and engines."
 category = "Money"
-order = 806
+order = 1906
 tags = ["payments", "billing", "metering", "usage-based", "credits", "invoicing"]
 +++
 
@@ -285,7 +285,7 @@ For products that resell or wrap model calls:
 
 ## Billing Engines or Building
 
-Metering isn't small: ingestion at product scale, deduplication, late events, versioned meters, tiered rating, credit ledgers, commits, alerts, invoices, tax, revenue schedules and dunning. My default is **buy the billing engine and own the metering pipeline up to it.** The general reasoning is in [Build vs Buy & Vendors](/docs/development/build-vs-buy); the usage-specific options:
+Metering isn't small: ingestion at product scale, deduplication, late events, versioned meters, tiered rating, credit ledgers, commits, alerts, invoices, tax, revenue schedules and dunning. My default is **buy the billing engine and own the metering pipeline up to it.** The general reasoning is in [Build vs Buy & Vendors](/docs/technical-decisions/build-vs-buy); the usage-specific options:
 
 - **Stripe Billing meters,** if you already take payments with Stripe: meters with sum, count and last, tiered and package prices, credit grants, alerts and thresholds. Stripe completed its acquisition of Metronome on January 14, 2026, and says it will integrate Metronome's capabilities with Stripe Billing.
 - **Metronome,** built for complex contracted usage: prepaid and postpaid commits, credits and line-level draw-down.

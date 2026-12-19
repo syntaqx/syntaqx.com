@@ -141,7 +141,7 @@ Local services need a local API, and a local API is an attack surface: other pro
 A plugin system pays off when many teams ship into one client, and it needs four rules to stay healthy:
 
 - **A build is a manifest:** plugin names, exact versions and declared dependencies, resolved at build time so a broken combination never ships. Riot's JSON plugin list is the public example.
-- **Every plugin has an owning team** and a load phase: boot, deferred until the home screen is usable, or on demand when a screen opens ([Code Ownership](/docs/development/code-ownership)).
+- **Every plugin has an owning team** and a load phase: boot, deferred until the home screen is usable, or on demand when a screen opens ([Code Ownership](/docs/technical-decisions/code-ownership)).
 - **The boot set is tested in CI.** Fail the build when a plugin enters the boot set without approval, or when boot-time cost per plugin passes its share of the budget. The broken Affinity mechanism is what happens without this.
 - **Shared code is shared once:** one copy of each framework version, one component library, a short list of supported versions, retired before new ones are added.
 

@@ -3,7 +3,7 @@ title = "Visual & Cross-Platform Testing"
 nav_title = "Visual & Cross-Platform"
 description = "A browser and device matrix from real usage with support tiers and version floors, desktop OS differences, device clouds, mobile checks and visual regression."
 category = "Quality"
-order = 1057
+order = 2207
 tags = ["quality", "testing", "visual-regression", "browsers", "mobile"]
 +++
 

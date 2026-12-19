@@ -2,8 +2,8 @@
 title = "Prioritization & Outcomes"
 nav_title = "Prioritization"
 description = "Bets with an outcome metric and guardrails, cost of delay as the conversation and scores as tiebreakers, OKRs without the usual failures, and saying no."
-category = "Product"
-order = 113
+category = "Product Planning"
+order = 103
 tags = ["product", "prioritization", "okrs", "outcomes", "planning"]
 +++
 
@@ -92,7 +92,7 @@ My default is to make the no visible. Beside the cycle's bets, keep a short **"n
 
 ## Capacity Comes Off the Top
 
-Prioritization spends feature capacity, not all capacity. Maintenance, upgrades and tech debt don't compete in the ranking, because a sponsored bet would beat them every time. They're funded first, from a fixed share engineering spends as it sees fit: [Engineering Gets a Share Off the Top](/docs/product/roadmaps#engineering-gets-a-share-off-the-top) sets it and [Tech Debt](/docs/development/tech-debt#budget-for-it-continuously) says what it buys. Bugs are the exception; they're ranked against features ([Backlogs](/docs/product/backlogs#one-backlog-three-kinds-of-work)).
+Prioritization spends feature capacity, not all capacity. Maintenance, upgrades and tech debt don't compete in the ranking, because a sponsored bet would beat them every time. They're funded first, from a fixed share engineering spends as it sees fit: [Engineering Gets a Share Off the Top](/docs/product/roadmaps#engineering-gets-a-share-off-the-top) sets it and [Tech Debt](/docs/technical-decisions/tech-debt#budget-for-it-continuously) says what it buys. Bugs are the exception; they're ranked against features ([Backlogs](/docs/product/backlogs#one-backlog-three-kinds-of-work)).
 
 Each cycle: take the engineering share off the top, hold the real committed dates (contracts, regulations), then rank bets for what's left.
 

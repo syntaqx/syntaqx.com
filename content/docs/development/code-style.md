@@ -3,7 +3,7 @@ title = "Code Style & Conventions"
 nav_title = "Code Style"
 description = "Formatters and linters settle style in CI; naming, errors wrapped and mapped at the boundary, structured logs, context passed first, and comments that say why."
 category = "Development"
-order = 125
+order = 302
 tags = ["code-style", "go", "rust", "typescript", "linting", "errors", "process"]
 +++
 
@@ -263,7 +263,7 @@ Google's reviewer guide: "Usually comments are useful when they explain why some
 
 - **When a comment is needed to explain what,** the code usually wants a better name or a smaller function first.
 - **Doc comments are different:** they describe what an exported item does and how to use it. In Go, "Comments documenting declarations should be full sentences," starting with the name. In Rust, `///` with `# Errors`, `# Panics` and, for `unsafe` functions, `# Safety` sections.
-- **`TODO` carries an owner or an issue link.** An anonymous `TODO` is [tech debt](/docs/development/tech-debt) nobody can find.
+- **`TODO` carries an owner or an issue link.** An anonymous `TODO` is [tech debt](/docs/technical-decisions/tech-debt) nobody can find.
 - **The commit message carries the history.** Why a line changed belongs in the [commit body](/docs/development/commits-and-reviews#conventional-commits), not a comment narrating past versions.
 
 Longer-form docs, from the README to architecture notes, are in [Documentation](/docs/development/documentation).

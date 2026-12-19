@@ -3,7 +3,7 @@ title = "Frontend Data Fetching"
 nav_title = "Data Fetching"
 description = "Server state vs client state, fetching on the server first, client caches with keys and invalidation, optimistic updates, waterfalls, retries and realtime."
 category = "Frontend"
-order = 406
+order = 906
 tags = ["frontend", "data-fetching", "react", "caching"]
 +++
 

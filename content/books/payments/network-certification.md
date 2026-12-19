@@ -83,7 +83,7 @@ Certification goes well when it's the last run of tests you already have, not th
 - **Turn every certification script into an automated test.** Each scripted case becomes a [contract test](/docs/quality/testing) against a recorded or simulated host, with the expected message asserted field by field. Then recertifying after a change is a test run, not a project.
 - **Deterministic test fixtures.** Certification hosts react to specific test card numbers and amounts (one amount approves, another declines with a given code). Keep them in fixtures, not someone's notes.
 - **A certification environment that can replay.** A build that passed certification must be reproducible. Record the exact message traffic of every certification run and keep it, because the next question from the processor or the network will be "what did you send on the 14th?"
-- **Changes that touch messages get flagged in review.** A change to a field mapping, an indicator or a transaction type is a certification event. Code ownership on the message layer ([Code Ownership](/docs/development/code-ownership)) puts the people who know that in front of it.
+- **Changes that touch messages get flagged in review.** A change to a field mapping, an indicator or a transaction type is a certification event. Code ownership on the message layer ([Code Ownership](/docs/technical-decisions/code-ownership)) puts the people who know that in front of it.
 
 ## Auditing
 

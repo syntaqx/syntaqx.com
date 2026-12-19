@@ -3,7 +3,7 @@ title = "Separating Production from Analytics"
 nav_title = "Production vs Analytics"
 description = "Why analysts never query production primaries, where read replicas stop helping, and how CDC, events, contracts and reverse ETL cross the boundary safely."
 category = "Data Platforms"
-order = 1271
+order = 601
 tags = ["data", "analytics", "cdc", "data-contracts", "security"]
 +++
 

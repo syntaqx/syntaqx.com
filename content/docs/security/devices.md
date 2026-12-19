@@ -3,7 +3,7 @@ title = "Devices & Endpoints"
 description = "The laptop is the perimeter: device management, encryption, enforced updates, EDR, phishing-resistant MFA, developer machines, AI agents and lost devices."
 category = "Security"
 part = "Company & Vendors"
-order = 843
+order = 2023
 tags = ["security", "devices", "endpoints", "mdm", "mfa"]
 +++
 

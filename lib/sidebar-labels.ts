@@ -7,6 +7,8 @@ export const SIDEBAR_LABELS: Record<string, string> = {
   // Docs categories
   "Common Data Types": "Data Types",
   "Requests & Responses": "Requests",
+  "Scheduling & Location": "Scheduling",
+  "Technical Decisions": "Decisions",
   "Product Analytics": "Analytics",
 
   // Book parts

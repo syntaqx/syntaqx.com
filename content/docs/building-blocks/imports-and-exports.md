@@ -1,9 +1,8 @@
 +++
 title = "Imports & Exports"
 description = "Spreadsheet import as a product feature: encodings, mapping, row-level errors, dry runs, re-import and undo, plus safe CSV and XLSX exports and portability."
-category = "Building Blocks"
-part = "Files & Integrations"
-order = 460
+category = "Data Exchange"
+order = 1301
 tags = ["architecture", "imports", "exports", "csv", "xlsx", "gdpr"]
 +++
 

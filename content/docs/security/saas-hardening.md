@@ -4,7 +4,7 @@ nav_title = "SaaS Hardening"
 description = "Hardening the SaaS a small company runs on: GitHub organization settings, Google Workspace and Microsoft 365 against CISA SCuBA, chat and the identity provider."
 category = "Security"
 part = "Company & Vendors"
-order = 842
+order = 2022
 tags = ["security", "saas", "github", "google-workspace", "microsoft-365"]
 +++
 
@@ -60,7 +60,7 @@ The code host holds the source, the build pipeline and, through Actions secrets 
 
 ### Rules and Scanning
 
-- **Rulesets on default branches.** An organization ruleset targeting all repositories requires a pull request, an approving review and the required status checks on the default branch, with an empty or very short bypass list ([GitHub: Creating rulesets for your organization](https://docs.github.com/en/organizations/managing-organization-settings/creating-rulesets-for-repositories-in-your-organization)). [Code Ownership](/docs/development/code-ownership) covers required owner review, and [Autonomous Engineering](/docs/development/autonomous-engineering) covers rulesets when agents open the pull requests.
+- **Rulesets on default branches.** An organization ruleset targeting all repositories requires a pull request, an approving review and the required status checks on the default branch, with an empty or very short bypass list ([GitHub: Creating rulesets for your organization](https://docs.github.com/en/organizations/managing-organization-settings/creating-rulesets-for-repositories-in-your-organization)). [Code Ownership](/docs/technical-decisions/code-ownership) covers required owner review, and [Autonomous Engineering](/docs/development/autonomous-engineering) covers rulesets when agents open the pull requests.
 - **Secret scanning and push protection everywhere.** Make a security configuration with secret scanning and push protection the organization default for new repositories, apply it to existing ones, and choose **Enforce** so repository owners can't turn features off. The default only reaches repositories created after it's set; apply it to transferred repositories by hand ([GitHub: Security configurations](https://docs.github.com/en/code-security/concepts/security-at-scale/security-configurations)). On private repositories these features are GitHub Secret Protection and GitHub Code Security, paid add-ons for Team and Enterprise Cloud ([GitHub: Enabling security features at scale](https://docs.github.com/en/code-security/securing-your-organization/introduction-to-securing-your-organization-at-scale/about-enabling-security-features-at-scale)). Who can bypass push protection is in [Secrets Management](/docs/security/secrets-management#scanning-before-the-commit-at-the-push-and-after).
 
 ### Actions

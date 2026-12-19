@@ -2,7 +2,7 @@
 title = "Mobile Releases"
 description = "Shipping mobile apps when you can't roll back: release trains, phased rollouts, flags, minimum versions, health gates, signing, beta tracks and OTA rules."
 category = "Delivery"
-order = 1107
+order = 2307
 tags = ["mobile", "ios", "android", "release", "delivery"]
 +++
 

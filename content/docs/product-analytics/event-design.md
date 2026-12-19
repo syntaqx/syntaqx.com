@@ -3,7 +3,7 @@ title = "Event Design & Instrumentation"
 nav_title = "Event Design"
 description = "What to track and why: questions before events, object_action names, properties and context, versioned schemas, tracking plans as code, and identity stitching."
 category = "Product Analytics"
-order = 1251
+order = 201
 tags = ["telemetry", "analytics", "events", "tracking-plan", "schemas", "identity"]
 aliases = ["telemetry/event-design"]
 +++

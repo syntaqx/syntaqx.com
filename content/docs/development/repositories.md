@@ -3,7 +3,7 @@ title = "Repositories & Local Development"
 nav_title = "Repos & Local Dev"
 description = "A monorepo by default, split only when complexity or isolation warrants it, trunk-based development, one command from clone to running, and CI-enforced linting."
 category = "Development"
-order = 124
+order = 301
 tags = ["process", "git", "monorepo", "local-development", "tooling"]
 +++
 
@@ -31,7 +31,7 @@ Without tooling, a monorepo gets slow: every change builds and tests everything,
 - **Workspaces** so each language treats the repository as one project. A [Cargo workspace](https://doc.rust-lang.org/cargo/reference/workspaces.html) shares one `Cargo.lock` and one `target` directory across its crates; npm, pnpm and Yarn workspaces do the same for JavaScript. For Go, my default is a single root module (one `go.mod`, one `go.sum`), which needs nothing else. A [`go.work` file](https://go.dev/doc/tutorial/workspaces) lets you edit several modules together, but the Go reference calls committing one ["generally inadvisable"](https://go.dev/ref/mod#workspaces), because CI then tests a combination of versions no consumer will use.
 - **Build only what changed.** [Nx's affected command](https://nx.dev/docs/features/ci-features/affected) compares the branch to its base and runs only tasks whose inputs changed. Graph-based build systems like Bazel get the same from their dependency graphs and caches.
 - **Cache by content, share the cache.** [Bazel's remote cache](https://bazel.build/remote/caching) keys each action by a hash of its inputs, command and environment, so developers reuse outputs CI or a teammate already built. [Turborepo](https://turborepo.dev/docs/crafting-your-repository/caching) does it per task, fingerprinting inputs and replaying outputs and logs on a hit. Both assume deterministic tasks; a build that embeds the time or reads the network poisons the cache.
-- **Ownership by path.** `CODEOWNERS` routes each directory's reviews to its owning team, so a shared repository doesn't dilute responsibility. See [Code Ownership](/docs/development/code-ownership).
+- **Ownership by path.** `CODEOWNERS` routes each directory's reviews to its owning team, so a shared repository doesn't dilute responsibility. See [Code Ownership](/docs/technical-decisions/code-ownership).
 
 Start with native workspaces and CI path filters. Reach for Bazel-class tooling only when CI time is the bottleneck and native tools can't express the graph: it's a build system the team then owns.
 
@@ -256,7 +256,7 @@ When a secret lands, revoke and rotate it first; rewriting history is optional o
 
 ## The README Is the Front Door
 
-The README is the first file anyone opens, so it does one job: get them oriented and running. What it is, who owns it, the command to run it and to test it, and links to everything else. The full checklist is in [Code Ownership](/docs/development/code-ownership#what-every-readme-contains); how it fits with the rest of a repository's docs is in [Documentation](/docs/development/documentation).
+The README is the first file anyone opens, so it does one job: get them oriented and running. What it is, who owns it, the command to run it and to test it, and links to everything else. The full checklist is in [Code Ownership](/docs/technical-decisions/code-ownership#what-every-readme-contains); how it fits with the rest of a repository's docs is in [Documentation](/docs/development/documentation).
 
 ## References
 

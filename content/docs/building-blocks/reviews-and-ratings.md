@@ -1,9 +1,8 @@
 +++
 title = "Reviews & Ratings"
 description = "Collecting, scoring and moderating reviews: who may review, gating, incentives, Bayesian averages, fakes, replies, syndication, AI summaries and the law."
-category = "Building Blocks"
-part = "Trust & Abuse"
-order = 477
+category = "Trust & Abuse"
+order = 1705
 tags = ["reviews", "ratings", "moderation", "trust-and-safety", "ftc", "ranking"]
 +++
 

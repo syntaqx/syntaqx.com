@@ -2,7 +2,7 @@
 title = "Capacity Planning"
 description = "Forecasting organic and launch demand, headroom to lose a zone, finding the bottleneck, autoscaling's limits, cloud quotas, commitments and quarterly reviews."
 category = "Operations"
-order = 1233
+order = 2503
 tags = ["capacity", "reliability", "operations", "autoscaling", "quotas"]
 +++
 
@@ -103,7 +103,7 @@ A launch review covers:
 - **A plan for more demand than capacity.** When the peak is many times anything worth provisioning (an on-sale, a drop, an enrollment window), admit users at the rate the system serves and queue the rest: [Waiting Rooms & Admission Control](/docs/architecture/admission-control). [Rate limits](/docs/requests/rate-limiting) and load shedding back it up.
 - **People watching.** On-call, dashboards and abort criteria, agreed beforehand ([On-Call & Runbooks](/docs/operations/on-call)).
 
-Infrastructure a launch adds gets a cost and capacity estimate in the [design doc](/docs/development/design-docs), while the design can change.
+Infrastructure a launch adds gets a cost and capacity estimate in the [design doc](/docs/technical-decisions/design-docs), while the design can change.
 
 ## Review Quarterly
 

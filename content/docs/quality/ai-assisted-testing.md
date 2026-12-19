@@ -2,7 +2,7 @@
 title = "AI-Assisted Testing"
 description = "Agents that drive a real browser to explore, find UI and UX gaps, and write bug reports, and how every confirmed finding becomes an automated test."
 category = "Quality"
-order = 1055
+order = 2205
 tags = ["quality", "testing", "ai", "agents", "exploratory-testing"]
 +++
 

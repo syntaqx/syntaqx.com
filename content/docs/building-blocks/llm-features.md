@@ -1,9 +1,8 @@
 +++
 title = "LLM Features"
 description = "Summaries, extraction, classification, drafts and answers inside a product: structured outputs, retrieval, evals as tests, latency, cost and fallbacks."
-category = "Building Blocks"
-part = "AI Features"
-order = 479
+category = "AI Features"
+order = 1801
 tags = ["architecture", "ai", "llm", "rag", "evals"]
 +++
 

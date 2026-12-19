@@ -2,7 +2,7 @@
 title = "Collecting Events"
 description = "Getting events from devices and servers to the warehouse: batching SDKs, retries with event IDs, two clocks, sampling, page lifecycle, CDPs, late data and cost."
 category = "Product Analytics"
-order = 1252
+order = 202
 tags = ["telemetry", "analytics", "sdk", "ingestion", "sampling", "data-pipelines"]
 aliases = ["telemetry/collection"]
 +++

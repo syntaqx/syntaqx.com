@@ -3,7 +3,7 @@ title = "Payment States & Ledgers"
 nav_title = "Payment States"
 description = "State machines for payments, append-only records, a double-entry ledger, and refunds, credits and adjustments, so every balance can be explained."
 category = "Money"
-order = 802
+order = 1902
 tags = ["payments", "state-machines", "ledger", "database"]
 aliases = ["payments/payment-states", "payment-states"]
 +++

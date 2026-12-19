@@ -85,7 +85,7 @@ Then there's everything the demo never raised:
 - What data does it touch, and [who's allowed to see it](/docs/security/authorization)?
 - How is it backed up, and has anyone [ever restored it](/docs/operations/disaster-recovery)?
 - What does it depend on, and who [keeps those current](/docs/development/dependencies)?
-- Which team goes in [CODEOWNERS](/docs/development/code-ownership)?
+- Which team goes in [CODEOWNERS](/docs/technical-decisions/code-ownership)?
 
 The dependency one can bite on day one. [A 2025 study of 16 models](https://www.usenix.org/conference/usenixsecurity25/presentation/spracklen) found that, on average, commercial models made up at least 5.2% of the packages they suggested, and open-source models 21.7%. An attacker can register one, put malware in it and wait. If an agent installs it, you could have a crypto miner in production, and nothing in that loop would know to look.
 
@@ -109,7 +109,7 @@ The door is the same product scrutiny every feature has faced, cheap to build or
 - **An owning team in engineering.** Not one person: one person leaving is how all of this landed on IT the first time. The team's lead agrees to the time, and the builder stays on as a stakeholder.
 - **What it touches.** Customer data, money and production credentials each raise the bar.
 - **Answers to the year-two questions.**
-- **Where it fits.** What it reads, writes and calls, [documented](/docs/development/documentation) where the rest of the system is, with [the decisions behind it](/docs/development/design-docs), so the next person can work out what it is, why it exists and how it works without finding whoever built it. The prompt doesn't count.
+- **Where it fits.** What it reads, writes and calls, [documented](/docs/development/documentation) where the rest of the system is, with [the decisions behind it](/docs/technical-decisions/design-docs), so the next person can work out what it is, why it exists and how it works without finding whoever built it. The prompt doesn't count.
 - **A date to look at it again.** Maybe nobody uses it anymore, and deleting it is a feature. Maybe it's one of five small builds that are really the same missing feature, and it's time to build that one properly.
 
 Sometimes the list answers itself: the owner is "nobody," the data is "everything," and you buy something or skip it. Otherwise, engineering adopts it, out of capacity set aside for exactly this, and gives it real seams in the product it belongs to. Or it lives in a sandbox on purpose, with no customer data, no production credentials and an expiry date.

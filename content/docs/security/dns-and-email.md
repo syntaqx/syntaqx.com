@@ -3,7 +3,7 @@ title = "DNS, Domains & Email"
 description = "Keeping your domain yours: registrar security and locks, DNSSEC, CAA, dangling records, then SPF, DKIM and DMARC to reject, MTA-STS and parked domains."
 category = "Security"
 part = "Infrastructure"
-order = 840
+order = 2020
 tags = ["security", "dns", "domains", "email", "dmarc"]
 +++
 

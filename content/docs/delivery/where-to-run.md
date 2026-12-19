@@ -2,7 +2,7 @@
 title = "Where to Run It"
 description = "Choosing compute: a platform first, managed containers next, Kubernetes only with a platform team, and what functions, VMs and metal cost to own in people."
 category = "Delivery"
-order = 1104
+order = 2304
 tags = ["delivery", "infrastructure", "containers", "kubernetes", "serverless"]
 +++
 
@@ -123,7 +123,7 @@ Portability doesn't argue against the managed rungs; it makes them safe to choos
 
 ## Moving Between Rungs
 
-Move up when a concrete limit binds, not when the next rung looks more serious: a timeout you're working around, a compliance control the platform can't meet, a monthly markup clearly above an engineer's time, a workload (GPUs, long jobs) the rung can't run. Write the reason and the move's ongoing cost in a [design doc](/docs/development/design-docs).
+Move up when a concrete limit binds, not when the next rung looks more serious: a timeout you're working around, a compliance control the platform can't meet, a monthly markup clearly above an engineer's time, a workload (GPUs, long jobs) the rung can't run. Write the reason and the move's ongoing cost in a [design doc](/docs/technical-decisions/design-docs).
 
 Move down when you carry more than you need. Running six stateless services on a cluster only one person understands is paying platform-team costs for managed-container needs. Down is the same migration as up, since the image doesn't change: deploy on the new rung, shift traffic gradually, keep the old one until the new one has been boring a while ([Deployment Strategies](/docs/delivery/deployment-strategies)).
 

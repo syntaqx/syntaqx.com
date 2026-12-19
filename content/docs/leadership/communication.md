@@ -3,7 +3,7 @@ title = "Communication & Meetings"
 nav_title = "Communication"
 description = "Written by default, async first, meetings that earn their place, decision logs, status updates that lead with the ask, chat norms and working across time zones."
 category = "Leadership"
-order = 148
+order = 2708
 tags = ["leadership", "communication", "meetings", "remote"]
 +++
 
@@ -23,7 +23,7 @@ Writing does three things talking doesn't:
 
 The cost is time and skill, and some people are slow at it at first. I treat writing as a core engineering skill and give feedback on it as I would on code.
 
-Technical decisions go in a [design doc](/docs/development/design-docs) with a named decider and a date ([A Decider and a Date](/docs/development/design-docs#a-decider-and-a-date)). This page covers everything else.
+Technical decisions go in a [design doc](/docs/technical-decisions/design-docs) with a named decider and a date ([A Decider and a Date](/docs/technical-decisions/design-docs#a-decider-and-a-date)). This page covers everything else.
 
 ## Async First, With Clear Response Expectations
 

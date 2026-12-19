@@ -2,7 +2,7 @@
 title = "Dashboards & Alerts"
 description = "Service dashboards as code with deploy markers, alerts on symptoms and burn rates, routing, runbooks, alert fatigue, silences and testing alerts."
 category = "Observability"
-order = 1209
+order = 2409
 tags = ["observability", "dashboards", "alerting", "grafana", "prometheus", "on-call"]
 +++
 

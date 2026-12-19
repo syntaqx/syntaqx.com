@@ -2,7 +2,7 @@
 title = "Cost & FinOps"
 description = "Cloud cost as an engineering input: unit economics, an owner for every dollar, budgets and anomaly alerts, the few levers that matter, and free-tier cliffs."
 category = "Operations"
-order = 1239
+order = 2509
 tags = ["cost", "finops", "operations", "cloud"]
 +++
 
@@ -48,7 +48,7 @@ Free tiers are a real strategy for small systems, and a cliff: cross a limit and
 
 ## Cost in Design Reviews
 
-Every [design doc](/docs/development/design-docs) that adds infrastructure estimates its cost: what it runs on, at what scale, how cost grows with usage. Rough is fine; ask while the design can still change.
+Every [design doc](/docs/technical-decisions/design-docs) that adds infrastructure estimates its cost: what it runs on, at what scale, how cost grows with usage. Rough is fine; ask while the design can still change.
 
 ## The FinOps Loop
 

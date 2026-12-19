@@ -3,7 +3,7 @@ title = "De-identification & Anonymization"
 nav_title = "De-identification"
 description = "Pseudonymous versus anonymous under GDPR and HIPAA, how quasi-identifiers re-identify people, and when to use keyed hashing, thresholds, DP or synthetic data."
 category = "Data Platforms"
-order = 1279
+order = 609
 tags = ["data", "privacy", "de-identification", "anonymization", "differential-privacy", "gdpr", "hipaa"]
 +++
 

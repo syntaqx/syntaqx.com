@@ -3,7 +3,7 @@ title = "Fees, Prices & Dark Patterns"
 nav_title = "Fees & Dark Patterns"
 description = "Showing prices and fees lawfully: the FTC fees rule, state all-in pricing laws, drip pricing, EU price rules, checkout dark patterns and the fee model."
 category = "Compliance"
-order = 905
+order = 2105
 tags = ["compliance", "pricing", "fees", "junk-fees", "dark-patterns", "consumer-protection"]
 +++
 

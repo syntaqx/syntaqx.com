@@ -2,7 +2,7 @@
 title = "Interface Writing"
 description = "Interface words as design: plain language, buttons named for their action, real labels, errors that help, one term per thing, and copy reviewed like code."
 category = "Frontend"
-order = 403
+order = 903
 tags = ["frontend", "ux", "content-design", "accessibility", "i18n"]
 +++
 

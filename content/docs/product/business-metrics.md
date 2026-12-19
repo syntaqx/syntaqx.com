@@ -2,8 +2,8 @@
 title = "Business Metrics & Unit Economics"
 nav_title = "Business Metrics"
 description = "ARR and MRR, net and gross retention, churn, CAC payback, LTV, margins, take rate and the Rule of 40, each computed by one versioned definition."
-category = "Product"
-order = 117
+category = "Product Planning"
+order = 107
 tags = ["product", "metrics", "unit-economics", "arr", "retention", "saas"]
 +++
 

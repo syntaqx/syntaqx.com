@@ -3,7 +3,7 @@ title = "Commits, PRs & Code Review"
 nav_title = "Commits & Code Review"
 description = "Conventional Commits, small squash-merged pull requests with a real description, and code reviews that are fast, labeled, and focused on what matters."
 category = "Development"
-order = 126
+order = 303
 tags = ["process", "git", "code-review", "commits"]
 aliases = ["engineering/commits-and-reviews", "commits-and-reviews"]
 +++
@@ -74,7 +74,7 @@ Tests added, manual steps, screenshots for UI.
 Migrations, flags, how to roll back.
 ```
 
-Link the [design doc](/docs/development/design-docs) for anything significant; if the change departs from the playbook, say why in the PR and in the docs the next engineer will read. The PR explains the change; the doc explains the decision.
+Link the [design doc](/docs/technical-decisions/design-docs) for anything significant; if the change departs from the playbook, say why in the PR and in the docs the next engineer will read. The PR explains the change; the doc explains the decision.
 
 ## Reviewing
 

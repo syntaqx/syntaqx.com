@@ -3,7 +3,7 @@ title = "AI-Assisted Development"
 description = "Working with AI coding agents: a person owns every change, review follows measured risk, standards live in the repo, CI enforces them, nothing ships unverified."
 category = "Development"
 aliases = ["engineering/ai-assisted-development"]
-order = 131
+order = 306
 tags = ["ai", "agents", "process", "security"]
 +++
 
@@ -16,7 +16,7 @@ Ownership never moves to the agent. A person owns every change as if they'd type
 - **Read the diff where it matters.** The one-way-door list (billing, auth, data deletion, migrations, public APIs), and areas where agent changes often fail, get a teammate-grade review: read it, question it, reject what you don't understand.
 - **Let low-risk changes merge on green, once the numbers say so.** A patch or minor dependency update past a minimum release age can merge on required checks alone. A small fix can merge with a test that failed before and passes after, a green pipeline, and an independent review by a different model in a different session. That permission is earned per area from the track record below; [Autonomous Engineering](/docs/development/autonomous-engineering) covers the tiers, policy and safety net.
 - **Keep changes small enough to review.** An agent will happily produce a 3,000-line diff; ask for steps. See [Commits, PRs & Code Review](/docs/development/commits-and-reviews).
-- **Decisions stay human.** Agents can draft a [design doc](/docs/development/design-docs) and its tradeoffs; people choose. A customer-visible change needs a person twice: to approve the plan, and to turn it on after checking a [preview environment](/docs/operations/environments). In between it can merge dark, behind a flag that's off.
+- **Decisions stay human.** Agents can draft a [design doc](/docs/technical-decisions/design-docs) and its tradeoffs; people choose. A customer-visible change needs a person twice: to approve the plan, and to turn it on after checking a [preview environment](/docs/operations/environments). In between it can merge dark, behind a flag that's off.
 
 ## Measure Agents Like Any Contributor
 
@@ -39,7 +39,7 @@ An agent only follows rules it can read. Write them where it looks:
 
 - **An agent instructions file** ([`AGENTS.md`](https://agents.md/), or a tool-specific one like `CLAUDE.md`) with the project's commands, conventions and hard constraints: what not to reintroduce, what needs a human, how to verify. See [Docs for Coding Agents](/docs/development/documentation#docs-for-coding-agents).
 - **The playbook,** in or linked from the repository: the agent follows the defaults untold, and the repository's own docs say where this codebase differs and why.
-- **Escalation rules.** Which paths (the `CODEOWNERS` file), kinds of change and [one-way doors](/docs/development/design-docs) need a person, and what counts as customer-visible. A rule that lives as vague unease in someone's head doesn't reach the agent.
+- **Escalation rules.** Which paths (the `CODEOWNERS` file), kinds of change and [one-way doors](/docs/technical-decisions/design-docs) need a person, and what counts as customer-visible. A rule that lives as vague unease in someone's head doesn't reach the agent.
 - **The architecture.** Module boundaries, where new code goes, and the rule that a new service, datastore or deployment target starts with a design doc. Left alone, an agent builds a feature as its own app with its own database, or gives every handler its own function; see [Service Boundaries](/docs/architecture/service-boundaries).
 - **Correct the instructions, not just the output.** When an agent gets something wrong twice, add a sentence to the instructions file so future sessions get it right. When the mistake matters, add a check that makes it impossible.
 

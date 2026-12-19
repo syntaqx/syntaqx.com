@@ -1,9 +1,8 @@
 +++
 title = "Transactional Email"
 description = "Getting receipts, resets and alerts to the inbox: separate streams, queued sends, bounce and complaint webhooks, templates, warmup, testing and safe links."
-category = "Building Blocks"
-part = "Messaging"
-order = 467
+category = "Messaging"
+order = 1502
 tags = ["architecture", "email", "deliverability", "notifications", "security"]
 +++
 

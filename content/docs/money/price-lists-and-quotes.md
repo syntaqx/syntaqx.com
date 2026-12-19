@@ -2,7 +2,7 @@
 title = "Price Lists & Quotes"
 description = "Choosing the right price for a customer, quantity and date, stacking discounts, explaining the result, and holding a quoted price through to the invoice."
 category = "Money"
-order = 807
+order = 1907
 tags = ["pricing", "price-lists", "discounts", "quotes", "margin", "data-model"]
 +++
 

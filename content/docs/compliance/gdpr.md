@@ -2,7 +2,7 @@
 title = "GDPR & Privacy"
 description = "GDPR as a design constraint: lawful bases, controllers and processors, data subject rights, transfers, 72-hour breach notice, and how each maps onto a system."
 category = "Compliance"
-order = 901
+order = 2101
 tags = ["compliance", "gdpr", "privacy", "data"]
 +++
 
@@ -32,7 +32,7 @@ The common mistake is consent for everything. It's the most fragile basis: it ca
 - **A controller** decides why and how personal data is processed: a business, for its customer and employee data.
 - **A processor** processes it on a controller's behalf and instructions. An API platform is a processor for its customers' end users' data, and a controller for its customers' account data.
 
-A controller may only use processors under a contract with the terms Article 28 requires: process only on documented instructions, keep data confidential and secure, use subprocessors only with authorization and on the same terms, help with requests and breaches, and delete or return data at the end. That's the **data processing agreement (DPA)**. Expect every business customer to ask you to sign theirs or offer yours; review the DPA of every [vendor](/docs/development/build-vs-buy) you add (in a [vendor security review](/docs/security/vendor-security)); and publish a list of your **subprocessors**, updated before you add one.
+A controller may only use processors under a contract with the terms Article 28 requires: process only on documented instructions, keep data confidential and secure, use subprocessors only with authorization and on the same terms, help with requests and breaches, and delete or return data at the end. That's the **data processing agreement (DPA)**. Expect every business customer to ask you to sign theirs or offer yours; review the DPA of every [vendor](/docs/technical-decisions/build-vs-buy) you add (in a [vendor security review](/docs/security/vendor-security)); and publish a list of your **subprocessors**, updated before you add one.
 
 ## Data Subject Rights
 

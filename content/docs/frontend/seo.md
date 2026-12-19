@@ -2,7 +2,7 @@
 title = "SEO"
 description = "Search engine optimization for engineers: crawling, indexing controls, canonicals, sitemaps, structured data, rendering, redirects, migrations and AI search."
 category = "Frontend"
-order = 409
+order = 909
 tags = ["seo", "search", "crawling", "structured-data", "frontend"]
 +++
 

@@ -1,9 +1,9 @@
 +++
 title = "Code Ownership"
 description = "Every service and directory has an owning team: CODEOWNERS for reviews, a catalog entry for operations, and a README that gets anyone running in one command."
-category = "Development"
-aliases = ["engineering/code-ownership"]
-order = 127
+category = "Technical Decisions"
+aliases = ["engineering/code-ownership", "development/code-ownership"]
+order = 2604
 tags = ["ownership", "process", "documentation", "codeowners"]
 +++
 
@@ -80,7 +80,7 @@ Ownership changes are explicit handoffs, never drift:
 - The handoff includes the runbook, open incidents and action items, known debt, and on-call shadowing for at least one rotation.
 - Nobody inherits a service mid-incident.
 
-Code no team will accept is a candidate for deletion, not a "shared" label. See [Tech Debt](/docs/development/tech-debt).
+Code no team will accept is a candidate for deletion, not a "shared" label. See [Tech Debt](/docs/technical-decisions/tech-debt).
 
 ## References
 

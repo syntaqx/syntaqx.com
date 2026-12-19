@@ -3,7 +3,7 @@ title = "Commissions & Revenue Share"
 nav_title = "Commissions"
 description = "Paying partners, sellers and reps a share of revenue: plans as versioned data, earned versus payable, holdbacks, clawbacks, statements and payout cadence."
 category = "Money"
-order = 809
+order = 1909
 tags = ["payments", "commissions", "revenue-share", "payouts", "ledger"]
 +++
 

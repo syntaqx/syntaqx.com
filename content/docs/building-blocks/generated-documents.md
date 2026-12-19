@@ -1,9 +1,8 @@
 +++
 title = "Generated Documents"
 description = "Receipts, invoices, statements and contracts as PDFs: renderers compared, templates as code, background rendering, numbering, PDF/A, PDF/UA and delivery."
-category = "Building Blocks"
-part = "Files & Integrations"
-order = 465
+category = "Files & Media"
+order = 1403
 tags = ["architecture", "pdf", "documents", "invoices", "accessibility"]
 +++
 

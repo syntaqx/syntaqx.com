@@ -2,9 +2,8 @@
 title = "Identity Verification (KYC & KYB)"
 nav_title = "Identity Verification"
 description = "Verifying people and businesses: legal triggers, data vs document checks, KYB owners, vendor sessions, tiers, review, failure UX, bias and fraud."
-category = "Building Blocks"
-part = "Trust & Abuse"
-order = 473
+category = "Trust & Abuse"
+order = 1701
 tags = ["identity-verification", "kyc", "kyb", "onboarding", "fraud", "biometrics", "compliance"]
 +++
 

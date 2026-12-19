@@ -3,7 +3,7 @@ title = "Threat Modeling"
 description = "A lightweight threat model for every new service or trust boundary: four questions, a data flow diagram, a STRIDE pass, and mitigations tracked as work."
 category = "Security"
 part = "Threats & Data"
-order = 821
+order = 2001
 tags = ["security", "threat-modeling", "stride", "design"]
 +++
 
@@ -20,7 +20,7 @@ Not every change needs one; modeling a copy change teaches the team it's ceremon
 - **Touches authentication, authorization, money or personal data,** where mistakes are expensive.
 - **Adds a third party:** a vendor API, an SDK, an AI model, an MCP server. You're trusting code you don't control.
 
-It's a section of the [design doc](/docs/development/design-docs), reviewed with the rest, so it happens before the code exists.
+It's a section of the [design doc](/docs/technical-decisions/design-docs), reviewed with the rest, so it happens before the code exists.
 
 ## Four Questions
 

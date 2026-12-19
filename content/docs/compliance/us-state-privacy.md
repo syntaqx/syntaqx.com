@@ -3,7 +3,7 @@ title = "US State Privacy Laws"
 nav_title = "US State Privacy"
 description = "The US state privacy patchwork: which laws apply when, the common shape, opt-out signals, teen rules, California's new duties and health data laws."
 category = "Compliance"
-order = 902
+order = 2102
 tags = ["compliance", "privacy", "ccpa", "state-law", "gpc", "health-data"]
 +++
 

@@ -3,7 +3,7 @@ title = "Edge Protection & WAF"
 description = "Putting a CDN in front of the app: hiding and locking the origin, DDoS layers, WAF rules in log mode first, bots, edge rate limits, TLS and cache bugs."
 category = "Security"
 part = "Infrastructure"
-order = 839
+order = 2019
 tags = ["security", "edge", "waf", "ddos", "cdn", "bots"]
 +++
 
