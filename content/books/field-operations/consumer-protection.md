@@ -39,7 +39,7 @@ The rule's requirements are a checklist a signing flow can enforce:
 - On cancellation, a **refund within 10 business days**.
 - No transfer of the buyer's note to a third party **before midnight of the fifth business day**.
 
-A **business day** under the rule is any calendar day except Sunday and federal holidays, so Saturday counts and a Friday sale can be cancelled until midnight Tuesday, unless Monday is a holiday. That calendar is one of several the platform needs; [Time](/docs/fundamentals/time#business-dates-business-days-and-holidays) covers keeping named business-day calendars as data, and [Signing the Agreement](/books/field-operations/signing-the-agreement) walks through the deadline calculation.
+A **business day** under the rule is any calendar day except Sunday and federal holidays, so Saturday counts and a Friday sale can be cancelled until midnight Tuesday, unless Monday is a holiday. That calendar is one of several the platform needs; [Time](/docs/data-types/time#business-dates-business-days-and-holidays) covers keeping named business-day calendars as data, and [Signing the Agreement](/books/field-operations/signing-the-agreement) walks through the deadline calculation.
 
 ### The Exclusions, Read Narrowly
 

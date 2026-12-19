@@ -57,7 +57,7 @@ Stop the impact first; understanding can wait. If confirming a theory takes thir
 ## One Channel, One Timeline
 
 - **One incident channel** for all coordination. Direct messages are invisible to the IC and the postmortem.
-- **A running timeline** of what was observed, decided and changed, in UTC ([Time & Date Formats](/docs/fundamentals/time)). The IC owns it; a scribe can keep it. It's the only shared picture, and later the postmortem's spine.
+- **A running timeline** of what was observed, decided and changed, in UTC ([Time & Date Formats](/docs/data-types/time)). The IC owns it; a scribe can keep it. It's the only shared picture, and later the postmortem's spine.
 - **A pinned summary:** current impact, hypothesis, actions, who holds which role, and when the next update is due. Newcomers read that, not three hundred messages.
 
 ## Communicate on a Clock

@@ -38,7 +38,7 @@ The file goes straight to object storage with a scoped credential, checked for s
 2. Otherwise, try strict UTF-8. A file that decodes without one invalid sequence is almost certainly UTF-8.
 3. Otherwise, fall back to the tenant locale's legacy encoding, usually windows-1252 in the Americas and Western Europe (the standard treats `latin1` and `iso-8859-1` as windows-1252). The preview shows whether "Müller" survived or became mojibake, with a control to pick another encoding.
 
-Never decode with replacement characters and carry on: a `U+FFFD` in a name is data loss found months later. See [Text & Unicode](/docs/fundamentals/text-and-unicode#utf-8-everywhere).
+Never decode with replacement characters and carry on: a `U+FFFD` in a name is data loss found months later. See [Text & Unicode](/docs/data-types/text-and-unicode#utf-8-everywhere).
 
 **Delimiter.** Comma-decimal locales save CSV files with semicolons; other systems use tabs or pipes. Pick the candidate (`,`, `;`, `\t`, `|`) that splits every sampled row into the same number of fields. Python's `csv.Sniffer` does this, calling itself "a rough heuristic" that "may produce both false positives and negatives." Show the result and let the person change it.
 

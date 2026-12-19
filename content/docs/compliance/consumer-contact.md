@@ -63,7 +63,7 @@ For the system: record a STOP against the purpose of the message it answered, tr
 
 ## Reassigned Numbers
 
-[Phone numbers are reassigned](/docs/fundamentals/phones-and-emails), so a number a customer consented on three years ago may now belong to a stranger who never did. The FCC's Reassigned Numbers Database answers whether a number has been permanently disconnected since a given date. A caller who checks and gets an erroneous "no" has a safe harbor, but bears the burden of proving it checked. Record each check's date against the contact point, and check before automated messages on old consent.
+[Phone numbers are reassigned](/docs/data-types/phones-and-emails), so a number a customer consented on three years ago may now belong to a stranger who never did. The FCC's Reassigned Numbers Database answers whether a number has been permanently disconnected since a given date. A caller who checks and gets an erroneous "no" has a safe harbor, but bears the burden of proving it checked. Record each check's date against the contact point, and check before automated messages on old consent.
 
 ## Artificial and AI Voices
 

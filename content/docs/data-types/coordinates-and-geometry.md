@@ -4,6 +4,7 @@ description = "Storing and exchanging points and shapes: WGS 84, longitude-latit
 category = "Common Data Types"
 order = 108
 tags = ["geojson", "postgis", "gis", "coordinates", "standards", "databases"]
+aliases = ["fundamentals/coordinates-and-geometry"]
 +++
 
 Location data starts as a pair of numbers and grows into shapes: a pin for a customer's door, a line for a delivery route, a polygon for a territory or geofence. The numbers are easy; what goes wrong is the earth model they're measured against, which comes first, how many digits mean anything, and which format carries them. A swapped pair doesn't throw an error; it puts the customer in the ocean.
@@ -42,7 +43,7 @@ Map libraries say "latitude, longitude" because that's how people read a positio
 
 ### Precision Isn't Accuracy
 
-RFC 7946 notes that [six decimal places](https://datatracker.ietf.org/doc/html/rfc7946#section-11.2) amount to about 10 centimeters, and that digit count [says nothing](https://datatracker.ietf.org/doc/html/rfc7946#section-3.1.10) about uncertainty. A phone fix good to tens of meters still serializes every digit a float holds. Round output to six places, and store the device's reported accuracy or the geocoder's precision in its own column ([A Position Is a Measurement](/docs/building-blocks/location-tracking#a-position-is-a-measurement), [Geocode and Precision](/docs/fundamentals/addresses#geocode-and-precision)).
+RFC 7946 notes that [six decimal places](https://datatracker.ietf.org/doc/html/rfc7946#section-11.2) amount to about 10 centimeters, and that digit count [says nothing](https://datatracker.ietf.org/doc/html/rfc7946#section-3.1.10) about uncertainty. A phone fix good to tens of meters still serializes every digit a float holds. Round output to six places, and store the device's reported accuracy or the geocoder's precision in its own column ([A Position Is a Measurement](/docs/building-blocks/location-tracking#a-position-is-a-measurement), [Geocode and Precision](/docs/data-types/addresses#geocode-and-precision)).
 
 ### A Coordinate Is Personal Data
 

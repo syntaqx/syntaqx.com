@@ -214,7 +214,7 @@ NIST's current proofing guideline turns that into a requirement for the systems 
 - **Ask vendors for their demographic test results,** at the threshold you'll actually run, for both error types.
 - **Track pass rates by step and by retry** in your own funnel, and investigate a step whose failure rate differs sharply by country, document type or device.
 - **Never make the biometric path the only path.** The alternative route above is also the accessibility answer. The capture screens themselves meet the [accessibility baseline](/docs/frontend/accessibility): labeled controls, instructions that don't rely on color or sight alone, and time limits that can be extended.
-- **Accept real names and addresses.** Single names, long names, non-Latin scripts and addresses without a street number fail naive matching ([Personal Names](/docs/fundamentals/personal-names), [Addresses](/docs/fundamentals/addresses)). Match tolerantly, and send near-misses to review rather than rejecting them.
+- **Accept real names and addresses.** Single names, long names, non-Latin scripts and addresses without a street number fail naive matching ([Personal Names](/docs/data-types/personal-names), [Addresses](/docs/data-types/addresses)). Match tolerantly, and send near-misses to review rather than rejecting them.
 
 ## Fraud: Synthetic Identities, Deepfakes and Injection
 

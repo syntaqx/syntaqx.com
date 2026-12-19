@@ -4,6 +4,7 @@ description = "Capturing, validating, geocoding and storing addresses: the captu
 category = "Common Data Types"
 order = 107
 tags = ["addresses", "geocoding", "data-modeling", "standards", "time-zones"]
+aliases = ["fundamentals/addresses"]
 +++
 
 An address does at least four jobs: it tells a carrier where to deliver, a driver where to park, a tax engine which jurisdictions apply, and an identity check whether this person is who they say. Each needs a different part at a different precision, and one `address TEXT` column serves none of them well. Shipping, know-your-customer checks, listings and service visits share one pipeline: capture, standardize, validate, geocode, and store only what you're allowed to keep.
@@ -47,7 +48,7 @@ What you do with the verdict depends on the job. Google's [validation logic guid
 
 A geocode is a coordinate plus a statement of how good it is, and the second part matters as much. Google's [Geocoding API](https://developers.google.com/maps/documentation/geocoding/requests-geocoding) reports `location_type` as `ROOFTOP`, `RANGE_INTERPOLATED` (an estimate between two known points), `GEOMETRIC_CENTER` (the center of a street or region) or `APPROXIMATE`, plus `partial_match` when only part of the address matched. Smarty reports `precision` from `Zip5` through `Street` to `Rooftop`. The US Census Bureau runs a free [Census Geocoder](https://geocoding.geo.census.gov/geocoder/) for US addresses, including batches.
 
-Store the precision beside the point and gate uses on it ([Coordinates & Geometry](/docs/fundamentals/coordinates-and-geometry) covers the coordinate itself, its order and storage). A ZIP-level point suits a regional sales report, not a delivery route, a flood-zone lookup or a tax boundary test. When precision is low and location matters, get a pin from a person: the customer drops one or a courier or field worker confirms it on the first trip, and that pin becomes the location you route to.
+Store the precision beside the point and gate uses on it ([Coordinates & Geometry](/docs/data-types/coordinates-and-geometry) covers the coordinate itself, its order and storage). A ZIP-level point suits a regional sales report, not a delivery route, a flood-zone lookup or a tax boundary test. When precision is low and location matters, get a pin from a person: the customer drops one or a courier or field worker confirms it on the first trip, and that pin becomes the location you route to.
 
 ## What You May Store
 
@@ -90,7 +91,7 @@ Four steps (choose, search, confirm, save) serve both the customer typing and th
 3. **Confirm the details.** Picking a suggestion opens a form with the chosen address at the top and the parts no geocoder knows:
    - **The type of place** (house, apartment, office, hotel), which decides what else to ask.
    - **Unit or floor, building name, and gate or door code.**
-   - **A map with a pin** and an "adjust pin" control to drag it to the entrance a courier should use; even a rooftop geocode lands on the building or a parcel's center, and the entrance can be around the corner. Seed the pin from one geocode you may store, made when the customer picks the address ([One Geocode in the Request](#one-geocode-in-the-request-the-rest-in-the-background)): a pin seeded from a Google geocode and only confirmed is still Google's coordinate. Let the pin move only within a radius of the seed, sized by its precision (small for rooftop, larger for street-level) and drawn on the map so the customer sees the limit. That way a slipped finger or a bad actor can't send the delivery to another block. On save, check the same radius on the server: `ST_DWithin(saved_addresses.entrance, addresses.location, r)`, where `r` is the radius you set for the address's `location_precision` ([Coordinates & Geometry](/docs/fundamentals/coordinates-and-geometry#storing-geometry-postgis)).
+   - **A map with a pin** and an "adjust pin" control to drag it to the entrance a courier should use; even a rooftop geocode lands on the building or a parcel's center, and the entrance can be around the corner. Seed the pin from one geocode you may store, made when the customer picks the address ([One Geocode in the Request](#one-geocode-in-the-request-the-rest-in-the-background)): a pin seeded from a Google geocode and only confirmed is still Google's coordinate. Let the pin move only within a radius of the seed, sized by its precision (small for rooftop, larger for street-level) and drawn on the map so the customer sees the limit. That way a slipped finger or a bad actor can't send the delivery to another block. On save, check the same radius on the server: `ST_DWithin(saved_addresses.entrance, addresses.location, r)`, where `r` is the radius you set for the address's `location_precision` ([Coordinates & Geometry](/docs/data-types/coordinates-and-geometry#storing-geometry-postgis)).
    - **How to hand over** (leave at the door, leave in the lobby, hand to me) and **free-text instructions,** with a hint saying what belongs there (order changes go elsewhere).
    - **A personal label** that only the customer sees.
 4. **Save.** The address joins the book, and every order copies it (see below).
@@ -174,7 +175,7 @@ Place IDs want refreshing after 12 months, `customer_asserted` addresses want re
 
 - **One geocoder interface.** Workers call your own `Geocode(address) -> (point, precision, source, license)`, with an adapter per vendor. Changing vendors, or using different ones per country, is a configuration change plus a backfill through the same queue.
 - **Every point records its source and license,** so the day a contract ends you know which rows to re-geocode or delete. Keep each source's answer as an observation rather than overwriting ([Observations, Not Overwrites](/docs/building-blocks/record-linkage#observations-not-overwrites)).
-- **Readers never call a vendor.** Dispatch, routing, tax, territories and reports read `addresses` and `saved_addresses` through a spatial index ([Storing Geometry: PostGIS](/docs/fundamentals/coordinates-and-geometry#storing-geometry-postgis)). Read latency and availability are your database's, not a vendor's, and an address not yet geocoded (`geocoded_at` null) is a state the reader handles, not a call it makes.
+- **Readers never call a vendor.** Dispatch, routing, tax, territories and reports read `addresses` and `saved_addresses` through a spatial index ([Storing Geometry: PostGIS](/docs/data-types/coordinates-and-geometry#storing-geometry-postgis)). Read latency and availability are your database's, not a vendor's, and an address not yet geocoded (`geocoded_at` null) is a state the reader handles, not a call it makes.
 - **Deleting a saved address deletes the customer's data, not the place.** The `saved_addresses` row, with its label, pin, code and instructions, goes on request ([Data Subject Rights](/docs/compliance/gdpr#data-subject-rights)); the `addresses` row stays while other customers or past orders use it.
 
 ## Addresses No Vendor Knows
@@ -202,7 +203,7 @@ Store these separately and never derive one from another. Sales tax by ZIP Code 
 
 ## Time Zone From the Place
 
-A future time at an address (a delivery window, an appointment, a statement date) needs the place's time zone, not the account's, the browser's or the serving office's. Derive an IANA name from the coordinate and store it on the address: Smarty returns `iana_time_zone` on request, and Google's [Time Zone API](https://developers.google.com/maps/documentation/timezone/overview) takes a location and timestamp and returns the zone ID and its offsets at that moment. Store the name, never the offset, and compute instants from local times as [Time & Date Formats](/docs/fundamentals/time) describes.
+A future time at an address (a delivery window, an appointment, a statement date) needs the place's time zone, not the account's, the browser's or the serving office's. Derive an IANA name from the coordinate and store it on the address: Smarty returns `iana_time_zone` on request, and Google's [Time Zone API](https://developers.google.com/maps/documentation/timezone/overview) takes a location and timestamp and returns the zone ID and its offsets at that moment. Store the name, never the offset, and compute instants from local times as [Time & Date Formats](/docs/data-types/time) describes.
 
 ## Many Sources
 

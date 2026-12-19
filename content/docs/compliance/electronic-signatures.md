@@ -76,7 +76,7 @@ Whoever runs the ceremony, every signature or acceptance should leave behind:
 - **The document as presented:** the rendered file the signer saw, not a template ID plus field values, hashed before signing and after.
 - **The consent record** it relied on, with the disclosure version.
 - **Signer identity evidence:** account and session, contact point, any one-time code sent and verified, authentication method.
-- **Timestamps** from the server, in UTC per [Time](/docs/fundamentals/time); a device clock is a claim, not evidence.
+- **Timestamps** from the server, in UTC per [Time](/docs/data-types/time); a device clock is a claim, not evidence.
 - **IP address and device:** user agent, app version, and for in-person signing the staff member and location.
 - **An event trail:** sent, opened, viewed, each field completed, signed or declined, delivered.
 - **The certificate:** the provider's completion certificate or audit trail, stored next to the document.

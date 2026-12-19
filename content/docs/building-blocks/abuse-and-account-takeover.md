@@ -211,7 +211,7 @@ In the order I'd apply them:
 4. **Limit per number, per number prefix, per account and per device,** with growing delays between resends.
 5. **Alert on conversion,** codes entered over codes sent, by country. A sudden fall is the earliest reliable signal.
 
-Voice codes have the same problem at a higher price per call. Turn the channel off if you don't use it. [Proving Ownership by SMS or Voice](/docs/fundamentals/phones-and-emails#proving-ownership-by-sms-or-voice) covers the verification flow.
+Voice codes have the same problem at a higher price per call. Turn the channel off if you don't use it. [Proving Ownership by SMS or Voice](/docs/data-types/phones-and-emails#proving-ownership-by-sms-or-voice) covers the verification flow.
 
 ## Friction in Proportion to Risk
 

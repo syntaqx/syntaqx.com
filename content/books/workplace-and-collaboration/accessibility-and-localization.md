@@ -89,7 +89,7 @@ Right-to-left scripts touch every layer. The interface must mirror (navigation, 
 
 Other workplace specifics:
 
-- **Time zones and calendars** are per user, and shared views (a meeting time in a channel, a due date on a task) render in the viewer's zone with the author's zone available ([Time](/docs/fundamentals/time)).
+- **Time zones and calendars** are per user, and shared views (a meeting time in a channel, a due date on a task) render in the viewer's zone with the author's zone available ([Time](/docs/data-types/time)).
 - **Names** come from the directory, in the formats people use; sorting and search must handle non-Latin names and transliteration.
 - **Machine translation of service text.** Microsoft machine-translates its service health posts into the admin's preferred language, keeping English as the source; it's a reasonable pattern for any operational message written under time pressure ([Status, Service Health and the Admin](/books/workplace-and-collaboration/reliability-and-outages#status-service-health-and-the-admin)).
 

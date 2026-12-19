@@ -46,7 +46,7 @@ new Intl.NumberFormat("de-DE", { style: "currency", currency: "EUR" }).format(12
 new Intl.DateTimeFormat("en-GB", { dateStyle: "long" }).format(date);
 ```
 
-Format for display only. Data stays canonical, as the API sends it: amounts as integer minor units with a currency code ([Money & Amounts](/docs/money/amounts)), instants as UTC timestamps ([Time & Date Formats](/docs/fundamentals/time)). Convert when rendering, never before storing, or you'll be parsing "1.234,50" back into a number someday.
+Format for display only. Data stays canonical, as the API sends it: amounts as integer minor units with a currency code ([Money & Amounts](/docs/money/amounts)), instants as UTC timestamps ([Time & Date Formats](/docs/data-types/time)). Convert when rendering, never before storing, or you'll be parsing "1.234,50" back into a number someday.
 
 ## Choosing the Locale
 
@@ -68,11 +68,11 @@ Let containers grow, avoid fixed widths on text, allow wrapping, and truncate on
 
 ## Unicode Traps
 
-The three that bite interface work first ([Text & Unicode](/docs/fundamentals/text-and-unicode) covers the rest):
+The three that bite interface work first ([Text & Unicode](/docs/data-types/text-and-unicode) covers the rest):
 
 - **Length isn't characters.** JavaScript's `string.length` counts UTF-16 code units, so "👍" has length 2 and a family emoji can be 11. Limits, truncation and cursor movement should count graphemes (what a person sees as one character) with [`Intl.Segmenter`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/Segmenter), which follows [Unicode's segmentation rules](https://unicode.org/reports/tr29/).
 - **Equal-looking strings may differ.** "é" can be one code point or "e" plus a combining accent. Normalize with [`String.prototype.normalize`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/normalize) (NFC is the usual choice, per [Unicode normalization forms](https://unicode.org/reports/tr15/)) before comparing, deduplicating or using text as a key.
-- **Names don't follow your rules** ([Personal Names](/docs/fundamentals/personal-names)). One field, not first and last; no minimum length; no rejecting apostrophes, hyphens, spaces or non-Latin scripts. See the W3C's [personal names guidance](https://www.w3.org/International/questions/qa-personal-names) for the assumptions a "first name" field bakes in.
+- **Names don't follow your rules** ([Personal Names](/docs/data-types/personal-names)). One field, not first and last; no minimum length; no rejecting apostrophes, hyphens, spaces or non-Latin scripts. See the W3C's [personal names guidance](https://www.w3.org/International/questions/qa-personal-names) for the assumptions a "first name" field bakes in.
 
 ## Pseudo-Localization in CI
 

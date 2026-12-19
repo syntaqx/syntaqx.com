@@ -251,7 +251,7 @@ Most of a workflow's life is waiting, and most of its bugs are about what happen
 - **A sweeper fires due timers.** It claims instances with `deadline_at <= now()` using `FOR UPDATE SKIP LOCKED` and calls `Transition` with the timer as actor. Because the transition is conditional on the state, a timer firing after a person acted finds the instance moved and does nothing. Engines provide durable timers; Temporal persists them so a workflow resumes after its Worker or the service comes back.
 - **Escalation is a ladder, not one alarm.** First deadline: remind the assignee. Second: reassign or notify their manager. Final: take the policy's default action (auto-approve below a limit, auto-reject, cancel and release). Each rung is a transition or loop with its own reason in history, so "why was this auto-cancelled" has an answer.
 - **The whole instance has a deadline too.** A workflow that can wait forever will. Give every non-terminal state a maximum age and alert on instances past it.
-- **Timers respect the calendar they mean.** "Remind at 9:00" is 9:00 in the assignee's zone; "three business days" skips the tenant's holidays ([Time & Date Formats](/docs/fundamentals/time#business-dates-business-days-and-holidays)).
+- **Timers respect the calendar they mean.** "Remind at 9:00" is 9:00 in the assignee's zone; "three business days" skips the tenant's holidays ([Time & Date Formats](/docs/data-types/time#business-dates-business-days-and-holidays)).
 
 ## Human Steps
 

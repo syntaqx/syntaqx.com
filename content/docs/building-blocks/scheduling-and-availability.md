@@ -9,13 +9,13 @@ tags = ["architecture", "scheduling", "availability", "booking", "calendars", "t
 
 A clinic books a hygienist and a chair. A home-service company books a technician for a two-hour window. A warehouse books a dock door, a restaurant books a table, and a leasing office books a tour of a vacant unit. Every one of them answers the same two questions: when could this happen, and who or what will it use? This page runs up to the moment a customer picks a time: the model, the availability calculation, recurrence, time zones and external calendars, then what happens around a booking (reminders, no-shows, waitlists, changes).
 
-Neighbor pages own the rest. Claiming the chosen slot exactly once, with holds and a database constraint that refuses double-booking, is [Reservations & Holds](/docs/building-blocks/reservations-and-holds). Recurrence rules and zone storage are in [Time](/docs/fundamentals/time). Sending reminders is [Notifications & Consent](/docs/building-blocks/notifications). OAuth, tokens and sync plumbing for calendar providers are [Third-Party Integrations](/docs/building-blocks/integrations). Ranking candidate slots by cost is [Weighing Competing Objectives](/docs/building-blocks/weighing-objectives).
+Neighbor pages own the rest. Claiming the chosen slot exactly once, with holds and a database constraint that refuses double-booking, is [Reservations & Holds](/docs/building-blocks/reservations-and-holds). Recurrence rules and zone storage are in [Time](/docs/data-types/time). Sending reminders is [Notifications & Consent](/docs/building-blocks/notifications). OAuth, tokens and sync plumbing for calendar providers are [Third-Party Integrations](/docs/building-blocks/integrations). Ranking candidate slots by cost is [Weighing Competing Objectives](/docs/building-blocks/weighing-objectives).
 
 ## Resources, Schedules and Appointment Types
 
 Four records carry the whole model:
 
-- **A resource** is anything whose time is booked: a person, a room, a chair, a vehicle, a dock door, a unit shown on a tour. Every resource has an IANA time zone, taken from the place it works ([Time Zone From the Place](/docs/fundamentals/addresses#time-zone-from-the-place)), because its working hours are wall-clock times.
+- **A resource** is anything whose time is booked: a person, a room, a chair, a vehicle, a dock door, a unit shown on a tour. Every resource has an IANA time zone, taken from the place it works ([Time Zone From the Place](/docs/data-types/addresses#time-zone-from-the-place)), because its working hours are wall-clock times.
 - **A schedule** says when the resource can work: a weekly pattern of working hours, plus dated exceptions (a holiday, time off, an extra Saturday). RFC 7953 models the same thing for calendars as `VAVAILABILITY`, whose recurring `AVAILABLE` blocks mark bookable time, and "the time range covered by the "VAVAILABILITY" component is considered to be busy, except for the ranges covered by the "AVAILABLE" components" ([RFC 7953](https://www.rfc-editor.org/rfc/rfc7953.html)).
 - **An appointment type** says what is being booked: duration, which resources it needs, buffers, lead time, horizon, step, capacity, and whether it books instantly. These are business rules, so they live in data ([Rules as Data](/docs/building-blocks/rules-as-data#effective-dates-and-versions)), not code.
 - **A booking** is a claim on one or more resources for a time range. It lives in the reservations table from [Reservations & Holds](/docs/building-blocks/reservations-and-holds#exclusion-constraints-for-time), together with holds and blocks, under one exclusion constraint.
@@ -66,7 +66,7 @@ Which resources an appointment type needs (one hygienist and one chair, any qual
 Availability is subtraction. Start from working hours, apply exceptions, remove everything already occupying the resource, then apply the appointment type's rules. My order:
 
 1. **Working hours** for each day in the search range, expanded in the resource's zone and converted to instants.
-2. **Exceptions:** remove `closed` ranges, add `open` ones, then remove holidays from the place's calendar ([Business Dates, Business Days and Holidays](/docs/fundamentals/time#business-dates-business-days-and-holidays)).
+2. **Exceptions:** remove `closed` ranges, add `open` ones, then remove holidays from the place's calendar ([Business Dates, Business Days and Holidays](/docs/data-types/time#business-dates-business-days-and-holidays)).
 3. **Busy time:** confirmed bookings, live holds, blocks and busy ranges from connected external calendars, each widened by the buffers below.
 4. **Type rules:** minimum notice, horizon, daily caps and capacity.
 5. **Fit:** keep only free intervals at least as long as the appointment.
@@ -204,7 +204,7 @@ The mechanics differ only in what the pick creates. Instant booking claims the s
 
 ## Recurring Appointments
 
-A weekly therapy session, a monthly pest visit and a standing Tuesday dock appointment are one series with many occurrences. Express the pattern as an iCalendar `RRULE` with a zoned `DTSTART`, and expand it with a library ([Recurrence: iCalendar](/docs/fundamentals/time#recurrence-icalendar)).
+A weekly therapy session, a monthly pest visit and a standing Tuesday dock appointment are one series with many occurrences. Express the pattern as an iCalendar `RRULE` with a zoned `DTSTART`, and expand it with a library ([Recurrence: iCalendar](/docs/data-types/time#recurrence-icalendar)).
 
 - **Materialize occurrences as bookings** to a rolling horizon (the next 90 days, say), each with the series ID and its original start, the same pairing iCalendar keys exceptions by (`UID` plus `RECURRENCE-ID`). Occurrences are what claim resources, get reminded, move and get cancelled. An unexpanded rule can't hold a chair.
 - **Decide what a conflict does to a series.** Exchange makes this explicit for rooms: with `AllowConflicts` off (the default), a recurring request is declined entirely if its conflicts exceed `ConflictPercentageAllowed` or `MaximumConflictInstances` (both default 0); below the limits, the series is accepted with the conflicting occurrences declined ([Set-CalendarProcessing](https://learn.microsoft.com/en-us/powershell/module/exchangepowershell/set-calendarprocessing)). My default is to accept the series and show each conflicting occurrence with alternatives, because a customer would rather move two Tuesdays than lose all fifty-two.
@@ -221,7 +221,7 @@ Slots are generated in local time and stored as instants. The rules:
 - **Show times in the customer's zone, except for in-person visits.** For a video call, the guest's zone is right. For a visit to a place, Calendly recommends that you "lock the time zone to the event location" ([Calendly: Fine-tune your availability](https://calendly.com/help/how-to-fine-tune-your-availability-settings)). A traveler booking a haircut at home needs home time, labeled with the zone.
 - **Skip nonexistent times.** When clocks spring forward, an hour of local time (2:30, say) doesn't exist that day. RFC 5545 interprets such a local time "using the UTC offset before the gap" and, for recurrence, says instances with a nonexistent local time "MUST be ignored and MUST NOT be counted as part of the recurrence set" ([RFC 5545](https://datatracker.ietf.org/doc/html/rfc5545)). For a slot grid, I skip the missing slots rather than shift them.
 - **Don't double the repeated hour.** On the fall-back day, 1:30 happens twice; RFC 5545 takes the first occurrence. Generate each grid time once, and compute duration from instants, so a shift across the change is 7 or 9 hours of real time, not 8.
-- **Future bookings keep local time plus zone.** Store the instant range for the constraint, and the local start and zone as the promise. When the tz database changes, recompute the instants ([Future Wall-Clock Times](/docs/fundamentals/time#future-wall-clock-times-local-time-plus-a-zone)).
+- **Future bookings keep local time plus zone.** Store the instant range for the constraint, and the local start and zone as the promise. When the tz database changes, recompute the instants ([Future Wall-Clock Times](/docs/data-types/time#future-wall-clock-times-local-time-plus-a-zone)).
 
 ## Calendar Sync
 

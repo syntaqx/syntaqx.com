@@ -162,7 +162,7 @@ The agreement owns its `recurrences` (the rule, window and season per included s
 
 Build vs buy: if you're a field business, buy. If you're building a platform, the agreement engine is core and worth building, because it's where pricing, scheduling and billing meet. Integrate rather than rebuild for payments, e-signature and tax.
 
-What's hard: prorating mid-period changes against prepaid balances; renewals that reprice from current costs while honoring promised rates; keeping visit allowances honest when visits are skipped; seasonal agreements that span a year boundary; and a house sale mid-term, where a transferable termite warranty moves to the new owner and a membership usually doesn't. Test each with property-based tests over dates, especially the 29th to 31st of months ([Time & Date Formats](/docs/fundamentals/time)).
+What's hard: prorating mid-period changes against prepaid balances; renewals that reprice from current costs while honoring promised rates; keeping visit allowances honest when visits are skipped; seasonal agreements that span a year boundary; and a house sale mid-term, where a transferable termite warranty moves to the new owner and a membership usually doesn't. Test each with property-based tests over dates, especially the 29th to 31st of months ([Time & Date Formats](/docs/data-types/time)).
 
 ## Auditing
 

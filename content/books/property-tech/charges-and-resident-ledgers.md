@@ -40,7 +40,7 @@ My rule: a fee nobody can classify on these axes doesn't get a code. Charge code
 
 A recurring charge is a promise on the lease (`lease_charge_schedules`); a posted charge is the fact (`charges`). The posting run turns one into the other:
 
-1. **Select schedules due.** For each property, on its business date in its time zone ([Business Dates](/docs/fundamentals/time#business-dates-business-days-and-holidays)), find schedules whose next service period starts within the posting window. Most operators post rent a few days before the first so it shows on the portal when residents look.
+1. **Select schedules due.** For each property, on its business date in its time zone ([Business Dates](/docs/data-types/time#business-dates-business-days-and-holidays)), find schedules whose next service period starts within the posting window. Most operators post rent a few days before the first so it shows on the portal when residents look.
 2. **Compute each amount.** Full period, or prorated if the schedule starts or ends inside the period.
 3. **Post idempotently.** The core model's unique key on `(tenant_id, schedule_id, service_period)` means a run that crashes and restarts can't post rent twice. The run itself is a row (`charge_posting_runs`), with what it selected and what it posted, so "why didn't unit 204 get charged" has an answer.
 4. **Emit `charge.posted`** for statements, notifications and integrations.
@@ -245,7 +245,7 @@ SELECT p.tenant_id, p.lease_id, p.posted_on, 'payment',
  WHERE p.lease_id IS NOT NULL AND p.posted_on IS NOT NULL;  -- includes submitted ACH debits
 ```
 
-The view is deliberately simple. The portal adds a running balance with a window function per lease and ledger party, ordered by `entry_date` and then `entry_id`, and returned payments appear as their own reversing entries from the Payments model. Both sides are dated by the property's business date, stored at posting (`charges.posted_on`, `payments.posted_on`), never by the UTC date of `created_at`: a payment at 11 PM local time on the 5th belongs to the 5th, because late fees, cutoffs and month-end follow the property's day ([Business Dates](/docs/fundamentals/time#business-dates-business-days-and-holidays)). A payment is on the ledger once it has a `posted_on`, which for an ACH debit is submission, not settlement; a return reverses it ([Payment Channels](/books/property-tech/collecting-rent#payment-channels)).
+The view is deliberately simple. The portal adds a running balance with a window function per lease and ledger party, ordered by `entry_date` and then `entry_id`, and returned payments appear as their own reversing entries from the Payments model. Both sides are dated by the property's business date, stored at posting (`charges.posted_on`, `payments.posted_on`), never by the UTC date of `created_at`: a payment at 11 PM local time on the 5th belongs to the 5th, because late fees, cutoffs and month-end follow the property's day ([Business Dates](/docs/data-types/time#business-dates-business-days-and-holidays)). A payment is on the ledger once it has a `posted_on`, which for an ACH debit is submission, not settlement; a return reverses it ([Payment Channels](/books/property-tech/collecting-rent#payment-channels)).
 
 Decisions behind the shape:
 

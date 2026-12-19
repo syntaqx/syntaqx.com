@@ -10,7 +10,7 @@ tags = ["trust-and-safety", "moderation", "text", "unicode", "usernames", "conte
 
 Every product that shows one person's words to another needs some text filter: usernames, display names, chat, reviews, team names, generated codes. The obvious version, a list of bad words checked with "contains", fails on the first real town. In 1996 AOL's registration program would not accept a man's hometown, Scunthorpe, because it contains a four-letter word; after talking to AOL staff, he found he could register only by spelling it "Sconthorpe" (reported in April 1996 in [RISKS Digest 18.07](http://catless.ncl.ac.uk/Risks/18.07.html)). The failure is now called the **Scunthorpe problem**, and thirty years later filters still make it.
 
-This page is the filter: the policy it enforces, where it runs, how it matches, what it does on a hit and how it's corrected. The full moderation pipeline (reports, queues, penalties, appeals, transparency) is [Trust & Safety](/docs/building-blocks/trust-and-safety). Unicode normalization and confusables are [Text & Unicode](/docs/fundamentals/text-and-unicode). Score bands, decision records and error costs are [Automated Risk Decisions](/docs/building-blocks/risk-scoring).
+This page is the filter: the policy it enforces, where it runs, how it matches, what it does on a hit and how it's corrected. The full moderation pipeline (reports, queues, penalties, appeals, transparency) is [Trust & Safety](/docs/building-blocks/trust-and-safety). Unicode normalization and confusables are [Text & Unicode](/docs/data-types/text-and-unicode). Score bands, decision records and error costs are [Automated Risk Decisions](/docs/building-blocks/risk-scoring).
 
 ## Real Names Fail Naive Filters
 
@@ -53,7 +53,7 @@ Filter text a person chose to show to others, on surfaces where the product has 
 | Payment, tax and identity-verification fields | **No** | They must match a document or a bank record exactly |
 | Private notes, drafts, support tickets | Usually no | Only the author or staff reads them |
 
-[Personal Names](/docs/fundamentals/personal-names#accept-what-people-type) says it directly: no profanity filter on name fields. [Addresses](/docs/fundamentals/addresses) are validated against postal data, never a word list. When a legal name is also shown publicly, display a separate display name and filter that, so the person's real name never has to pass a word list.
+[Personal Names](/docs/data-types/personal-names#accept-what-people-type) says it directly: no profanity filter on name fields. [Addresses](/docs/data-types/addresses) are validated against postal data, never a word list. When a legal name is also shown publicly, display a separate display name and filter that, so the person's real name never has to pass a word list.
 
 Search is the subtle case. Filtering the query hides real places and products, so I filter what the product *suggests* (autocomplete, trending terms, related searches) and leave the query and its results alone. Shutterstock's list, below, was built for exactly that: filtering autocomplete and recommendations.
 
@@ -76,8 +76,8 @@ Reviews carry an extra legal constraint in the US. The FTC's rule on reviews let
 
 Matching has five steps, in order.
 
-1. **Normalize a matching key.** Apply NFKC, case-fold, NFKC again, the same key [Text & Unicode](/docs/fundamentals/text-and-unicode#identifiers-and-usernames) builds for usernames. This folds fullwidth letters, ligatures and case. Store the person's text as typed (in NFC); the key is only for matching.
-2. **Fold look-alikes.** NFKC doesn't map Cyrillic "а" to Latin "a". UTS #39's confusable skeleton does, with the warning that a skeleton is "intended only for internal use for testing confusability" and is "not stable across versions of Unicode" ([UTS #39](https://www.unicode.org/reports/tr39/)). Compute skeletons at match time; never store them as the text ([Confusables and Identifier Security](/docs/fundamentals/text-and-unicode#confusables-and-identifier-security)).
+1. **Normalize a matching key.** Apply NFKC, case-fold, NFKC again, the same key [Text & Unicode](/docs/data-types/text-and-unicode#identifiers-and-usernames) builds for usernames. This folds fullwidth letters, ligatures and case. Store the person's text as typed (in NFC); the key is only for matching.
+2. **Fold look-alikes.** NFKC doesn't map Cyrillic "а" to Latin "a". UTS #39's confusable skeleton does, with the warning that a skeleton is "intended only for internal use for testing confusability" and is "not stable across versions of Unicode" ([UTS #39](https://www.unicode.org/reports/tr39/)). Compute skeletons at match time; never store them as the text ([Confusables and Identifier Security](/docs/data-types/text-and-unicode#confusables-and-identifier-security)).
 3. **Tokenize on word boundaries.** Split on anything that isn't a letter, digit or combining mark, and compare whole tokens. This one change fixes Scunthorpe, Penistone and "clbuttic". Scripts without spaces need more: UAX #29 says reliable word boundaries in "Thai, Lao, Chinese, or Japanese" require dictionary methods, and its defaults need tailoring for East Asian and Brahmic scripts ([UAX #29](https://www.unicode.org/reports/tr29/)), so use a per-language segmenter there.
 4. **Undo common evasion.** Players route around filters with digits for letters, spaced-out letters and look-alike characters; Microsoft's Community Sift advertises "proactive handling of subversions, acronyms, l33T speak, emojis, Unicode characters, slang, misspellings" ([Microsoft: Community Sift](https://developer.microsoft.com/en-us/games/products/community-sift/)). Run extra passes over a de-leeted copy (0→o, 1→i, 3→e, 4→a, 5→s, @→a, $→s) and over runs of single letters joined together ("s h i t"). A token that matches only after these passes was written to evade, which is a signal worth recording on its own.
 5. **Check the exception list before the block list.** Exceptions (allowlists) are whole tokens or phrases that are never blocked on a surface: place names, surnames your users have, product names, terms of art.
@@ -353,7 +353,7 @@ Random strings spell words often enough that any system issuing millions of code
 - **Check candidates and regenerate.** Run each generated code through the same matcher, including the de-leet pass, and draw again on a hit. Sqids does this with a built-in blocklist: words of three characters must match the whole ID, words of four or more match anywhere in it, and encoding returns an error if every regeneration attempt fails ([Sqids FAQ](https://sqids.org/faq)). For codes, substring matching is right: nobody is named after a coupon.
 - **Filter generated words for the viewer.** Random name generators that combine dictionary words ("Purple Gorilla") need the same check on the combination, not only the parts.
 
-Code length, entropy and alphabets are in [Short Random Strings](/docs/fundamentals/identifier-conventions#short-random-strings) and [The Link Record](/docs/building-blocks/short-links#the-link-record).
+Code length, entropy and alphabets are in [Short Random Strings](/docs/data-types/identifier-conventions#short-random-strings) and [The Link Record](/docs/building-blocks/short-links#the-link-record).
 
 ## Measuring Precision and Recall
 

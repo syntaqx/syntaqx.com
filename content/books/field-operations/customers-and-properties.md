@@ -12,7 +12,7 @@ A software company's customer is an email address and a card. A field business's
 
 Each system needs something different from that record: routing needs a coordinate and a time zone, billing a responsible party, compliance a treated address. And the history (treatments, installed equipment, warranties, the water heater replaced in 2023) belongs to the house, not to whoever owned it when the work was done. Get the shape wrong and each system grows its own workaround.
 
-The general address pipeline is in [Addresses & Geocoding](/docs/fundamentals/addresses) and reconciling many sources is in [Matching, Merging & Many Sources](/docs/building-blocks/record-linkage); this chapter is the field-specific part: how platforms model customers and sites, how addresses become coordinates and property keys, what attaches to a property, and how duplicates, history and privacy requests are handled. What the customer buys is the next chapter, [Service Agreements & Plans](/books/field-operations/service-agreements).
+The general address pipeline is in [Addresses & Geocoding](/docs/data-types/addresses) and reconciling many sources is in [Matching, Merging & Many Sources](/docs/building-blocks/record-linkage); this chapter is the field-specific part: how platforms model customers and sites, how addresses become coordinates and property keys, what attaches to a property, and how duplicates, history and privacy requests are handled. What the customer buys is the next chapter, [Service Agreements & Plans](/books/field-operations/service-agreements).
 
 ## Payer, Site and People
 
@@ -37,7 +37,7 @@ The column that decides your design is the last one. Equipment, treatment histor
 
 ## Addresses for Service Work
 
-Every address goes through the same pipeline: capture with autocomplete and a separate unit field, standardize to USPS Publication 28 with CASS-certified processing, validate, geocode, and store only what the vendor's license allows. [Addresses & Geocoding](/docs/fundamentals/addresses) covers each step. Three points are specific to field service.
+Every address goes through the same pipeline: capture with autocomplete and a separate unit field, standardize to USPS Publication 28 with CASS-certified processing, validate, geocode, and store only what the vendor's license allows. [Addresses & Geocoding](/docs/data-types/addresses) covers each step. Three points are specific to field service.
 
 **The unit is the failure that costs a truck roll.** Validators report a missing secondary unit explicitly: Smarty's `dpv_match_code` of `D` and Google's `uspsData.dpvConfirmation` of `D` both mean the building is real and the apartment number is missing. For a parcel carrier that's a package at the leasing office. For a pest or plumbing company it's a technician knocking on the leasing office door with a work order for an unknown unit, so a `D` should block booking until someone supplies the unit, not merely warn.
 
@@ -113,7 +113,7 @@ A scheduled job refreshes or drops observations whose license has lapsed and rec
 
 ## When No Vendor Knows the Address
 
-A builder hands over a subdivision, and the first homeowners want termite pre-treatment (often on the slab, before there's a mailbox), a new lawn, a first HVAC service or a move-in clean before the street exists in anyone's data. Every validator says no. The customer is right and the data is late, and refusing the sale is the wrong answer. [Addresses No Vendor Knows](/docs/fundamentals/addresses#addresses-no-vendor-knows) has the general handling: a `customer_asserted` status, a pin someone dropped, validation feedback to the vendor, and a re-check until a vendor confirms it.
+A builder hands over a subdivision, and the first homeowners want termite pre-treatment (often on the slab, before there's a mailbox), a new lawn, a first HVAC service or a move-in clean before the street exists in anyone's data. Every validator says no. The customer is right and the data is late, and refusing the sale is the wrong answer. [Addresses No Vendor Knows](/docs/data-types/addresses#addresses-no-vendor-knows) has the general handling: a `customer_asserted` status, a pin someone dropped, validation feedback to the vendor, and a re-check until a vendor confirms it.
 
 The field-specific part is **evidence**. A termite warranty, a building permit and a pesticide application record all name an address with legal weight, and they're often created at the moment the address is least verifiable. Attach what proves it: the builder's lot and plat reference, the county parcel number, the permit, the closing documents. When the street finally validates, the warranty and the application record still have to point at the same property, which is why the property's identity is yours and the address is only an observation of it.
 
@@ -121,7 +121,7 @@ Rural routes, private roads and properties whose mailing address is a PO box tak
 
 ## When the Vendor Is Wrong
 
-The harder case is a vendor that confidently returns the wrong answer. Google puts the house in one city; the customer, the deed and the county say another. Usually both are right about different things: the postal city is where mail is delivered from, and ZIP Codes are delivery routes, not areas ([Postal City, Service Point, Jurisdiction](/docs/fundamentals/addresses#postal-city-service-point-jurisdiction)). For a field business, which place is right depends on the question:
+The harder case is a vendor that confidently returns the wrong answer. Google puts the house in one city; the customer, the deed and the county say another. Usually both are right about different things: the postal city is where mail is delivered from, and ZIP Codes are delivery routes, not areas ([Postal City, Service Point, Jurisdiction](/docs/data-types/addresses#postal-city-service-point-jurisdiction)). For a field business, which place is right depends on the question:
 
 | Question | Answer from |
 | --- | --- |
@@ -138,7 +138,7 @@ When a customer disputes a vendor's answer, record a field-scoped override with 
 
 The property is the record that accumulates. Beyond the address, service point and property key:
 
-- **Time zone.** An IANA name derived from the service point, not the branch: a branch near a zone line serves customers in both ([Time Zone From the Place](/docs/fundamentals/addresses#time-zone-from-the-place)). Appointment windows are stored as local times in that zone ([Time Zones and Daylight Saving](/docs/building-blocks/scheduling-and-availability#time-zones-and-daylight-saving)).
+- **Time zone.** An IANA name derived from the service point, not the branch: a branch near a zone line serves customers in both ([Time Zone From the Place](/docs/data-types/addresses#time-zone-from-the-place)). Appointment windows are stored as local times in that zone ([Time Zones and Daylight Saving](/docs/building-blocks/scheduling-and-availability#time-zones-and-daylight-saving)).
 - **Service attributes.** Square footage, lot size, construction type, number of units, pool volume, structure age: the measurements quotes and chemical rates depend on, each with its source (assessor, vendor, technician measured, customer stated).
 - **Access and hazards.** Gate codes, lockbox locations, pets, "use side door", parking. Technicians need these offline, and gate codes deserve the handling of other secrets ([Sensitive Data](/docs/security/sensitive-data)): encrypted, shown only on today's route, and logged when viewed. Safe-place and access instructions are standing on the property but can be overridden for a single order, below whatever the shipper requires ([Last-Mile Delivery & Distribution](/books/field-operations/last-mile-delivery)).
 - **Routing defaults.** Zone, branch, preferred technician, preferred day. Each preference is a constraint the router must honor, so record only the ones the customer asked for ([Territories & Capacity](/books/field-operations/territories-and-capacity)).

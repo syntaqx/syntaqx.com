@@ -19,7 +19,7 @@ Ask who calls the API and what they need from the contract, not which style is b
 
 ## REST: The Default for Anyone You Don't Control
 
-A public API's consumers are strangers with every language, framework and skill level, and what helps them most is what they already know: HTTP. Methods say whether a call is safe to retry, status codes say what happened, caching works in every proxy and browser, and anything that breaks reproduces with `curl`. The protocol gives you all of that for free ([REST & HTTP Verbs](/docs/fundamentals/rest-http-verbs), [Caching](/docs/requests/caching)).
+A public API's consumers are strangers with every language, framework and skill level, and what helps them most is what they already know: HTTP. Methods say whether a call is safe to retry, status codes say what happened, caching works in every proxy and browser, and anything that breaks reproduces with `curl`. The protocol gives you all of that for free ([REST & HTTP Verbs](/docs/api-design/rest-http-verbs), [Caching](/docs/requests/caching)).
 
 The weaknesses are over-fetching and round trips: a screen needing a customer, their last five orders and each order's items can take several requests. The playbook stays on HTTP: [expansion](/docs/api-design/resource-relationships) inlines related resources on request, and [HTTP QUERY](/docs/requests/http-query) carries a structured query too big for a URL. That covers most of what people reach for GraphQL to solve, with caching and retries intact.
 

@@ -76,11 +76,11 @@ A guest is still a customer record. The order carries the email, and the next or
 
 ## Address Validation
 
-A wrong address costs a reshipment, a carrier correction fee and a customer. Validation at checkout catches most of it, and the playbook's [Addresses](/docs/fundamentals/addresses) covers capture, standardization and what you may store; the commerce specifics:
+A wrong address costs a reshipment, a carrier correction fee and a customer. Validation at checkout catches most of it, and the playbook's [Addresses](/docs/data-types/addresses) covers capture, standardization and what you may store; the commerce specifics:
 
 - **Autocomplete first, validation second.** Shopify's checkout autocompletes addresses by default for all merchants, from "services such as Google Autocomplete," in 23 countries and regions, and suggests a correction only "when there is high confidence," in 20. Plus stores can swap in a third-party autocomplete app.
 - **The US postal source moved.** USPS retired its Web Tools API platform on January 25, 2026; address validation against USPS data now goes through the APIs in its developer catalog. Google's Address Validation API standardizes and geocodes addresses and offers USPS CASS processing for US and Puerto Rico addresses when enabled.
-- **Suggest, don't overwrite.** Show the standardized address and let the shopper keep theirs; rural routes, new construction and military addresses fail validators that are right about most of the country ([Addresses No Vendor Knows](/docs/fundamentals/addresses#addresses-no-vendor-knows)).
+- **Suggest, don't overwrite.** Show the standardized address and let the shopper keep theirs; rural routes, new construction and military addresses fail validators that are right about most of the country ([Addresses No Vendor Knows](/docs/data-types/addresses#addresses-no-vendor-knows)).
 - **Validate before tax and shipping,** because both are computed from the address, and a corrected ZIP code can move the order into a different tax jurisdiction.
 - **Snapshot what shipped.** The order's ship-to is a snapshot on the fulfillment (`fulfillments.dropoff`), with the validator's verdict, because "I typed it correctly" is a common claim on a lost parcel.
 

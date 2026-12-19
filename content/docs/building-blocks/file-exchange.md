@@ -45,7 +45,7 @@ Most file problems are unasked questions. Settle these in writing with each part
 | **People** | A monitored address and phone number on both sides, for operations and for format changes |
 | **Change** | A version in the file, the notice required to change it, and how long both versions run |
 
-"CSV" isn't an answer to the first two rows. RFC 4180 describes the common format but "does not specify an Internet standard of any kind" ([RFC 4180](https://www.rfc-editor.org/rfc/rfc4180)). Write down the dialect and exchange a sample file that exercises the awkward parts: a name with an accent, a comma inside a field, a negative amount, an ID starting with zero. Decode strictly and reject what doesn't decode ([UTF-8 Everywhere](/docs/fundamentals/text-and-unicode#utf-8-everywhere)).
+"CSV" isn't an answer to the first two rows. RFC 4180 describes the common format but "does not specify an Internet standard of any kind" ([RFC 4180](https://www.rfc-editor.org/rfc/rfc4180)). Write down the dialect and exchange a sample file that exercises the awkward parts: a name with an accent, a comma inside a field, a negative amount, an ID starting with zero. Decode strictly and reject what doesn't decode ([UTF-8 Everywhere](/docs/data-types/text-and-unicode#utf-8-everywhere)).
 
 If the partner publishes an implementation guide, that guide is the contract, whatever the underlying standard says.
 
@@ -174,7 +174,7 @@ Apply records in chunks, saving progress in the same transaction, so a crash res
 
 ## Late, Missing, Empty and Out of Order
 
-**A missing file is an event you have to create.** Nothing in your system runs when a file doesn't come, so error monitoring stays green. For every inbound feed, create a row for each expected file in advance, from the schedule, the partner's time zone and the agreed holiday calendar ([Business Dates, Business Days and Holidays](/docs/fundamentals/time#business-dates-business-days-and-holidays)). An arriving file fills its row. A job alerts on rows still empty after their deadline, and the alert says who to call and what will be wrong downstream until it's resolved.
+**A missing file is an event you have to create.** Nothing in your system runs when a file doesn't come, so error monitoring stays green. For every inbound feed, create a row for each expected file in advance, from the schedule, the partner's time zone and the agreed holiday calendar ([Business Dates, Business Days and Holidays](/docs/data-types/time#business-dates-business-days-and-holidays)). An arriving file fills its row. A job alerts on rows still empty after their deadline, and the alert says who to call and what will be wrong downstream until it's resolved.
 
 - **Late.** Decide per feed what happens at the deadline: wait, go on with yesterday's data and say so, or stop the process that depends on it. Process a late file under its business date, not its arrival date. If that day has already closed, route it through corrections.
 - **Empty.** A file with a valid envelope and zero records is good news: the partner ran and had nothing to send. Ask for one on quiet days, so silence always means trouble. A zero-byte file is a failure. Check that your tooling even notices it: AWS Transfer Family doesn't start workflows for files of size 0 ([AWS Transfer Family](https://docs.aws.amazon.com/transfer/latest/userguide/transfer-workflows.html)).

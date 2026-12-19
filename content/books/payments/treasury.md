@@ -71,7 +71,7 @@ Every date that moves money is a banking-day calculation: when a payout lands, w
 - **Effective date isn't settlement date.** The Originator picks an ACH entry's effective date; the ACH Operator assigns the settlement date, and an effective date that's stale or not a banking day settles at the next opportunity. Model both, and base return windows on the settlement date the bank reports.
 - **Your bank's calendar and cutoffs are the ones that bind,** and they're per rail: ACH windows, wire cutoffs, check deposit deadlines. Store them per bank, in Eastern Time where the rails run, and schedule jobs backward from them.
 - **Every country has its own.** Payments Canada closes on Good Friday, Victoria Day, September 30 and Boxing Day and stays open on US Thanksgiving ([Payments in Canada](/books/payments/canada)); euro payments follow the TARGET calendar. A platform in two countries keeps two calendars, and a cross-border payout needs both to be open.
-- **Calendar days and banking days are different types.** The ACH windows are two banking days and 60 calendar days; Canadian pre-authorized debit notice is 10 calendar days, and claims are 90 calendar days for personal debits and 10 business days for business ones. Give each its own type in code, so nobody adds the wrong kind of day ([Time](/docs/fundamentals/time) covers the rest).
+- **Calendar days and banking days are different types.** The ACH windows are two banking days and 60 calendar days; Canadian pre-authorized debit notice is 10 calendar days, and claims are 90 calendar days for personal debits and 10 business days for business ones. Give each its own type in code, so nobody adds the wrong kind of day ([Time](/docs/data-types/time) covers the rest).
 
 ## Bank Files
 

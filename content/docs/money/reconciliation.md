@@ -52,7 +52,7 @@ Turn each source into one canonical shape before comparing: source, reference, m
 - **Sign.** Pick one viewpoint, such as "positive means money came to you", and apply it to both sides. A refund that is positive in one file and negative in another doubles the difference instead of cancelling.
 - **Unit.** Use integer [minor units](/docs/money/amounts) for money, and the same base unit for quantities. A case of 12 and 12 eaches are equal only after conversion.
 - **Gross or net.** If their row is net of a fee and yours is gross, split the fee into its own item. Otherwise every row is a small break.
-- **Date.** Use the [business date](/docs/fundamentals/time#business-dates-business-days-and-holidays), in a named time zone. Keep the source's original timestamp beside it.
+- **Date.** Use the [business date](/docs/data-types/time#business-dates-business-days-and-holidays), in a named time zone. Keep the source's original timestamp beside it.
 - **Scope.** Include the same accounts, statuses and event types on both sides. An authorization isn't a capture.
 
 Never compare across currencies. Run each currency as its own reconciliation, with conversions recorded as [two linked amounts](/docs/money/multi-currency#storing-both-amounts).
@@ -83,7 +83,7 @@ Commercial tools use the same order. Modern Treasury evaluates its rules "sequen
 
 A sale at 23:58 is in Thursday's ledger and Friday's file. It's a **timing difference**: correct on both sides, and due to clear on a date you can name. A **break** is a difference with no such explanation.
 
-- **Give every item an expected-by date** when you record it: the last day the other side should show it, computed from that source's [calendar](/docs/fundamentals/time#business-dates-business-days-and-holidays). Until that day closes, an unmatched item is timing. Once it closes, the same item is a break, with no one having to notice.
+- **Give every item an expected-by date** when you record it: the last day the other side should show it, computed from that source's [calendar](/docs/data-types/time#business-dates-business-days-and-holidays). Until that day closes, an unmatched item is timing. Once it closes, the same item is a break, with no one having to notice.
 - **Agree on the cutoff.** State when the day ends and in which zone, for both sides. Matching on an ID is safer than matching on a day. Stripe tells users to match rows by payout ID and not assume that report dates coincide with the dates payouts reach the bank ([Stripe: Payout reconciliation report](https://docs.stripe.com/reports/payout-reconciliation)).
 - **Itemize the timing total.** "About $6,000 in transit" is a guess. A list of items, each with its clearing date, is an explanation.
 - **Carry open items forward.** Each run takes in everything still unmatched, not only today's rows, or a late item never meets its partner.

@@ -77,8 +77,8 @@ Amplitude draws the same line between event properties, "attributes that describ
 
 The playbook's conventions apply:
 
-- **IDs are opaque [UUID v7](/docs/fundamentals/identifier-conventions),** including the client-generated event ID, so retries can be deduplicated ([Collecting Events](/docs/telemetry/collection)).
-- **Times are [RFC 3339 in UTC](/docs/fundamentals/time)** and end in `_at`. A business date ends in `_on` and is assigned in the business's zone, not the device's.
+- **IDs are opaque [UUID v7](/docs/data-types/identifier-conventions),** including the client-generated event ID, so retries can be deduplicated ([Collecting Events](/docs/telemetry/collection)).
+- **Times are [RFC 3339 in UTC](/docs/data-types/time)** and end in `_at`. A business date ends in `_on` and is assigned in the business's zone, not the device's.
 - **Money is an integer amount in minor units with a `currency`,** per [Money & Amounts](/docs/money/amounts). `total: 45.99` in an event is how revenue dashboards drift from the ledger.
 - **Units go in the name** when they aren't obvious: `duration_ms`, `distance_m`, `file_size_bytes`.
 - **Enumerations are lowercase strings from a declared list,** never free text. Free text is where personal data leaks in unnoticed, and where `Card`, `card` and `credit card` become three payment methods.

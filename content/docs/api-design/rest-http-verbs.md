@@ -4,7 +4,7 @@ description = "What GET, QUERY, POST, PUT, PATCH and DELETE promise to clients, 
 category = "API Design"
 order = 301
 tags = ["api", "rest", "http"]
-aliases = ["rest-http-verbs"]
+aliases = ["rest-http-verbs", "fundamentals/rest-http-verbs"]
 +++
 
 An HTTP method is a promise, and software you don't control acts on it. Caches store `GET` responses. Browsers, link previewers and crawlers follow `GET` links on their own. Clients and proxies retry idempotent requests after a dropped connection without asking. If a method lies about what an endpoint does, that machinery does the wrong thing.

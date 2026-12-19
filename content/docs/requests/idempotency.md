@@ -23,7 +23,7 @@ Content-Type: application/json
 { "amount": 1999, "currency": "USD", "source": "tok_visa" }
 ```
 
-- **The client generates the key,** because only the client knows when two requests are the same operation. A [UUID v4](/docs/fundamentals/identifier-conventions) is ideal: random, leaking nothing. Up to 255 characters.
+- **The client generates the key,** because only the client knows when two requests are the same operation. A [UUID v4](/docs/data-types/identifier-conventions) is ideal: random, leaking nothing. Up to 255 characters.
 - **One key per logical operation, not per HTTP attempt.** A fresh key on every retry protects nothing. Generate it when the user clicks "Pay", store it with the order, and reuse it until the operation resolves.
 - **Never put sensitive data in a key.** Keys end up in logs and storage, so an email or card number in one is a leak.
 - **Only `POST` needs one.** `GET`, `PUT` and `DELETE` are idempotent by definition in [RFC 9110](https://datatracker.ietf.org/doc/html/rfc9110#name-idempotent-methods): repeating them leaves the same state. `PATCH` isn't, but a [JSON Merge Patch](/docs/requests/json-conventions) that sets absolute values is idempotent in practice. A key sent with any of these is ignored.

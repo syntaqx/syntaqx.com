@@ -52,7 +52,7 @@ CREATE TABLE outbox_commands (
 );
 ```
 
-- **Client-generated IDs.** The command's ID is a [UUID v7](/docs/fundamentals/identifier-conventions) created on the device, as is the ID of anything it creates (a customer, a sale, an inspection). The device can refer to records the server hasn't seen, and the server uses the command ID to [deduplicate retries](/docs/requests/idempotency).
+- **Client-generated IDs.** The command's ID is a [UUID v7](/docs/data-types/identifier-conventions) created on the device, as is the ID of anything it creates (a customer, a sale, an inspection). The device can refer to records the server hasn't seen, and the server uses the command ID to [deduplicate retries](/docs/requests/idempotency).
 - **Base versions.** Each synced record carries a server version, and each command carries the version the user saw; without it, the server can't tell "changed after you looked" from "unchanged." It's [optimistic concurrency](/docs/database/transactions-and-concurrency#optimistic-concurrency) with a very long gap between read and write.
 - **Ordered per entity.** ServiceNow's mobile app replays queued actions in trigger order; a failed one is marked with an error and not retried automatically, while the rest continue. That's the right shape, like a [dead-letter queue](/docs/architecture/events#when-processing-fails), with one refinement for causal order: a later command depending on a failed one waits, since it was written against state the server never accepted.
 - **The server acknowledges, then the device deletes** the command and pulls the resulting versions. Retries back off, per [Retries & Timeouts](/docs/architecture/retries-and-timeouts).
@@ -80,7 +80,7 @@ Detecting "online" is its own problem: the OS reporting a network doesn't mean t
 
 ## Two Clocks
 
-Every offline action has two times: when the user did it, by the device clock, and when the server learned of it. Store both, never let one overwrite the other, and name them plainly (`device_recorded_at`, `received_at`), per [Time & Date Formats](/docs/fundamentals/time).
+Every offline action has two times: when the user did it, by the device clock, and when the server learned of it. Store both, never let one overwrite the other, and name them plainly (`device_recorded_at`, `received_at`), per [Time & Date Formats](/docs/data-types/time).
 
 A sale rung up at 2:02 PM and synced at 6:40 PM is a 2:02 PM sale for the receipt, the tax period and the cashier's shift; the 6:40 PM receipt explains why the dashboard didn't show it.
 

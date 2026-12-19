@@ -37,7 +37,7 @@ CREATE TABLE orders (
 CREATE INDEX orders_customer_id_idx ON orders (customer_id);
 ```
 
-- **`id` names the role, not the type.** It works for integers, UUIDs or ULIDs, as long as the schema is consistent. The default is [UUID v7](/docs/fundamentals/identifier-conventions): globally unique, sortable by creation time, and kind to B-tree indexes. Postgres 18 generates them with `uuidv7()`; on older versions, generate them in the application.
+- **`id` names the role, not the type.** It works for integers, UUIDs or ULIDs, as long as the schema is consistent. The default is [UUID v7](/docs/data-types/identifier-conventions): globally unique, sortable by creation time, and kind to B-tree indexes. Postgres 18 generates them with `uuidv7()`; on older versions, generate them in the application.
 - **Declare foreign keys in transactional databases.** Without one, orphaned rows appear and nobody notices until a report doesn't add up. Analytics warehouses often skip constraints for load speed and leave integrity to the pipeline; application databases shouldn't.
 - **Index every foreign key column.** Postgres doesn't do it for you. Without one, deleting a customer scans all of `orders` for references, and so do joins on `customer_id`.
 
@@ -60,7 +60,7 @@ Identifiers from another system end in `_xid`: `google_place_xid`, `stripe_charg
 
 The rules:
 
-- **Timestamps are always `TIMESTAMPTZ`.** A `TIMESTAMP` without a zone can't be interpreted correctly once servers or users span zones. See [Time & Date Formats](/docs/fundamentals/time).
+- **Timestamps are always `TIMESTAMPTZ`.** A `TIMESTAMP` without a zone can't be interpreted correctly once servers or users span zones. See [Time & Date Formats](/docs/data-types/time).
 - **Every table has `created_at`, and `updated_at` when rows change.** One name everywhere, not `inserted_at` in some tables. Soft deletes are `deleted_at`, never a boolean, so you know when (see [Data Retention & Deletion](/docs/building-blocks/data-retention)).
 - **Booleans are `NOT NULL`.** A nullable boolean has three values, and the third is always a bug.
 - **Prefer `TEXT` to `VARCHAR(255)`.** In Postgres they perform the same, and `255` is a habit from other databases, not a real limit. When a value has a maximum length, enforce it with a named `CHECK` constraint.

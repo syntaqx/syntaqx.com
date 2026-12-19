@@ -1,7 +1,7 @@
 // A GeoJSON polygon on x (longitude) and y (latitude) axes: the exterior
 // ring runs counterclockwise (accented), the hole clockwise, and the table
 // lists the exterior ring's positions in order, closing on the first.
-// Embedded in content/docs/fundamentals/coordinates-and-geometry.md.
+// Embedded in content/docs/data-types/coordinates-and-geometry.md.
 import { sheet } from "../kit.mjs";
 
 export default function draw() {

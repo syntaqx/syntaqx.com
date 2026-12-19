@@ -19,7 +19,7 @@ GET /payments?status=captured&currency=USD
 
 - **Multiple parameters are AND.** `status=captured&currency=USD` matches both.
 - **Comma-separated values are OR** within one field: `status=captured,settled`, without repeating the parameter. It only works for values that can't contain commas (enums, IDs), which is every filterable field here; free text goes through `q`.
-- **Values use the field's JSON format:** [RFC 3339](https://datatracker.ietf.org/doc/html/rfc3339) for times ([Time](/docs/fundamentals/time)), minor units for amounts ([Money](/docs/money/amounts)), lowercase strings for enums ([JSON Field Conventions](/docs/requests/json-conventions)).
+- **Values use the field's JSON format:** [RFC 3339](https://datatracker.ietf.org/doc/html/rfc3339) for times ([Time](/docs/data-types/time)), minor units for amounts ([Money](/docs/money/amounts)), lowercase strings for enums ([JSON Field Conventions](/docs/requests/json-conventions)).
 
 ### Ranges
 
@@ -63,8 +63,8 @@ GET /payments?sort=status,-amount
 ```
 
 - **The default is `-created_at`,** newest first, unless the resource documents otherwise. Most list views want recent items, and a documented default means two clients that don't pass `sort` see the same order.
-- **Sortable fields are allowlisted** and indexed, like filters. Sorting by a name follows the locale's [collation](/docs/fundamentals/text-and-unicode#collation-and-sorting), not byte order.
-- **`id` is always the final tiebreaker,** so the order is stable when values repeat. With [UUID v7](/docs/fundamentals/identifier-conventions), sorting by `id` is sorting by creation time.
+- **Sortable fields are allowlisted** and indexed, like filters. Sorting by a name follows the locale's [collation](/docs/data-types/text-and-unicode#collation-and-sorting), not byte order.
+- **`id` is always the final tiebreaker,** so the order is stable when values repeat. With [UUID v7](/docs/data-types/identifier-conventions), sorting by `id` is sorting by creation time.
 
 ## Search
 

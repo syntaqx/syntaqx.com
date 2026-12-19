@@ -167,7 +167,7 @@ A document is rendered for its recipient, not whoever clicked the button.
 
 - **The locale is part of the snapshot,** taken from the recipient's account at issue (the tenant's default as fallback), and sets language, number format, date format and paper size (A4 or US Letter). A support agent abroad reprinting an invoice gets the same invoice.
 - **Currency comes from the amount, not the locale.** A German customer billed in US dollars sees `1.234,56 $`, not euros. Format with CLDR data, never by concatenating a symbol (`Intl.NumberFormat` with `style: "currency"` in JavaScript, which requires the currency code: "if the `style` is `"currency"`, the `currency` property must be provided"; the CLDR-backed libraries in Go and Rust work the same way). Amounts are integers in minor units until the moment of formatting ([Money & Amounts](/docs/money/amounts)).
-- **Dates in the recipient's zone,** stored as instants and rendered in the zone the snapshot records. The invoice date is a legal date, and "issued at 23:30 UTC" is the next day in Berlin ([Time & Date Formats](/docs/fundamentals/time)).
+- **Dates in the recipient's zone,** stored as instants and rendered in the zone the snapshot records. The invoice date is a legal date, and "issued at 23:30 UTC" is the next day in Berlin ([Time & Date Formats](/docs/data-types/time)).
 - **Formatting data changes too.** CLDR releases can change separators and currency symbols, one more reason to keep the bytes rather than trust a re-render.
 
 String externalization, plurals and right-to-left layout work as they do anywhere else ([Internationalization](/docs/frontend/internationalization#formatting-use-intl-not-strings)); a right-to-left invoice needs its own fixture and baseline.

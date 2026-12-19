@@ -27,7 +27,7 @@ Output fields evolve the other way: going from nullable to Non-Null is safe, and
 
 ### Global Object IDs
 
-Give every entity a client might refetch an `id: ID!` unique across the whole schema, not just its type, and a `node(id: ID!)` field that fetches any of them. This Global Object Identification convention lets a normalized client cache store each object once and update it everywhere it appears. The ID is opaque to clients. Encoding the type in it (base64 of `Order:1234`, or a prefix like `ord_...`) lets the `node` resolver route without a lookup, but a prefix is an option, not my default: these docs use bare UUIDs, and [Identifier Conventions](/docs/fundamentals/identifier-conventions#prefixed-public-ids) covers adding one with TypeID at the API boundary.
+Give every entity a client might refetch an `id: ID!` unique across the whole schema, not just its type, and a `node(id: ID!)` field that fetches any of them. This Global Object Identification convention lets a normalized client cache store each object once and update it everywhere it appears. The ID is opaque to clients. Encoding the type in it (base64 of `Order:1234`, or a prefix like `ord_...`) lets the `node` resolver route without a lookup, but a prefix is an option, not my default: these docs use bare UUIDs, and [Identifier Conventions](/docs/data-types/identifier-conventions#prefixed-public-ids) covers adding one with TypeID at the API boundary.
 
 ### Lists Are Connections
 

@@ -4,13 +4,14 @@ description = "Names as people write them: one full-name field and a name to cal
 category = "Common Data Types"
 order = 105
 tags = ["names", "data-modeling", "unicode", "forms", "internationalization", "privacy"]
+aliases = ["fundamentals/personal-names"]
 +++
 
 Most systems model a personal name as two strings, first and last, joined for a greeting, split for a sort and compared for a match. Each operation is wrong for a large share of the world. The family name comes first in Chinese, Japanese, Korean, Vietnamese and Hungarian. Many people have one name and no family name, Spanish speakers commonly have two family names, and an Icelandic second name is a patronymic, not a surname ([W3C](https://www.w3.org/International/questions/qa-personal-names)). People also change their names, write them in scripts your font may lack, and spell them with apostrophes your validator rejects.
 
 Patrick McKenzie's 2010 list of falsehoods starts with "People have exactly one canonical full name" and ends with "People have names" ([Kalzumeus](https://www.kalzumeus.com/2010/06/17/falsehoods-programmers-believe-about-names/)). Every item on it is a bug report somebody filed.
 
-One rule drives the defaults below: store the name as the person wrote it, and derive everything else (matching keys, Latin forms for search, parts for a document) as separate, labeled values. Encoding, normalization and collation are [Text & Unicode](/docs/fundamentals/text-and-unicode); the form around the field is [Forms & Validation](/docs/frontend/forms).
+One rule drives the defaults below: store the name as the person wrote it, and derive everything else (matching keys, Latin forms for search, parts for a document) as separate, labeled values. Encoding, normalization and collation are [Text & Unicode](/docs/data-types/text-and-unicode); the form around the field is [Forms & Validation](/docs/frontend/forms).
 
 ## My Default
 
@@ -47,15 +48,15 @@ How to structure it:
 The W3C's list is short: "allow people to use punctuation such as hyphens, apostrophes, etc.," "Allow the user to enter a name with spaces," "Don't assume that a single letter name is an initial," and "Make input fields long enough to enter long names." GOV.UK goes further: "Support all the characters users may need to enter, including numbers and symbols." So my name validation is almost nothing:
 
 - **Required only if the service truly needs it,** then a minimum of one character after trimming. No maximum below a generous byte ceiling (below).
-- **Reject what no name contains:** invalid UTF-8, NUL, control characters, surrogates and noncharacters, the code points [RFC 9839](https://www.rfc-editor.org/rfc/rfc9839.html) excludes ([Text & Unicode](/docs/fundamentals/text-and-unicode#utf-8-everywhere)).
+- **Reject what no name contains:** invalid UTF-8, NUL, control characters, surrogates and noncharacters, the code points [RFC 9839](https://www.rfc-editor.org/rfc/rfc9839.html) excludes ([Text & Unicode](/docs/data-types/text-and-unicode#utf-8-everywhere)).
 - **No script, letter-only or "real name" checks.** No profanity filter either: "I can safely assume that this dictionary of bad words contains no people's names in it" is on McKenzie's list.
-- **Isolate on display.** An Arabic or Hebrew name inside a Latin sentence needs `dir="auto"` or `<bdi>` so it can't reorder the surrounding text ([Bidi and Invisible Characters](/docs/fundamentals/text-and-unicode#bidi-and-invisible-characters)).
+- **Isolate on display.** An Arabic or Hebrew name inside a Latin sentence needs `dir="auto"` or `<bdi>` so it can't reorder the surrounding text ([Bidi and Invisible Characters](/docs/data-types/text-and-unicode#bidi-and-invisible-characters)).
 
-A name someone else will trust (a payee, a sender, a seller) is an identity claim, and the confusables check in [Confusables and Identifier Security](/docs/fundamentals/text-and-unicode#confusables-and-identifier-security) applies. Display-name abuse belongs to [Trust & Safety](/docs/building-blocks/trust-and-safety), not the validator on everyone's sign-up form.
+A name someone else will trust (a payee, a sender, a seller) is an identity claim, and the confusables check in [Confusables and Identifier Security](/docs/data-types/text-and-unicode#confusables-and-identifier-security) applies. Display-name abuse belongs to [Trust & Safety](/docs/building-blocks/trust-and-safety), not the validator on everyone's sign-up form.
 
 ## Storage
 
-Names are text, and every rule in [Text & Unicode](/docs/fundamentals/text-and-unicode) applies: UTF-8, NFC before storage, `text` columns. Two more for names:
+Names are text, and every rule in [Text & Unicode](/docs/data-types/text-and-unicode) applies: UTF-8, NFC before storage, `text` columns. Two more for names:
 
 - **Generous byte ceilings, not character limits.** The W3C warns not to "assume that a four-character Japanese name in UTF-8 will fit in four bytes"; "you are likely to actually need 12." It also says to "avoid limiting the field size for names in your database." I set a byte ceiling well above anything a person would type (1,024 bytes by default) against abuse, not as a rule about names. Where a downstream system has a hard limit (a card network field, a shipping label, an MRZ), truncate in that system's adapter and keep the full name in yours.
 - **Names are records with a kind, a source and a validity period,** because a person has more than one and they change.
@@ -115,7 +116,7 @@ Keeping these apart lets a person whose legal name hasn't caught up with their l
 
 The W3C: "Lists of names are not always sorted by family name around the world"; "Thai and Icelandic people expect lists to be sorted by given name instead," and Spanish-speaking regions differ among themselves. So:
 
-- **Sort by the full name as displayed,** with an ICU collation chosen per viewer ([Collation and Sorting](/docs/fundamentals/text-and-unicode#collation-and-sorting)). That's predictable and never wrong about which token is the surname.
+- **Sort by the full name as displayed,** with an ICU collation chosen per viewer ([Collation and Sorting](/docs/data-types/text-and-unicode#collation-and-sorting)). That's predictable and never wrong about which token is the surname.
 - **A directory that must sort by family name** needs the family name as data the person supplied, not a guess. CLDR's formatter has a sorting order for this case, built from the parts.
 - **Japanese names need a reading to sort.** Kanji have several readings, so the W3C notes "you will need an additional field for them to type how their name is pronounced." It adds that "Japanese people will commonly provide a phonetic version of their name"; sort on that field where it exists.
 

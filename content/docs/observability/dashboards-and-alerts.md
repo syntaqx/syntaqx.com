@@ -22,7 +22,7 @@ A dashboard answers one question for one audience. Every service needs one that 
 Rules that keep it readable at 3am:
 
 - **Consistent units.** Seconds for durations, bytes for sizes, ratios as percentages. A panel in milliseconds next to one in seconds gets misread.
-- **Consistent time.** Every panel follows the dashboard's time range, in UTC ([Time & Date Formats](/docs/fundamentals/time)); no hard-coded "last 24 hours" panels.
+- **Consistent time.** Every panel follows the dashboard's time range, in UTC ([Time & Date Formats](/docs/data-types/time)); no hard-coded "last 24 hours" panels.
 - **Rates, not counters.** A raw counter climbing forever says nothing; its rate does.
 - **Thresholds drawn as lines:** the SLO's latency target, the pool's maximum.
 - **Template variables** for environment, region and version, so one dashboard serves staging and production.

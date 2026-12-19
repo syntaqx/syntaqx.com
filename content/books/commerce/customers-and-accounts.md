@@ -49,7 +49,7 @@ Fraud linkage is a different question with similar machinery: [Refunds, Missing 
 
 ## Addresses
 
-A customer's saved addresses are a convenience; an order's addresses are a record. The two are separate: `customer_addresses` holds the address book (with default shipping and billing, as commercetools and Shopify both model), and every order and fulfillment copies the address it used as a snapshot, so editing the address book never changes where a past order went. Capture, standardization and validation are the playbook's [Addresses](/docs/fundamentals/addresses); validation at checkout is [Address Validation](/books/commerce/cart-and-checkout#address-validation). An address is personal data in every privacy law in this chapter, including a gift recipient's address, which belongs to someone who isn't the customer.
+A customer's saved addresses are a convenience; an order's addresses are a record. The two are separate: `customer_addresses` holds the address book (with default shipping and billing, as commercetools and Shopify both model), and every order and fulfillment copies the address it used as a snapshot, so editing the address book never changes where a past order went. Capture, standardization and validation are the playbook's [Addresses](/docs/data-types/addresses); validation at checkout is [Address Validation](/books/commerce/cart-and-checkout#address-validation). An address is personal data in every privacy law in this chapter, including a gift recipient's address, which belongs to someone who isn't the customer.
 
 ## Marketing Consent
 

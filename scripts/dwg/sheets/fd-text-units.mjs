@@ -1,6 +1,6 @@
 // One short string measured four ways: UTF-8 bytes, UTF-16 code units,
 // code points and grapheme clusters. Embedded in
-// content/docs/fundamentals/text-and-unicode.md (Four Lengths).
+// content/docs/data-types/text-and-unicode.md (Four Lengths).
 import { sheet } from "../kit.mjs";
 
 // "e" + COMBINING ACUTE ACCENT, then THUMBS UP SIGN + skin tone modifier.

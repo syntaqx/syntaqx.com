@@ -111,7 +111,7 @@ ETag: "a3f9c1"
 - `Location` points to the stored query: the collection's own `GET` with its ID in `query_id`. That `GET` reruns the query for current results without resending the body, and refuses any other filter or sort beside it (`422`): the stored query carries its own.
 - It's a collection parameter, not a path beneath it (`/payments/queries/{id}`), because such a path collides with item sub-resources: `/payments/{id}/refunds` and `/payments/queries/{id}` both match `/payments/queries/refunds`, and routers refuse or misroute the pair.
 - That `GET` works with everything `GET` does: [conditional requests](/docs/requests/caching) (`If-None-Match` and `304`), CDNs, browser caches, pagination links.
-- The ID comes from a hash of the normalized query, so the same query always gets the same URL. The body is untrusted input, so it's a [name-based UUID v8](/docs/fundamentals/identifier-conventions) over SHA-256 rather than v5's SHA-1.
+- The ID comes from a hash of the normalized query, so the same query always gets the same URL. The body is untrusted input, so it's a [name-based UUID v8](/docs/data-types/identifier-conventions) over SHA-256 rather than v5's SHA-1.
 - Stored queries expire after 24 hours without use. A `GET` after that returns `404`, and the client re-sends the original `QUERY`.
 - The URL never contains the query's contents, so nothing sensitive reaches logs, as the RFC requires.
 

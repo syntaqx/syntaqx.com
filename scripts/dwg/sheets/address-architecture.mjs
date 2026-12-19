@@ -2,7 +2,7 @@
 // client; saving upserts one row per place and enqueues a geocode job in the
 // same transaction; a worker geocodes with a storage-licensed source and
 // writes the point back (accented); readers only read the database.
-// Embedded in content/docs/fundamentals/addresses.md.
+// Embedded in content/docs/data-types/addresses.md.
 import { sheet } from "../kit.mjs";
 
 export default function draw() {

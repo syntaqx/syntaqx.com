@@ -13,7 +13,7 @@ const log = [
   "content/docs/api-design/webhooks.md",
   `${S}c1${S}2026-05-10T08:00:00-06:00`,
   "",
-  "content/docs/fundamentals/time.md",
+  "content/docs/data-types/time.md",
   "content/docs/api-design/webhooks.md",
 ].join("\n");
 
@@ -23,13 +23,13 @@ describe("parseLastModified()", () => {
     expect(dates.get("content/docs/requests/idempotency.md")).toBe("2026-10-22T12:00:00-06:00");
     expect(dates.get("content/docs/money/amounts.md")).toBe("2026-10-22T12:00:00-06:00");
     expect(dates.get("content/docs/api-design/webhooks.md")).toBe("2026-09-01T09:00:00-06:00");
-    expect(dates.get("content/docs/fundamentals/time.md")).toBe("2026-05-10T08:00:00-06:00");
+    expect(dates.get("content/docs/data-types/time.md")).toBe("2026-05-10T08:00:00-06:00");
   });
 
   it("drops files whose newest commit is a shallow boundary, instead of guessing", () => {
     const dates = parseLastModified(log, new Set(["c1"]));
     // Last changed at the boundary: the real date isn't in the history.
-    expect(dates.has("content/docs/fundamentals/time.md")).toBe(false);
+    expect(dates.has("content/docs/data-types/time.md")).toBe(false);
     // Changed after the boundary: still known.
     expect(dates.get("content/docs/api-design/webhooks.md")).toBe("2026-09-01T09:00:00-06:00");
   });
