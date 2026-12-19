@@ -2,9 +2,8 @@
 title = "Workflows & State Machines"
 nav_title = "Workflows"
 description = "Business processes that outlive a request: explicit states guarded by the database, durable engines vs a jobs table, sagas, timers and human approvals."
-category = "Building Blocks"
-part = "Records & Rules"
-order = 456
+category = "Business Rules"
+order = 1203
 tags = ["architecture", "workflows", "state-machines", "sagas", "postgres", "temporal"]
 +++
 

@@ -2,7 +2,7 @@
 title = "Documentation"
 description = "Docs as code in the repository, reviewed and checked in CI, sorted by Diátaxis, API reference generated from OpenAPI, and every page owned and kept fresh."
 category = "Development"
-order = 128
+order = 304
 tags = ["documentation", "process", "openapi", "diataxis", "agents"]
 +++
 
@@ -40,7 +40,7 @@ My rule is **one kind per page**, with links between them. When a how-to needs e
 
 The README is a landing page, not a manual. It [typically covers](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-readmes) what the project does, why it's useful, how to get started, where to get help and who maintains it. Google's [README guide](https://google.github.io/styleguide/docguide/READMEs.html) adds the status (is it deprecated?) and at least a link to the fuller docs.
 
-The checklist, with one command to run and one to test, is in [Code Ownership](/docs/development/code-ownership#what-every-readme-contains); the setup behind that command is in [Repositories & Local Development](/docs/development/repositories). The test is a new engineer on a clean machine: if they have to ask anyone anything to get it running, the README is wrong, and they fix it (see [Onboarding](/docs/leadership/onboarding#the-docs-are-the-onboarding-path)).
+The checklist, with one command to run and one to test, is in [Code Ownership](/docs/technical-decisions/code-ownership#what-every-readme-contains); the setup behind that command is in [Repositories & Local Development](/docs/development/repositories). The test is a new engineer on a clean machine: if they have to ask anyone anything to get it running, the README is wrong, and they fix it (see [Onboarding](/docs/leadership/onboarding#the-docs-are-the-onboarding-path)).
 
 ## API Reference from OpenAPI
 
@@ -131,13 +131,13 @@ Architecture docs are explanation: how the system is shaped and why. They live u
 - **Levels, not one giant picture.** The [C4 model](https://c4model.com/) draws a system at increasing zoom (system context, containers, components, code). Most teams need the first two and should stop: below that the code is the diagram, and a hand-drawn component diagram is stale by the next refactor.
 - **Date anything that will drift.** A diagram of a migration in progress says which state it shows.
 
-When to write a design doc, what goes in it and why a formal ADR is rarely needed are in [Decisions & Design Docs](/docs/development/design-docs). Runbooks live with the service and link from its alerts; their shape is in [On-Call & Runbooks](/docs/operations/on-call#runbooks).
+When to write a design doc, what goes in it and why a formal ADR is rarely needed are in [Decisions & Design Docs](/docs/technical-decisions/design-docs). Runbooks live with the service and link from its alerts; their shape is in [On-Call & Runbooks](/docs/operations/on-call#runbooks).
 
 ## Ownership and Freshness
 
 From Software Engineering at Google: ["Documents without owners become stale and difficult to maintain."](https://abseil.io/resources/swe-book/html/ch10.html) Ownership turns "someone should update this" into a name.
 
-- **Every doc has an owning team,** through `CODEOWNERS` for its paths, so docs changes route to the people who know whether they're true. See [Code Ownership](/docs/development/code-ownership).
+- **Every doc has an owning team,** through `CODEOWNERS` for its paths, so docs changes route to the people who know whether they're true. See [Code Ownership](/docs/technical-decisions/code-ownership).
 - **A reviewed date on every page that can drift.** How-to guides, runbooks, architecture docs and onboarding pages carry an owner and last-reviewed date in frontmatter. A scheduled job reads that date and opens an issue for the owner when a page passes its window: my default is six months for how-to and runbooks, a year for explanation. Reference generated from code needs no date; it can't drift.
 - **Review means re-verify.** Bumping the date without following the steps launders a stale page into a trusted one, which is worse than leaving it.
 - **Delete dead docs.** ["Dead docs are bad."](https://google.github.io/styleguide/docguide/best_practices.html) A wrong page costs more than a missing one, which at least sends people to ask. Delete an obsolete page or replace it with a pointer to its successor; Git keeps the history.

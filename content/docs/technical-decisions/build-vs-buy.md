@@ -2,9 +2,10 @@
 title = "Build vs Buy & Vendors"
 nav_title = "Build vs Buy"
 description = "Buy what isn't your differentiator, total cost both ways, vendor evaluation and security review, exit plans, third-party risk, sprawl, open source and renewals."
-category = "Development"
-order = 123
+category = "Technical Decisions"
+order = 2603
 tags = ["build-vs-buy", "vendors", "procurement", "third-party-risk", "architecture", "cost"]
+aliases = ["development/build-vs-buy"]
 +++
 
 A build looks cheap because its cost hides in salaries the company pays anyway; a vendor looks expensive because its cost arrives as an invoice. Both are wrong: the build costs a team forever, not a quarter, and the vendor costs integration, review, lock-in and a price increase at every renewal. This chapter is how I decide, how I choose a vendor, and how I keep the decision reversible.
@@ -36,7 +37,7 @@ Most build-vs-buy arguments are decided by what nobody writes down: each path's 
 
 The build's yearly cost is always underestimated. A homegrown system needs owners who keep it current, answer its pages, extend it and produce its audit evidence, and that cost doesn't fall when the build is "done". Count it as a share of named engineers' time, not zero because they're on payroll. On the buy side, integration is underestimated: connecting a vendor well (retries, webhooks, reconciliation, a boundary module) is real engineering ([Third-Party Integrations](/docs/building-blocks/integrations)), and so is leaving.
 
-Put both columns in the decision's [design doc](/docs/development/design-docs), with the assumptions (volumes, growth, team size) that would change the answer.
+Put both columns in the decision's [design doc](/docs/technical-decisions/design-docs), with the assumptions (volumes, growth, team size) that would change the answer.
 
 ## Evaluating a Vendor
 
@@ -138,7 +139,7 @@ Afterward, keep a renewal calendar in the vendor inventory, with each owner revi
 
 ## Writing the Decision Down
 
-A build-vs-buy decision is a one-way door often enough that it deserves a short [design doc](/docs/development/design-docs): the problem, the options including "build" and "do nothing", the cost table both ways, the shortlist evaluation, the security review's outcome, the exit plan and the conditions that would reopen it (a price, a volume, a missing feature). When those arrive, the decision reopens on its own terms instead of being relitigated from scratch. Replacing the vendor later follows [Replacing Systems](/docs/architecture/replacing-systems).
+A build-vs-buy decision is a one-way door often enough that it deserves a short [design doc](/docs/technical-decisions/design-docs): the problem, the options including "build" and "do nothing", the cost table both ways, the shortlist evaluation, the security review's outcome, the exit plan and the conditions that would reopen it (a price, a volume, a missing feature). When those arrive, the decision reopens on its own terms instead of being relitigated from scratch. Replacing the vendor later follows [Replacing Systems](/docs/architecture/replacing-systems).
 
 ## Checklist
 

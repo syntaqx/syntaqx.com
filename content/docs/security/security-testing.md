@@ -4,7 +4,7 @@ nav_title = "Security Testing"
 description = "When to buy a pen test and how to read it, a disclosure policy before a bug bounty, and running tabletop exercises with a template and AI-era scenarios."
 category = "Security"
 part = "Testing & Program"
-order = 849
+order = 2029
 tags = ["security", "penetration-testing", "bug-bounty", "tabletop", "testing"]
 +++
 

@@ -3,7 +3,7 @@ title = "Feature Flags & Progressive Rollout"
 nav_title = "Feature Flags"
 description = "Separating deploy from release: flag types and lifetimes, OpenFeature for vendor-neutral evaluation, percentage and canary rollouts, kill switches, and cleanup."
 category = "Delivery"
-order = 1103
+order = 2303
 tags = ["process", "feature-flags", "deployment", "reliability"]
 aliases = ["feature-flags", "engineering/feature-flags"]
 +++

@@ -3,7 +3,7 @@ title = "Dependencies & Upgrades"
 nav_title = "Dependencies"
 description = "Lockfiles, SemVer, small continuous upgrades, an LTS runtime policy, vetting new dependencies, and supply-chain safeguards like provenance and pinned CI."
 category = "Development"
-order = 129
+order = 305
 tags = ["dependencies", "security", "supply-chain", "process", "upgrades", "maintenance"]
 aliases = ["engineering/dependencies", "dependencies", "delivery/staying-current"]
 +++
@@ -58,7 +58,7 @@ Upgrade cost grows much faster than the distance behind. One major is a changelo
 - **A minimum release age** of a few days before adopting a new version. Compromised releases are usually caught and pulled within days, so waiting lets someone else find the malware first. Dependabot's `cooldown` and Renovate's `minimumReleaseAge` both do this; Renovate recommends 3 days for npm, where a package under 72 hours old can still be unpublished ([Renovate](https://docs.renovatebot.com/configuration-options/), [Dependabot](https://docs.github.com/en/code-security/dependabot/dependabot-version-updates/configuration-options-for-the-dependabot.yml-file)).
 - **Make deprecations loud.** Today's deprecation warning is next major's breaking change: surface warnings in CI and logs, then ratchet them into errors, fixing existing ones and failing the build on new ones.
 
-Unscheduled upkeep doesn't happen, so reserve a fixed share of every sprint and protect it when deadlines press (see [Tech Debt](/docs/development/tech-debt)). [Containers](/docs/delivery/containers) make it cheaper: with every deploy rebuilt from a pinned base image, a runtime upgrade is a one-line change and a normal deploy.
+Unscheduled upkeep doesn't happen, so reserve a fixed share of every sprint and protect it when deadlines press (see [Tech Debt](/docs/technical-decisions/tech-debt)). [Containers](/docs/delivery/containers) make it cheaper: with every deploy rebuilt from a pinned base image, a runtime upgrade is a one-line change and a normal deploy.
 
 ## Runtime Policy
 
@@ -78,7 +78,7 @@ Each new dependency is a permanent maintenance and security commitment:
 - **Is the [license](/docs/compliance/open-source-licenses) compatible?** Checked automatically in CI.
 - **Does it run code on install?** Install scripts run with your credentials before any of your code. Disable them by default and allow them per package ([Devices & Endpoints](/docs/security/devices) covers the developer machine). In September 2025 the [Shai-Hulud worm](https://www.cisa.gov/news-events/alerts/2025/09/23/widespread-supply-chain-compromise-impacting-npm-ecosystem) compromised over 500 npm packages this way: each infection stole the developer's npm token and published infected versions of their other packages.
 
-Prefer boring technology ([Choosing Languages & Frameworks](/docs/development/languages-and-frameworks) applies the same test to the stack). Every new tool has costs its demo hides: unknown failure modes, thin documentation, a small hiring pool. Dan McKinley's [Choose Boring Technology](https://mcfunley.com/choose-boring-technology) gives each team a few "innovation tokens" to spend on what makes the product different. A [tech radar](https://www.thoughtworks.com/radar) (Adopt, Trial, Assess, Hold) records the defaults. Boring and current aren't opposites: Postgres is boring, Postgres three majors behind is a liability.
+Prefer boring technology ([Choosing Languages & Frameworks](/docs/technical-decisions/languages-and-frameworks) applies the same test to the stack). Every new tool has costs its demo hides: unknown failure modes, thin documentation, a small hiring pool. Dan McKinley's [Choose Boring Technology](https://mcfunley.com/choose-boring-technology) gives each team a few "innovation tokens" to spend on what makes the product different. A [tech radar](https://www.thoughtworks.com/radar) (Adopt, Trial, Assess, Hold) records the defaults. Boring and current aren't opposites: Postgres is boring, Postgres three majors behind is a liability.
 
 ## Supply Chain
 

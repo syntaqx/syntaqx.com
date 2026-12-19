@@ -2,7 +2,7 @@
 title = "Deployment Strategies"
 description = "Recreate, rolling, blue-green, canary and dark launches: how each one rolls back, what it costs, and why the database is usually the real constraint."
 category = "Delivery"
-order = 1102
+order = 2302
 tags = ["deployment", "delivery", "rollback", "canary"]
 +++
 

@@ -1,9 +1,8 @@
 +++
 title = "Short Links"
 description = "Short links on a domain you own: random codes, redirect status and caching, abuse checks, enumeration, expiry, codes never reused, click counts bots inflate."
-category = "Building Blocks"
-part = "Messaging"
-order = 468
+category = "Messaging"
+order = 1503
 tags = ["architecture", "links", "sms", "security", "redirects"]
 +++
 

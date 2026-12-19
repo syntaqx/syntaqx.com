@@ -3,7 +3,7 @@ title = "Running a Cloud Warehouse"
 nav_title = "Cloud Warehouses"
 description = "Operating Snowflake, BigQuery and Redshift: how each bills compute, workload isolation, table layout, caches, loading, recovery windows, spend and sharing."
 category = "Data Platforms"
-order = 1273
+order = 603
 tags = ["data", "warehouse", "snowflake", "bigquery", "redshift"]
 +++
 

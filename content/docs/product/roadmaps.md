@@ -1,8 +1,8 @@
 +++
 title = "Roadmaps & Capacity"
 description = "Roadmaps that commit to problems and outcomes, not dated feature lists, with a fixed share of capacity engineering spends on debt, upgrades and improvements."
-category = "Product"
-order = 114
+category = "Product Planning"
+order = 104
 tags = ["product", "roadmap", "planning", "tech-debt"]
 +++
 
@@ -25,7 +25,7 @@ Marty Cagan described the deal in 2007: product management takes "20% of the cap
 
 Others build in the same slack. Google's SRE teams cap operational work at half of each engineer's time, leaving at least 50% for engineering projects that reduce future toil or add features ([Eliminating Toil](https://sre.google/sre-book/eliminating-toil/)). Shape Up follows each six-week cycle with two weeks of cool-down, for fixing bugs, exploring ideas and trying new technical possibilities ([The Betting Table](https://basecamp.com/shapeup/2.2-chapter-08)).
 
-My default: **at least 20% of every team's capacity, every cycle, engineering's to spend.** It's the same budget [Tech Debt](/docs/development/tech-debt#budget-for-it-continuously) draws on. Three rules keep it real:
+My default: **at least 20% of every team's capacity, every cycle, engineering's to spend.** It's the same budget [Tech Debt](/docs/technical-decisions/tech-debt#budget-for-it-continuously) draws on. Three rules keep it real:
 
 - **It's set once, not negotiated each cycle.** A share argued over every planning meeting loses to features, because features have sponsors and headroom doesn't.
 - **Engineering chooses what it buys.** The people who feel the friction know where it is.
@@ -35,7 +35,7 @@ My default: **at least 20% of every team's capacity, every cycle, engineering's 
 
 | Spend it on | Not on |
 | --- | --- |
-| Paying down [tech debt](/docs/development/tech-debt) with known interest | Features product didn't prioritize, relabeled as engineering work |
+| Paying down [tech debt](/docs/technical-decisions/tech-debt) with known interest | Features product didn't prioritize, relabeled as engineering work |
 | [Dependency and runtime upgrades](/docs/development/dependencies), before they're emergencies | Bugs: those are prioritized against features ([Backlogs](/docs/product/backlogs#one-backlog-three-kinds-of-work)) |
 | Faster builds, tests and deploys | Gold-plating something that already works |
 | Reliability work from [postmortems](/docs/operations/incident-response) | Rewrites with no stated problem |

@@ -2,7 +2,7 @@
 title = "PCI DSS"
 description = "What PCI DSS v4.0.1 demands of engineering: merchant and service provider levels, which SAQ or assessment you land on, and shrinking scope."
 category = "Compliance"
-order = 910
+order = 2110
 tags = ["compliance", "pci", "payments", "security"]
 +++
 

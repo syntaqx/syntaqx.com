@@ -2,7 +2,7 @@
 title = "Calls, Texts & Email"
 description = "The law behind contacting customers: TCPA consent and revocation, calling hours, AI voices and disclosure, call recording, CTIA texting rules and CAN-SPAM."
 category = "Compliance"
-order = 904
+order = 2104
 tags = ["compliance", "tcpa", "sms", "email", "consent", "recording"]
 aliases = ["consumer-contact"]
 +++

@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { DocsHeader } from "@/components/docs-header";
 import { bookParts } from "@/lib/books";
+import { slugifyTag } from "@/lib/posts";
 
 export interface DocsIndexEntry {
   href: string;
@@ -16,6 +17,8 @@ export interface DocsIndexCategory {
   name: string;
   /** The section folder (/docs/<section>/...), used as the anchor. */
   section: string;
+  /** The sidebar band it sits in, headed once above its first category. */
+  band?: string;
   docs: DocsIndexEntry[];
 }
 
@@ -49,24 +52,46 @@ export function DocsIndex({
 
       <div className="space-y-16">
         {featured && <Featured category={featured} />}
-        {sections.map((category) => (
-          <section key={category.section} id={category.section} className="scroll-mt-24">
-            <div className="flex items-baseline justify-between gap-4 border-b border-border pb-3">
-              <h2 className="eyebrow">{category.name}</h2>
-              <span className="inst text-muted-foreground">{category.docs.length}</span>
-            </div>
-            {bookParts(category.docs).map(({ title, docs }) => (
-              <Fragment key={title}>
-                {title && <h3 className="mt-8 text-sm font-semibold text-foreground">{title}</h3>}
-                <ul className="grid sm:grid-cols-2 sm:gap-x-10">
-                  {docs.map((doc) => (
-                    <DocRow key={doc.href} doc={doc} />
-                  ))}
-                </ul>
-              </Fragment>
-            ))}
-          </section>
-        ))}
+        {sections.map((category, i) => {
+          const Heading = category.band ? "h3" : "h2";
+          const PartHeading = category.band ? "h4" : "h3";
+          const newBand = category.band && category.band !== sections[i - 1]?.band;
+          const bandId = slugifyTag(category.band ?? "");
+          // Product's folder already anchors its first section, so the band goes without.
+          const idTaken = sections.some((s) => s.section === bandId);
+          return (
+            <Fragment key={category.section}>
+              {newBand && (
+                <h2
+                  id={idTaken ? undefined : bandId}
+                  className="scroll-mt-24 text-2xl text-foreground"
+                >
+                  {category.band}
+                </h2>
+              )}
+              <section id={category.section} className="scroll-mt-24">
+                <div className="flex items-baseline justify-between gap-4 border-b border-border pb-3">
+                  <Heading className="eyebrow">{category.name}</Heading>
+                  <span className="inst text-muted-foreground">{category.docs.length}</span>
+                </div>
+                {bookParts(category.docs).map(({ title, docs }) => (
+                  <Fragment key={title}>
+                    {title && (
+                      <PartHeading className="mt-8 text-sm font-semibold text-foreground">
+                        {title}
+                      </PartHeading>
+                    )}
+                    <ul className="grid sm:grid-cols-2 sm:gap-x-10">
+                      {docs.map((doc) => (
+                        <DocRow key={doc.href} doc={doc} />
+                      ))}
+                    </ul>
+                  </Fragment>
+                ))}
+              </section>
+            </Fragment>
+          );
+        })}
       </div>
     </div>
   );

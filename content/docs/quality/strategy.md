@@ -2,7 +2,7 @@
 title = "Quality Strategy"
 description = "What quality means, why it's the whole team's job and not a gate, what quality engineers are for, shift-left and shift-right, and risk-based test depth."
 category = "Quality"
-order = 1051
+order = 2201
 tags = ["quality", "testing", "process", "risk"]
 +++
 
@@ -67,7 +67,7 @@ Testing effort should follow risk: how likely a change is to break something, ti
 - **Likelihood** rises with complexity, churn, new technology, unclear requirements, many integrations, and code nobody on the team wrote.
 - **Impact** rises with money, data loss or corruption, security and privacy, legal exposure, the number of users affected, and how hard the damage is to undo.
 
-My tiers, decided per feature or component and written down where the team can see them (the [service catalog](/docs/development/code-ownership#the-service-catalog) is a good home):
+My tiers, decided per feature or component and written down where the team can see them (the [service catalog](/docs/technical-decisions/code-ownership#the-service-catalog) is a good home):
 
 | Tier | Examples | What it gets |
 | ---- | -------- | ------------ |

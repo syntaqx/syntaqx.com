@@ -2,9 +2,8 @@
 title = "Abuse & Account Takeover"
 nav_title = "Abuse & Takeover"
 description = "Fake signups, stolen accounts, promo and refund abuse, card testing and SMS pumping: what stops each, and how to avoid punishing honest people."
-category = "Building Blocks"
-part = "Trust & Abuse"
-order = 475
+category = "Trust & Abuse"
+order = 1703
 tags = ["security", "abuse", "fraud", "account-takeover", "risk", "trust-and-safety"]
 +++
 

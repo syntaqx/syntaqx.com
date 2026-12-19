@@ -1,10 +1,9 @@
 +++
 title = "Offline-First Sync"
 description = "Apps that work without a network: a scoped local store, commands in a device outbox, attachments apart, two clocks, and conflict rules decided per command type."
-category = "Building Blocks"
-part = "Scheduling & Field Work"
+category = "Data Exchange"
 aliases = ["architecture/offline-sync"]
-order = 469
+order = 1304
 tags = ["architecture", "offline", "sync", "mobile", "conflicts"]
 +++
 

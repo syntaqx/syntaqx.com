@@ -1,9 +1,8 @@
 +++
 title = "Data Retention & Deletion"
 description = "How long data is kept and how it is removed: soft vs hard delete, retention windows, GDPR erasure next to append-only financial records, and backups."
-category = "Building Blocks"
-part = "Records & Rules"
-order = 452
+category = "Records & Search"
+order = 1102
 tags = ["architecture", "privacy", "gdpr", "database"]
 aliases = ["architecture/data-retention", "data-retention"]
 +++

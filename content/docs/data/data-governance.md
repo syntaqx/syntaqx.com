@@ -3,7 +3,7 @@ title = "Data Governance & Access"
 nav_title = "Data Governance"
 description = "Knowing what data you hold and who can see it: owners, catalogs and lineage, PII tags, masking and row-level security, quality contracts, erasure and cost."
 category = "Data Platforms"
-order = 1278
+order = 608
 tags = ["data", "governance", "privacy", "access-control", "data-quality"]
 +++
 
@@ -15,7 +15,7 @@ Data governance is the set of habits that fixes this, not a committee or a polic
 
 Every dataset has an owning team that answers when it's late or wrong, approves changes to its definition, and decides who may read it. [Data Pipelines](/docs/data/data-pipelines#data-contracts) makes the producer the owner of what it publishes; the same applies to every mart and model downstream.
 
-- **Owners are teams, not people,** recorded in the model's metadata next to its code, as [Code Ownership](/docs/development/code-ownership) does for code. A dataset owned by someone who left is owned by nobody.
+- **Owners are teams, not people,** recorded in the model's metadata next to its code, as [Code Ownership](/docs/technical-decisions/code-ownership) does for code. A dataset owned by someone who left is owned by nobody.
 - **Ownership includes classification and access.** The owner tags sensitive columns and approves readers; the platform team enforces the decision but doesn't make it.
 - **Unowned data is deleted.** A table with no owner, no reader in ninety days and no documented purpose goes to an archive with an expiry, then away. Orphan tables hide retention and cost problems.
 

@@ -3,7 +3,7 @@ title = "Experimentation & A/B Testing"
 nav_title = "Experimentation"
 description = "Running A/B tests you can trust: units and hashing, sample size, peeking and sequential tests, sample ratio checks, guardrails, CUPED, interference and ethics."
 category = "Product Analytics"
-order = 1255
+order = 205
 tags = ["experimentation", "ab-testing", "statistics", "feature-flags", "analytics", "telemetry"]
 aliases = ["telemetry/experimentation"]
 +++

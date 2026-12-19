@@ -51,6 +51,7 @@ export default function DocsPage() {
           ...categories.map((c) => ({
             name: c.name,
             section: c.section,
+            band: c.band,
             docs: c.docs.map((d) => ({
               href: `/docs/${d.slug}`,
               title: d.title,

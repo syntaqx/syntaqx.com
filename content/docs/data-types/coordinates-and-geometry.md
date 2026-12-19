@@ -2,7 +2,7 @@
 title = "Coordinates & Geometry"
 description = "Storing and exchanging points and shapes: WGS 84, longitude-latitude order, GeoJSON, PostGIS geography versus geometry, and formats to use instead of GeoJSON."
 category = "Common Data Types"
-order = 268
+order = 1008
 tags = ["geojson", "postgis", "gis", "coordinates", "standards", "databases"]
 aliases = ["fundamentals/coordinates-and-geometry"]
 +++

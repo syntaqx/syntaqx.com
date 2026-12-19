@@ -2,7 +2,7 @@
 title = "Postgres Operations"
 description = "Running Postgres in production: what a managed service leaves you, vacuum and bloat, wraparound, online rebuilds, partitioning, major upgrades and alerts."
 category = "Database"
-order = 257
+order = 507
 tags = ["database", "postgres", "operations", "vacuum", "upgrades"]
 +++
 

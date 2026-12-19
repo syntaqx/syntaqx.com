@@ -3,7 +3,7 @@ title = "API Security"
 description = "The OWASP API Security Top 10 (2023), risk by risk, and the playbook practice that prevents each one, so security is designed in rather than bolted on."
 category = "Security"
 part = "Application Security"
-order = 833
+order = 2013
 tags = ["security", "api", "owasp", "authorization"]
 +++
 
@@ -83,7 +83,7 @@ Old versions, forgotten staging hosts and undocumented endpoints nobody patches.
 
 - Every endpoint is in the OpenAPI document, and CI fails if the document and the routes disagree.
 - Versions have a published lifecycle with `Deprecation` and `Sunset`, and retired versions actually stop answering. See [Versioning & Deprecation](/docs/api-design/versioning).
-- Every service has an owner. See [Code Ownership](/docs/development/code-ownership).
+- Every service has an owner. See [Code Ownership](/docs/technical-decisions/code-ownership).
 
 ## API10:2023 Unsafe Consumption of APIs
 

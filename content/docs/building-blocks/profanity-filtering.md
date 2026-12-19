@@ -2,9 +2,8 @@
 title = "Profanity & Offensive-Text Filtering"
 nav_title = "Profanity Filtering"
 description = "Filtering profanity without blocking Scunthorpe or Dick Pound: where filters belong, matching that resists evasion, actions by severity, codes that spell words."
-category = "Building Blocks"
-part = "Trust & Abuse"
-order = 478
+category = "Trust & Abuse"
+order = 1706
 tags = ["trust-and-safety", "moderation", "text", "unicode", "usernames", "content-filtering"]
 +++
 

@@ -2,7 +2,7 @@
 title = "Analyzing Product Data"
 description = "What product analytics answers and how: funnels, cohorts and retention curves, active users and stickiness, segments, attribution, north stars and pitfalls."
 category = "Product Analytics"
-order = 1254
+order = 204
 tags = ["analytics", "metrics", "retention", "funnels", "cohorts", "telemetry"]
 aliases = ["telemetry/product-analytics"]
 +++

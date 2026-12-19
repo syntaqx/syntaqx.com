@@ -3,7 +3,7 @@ title = "Autonomous Engineering"
 nav_title = "Autonomous Changes"
 description = "Changes that merge and ship with no person in the loop: the safety net first, risk tiers set by policy, agents that escalate, and people deciding what exists."
 category = "Development"
-order = 132
+order = 307
 tags = ["ai", "agents", "automation", "process", "ci-cd", "risk"]
 +++
 
@@ -48,7 +48,7 @@ Risk isn't one number, and averaging it is the dangerous mistake. Five questions
 | **Novelty** | The same kind of change has merged here many times | A new dependency, a new pattern, the first change in an area |
 | **Intent** | Behavior unchanged, or matches what an existing test already asserts | Changes what the product is supposed to do |
 
-**The highest factor sets the tier.** A one-line change that's trivially detectable but irreversible is an irreversible change: the [one-way door](/docs/development/design-docs) distinction, per pull request.
+**The highest factor sets the tier.** A one-line change that's trivially detectable but irreversible is an irreversible change: the [one-way door](/docs/technical-decisions/design-docs) distinction, per pull request.
 
 **Policy scores the change, not the agent.** Code computes the tier from facts the agent can't argue with: which paths changed, how many lines, whether a manifest gained a dependency, whether test assertions changed, whether a migration exists. The agent's own read on its risk is a useful extra signal that only ever moves the change toward a person.
 
@@ -187,7 +187,7 @@ kill_switch: vars.AUTONOMY_ENABLED
 
 **Branch rules do the enforcing.** A [ruleset](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/available-rules-for-rulesets) on `main` requires the status checks and a [merge queue](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/configuring-pull-request-merges/managing-a-merge-queue), which GitHub says "will ensure the pull request's changes pass all required status checks when applied to the latest version of the target branch and any pull requests already in the queue." Keep the bypass list empty; an actor that can bypass the rules is outside the policy. Two more pieces carry the tiers:
 
-- **Tier 2 is `CODEOWNERS`.** Require code owner review, not a blanket approval count, and list the tier 2 paths (billing, auth, migrations, `.github/`, the policy file) with their owning teams. GitHub applies code owner review to "any pull request that modifies content with a code owner," so a change touching those paths waits for a person, and the policy check catches tier 2 changes paths can't see, like an edited assertion or a new package. Test the setup on a throwaway pull request first. See [Code Ownership](/docs/development/code-ownership).
+- **Tier 2 is `CODEOWNERS`.** Require code owner review, not a blanket approval count, and list the tier 2 paths (billing, auth, migrations, `.github/`, the policy file) with their owning teams. GitHub applies code owner review to "any pull request that modifies content with a code owner," so a change touching those paths waits for a person, and the policy check catches tier 2 changes paths can't see, like an edited assertion or a new package. Test the setup on a throwaway pull request first. See [Code Ownership](/docs/technical-decisions/code-ownership).
 - **Tier 1 is a required check, not an approval.** The reviewing model runs as a pass/fail job, so its verdict sits beside the tests instead of posing as a person's approval. Whether a bot's approval counts toward required reviews is a setting that has changed over the years; a check doesn't depend on it.
 
 **Dependabot is the first workflow,** and GitHub documents it. This is the auto-merge example from [Automating Dependabot with GitHub Actions](https://docs.github.com/en/code-security/dependabot/working-with-dependabot/automating-dependabot-with-github-actions), as published, saved as `.github/workflows/dependabot-automerge.yml`:

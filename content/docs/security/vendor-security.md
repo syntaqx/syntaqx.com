@@ -4,13 +4,13 @@ nav_title = "Vendor Security"
 description = "Reviewing vendors in proportion to their access: reading a SOC 2 for real, contract terms, OAuth grants as a breach path, AI vendors, and offboarding cleanly."
 category = "Security"
 part = "Company & Vendors"
-order = 844
+order = 2024
 tags = ["security", "vendors", "third-party-risk", "soc2", "oauth"]
 +++
 
 Every vendor that holds your data or connects to your systems is attack surface run by people you don't manage, on infrastructure you can't see. You can't audit or avoid them, so the review answers three questions before you connect: what can this vendor reach, what evidence says they protect it, and how do you cut them off if they don't? A 300-row spreadsheet nobody reads answers none of them.
 
-[Build vs Buy](/docs/development/build-vs-buy#the-security-review) covers the review as part of choosing a vendor, and [Third-Party Risk, Proportionate to Access](/docs/development/build-vs-buy#third-party-risk-proportionate-to-access) has the tiering table. This page covers the security side: reading the evidence, contract terms, integrations that turn a vendor's breach into yours, and AI vendors arriving inside tools you already bought.
+[Build vs Buy](/docs/technical-decisions/build-vs-buy#the-security-review) covers the review as part of choosing a vendor, and [Third-Party Risk, Proportionate to Access](/docs/technical-decisions/build-vs-buy#third-party-risk-proportionate-to-access) has the tiering table. This page covers the security side: reading the evidence, contract terms, integrations that turn a vendor's breach into yours, and AI vendors arriving inside tools you already bought.
 
 ## Tier by Access, Not by Vendor
 

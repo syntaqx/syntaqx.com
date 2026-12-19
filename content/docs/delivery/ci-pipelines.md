@@ -3,7 +3,7 @@ title = "CI & Continuous Deployment"
 nav_title = "CI & Deployment"
 description = "Fast, trustworthy CI with parallel jobs and real services, then every merge to main deployed on its own, and what must be true before that is safe."
 category = "Delivery"
-order = 1101
+order = 2301
 tags = ["ci", "cd", "devops", "delivery", "github-actions", "deployment"]
 aliases = ["ci-pipelines", "delivery/continuous-deployment", "continuous-deployment"]
 +++

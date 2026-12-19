@@ -22,7 +22,7 @@ const CASES: [query: string, expected: string | string[]][] = [
   ["native or cross-platform mobile app", "/docs/frontend/mobile-apps"],
   ["rules engine or just code", "/docs/building-blocks/rules-as-data"],
   ["soft delete or hard delete", "/docs/building-blocks/data-retention"],
-  ["rewrite or strangler fig", "/docs/development/tech-debt"],
+  ["rewrite or strangler fig", "/docs/technical-decisions/tech-debt"],
   ["build or buy a unified api for integrations", "/docs/building-blocks/integrations"],
   ["star schema or wide tables", "/docs/data/data-modeling"],
   ["batch or online inference", "/docs/data/data-science-platforms"],

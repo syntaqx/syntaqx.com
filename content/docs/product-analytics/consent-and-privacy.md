@@ -3,7 +3,7 @@ title = "Consent & Privacy in Telemetry"
 nav_title = "Consent & Privacy"
 description = "Analytics within the rules: consent before device storage, gating SDKs, opt-out signals like GPC, minors, minimizing, pseudonymous IDs, retention and deletion."
 category = "Product Analytics"
-order = 1253
+order = 203
 tags = ["telemetry", "analytics", "privacy", "consent", "gdpr", "ccpa"]
 aliases = ["telemetry/consent-and-privacy"]
 +++

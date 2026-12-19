@@ -2,7 +2,7 @@
 title = "Measuring Engineering"
 description = "Engineering metrics that improve the system, not rank people: DORA, SPACE and DevEx, developer surveys, PR flow, and measuring AI-assisted work honestly."
 category = "Leadership"
-order = 149
+order = 2709
 tags = ["leadership", "metrics", "dora", "developer-experience"]
 +++
 
@@ -142,7 +142,7 @@ My takeaway: perceived speedup is not evidence, and the measurement plan has to 
 - **Watch instability first.** DORA links AI to lower stability; that's the risk to manage. Change fail rate, rework rate and revert rate are the early warning; small batches are the countermeasure DORA's guide recommends.
 - **Slice by authorship where it helps decide policy.** [AI-Assisted Development](/docs/development/ai-assisted-development#measure-agents-like-any-contributor) tags agent-written commits and tracks their change failure and review rounds, to decide what may merge with less review. That measures a tool, not a person.
 - **Count review load.** More AI code means more review. Time to first review and reviewer hours per week show whether the cost moved rather than disappeared.
-- **Watch maintenance cost.** Code that's easy to generate is still expensive to own; duplicated and unexplained code is [tech debt](/docs/development/tech-debt) with a delayed bill. Track the interest as that page describes.
+- **Watch maintenance cost.** Code that's easy to generate is still expensive to own; duplicated and unexplained code is [tech debt](/docs/technical-decisions/tech-debt) with a delayed bill. Track the interest as that page describes.
 - **Ask developers** in the survey, specifically: where AI saves time, where it costs time, how much they trust its output. Read the answers as perceptions, which METR showed can differ from measured time.
 
 ## References

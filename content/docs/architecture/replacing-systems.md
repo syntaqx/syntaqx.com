@@ -2,7 +2,7 @@
 title = "Replacing a System"
 description = "Moving off a legacy system or vendor: Strangler Fig, cutover options, crosswalks, suppressed side effects, reconciliation, rollback windows and exit plans."
 category = "Architecture"
-order = 210
+order = 410
 tags = ["architecture", "migration", "cutover", "legacy", "data-portability", "reconciliation"]
 +++
 
@@ -158,7 +158,7 @@ Identity providers are the other credential lock-in. Whether password hashes can
 
 ## Plan the Exit Before You Enter
 
-Every system you adopt (or [buy](/docs/development/build-vs-buy)) is a future replacement. Early decisions make that ordinary instead of heroic:
+Every system you adopt (or [buy](/docs/technical-decisions/build-vs-buy)) is a future replacement. Early decisions make that ordinary instead of heroic:
 
 - **Your own primary keys everywhere.** Vendor IDs live in crosswalks or source-keyed mapped columns, never as the key other tables reference.
 - **One boundary per vendor.** If your code reaches the payment processor, identity provider or tax engine through one module, swapping what's behind it is a project, not a rewrite.

@@ -3,7 +3,7 @@ title = "Subpoenas, Warrants & Legal Orders"
 nav_title = "Legal Requests"
 description = "Answering subpoenas, orders and warrants for user data or held funds: intake and verification, emergency and preservation requests, user notice and production."
 category = "Compliance"
-order = 907
+order = 2107
 tags = ["compliance", "legal-process", "law-enforcement", "privacy", "subpoena", "data-retention"]
 +++
 

@@ -1,10 +1,9 @@
 +++
 title = "Custom Fields"
 description = "Per-tenant custom fields: JSONB with a definitions table, validation, indexing, option lists, changing definitions, limits, and exposing them everywhere."
-category = "Building Blocks"
-part = "Records & Rules"
+category = "Records & Search"
 aliases = ["architecture/custom-fields"]
-order = 453
+order = 1103
 tags = ["architecture", "custom-fields", "multi-tenancy", "postgres", "jsonb"]
 +++
 

@@ -3,7 +3,7 @@ title = "Engineering Strategy & Planning"
 nav_title = "Strategy & Planning"
 description = "Engineering strategy as diagnosis, guiding policy and coherent action, kept short and current, and the plan it drives: capacity, headcount, budget, the board."
 category = "Leadership"
-order = 150
+order = 2710
 tags = ["leadership", "strategy", "planning", "budget", "headcount"]
 +++
 
@@ -25,7 +25,7 @@ Will Larson applies the kernel to engineering: "Your engineering strategy is how
 | --- | --- |
 | Diagnosis | Billing lead time is four times the rest of the product's, because every change touches a shared schema three teams edit, and the next two business priorities both need billing changes. |
 | Guiding policy | Billing becomes one team's service with its own schema; other teams use an API, and new billing features wait until the boundary exists. |
-| Coherent actions | Move the schema behind the API over two quarters with a [strangler fig](/docs/development/tech-debt#rewrite-or-strangle); reassign two engineers to the owning team; freeze direct writes to billing tables from other services. |
+| Coherent actions | Move the schema behind the API over two quarters with a [strangler fig](/docs/technical-decisions/tech-debt#rewrite-or-strangle); reassign two engineers to the owning team; freeze direct writes to billing tables from other services. |
 
 The diagnosis does most of the work. Rumelt's first hallmark of bad strategy is "failure to face the problem": "if you fail to identify and analyze the obstacles, you don't have a strategy. Instead, you have a stretch goal or a budget or a list of things you wish would happen." His other three are the ones I see most in engineering documents:
 
@@ -60,7 +60,7 @@ What I hold a draft to:
 - **Reasoning shown.** Each policy says why, so a team can tell when it's the exception. A rule without a reason gets followed too far, or ignored.
 - **Write down what's already true first.** Larson suggests starting by "simply documenting your existing, implicit strategies".
 - **Feedback on a short clock.** His process workshops the draft with three to five people, then takes organization-wide feedback over "roughly a week or so." A strategy in review for a quarter is one nobody is following.
-- **A named owner and a review date,** like any decision ([A Decider and a Date](/docs/development/design-docs#a-decider-and-a-date)).
+- **A named owner and a review date,** like any decision ([A Decider and a Date](/docs/technical-decisions/design-docs#a-decider-and-a-date)).
 
 ```markdown
 # Engineering strategy: <period>
@@ -110,9 +110,9 @@ Engineering's budget is mostly people, then infrastructure and vendors. Larson l
 - **Plan against hiring capacity.** Larson suggests checking the hiring plan against historical recruiting capacity before debating headcount that won't be filled. Plan twenty hires from a process that has never closed more than ten, and you get ten hires and a year of plans built on the other ten. [Hiring](/docs/leadership/hiring) is the constraint, not the budget line.
 - **Headcount isn't the cure.** He warns against planning that "treats headcount as a universal cure". An overloaded team often needs less to own, not more people ([Cognitive Load Sets the Size](/docs/leadership/team-structure#cognitive-load-sets-the-size)); new people slow a team before they speed it up.
 
-**Infrastructure and vendors.** Forecast cloud spend from unit cost times expected volume, not last year's bill plus a percentage ([Measure Cost per Unit](/docs/operations/cost-and-finops#measure-cost-per-unit-not-just-in-total)), with load growth from [Capacity Planning](/docs/operations/capacity-planning). Vendor spend is a line per contract with its renewal date, assuming price increases at renewal ([Renewals and Price Increases](/docs/development/build-vs-buy#renewals-and-price-increases)).
+**Infrastructure and vendors.** Forecast cloud spend from unit cost times expected volume, not last year's bill plus a percentage ([Measure Cost per Unit](/docs/operations/cost-and-finops#measure-cost-per-unit-not-just-in-total)), with load growth from [Capacity Planning](/docs/operations/capacity-planning). Vendor spend is a line per contract with its renewal date, assuming price increases at renewal ([Renewals and Price Increases](/docs/technical-decisions/build-vs-buy#renewals-and-price-increases)).
 
-Build-vs-buy appears in both columns: the build's yearly people cost, which is never invoiced, and the buy's fees, integration and exit ([Total Cost of Ownership, Both Ways](/docs/development/build-vs-buy#total-cost-of-ownership-both-ways)). A policy like "buy utilities, build the pricing engine" shows up as headcount on one side and contracts on the other.
+Build-vs-buy appears in both columns: the build's yearly people cost, which is never invoiced, and the buy's fees, integration and exit ([Total Cost of Ownership, Both Ways](/docs/technical-decisions/build-vs-buy#total-cost-of-ownership-both-ways)). A policy like "buy utilities, build the pricing engine" shows up as headcount on one side and contracts on the other.
 
 ### Opex, Capex and Software Capitalization
 
@@ -160,7 +160,7 @@ Larson recommends updating a strategy at least annually while keeping guiding po
 
 - **Yearly, before the annual plan.** Is the diagnosis still the critical issue? Did the signals move? What does next year's plan need the strategy to say?
 - **Early, when the diagnosis breaks:** a new product line, an acquisition, a funding change, a regulation, a team that doubled.
-- **Supersede, don't edit silently.** Mark what changed and why, the way decisions are superseded rather than rewritten ([Documentation First, ADRs Rarely](/docs/development/design-docs#documentation-first-adrs-rarely)). Teams that chose under the old policy need to see it moved.
+- **Supersede, don't edit silently.** Mark what changed and why, the way decisions are superseded rather than rewritten ([Documentation First, ADRs Rarely](/docs/technical-decisions/design-docs#documentation-first-adrs-rarely)). Teams that chose under the old policy need to see it moved.
 - **Retire actions that are done.** A finished action leaves the document; a policy that has become how everyone works can move into the playbook or team docs.
 - **Change it once, then hold still.** A strategy rewritten every quarter is the planning version of serial reorgs ([When and How to Reorganize](/docs/leadership/team-structure#when-and-how-to-reorganize)).
 

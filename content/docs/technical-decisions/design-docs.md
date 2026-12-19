@@ -1,10 +1,10 @@
 +++
 title = "Decisions & Design Docs"
 description = "How much process a decision deserves, a named decider and a date, disagree and commit, design docs, and why good documentation beats a formal ADR."
-category = "Development"
-order = 121
+category = "Technical Decisions"
+order = 2601
 tags = ["process", "architecture", "adr", "documentation", "decisions", "leadership"]
-aliases = ["engineering/design-docs", "engineering", "design-docs", "leadership/technical-decisions"]
+aliases = ["engineering/design-docs", "engineering", "design-docs", "leadership/technical-decisions", "development/design-docs"]
 +++
 
 Teams rarely fail by making bad technical decisions. They fail by making them slowly, implicitly, or twice. A choice nobody owns gets relitigated in every meeting; a choice nobody wrote down gets reversed by the next person who didn't know why. Code shows what a system does, rarely why. So: decide at the right weight, by a named person, and write the decision down where the next engineer will find it.

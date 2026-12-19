@@ -2,9 +2,10 @@
 title = "Choosing Languages & Frameworks"
 nav_title = "Languages & Frameworks"
 description = "A few languages per company, boring technology first, criteria for a new language or framework, earning a place with an owner and an exit, and retiring one."
-category = "Development"
-order = 122
+category = "Technical Decisions"
+order = 2602
 tags = ["languages", "frameworks", "architecture", "process", "hiring", "maintenance"]
+aliases = ["development/languages-and-frameworks"]
 +++
 
 A language choice outlives almost every other technical decision. Services get rewritten, vendors replaced, the database upgraded, and the first engineer's language is still there a decade later, in the hiring plan, the on-call rotation, the build images and the shared libraries. That makes it a company decision, not a project one. The useful question is rarely "which language is best for this service?" but "which few languages should this company be good at, and what would it take to add one?"
@@ -29,7 +30,7 @@ Every language a company runs multiplies work the adoption decision doesn't show
 - **Shared libraries.** Logging, tracing, configuration, auth clients, the error format, the retry policy: each is written and drifts once per language. One more language means one more copy to keep consistent.
 - **Mobility.** A small set of languages makes moving people between teams, and reorganizing, cheap.
 
-The company pays the cost for as long as the language runs, not the adopting team during the quarter it adopted it. So the decision belongs to the people who own the whole estate, written as a short [design doc](/docs/development/design-docs), as part of [Engineering Strategy & Planning](/docs/leadership/engineering-strategy).
+The company pays the cost for as long as the language runs, not the adopting team during the quarter it adopted it. So the decision belongs to the people who own the whole estate, written as a short [design doc](/docs/technical-decisions/design-docs), as part of [Engineering Strategy & Planning](/docs/leadership/engineering-strategy).
 
 ## Choose Boring Technology
 
@@ -81,7 +82,7 @@ Each shape implies a habit. Go and Rust make staying current cheap and falling b
 A new language or framework gets in when all four hold, and the proposal says how:
 
 - **A real capability gap** that matters to the business, which the current languages can't fill or fill only badly: a latency budget Go can't meet without fighting the garbage collector, a platform whose SDK exists only in Swift or Kotlin, a machine-learning stack whose libraries live in Python. "The team prefers it" or "it's better designed" isn't a gap; those are innovation tokens, spent from the same three.
-- **An owner.** A named team that owns the toolchain, upgrades, shared libraries and on-call knowledge for years, listed like any owned thing ([The Service Catalog](/docs/development/code-ownership#the-service-catalog)). One enthusiast isn't an owner; enthusiasts change teams.
+- **An owner.** A named team that owns the toolchain, upgrades, shared libraries and on-call knowledge for years, listed like any owned thing ([The Service Catalog](/docs/technical-decisions/code-ownership#the-service-catalog)). One enthusiast isn't an owner; enthusiasts change teams.
 - **A paved road before the second service:** template repository, CI workflow, base image, logging and tracing setup, dependency bot configuration, and a runbook section for on-call. If the second team has to build those again, the language is tolerated, not adopted.
 - **A trial with an exit.** One bounded service, a review date, written criteria for "keep" and "remove," and an honest exit plan: how small the code stays until the decision, and who rewrites it in a default language if the answer is no. The tech radar marks it Trial until then.
 
@@ -103,9 +104,9 @@ So I take frameworks where they earn the lock-in and libraries everywhere else:
 
 A language leaves the way it arrived: on purpose, with a decision, an owner and a date.
 
-- **Decide and announce.** The tech radar moves it to Hold: no new services, existing ones maintained. Write the reason and target date ([Deprecate With Dates](/docs/development/tech-debt#deprecate-with-dates)).
+- **Decide and announce.** The tech radar moves it to Hold: no new services, existing ones maintained. Write the reason and target date ([Deprecate With Dates](/docs/technical-decisions/tech-debt#deprecate-with-dates)).
 - **Strangle, don't rewrite.** Move behavior out one slice at a time behind a seam, each slice proven against the old service before it takes traffic ([Strangle Instead of Rewriting](/docs/architecture/replacing-systems#strangle-instead-of-rewriting)). [Replacing a System](/docs/architecture/replacing-systems) covers cutover, reconciliation and rollback windows.
-- **Pay for it in the plan.** A retirement in "spare time" never finishes, and half-retired is the worst state: two copies of the shared libraries, two toolchains, and fewer people each quarter who remember the old one ([Tech Debt](/docs/development/tech-debt)).
+- **Pay for it in the plan.** A retirement in "spare time" never finishes, and half-retired is the worst state: two copies of the shared libraries, two toolchains, and fewer people each quarter who remember the old one ([Tech Debt](/docs/technical-decisions/tech-debt)).
 - **Finish.** Remove the base images, CI templates, dependency bot rules and runbook sections when the last service is gone. Until then, the old language keeps its owner.
 
 Retiring a framework is the same move at smaller scale: new code on the new framework, old routes migrated slice by slice, the old one deleted at the end.

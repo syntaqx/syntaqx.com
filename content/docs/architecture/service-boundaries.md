@@ -2,7 +2,7 @@
 title = "Service Boundaries"
 description = "Where to draw lines in a system: start with a modular monolith, split only for a reason, give every piece of data one owner, and never share a database."
 category = "Architecture"
-order = 201
+order = 401
 tags = ["architecture", "microservices", "monolith", "design"]
 aliases = ["service-boundaries"]
 +++
@@ -65,7 +65,7 @@ Systems mirror the communication structure of the organization that builds them 
 
 Every boundary has an explicit contract, versioned like a public API even when internal; internal consumers break just as hard and are usually less able to pin an old version. HTTP APIs follow [Versioning & Deprecation](/docs/api-design/versioning), events get schemas with the same compatibility rules ([Events & Async Messaging](/docs/architecture/events)), and contract tests run in CI on both sides ([Testing Strategy](/docs/quality/testing)).
 
-Splitting or merging a service is a decision you'll live with for years, so it starts with a [design doc](/docs/development/design-docs).
+Splitting or merging a service is a decision you'll live with for years, so it starts with a [design doc](/docs/technical-decisions/design-docs).
 
 ## References
 

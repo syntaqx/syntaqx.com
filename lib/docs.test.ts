@@ -121,8 +121,10 @@ function contentRules(all: DocData[]) {
   });
 
   it("groups pages into section folders that share one category", () => {
+    // Building Blocks is a band of several categories in one folder.
     const bySection = new Map<string, Set<string>>();
     for (const doc of all) {
+      if (doc.section === "building-blocks") continue;
       bySection.set(doc.section, (bySection.get(doc.section) ?? new Set()).add(doc.category));
     }
     for (const [section, categories] of bySection) {
@@ -155,8 +157,8 @@ describe("playbook docs", () => {
   });
 
   it("numbers the sections in the order of the sidebar's bands", () => {
-    const sections = getDocsByCategory().map((c) => c.section);
-    expect(sections).toEqual(["start-here", ...Object.values(DOC_BANDS).flat()]);
+    const names = getDocsByCategory().map((c) => c.name);
+    expect(names).toEqual(["Start Here", ...Object.values(DOC_BANDS).flat()]);
   });
 
   it("gives every category its own anchor on /docs", () => {

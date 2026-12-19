@@ -3,7 +3,7 @@ title = "Publishing Open Source"
 nav_title = "Publishing OSS"
 description = "Deciding to open source, picking a license, clearing the code, repository essentials, versioning, signed releases, triage, governance and archiving."
 category = "Development"
-order = 133
+order = 308
 tags = ["open-source", "licensing", "releases", "semver", "supply-chain", "community", "process"]
 +++
 
@@ -18,7 +18,7 @@ The decision is a maintenance commitment, not a press release. It costs:
 - **Security duties.** You become a supplier: reports to receive, fixes to ship, advisories to publish ([Vulnerability Management](/docs/security/vulnerability-management#publishing-advisories-for-your-own-software)).
 - **Clearing it first.** History, trademarks and third-party code need a check before the first public push ([Clearing It Internally](#clearing-it-internally)).
 
-When it works, it buys other people's fixes and features, a standard others build on instead of a competitor's, a hiring signal, and code kept honest because anyone can read it. The natural candidate is a library or tool that isn't your differentiator, the same line [Build vs Buy](/docs/development/build-vs-buy#open-source-as-a-third-option) draws from the consuming side.
+When it works, it buys other people's fixes and features, a standard others build on instead of a competitor's, a hiring signal, and code kept honest because anyone can read it. The natural candidate is a library or tool that isn't your differentiator, the same line [Build vs Buy](/docs/technical-decisions/build-vs-buy#open-source-as-a-third-option) draws from the consuming side.
 
 My default: **publish small, well-bounded libraries and tools with a named owning team and time budgeted to run them**, and keep the product's differentiator closed. If no team will own it, don't publish it; an abandoned public repository costs more goodwill than none. "Throw it over the wall" is still an option, but say so in the README (see [Archiving Responsibly](#archiving-responsibly)).
 
@@ -89,7 +89,7 @@ GitHub calls these community health files. An organization can set defaults for 
 | `SECURITY.md` | Supported versions and how to report a vulnerability, in GitHub's words "information about supported versions of your project and how to report a vulnerability" |
 | `SUPPORT.md` | Where questions go, so the issue tracker stays for bugs |
 | Issue and PR templates | The information triage needs, asked up front |
-| `CODEOWNERS` | Who reviews what ([Code Ownership](/docs/development/code-ownership#codeowners)) |
+| `CODEOWNERS` | Who reviews what ([Code Ownership](/docs/technical-decisions/code-ownership#codeowners)) |
 
 For the code of conduct I use the **Contributor Covenant**, which reports adoption by "thousands of communities, including 9 of the 10 largest open source projects in the world." Its current version is 3.0. The template has a placeholder for the reporting route; a code of conduct with no working contact, or one routed to the person a report might be about, is worse than none.
 

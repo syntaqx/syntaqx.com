@@ -2,7 +2,7 @@
 title = "Testing Strategy"
 description = "The test pyramid and why it has that shape, what each test type covers, real databases over mocks, deterministic fixtures, and zero tolerance for flaky tests."
 category = "Quality"
-order = 1052
+order = 2202
 tags = ["testing", "quality", "process", "ci"]
 aliases = ["testing", "engineering/testing"]
 +++

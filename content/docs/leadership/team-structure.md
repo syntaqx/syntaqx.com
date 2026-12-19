@@ -2,7 +2,7 @@
 title = "Team Structure"
 description = "Designing teams on purpose: Conway's law, stream-aligned teams that own services end to end, platforms run as products, and cognitive load as the sizing limit."
 category = "Leadership"
-order = 146
+order = 2706
 tags = ["leadership", "management", "organization", "team-topologies"]
 +++
 
@@ -39,7 +39,7 @@ When a team struggles, I look at what it owns before who's on it. Symptoms: nobo
 
 ## Stream-Aligned Teams Own Services End to End
 
-A stream-aligned team owns its services from design through production: code, schema, pipeline, dashboards, the [pager](/docs/operations/on-call). It's the owner in [code ownership](/docs/development/code-ownership) and ships to its customers without waiting on anyone. A team that throws code to ops never learns what it does at 3am; the people who know the trade-offs should live with them.
+A stream-aligned team owns its services from design through production: code, schema, pipeline, dashboards, the [pager](/docs/operations/on-call). It's the owner in [code ownership](/docs/technical-decisions/code-ownership) and ships to its customers without waiting on anyone. A team that throws code to ops never learns what it does at 3am; the people who know the trade-offs should live with them.
 
 ## Platform Teams Are Product Teams
 

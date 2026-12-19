@@ -2,7 +2,7 @@
 title = "Onboarding"
 description = "Getting a new engineer to a merged change in week one: access ready on day one, a buddy, a written 30/60/90 plan, real starter tasks, and on-call by stages."
 category = "Leadership"
-order = 142
+order = 2702
 tags = ["leadership", "onboarding", "teams", "process"]
 +++
 
@@ -16,7 +16,7 @@ Request accounts, laptop, repository access, chat, the on-call tool and the clou
 
 ## One Command to Run It
 
-The README should take a fresh clone to [a running system with one command](/docs/development/repositories#one-command-to-a-running-system), as [Code Ownership](/docs/development/code-ownership) requires. If setup is ten manual steps in a wiki, the new hire's first job, with a buddy, is fixing that. It's the most valuable onboarding task there is: they're the only one who can still see what's confusing.
+The README should take a fresh clone to [a running system with one command](/docs/development/repositories#one-command-to-a-running-system), as [Code Ownership](/docs/technical-decisions/code-ownership) requires. If setup is ten manual steps in a wiki, the new hire's first job, with a buddy, is fixing that. It's the most valuable onboarding task there is: they're the only one who can still see what's confusing.
 
 ## A Buddy, Not Just a Manager
 

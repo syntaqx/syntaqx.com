@@ -1,9 +1,9 @@
 +++
 title = "Tech Debt"
 description = "Treat tech debt like a loan: know which kind you took on, track the interest you pay, budget a steady share to repay it, and modernize with strangler figs."
-category = "Development"
-aliases = ["engineering/tech-debt"]
-order = 130
+category = "Technical Decisions"
+aliases = ["engineering/tech-debt", "development/tech-debt"]
+order = 2605
 tags = ["tech-debt", "process", "architecture", "planning"]
 +++
 
@@ -18,7 +18,7 @@ Martin Fowler's [technical debt quadrant](https://martinfowler.com/bliki/Technic
 | **Deliberate** | Skipping design because there's "no time" | Shipping now, knowing the cost, with a plan to pay it back |
 | **Inadvertent** | Not knowing good design in the first place | Learning, after building it, how it should have been built |
 
-- **Deliberate and prudent** is a business decision. Record it as a backlog item with what it'll take to pay back, so the loan has terms. If the shortcut departs from the playbook, also document why and when it gets paid back where the next engineer will look ([Decisions & Design Docs](/docs/development/design-docs#documentation-first-adrs-rarely)); otherwise someone will mistake it for an accident.
+- **Deliberate and prudent** is a business decision. Record it as a backlog item with what it'll take to pay back, so the loan has terms. If the shortcut departs from the playbook, also document why and when it gets paid back where the next engineer will look ([Decisions & Design Docs](/docs/technical-decisions/design-docs#documentation-first-adrs-rarely)); otherwise someone will mistake it for an accident.
 - **Inadvertent and prudent** is inevitable: you learn the domain by building in it. Pay it down as understanding improves.
 - **Reckless** debt in either row is a process problem. Fix the process (reviews, design docs, mentoring), not just the code.
 
