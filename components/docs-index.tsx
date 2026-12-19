@@ -56,11 +56,14 @@ export function DocsIndex({
           const Heading = category.band ? "h3" : "h2";
           const PartHeading = category.band ? "h4" : "h3";
           const newBand = category.band && category.band !== sections[i - 1]?.band;
+          const bandId = slugifyTag(category.band ?? "");
+          // Product's folder already anchors its first section, so the band goes without.
+          const idTaken = sections.some((s) => s.section === bandId);
           return (
             <Fragment key={category.section}>
               {newBand && (
                 <h2
-                  id={slugifyTag(category.band!)}
+                  id={idTaken ? undefined : bandId}
                   className="scroll-mt-24 text-2xl text-foreground"
                 >
                   {category.band}
