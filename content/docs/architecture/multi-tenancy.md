@@ -24,7 +24,7 @@ Start with shared tables: cheapest to run, one migration updates everyone, and p
 - **Every tenant-owned table has a `tenant_id`,** even when a join could derive it. A tenant three joins away is one nobody checks, and a table policy can't enforce it.
 - **It leads every index and unique constraint:** `UNIQUE (tenant_id, email)`, not `UNIQUE (email)`, so two tenants can each have an `alice@example.com` and every lookup stays in one tenant's slice of the index.
 - **Cache keys, queue partitions, object storage paths, [search indexes](/docs/building-blocks/search#tenants-and-permissions-in-results) and log fields** include it. A cache key without the tenant is a cross-tenant leak with a TTL.
-- **IDs are still globally unique** ([UUID v7](/docs/fundamentals/identifier-conventions)), so data moves between shards or databases without renumbering, and an ID never resolves to the wrong tenant's row.
+- **IDs are still globally unique** ([UUID v7](/docs/data-types/identifier-conventions)), so data moves between shards or databases without renumbering, and an ID never resolves to the wrong tenant's row.
 
 ## Enforce It in the Database
 

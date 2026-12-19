@@ -87,7 +87,7 @@ Two details matter in the query. Use `ST_Covers` rather than `ST_Contains`: Post
 What goes wrong is rarely the query:
 
 - **Gaps and overlaps.** Hand-drawn polygons leave slivers between them and overlap at the edges. Validate on save: every serviced address must land in exactly one territory at each level, or in an explicit priority order.
-- **Bad geocodes.** A rural address geocoded to the center of its ZIP lands in the wrong territory, and a new subdivision may not geocode at all. Store the geocode's precision and route low-precision addresses to a person ([Addresses](/docs/fundamentals/addresses#geocode-and-precision)).
+- **Bad geocodes.** A rural address geocoded to the center of its ZIP lands in the wrong territory, and a new subdivision may not geocode at all. Store the geocode's precision and route low-precision addresses to a person ([Addresses](/docs/data-types/addresses#geocode-and-precision)).
 - **Lookups at booking time.** Resolve the territory when the property is created or its address changes, store it in `property_territories`, and re-resolve when a territory area version is added. Don't run a spatial join on every slot search.
 
 ## Skills, Licenses and Certifications
@@ -112,7 +112,7 @@ Availability is the intersection of three calendars, plus the resources that are
 
 **Shifts** say when a person works. ServiceTitan derives availability from Regular, On-Call, Overnight and Time Off shifts, and treats technicians as available during business hours if shifts aren't used. Oracle draws a distinction worth copying: an on-call shift "counts as valid working availability during candidate selection," but "on-call time does not count as capacity," so the plumber on call for burst pipes is a candidate for an emergency without inflating the bookable day.
 
-**Holidays and absences** remove time. ServiceNow assigns location-based holiday calendars to technicians and warns when a shift falls on one. Branches in different states keep different holidays, so the calendar belongs to the place, not the tenant ([business days and holidays](/docs/fundamentals/time#business-dates-business-days-and-holidays)).
+**Holidays and absences** remove time. ServiceNow assigns location-based holiday calendars to technicians and warns when a shift falls on one. Branches in different states keep different holidays, so the calendar belongs to the place, not the tenant ([business days and holidays](/docs/data-types/time#business-dates-business-days-and-holidays)).
 
 **Crews** are resources made of resources. Salesforce assigns a crew "as a unit" through a crew-type service resource. A crew's skills are the union of its members' (if the work needs one licensed person on site) or the intersection (if everyone must be qualified), and that choice belongs in the work type, not in code. Crew membership changes daily in lawn and landscape and on HVAC install teams, so rosters are effective-dated: a crew is a `resources` row of kind `crew`, and each member is a `staff_members` row linked to it for a `valid_during` range. A two-day system replacement needs the same crew on consecutive days: one all-or-none claim on the crew, not two independent bookings.
 
@@ -174,7 +174,7 @@ capacity_rules(tenant_id, scope_type, scope_id, unit: minutes|slots|jobs, slot, 
 capacity_ledger(tenant_id, scope_type, scope_id, service_on, slot, capacity_limit, used)
 ```
 
-A technician resource points at its `staff_members` row; a crew's members are staff members, through `crew_members`. Shift and operating-hour times are local wall-clock times in the branch's zone (`org_units` carry `time_zone`), not instants ([Time](/docs/fundamentals/time#future-wall-clock-times-local-time-plus-a-zone)); a shift's `valid_during` is the computed range used for overlap checks. Each ledger row copies `capacity_limit` from the rule in force when the row is created, so booking's conditional update (`used < capacity_limit`) reads one row, and a held visit counts in `used` until it expires or converts.
+A technician resource points at its `staff_members` row; a crew's members are staff members, through `crew_members`. Shift and operating-hour times are local wall-clock times in the branch's zone (`org_units` carry `time_zone`), not instants ([Time](/docs/data-types/time#future-wall-clock-times-local-time-plus-a-zone)); a shift's `valid_during` is the computed range used for overlap checks. Each ledger row copies `capacity_limit` from the rule in force when the row is created, so booking's conditional update (`used < capacity_limit`) reads one row, and a held visit counts in `used` until it expires or converts.
 
 **Performance.** The expensive callers are the portal showing three weeks of availability and the nightly scheduler asking for every due occurrence. Precompute per-resource open intervals for the booking horizon and invalidate them on events (shift changed, booking created, credential expired).
 

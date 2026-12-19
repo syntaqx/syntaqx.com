@@ -34,7 +34,7 @@ const CASES: [query: string, expected: string | string[]][] = [
   ["big bang or phased migration", "/docs/architecture/replacing-systems"],
   ["rest vs graphql vs grpc", "/docs/api-design/api-styles"],
   ["cursor or offset pagination", "/docs/requests/pagination"],
-  ["uuid or ulid", "/docs/fundamentals/identifier-conventions"],
+  ["uuid or ulid", "/docs/data-types/identifier-conventions"],
   ["header or url versioning", "/docs/api-design/versioning"],
   ["monorepo or one repo per service", "/docs/development/repositories"],
   ["k8s or managed containers", "/docs/delivery/where-to-run"],

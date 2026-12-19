@@ -11,7 +11,7 @@ tags = ["architecture", "data-modeling", "record-linkage", "deduplication", "dat
 
 Long-lived systems learn about the same real thing from several places. A player signs in with Steam on Monday and a console account on Friday. A home for sale arrives in two listing feeds with different keys. A customer exists in the CRM, billing, the support desk and an acquired company's spreadsheet. Three geocoders return three slightly different answers for one address.
 
-The shortcut, one row per thing overwritten by whichever source wrote last, fails both ways: the same customer exists twice because nothing matched, two people are fused because something matched too eagerly, and nobody can say why a field holds its value. This chapter covers holding many sources' views of one thing and deriving a record you can explain. [Addresses & Geocoding](/docs/fundamentals/addresses) applies it to addresses, the most common case.
+The shortcut, one row per thing overwritten by whichever source wrote last, fails both ways: the same customer exists twice because nothing matched, two people are fused because something matched too eagerly, and nobody can say why a field holds its value. This chapter covers holding many sources' views of one thing and deriving a record you can explain. [Addresses & Geocoding](/docs/data-types/addresses) applies it to addresses, the most common case.
 
 ## Observations, Not Overwrites
 
@@ -36,7 +36,7 @@ CREATE INDEX customer_observations_customer_id_idx ON customer_observations (cus
 
 A new answer is a new row, never an update, so you can see when a vendor changed its mind. The working record can be recomputed after a rule change, the only way to fix a bad rule retroactively. And each observation carries its own license (see [Licensed Data](#licensed-data)).
 
-Keep the entity's ID independent of every source's key: a [UUID v7](/docs/fundamentals/identifier-conventions) you mint. Source keys go in the crosswalk.
+Keep the entity's ID independent of every source's key: a [UUID v7](/docs/data-types/identifier-conventions) you mint. Source keys go in the crosswalk.
 
 ## Crosswalks of External IDs
 
@@ -104,7 +104,7 @@ When a field's winner changes, emit an event only if the value changed. A higher
 Every incoming record, including every [import](/docs/building-blocks/imports-and-exports) row, looks for an existing entity before creating one, strongest test first:
 
 1. **Exact key.** The source key is already in the crosswalk. Link and stop.
-2. **Standardized key.** The same [normalized email, phone in E.164](/docs/fundamentals/phones-and-emails), standardized address plus unit, or product GTIN. Normalize both sides with the same library version, or identical things won't compare equal.
+2. **Standardized key.** The same [normalized email, phone in E.164](/docs/data-types/phones-and-emails), standardized address plus unit, or product GTIN. Normalize both sides with the same library version, or identical things won't compare equal.
 3. **Fuzzy match plus gates.** Similar names or titles, close coordinates, overlapping attributes. PostgreSQL's [pg_trgm](https://www.postgresql.org/docs/current/pgtrgm.html) gives a 0 to 1 `similarity()` score with GIN and GiST index support, enough for many systems. Then apply **gates**: hard disagreements that veto a match whatever the score. "123 Main St" and "123 Main St Apt 4" are different homes, however similar the strings; the same name with different dates of birth means different people, and the same title with different pack sizes means different products.
 
 Fuzzy matching a whole table is quadratic, so compare only within **blocks**: candidates sharing a postal code, name prefix or brand. Pick blocking keys true matches almost always share, and check block sizes: one giant block (everyone with no postal code) is a full comparison again.

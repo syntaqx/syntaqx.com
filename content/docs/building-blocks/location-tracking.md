@@ -100,7 +100,7 @@ Make the exit fence larger than the entry fence. A truck parked on a single fenc
 ### Fence Size and Shape
 
 - **Not smaller than the accuracy.** Android recommends a minimum radius of 100 to 150 meters, and says to assume Wi-Fi location accuracy of about 50 meters unless indoor location is available; in rural areas without Wi-Fi it can be several hundred meters or more. A 20-meter fence around a house there fires at random.
-- **Shape per site.** A house needs a small circle; a hospital campus, farm, apartment complex or distribution center needs a polygon. Store the fence on the location (center and radius, or a polygon exchanged as GeoJSON; see [Coordinates & Geometry](/docs/fundamentals/coordinates-and-geometry)), and let staff correct it.
+- **Shape per site.** A house needs a small circle; a hospital campus, farm, apartment complex or distribution center needs a polygon. Store the fence on the location (center and radius, or a polygon exchanged as GeoJSON; see [Coordinates & Geometry](/docs/data-types/coordinates-and-geometry)), and let staff correct it.
 - **On-device fences are scarce.** iOS limits an app to 20 monitored conditions at once; Android allows 100 geofences per app per device user. Register only the next few sites on today's route on the device, and evaluate the rest server-side from uploaded positions.
 - **Latency is minutes, not seconds.** Android reports typical geofence alert latency under 2 minutes, about 2 to 3 minutes under background limits, and up to 6 minutes for a stationary device. Design arrival logic and customer messages for that.
 

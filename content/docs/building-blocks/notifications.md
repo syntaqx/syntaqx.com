@@ -28,7 +28,7 @@ Purpose is set on the template, never inferred at send time. It guards against t
 
 ## The Consent Ledger
 
-A boolean `sms_opt_in` on the user row can't answer a dispute: when, how, for what, shown which wording, and revoked since? It's also on the wrong thing. Consent belongs to a **contact point** ([a phone number, an email address](/docs/fundamentals/phones-and-emails), a device), not a person: two accounts share a family phone, a number gets reassigned to a stranger, one person has work and personal email.
+A boolean `sms_opt_in` on the user row can't answer a dispute: when, how, for what, shown which wording, and revoked since? It's also on the wrong thing. Consent belongs to a **contact point** ([a phone number, an email address](/docs/data-types/phones-and-emails), a device), not a person: two accounts share a family phone, a number gets reassigned to a stranger, one person has work and personal email.
 
 So consent is an append-only ledger keyed by contact point and purpose, and current consent is a projection of it:
 
@@ -107,7 +107,7 @@ In order, it checks:
 
 1. **Consent** for this contact point, channel and purpose, from the ledger projection. No grant, or a later revoke, blocks.
 2. **Suppression lists:** do-not-call registries and internal do-not-contact lists for calls and texts, hard-bounced and complained addresses for email, invalidated tokens for push.
-3. **Quiet hours in the recipient's time zone,** not the server's or the business's. The zone comes from the recipient's address or profile, stored as an IANA zone ([Time & Date Formats](/docs/fundamentals/time)); when unknown, use the narrowest window across the possible zones. Outside the window the answer is defer, not block: a reminder computed at 6 a.m. Eastern for someone in California waits until allowed.
+3. **Quiet hours in the recipient's time zone,** not the server's or the business's. The zone comes from the recipient's address or profile, stored as an IANA zone ([Time & Date Formats](/docs/data-types/time)); when unknown, use the narrowest window across the possible zones. Outside the window the answer is defer, not block: a reminder computed at 6 a.m. Eastern for someone in California waits until allowed.
 4. **Frequency caps** per contact point and purpose, such as one marketing message a day and three collections attempts a week. Caps are configuration, by jurisdiction where the law sets them.
 5. **Channel rules:** the sender registration matches the purpose, the template has the required opt-out wording, the email has its unsubscribe headers.
 

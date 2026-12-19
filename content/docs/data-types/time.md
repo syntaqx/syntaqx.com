@@ -4,7 +4,7 @@ description = "RFC 3339 instants in UTC, local wall-clock times with IANA zones 
 category = "Common Data Types"
 order = 103
 tags = ["time", "rfc3339", "iso8601", "standards"]
-aliases = ["time"]
+aliases = ["time", "fundamentals/time"]
 +++
 
 Most time bugs come from treating different kinds of time as one. "When did this payment happen?", "when should this meeting start?", "how long is the trial?" and "every other Tuesday" each need their own representation. Get the kind right and the format follows.

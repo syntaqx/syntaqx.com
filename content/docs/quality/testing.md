@@ -72,7 +72,7 @@ When one service calls another, each side's tests can pass while the integration
 
 Tests produce the same result every run, on every machine.
 
-- **Stable IDs.** Derive fixture IDs with [UUID v5](https://www.rfc-editor.org/rfc/rfc9562.html#section-5.5) from readable names (`uuid5(ns, "merchant-with-expired-card")`), per [Identifier Conventions](/docs/fundamentals/identifier-conventions). Failures reproduce and IDs are recognizable in output.
+- **Stable IDs.** Derive fixture IDs with [UUID v5](https://www.rfc-editor.org/rfc/rfc9562.html#section-5.5) from readable names (`uuid5(ns, "merchant-with-expired-card")`), per [Identifier Conventions](/docs/data-types/identifier-conventions). Failures reproduce and IDs are recognizable in output.
 - **Controlled time.** Inject a clock; never assert against "now". Tests for authorization expiry or [idempotency key](/docs/requests/idempotency) retention set the clock explicitly.
 - **Seeded randomness.** A test using random data logs the seed so a failure can be replayed.
 - **Builders, not shared fixtures.** Each test builds the data it needs, with defaults for the rest, so one test's setup can't break another.

@@ -13,7 +13,7 @@ Versions are chosen by request header and named by date, breaking changes ship o
 
 ## Header Versioning
 
-Clients pick a version with the `Api-Version` request header. Versions are named by release date, in the `YYYY-MM-DD` form from [Time & Date Formats](/docs/fundamentals/time).
+Clients pick a version with the `Api-Version` request header. Versions are named by release date, in the `YYYY-MM-DD` form from [Time & Date Formats](/docs/data-types/time).
 
 ```http
 GET /resources

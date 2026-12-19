@@ -5,7 +5,7 @@
  * real: /docs/requests/{pagination,filtering-and-sorting,http-query,caching}.
  */
 
-import { getAllDocs, type DocData } from "@/lib/docs";
+import { getAllDocs, getDocBySlug, type DocData } from "@/lib/docs";
 import { CACHE, cacheableJson, errorResponse } from "@/lib/api";
 
 const SITE = "https://www.syntaqx.com";
@@ -59,10 +59,10 @@ function allSummaries(): DocSummary[] {
 }
 
 export function getDocResource(slug: string): DocResource | null {
-  const docs = getAllDocs();
-  const index = docs.findIndex((d) => d.slug === slug);
-  if (index === -1) return null;
-  return { ...summary(docs[index], index + 1), content: docs[index].content.trim() };
+  const doc = getDocBySlug(slug);
+  if (!doc) return null;
+  const index = getAllDocs().findIndex((d) => d.slug === doc.slug);
+  return { ...summary(doc, index + 1), content: doc.content.trim() };
 }
 
 const list = (value: unknown): string[] =>

@@ -52,7 +52,7 @@ My default is that combination: occurrences generated a year ahead for capacity 
 
 ## RFC 5545 as the Rule Language
 
-There is a standard for recurrence, and it's worth using rather than inventing columns. [Recurrence: iCalendar](/docs/fundamentals/time#recurrence-icalendar) covers RFC 5545's DTSTART, RRULE, EXDATE and RDATE and why to expand them with a library. Field cadences map onto it cleanly:
+There is a standard for recurrence, and it's worth using rather than inventing columns. [Recurrence: iCalendar](/docs/data-types/time#recurrence-icalendar) covers RFC 5545's DTSTART, RRULE, EXDATE and RDATE and why to expand them with a library. Field cadences map onto it cleanly:
 
 ```text
 Quarterly pest, the 15th:       FREQ=MONTHLY;INTERVAL=3;BYMONTHDAY=15
@@ -106,7 +106,7 @@ Measure the last one daily and alarm on it. Its growth is the earliest signal of
 
 Closures come in three kinds, and they need different handling.
 
-**Planned closures.** Holidays are calendars scoped to territories and resources, kept as data with an owner, as [Business Dates, Business Days and Holidays](/docs/fundamentals/time#business-dates-business-days-and-holidays) describes. ServiceNow assigns location-based holiday schedules to technicians and warns the dispatcher when a shift falls on one. Each plan needs a policy for an occurrence that lands on a closure: shift earlier, shift later, or drop it (a skip, with billing consequences). Commercial cleaning often runs the other way, with extra work scheduled for the day a building is empty.
+**Planned closures.** Holidays are calendars scoped to territories and resources, kept as data with an owner, as [Business Dates, Business Days and Holidays](/docs/data-types/time#business-dates-business-days-and-holidays) describes. ServiceNow assigns location-based holiday schedules to technicians and warns the dispatcher when a shift falls on one. Each plan needs a policy for an occurrence that lands on a closure: shift earlier, shift later, or drop it (a skip, with billing consequences). Commercial cleaning often runs the other way, with extra work scheduled for the day a building is empty.
 
 **Blackouts.** A school during exams, a restaurant during a renovation, a customer on vacation: property-level or occurrence-level exclusions (EXDATEs in RFC terms), each with a reason.
 
@@ -178,7 +178,7 @@ CREATE TABLE occurrences (
 
 **Edits come in two scopes**, mirroring RECURRENCE-ID and THISANDFUTURE. "Move this visit" changes one occurrence's visit and leaves the recurrence alone. "Change the schedule from now on" closes the current recurrence version and opens a new one, as [Effective Dating & History](/docs/database/temporal-data) describes for any effective-dated row, so history still points at the rule that produced it. Every version shares a `series_id`, and occurrences carry it, so "the Q3 visit" stays one promise across versions for reporting and make-ups. The generator removes only future occurrences that are still `upcoming` and untouched. FieldPulse states the rule well: narrowing a live agreement's window "keeps every job a team member has edited." Never discard human edits on regeneration, and never rewrite past occurrences.
 
-**Dates belong to the property.** Expand in the property's zone and keep dates as dates, not midnight UTC timestamps; appointment windows are local times plus that zone ([Time & Date Formats](/docs/fundamentals/time)).
+**Dates belong to the property.** Expand in the property's zone and keep dates as dates, not midnight UTC timestamps; appointment windows are local times plus that zone ([Time & Date Formats](/docs/data-types/time)).
 
 What's genuinely hard:
 

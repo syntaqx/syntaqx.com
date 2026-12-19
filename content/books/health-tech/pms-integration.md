@@ -135,7 +135,7 @@ A sync is a copy of someone else's database, and copies drift. The sources of dr
 - **The PMS is edited directly.** The front desk drags an appointment, merges two duplicate patients, changes a recall interval. Your copy learns on the next poll, and anything you sent in between (a reminder, a booking) may have been against the old state.
 - **Merges and renumbering.** A patient merge in the PMS retires one key; Open Dental's `PatNum` or Dentrix's patient ID that your records point at stops existing. The crosswalk has to follow the merge, not create a new patient ([Merges, Recorded and Reversible](/docs/building-blocks/record-linkage#merges-recorded-and-reversible)).
 - **Upgrades and schema changes.** Dental Intelligence supports Dentrix G7 and later "excluding 23.1 to 23.5"; NexHealth and Dental Intelligence give different minimum versions for the same systems. A practice's upgrade can silently break a connector, so the agent reports the PMS version it sees on every check-in.
-- **Local time and DST.** PMS appointment times are wall-clock times in the office's zone; store the location's IANA zone and convert at the edge ([Future Wall-Clock Times](/docs/fundamentals/time#future-wall-clock-times-local-time-plus-a-zone)).
+- **Local time and DST.** PMS appointment times are wall-clock times in the office's zone; store the location's IANA zone and convert at the edge ([Future Wall-Clock Times](/docs/data-types/time#future-wall-clock-times-local-time-plus-a-zone)).
 - **The server is off.** Reads stop, writes queue, and a reminder job running at 6 a.m. against a copy last refreshed at 6 p.m. reminds patients of appointments cancelled in between.
 
 The defenses:

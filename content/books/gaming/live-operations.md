@@ -78,7 +78,7 @@ An event has no status column to flip. It is a draft until approved, scheduled u
 
 Three details decide whether events work:
 
-- **Which instant.** A global event starts at one instant everywhere, which is midnight somewhere and lunchtime somewhere else. A local-time event starts at a different instant in each region, so each window stores the wall-clock time and the zone, and `valid_during` is recomputed whenever the time zone database changes ([Time & Date Formats](/docs/fundamentals/time#future-wall-clock-times-local-time-plus-a-zone)). Decide per event and store the decision.
+- **Which instant.** A global event starts at one instant everywhere, which is midnight somewhere and lunchtime somewhere else. A local-time event starts at a different instant in each region, so each window stores the wall-clock time and the zone, and `valid_during` is recomputed whenever the time zone database changes ([Time & Date Formats](/docs/data-types/time#future-wall-clock-times-local-time-plus-a-zone)). Decide per event and store the decision.
 - **Which build.** An event whose client assets aren't on a player's disk can't show; `min_client_build_id` keeps the event invisible to older clients rather than crashing them.
 - **Testing in time.** An event that only works on its start date can't be tested until it's too late. Every service that reads dated content takes its "now" from an injectable clock, so a test environment can run at next Tuesday 00:00 UTC and play through the whole event, including its end.
 

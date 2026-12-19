@@ -1,7 +1,7 @@
 // A shape from 165°E to 165°W on a flat world map. Cut at 180° (accented),
 // it draws as two slivers at the map's edges; as one ring it draws the long
 // way round, across everything else (dashed). Embedded in
-// content/docs/fundamentals/coordinates-and-geometry.md.
+// content/docs/data-types/coordinates-and-geometry.md.
 import { sheet } from "../kit.mjs";
 
 export default function draw() {

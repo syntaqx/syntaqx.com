@@ -5,11 +5,12 @@ description = "Phone numbers in E.164 via libphonenumber, email accepted broadly
 category = "Common Data Types"
 order = 106
 tags = ["phone-numbers", "email", "e164", "data-modeling", "standards", "privacy"]
+aliases = ["fundamentals/phones-and-emails"]
 +++
 
 Phone numbers and email addresses look like formatted strings, but they serve as a way to reach someone, a sign-in identifier, a key for matching duplicate customers, a recovery channel, a fraud signal and the anchor for consent records. Each use asks a different question. "Can I send to it?" wants the exact address. "Is this the same person?" wants a normalized key. "Does this person control it?" wants proof, which no format check gives.
 
-The defaults are the same for both: parse at the edge with a maintained library, keep what was typed, compare on a deliberately chosen normalized key, prove ownership before the value means anything, and treat both as personal data. Postal addresses follow the same pattern ([Addresses & Geocoding](/docs/fundamentals/addresses)); what you may send, and when, is [Notifications & Consent](/docs/building-blocks/notifications) and [Calls, Texts & Email](/docs/compliance/consumer-contact).
+The defaults are the same for both: parse at the edge with a maintained library, keep what was typed, compare on a deliberately chosen normalized key, prove ownership before the value means anything, and treat both as personal data. Postal addresses follow the same pattern ([Addresses & Geocoding](/docs/data-types/addresses)); what you may send, and when, is [Notifications & Consent](/docs/building-blocks/notifications) and [Calls, Texts & Email](/docs/compliance/consumer-contact).
 
 ## Phone Numbers
 
@@ -153,7 +154,7 @@ Two addresses differing only in case may or may not be one mailbox, and only the
 So I keep two values:
 
 - **The address as entered** is what I send to, byte for byte, because only the receiving host interprets it.
-- **The comparison key** is for uniqueness and lookup: the domain in ASCII form, lowercased, and the local part NFC-normalized, case-folded, then normalized again ([Case-Insensitive Matching](/docs/fundamentals/text-and-unicode#case-insensitive-matching)). For ASCII addresses folding equals lowercasing; for non-ASCII local parts, lowercasing misses matches such as *ß* and *ss*.
+- **The comparison key** is for uniqueness and lookup: the domain in ASCII form, lowercased, and the local part NFC-normalized, case-folded, then normalized again ([Case-Insensitive Matching](/docs/data-types/text-and-unicode#case-insensitive-matching)). For ASCII addresses folding equals lowercasing; for non-ASCII local parts, lowercasing misses matches such as *ß* and *ss*.
 
 Folding the local part deliberately departs from RFC 5321, because accounts for `Ana@example.com` and `ana@example.com` are far likelier one confused person than two people. Write the policy down, as OWASP asks: "Document the comparison policy and apply it consistently across registration, login, password reset, recovery, and account linking."
 
@@ -227,7 +228,7 @@ An address can be non-ASCII in two places:
 
 Support is real and uneven. Gmail began sending to and receiving from addresses with accented and non-Latin characters in 2014, while not yet letting people create them ([Google: A first step toward more global email](https://blog.google/products-and-platforms/products/gmail/a-first-step-toward-more-global-email/)). On the receiving side, ICANN surveys the mail servers of second-level domains across generic TLDs each quarter, and reports that "between 2022 and 2026 the number of domains with UA-ready mail servers increased from approximately 20% to 29%" ([ICANN: Universal Acceptance evaluations](https://www.icann.org/ua-evaluations-en)). That leaves most domains unable to receive such an address, and it excludes country-code TLDs. I haven't found a public measurement of how many sending services and email APIs can submit `SMTPUTF8` mail, so I don't state one. <!-- source-gap: eai-support-share | missing | share of email APIs and sending services that support SMTPUTF8 end to end (receiving-side gTLD share is ICANN-measured) | closes with: a current published survey or measurement of SMTPUTF8 support across major ESPs and email APIs | checked: 2026-12-14 -->
 
-My default: accept internationalized addresses, stored in UTF-8, NFC-normalized; compare on the A-label domain; and confirm your sending provider supports `SMTPUTF8` before one becomes a sign-in address. If it doesn't, say so on the form rather than accept an address you can never verify. OWASP calls out look-alike characters (Latin and Cyrillic letters that render alike) as a spoofing risk; [Text & Unicode](/docs/fundamentals/text-and-unicode#confusables-and-identifier-security) covers detecting them.
+My default: accept internationalized addresses, stored in UTF-8, NFC-normalized; compare on the A-label domain; and confirm your sending provider supports `SMTPUTF8` before one becomes a sign-in address. If it doesn't, say so on the form rather than accept an address you can never verify. OWASP calls out look-alike characters (Latin and Cyrillic letters that render alike) as a spoofing risk; [Text & Unicode](/docs/data-types/text-and-unicode#confusables-and-identifier-security) covers detecting them.
 
 ### Verifying Ownership
 

@@ -233,7 +233,7 @@ CREATE TABLE ticket_config_items (
 );
 ```
 
-Every status or field change on a ticket is evaluated against its desk's SLA policies in the same transaction: a matching start condition creates a clock, a pause condition pauses it (adding to `paused_total` on resume and recomputing `breach_at` against the stored calendar version), a stop condition closes it as met or breached. A sweeper job breaches running clocks whose `breach_at` has passed, using the partial index. Breach time is computed by walking the calendar's working intervals, which is a function, not a query, and is unit-tested against daylight-saving transitions and holidays ([Time](/docs/fundamentals/time)).
+Every status or field change on a ticket is evaluated against its desk's SLA policies in the same transaction: a matching start condition creates a clock, a pause condition pauses it (adding to `paused_total` on resume and recomputing `breach_at` against the stored calendar version), a stop condition closes it as met or breached. A sweeper job breaches running clocks whose `breach_at` has passed, using the partial index. Breach time is computed by walking the calendar's working intervals, which is a function, not a query, and is unit-tested against daylight-saving transitions and holidays ([Time](/docs/data-types/time)).
 
 Impact analysis for a change walks the relations graph from the CIs it changes to the business services above them:
 

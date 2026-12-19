@@ -93,9 +93,9 @@ Microsoft says not to use all uppercase for emphasis. If a design wants uppercas
 Each kind of quantity has its own page; the writing rules:
 
 - **Numerals in the interface.** Microsoft spells out zero through nine in body text but allows numerals where space is limited, such as tables and UI, and always uses numerals for measurements and percentages ([Microsoft Style Guide: numbers](https://learn.microsoft.com/en-us/style-guide/numbers)). "3 files" scans faster.
-- **Spell out the month.** "6/12/2017 might be June 12, 2017 or December 6, 2017" (same page). Format dates by locale ([Formatting](/docs/frontend/internationalization#formatting-use-intl-not-strings)), preferring a month name over an all-numeric date. For times ([Time & Date Formats](/docs/fundamentals/time)), name the zone whenever the reader might not be in it.
+- **Spell out the month.** "6/12/2017 might be June 12, 2017 or December 6, 2017" (same page). Format dates by locale ([Formatting](/docs/frontend/internationalization#formatting-use-intl-not-strings)), preferring a month name over an all-numeric date. For times ([Time & Date Formats](/docs/data-types/time)), name the zone whenever the reader might not be in it.
 - **Avoid K, M and B** in UI unless space forces it, as Microsoft does: machine translation can get them wrong, and the target language may lack the abbreviation.
-- **Money and units come from the data,** never typed into a string: amounts in [Money & Amounts](/docs/money/amounts), measurements in [Units & Quantities](/docs/fundamentals/units-and-quantities), and names and contact details in [Personal Names](/docs/fundamentals/personal-names) and [Phone Numbers & Email Addresses](/docs/fundamentals/phones-and-emails).
+- **Money and units come from the data,** never typed into a string: amounts in [Money & Amounts](/docs/money/amounts), measurements in [Units & Quantities](/docs/data-types/units-and-quantities), and names and contact details in [Personal Names](/docs/data-types/personal-names) and [Phone Numbers & Email Addresses](/docs/data-types/phones-and-emails).
 
 ## Writing for Translation
 

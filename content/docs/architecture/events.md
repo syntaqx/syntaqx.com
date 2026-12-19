@@ -90,7 +90,7 @@ Content-Type: application/json
 }
 ```
 
-Kafka and AMQP bindings map the same attributes to message headers. Event IDs are [UUID v7](/docs/fundamentals/identifier-conventions), times are [RFC 3339](/docs/fundamentals/time).
+Kafka and AMQP bindings map the same attributes to message headers. Event IDs are [UUID v7](/docs/data-types/identifier-conventions), times are [RFC 3339](/docs/data-types/time).
 
 ## Schema Evolution
 

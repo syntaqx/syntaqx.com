@@ -351,7 +351,7 @@ How it runs:
 1. **Finalize in one transaction.** Lock the number series row, assign the number, freeze lines, commit tax with the engine, set `open` and `finalized_at`, and write the `finalized` event. A failure anywhere leaves a draft, never a numbered invoice without tax.
 2. **Apply on capture, not on authorization.** An application is written when the payment captures, in the same transaction that updates `amount_applied` and the status, and keyed by the payment, so a replayed webhook can't apply twice. For bank debits, apply on submission and reverse on return, so the payer sees the payment immediately and the reversal is visible when it happens.
 3. **Compute the link's amount at page load and at payment.** For `invoice_balance`, read the balance in the transaction that creates the payment, and refuse if it's zero; a single-use link completes in the same transaction that records its payment.
-4. **Overdue is a query.** `status IN ('open', 'partially_paid') AND due_on < current business date`, in the merchant's time zone ([Business Dates](/docs/fundamentals/time#business-dates-business-days-and-holidays)), and reminders are scheduled jobs that recheck the balance before sending.
+4. **Overdue is a query.** `status IN ('open', 'partially_paid') AND due_on < current business date`, in the merchant's time zone ([Business Dates](/docs/data-types/time#business-dates-business-days-and-holidays)), and reminders are scheduled jobs that recheck the balance before sending.
 5. **Every payment through a surface records the surface.** It's what scopes a card testing investigation to one link and what proves, in a PCI review, which payments went through which form.
 
 ## Auditing

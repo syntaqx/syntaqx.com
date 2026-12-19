@@ -59,7 +59,7 @@ CREATE TABLE subscription_periods (
 
 A period is a `TSTZRANGE`, not a `DATERANGE`, because it renews and ends access at an instant computed from the anchor in a zone, not at some midnight. It's closed-open like every range in [Effective Dating & History](/docs/database/temporal-data), so periods meet exactly. The exclusion constraint (which needs `btree_gist`) stops two periods, including two rows for one renewal, from covering the same moment.
 
-The **billing anchor** is what periods align to: the day of the month (monthly) or day and month (annual), defaulting to the sign-up date or trial end. Three things go wrong ([Time & Date Formats](/docs/fundamentals/time) has the tools):
+The **billing anchor** is what periods align to: the day of the month (monthly) or day and month (annual), defaulting to the sign-up date or trial end. Three things go wrong ([Time & Date Formats](/docs/data-types/time) has the tools):
 
 - **Month ends.** Clamp, don't drift: Stripe's January 31 anchor bills February 28 (or 29), then March 31, April 30.
 - **Calendar durations.** A 14-day trial is `P14D` and a month is `P1M`, added with a calendar library, never 30 days of seconds.

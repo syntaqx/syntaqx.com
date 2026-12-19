@@ -278,7 +278,7 @@ Every external system is wrong sometimes, including yours: processors drop trans
 
 ## Timestamps
 
-Each transition records when it happened at the source (`authorized_at`, from the processor) and when it was recorded (`created_at`), both in UTC per [Time & Date Formats](/docs/fundamentals/time). They often differ: a webhook arrives late, or a settlement file covers yesterday. Reconciliation matches on source time; debugging needs both.
+Each transition records when it happened at the source (`authorized_at`, from the processor) and when it was recorded (`created_at`), both in UTC per [Time & Date Formats](/docs/data-types/time). They often differ: a webhook arrives late, or a settlement file covers yesterday. Reconciliation matches on source time; debugging needs both.
 
 ## References
 

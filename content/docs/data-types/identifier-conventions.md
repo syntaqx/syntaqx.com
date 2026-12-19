@@ -4,7 +4,7 @@ description = "What identifiers are, why UUID v7 is my default and v4 used to be
 category = "Common Data Types"
 order = 102
 tags = ["ids", "uuid", "ulid", "mongodb", "database"]
-aliases = ["identifier-conventions"]
+aliases = ["identifier-conventions", "fundamentals/identifier-conventions"]
 +++
 
 An identifier points at one record and only that one: the `id` on a row, the last segment of `/invoices/…`, the reference in a webhook payload. Once issued, it spreads into foreign keys, URLs, logs, caches and other companies' databases, so changing its format later means migrating all of them. It's one of the few decisions worth getting right on day one.
@@ -283,7 +283,7 @@ I use TypeID when IDs cross language boundaries, because a written spec makes a 
 
 - **The ID is opaque to clients.** It's a string to them, even though it's time-ordered; parsing timestamps out of IDs couples clients to the format.
 - **Public IDs never change.** If an internal key has to change, the public one doesn't.
-- **Usernames and handles aren't IDs.** They're text, with [Unicode rules of their own](/docs/fundamentals/text-and-unicode#identifiers-and-usernames).
+- **Usernames and handles aren't IDs.** They're text, with [Unicode rules of their own](/docs/data-types/text-and-unicode#identifiers-and-usernames).
 - **Column names describe roles, not types:** `id`, `user_id`, `stripe_charge_xid` for external IDs. See [Database Naming Conventions](/docs/database/naming-conventions).
 
 ## References

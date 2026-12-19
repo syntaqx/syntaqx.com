@@ -1,7 +1,7 @@
 // GeoJSON's seven geometry types as small drawings, each with the nesting
 // of its "coordinates" array. Polygon is accented: it's the type with rules
 // (closed rings, winding, holes). Embedded in
-// content/docs/fundamentals/coordinates-and-geometry.md.
+// content/docs/data-types/coordinates-and-geometry.md.
 import { sheet } from "../kit.mjs";
 
 export default function draw() {

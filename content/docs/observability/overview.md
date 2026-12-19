@@ -44,7 +44,7 @@ HTTP/1.1 422 Unprocessable Entity
 Request-Id: 019a0b6e-4c2d-7f31-9b8e-2d5a6c7e8f90
 ```
 
-- Generated at the edge as a [UUID v7](/docs/fundamentals/identifier-conventions), which sorts by time, so IDs from a support thread are already in order.
+- Generated at the edge as a [UUID v7](/docs/data-types/identifier-conventions), which sorts by time, so IDs from a support thread are already in order.
 - No `X-` prefix, which the IETF [deprecated](https://datatracker.ietf.org/doc/html/rfc6648) for new headers; Stripe uses the same name.
 - Returned on **every** response, successes and [errors](/docs/requests/error-responses) alike, and written on every log line and span for that request.
 - Clients should log it with their own errors. A ticket with the ID goes straight to the right log lines; "it failed around 3pm" starts a search.

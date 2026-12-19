@@ -1,7 +1,14 @@
 import fs from "node:fs";
 import path from "node:path";
 import { describe, it, expect } from "vitest";
-import { getAllBookChapters, getAllDocs, getDocsByCategory, type DocData } from "./docs";
+import {
+  getAllBookChapters,
+  getAllDocs,
+  getDocBySlug,
+  getDocsByCategory,
+  type DocData,
+} from "./docs";
+import { getDocResource } from "./docs-api";
 import { docRedirects } from "./doc-redirects";
 import { slugifyTag } from "./posts";
 import { BOOKS, bookParts } from "./books";
@@ -48,9 +55,6 @@ const navWidth = (label: string) =>
  * takes on Windows, less 4px for kerning.
  */
 const NAV_MAX = 164;
-
-/** Docs whose category changed while the URL, and so the folder, stayed. */
-const MOVED_CATEGORY = new Set(["fundamentals/rest-http-verbs"]);
 
 /** The rules every page of Markdown content follows, in /docs and in /books. */
 function contentRules(all: DocData[]) {
@@ -118,7 +122,6 @@ function contentRules(all: DocData[]) {
   it("groups pages into section folders that share one category", () => {
     const bySection = new Map<string, Set<string>>();
     for (const doc of all) {
-      if (MOVED_CATEGORY.has(doc.slug)) continue;
       bySection.set(doc.section, (bySection.get(doc.section) ?? new Set()).add(doc.category));
     }
     for (const [section, categories] of bySection) {
@@ -172,10 +175,16 @@ describe("playbook docs", () => {
             destination: `${base}/${doc.slug}`,
             permanent: true,
           });
+          expect(redirects, `${alias}.md`).toContainEqual({
+            source: `/docs/${alias}.md`,
+            destination: `${base}/${doc.slug}.md`,
+            permanent: true,
+          });
         }
       }
     }
-    for (const { destination } of redirects) {
+    for (const redirect of redirects) {
+      const destination = redirect.destination.replace(/\.md$/, "");
       // The /docs/industries patterns carry their segments through to /books.
       if (destination.includes(":") || destination === "/books") continue;
       if (destination.startsWith("/books/")) {
@@ -190,6 +199,11 @@ describe("playbook docs", () => {
         ).toBe(true);
       else expect(slugs, destination).toContain(target);
     }
+  });
+
+  it("finds a doc by its former slug, where no redirect runs", () => {
+    expect(getDocBySlug("fundamentals/time")?.slug).toBe("data-types/time");
+    expect(getDocResource("fundamentals/time")?.slug).toBe("data-types/time");
   });
 
   it("sends the books' old /docs/industries URLs to /books", () => {

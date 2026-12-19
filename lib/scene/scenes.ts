@@ -1501,7 +1501,7 @@ const shelf: SceneFn = (s) => {
     [2.9, 2.6, 4.4, 3.2, 0.5],
     [2.7, 2.5, 4.8, 3.4, 0.6, "security"],
     [3.1, 2.8, 4.2, 3, 0.45],
-    [2.8, 2.6, 4.6, 3.3, 0.55, "fundamentals"],
+    [2.8, 2.6, 4.6, 3.3, 0.55, "data types"],
   ];
   const parts: Part[] = [{ kind: "plane", pts: quad(0, 0, 0, 10, 10), v: 0.09, grid: 10 }];
   const labels: Part[] = [];

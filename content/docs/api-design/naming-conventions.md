@@ -25,7 +25,7 @@ The less obvious ones:
 
 - **Plural, always.** `/invoices` is the collection, `/invoices/{id}` one member. Mix singular and plural and integrators guess wrong half the time.
 - **kebab-case paths, snake_case everywhere else.** URLs are case-sensitive and human-read, and hyphens are their conventional separator. Query parameters use snake_case to match the [JSON fields](/docs/requests/json-conventions) and [database columns](/docs/database/naming-conventions) they map to, so nothing is renamed between layers.
-- **IDs, not names.** A user renames themselves and every stored URL breaks; an opaque, permanent [ID](/docs/fundamentals/identifier-conventions) never changes. If a human-readable URL matters (a public profile), make the slug a separate, redirectable field.
+- **IDs, not names.** A user renames themselves and every stored URL breaks; an opaque, permanent [ID](/docs/data-types/identifier-conventions) never changes. If a human-readable URL matters (a public profile), make the slug a separate, redirectable field.
 - **No extensions or versions in the path.** They describe a representation or revision, not the resource, so they go in `Accept` and `Api-Version` and the URL stays stable ([Versioning](/docs/api-design/versioning)).
 
 ## Flat or Nested

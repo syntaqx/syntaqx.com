@@ -70,7 +70,7 @@ A hold stops work on an order, or on one of its fulfillments, without cancelling
 | --- | --- | --- |
 | **Payment** | The payment step: an authorization pending, a bank transfer or cash-on-delivery not yet confirmed, a B2B order over its credit limit | Payment confirmed, or the order is cancelled after a deadline |
 | **Fraud review** | A fraud score over a threshold, or a chargeback-guarantee vendor's decision ([Rules, Models and Decisions](/books/payments/fraud-and-risk#rules-models-and-decisions)) | A reviewer or the vendor approves; a decline cancels and voids the authorization |
-| **Address** | Address validation failed or the address is undeliverable for the chosen service ([Validate](/docs/fundamentals/addresses#validate)) | The customer confirms or corrects it |
+| **Address** | Address validation failed or the address is undeliverable for the chosen service ([Validate](/docs/data-types/addresses#validate)) | The customer confirms or corrects it |
 | **Stock** | No location can source a line; a pre-order or backorder | Stock arrives or is reallocated; the customer accepts a delay or cancels |
 | **Upsell window** | A post-purchase offer is still open, so the order may still grow | The window closes |
 | **Exchange** | An exchange ships only after the returned item arrives | The return is received |

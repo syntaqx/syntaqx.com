@@ -17,10 +17,7 @@ export interface DocData {
   slug: string;
   /** Short label for sidebars: frontmatter `nav_title`, or the title. */
   navTitle: string;
-  /**
-   * The section folder ("payments"), or "" for a doc at the root. Usually one
-   * folder per category, but a page can change category and keep its URL.
-   */
+  /** The section folder ("payments"), or "" for a doc at the root. */
   section: string;
   /** Former slugs, permanently redirected to this doc. */
   aliases: string[];
@@ -165,8 +162,13 @@ function readDocsUncached(directory: string): DocData[] {
     .sort((a, b) => a.order - b.order);
 }
 
+/**
+ * One doc, by its slug or a former one: the API, MCP server and Markdown
+ * route look paths up here without passing through the redirects.
+ */
 export function getDocBySlug(slug: string): DocData | undefined {
-  return getAllDocs().find((d) => d.slug === slug);
+  const docs = getAllDocs();
+  return docs.find((d) => d.slug === slug) ?? docs.find((d) => d.aliases.includes(slug));
 }
 
 export function getDocsByCategory(): DocCategory[] {

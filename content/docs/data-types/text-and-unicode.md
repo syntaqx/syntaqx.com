@@ -4,6 +4,7 @@ description = "UTF-8 everywhere, four ways to measure a string, NFC for storage,
 category = "Common Data Types"
 order = 101
 tags = ["unicode", "utf-8", "text", "standards", "databases", "security"]
+aliases = ["fundamentals/text-and-unicode"]
 +++
 
 Most systems treat a string as a sequence of characters with a length, but the same visible word can be stored as different bytes, one visible "character" can be several code points, one language's alphabetical order is another's mistake, and two usernames can look identical while differing in every byte. The bugs: a username that can't sign in, a truncated message ending in a garbage byte, a duplicate account the unique index missed, a list that looks wrongly sorted to every Swedish customer.
@@ -122,7 +123,7 @@ The alternative to a folded key column is a case-insensitive **nondeterministic 
 
 ## Identifiers and Usernames
 
-Machine identifiers are opaque and ASCII ([Identifier Conventions](/docs/fundamentals/identifier-conventions)). Human identifiers (usernames, handles, workspace slugs, display names others will trust) are text people choose, and need rules free text doesn't:
+Machine identifiers are opaque and ASCII ([Identifier Conventions](/docs/data-types/identifier-conventions)). Human identifiers (usernames, handles, workspace slugs, display names others will trust) are text people choose, and need rules free text doesn't:
 
 1. **Use a published profile, not your own.** [RFC 8265](https://datatracker.ietf.org/doc/html/rfc8265) (PRECIS) defines `UsernameCaseMapped`: map fullwidth and halfwidth forms, map to lowercase, apply NFC, and apply the bidi rule to right-to-left strings. Its `OpaqueString` password profile only applies NFC and maps non-ASCII spaces to U+0020. Go implements both in [golang.org/x/text/secure/precis](https://pkg.go.dev/golang.org/x/text/secure/precis).
 2. **Store what they chose, match on a key.** Display the handle as entered (in NFC), and enforce uniqueness on a key built by NFKC, case folding and NFKC again, so `Ｓtraße`, `STRASSE` and `strasse` collide:
@@ -165,7 +166,7 @@ NFKC and folding catch characters *defined* as equivalent, not ones that merely 
 
 My default for usernames and other trusted names is Highly Restrictive plus a skeleton check against existing names at creation.
 
-The catch is storage: ICU warns that "confusable skeletons are not guaranteed to be the same between ICU releases" and advises against "creating a permanent, or difficult to update, database of skeletons" ([ICU: uspoof.h](https://unicode-org.github.io/icu-docs/apidoc/released/icu4c/uspoof_8h.html)). Lookups across millions of usernames need an indexed column anyway, so I treat it like Postgres treats a collation: a derived column stamped with the data version that built it, recomputed for every row on library upgrades, with new collisions sent to review rather than failing anyone's sign-in. The same check protects other places a look-alike can deceive: workspace names in invitations, payee names, sender names in [Trust & Safety](/docs/building-blocks/trust-and-safety) reports, and the local parts of email addresses ([Phone Numbers & Email Addresses](/docs/fundamentals/phones-and-emails#internationalized-email)).
+The catch is storage: ICU warns that "confusable skeletons are not guaranteed to be the same between ICU releases" and advises against "creating a permanent, or difficult to update, database of skeletons" ([ICU: uspoof.h](https://unicode-org.github.io/icu-docs/apidoc/released/icu4c/uspoof_8h.html)). Lookups across millions of usernames need an indexed column anyway, so I treat it like Postgres treats a collation: a derived column stamped with the data version that built it, recomputed for every row on library upgrades, with new collisions sent to review rather than failing anyone's sign-in. The same check protects other places a look-alike can deceive: workspace names in invitations, payee names, sender names in [Trust & Safety](/docs/building-blocks/trust-and-safety) reports, and the local parts of email addresses ([Phone Numbers & Email Addresses](/docs/data-types/phones-and-emails#internationalized-email)).
 
 ## Collation and Sorting
 

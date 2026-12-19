@@ -63,7 +63,7 @@ Every stream event has two times. **Event time** is "the time that each individu
 
 Aggregate by processing time and the numbers reflect delivery, not events: a backlog drained after an outage looks like a spike that never happened, and a replay gives different answers than the original run. Aggregate by event time and the numbers are reproducible, the same rule as partitioning batch data by event time in [Data Pipelines](/docs/data/data-pipelines#pipelines-must-be-replayable).
 
-My rule: **event time for anything reported, processing time only for operational signals about the pipeline itself** (throughput, lag). The producer sets the event's timestamp in [RFC 3339](/docs/fundamentals/time) and it travels in the envelope (`ce-time` in [CloudEvents](/docs/architecture/events#envelope-cloudevents-binary-mode)); arrival time is recorded separately, never in its place.
+My rule: **event time for anything reported, processing time only for operational signals about the pipeline itself** (throughput, lag). The producer sets the event's timestamp in [RFC 3339](/docs/data-types/time) and it travels in the envelope (`ce-time` in [CloudEvents](/docs/architecture/events#envelope-cloudevents-binary-mode)); arrival time is recorded separately, never in its place.
 
 ## Windows
 

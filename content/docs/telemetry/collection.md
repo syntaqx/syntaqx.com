@@ -25,7 +25,7 @@ Unlike the [device outbox](/docs/building-blocks/offline-sync#the-device-outbox)
 
 Uploads fail, the SDK retries, and a retry after a lost response resends events the collector already has. The playbook's usual answer applies: **at-least-once delivery plus an idempotent receiver.**
 
-- **The client generates the event ID** (a [UUID v7](/docs/fundamentals/identifier-conventions)) at creation, not at send, and every retry reuses it. Segment deduplicates on `messageId` and asks that every event have a unique one "with fewer than 100 characters"; Snowplow's trackers generate the `event_id`; CloudEvents says consumers "MAY assume that Events with identical `source` and `id` are duplicates."
+- **The client generates the event ID** (a [UUID v7](/docs/data-types/identifier-conventions)) at creation, not at send, and every retry reuses it. Segment deduplicates on `messageId` and asks that every event have a unique one "with fewer than 100 characters"; Snowplow's trackers generate the `event_id`; CloudEvents says consumers "MAY assume that Events with identical `source` and `id` are duplicates."
 - **Retry what can succeed later:** network errors, `5xx` and `429`. Segment returns `Retry-After` on `429` with the seconds to wait; honor it.
 - **Never retry a `400` unchanged.** A malformed or oversized batch fails forever. Split it, drop or quarantine the bad event, and send the rest.
 - **Back off with full jitter** and cap attempts, per [Retries & Timeouts](/docs/architecture/retries-and-timeouts#exponential-backoff-with-jitter), or a collector outage has millions of clients retrying in lockstep. Amplitude's browser SDK caps retryable failures at 5 attempts by default.

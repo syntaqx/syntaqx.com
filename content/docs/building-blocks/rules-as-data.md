@@ -56,7 +56,7 @@ CREATE TABLE contact_rules (
 
 - **The scope is columns,** not free text, so resolution is a query. Jurisdictions are hierarchical codes (country, state, city); [Multi-Tenancy](/docs/architecture/multi-tenancy) adds a tenant column when each customer sets its own policy.
 - **The value is typed per rule key.** `jsonb` keeps one table for many rule kinds; a JSON Schema per `rule_key`, checked on write and in CI, keeps it honest. A heavily queried rule kind earns its own table.
-- **Dates are dates.** Laws take effect on a calendar day in the jurisdiction's time zone, not at midnight UTC ([Time & Date Formats](/docs/fundamentals/time#dates-without-times)). `valid_during` is a closed-open `DATERANGE` ([Effective Dating & History](/docs/database/temporal-data)), and the exclusion constraint stops two rows for one scope from overlapping in time.
+- **Dates are dates.** Laws take effect on a calendar day in the jurisdiction's time zone, not at midnight UTC ([Time & Date Formats](/docs/data-types/time#dates-without-times)). `valid_during` is a closed-open `DATERANGE` ([Effective Dating & History](/docs/database/temporal-data)), and the exclusion constraint stops two rows for one scope from overlapping in time.
 - **Every row has a source.** A rule nobody can trace to a statute, platform policy or signed decision is an opinion, and in a dispute it reads like one. For internal policy, the source is the decision record ([Decisions & Design Docs](/docs/development/design-docs)).
 - **Editing is a permission.** Policy owners (counsel, pricing, operations) change rows through a reviewed workflow with an approver, not a database console.
 

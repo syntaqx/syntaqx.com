@@ -147,7 +147,7 @@ A 3PL contract is mostly its SLA and its liability clauses. The same measures re
 Three points for the system:
 
 - **Measure it yourself.** Order release time, the 3PL's acceptance, the carrier's first scan and the receipt timestamps are all in the brand's records; computing the SLA from them is what makes a credit claim possible.
-- **Business days and local time.** Cutoffs are per building in its time zone, and SLAs count business days with holidays; both belong on the provider account, not in code ([Time Zone From the Place](/docs/fundamentals/addresses#time-zone-from-the-place)).
+- **Business days and local time.** Cutoffs are per building in its time zone, and SLAs count business days with holidays; both belong on the provider account, not in code ([Time Zone From the Place](/docs/data-types/addresses#time-zone-from-the-place)).
 - **Liability caps are low.** A per-unit cap far below the item's value means the brand self-insures most losses; an expensive item may need the 3PL's higher-coverage option or a cycle count cadence that finds losses early.
 
 ## How to Build It

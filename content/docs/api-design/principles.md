@@ -8,7 +8,7 @@ tags = ["api", "design", "rest"]
 aliases = ["api-design-principles"]
 +++
 
-An API's real users integrate against it at 11 p.m. with a deadline. Every rule here makes their first guess correct: having used one endpoint, they can predict the next without its docs. Consistency is the feature; a clever exception costs every integrator a lookup, forever. These rules build on the method and status-code promises in [REST & HTTP Verbs](/docs/fundamentals/rest-http-verbs).
+An API's real users integrate against it at 11 p.m. with a deadline. Every rule here makes their first guess correct: having used one endpoint, they can predict the next without its docs. Consistency is the feature; a clever exception costs every integrator a lookup, forever. These rules build on the method and status-code promises in [REST & HTTP Verbs](/docs/api-design/rest-http-verbs).
 
 ## Resources, Methods, Status Codes
 

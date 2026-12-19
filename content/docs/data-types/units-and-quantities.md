@@ -4,6 +4,7 @@ description = "Measured quantities with their units: one canonical unit per colu
 category = "Common Data Types"
 order = 104
 tags = ["units", "si", "ucum", "data-modeling", "standards", "databases"]
+aliases = ["fundamentals/units-and-quantities"]
 +++
 
 A weight, a length, a duration, a temperature or a file size means nothing without its unit, and the unit is what software loses first. It drops out of a column name, a JSON field or a function signature, and every reader after that guesses. A wrong guess doesn't throw. NASA lost the Mars Climate Orbiter on arrival at Mars on September 23, 1999 ([NASA](https://science.nasa.gov/mission/mars-climate-orbiter/)); its investigation board called the root cause "the failed translation of English units into metric units" in ground-based navigation software ([NASA, November 10, 1999](https://nssdc.gsfc.nasa.gov/planetary/text/mco_pr_19991110.txt)). Every number looked reasonable. The units were wrong.
@@ -45,7 +46,7 @@ CREATE TABLE parcels (
 - **The suffix is the contract.** The next engineer, the warehouse analyst writing SQL, and the carrier export can't read `weight_g` as kilograms. A bare `weight` will be read three ways.
 - **Pick the unit from the precision, not the display.** Parcels show in kilograms or pounds but store in grams: a gram is fine enough for any carrier rate table, and an integer gram never rounds.
 - **One unit per quantity across the schema.** `weight_g` in one table and `weight_kg` in another means joins and sums convert in the middle, which this design avoids.
-- **Keep what was typed, when it matters.** A canonical column is derived; the declared value and unit beside it is evidence, like the raw input beside a normalized phone number ([Storing Both](/docs/fundamentals/phones-and-emails#storing-both)).
+- **Keep what was typed, when it matters.** A canonical column is derived; the declared value and unit beside it is evidence, like the raw input beside a normalized phone number ([Storing Both](/docs/data-types/phones-and-emails#storing-both)).
 
 This is what [Database Naming Conventions](/docs/database/naming-conventions#types-follow-from-the-name) means by types following from the name: the suffix gives the type and the unit at once.
 
@@ -186,7 +187,7 @@ new Intl.NumberFormat("en-US", { style: "unit", unit: "pound", unitDisplay: "lon
 
 A stored number's digits don't say how well it was measured. A scale that reads to the nearest 10 g gives 1,250 g; the column holds 1250 and can't tell you the last digit was a guess. FHIR's `Quantity` notes its value "includes an implicit precision in the presentation of the value" ([FHIR R5 datatypes](https://hl7.org/fhir/datatypes.html)), which is why it's a decimal there, not a float: `1.50` and `1.5` say different things.
 
-- **Store the resolution or uncertainty when it matters.** A `weight_resolution_g` or `accuracy_m` column beside the value, like a GPS fix's accuracy ([Precision Isn't Accuracy](/docs/fundamentals/coordinates-and-geometry#precision-isn-t-accuracy)).
+- **Store the resolution or uncertainty when it matters.** A `weight_resolution_g` or `accuracy_m` column beside the value, like a GPS fix's accuracy ([Precision Isn't Accuracy](/docs/data-types/coordinates-and-geometry#precision-isn-t-accuracy)).
 - **Don't round storage to display precision.** Store what the instrument gave, in the canonical unit; round on the way out.
 - **Round display to meaningful digits.** `maximumSignificantDigits` in `Intl.NumberFormat` takes 1 to 21 ([MDN](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/NumberFormat/NumberFormat)). A converted value shows no more precision than the original: 305 mm shown as "12.0079 in" claims a precision nobody measured.
 
@@ -257,7 +258,7 @@ An API field carries its unit the same two ways a column does.
 }
 ```
 
-- **A unit suffix for fixed units.** `timeout_ms`, `ttl_seconds` and `weight_g` put the unit where the value is, as [Time & Date Formats](/docs/fundamentals/time#durations-iso-8601) does for machine durations. [JSON Field Conventions](/docs/requests/json-conventions#naming) asks for full words over abbreviations; a unit symbol isn't an abbreviation of the field's meaning, but spell the unit out (`_seconds`, `_bytes`) wherever the symbol could be misread.
+- **A unit suffix for fixed units.** `timeout_ms`, `ttl_seconds` and `weight_g` put the unit where the value is, as [Time & Date Formats](/docs/data-types/time#durations-iso-8601) does for machine durations. [JSON Field Conventions](/docs/requests/json-conventions#naming) asks for full words over abbreviations; a unit symbol isn't an abbreviation of the field's meaning, but spell the unit out (`_seconds`, `_bytes`) wherever the symbol could be misread.
 - **Spell out where lowercase collides.** snake_case lowercases everything, and SI prefixes are case-sensitive: `m` is milli and `M` is mega ([BIPM: SI prefixes](https://www.bipm.org/en/measurement-units/si-prefixes)). `power_mw` is milliwatts or megawatts; `power_megawatts` isn't.
 - **An explicit unit field when it varies.** `{"value": 2, "unit": "[cup_us]"}`, the unit a UCUM code, the scheme documented once for the whole API, as FHIR's `Quantity` does with its `system`.
 - **Never a bare number for a measured quantity,** and never a unit inferred from the account's country. A default unit works until the first customer in the other system; then every stored value is ambiguous, the failure [Money & Amounts](/docs/money/amounts#currency-is-always-explicit) avoids with currency.

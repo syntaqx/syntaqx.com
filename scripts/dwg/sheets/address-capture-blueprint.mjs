@@ -2,7 +2,7 @@
 // addresses, search, confirm details, manual entry) with the flow between
 // them and numbered notes on what each field stores and under whose license.
 // The entrance pin is the accent: seeded from a storable geocode and held within a radius of it.
-// Embedded in content/docs/fundamentals/addresses.md (The Capture Flow).
+// Embedded in content/docs/data-types/addresses.md (The Capture Flow).
 import { sheet } from "../kit.mjs";
 
 export default function draw() {

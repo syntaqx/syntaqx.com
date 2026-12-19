@@ -65,7 +65,7 @@ A support agent compensating a player for a purchase that never arrived:
 }
 ```
 
-IDs are [UUID v7](/docs/fundamentals/identifier-conventions), times are UTC [RFC 3339](/docs/fundamentals/time), field names follow the [JSON conventions](/docs/requests/json-conventions). Store `changes` as a structured diff, not a sentence, because you'll query it: "every grant over 1,000 gems by this agent this month" is a filter, not a regex. Never put secrets, tokens or card numbers in it ([Sensitive Data](/docs/security/sensitive-data)), and use an ID instead of personal data where you can, which matters under [erasure](#privacy-erasure-and-the-audit-store).
+IDs are [UUID v7](/docs/data-types/identifier-conventions), times are UTC [RFC 3339](/docs/data-types/time), field names follow the [JSON conventions](/docs/requests/json-conventions). Store `changes` as a structured diff, not a sentence, because you'll query it: "every grant over 1,000 gems by this agent this month" is a filter, not a regex. Never put secrets, tokens or card numbers in it ([Sensitive Data](/docs/security/sensitive-data)), and use an ID instead of personal data where you can, which matters under [erasure](#privacy-erasure-and-the-audit-store).
 
 ### Typed Actors
 

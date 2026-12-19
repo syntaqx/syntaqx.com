@@ -103,7 +103,7 @@ type BookingResult =
 
 - **Re-check at write time.** The slot offered thirty seconds ago may be gone; `request_booking` validates again and says so, rather than trusting the model's memory.
 - **Denied isn't failed.** A denial is policy working; the agent explains it or hands off. A failure is your bug or an outage; the agent says it couldn't complete the action, never that it did.
-- **The confirmation comes from the result.** "You're booked for Tuesday, 9 to 11" is read from `starts_at` and `ends_at` (in the customer's zone, per [Time & Date Formats](/docs/fundamentals/time)), not from what the model thinks it requested. Validate model output against a schema before acting on it, like any [untrusted input](/docs/security/ai-security#design-rules).
+- **The confirmation comes from the result.** "You're booked for Tuesday, 9 to 11" is read from `starts_at` and `ends_at` (in the customer's zone, per [Time & Date Formats](/docs/data-types/time)), not from what the model thinks it requested. Validate model output against a schema before acting on it, like any [untrusted input](/docs/security/ai-security#design-rules).
 
 ## Decide in Code
 

@@ -22,7 +22,7 @@ Treat the short domain like the main one: same registrar account, transfer lock,
 
 ## The Link Record
 
-A short link is a row, not a string mapping. The code is a public identifier beside the real key ([Short Random Strings](/docs/fundamentals/identifier-conventions#short-random-strings)).
+A short link is a row, not a string mapping. The code is a public identifier beside the real key ([Short Random Strings](/docs/data-types/identifier-conventions#short-random-strings)).
 
 ```sql
 CREATE TABLE short_links (
@@ -140,7 +140,7 @@ A code short enough to type is short enough to guess. In 2016, Georgiev and Shma
 For your own service: with ten million live links among 32⁸ codes, a random guess hits a real link about once in 110,000 tries. Per-IP rate limits slow one scanner, not one spread across many machines (the paper's sampling ran from 189), so the rule is about destinations, not codes:
 
 - **A short link is never the only thing protecting its destination.** If the destination is private, it checks who's asking. A short link to a signed, unauthenticated download URL makes the code a bearer credential, only shorter.
-- **Longer codes for links that carry anything sensitive,** like a document share link. A 21-character Nano ID carries about 126 random bits ([Short Random Strings](/docs/fundamentals/identifier-conventions#short-random-strings)); nobody types those or guesses them.
+- **Longer codes for links that carry anything sensitive,** like a document share link. A 21-character Nano ID carries about 126 random bits ([Short Random Strings](/docs/data-types/identifier-conventions#short-random-strings)); nobody types those or guesses them.
 - **Don't publish a listing.** No endpoint enumerates links, and lookups answer a missing code and a disabled one the same way to anyone but the owner.
 
 ## Lifecycle

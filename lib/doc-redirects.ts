@@ -1,6 +1,9 @@
 import fs from "node:fs";
 import path from "node:path";
 
+/** Former section folders, and the folder each became. */
+const RENAMED_SECTIONS = { fundamentals: "data-types" };
+
 /**
  * Permanent redirects for docs and books, served by next.config.ts before
  * any page renders (a page-level redirect streams as a 200 with a meta
@@ -8,8 +11,9 @@ import path from "node:path";
  *
  *   - the books' old home under /docs/industries, to /books
  *   - each doc's or book chapter's former slugs, from its `aliases`
- *     frontmatter (former paths under /docs), to its URL
- *   - a bare section folder, like /docs/money, to its group on /docs
+ *     frontmatter (former paths under /docs), to its URL, and the same with .md
+ *   - a bare section folder, like /docs/money, to its group on /docs, and a
+ *     renamed one to its new group
  *
  * next.config.ts imports this, so it reads files directly and imports no
  * app code.
@@ -48,11 +52,13 @@ export function docRedirects(root = process.cwd()) {
       const aliases =
         fs.readFileSync(file, "utf8").match(/^aliases\s*=\s*\[([^\]]*)\]/m)?.[1] ?? "";
       for (const alias of aliases.match(/"[^"]+"/g) ?? []) {
-        redirects.push({
-          source: `/docs/${alias.slice(1, -1)}`,
-          destination: `${base}/${slug}`,
-          permanent: true,
-        });
+        for (const ext of ["", ".md"]) {
+          redirects.push({
+            source: `/docs/${alias.slice(1, -1)}${ext}`,
+            destination: `${base}/${slug}${ext}`,
+            permanent: true,
+          });
+        }
       }
     }
   }
@@ -68,6 +74,10 @@ export function docRedirects(root = process.cwd()) {
     }
   }
   for (const [folder, anchor] of anchors) {
+    redirects.push({ source: `/docs/${folder}`, destination: `/docs#${anchor}`, permanent: true });
+  }
+
+  for (const [folder, anchor] of Object.entries(RENAMED_SECTIONS)) {
     redirects.push({ source: `/docs/${folder}`, destination: `/docs#${anchor}`, permanent: true });
   }
 

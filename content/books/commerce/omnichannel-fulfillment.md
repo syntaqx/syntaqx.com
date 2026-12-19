@@ -219,7 +219,7 @@ Design notes:
 - **Slots are counters.** Reserve with a conditional update (`reserved = reserved + 1 WHERE reserved < capacity`), hold it during checkout with an expiry, and release on abandonment ([Releasing on Abandonment](/docs/building-blocks/reservations-and-holds#releasing-on-abandonment)).
 - **A short pick corrects the count.** Recording `found` should post an inventory adjustment through the [Inventory](/books/commerce/inventory#movements-not-overwrites) chapter's movements and can raise that item's store buffer; the record is the evidence a count was wrong.
 - **Endless aisle keeps the selling store.** The order's `location_id` is the store that sold it; the fulfillment's `location_id` is where it ships from; `origin_channel_location_id` keeps that relationship explicit for store credit and commissions.
-- **Times are local.** Capacity hours, cutoffs and slot windows are in the store's time zone, from `locations.time_zone` ([Business Dates, Business Days and Holidays](/docs/fundamentals/time#business-dates-business-days-and-holidays)).
+- **Times are local.** Capacity hours, cutoffs and slot windows are in the store's time zone, from `locations.time_zone` ([Business Dates, Business Days and Holidays](/docs/data-types/time#business-dates-business-days-and-holidays)).
 
 ## Auditing
 

@@ -23,7 +23,7 @@ SELECT * FROM invoices WHERE id = $1;
 SELECT * FROM invoices WHERE id = $1 AND account_id = $2;
 ```
 
-A route-level check protects one endpoint; a scoped query protects every caller, and row-level security ([Multi-Tenancy](/docs/architecture/multi-tenancy)) backstops a forgotten filter. Unguessable IDs like [UUID v7](/docs/fundamentals/identifier-conventions) slow enumeration but aren't the fix: IDs leak through URLs, logs and shared links, and only the check makes a leaked one harmless.
+A route-level check protects one endpoint; a scoped query protects every caller, and row-level security ([Multi-Tenancy](/docs/architecture/multi-tenancy)) backstops a forgotten filter. Unguessable IDs like [UUID v7](/docs/data-types/identifier-conventions) slow enumeration but aren't the fix: IDs leak through URLs, logs and shared links, and only the check makes a leaked one harmless.
 
 ## API2:2023 Broken Authentication
 

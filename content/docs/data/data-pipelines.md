@@ -139,7 +139,7 @@ Once a metric decides money (a commission, a bonus, a royalty, a revenue share, 
 
 ### Assign the Business Date Once
 
-A metric's period date is local to the business: a sale at 23:30 in Chicago belongs to that day's report, not tomorrow's UTC one. Assign the business date once, in the location's time zone, at the staging or mart layer ([Time & Date Formats](/docs/fundamentals/time#business-dates-business-days-and-holidays)), and group every metric by that column. Otherwise you get the bug Stripe documents in its own product: prebuilt reports "use UTC" while charts use the account's time zone, "so monthly totals may not match exactly."
+A metric's period date is local to the business: a sale at 23:30 in Chicago belongs to that day's report, not tomorrow's UTC one. Assign the business date once, in the location's time zone, at the staging or mart layer ([Time & Date Formats](/docs/data-types/time#business-dates-business-days-and-holidays)), and group every metric by that column. Otherwise you get the bug Stripe documents in its own product: prebuilt reports "use UTC" while charts use the account's time zone, "so monthly totals may not match exactly."
 
 ### Reconcile to the Source
 

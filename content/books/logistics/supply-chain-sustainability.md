@@ -195,7 +195,7 @@ The EU deforestation regulation covers cattle, cocoa, coffee, oil palm, rubber, 
 
 What changes in the data model:
 
-- **The plot is the unit of origin.** A lot of cocoa beans links to the plots it came from, as coordinates or polygons ([Coordinates & Geometry](/docs/fundamentals/coordinates-and-geometry#coordinates-datum-order-and-precision)), and a lot made from several suppliers' beans links to all of theirs. Mixing a non-compliant lot into a compliant one taints the output, so the genealogy of [Lot & Serial Traceability](/books/logistics/lot-traceability#how-to-build-it) is what proves a chocolate lot's statement.
+- **The plot is the unit of origin.** A lot of cocoa beans links to the plots it came from, as coordinates or polygons ([Coordinates & Geometry](/docs/data-types/coordinates-and-geometry#coordinates-datum-order-and-precision)), and a lot made from several suppliers' beans links to all of theirs. Mixing a non-compliant lot into a compliant one taints the output, so the genealogy of [Lot & Serial Traceability](/books/logistics/lot-traceability#how-to-build-it) is what proves a chocolate lot's statement.
 - **The statement is a document with an identifier** in the Information System, kept with the lots it covers; my default is to carry that identifier onto the entry line of every import it covers, so a customs query finds it.
 - **Plots may be personal data.** A smallholder's farm boundary identifies a person's land, so plot geometries are access-controlled and shared only as the regulation requires.
 

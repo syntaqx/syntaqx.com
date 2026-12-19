@@ -31,7 +31,7 @@ Logs are JSON, one event per line, with consistent fields:
 - **Constant messages, data in fields.** `"processor call failed"` with `processor` as a field, not `"acme call failed after 10003ms"`, so events group and count.
 - **IDs on every line.** The `request_id` from the edge ([Request IDs](/docs/observability/overview#request-ids)), the current `trace_id` and `span_id`, and the business IDs involved. High-cardinality fields are what logs are for ([Cardinality](/docs/observability/overview#cardinality-metrics-bounded-events-wide)).
 - **Context once, not repeated by hand.** The logger carries request-scoped fields (request, trace, tenant) from context; a call site writes only what's new.
-- **Times are UTC** per [Time & Date Formats](/docs/fundamentals/time), with milliseconds or better.
+- **Times are UTC** per [Time & Date Formats](/docs/data-types/time), with milliseconds or better.
 - **Written to stdout** in containers, collected by the platform or the [Collector](/docs/observability/collector#an-agent-configuration). The application doesn't manage files or rotation.
 
 Structure is also security. OWASP notes that "unstructured text log formats are susceptible to log entry injection through Carriage Return (CR) or Line Feed (LF) characters" and recommends "structured log formats, such as JSON": a user-supplied newline can forge a whole plain-text line, but not an escaped JSON field.

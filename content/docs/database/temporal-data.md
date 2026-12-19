@@ -39,7 +39,7 @@ Fowler advises using it for a few properties and asking whether anyone needs the
 PostgreSQL range types are the right representation: one column holds the period, the database understands it, and the constraint that matters (no two values for one key at once) is one line.
 
 - **The column is `valid_during`,** in every table, not `effective_range`, `period` or `validity`. Recorded time, where you keep it, is `recorded_during`.
-- **`DATERANGE` when the business says "effective on", `TSTZRANGE` when it says "effective at".** A price effective November 1 is a date, resolved in the location's zone like any [business date](/docs/fundamentals/time#business-dates-business-days-and-holidays); a season opening worldwide at 18:00 UTC is an instant. Same split as `_on` and `_at` in [Naming Conventions](/docs/database/naming-conventions).
+- **`DATERANGE` when the business says "effective on", `TSTZRANGE` when it says "effective at".** A price effective November 1 is a date, resolved in the location's zone like any [business date](/docs/data-types/time#business-dates-business-days-and-holidays); a season opening worldwide at 18:00 UTC is an instant. Same split as `_on` and `_at` in [Naming Conventions](/docs/database/naming-conventions).
 - **Closed-open, always.** Built-in discrete ranges like `daterange` use the canonical form `[)`: lower bound included, upper excluded ([PostgreSQL: Range Types](https://www.postgresql.org/docs/current/rangetypes.html)). November is `[2026-11-01,2026-12-01)` and December starts at `2026-12-01`, so neighbors meet without a gap or a shared day. SQL:2011 periods are closed-open too.
 - **An open end means until further notice.** The current row omits its upper bound (`[2026-11-01,)`), and `upper_inf(valid_during)` finds it. No `9999-12-31` sentinels, and no `infinity`, which `upper_inf` reports as bounded.
 
@@ -82,7 +82,7 @@ WHERE item_id = $1
 - **The as-of moment is a parameter, not `NOW()`.** A refund job at 00:05 prices yesterday's purchases as of the purchase; a nightly report for October 31 reads October 31's regions. A buried `NOW()` is how a late job silently uses the wrong rates.
 - **Join every temporal table at the same moment.** A membership joined to its region needs both `valid_during @> $as_of` conditions; constraining one returns every version of the other.
 - **Store the answer where it was used.** An order records the price it charged rather than re-asking later. As-of queries decide; the decision is kept (see Snapshots below).
-- **APIs serving these values accept an as-of time** and echo the one used, in [RFC 3339](/docs/fundamentals/time), so "what will this cost on the 1st?" is a query, not a support ticket.
+- **APIs serving these values accept an as-of time** and echo the one used, in [RFC 3339](/docs/data-types/time), so "what will this cost on the 1st?" is a query, not a support ticket.
 
 ## Changing a Value
 

@@ -34,7 +34,7 @@ Every difference between environments is a place a bug passes in one and fails i
 - **Same config shape, different values,** validated the same way, so a misconfigured preview fails the way production would.
 - **Small time gap.** A change reaches production minutes after it merges.
 
-Test data is synthetic, never copied: production data in a lower environment is a breach waiting to happen. One versioned seed command generates realistic data with deterministic IDs ([Identifier Conventions](/docs/fundamentals/identifier-conventions)), and payments and email use sandboxes: test cards, test keys, outbound mail captured.
+Test data is synthetic, never copied: production data in a lower environment is a breach waiting to happen. One versioned seed command generates realistic data with deterministic IDs ([Identifier Conventions](/docs/data-types/identifier-conventions)), and payments and email use sandboxes: test cards, test keys, outbound mail captured.
 
 ## Configuration
 

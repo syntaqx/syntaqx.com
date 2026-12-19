@@ -13,7 +13,7 @@ Forms are where users give you money, data and time. A field that rejects valid 
 Whatever the browser handles, you don't build, test or get wrong.
 
 - **A visible `<label>` for every input,** connected with `for`/`id`. Clicking it focuses the field, screen readers announce it, and unlike a placeholder it stays after typing starts.
-- **The right `type`.** `email`, `tel`, `url` and `number` change the mobile keyboard, so a phone number gets a keypad. What the server does with those values is in [Phone Numbers & Email Addresses](/docs/fundamentals/phones-and-emails).
+- **The right `type`.** `email`, `tel`, `url` and `number` change the mobile keyboard, so a phone number gets a keypad. What the server does with those values is in [Phone Numbers & Email Addresses](/docs/data-types/phones-and-emails).
 - **`autocomplete` with real tokens.** `given-name`, `email`, `street-address`, `postal-code`, `cc-number`, `one-time-code` and the rest are defined by the [HTML standard](https://html.spec.whatwg.org/multipage/form-control-infrastructure.html) and let the browser fill a whole checkout in one tap. Wrong tokens, or `off`, make people retype what their browser knows (on login fields most browsers ignore `off` anyway, so password managers keep working, per [MDN](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Attributes/autocomplete)).
 - **Constraint attributes** (`required`, `minlength`, `pattern`, `min`, `max`) give you [constraint validation](https://developer.mozilla.org/en-US/docs/Web/HTML/Guides/Constraint_validation) and the `:invalid` state for free, with the rules in the markup.
 
