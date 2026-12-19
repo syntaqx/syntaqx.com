@@ -1,6 +1,7 @@
 +++
 title = "Plans, Pricing & Seats"
-description = "Tier ladders and feature gates, the SSO tax, what counts as a seat at each vendor, terms, nonprofit and education plans, and how AI pricing moved into plans."
+search_title = "SaaS Pricing Compared: Seats, Tiers & SSO Tax"
+description = "How Slack, Zoom, Notion, Figma, Jira, Google and Microsoft price per seat: list prices by tier, what counts as a seat, the SSO tax and AI pricing."
 category = "Workplace & Collaboration Industry"
 order = 2004
 part = "The Business"

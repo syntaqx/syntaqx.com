@@ -1,7 +1,8 @@
 +++
 title = "Measurement Standards & the MRC"
 nav_title = "Standards & the MRC"
-description = "What the Media Rating Council accredits, the standards and guidelines list, how audits work, Open Measurement, and how a platform records whose count it trusts."
+search_title = "MRC Accreditation & Ad Measurement Standards"
+description = "Which ad platforms and vendors are MRC accredited, and for what: Google, Meta, Amazon, IAS and DoubleVerify, plus how audits and the standards work."
 category = "Advertising Industry"
 order = 2933
 part = "Measurement"

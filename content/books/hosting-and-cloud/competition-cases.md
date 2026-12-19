@@ -1,6 +1,7 @@
 +++
 title = "Competition Cases"
-description = "The UK CMA's cloud market investigation and Microsoft SMS case, the EU's DMA cloud investigations, and the FTC's inquiry: what each found, decided and when."
+search_title = "Cloud Antitrust Cases: UK CMA, EU DMA & FTC"
+description = "The cloud antitrust cases against Microsoft and AWS: the UK CMA's SMS investigation, the EU's DMA cases and the FTC's inquiry, what each found and when."
 category = "Hosting & Cloud Industry"
 order = 2205
 part = "Market Rules and Compliance"

@@ -25,6 +25,11 @@ describe("meta descriptions", () => {
     }
   });
 
+  it("keeps every search title within 60 characters, site suffix included", () => {
+    for (const { searchTitle, slug } of getAllBookChapters())
+      expect(`${searchTitle ?? ""} - syntaqx`.length, slug).toBeLessThanOrEqual(60);
+  });
+
   it("keeps every UI component's description between 110 and 160 characters", () => {
     for (const c of components) {
       // Crawlers flag descriptions under ~110 characters as too short.
