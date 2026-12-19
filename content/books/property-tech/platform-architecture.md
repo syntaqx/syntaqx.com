@@ -131,7 +131,7 @@ The design point is that the customer owns the key. Customer-created keys need e
 
 ### AI connectors and MCP
 
-The newest model lets the customer's own AI client read the system of record. The Model Context Protocol's authorization is "based on established specifications," starting with the OAuth 2.1 draft. The two public property examples both put the user's permissions at the center: Yardi's connector "authenticates through Yardi, so data access automatically follows existing user permissions," and RealPage says Lumina Connect "is user permissioned and authenticated," initially working with OpenAI's tools with "support for Claude and Microsoft Copilot planned soon."
+The newest model lets the customer's own AI client read the system of record. The Model Context Protocol's authorization is "based on established specifications," starting with the OAuth 2.1 draft. The two public property examples both put the user's permissions at the center: Yardi's connector "authenticates through Yardi, so data access automatically follows existing user permissions," and RealPage says Lumina Connect "is user permissioned and authenticated," initially working with OpenAI's tools with "support for Claude and Microsoft Copilot planned soon." Designing the tools, permissions and approvals is in [Building for Agents](/docs/api-design/building-for-agents).
 
 What property adds to [Agents, Tools and MCP](/docs/security/ai-security#agents-tools-and-mcp):
 

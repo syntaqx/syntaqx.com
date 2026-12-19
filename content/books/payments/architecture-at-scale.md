@@ -195,7 +195,7 @@ The daily close proves the books for yesterday ([Closing the Day and the Month](
 - **Maintained balances equal derived balances,** for every account that keeps one.
 - **Nothing is stuck.** No workflow sits in a non-terminal state past its deadline, no outbox row is unpublished past a few minutes, no attempt is `unknown` past its resolution window.
 
-A failed invariant opens a break with an owner ([Breaks](/books/payments/ledger-and-reconciliation#breaks)), and the ones that touch cash hold the next payout run for the affected scope. My rule: **the checks run against the same data the business uses, by code that shares nothing with the code that wrote it.** A check that calls the posting library to verify the posting library proves nothing.
+A failed invariant opens a break with an owner ([Breaks](/books/payments/ledger-and-reconciliation#breaks)), and the ones that touch cash hold the next payout run for the affected scope. My rule: **the checks run against the same data the business uses, by code that shares nothing with the code that wrote it.** A check that calls the posting library to verify the posting library proves nothing. The general case is [Compare Against Something Independent](/docs/money/reconciliation#compare-against-something-independent).
 
 ## Analytics Without Recomputing Money
 

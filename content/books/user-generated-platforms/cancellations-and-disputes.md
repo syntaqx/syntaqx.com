@@ -110,7 +110,7 @@ Guarantee claims, damage claims from guests, and complaints about the other side
 2. **Wait.** A fixed response period (eBay's 3 business days; Etsy's 48 hours; Airbnb's 24 hours for a damage request in the other direction).
 3. **Escalate.** The claimant asks the platform to step in, inside the program's deadline.
 4. **Decide.** The platform reviews both sides' evidence (messages, listing revision, tracking, handoff photos) and decides a remedy, sometimes automatically (eBay steps in automatically without valid tracking).
-5. **Remedy.** Refund, partial refund, return and refund, rebooking, or denial.
+5. **Remedy.** Refund, partial refund, return and refund, rebooking, or denial. What a refund can return, and how to compute a partial one, is in [Refunds, Credits and Adjustments](/docs/money/payment-states#refunds-credits-and-adjustments).
 6. **Appeal.** A second decision on request within a deadline (eBay's 30 days).
 
 ![Case lifecycle. Five numbered steps sit over a row of states: 1 contact over opened, 2 wait over awaiting_respondent, 3 escalate over escalated, 4 decide over in_review, and 5 remedy over decided. An accented remedy arrow leads from decided to closed, whose remedy is a refund, partial refund, return and refund, rebooking or denial. Step 6, appeal, leads from decided to appealed and back to in_review for a second decision. Dashed arrows from awaiting_respondent and escalated join on a chargeback on the payment and end in superseded_by_chargeback, where the dispute process takes the case's evidence. Doubled outlines are terminal states.](/diagrams/ugp-cancellations-and-disputes-case.svg "One case shape for every guarantee program, and one remedy: a chargeback on the same payment supersedes the case instead of paying twice.")

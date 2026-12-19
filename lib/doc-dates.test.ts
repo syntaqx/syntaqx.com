@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { parseFirstAdded, parseLastModified } from "./doc-dates";
+import { parseFirstAdded, parseLastModified, sidebarOnly } from "./doc-dates";
 
 const S = "\u0001";
 const log = [
@@ -78,6 +78,32 @@ describe("parseLastModified()", () => {
   it("shows no date when the only real edit is past a shallow boundary", () => {
     const dates = parseLastModified(log, new Set(["c2"]), new Set(["c3"]));
     expect(dates.has("content/docs/money/amounts.md")).toBe(false);
+  });
+});
+
+describe("sidebarOnly()", () => {
+  const raw = [
+    `${S}c2${S}2026-12-18T12:00:00-07:00`,
+    "",
+    ":100644 100644 aaaaaaaa bbbbbbbb M\tcontent/docs/money/amounts.md",
+    ":100644 100644 cccccccc dddddddd M\tcontent/docs/playbook.md",
+    "14\t14\tcontent/docs/playbook.md",
+    `${S}c1${S}2026-09-01T09:00:00-06:00`,
+    "",
+    ":000000 100644 00000000 aaaaaaaa A\tcontent/docs/money/amounts.md",
+    ":000000 100644 00000000 cccccccc A\tcontent/docs/playbook.md",
+    "90\t0\tcontent/docs/money/amounts.md",
+    "80\t0\tcontent/docs/playbook.md",
+  ].join("\n");
+
+  it("finds files whose changes git left out of the counts", () => {
+    expect([...sidebarOnly(raw)]).toEqual(["c2 content/docs/money/amounts.md"]);
+  });
+
+  it("keeps a reordered page's date while a real edit in the same commit counts", () => {
+    const dates = parseLastModified(raw, new Set(), sidebarOnly(raw));
+    expect(dates.get("content/docs/money/amounts.md")).toBe("2026-09-01T09:00:00-06:00");
+    expect(dates.get("content/docs/playbook.md")).toBe("2026-12-18T12:00:00-07:00");
   });
 });
 

@@ -153,7 +153,7 @@ ISO 20022 replaces it with XML messages in the `camt` family: `camt.052` the int
 What a builder needs to know:
 
 - **Prior-day versus intraday.** A prior-day statement says what happened yesterday; an intraday report says what has happened so far today. Cash positioning before a wire cutoff needs intraday, and MT940, Modern Treasury notes, "only supports prior day" reporting. J.P. Morgan presents APIs as the way "traditional next-day visibility can be transformed into real-time visibility".
-- **Totals are controls.** The `49`, `98` and `99` trailers in BAI2 and the balance and entry counts in `camt` are checked before anything is imported, and a file that doesn't foot is rejected, not partly loaded ([Bank Files](/books/payments/treasury#bank-files)).
+- **Totals are controls.** The `49`, `98` and `99` trailers in BAI2 and the balance and entry counts in `camt` are checked before anything is imported, and a file that doesn't foot is rejected, not partly loaded ([Envelopes and Control Totals](/docs/building-blocks/file-exchange#envelopes-and-control-totals), [Bank Files](/books/payments/treasury#bank-files)).
 - **Reports are external records.** A TMS or a fintech reading its banks' reports imports them as external records and matches them to its ledger; the matching engine and breaks are in [Ledger & Reconciliation at Provider Scale](/books/payments/ledger-and-reconciliation#three-sources-of-truth).
 - **The bank produces what the core knows.** On the bank's side the report is a rendering of `transactions` and `balance_snapshots` for the as-of time, with each transaction's kind mapped to a BAI2 type code and an ISO bank transaction code; the mapping is versioned data, because a changed code breaks every client's reconciliation rules.
 
