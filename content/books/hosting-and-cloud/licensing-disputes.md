@@ -52,7 +52,7 @@ AWS, Google and Alibaba were excluded from the settlement's benefits.
 
 The monitor, the European Cloud Competition Observatory (ECCO), tracked delivery. Its first report (February 2025) rated Microsoft "Amber/Offtrack" over slow progress; its second (May 16, 2025) kept Amber, with both sides agreeing the product phase had ended because "the proposed product did not deliver," and gave Microsoft until July 10 to propose a commercially equivalent offer. Microsoft moved to Green in the third report (October 2025), and the fourth (September 2026) "maintains Microsoft's Green status," noting implementation of the July 2025 commitments and harmonized Extended Security Updates pricing. The same report rated Broadcom "Red – Critical."
 
-Google pursued its own complaint, made public in September 2024, and withdrew it on November 28, 2025, after the Commission opened DMA investigations into AWS and Azure ([The EU: DMA Gatekeeper Designation](/books/hosting-and-cloud/competition-cases#the-eu-dma-gatekeeper-designation)). The UK CMA's cloud decision treated licensing in an appendix and folded it into its SMS investigation of Microsoft's business software ecosystem.
+Google pursued its own complaint, made public in September 2024, and withdrew it on November 28, 2025, after the Commission opened the DMA investigations that ended in AWS and Azure being designated gatekeepers on December 8, 2026 ([The EU: DMA Gatekeeper Designation](/books/hosting-and-cloud/competition-cases#the-eu-dma-gatekeeper-designation)). The UK CMA's cloud decision treated licensing in an appendix and folded it into its SMS investigation of Microsoft's business software ecosystem.
 
 ## Broadcom and VMware
 
