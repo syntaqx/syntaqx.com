@@ -120,7 +120,8 @@ function post(slug: string): string | null {
   ].join("\n\n");
 }
 
-const MARKDOWN_HINT = "Docs and books pages are also available as Markdown at their URL plus `.md`.";
+const MARKDOWN_HINT =
+  "Docs and books pages are also available as Markdown at their URL plus `.md`.";
 
 function docsIndex(): string {
   const sections = getDocsByCategory().map(
