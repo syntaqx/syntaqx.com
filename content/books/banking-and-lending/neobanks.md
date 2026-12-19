@@ -76,11 +76,11 @@ The structure has two answers. A program can spread across several exempt banks,
 
 ### The litigation
 
-As of October 2026 the cap itself is in court:
+As of December 2026 the cap itself is in court:
 
 - **The 2023 proposal.** The Federal Reserve proposed on November 14, 2023 to lower the cap to a 14.4-cent base, 4.0 basis points and a 1.3-cent fraud adjustment, with updates every other year from issuer survey data. It was never finalized.
 - **Corner Post v. Board of Governors (D.N.D.).** On August 6, 2025 the district court held Regulation II contrary to the statute, because the Fed counted costs beyond those the Durbin Amendment allows, and vacated it, staying the vacatur pending appeal "to prevent interchange transaction fees from becoming a completely unregulated market."
-- **The Eighth Circuit.** On October 26, 2026 the court of appeals unanimously affirmed and remanded for the Fed to set a fee standard consistent with the statute's transaction-specific cost test. It set no new cap, and its decision takes effect only when the mandate issues; rehearing or a petition for certiorari can delay it. Until then, the 21-cent standard applies.
+- **The Eighth Circuit.** On October 26, 2026 the court of appeals unanimously affirmed and remanded for the Fed to set a fee standard consistent with the statute's transaction-specific cost test. It set no new cap, and its decision takes effect only when the mandate issues; rehearing or a petition for certiorari can delay it. Until then, the 21-cent standard applies. The earliest date for the mandate was mid-December 2026, and as of December 19 I found no report that it had issued ([Interchange & Pricing](/books/payments/interchange-and-pricing) tracks it).
 - **Linney's Pizza v. Board of Governors (E.D. Ky.).** The district court went the other way in September 2025 and upheld Regulation II; the Sixth Circuit heard the appeal (No. 25-6038) on October 22, 2026 and hadn't decided it. An affirmance there would split the circuits.
 
 My reading, dated October 2026: the courts are arguing over what the Fed may count, and a cap built only from transaction-specific costs is likely to be lower than 21 cents, not higher. A lower cap on covered issuers widens the exempt-bank advantage the model rests on. A system should hold interchange assumptions per bank and per period as data, as in [How to Build It](#how-to-build-it), so a new cap is a configuration change rather than a rewrite.

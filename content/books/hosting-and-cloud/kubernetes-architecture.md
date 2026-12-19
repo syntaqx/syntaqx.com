@@ -213,7 +213,7 @@ For a provider, an upgrade that crosses a removal is the most common way a manag
 
 ## Release Cadence and Support Windows
 
-Kubernetes ships three minor releases a year. KEP-2572, "Defining the Kubernetes Release Cadence," changed the cadence "from 4 down to 3 releases per year," in cycles of about 15 weeks, starting with 1.22; the release team merged it on April 23, 2021. The 1.37 cycle ran 15 weeks, from May 18, 2026 to a scheduled release on August 26, 2026; 1.38's cycle began August 31, 2026, with release planned for December 16, 2026.
+Kubernetes ships three minor releases a year. KEP-2572, "Defining the Kubernetes Release Cadence," changed the cadence "from 4 down to 3 releases per year," in cycles of about 15 weeks, starting with 1.22; the release team merged it on April 23, 2021. The 1.37 cycle ran 15 weeks, from May 18, 2026 to a scheduled release on August 26, 2026; 1.38's cycle began August 31, 2026 and it was released on December 16, 2026.
 
 Support is per minor. "Kubernetes 1.19 and newer receive approximately 1 year of patch support. Kubernetes 1.18 and older received approximately 9 months." The patch release policy spells it out as "roughly fourteen (14) months": twelve months of standard support, then two of maintenance mode, when patches are cut only for CVEs, dependency issues and critical core bugs. Patches ship roughly monthly, faster right after a minor. The project maintains release branches for "the most recent three minor releases."
 
@@ -221,12 +221,13 @@ As of October 2026 (the releases and patch-releases pages):
 
 | Minor | Latest patch on the releases page | Maintenance mode | End of life |
 | --- | --- | --- | --- |
-| 1.37 | 1.37.1 | August 28, 2027 | October 28, 2027 |
-| 1.36 | 1.36.5 | April 28, 2027 | June 28, 2027 |
-| 1.35 | 1.35.9 | December 28, 2026 | February 28, 2027 |
-| 1.34 | 1.34.12 | Since August 27, 2026 | October 27, 2026 |
+| 1.38 | 1.38.0 | December 28, 2027 | February 28, 2028 |
+| 1.37 | 1.37.4 | August 28, 2027 | October 28, 2027 |
+| 1.36 | 1.36.8 | April 28, 2027 | June 28, 2027 |
+| 1.35 | 1.35.12 | December 28, 2026 | February 28, 2027 |
+| 1.34 | 1.34.13 (final) | August 27, 2026 | October 27, 2026 |
 
-1.34 reaches end of life on October 27, 2026, which is why, as of that date, the page's prose names only 1.37, 1.36 and 1.35 while its table still lists 1.34.
+That is the page as of December 19, 2026. 1.34 is past its end of life and gets no more patches. The page's prose names only the newest three (1.38, 1.37 and 1.36) as maintained branches, but 1.35 is still inside its fourteen months until February 28, 2027. I worked out 1.38's maintenance date from the two-month rule.
 
 Fourteen months is shorter than most customers' appetite for change, and the gap between it and what customers want is a product. The providers add months beyond upstream end of life and charge for them: EKS gives 14 months of standard support and 12 of extended, 26 in all, with extended support on by default; GKE's Extended channel reaches up to 24 months from 1.27; AKS's Premium tier offers 24-month long-term support. Those offers mean the provider backports fixes to minors the community no longer patches, a real engineering cost, and their prices and terms are [Managed Kubernetes](/books/hosting-and-cloud/managed-kubernetes#extended-support)'s. Every provider ends the same way: EKS upgrades the control plane "at any time" once extended support ends, without upgrading nodes; GKE upgrades at the end of extended support regardless of blockers. The clock can be extended and priced; it can't be stopped.
 
@@ -477,7 +478,7 @@ Notes on the sketch:
 - [Kubernetes releases](https://kubernetes.io/releases/), three maintained branches, about a year of patch support from 1.19 and nine months before, the maintained releases and their end-of-life dates
 - [Kubernetes patch releases](https://kubernetes.io/releases/patch-releases/), fourteen months of support, twelve standard and two in maintenance mode, monthly cadence, maintenance and end-of-life dates per branch
 - [SIG Release: Kubernetes 1.37 release schedule](https://github.com/kubernetes/sig-release/blob/master/releases/release-1.37/README.md), cycle from May 18, 2026, release scheduled August 26, 2026, 15 weeks
-- [SIG Release: Kubernetes 1.38 release schedule](https://github.com/kubernetes/sig-release/blob/master/releases/release-1.38/README.md), cycle from August 31, 2026, release planned December 16, 2026
+- [SIG Release: Kubernetes 1.38 release schedule](https://github.com/kubernetes/sig-release/blob/master/releases/release-1.38/README.md), cycle from August 31, 2026, released December 16, 2026
 - [k3s: Cluster datastore](https://docs.k3s.io/datastore), SQLite default and single-server only, embedded etcd, external etcd, MySQL, MariaDB and PostgreSQL
 - [Kine repository](https://github.com/k3s-io/kine), an etcdshim over SQL and other backends implementing the etcd subset Kubernetes uses
 - [Kamaji repository](https://github.com/clastix/kamaji), hosted control planes as pods, `TenantControlPlane`, shared `Datastore`s, Kine backends, Apache 2.0

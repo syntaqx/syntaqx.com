@@ -278,7 +278,7 @@ The same profile serves three uses: as Test Kitchen's verifier in development, a
 
 **Habitat** was Chef's bet that the application, not the host, should carry its own automation. A Habitat package is built from a plan, includes its dependencies, and runs under the **Supervisor**, a runtime with "deployment coordination and service discovery built in," producing apps that are "immutable and atomically deployed, with self-organizing peer relationships." It arrived in 2016, the same years as Docker's rise, and lost the packaging argument to OCI images and schedulers ([From chroot to Containers](/books/hosting-and-cloud/containers) tells that history). Habitat survives inside Chef's own platform: in Chef 360, **skills** (agents that act on a node) can be "canister" skills, "A Habitat package that's installed independently and in parallel with other canisters," and the Courier Runner skill invokes the Infra Client canister to run Chef. Habitat below 2.0 reaches end of life August 31, 2027.
 
-**Chef Automate** was the commercial console: node and run visibility, compliance reporting from InSpec, and workflow, launched at ChefConf 2016 as "One platform that delivers DevOps workflow, automated compliance, and end-to-end pipeline visibility." It is deprecated November 1, 2026, with end of life November 30, 2027.
+**Chef Automate** was the commercial console: node and run visibility, compliance reporting from InSpec, and workflow, launched at ChefConf 2016 as "One platform that delivers DevOps workflow, automated compliance, and end-to-end pipeline visibility." It was deprecated November 1, 2026, with end of life November 30, 2027.
 
 ## Licensing, Chef 360 and Cinc
 
