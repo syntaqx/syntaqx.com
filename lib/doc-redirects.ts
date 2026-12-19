@@ -2,7 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 
 /** Former section folders, and the folder each became. */
-const RENAMED_SECTIONS = { fundamentals: "data-types" };
+const RENAMED_SECTIONS = { fundamentals: "data-types", telemetry: "product-analytics" };
 
 /**
  * Permanent redirects for docs and books, served by next.config.ts before

@@ -1,7 +1,7 @@
 // Experiment assignment: a hash space split into holdout, control and
 // treatment buckets; the users observed in each arm; the holdout and the
 // sample-ratio gap in detail; and the variable table with the chi-square
-// test. Embedded in content/docs/telemetry/experimentation.md.
+// test. Embedded in content/docs/product-analytics/experimentation.md.
 import { sheet, widthOf } from "../kit.mjs";
 
 // Buckets are illustrative [4]; user counts from Fabijan et al. [3].

@@ -199,11 +199,11 @@ Offline, the papers agree on log-loss-family metrics, because they measure proba
 
 The scale of a meaningful change is small. Google calls AucLoss reductions of 1% "large"; Meta notes most feature experiments move NE "by a fraction of a percentage". At that scale, noise and slice composition swamp the effect unless evaluation is done on the same examples, sliced, and repeated.
 
-Online, the test is an experiment on live traffic, and auction systems add complications to the playbook's [Experimentation](/docs/telemetry/experimentation):
+Online, the test is an experiment on live traffic, and auction systems add complications to the playbook's [Experimentation](/docs/product-analytics/experimentation):
 
 - **The auction responds.** A model that predicts higher values for one advertiser wins it more impressions and changes what every other advertiser pays. Revenue, advertiser value (conversions at their costs) and user experience metrics all move, and an offline gain can be an online loss.
-- **Budgets interfere.** Treatment and control share advertisers' budgets; a treatment that spends a budget faster leaves control less to spend, inflating the difference ([Interference and Network Effects](/docs/telemetry/experimentation#interference-and-network-effects)). Budget-split designs give each arm its own share of each budget.
-- **Guardrails are business metrics.** Calibration by slice, advertiser cost per conversion, spend rate, ad load and complaint rates gate a rollout alongside the target metric ([Guardrail Metrics](/docs/telemetry/experimentation#guardrail-metrics)).
+- **Budgets interfere.** Treatment and control share advertisers' budgets; a treatment that spends a budget faster leaves control less to spend, inflating the difference ([Interference and Network Effects](/docs/product-analytics/experimentation#interference-and-network-effects)). Budget-split designs give each arm its own share of each budget.
+- **Guardrails are business metrics.** Calibration by slice, advertiser cost per conversion, spend rate, ad load and complaint rates gate a rollout alongside the target metric ([Guardrail Metrics](/docs/product-analytics/experimentation#guardrail-metrics)).
 - **Rollback is a configuration change.** Every bid records `bid_model_version`; a model rollout is a deployment record with a traffic share, and reverting is moving the share back.
 
 ## Feedback Loops and Exploration
@@ -218,7 +218,7 @@ An ad model learns only from impressions that were shown, and impressions were s
 
 Training data is personal data assembled from many requests, so the consent and retention rules apply to it as they do to the request:
 
-- **Train only on records whose basis allows it.** The request's `ads_mode` and reasons ([Consent Management & the TCF](/books/advertising/consent-and-the-tcf)) decide whether its events may train a personalization model; `limited` requests contribute at most to contextual and aggregate models. Which TCF purposes a training use needs, and which legal basis each allows, is Consent Management & the TCF's subject. The playbook's rule is [Consent Before Collection](/docs/telemetry/consent-and-privacy#consent-before-collection).
+- **Train only on records whose basis allows it.** The request's `ads_mode` and reasons ([Consent Management & the TCF](/books/advertising/consent-and-the-tcf)) decide whether its events may train a personalization model; `limited` requests contribute at most to contextual and aggregate models. Which TCF purposes a training use needs, and which legal basis each allows, is Consent Management & the TCF's subject. The playbook's rule is [Consent Before Collection](/docs/product-analytics/consent-and-privacy#consent-before-collection).
 - **Prefer aggregates where the use allows.** Many models (pacing forecasts, floor models, contextual CTR) need no user identifier at all; build them without one.
 - **Model the unobserved instead of tracking it.** Consent mode's conversion modeling is the published pattern: observe consented journeys, estimate unconsented ones in aggregate, and keep the advertiser-specific "calibration factors" that cookieless pings make possible. The estimate is a label of known lower quality, flagged as modeled.
 - **Add differential privacy where outputs leave a trust boundary.** Clean rooms ([Data Clean Rooms](/books/advertising/data-clean-rooms), in Identity and Audiences) apply noise and privacy budgets to query results. Training with differential privacy bounds what a model can reveal about any one person in its training data, at a cost in accuracy; "Deep Learning with Differential Privacy" (Abadi and others, CCS 2016) showed deep networks can be trained "under a modest privacy budget".

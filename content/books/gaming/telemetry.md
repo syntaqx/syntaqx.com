@@ -9,7 +9,7 @@ tags = ["gaming", "telemetry", "analytics", "events", "heatmaps", "performance"]
 
 A live game is run on what it reports about itself. Designers want to know which map lane nobody walks, live ops wants to know whether the weekend event moved retention, engineers want the crash that only happens on one GPU driver, the fair play team wants the match where one player's aim never missed, and finance wants every purchase to reconcile. All of it arrives as telemetry: events emitted by clients, game servers and backend services, collected, stored and turned into numbers.
 
-The general practice is in the playbook's telemetry section: how to name and shape an event ([Event Design & Instrumentation](/docs/telemetry/event-design)), how clients and servers ship events reliably ([Collecting Events](/docs/telemetry/collection)), consent and personal data ([Consent & Privacy in Telemetry](/docs/telemetry/consent-and-privacy)), funnels and cohorts ([Product Analytics](/docs/telemetry/product-analytics)) and A/B tests ([Experimentation & A/B Testing](/docs/telemetry/experimentation)). The warehouse behind it is in [Data Pipelines & Analytics](/docs/data/data-pipelines). This chapter covers what is specific to games: what a match produces, positions and heatmaps, server tick health and crashes, replays as a data source, keeping economy events honest, the vendors, and keeping the bill proportional to the game. The metric definitions built on top (DAU, retention, ARPDAU, match quality) are in [Game Metrics](/books/gaming/game-metrics).
+The general practice is in the playbook's Product Analytics section: how to name and shape an event ([Event Design & Instrumentation](/docs/product-analytics/event-design)), how clients and servers ship events reliably ([Collecting Events](/docs/product-analytics/collection)), consent and personal data ([Consent & Privacy in Telemetry](/docs/product-analytics/consent-and-privacy)), funnels and cohorts ([Analyzing Product Data](/docs/product-analytics/analyzing-product-data)) and A/B tests ([Experimentation & A/B Testing](/docs/product-analytics/experimentation)). The warehouse behind it is in [Data Pipelines & Analytics](/docs/data/data-pipelines). This chapter covers what is specific to games: what a match produces, positions and heatmaps, server tick health and crashes, replays as a data source, keeping economy events honest, the vendors, and keeping the bill proportional to the game. The metric definitions built on top (DAU, retention, ARPDAU, match quality) are in [Game Metrics](/books/gaming/game-metrics).
 
 ## What a Game Emits
 
@@ -27,11 +27,11 @@ A game produces more kinds of telemetry than a typical application, and they dif
 | Replays and server recordings | Game server | Complete record | Esports, support, fair play, on demand | Days to months |
 | Anti-cheat signals | Client integrity layer, server | Security data | Fair play, minutes | Short, by policy |
 
-Two rules fall out of the table. **Anything that counts is recorded by the server.** A client is a program running on hardware the player controls, so a client event is a claim; the server's record of a match result, a purchase or a currency grant is the fact, and every metric that feeds rank, revenue or a penalty is computed from it. The same rule is in the general guidance ([Collecting Events](/docs/telemetry/collection)); in a game it matters more, because the client is under constant attack ([Anti-Cheat](/books/gaming/anti-cheat)). **Anti-cheat signals travel separately.** They are collected for a security purpose, retained under a different policy and read by a different team, so they get their own pipeline and access controls instead of a column in the product analytics tables.
+Two rules fall out of the table. **Anything that counts is recorded by the server.** A client is a program running on hardware the player controls, so a client event is a claim; the server's record of a match result, a purchase or a currency grant is the fact, and every metric that feeds rank, revenue or a penalty is computed from it. The same rule is in the general guidance ([Collecting Events](/docs/product-analytics/collection)); in a game it matters more, because the client is under constant attack ([Anti-Cheat](/books/gaming/anti-cheat)). **Anti-cheat signals travel separately.** They are collected for a security purpose, retained under a different policy and read by a different team, so they get their own pipeline and access controls instead of a column in the product analytics tables.
 
 ## Gameplay Events
 
-The mechanics of naming, typing and versioning events are general ([Event Design & Instrumentation](/docs/telemetry/event-design)). Games add a handful of context fields that every gameplay event needs and a web product never has:
+The mechanics of naming, typing and versioning events are general ([Event Design & Instrumentation](/docs/product-analytics/event-design)). Games add a handful of context fields that every gameplay event needs and a web product never has:
 
 - **Build.** The client or server build that emitted it (the `builds` row from the [core data model](/books/gaming/games-business)). During a patch rollout several builds are live at once, and old clients keep sending the previous version's events for days ([Patching & Content Delivery](/books/gaming/patching)), so every query that compares before and after a patch splits by build, and schemas stay readable for every build still in the field.
 - **Match, mode and map version.** A kill event without the match is noise; a position without the map version is meaningless once the map changes.
@@ -45,7 +45,7 @@ The two most used game analytics vendors show the two common shapes.
 
 **Unity Analytics** has standard events, which "cannot be edited" and mostly fire automatically, and custom events that must be defined in the dashboard first: "Events must conform to a schema that exists on the dashboard or else they are rejected as invalid." Its example custom event, `dungeonCompleted`, carries the dungeon name, time, death count, remaining health and potions used: a snapshot of the player's state at the moment the action finished.
 
-Both enforce the general rule of [no values in names](/docs/telemetry/event-design#names-object-then-action), the most common instrumentation mistake in games: weapon, map, character and level are fields, never parts of a name.
+Both enforce the general rule of [no values in names](/docs/product-analytics/event-design#names-object-then-action), the most common instrumentation mistake in games: weapon, map, character and level are fields, never parts of a name.
 
 ## Match Telemetry
 
@@ -92,7 +92,7 @@ Server processes also emit the ordinary service telemetry (logs, metrics, traces
 
 ## Sampling at Game Scale
 
-Sampling rules are general ([Sampling](/docs/telemetry/collection#sampling)): sample by unit, deterministically, record the rate on every sampled event, and serve rates as remote configuration. Games make some of them sharper.
+Sampling rules are general ([Sampling](/docs/product-analytics/collection#sampling)): sample by unit, deterministically, record the rate on every sampled event, and serve rates as remote configuration. Games make some of them sharper.
 
 **Never sample:** match results, purchases and currency movements, penalties and the evidence behind them, crash first occurrences per build, and anything a player can dispute. **Sample freely:** position streams, per-frame and per-tick performance data, verbose client debug events, and server traces for healthy matches, with head or tail sampling chosen as in [Head or Tail Sampling](/docs/observability/tracing#head-or-tail-sampling).
 
@@ -104,7 +104,7 @@ The game-specific rules:
 
 ## Players, Consent and Children
 
-Consent flows, lawful bases, pseudonymous IDs and erasure are general ([Consent & Privacy in Telemetry](/docs/telemetry/consent-and-privacy); [GDPR & Privacy Law](/docs/compliance/gdpr)), and what erasure means for a game's append-only event history is in [Erasure Against Append-Only Records](/books/gaming/saves-and-player-data#erasure-against-append-only-records). Three points are particular to games.
+Consent flows, lawful bases, pseudonymous IDs and erasure are general ([Consent & Privacy in Telemetry](/docs/product-analytics/consent-and-privacy); [GDPR & Privacy Law](/docs/compliance/gdpr)), and what erasure means for a game's append-only event history is in [Erasure Against Append-Only Records](/books/gaming/saves-and-player-data#erasure-against-append-only-records). Three points are particular to games.
 
 **Telemetry IDs are personal information for children.** Under COPPA, the device and account identifiers every telemetry SDK collects are personal information, usable without parental consent only for "support for the internal operations" of the game and never to profile a child ([COPPA in Games](/books/gaming/ratings-and-age#coppa-in-games); [Children's Privacy & Age Assurance](/docs/compliance/childrens-privacy#coppa)). For a game with child players, that is the line between crash and performance telemetry and behavioral profiling, and the pipeline enforces it by age band.
 
@@ -138,7 +138,7 @@ The vendor facts are as their documentation stated them in October 2026. The buy
 
 ## Cost Control
 
-Telemetry cost grows with players, events per player and bytes per event, and the second factor is the one teams lose control of. The general levers are in [Cost Control](/docs/telemetry/collection#cost-control); in a game, in the order I'd pull them:
+Telemetry cost grows with players, events per player and bytes per event, and the second factor is the one teams lose control of. The general levers are in [Cost Control](/docs/product-analytics/collection#cost-control); in a game, in the order I'd pull them:
 
 - **A budget per event family,** in events per player per hour, set at design review and checked in a test: a client build that emits more than its budget in an automated play session fails, the same way a build that blows its frame budget does.
 - **Aggregate on the device or server.** Histograms for frame time, counters per minute for repeated actions, one resource event per level. GameAnalytics' resource guidance is the same idea.
@@ -180,10 +180,10 @@ Every event from every emitter shares one envelope, and the event's own fields s
 
 The decisions in it:
 
-- **The emitter generates `event_id`,** so the collector can drop retries ([Retries Without Double Counting](/docs/telemetry/collection#retries-without-double-counting)).
+- **The emitter generates `event_id`,** so the collector can drop retries ([Retries Without Double Counting](/docs/product-analytics/collection#retries-without-double-counting)).
 - **`schema_version` per event name,** validated at the collector; an event that fails validation goes to a quarantine table with the reason, not to the floor, because the build that sent it is still in the field.
 - **`emitter` says whose claim it is.** Metrics that feed rank, revenue or penalties filter to `server` and `backend`.
-- **`tick` orders, `occurred_at` dates.** Inside a match, order by tick; across matches, by the server's clock, never the client's ([Two Clocks](/docs/telemetry/collection#two-clocks)).
+- **`tick` orders, `occurred_at` dates.** Inside a match, order by tick; across matches, by the server's clock, never the client's ([Two Clocks](/docs/product-analytics/collection#two-clocks)).
 - **`sample_rate` travels with the event,** so a count from sampled data can be scaled back up without knowing which rule was live that day.
 
 ### Hot or Cold

@@ -9,7 +9,7 @@ tags = ["metrics", "net-retention", "adoption", "license-utilization", "saas-man
 
 Workplace software is measured from two sides, and the two sides want different answers from the same data. The vendor wants to know whether accounts are growing: more seats, higher tiers, more products, fewer cancellations. The customer wants to know whether it's paying for seats nobody uses, whether a rollout worked, and which tools overlap. Both read activity: who signed in, who sent a message, who joined a meeting. The activity belongs to employees of the vendor's customer, which makes the line between an adoption dashboard and employee surveillance a design decision the vendor makes and the customer's admin enforces.
 
-This chapter covers the metrics vendors report in filings and what their definitions actually count, the activity metrics a product team uses internally, the adoption and usage reports vendors give customer admins, license utilization and reclaim, and SaaS management tools that measure across vendors. It adds metric definitions, aggregated activity and license reclaim candidates to the [core data model](/books/workplace-and-collaboration/workplace-business#the-core-data-model). The general mechanics are in the playbook's [Product Analytics](/docs/telemetry/product-analytics) and, for infrastructure providers, [Operating Metrics](/books/hosting-and-cloud/operating-metrics). How admins can and can't use activity data about individuals is the subject of [Employee Monitoring & Privacy](/books/workplace-and-collaboration/employee-monitoring-and-privacy); this chapter keeps to metrics.
+This chapter covers the metrics vendors report in filings and what their definitions actually count, the activity metrics a product team uses internally, the adoption and usage reports vendors give customer admins, license utilization and reclaim, and SaaS management tools that measure across vendors. It adds metric definitions, aggregated activity and license reclaim candidates to the [core data model](/books/workplace-and-collaboration/workplace-business#the-core-data-model). The general mechanics are in the playbook's [Analyzing Product Data](/docs/product-analytics/analyzing-product-data) and, for infrastructure providers, [Operating Metrics](/books/hosting-and-cloud/operating-metrics). How admins can and can't use activity data about individuals is the subject of [Employee Monitoring & Privacy](/books/workplace-and-collaboration/employee-monitoring-and-privacy); this chapter keeps to metrics.
 
 ## How the Platforms Do It
 
@@ -44,7 +44,7 @@ What the vendor metrics miss: whether the product is the system of record for th
 
 ## Product Metrics Inside the Vendor
 
-A product team runs on activity metrics computed per workspace and per member, with definitions that live in code ([Metric Definitions as Code](/docs/telemetry/product-analytics#metric-definitions-as-code)):
+A product team runs on activity metrics computed per workspace and per member, with definitions that live in code ([Metric Definitions as Code](/docs/product-analytics/analyzing-product-data#metric-definitions-as-code)):
 
 - **Activation.** The point at which a new workspace works for its team: a threshold of members, messages or items, integrations connected, within a window. It predicts paid conversion and retention, and it's specific to each product.
 - **Workspace health.** Active members as a share of members, breadth across channels or projects, admins active, integrations in use, support tickets. Customer success teams use it to find accounts at risk before renewal.
@@ -52,7 +52,7 @@ A product team runs on activity metrics computed per workspace and per member, w
 - **Feature adoption.** Use of the features that justify the tier (SSO configured, retention set, audit log exported, AI used), which tells the vendor whether an enterprise customer is getting what it pays for.
 - **Expansion signals.** Domain spread and plan limits, used for sales ([Expansion Signals and Sales Assist](/books/workplace-and-collaboration/selling-to-enterprises#expansion-signals-and-sales-assist)).
 
-The privacy rule for all of these: computed from metadata and events, never from content, and aggregated before anyone outside the product's data team sees them. The vendor is a processor of the customer's employees' data; its own analytics must stay within what its terms and the customer's DPA allow ([Consent and Privacy](/docs/telemetry/consent-and-privacy)).
+The privacy rule for all of these: computed from metadata and events, never from content, and aggregated before anyone outside the product's data team sees them. The vendor is a processor of the customer's employees' data; its own analytics must stay within what its terms and the customer's DPA allow ([Consent and Privacy](/docs/product-analytics/consent-and-privacy)).
 
 ## Adoption Reports for the Customer
 

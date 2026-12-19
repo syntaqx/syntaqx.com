@@ -136,7 +136,7 @@ Every service exports RED for inbound requests and for each dependency it calls 
 
 Request metrics say the service is up; business metrics say it's working. Orders per minute, sign-ups completed, authorization rate by processor, messages delivered within the promise, jobs stuck in `pending`: each shows trouble that never produces an error, like a broken checkout button that sends no request, or a processor declining everything with a healthy `200`.
 
-- **Emit them from the service, as metrics,** beside the technical ones, with the same instruments and label discipline. A daily warehouse report is analytics; a counter on the hot path is monitoring ([Product Analytics](/docs/telemetry/product-analytics) covers the other side).
+- **Emit them from the service, as metrics,** beside the technical ones, with the same instruments and label discipline. A daily warehouse report is analytics; a counter on the hot path is monitoring ([Analyzing Product Data](/docs/product-analytics/analyzing-product-data) covers the other side).
 - **Alert on the rate against its own past.** Orders per minute has a daily shape; "30% below the same hour last week" catches a silent failure no error rate will.
 - **Put them on the service's dashboard,** below the golden signals ([Dashboards & Alerts](/docs/observability/dashboards-and-alerts)).
 

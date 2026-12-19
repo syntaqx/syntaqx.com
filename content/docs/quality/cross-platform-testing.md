@@ -46,7 +46,7 @@ My default: component tests for every state of the design system and shared comp
 
 You can't test every browser, and testing only your own is negligent. Build the matrix from data.
 
-- **Start from real usage.** Pull browser, OS, device class and viewport from your [product analytics](/docs/telemetry/product-analytics), weighted by sessions and, if different, by revenue or key conversions. A browser with 2% of sessions and 10% of purchases is not a 2% browser. Global market-share tables are a fallback before launch.
+- **Start from real usage.** Pull browser, OS, device class and viewport from your [product analytics](/docs/product-analytics/analyzing-product-data), weighted by sessions and, if different, by revenue or key conversions. A browser with 2% of sessions and 10% of purchases is not a 2% browser. Global market-share tables are a fallback before launch.
 - **Test engines, not brands.** Chrome, Edge, Opera and Samsung Internet are Chromium; Safari is WebKit; Firefox is Gecko. Three engines cover most behavior differences, which is why Playwright tests [Chromium, Firefox and WebKit](https://playwright.dev/docs/browsers). Its WebKit build tracks upstream WebKit rather than shipping Safari, so a small real-Safari pass still belongs in the matrix.
 - **iOS is its own case.** App Store [guideline 2.5.6](https://developer.apple.com/app-store/review/guidelines/#2.5.6) requires iOS browsers to use WebKit, with entitlements for alternative engines only in specific regions. Chrome on an iPhone mostly renders like Safari, not like Chrome on Android.
 - **Write the matrix down,** with tiers, and revisit it quarterly from the same analytics. Unmaintained, it drifts to browsers nobody uses and skips the ones they do.

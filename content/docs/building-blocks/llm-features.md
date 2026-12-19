@@ -128,7 +128,7 @@ A prompt edit, a model upgrade, a new retrieval setting: each changes what users
 - **Grade in code wherever possible.** Exact match on categories, field-level accuracy on extraction, citation validity, schema validity, length limits. Cheap, deterministic and fast enough for every change.
 - **LLM-as-judge for what code can't grade,** with care. The study that popularized it found strong judges reach "over 80% agreement" with human preferences, and also documented "position, verbosity, and self-enhancement biases, as well as limited reasoning ability." So: grade against a rubric with specific criteria rather than "which is better," randomize or swap order in pairwise comparisons, avoid letting a model judge its own family's output where possible, and calibrate the judge against a few hundred human-labeled examples before trusting it. Recalibrate when the judge model changes.
 - **Regression in CI.** Prompt and routing changes run the eval suite and fail on a drop beyond a set tolerance. Models aren't deterministic, so compare rates across the set, not single outputs, and run it enough times to know your noise.
-- **Online, measure what users do.** Accept, edit and discard rates on drafts; re-routing rate on classifications; corrections to extracted fields. A prompt change that should help is an A/B test with guardrail metrics ([Experimentation](/docs/telemetry/experimentation#guardrail-metrics)).
+- **Online, measure what users do.** Accept, edit and discard rates on drafts; re-routing rate on classifications; corrections to extracted fields. A prompt change that should help is an A/B test with guardrail metrics ([Experimentation](/docs/product-analytics/experimentation#guardrail-metrics)).
 
 ## Prompts Are Versioned Code
 

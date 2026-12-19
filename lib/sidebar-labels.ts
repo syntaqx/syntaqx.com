@@ -7,7 +7,7 @@ export const SIDEBAR_LABELS: Record<string, string> = {
   // Docs categories
   "Common Data Types": "Data Types",
   "Requests & Responses": "Requests",
-  "Telemetry & Analytics": "Telemetry",
+  "Product Analytics": "Analytics",
 
   // Book parts
   "Abuse, Trust and the Law": "Abuse and Law",

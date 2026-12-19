@@ -5,6 +5,7 @@ export default function DocsLayout({ children }: { children: React.ReactNode }) 
   // Only what the sidebar shows crosses to the client, not each doc's text.
   const categories = getDocsByCategory().map((category) => ({
     name: category.name,
+    band: category.band,
     docs: category.docs.map(({ slug, navTitle, part }) => ({ slug, navTitle, part })),
   }));
 

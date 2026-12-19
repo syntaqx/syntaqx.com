@@ -104,7 +104,7 @@ So for each candidate solution I list its assumptions by type, pick the ones tha
 
 | Type | Example assumption | Cheapest test I'd reach for |
 | --- | --- | --- |
-| Desirability | Account managers send the report to clients every month | Ask about the last three months in interviews; check how often the current export runs in [product analytics](/docs/telemetry/product-analytics) |
+| Desirability | Account managers send the report to clients every month | Ask about the last three months in interviews; check how often the current export runs in [product analytics](/docs/product-analytics/analyzing-product-data) |
 | Usability | They'll find the share option without being told | Five-person usability test on a clickable prototype |
 | Feasibility | The totals can be computed from existing invoice data in under a second | An engineer spikes the query against production-shaped data |
 | Viability | Sharing doesn't need a seat license, so it won't cannibalize sales | A conversation with whoever owns pricing, before building |
@@ -120,7 +120,7 @@ A fake door (or painted door) goes furthest for desirability: a real entry point
 
 - **Tell them immediately and plainly.** The page behind the door says the feature isn't built yet, that their click helps decide whether to build it, and offers a way to hear when it ships. No fake loading screen, no error pretending to be a bug.
 - **Never charge, and never collect anything you wouldn't otherwise.** A fake door on a paid upgrade that takes card details is a dark pattern, not a test.
-- **Small exposure, short duration.** A sample, for days, not everyone for a quarter. The same [experimentation](/docs/telemetry/experimentation#ethics-and-consent) rules apply as for any test on live users.
+- **Small exposure, short duration.** A sample, for days, not everyone for a quarter. The same [experimentation](/docs/product-analytics/experimentation#ethics-and-consent) rules apply as for any test on live users.
 - **Clicks are not commitment.** A click says the label was interesting. Follow up with a few clickers before reading demand into it.
 
 The closest independent standard is research ethics on deception, not product practice. The American Psychological Association's Ethics Code (Standard 8.07) allows a deceptive study only when its value justifies it and "effective nondeceptive alternative procedures are not feasible," and requires explaining the deception to participants "as early as is feasible" and letting them withdraw their data. A fake door is not a study under that code, but the same tests apply: is there an honest way to learn this, and does the person find out right away. I don't know of a standard written for fake-door tests specifically; the published guidance is mostly from vendors who sell experimentation tools, so the rules above are my own floor. <!-- source-gap: fake-door-ethics | missing | no independent standard or research on fake-door test ethics specifically, only vendor guidance; nearest is general research-deception ethics (APA 8.07) | closes with: an academic, regulator or professional-body publication on painted-door tests | checked: 2026-12-14 -->
@@ -150,9 +150,9 @@ What I don't: asking people to predict their behavior ("would you use...?"), to 
 The cheapest discovery is reading what customers already wrote and did.
 
 - **Support tickets** are unprompted problem reports in the customer's own words. Tagged consistently ([Customer Support](/docs/operations/customer-support#classify-route-answer)), they show which problems recur, for whom, and how often. Read a week of raw tickets now and then, not just tag counts; counts flatten the stories.
-- **[Product analytics](/docs/telemetry/product-analytics)** shows behavior at scale: where people drop out of a [funnel](/docs/telemetry/product-analytics#funnels), which features retained cohorts use, which nobody touches. It says what and where, never why.
+- **[Product analytics](/docs/product-analytics/analyzing-product-data)** shows behavior at scale: where people drop out of a [funnel](/docs/product-analytics/analyzing-product-data#funnels), which features retained cohorts use, which nobody touches. It says what and where, never why.
 
-Let each point at the other. Analytics shows most people abandon a setup step; interviews with a few find out why; a ticket count says how many complained; an [experiment](/docs/telemetry/experimentation) checks whether the fix moved the number. Any one alone misleads.
+Let each point at the other. Analytics shows most people abandon a setup step; interviews with a few find out why; a ticket count says how many complained; an [experiment](/docs/product-analytics/experimentation) checks whether the fix moved the number. Any one alone misleads.
 
 ## Research Ops on a Small Team
 

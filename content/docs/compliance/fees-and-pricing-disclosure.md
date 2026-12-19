@@ -9,7 +9,7 @@ tags = ["compliance", "pricing", "fees", "junk-fees", "dark-patterns", "consumer
 
 A concert ticket, a vacation rental, a grocery delivery and an apartment listing all advertise a number, and the law increasingly says that number has to be the price. US federal law requires it for tickets and short-term lodging, a growing list of states require it for nearly everything, and the EU has required a tax-inclusive total for years. The same laws and regulators also police the checkout around the number: pre-checked add-ons, fake countdowns and a "no" button that's hard to find.
 
-This page covers how to show prices and fees lawfully and how to build a system that can prove it did. Automatic renewal, trials and cancellation are in [The Law of Automatic Renewal](/docs/money/subscriptions#the-law-of-automatic-renewal); computing tax is [Sales Tax & VAT](/docs/money/sales-tax); privacy choices beyond the consent rules below are [US State Privacy Laws](/docs/compliance/us-state-privacy) and [Consent & Privacy](/docs/telemetry/consent-and-privacy). Card surcharges have their own network rules, in the Payments volume's [Surcharging & Fees](/books/payments/surcharging-and-fees). I'm not a lawyer, and this isn't legal advice: which rules reach your prices depends on what you sell and where, and the area is moving fast, so involve counsel.
+This page covers how to show prices and fees lawfully and how to build a system that can prove it did. Automatic renewal, trials and cancellation are in [The Law of Automatic Renewal](/docs/money/subscriptions#the-law-of-automatic-renewal); computing tax is [Sales Tax & VAT](/docs/money/sales-tax); privacy choices beyond the consent rules below are [US State Privacy Laws](/docs/compliance/us-state-privacy) and [Consent & Privacy](/docs/product-analytics/consent-and-privacy). Card surcharges have their own network rules, in the Payments volume's [Surcharging & Fees](/books/payments/surcharging-and-fees). I'm not a lawyer, and this isn't legal advice: which rules reach your prices depends on what you sell and where, and the area is moving fast, so involve counsel.
 
 ## One Rule Under Many Laws
 
@@ -123,7 +123,7 @@ My rules for any screen that changes money or consent:
 - **Decline is as easy as accept.** Same size, same weight, same number of steps, with a neutral label. [Interface Writing](/docs/frontend/interface-writing#buttons-say-what-they-do) covers labels that say what they do.
 - **Urgency and scarcity come from data.** A countdown reads a real deadline and a stock badge reads inventory. If the data isn't there, the badge isn't either.
 - **The total is the visual anchor.** No subtotal styled louder than the total, and no fees in a tooltip.
-- **Experiments can't win by confusing people.** Test checkout and consent variants with a guardrail for complaints, refunds and chargebacks, and keep the variants ([Experimentation](/docs/telemetry/experimentation#ethics-and-consent)). The FTC report's example is Credit Karma, which per the FTC's complaint chose an allegedly false "pre-approved" claim because A/B testing showed it got more clicks.
+- **Experiments can't win by confusing people.** Test checkout and consent variants with a guardrail for complaints, refunds and chargebacks, and keep the variants ([Experimentation](/docs/product-analytics/experimentation#ethics-and-consent)). The FTC report's example is Credit Karma, which per the FTC's complaint chose an allegedly false "pre-approved" claim because A/B testing showed it got more clicks.
 
 ## Fees as Data
 

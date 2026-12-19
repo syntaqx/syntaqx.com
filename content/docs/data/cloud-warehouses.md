@@ -155,7 +155,7 @@ All three store schemaless JSON, which is how event payloads usually arrive:
 - **BigQuery** has a `JSON` type that encodes each field individually ([BigQuery: Working with JSON data](https://docs.cloud.google.com/bigquery/docs/json-data)), and nested `STRUCT` and repeated `ARRAY` columns. Google's guidance is that "BigQuery performs best when your data is denormalized," with nested and repeated fields keeping relationships without join cost ([BigQuery: Nested and repeated fields](https://docs.cloud.google.com/bigquery/docs/nested-repeated)).
 - **Redshift** has `SUPER`, up to 16 MB per value, navigated with PartiQL ([AWS: SUPER type](https://docs.aws.amazon.com/redshift/latest/dg/r_SUPER_type.html)).
 
-Raw JSON is fine for exploration and slow and fragile for anything daily. My rule: land the payload whole, then promote every field a model or dashboard uses into a typed column in staging, so a producer renaming a key breaks one tested model, not every report ([Event Design](/docs/telemetry/event-design)).
+Raw JSON is fine for exploration and slow and fragile for anything daily. My rule: land the payload whole, then promote every field a model or dashboard uses into a typed column in staging, so a producer renaming a key breaks one tested model, not every report ([Event Design](/docs/product-analytics/event-design)).
 
 ## Storage, Recovery Windows and Clones
 

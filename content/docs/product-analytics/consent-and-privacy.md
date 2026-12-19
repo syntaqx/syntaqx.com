@@ -2,9 +2,10 @@
 title = "Consent & Privacy in Telemetry"
 nav_title = "Consent & Privacy"
 description = "Analytics within the rules: consent before device storage, gating SDKs, opt-out signals like GPC, minors, minimizing, pseudonymous IDs, retention and deletion."
-category = "Telemetry & Analytics"
+category = "Product Analytics"
 order = 1253
 tags = ["telemetry", "analytics", "privacy", "consent", "gdpr", "ccpa"]
+aliases = ["telemetry/consent-and-privacy"]
 +++
 
 Analytics is where products most often collect personal data nobody decided to collect. An SDK added for one funnel sets an identifier on every visitor before the cookie banner renders. A page URL carries an email address in its query string into every event. A support tool's session replay records a bank customer typing their account number. A game's analytics SDK sends a nine-year-old player's device ID to an ad network. Each was one line of code, and each is the kind of thing regulators write about.
@@ -77,7 +78,7 @@ California's Opt Me Out Act (AB 566), signed October 8, 2025, requires browsers 
 In a pipeline that means:
 
 - **Read GPC at the edge** (the header on the first request, the JavaScript property in the SDK) and record it in the consent ledger as an opt-out of sale and sharing for that anonymous ID, and for the user ID once linked.
-- **Apply it to the profile, not just the session.** Identity stitching ([Event Design & Instrumentation](/docs/telemetry/event-design#identity)) is how an opt-out on one browser reaches the pseudonymous profile and the account.
+- **Apply it to the profile, not just the session.** Identity stitching ([Event Design & Instrumentation](/docs/product-analytics/event-design#identity)) is how an opt-out on one browser reaches the pseudonymous profile and the account.
 - **Don't treat a missing signal as a new consent.** The regulations say that where the consumer is known, the signal's later absence isn't consent to opt back in, and the Attorney General's page says businesses must wait at least 12 months before asking someone who opted out to opt back in.
 
 ## Minors
@@ -94,7 +95,7 @@ The engineering consequence is a **restricted mode** triggered by whatever age s
 
 The cheapest privacy control is the field you never collected. Data minimization is a GDPR principle ([Data Retention & Deletion](/docs/building-blocks/data-retention)), and in telemetry it's mostly defaults in the SDK wrapper and the collector:
 
-- **No direct identifiers in events.** The user is an opaque user ID ([Event Design & Instrumentation](/docs/telemetry/event-design#properties-and-context)); names, emails and phone numbers stay in the systems that need them.
+- **No direct identifiers in events.** The user is an opaque user ID ([Event Design & Instrumentation](/docs/product-analytics/event-design#properties-and-context)); names, emails and phone numbers stay in the systems that need them.
 - **Strip URLs.** Query strings and fragments carry tokens, emails and search terms. Send the route template (`/orders/{id}`) or an allow-listed set of parameters, never the raw URL.
 - **No free text by default.** Search queries, form contents and support messages are opted in per event with a stated purpose, or not collected.
 - **Truncate IP addresses at the collector,** after deriving any coarse location or bot signal you need. The CNIL's condition (drop the last byte) is a reasonable floor.
@@ -134,7 +135,7 @@ An erasure request ([GDPR & Privacy](/docs/compliance/gdpr#data-subject-rights))
 
 **Suppress, then delete.** Vendor deletion APIs are asynchronous and don't stop new data. Segment's regulations distinguish suppressing a user ID (new events "blocked at the API") from deleting what's stored, offer a combined `SUPPRESS_WITH_DELETE` that also forwards to destinations supporting programmatic deletion, and set a 30-day SLA for its own stores while not guaranteeing the timing for warehouses and destinations. Amplitude's User Privacy API processes deletions "within 30 days," but "running a deletion job for a user doesn't block new events for that user," and data still in a connected warehouse may be reingested on the next sync. So the order is: stop collection and forwarding for the person, delete in your own stores (the source of any re-sync), then call each vendor's deletion API and record the job.
 
-**Device mode escapes server-side controls.** Segment notes that destinations loaded in the browser bypass its suppression; vendors you send to directly from the client need their own deletion call and consent gate. Fewer device-mode tools is a privacy feature as much as a performance one ([Collecting Events](/docs/telemetry/collection#server-side-tracking-and-cdps)).
+**Device mode escapes server-side controls.** Segment notes that destinations loaded in the browser bypass its suppression; vendors you send to directly from the client need their own deletion call and consent gate. Fewer device-mode tools is a privacy feature as much as a performance one ([Collecting Events](/docs/product-analytics/collection#server-side-tracking-and-cdps)).
 
 Keep proof (the request, each system called, each job ID and its completion) without keeping the deleted data. And keep a keyed hash of the user ID on a suppression list, so a stale import or a replay doesn't bring the person back.
 

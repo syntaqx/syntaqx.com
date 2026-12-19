@@ -2,7 +2,7 @@
 title = "Personal Names"
 description = "Names as people write them: one full-name field and a name to call them, legal parts only when a document needs them, no character rules, and careful matching."
 category = "Common Data Types"
-order = 105
+order = 265
 tags = ["names", "data-modeling", "unicode", "forms", "internationalization", "privacy"]
 aliases = ["fundamentals/personal-names"]
 +++

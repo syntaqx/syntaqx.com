@@ -33,7 +33,7 @@ This page covers request IDs, how the signals connect, and the cardinality rule 
 | [Frontend & Synthetic Monitoring](/docs/observability/frontend-and-synthetic) | Real-user monitoring and checks that run when no user is there |
 | [Dashboards & Alerts](/docs/observability/dashboards-and-alerts) | What goes on a dashboard and what is allowed to page |
 
-Reliability targets and burn-rate alerts are in [SLOs & Error Budgets](/docs/operations/slos); what happens after a page is [On-Call](/docs/operations/on-call) and [Incidents & Postmortems](/docs/operations/incident-response). The vendor market and how each platform meters usage is the Hosting & Cloud book's [Observability Platforms](/books/hosting-and-cloud/observability-platforms). Product events (what a person did, not what the system did) are [Telemetry & Analytics](/docs/telemetry/event-design).
+Reliability targets and burn-rate alerts are in [SLOs & Error Budgets](/docs/operations/slos); what happens after a page is [On-Call](/docs/operations/on-call) and [Incidents & Postmortems](/docs/operations/incident-response). The vendor market and how each platform meters usage is the Hosting & Cloud book's [Observability Platforms](/books/hosting-and-cloud/observability-platforms). Product events (what a person did, not what the system did) are [Product Analytics](/docs/product-analytics/event-design).
 
 ## Request IDs
 

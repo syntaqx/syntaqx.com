@@ -2,7 +2,7 @@
 title = "Hiring & Interviews"
 description = "Hiring engineers on evidence: define the bar first, structured interviews with rubrics, work samples over puzzles, and independent feedback before debriefs."
 category = "Leadership"
-order = 1301
+order = 141
 tags = ["leadership", "hiring", "interviews", "process"]
 +++
 

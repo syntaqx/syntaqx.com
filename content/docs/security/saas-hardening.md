@@ -4,7 +4,7 @@ nav_title = "SaaS Hardening"
 description = "Hardening the SaaS a small company runs on: GitHub organization settings, Google Workspace and Microsoft 365 against CISA SCuBA, chat and the identity provider."
 category = "Security"
 part = "Company & Vendors"
-order = 721
+order = 842
 tags = ["security", "saas", "github", "google-workspace", "microsoft-365"]
 +++
 

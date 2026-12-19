@@ -59,13 +59,13 @@ A beta with no path to GA becomes permanent: customers depend on it in productio
 
 ## Ask the Right Questions at Each Stage
 
-Early users are the best source of problems and a poor source of solutions ([Customers Name Problems, Not Solutions](/docs/product/problem-statements#customers-name-problems-not-solutions)). Ask alpha users whether it solves the problem at all. Ask beta users where it breaks, what's confusing, and what they still do some other way. By GA, the questions belong to [product analytics](/docs/telemetry/product-analytics): who uses it, how often, and whether the promised outcome moved.
+Early users are the best source of problems and a poor source of solutions ([Customers Name Problems, Not Solutions](/docs/product/problem-statements#customers-name-problems-not-solutions)). Ask alpha users whether it solves the problem at all. Ask beta users where it breaks, what's confusing, and what they still do some other way. By GA, the questions belong to [product analytics](/docs/product-analytics/analyzing-product-data): who uses it, how often, and whether the promised outcome moved.
 
 ## Retiring a Feature
 
 GA isn't the last stage. Every feature costs something to keep (support, security patches, a branch in every test plan), and the ones that stopped earning their place should leave on purpose, with the same care as a launch.
 
-- **Start from usage evidence.** [Product analytics](/docs/telemetry/product-analytics) says who still uses it, how often and for what; count accounts, not just events, because a feature few touch can be central to one large customer. Add its support tickets and running cost.
+- **Start from usage evidence.** [Product analytics](/docs/product-analytics/analyzing-product-data) says who still uses it, how often and for what; count accounts, not just events, because a feature few touch can be central to one large customer. Add its support tickets and running cost.
 - **Write the decision down:** what's going, why, the evidence, what users should do instead, who decided, and the dates ([Decisions & Design Docs](/docs/development/design-docs)). Support and sales will be asked about it for months.
 - **Announce with dates.** A deprecation date, a removal date, and where to go instead, told to the people who use it (an in-product notice targeted from usage data, email, the changelog), not just posted somewhere. For APIs, also send the `Deprecation` and `Sunset` headers, at least 30 days apart ([Versioning & Deprecation](/docs/api-design/versioning#deprecation-headers)).
 - **Help people move.** A replacement, a data export, or a migration tool, and direct contact with the heaviest users. Nothing is deprecated until its replacement exists, if there's meant to be one.

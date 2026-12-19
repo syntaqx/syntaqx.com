@@ -2,12 +2,13 @@
 title = "Experimentation & A/B Testing"
 nav_title = "Experimentation"
 description = "Running A/B tests you can trust: units and hashing, sample size, peeking and sequential tests, sample ratio checks, guardrails, CUPED, interference and ethics."
-category = "Telemetry & Analytics"
+category = "Product Analytics"
 order = 1255
 tags = ["experimentation", "ab-testing", "statistics", "feature-flags", "analytics", "telemetry"]
+aliases = ["telemetry/experimentation"]
 +++
 
-[Product analytics](/docs/telemetry/product-analytics) can show that users of a feature retain better, not that the feature is why. A controlled experiment can: assign units at random to the current experience (control) or a change (treatment), and the change is the only systematic difference between groups. A broken experiment still produces a confident-looking p-value, so it's easy to get quietly wrong.
+[Product analytics](/docs/product-analytics/analyzing-product-data) can show that users of a feature retain better, not that the feature is why. A controlled experiment can: assign units at random to the current experience (control) or a change (treatment), and the change is the only systematic difference between groups. A broken experiment still produces a confident-looking p-value, so it's easy to get quietly wrong.
 
 Most of the work isn't statistics: sticky assignment, exposure logged where the decision happens, a sample size fixed up front, and reading the result only when the design says so. The mechanics are the same for a SaaS app, a store, a multiplayer game, a field service marketplace and a banking app.
 
@@ -205,7 +206,7 @@ My rules:
 - **Review before running** anything that tests prices, fees, cancellation flows, consent prompts, health or financial decisions, or emotional state. A short written review from outside the team is enough for most; some need legal.
 - **Never test whether a deceptive claim converts better.** If one variant would be unacceptable to ship, it is unacceptable to test.
 - **Don't experiment on the vulnerable by default.** Exclude known minors, accounts in collections or hardship programs, and users in safety-related flows unless the experiment exists to help them.
-- **Consent prompts are not a conversion funnel.** Testing cookie or tracking prompt wording to raise acceptance is the pattern the FTC report describes. The [GDPR](/docs/compliance/gdpr) and the [consent rules for telemetry](/docs/telemetry/consent-and-privacy) apply to experiment data like any other.
+- **Consent prompts are not a conversion funnel.** Testing cookie or tracking prompt wording to raise acceptance is the pattern the FTC report describes. The [GDPR](/docs/compliance/gdpr) and the [consent rules for telemetry](/docs/product-analytics/consent-and-privacy) apply to experiment data like any other.
 - **Fairness can be the product.** Players on one ranked ladder under different rules, or drivers paid under different formulas, is a fairness problem before a statistics problem.
 
 ## Checklist

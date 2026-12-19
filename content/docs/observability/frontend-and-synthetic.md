@@ -18,7 +18,7 @@ Server-side telemetry starts when a request arrives. It misses the page that too
 
 ## Real-User Monitoring
 
-Real-user monitoring (RUM) measures each page view in the visitor's browser and sends the numbers home. The Core Web Vitals targets belong to [Web Performance](/docs/frontend/web-performance#targets-core-web-vitals); getting events off a device that's closing the tab belongs to [Collecting Events](/docs/telemetry/collection#web-and-mobile-constraints). This section is where the two meet.
+Real-user monitoring (RUM) measures each page view in the visitor's browser and sends the numbers home. The Core Web Vitals targets belong to [Web Performance](/docs/frontend/web-performance#targets-core-web-vitals); getting events off a device that's closing the tab belongs to [Collecting Events](/docs/product-analytics/collection#web-and-mobile-constraints). This section is where the two meet.
 
 ### Field Data, Not Lab Data
 
@@ -68,7 +68,7 @@ addEventListener("visibilitychange", () => {
 
 ### Sampling and Volume
 
-Vitals are one small beacon per page view; most sites can keep all of them. A high-traffic site can sample by session, deterministically, recording the rate ([Collecting Events](/docs/telemetry/collection#sampling)). Percentiles survive uniform sampling; small segments (a new browser version, one country) don't, so keep those at full rate. Send beacons to a [Collector](/docs/observability/collector) or a thin first-party endpoint in front of one, not a third-party host that ad blockers drop.
+Vitals are one small beacon per page view; most sites can keep all of them. A high-traffic site can sample by session, deterministically, recording the rate ([Collecting Events](/docs/product-analytics/collection#sampling)). Percentiles survive uniform sampling; small segments (a new browser version, one country) don't, so keep those at full rate. Send beacons to a [Collector](/docs/observability/collector) or a thin first-party endpoint in front of one, not a third-party host that ad blockers drop.
 
 ### Mobile
 
@@ -100,7 +100,7 @@ A synthetic check is a script that acts like a user on a schedule: an HTTP reque
 
 - **Uptime checks** on every public entry point: the site, the API, the login page, the webhook receiver. HTTP status, a string in the body, and TLS certificate expiry.
 - **Multi-step journeys** for the paths that make money: sign in, search, add to cart, check out against a test account. A browser check catches the failed script load every uptime check would pass.
-- **API flows** that chain calls: create, read back, delete. Clean up: synthetic data that piles up becomes someone's analytics problem, so mark it as test data and exclude it ([Event Design & Instrumentation](/docs/telemetry/event-design)).
+- **API flows** that chain calls: create, read back, delete. Clean up: synthetic data that piles up becomes someone's analytics problem, so mark it as test data and exclude it ([Event Design & Instrumentation](/docs/product-analytics/event-design)).
 - **Dependencies you don't own** that your users need: the payment page, the identity provider.
 
 ### From Several Places, Alerting on Agreement

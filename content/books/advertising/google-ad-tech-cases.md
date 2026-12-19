@@ -205,7 +205,7 @@ Design notes:
 - **Adjustments are ordered amounts.** The fee, the floor comparison and any temporary CPM (dynamic allocation's stand-in price for a guaranteed line item) are recorded as signed micros in order, so `compared_cpm_micros` is the bid plus its adjustments and can be recomputed. A check in the writer that the sum matches catches an adjustment applied but not logged.
 - **Floors are per exchange with a basis.** `exchange_floors` holds a publisher's floor for each exchange and unit with gross or net basis; a uniform floor is the same value on every row, not a missing table.
 - **Exports are records.** Each export's scope, period, format version, row count and checksum are kept, so a publisher's switch to another ad server can be shown to have been supported.
-- **Retention follows the obligation.** Decision logs are large; keep them whole for the period a remedy or contract requires and sampled after, with the consent signals on the request governing any personal data in them ([Retention](/docs/telemetry/consent-and-privacy#retention)).
+- **Retention follows the obligation.** Decision logs are large; keep them whole for the period a remedy or contract requires and sampled after, with the consent signals on the request governing any personal data in them ([Retention](/docs/product-analytics/consent-and-privacy#retention)).
 
 ## Auditing
 

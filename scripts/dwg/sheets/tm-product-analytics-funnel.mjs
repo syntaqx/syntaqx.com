@@ -1,6 +1,6 @@
 // A four-step funnel for one weekly cohort: step bars to scale, step
 // conversion dimensions between them, the overall conversion and the
-// variable table. Embedded in content/docs/telemetry/product-analytics.md (Funnels).
+// variable table. Embedded in content/docs/product-analytics/analyzing-product-data.md (Funnels).
 import { sheet, widthOf } from "../kit.mjs";
 
 // Illustrative counts for one weekly cohort [1].

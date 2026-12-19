@@ -134,7 +134,7 @@ Three practices separate a deliberate value model from an accidental one:
 
 - **Calibrate the heads.** A weighted sum of probabilities only means something if each head outputs a calibrated probability. A head that is overconfident after a retrain silently raises the effective weight of its action; I check calibration per head on every model version, not just overall AUC.
 - **Normalize attention by length.** Use watch ratio, completion against same-length peers and capped loops, not raw seconds, or the value model will learn to prefer long videos for reasons that have nothing to do with the viewer.
-- **Version the weights as their own release.** Changing a weight changes what millions of people see and what thousands of creators earn. It ships through an experiment with guardrail metrics like any model ([Guardrail Metrics](/docs/telemetry/experimentation#guardrail-metrics)), and it gets its own row in `ranking_models` (below), because "when did the feed change" is a question from creators, regulators and plaintiffs.
+- **Version the weights as their own release.** Changing a weight changes what millions of people see and what thousands of creators earn. It ships through an experiment with guardrail metrics like any model ([Guardrail Metrics](/docs/product-analytics/experimentation#guardrail-metrics)), and it gets its own row in `ranking_models` (below), because "when did the feed change" is a question from creators, regulators and plaintiffs.
 
 ## Retrieval for an Interest Feed
 
@@ -197,7 +197,7 @@ Three properties keep this honest:
 - **Rounds are records.** Each round's audience, size, metrics, baseline and decision is a row, so a creator's "why did my video stop at 300 views" has an answer, and the platform can measure how often tryouts reach review, how often reviews stop them, and how long the gates take.
 - **Creators get the outcome, not the parameters.** Platforms show creators views, completion, the share of views from the For You or equivalent feed versus follows and search, and whether a video was ineligible; Instagram's trial reels show views, likes, comments and shares about 24 hours after posting and can share a trial automatically to followers if it performs well within 72 hours. Publishing the thresholds invites gaming; publishing nothing invites conspiracy theories about "shadowbans." A per-video eligibility status and traffic-source breakdown is the useful middle.
 
-A tryout is also an experiment on creators, with the [interference](/docs/telemetry/experimentation#interference-and-network-effects) that implies: changing the tryout policy changes which creators grow, which changes what everyone's feed holds next month. Creator-side holdouts and long-run supply metrics ([Supply and Creator Health](/books/user-generated-platforms/operating-metrics#supply-and-creator-health)) belong in every tryout experiment.
+A tryout is also an experiment on creators, with the [interference](/docs/product-analytics/experimentation#interference-and-network-effects) that implies: changing the tryout policy changes which creators grow, which changes what everyone's feed holds next month. Creator-side holdouts and long-run supply metrics ([Supply and Creator Health](/books/user-generated-platforms/operating-metrics#supply-and-creator-health)) belong in every tryout experiment.
 
 ## Manual Levers
 

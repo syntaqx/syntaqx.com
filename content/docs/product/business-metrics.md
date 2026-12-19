@@ -9,7 +9,7 @@ tags = ["product", "metrics", "unit-economics", "arr", "retention", "saas"]
 
 Every software business runs on the same dozen numbers: recurring revenue, how much existing customers grew or shrank, how many left, what a customer costs to win and what they're worth, and how much of each dollar is left after serving it. The names are shared and the definitions aren't. Two companies reporting "120% net retention" or "$100 million ARR" can be measuring different things, and two dashboards inside one company often are.
 
-This page defines each metric once, names the traps where definitions diverge, and shows how to compute them reproducibly from ledger and subscription data. Neighbors own the rest: recognized revenue is [Accounting & Revenue Recognition](/docs/money/accounting), product usage and cohorts are [Product Analytics](/docs/telemetry/product-analytics), cloud unit cost is [Cost & FinOps](/docs/operations/cost-and-finops), the shape of the tables underneath is [Modeling Analytical Data](/docs/data/data-modeling), and choosing which outcome to move is [Prioritization & Outcomes](/docs/product/prioritization). Engineering delivery metrics are [Measuring Engineering](/docs/leadership/measuring-engineering). Industry versions with real filings side by side are in the books, linked where they add depth.
+This page defines each metric once, names the traps where definitions diverge, and shows how to compute them reproducibly from ledger and subscription data. Neighbors own the rest: recognized revenue is [Accounting & Revenue Recognition](/docs/money/accounting), product usage and cohorts are [Analyzing Product Data](/docs/product-analytics/analyzing-product-data), cloud unit cost is [Cost & FinOps](/docs/operations/cost-and-finops), the shape of the tables underneath is [Modeling Analytical Data](/docs/data/data-modeling), and choosing which outcome to move is [Prioritization & Outcomes](/docs/product/prioritization). Engineering delivery metrics are [Measuring Engineering](/docs/leadership/measuring-engineering). Industry versions with real filings side by side are in the books, linked where they add depth.
 
 My default: every metric on this page has one written definition (unit, numerator, denominator, inclusions, clock, owner), lives in version control, is computed from the same ledger and subscription facts finance uses, and is reported next to the metric that keeps it honest: net retention beside gross, ARR beside recognized revenue, blended CAC beside paid, margin with and without pass-through.
 
@@ -114,7 +114,7 @@ Lifetime value is the most quoted metric here and the easiest to inflate. a16z d
 
 - **Revenue instead of margin.** ARPU / churn is lifetime *revenue*. Multiply by gross margin at least, or by contribution margin where variable costs are large. a16z names revenue-based LTV as a common error.
 - **Small churn, huge LTV.** 1 / churn explodes as churn approaches zero. A 1% monthly churn implies a 100-month life nobody has observed. Cap the horizon (I use 36 months for software, shorter for consumer) or don't report LTV at all.
-- **Churn isn't constant.** A single rate assumes the same loss in a customer's second month and fortieth. Cohort curves show the real shape ([Cohorts and Retention Curves](/docs/telemetry/product-analytics#cohorts-and-retention-curves)).
+- **Churn isn't constant.** A single rate assumes the same loss in a customer's second month and fortieth. Cohort curves show the real shape ([Cohorts and Retention Curves](/docs/product-analytics/analyzing-product-data#cohorts-and-retention-curves)).
 - **No discounting.** A dollar in year four is worth less than one now.
 - **Expansion projected forward.** Adding today's NRR to a five-year projection assumes expansion never slows.
 
@@ -275,7 +275,7 @@ GROUP BY b.segment;
 
 What makes the numbers reproducible:
 
-- **One definition per metric, in code,** with the unit, numerator, denominator, inclusions, clock and owner written beside it ([One Definition per Metric](/docs/data/data-pipelines#one-definition-per-metric), [Metric Definitions as Code](/docs/telemetry/product-analytics#metric-definitions-as-code)).
+- **One definition per metric, in code,** with the unit, numerator, denominator, inclusions, clock and owner written beside it ([One Definition per Metric](/docs/data/data-pipelines#one-definition-per-metric), [Metric Definitions as Code](/docs/product-analytics/analyzing-product-data#metric-definitions-as-code)).
 - **Versioned and stamped.** A definition change is a reviewed pull request with an effective date; every output row carries the version that built it ([Versions, Stamps and Frozen Periods](/docs/data/data-pipelines#versions-stamps-and-frozen-periods)).
 - **Published values frozen.** A number that went to the board stays as reported; a corrected value is a new row with a reason, and a redefinition keeps the old series beside the new one.
 - **The business date assigned once,** in the business's time zone, so the month a movement lands in doesn't depend on who ran the query ([Assign the Business Date Once](/docs/data/data-pipelines#assign-the-business-date-once)).

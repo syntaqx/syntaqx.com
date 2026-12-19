@@ -308,8 +308,8 @@ Design notes:
 - **States are history with one current row.** The partial unique index allows one open state per strategy; every transition closes the old row and opens a new one with its reason. A target or budget change writes a line item version, not a learning state.
 - **Overrides are ranged and scoped.** `bid_strategy_adjustments` rows apply to one strategy or the whole account for a time range; the controller reads the ones in force, and reporting shows them beside the day's results. Excluded data stays in reporting, as Google's does.
 - **Every bid carries its provenance.** Strategy, multiplier and predictions on the bid row let a platform recompute why it bid what it did, which is the "nominal to effective bid conversion" the MRC's auction standards ask to be reported, and the input a pacing or shading change is debugged from.
-- **The controller's own history is a log.** Multiplier changes per strategy per interval are high-volume; keep them in the same log store as bids, sampled after the dispute window ([Retention](/docs/telemetry/consent-and-privacy#retention)).
-- **Experiments on bidding are holdouts.** A new controller or model version is tested on a random share of strategies or auctions, with the assignment recorded, never by switching everyone and comparing weeks ([Holdouts](/docs/telemetry/experimentation#holdouts)).
+- **The controller's own history is a log.** Multiplier changes per strategy per interval are high-volume; keep them in the same log store as bids, sampled after the dispute window ([Retention](/docs/product-analytics/consent-and-privacy#retention)).
+- **Experiments on bidding are holdouts.** A new controller or model version is tested on a random share of strategies or auctions, with the assignment recorded, never by switching everyone and comparing weeks ([Holdouts](/docs/product-analytics/experimentation#holdouts)).
 
 ## Auditing
 

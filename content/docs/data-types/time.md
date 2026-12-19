@@ -2,7 +2,7 @@
 title = "Time & Date Formats"
 description = "RFC 3339 instants in UTC, local wall-clock times with IANA zones for future events, ISO 8601 durations, and iCalendar rules for anything recurring."
 category = "Common Data Types"
-order = 103
+order = 263
 tags = ["time", "rfc3339", "iso8601", "standards"]
 aliases = ["time", "fundamentals/time"]
 +++

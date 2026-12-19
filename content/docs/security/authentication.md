@@ -4,7 +4,7 @@ nav_title = "Authentication"
 description = "How people sign in and stay signed in: passwords per NIST, passkeys, MFA, recovery, server sessions over browser JWTs, and stopping credential stuffing."
 category = "Security"
 part = "Identity & Access"
-order = 705
+order = 826
 tags = ["security", "authentication", "sessions", "passkeys", "mfa", "jwt"]
 +++
 

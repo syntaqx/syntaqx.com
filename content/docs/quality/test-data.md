@@ -50,7 +50,7 @@ A production copy moves real people's data somewhere with weaker access controls
 
 "Masked" copies are weaker than they sound: they're usually still personal data. [Recital 26](https://gdpr-info.eu/recitals/no-26/) says pseudonymised data that could be attributed to a person with additional information is information on an identifiable person, and the [EDPB's pseudonymisation guidelines](https://www.edpb.europa.eu/our-work-tools/documents/public-consultations/2025/guidelines-012025-pseudonymisation_en) repeat that it remains personal data (still the consultation draft as of December 2026). The Court of Justice's 2025 *EDPS v SRB* judgment allows that pseudonymised data may not be personal data for a recipient who can't re-identify anyone, but a test copy isn't in that situation: the team copying holds the originals.
 
-In practice, replacing names and emails while keeping addresses, dates of birth, order histories and free-text notes leaves records easy to re-identify. Only genuinely anonymous data falls outside the GDPR, and getting there is much harder than hashing a few columns. The same applies to analytics: see [Pseudonymous Is Not Anonymous](/docs/telemetry/consent-and-privacy#pseudonymous-is-not-anonymous).
+In practice, replacing names and emails while keeping addresses, dates of birth, order histories and free-text notes leaves records easy to re-identify. Only genuinely anonymous data falls outside the GDPR, and getting there is much harder than hashing a few columns. The same applies to analytics: see [Pseudonymous Is Not Anonymous](/docs/product-analytics/consent-and-privacy#pseudonymous-is-not-anonymous).
 
 My rule: **test data is synthetic.** Generate it from the tests' factories, shaped by what production looks like (distributions, volumes, the odd edge cases support keeps seeing), never derived from production rows. When a production bug needs production-shaped data to reproduce, write a builder for that shape and add it to the seed, which also leaves a regression test.
 
@@ -90,7 +90,7 @@ Every run starts from a known state and can't see another run's data.
 [Synthetic monitoring](/docs/quality/release-readiness#testing-in-production-safely) runs real journeys in production (sign in, search, check out), so it needs test accounts there that stay out of everything that counts.
 
 - **Flag them in the data:** a dedicated internal tenant or an `is_test` attribute, set at creation and impossible to set from the public API.
-- **Exclude them at the source.** Product analytics, revenue reports, [experiments](/docs/telemetry/experimentation) and usage-based billing filter on the flag, and the dashboards say so. Excluding them by hand in every query is how one gets missed.
+- **Exclude them at the source.** Product analytics, revenue reports, [experiments](/docs/product-analytics/experimentation) and usage-based billing filter on the flag, and the dashboards say so. Excluding them by hand in every query is how one gets missed.
 - **Keep money out of it.** Synthetic checks stop before capture, or use a dedicated internal payment method with an automatic refund and an accounting code that keeps it out of revenue.
 - **Least privilege.** Test accounts are ordinary users with ordinary permissions, never admins, and their credentials are secrets like any other.
 - **Make their traffic visible.** Tag synthetic requests (a header or user agent) so [observability](/docs/observability/frontend-and-synthetic) can split them out and a synthetic-failure alert isn't diluted by real traffic.

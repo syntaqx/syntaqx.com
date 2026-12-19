@@ -71,7 +71,7 @@ An example, with illustrative numbers rather than market rates: a page requests 
 - **Fill rate** rises by adding demand (another SSP, a network as a backfill) or by lowering floors, and it reaches 100% only when the publisher accepts any price; a house ad fills everything at no revenue. A falling fill rate with a stable eCPM usually means a demand partner stopped bidding, not that the market moved.
 - **eCPM** rises with competition, viewability, audience data the buyer can use (which depends on consent and identity), and with direct deals priced above the auction.
 
-The chain also explains why a single number misleads. A publisher who removes a low-value slot loses requests but raises eCPM and viewability; a floor raised too high lifts eCPM and loses more in fill than it gains in price. My rule: report page RPM as the outcome, decompose it every day into the three factors per ad unit and demand channel, and judge any yield change on page RPM over a test window, never on eCPM alone. Running such a change as a held-out experiment is the playbook's [Experimentation](/docs/telemetry/experimentation#holdouts).
+The chain also explains why a single number misleads. A publisher who removes a low-value slot loses requests but raises eCPM and viewability; a floor raised too high lifts eCPM and loses more in fill than it gains in price. My rule: report page RPM as the outcome, decompose it every day into the three factors per ad unit and demand channel, and judge any yield change on page RPM over a test window, never on eCPM alone. Running such a change as a held-out experiment is the playbook's [Experimentation](/docs/product-analytics/experimentation#holdouts).
 
 ### Ad Density and Its Limits
 
@@ -123,7 +123,7 @@ A publisher of any size runs the same layers. Who operates each layer, the publi
 | **Supply-chain files** | ads.txt on the site (app-ads.txt for apps) listing the seller accounts allowed to sell it | [ads.txt, sellers.json & SupplyChain](/books/advertising/ads-txt-sellers-json-and-schain) |
 | **Analytics and yield reporting** | Joins traffic, ad server delivery and every partner's revenue report into page RPM by unit and channel | The publisher's warehouse, or the managed network's dashboard |
 
-The consent layer gates everything after it: no consent, no personal data to any bidder, and the impression is sold on context alone at whatever contextual buyers pay ([Consent Before Collection](/docs/telemetry/consent-and-privacy#consent-before-collection)). That is a yield factor as much as a legal one, because the same ad unit clears at different prices with and without an identifier, and the reporting below splits by consent state for that reason.
+The consent layer gates everything after it: no consent, no personal data to any bidder, and the impression is sold on context alone at whatever contextual buyers pay ([Consent Before Collection](/docs/product-analytics/consent-and-privacy#consent-before-collection)). That is a yield factor as much as a legal one, because the same ad unit clears at different prices with and without an identifier, and the reporting below splits by consent state for that reason.
 
 ### Self-Managed or Managed
 

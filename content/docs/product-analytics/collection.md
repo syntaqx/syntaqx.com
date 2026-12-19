@@ -1,12 +1,13 @@
 +++
 title = "Collecting Events"
 description = "Getting events from devices and servers to the warehouse: batching SDKs, retries with event IDs, two clocks, sampling, page lifecycle, CDPs, late data and cost."
-category = "Telemetry & Analytics"
+category = "Product Analytics"
 order = 1252
 tags = ["telemetry", "analytics", "sdk", "ingestion", "sampling", "data-pipelines"]
+aliases = ["telemetry/collection"]
 +++
 
-A well-designed event ([Event Design & Instrumentation](/docs/telemetry/event-design)) still has to reach a queryable table, and the path is hostile. A tab closes mid-request. A phone enters a tunnel, or the OS suspends the app before it sends. An ad blocker drops requests to known analytics hosts. A clock is three hours wrong. A collector deploy errors for ninety seconds and ten thousand clients retry at once. A game client sends a thousand position updates a minute and the bill arrives.
+A well-designed event ([Event Design & Instrumentation](/docs/product-analytics/event-design)) still has to reach a queryable table, and the path is hostile. A tab closes mid-request. A phone enters a tunnel, or the OS suspends the app before it sends. An ad blocker drops requests to known analytics hosts. A clock is three hours wrong. A collector deploy errors for ninety seconds and ten thousand clients retry at once. A game client sends a thousand position updates a minute and the bill arrives.
 
 None of these is rare, and each quietly biases the numbers unless collection is designed for it.
 
@@ -19,7 +20,7 @@ Every serious analytics SDK works the same way: `track()` appends to a local que
 - **Batch to the collector's limits.** Segment's HTTP API takes at most 32 KB per event and 500 KB per batch, and answers oversized payloads with `400`. Stay below the limit and split rather than fail.
 - **Bound the queue.** A device offline for a week shouldn't fill the disk. Cap by count or bytes, drop the oldest low-value events first, and report the dropped count on the next batch so the loss is visible.
 
-Unlike the [device outbox](/docs/building-blocks/offline-sync#the-device-outbox) for business commands, which must never lose an entry, an analytics queue may drop a scroll event under pressure and say so. So facts that count (orders, payments, completed jobs) come from the server ([Event Design & Instrumentation](/docs/telemetry/event-design#server-side-or-client-side)).
+Unlike the [device outbox](/docs/building-blocks/offline-sync#the-device-outbox) for business commands, which must never lose an entry, an analytics queue may drop a scroll event under pressure and say so. So facts that count (orders, payments, completed jobs) come from the server ([Event Design & Instrumentation](/docs/product-analytics/event-design#server-side-or-client-side)).
 
 ## Retries Without Double Counting
 
@@ -69,7 +70,7 @@ Mobile is stricter. iOS and Android suspend backgrounded apps and ration backgro
 
 Many web users run blockers that drop requests to well-known analytics hosts and scripts, and because blocker use varies by audience, device and country, the loss biases the data. Collecting through your own domain reduces the bias. Snowplow advises putting the collector "on the same domain as the website," changing the tracker's default request path ("many ad blockers will block this path") and renaming the tracker script. Snowplow also notes Safari can limit server-set cookie lifetimes "to a maximum of 7 days under some circumstances," even first-party ones, shortening how long an anonymous visitor is recognized.
 
-My line is firm: **first-party collection is for reliability, never for getting around a person's choice.** A blocker is not a consent signal, and routing around one removes no obligation; an SDK that needs consent needs it on your domain too ([Consent & Privacy in Telemetry](/docs/telemetry/consent-and-privacy)). For numbers that matter, the sturdier fix is from [Event Design & Instrumentation](/docs/telemetry/event-design#server-side-or-client-side): record them on the server.
+My line is firm: **first-party collection is for reliability, never for getting around a person's choice.** A blocker is not a consent signal, and routing around one removes no obligation; an SDK that needs consent needs it on your domain too ([Consent & Privacy in Telemetry](/docs/product-analytics/consent-and-privacy)). For numbers that matter, the sturdier fix is from [Event Design & Instrumentation](/docs/product-analytics/event-design#server-side-or-client-side): record them on the server.
 
 ## Server-Side Tracking and CDPs
 

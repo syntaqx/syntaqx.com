@@ -159,7 +159,7 @@ Clicks are why marketing wants a shortener. Two cautions.
 - **Count fetches, label known bots,** and report people-clicks as an estimate. Matching crawler user agents catches honest robots; security scanners running a full browser look like people.
 - **A redirect never does anything else.** Following a short link never confirms, unsubscribes, signs in or spends a token ([Links in Email](/docs/building-blocks/transactional-email#links-in-email) has the reasons).
 
-**Count without collecting.** A click counter needs the link, the time, and coarse context (country from IP, device class from user agent, referring domain). It doesn't need the full IP or a cookie; keeping them turns a counter into personal data you must justify, retain and disclose ([Product Analytics](/docs/telemetry/product-analytics)). Record clicks from a queue, off the request path, so a slow analytics store never slows the redirect.
+**Count without collecting.** A click counter needs the link, the time, and coarse context (country from IP, device class from user agent, referring domain). It doesn't need the full IP or a cookie; keeping them turns a counter into personal data you must justify, retain and disclose ([Analyzing Product Data](/docs/product-analytics/analyzing-product-data)). Record clicks from a queue, off the request path, so a slow analytics store never slows the redirect.
 
 ## Deep Links
 
