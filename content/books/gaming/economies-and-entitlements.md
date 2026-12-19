@@ -14,7 +14,7 @@ This chapter is the backend that answers "what does this account own?" It covers
 
 ## Entitlements Are the Source of Truth
 
-An **entitlement** is a record that an account has the right to something: a game, a DLC, a character, a skin, a season's battle pass, access to a beta. Everything else that looks like ownership (a loadout screen, a cached inventory, a client's local file, a platform's library) is a view, and when a view disagrees with the entitlements, the entitlements win.
+An **entitlement** is a record that an account has the right to something: a game, a DLC, a character, a skin, a season's battle pass, access to a beta. Everything else that looks like ownership (a loadout screen, a cached inventory, a client's local file, a platform's library) is a view, and when a view disagrees with the entitlements, the entitlements win. (Software subscriptions use the word for what a plan currently allows, a different model with limits and renewals: [Entitlements & Plan Limits](/docs/building-blocks/entitlements).)
 
 Entitlements are granted, never just set. Every one starts from an event with a source:
 
@@ -266,7 +266,7 @@ Money comes back out of a game's economy through refunds (the store or you agree
 The clawback is an algorithm, and it has to be the same whatever the trigger:
 
 1. **Find the grant.** The refund or void carries the store's transaction id; the entitlement and ledger transaction carry the same id as `source_ref`. Without that link, a refund can't be applied to anything.
-2. **Reverse it.** Revoke the entitlement and destroy its copies, or post a reversing ledger transaction that points at the purchase through `reverses_id`. For a partial refund, reverse that quantity, and track the remaining refundable quantity so a later partial void can't reverse more than was bought.
+2. **Reverse it** ([Undo What the Payment Caused](/docs/money/payment-states#undo-what-the-payment-caused)). Revoke the entitlement and destroy its copies, or post a reversing ledger transaction that points at the purchase through `reverses_id`. For a partial refund, reverse that quantity, and track the remaining refundable quantity so a later partial void can't reverse more than was bought.
 3. **Handle what's already gone.** If the currency was spent, apply the game's published policy: revoke what it bought (the drawing's choice), let the paid balance go negative so the next purchase repays it, or absorb the loss and record a write-off. If items were traded away, follow provenance and decide whether to unwind the trade or write off the loss. My default order is: revoke what the refunded currency bought, starting with the most recent spends; let the paid balance go negative only for the remainder that can't be revoked (an item already consumed); and never unwind a trade from an innocent counterparty, writing that loss off instead.
 4. **Record the decision** with the refund, the policy version and the actor, in the same database transaction as the reversal.
 
@@ -279,7 +279,7 @@ Every grant, revocation, spend, craft and trade is already a ledger or entitleme
 - **Support grants** carry the agent, the ticket, the reason and the approver, and agents have limits (per grant, per day, per account) above which a second person approves ([Support Access](/docs/security/support-access); [Player Support](/books/gaming/player-support)).
 - **Live-ops grants** (compensation after an outage, an event reward to everyone who logged in) run as campaigns: a reviewed definition, a dry run that counts affected accounts and total issuance, and grants keyed by campaign and account so a rerun grants nothing twice. Compensation at scale happens; Square Enix gave players seven days of compensation after Final Fantasy XIV's December 2021 login congestion.
 - **Corrections** are reversing transactions with a reason, never edits ([Amend, Don't Overwrite](/docs/building-blocks/audit-trails#amend-don-t-overwrite)).
-- **Reconciliation** runs daily: every platform report against your grants (Steam's daily `GetReport()`, Google's voided purchases), every cached balance against the sum of its entries, every ledger transaction's entries against zero. A break becomes a tracked record with an owner, as in [Payments](/docs/money/payment-states#reconciliation).
+- **Reconciliation** runs daily: every platform report against your grants (Steam's daily `GetReport()`, Google's voided purchases), every cached balance against the sum of its entries, every ledger transaction's entries against zero. A break becomes a tracked record with an owner, as in [Reconciliation](/docs/money/reconciliation#a-break-is-a-record).
 
 ## What This Means for the System You Build
 

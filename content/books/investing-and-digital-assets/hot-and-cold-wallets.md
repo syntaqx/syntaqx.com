@@ -160,7 +160,7 @@ The coverage check in [How a Crypto Exchange Works](/books/investing-and-digital
 
 The two withdrawal amounts are treated differently on purpose. The 38.20 BTC already broadcast has posted (the ledger debits on broadcast) but isn't in a block at height 925,000, so the hot wallet still shows it and it comes off the asset side. The 26.95 BTC approved or in signing hasn't posted and hasn't left, so it's in both the wallet and the customer balances (as a hold) and needs no adjustment.
 
-A difference that isn't zero becomes a break with an owner: a deposit credited twice, a sweep posted to the wrong wallet account, a recovery not yet booked, a fee posted in the wrong asset, or (the one that matters) coins that are gone. Breaks follow the core model's `recon_breaks`, with the reasoning in the Payments volume's [Breaks](/books/payments/ledger-and-reconciliation#breaks) and the Banking & Lending volume's [Daily Reconciliation](/books/banking-and-lending/program-ledgers#daily-reconciliation), which is the same discipline applied to an omnibus bank account.
+A difference that isn't zero becomes a break with an owner: a deposit credited twice, a sweep posted to the wrong wallet account, a recovery not yet booked, a fee posted in the wrong asset, or (the one that matters) coins that are gone. Breaks follow the core model's `recon_breaks`, with the reasoning in the playbook's [A Break Is a Record](/docs/money/reconciliation#a-break-is-a-record) and the Banking & Lending volume's [Daily Reconciliation](/books/banking-and-lending/program-ledgers#daily-reconciliation), which is the same discipline applied to an omnibus bank account.
 
 ## How to Build It
 

@@ -3,7 +3,7 @@ title = "Usage-Based Billing & Metering"
 nav_title = "Usage-Based Billing"
 description = "Metering events, aggregation and rating, late events and period close, credits and commitments as a ledger, spend alerts, invoice evidence, and engines."
 category = "Money"
-order = 805
+order = 806
 tags = ["payments", "billing", "metering", "usage-based", "credits", "invoicing"]
 +++
 
@@ -244,7 +244,7 @@ A surprise usage bill is a support ticket, a dispute and often a churn. Show usa
 
 - **A live usage view** per meter and dimension, with the period's estimated amount rated at the customer's actual prices. Label it an estimate and show its freshness ("as of 14:05"), because the pipeline lags and the invoice uses the closed period.
 - **Spend alerts** the customer sets: notify at 50%, 80% and 100% of a budget or of the prepaid balance. Stripe's usage alerts fire a webhook when a customer crosses a threshold. Send them on the transactional stream ([Notifications](/docs/building-blocks/notifications)), not marketing.
-- **Hard limits** where the customer asks, enforced in the product, not in billing. A cap is a [rate limit](/docs/requests/rate-limiting) or [admission](/docs/architecture/admission-control) decision at the API, from a fast counter, because a billing aggregate minutes behind lets a runaway job through. Say on the price page whether limits are soft (alert only) or hard (requests rejected), and what a rejection looks like.
+- **Hard limits** where the customer asks, enforced in the product, not in billing. A cap is a [rate limit](/docs/requests/rate-limiting) or [admission](/docs/architecture/admission-control) decision at the API, from a fast counter, because a billing aggregate minutes behind lets a runaway job through ([Counting Against a Limit](/docs/building-blocks/entitlements#counting-against-a-limit)). Say on the price page whether limits are soft (alert only) or hard (requests rejected), and what a rejection looks like.
 - **Threshold invoicing** for your own risk: bill mid-period when accrued usage passes an amount, so a new customer can't run up a month of usage on a card that will decline. Stripe's billing thresholds do this, with a documented trap: under volume tiers, a later threshold invoice can be negative because the whole quantity re-rates at a cheaper tier.
 
 Show the numbers the invoice will use, from the same meter definitions; a dashboard that counts differently guarantees disputes.

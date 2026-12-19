@@ -99,9 +99,9 @@ Customers reply to reminders: "can you come Thursday instead," "gate code is 447
 
 Review requests are the message most tied to revenue in home services, where a map listing's rating decides who gets called. ServiceTitan records the trigger and survey for each request and reports sent, delivered and clicked. Jobber triggers on job close, visit count or a paid invoice and limits requests to one per client every six months, with follow-ups. Housecall Pro sends on finish and splits customers across review sites by default.
 
-**When to ask** is a field-specific choice. Ask a one-time repair customer after the job; ask a recurring customer at milestones (the first visit, the first year), capped per period as Jobber does, never after every weekly pool visit. Never ask after a `not_completed` visit or one with an open complaint.
+**When to ask** is a field-specific choice. Ask a one-time repair customer after the job; ask a recurring customer at milestones (the first visit, the first year), capped per period as Jobber does, never after every weekly pool visit. Never ask after a `not_completed` visit, and hold the request while a complaint is open, sending it once the complaint closes.
 
-The FTC's rule on consumer reviews prohibits offering compensation or incentives conditioned on a review expressing a particular sentiment, positive or negative, and prohibits misrepresenting that the reviews you display are all or most of those submitted when you suppress some by rating. A "rate us first, and only happy customers get the Google link" flow deserves a lawyer's review before you build it. Asking every eligible customer, and offering an incentive (if any) for any honest review, is the safe design. Google's own review policy, and reviews as a lead source, are in [Direct Mail, Referrals and Reputation](/books/field-operations/marketing-and-lead-sources#direct-mail-referrals-and-reputation).
+Ask every eligible customer, never only the ones who rated you well first, and tie any incentive to leaving a review rather than to what it says. Both rules, the FTC's and Google's, are in [Ask Everyone, the Same Way](/docs/building-blocks/reviews-and-ratings#ask-everyone-the-same-way). Splitting customers across review sites is fine when the split ignores how they're expected to rate. Reviews as a lead source are in [Direct Mail, Referrals and Reputation](/books/field-operations/marketing-and-lead-sources#direct-mail-referrals-and-reputation).
 
 **Net Promoter Score** (0 to 10, percent promoters at 9 or 10 minus percent detractors at 0 to 6) is the common survey. Tie each response to the visit and technician, so a detractor creates a follow-up task for the branch manager, not just a number. Health care practices ask the same way but can't reply with anything a patient told them, which [Reviews & Reputation](/books/health-tech/reviews-and-reputation) covers.
 
@@ -150,7 +150,6 @@ Communications are evidence in TCPA suits, consumer complaints, chargebacks ("I 
 
 - [FCC 26-67: Report and Order and Further Notice of Proposed Rulemaking (PDF)](https://docs.fcc.gov/public/attachments/FCC-26-67A1.pdf), scoped revocation for informational messages and the further notice's open questions on revoke-all
 - [Cornell LII: 47 CFR 64.1200](https://www.law.cornell.edu/cfr/text/47/64.1200), the one-time confirmation text presumed within consent if sent within five minutes
-- [16 CFR 465.4](https://www.law.cornell.edu/cfr/text/16/465.4) and [16 CFR 465.7](https://www.law.cornell.edu/cfr/text/16/465.7), incentives conditioned on review sentiment and review suppression
 - [FTC: CAN-SPAM Act compliance guide](https://www.ftc.gov/business-guidance/resources/can-spam-act-compliance-guide-business), primary purpose and mixed messages
 
 **Reference**

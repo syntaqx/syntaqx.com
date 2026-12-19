@@ -3,13 +3,13 @@ title = "Automated Risk Decisions"
 description = "Rules and models that decide about people: score bands with a human middle, decision records, late labels, holdouts, error costs, fail-open or closed, appeals."
 category = "Building Blocks"
 aliases = ["architecture/risk-scoring"]
-order = 472
+order = 474
 tags = ["architecture", "risk", "fraud", "machine-learning", "decisions", "rules"]
 +++
 
 A payment declined as likely fraud, an account suspended for cheating, a sign-up held for review as a probable bot, a message hidden as spam, a loan, refund or payout delayed for a second look: each is the same machine. Signals go in, rules and a model produce a judgment, and a real person feels the decision, often without being told why. Only the signals and the law change from one domain to the next.
 
-My rule: **a score is an input, never a decision; the decision is made by code against thresholds that live in data, recorded with everything that produced it, and measured against outcomes that arrive later.** This chapter is that machine. Domain specifics: payments fraud in [Fraud & Risk](/books/payments/fraud-and-risk), content and conduct in [Trust & Safety](/docs/building-blocks/trust-and-safety), cheating in [Anti-Cheat](/books/gaming/anti-cheat#detection).
+My rule: **a score is an input, never a decision; the decision is made by code against thresholds that live in data, recorded with everything that produced it, and measured against outcomes that arrive later.** This chapter is that machine. Domain specifics: payments fraud in [Fraud & Risk](/books/payments/fraud-and-risk), content and conduct in [Trust & Safety](/docs/building-blocks/trust-and-safety), cheating in [Anti-Cheat](/books/gaming/anti-cheat#detection), and the abuse most products meet (fake signups, takeovers, promo abuse) in [Abuse & Account Takeover](/docs/building-blocks/abuse-and-account-takeover).
 
 ## Two Kinds of Error
 

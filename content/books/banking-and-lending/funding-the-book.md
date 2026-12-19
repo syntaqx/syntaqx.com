@@ -129,7 +129,7 @@ Every funder expects a monthly report and a cash remittance that agree with each
 - **Status changes:** delinquency buckets, modifications, charge-offs, bankruptcies and repurchases, by loan.
 - **Reconciliation:** beginning balance plus purchases less collections less charge-offs less repurchases equals ending balance, for the pool and for each loan, and the cash remitted equals the collections less fees.
 
-A difference of one cent between the tape and the remittance is a break someone must explain, and investors audit the servicer against its own reports. The mechanics of matching two sets of books are in [Ledger & Reconciliation](/books/payments/ledger-and-reconciliation#a-matching-engine).
+A difference of one cent between the tape and the remittance is a break someone must explain, and investors audit the servicer against its own reports. The mechanics of matching two sets of books are in [Reconciliation](/docs/money/reconciliation#match-in-passes).
 
 ## How to Build It
 

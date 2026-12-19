@@ -11,7 +11,7 @@ Electronic data interchange is how retailers, distributors, brands and warehouse
 
 The documents are simple; the integration is not. Each trading partner publishes its own implementation guide for each document (which segments, which codes, which version), each expects acknowledgments inside a deadline, each charges for mistakes, and each document is evidence in a later deduction dispute ([Deductions and Disputes](/books/commerce/wholesale-and-retail-distribution#deductions-and-disputes)).
 
-This chapter extends `documents` from [The Core Data Model](/books/commerce/commerce-business#the-core-data-model). The business loop the documents serve is [Wholesale & Retail Distribution](/books/commerce/wholesale-and-retail-distribution#the-order-to-cash-loop); warehouse messages (940, 945, 943, 944, 947) are introduced in [Integrating With a 3PL](/books/commerce/warehouses-and-3pls#integrating-with-a-3pl); receiving against ASNs from your own suppliers is [Receiving and ASNs](/books/commerce/purchasing-and-replenishment#receiving-and-asns).
+What any partner file needs, EDI or not (transport, control totals, duplicates, missing files, resends), is in the playbook's [File & Batch Exchange](/docs/building-blocks/file-exchange); this chapter is the retail X12 version. It extends `documents` from [The Core Data Model](/books/commerce/commerce-business#the-core-data-model). The business loop the documents serve is [Wholesale & Retail Distribution](/books/commerce/wholesale-and-retail-distribution#the-order-to-cash-loop); warehouse messages (940, 945, 943, 944, 947) are introduced in [Integrating With a 3PL](/books/commerce/warehouses-and-3pls#integrating-with-a-3pl); receiving against ASNs from your own suppliers is [Receiving and ASNs](/books/commerce/purchasing-and-replenishment#receiving-and-asns).
 
 ## How the Providers Do It
 
@@ -88,7 +88,7 @@ Acknowledgments come in two layers:
 - **997 or 999** (technical): the receiver's translator received the group and it parsed. A partner sends one or the other per group; the 999 adds detail against the implementation guide. Best Buy requires a 997 within 24 hours.
 - **824 Application Advice** or an 855 (business): the receiver's application accepted the document's content, or rejected it with reasons (unknown item, PO closed, cost mismatch).
 
-Rules for handling them:
+Rules for handling them, on top of the general ones in [Layers of Acknowledgment](/docs/building-blocks/file-exchange#layers-of-acknowledgment):
 
 - **Control numbers make receipt idempotent.** An interchange with an ISA13 already processed from the same sender is a duplicate; process once, acknowledge again. Outbound control numbers are sequential per partner and never reused.
 - **An unacknowledged document isn't sent.** A 856 without a 997 inside the partner's window is treated as lost and resent (or escalated), because the retailer will charge as if it never arrived.
@@ -127,7 +127,7 @@ The system rules that follow:
 
 ## Partner Testing
 
-Before production, each document is tested with each partner. Best Buy coordinates testing for all transmission types with its EDI team before the first PO. EDI providers describe retailer onboarding in four steps: connect, map to the retailer's specification, test and certify each document, then cut over to production. The mechanics:
+Before production, each document is tested with each partner ([Testing and Going Live](/docs/building-blocks/file-exchange#testing-and-going-live) has the general sequence). Best Buy coordinates testing for all transmission types with its EDI team before the first PO. EDI providers describe retailer onboarding in four steps: connect, map to the retailer's specification, test and certify each document, then cut over to production. The mechanics:
 
 - **Test interchanges carry `T` in ISA15,** and some partners require a separate test sender ID, so test and production traffic can't be confused on either side.
 - **Each document has test cases** from the partner's guide: a normal PO, a PO with a change, a multi-pallet ASN, a partial shipment, an invoice with allowances. The partner checks each against its guide and returns errors, usually as 997s, 824s or a scorecard.
@@ -227,7 +227,7 @@ WHERE i.direction = 'outbound'
 
 Design notes:
 
-- **Bytes first, parse second.** Every inbound interchange is stored as received before parsing, so a parse failure loses nothing and the original is the evidence; the parsed form goes to `documents.parsed` and the owning tables (an 850 to `orders`, an 820 to `remittances`).
+- **Bytes first, parse second.** Every inbound interchange is [stored as received before parsing](/docs/building-blocks/file-exchange#store-first-then-parse); the parsed form goes to `documents.parsed` and the owning tables (an 850 to `orders`, an 820 to `remittances`).
 - **Duplicates fail on the envelope.** The unique key on sender, receiver and ISA13 rejects a resent interchange at insert; the handler acknowledges again without reprocessing ([Consumers Are Idempotent](/docs/architecture/events#consumers-are-idempotent)).
 - **Maps are versioned like rules.** A partner's guide change is a new `edi_partner_maps` row tested under `usage = 'T'` and moved to production on a date ([Effective Dates and Versions](/docs/building-blocks/rules-as-data#effective-dates-and-versions)).
 - **One record for label and ASN.** `sscc_allocations` ties each SSCC to the package the label was printed for and the shipment the 856 describes.

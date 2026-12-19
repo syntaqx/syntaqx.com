@@ -45,7 +45,7 @@ Three rate bases cover almost every truckload lane:
 - **Per mile.** A rate times the lane's miles from the agreed engine. Two loads on the same zip-to-zip lane get the same miles only if the engine and version are fixed in the agreement.
 - **With a minimum.** A per-mile rate with a minimum charge per load, so a short load on a long-haul rate isn't priced below the cost of dispatching a truck.
 
-Spot quotes add an expiry. A broker's quote to a shipper and a carrier's quote to a broker are both offers good until a time, and the rating engine must refuse an expired quote rather than silently reprice; the tender that uses it carries the quote's identifier, and the rate confirmation that follows becomes the buy-side agreement for that load.
+Spot quotes add an [expiry](/docs/money/price-lists-and-quotes#expiry). A broker's quote to a shipper and a carrier's quote to a broker are both offers good until a time, and the rating engine must refuse an expired quote rather than silently reprice; the tender that uses it carries the quote's identifier, and the rate confirmation that follows becomes the buy-side agreement for that load.
 
 ## Lane Rate Tables
 

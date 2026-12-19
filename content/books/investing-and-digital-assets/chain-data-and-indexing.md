@@ -154,7 +154,7 @@ On Solana the state that matters is in accounts: a token deposit changes the bal
 
 ### Balances at a block
 
-The cleanest reconciliation is the chain's own answer: the balance of each platform address at a finalized block, read with `eth_getBalance` or a token's `balanceOf` at that block number, compared with the sum of the ledger's postings to that address through the same block. Reading past state needs a node that keeps it (an archive node for anything beyond recent history, per [What a Node Is](/books/hosting-and-cloud/blockchain-nodes-and-validators#what-a-node-is)). For Bitcoin the equivalent is the UTXO set for the wallet's addresses at a height. The difference between the two sides is the break: a missed native transfer, a rebase, a fee-on-transfer token, an airdrop nobody listed, or a real problem ([Reconciliation](/docs/money/payment-states#reconciliation)).
+The cleanest reconciliation is the chain's own answer: the balance of each platform address at a finalized block, read with `eth_getBalance` or a token's `balanceOf` at that block number, compared with the sum of the ledger's postings to that address through the same block. Reading past state needs a node that keeps it (an archive node for anything beyond recent history, per [What a Node Is](/books/hosting-and-cloud/blockchain-nodes-and-validators#what-a-node-is)). For Bitcoin the equivalent is the UTXO set for the wallet's addresses at a height. The difference between the two sides is the break: a missed native transfer, a rebase, a fee-on-transfer token, an airdrop nobody listed, or a real problem ([Reconciliation](/docs/money/reconciliation)).
 
 ## Indexers and Data Providers
 

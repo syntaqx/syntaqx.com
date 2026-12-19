@@ -206,7 +206,7 @@ A bordereau is the periodic report from the party that did the work to the party
 | MGA commission, net premium due | Recoveries (salvage, subrogation) |
 | Producer of record (retail agent) and its license | Status, and referral flags (over authority, coverage dispute, open over six months) |
 
-The carrier's ingestion is where most fronting losses would first show up, and the work is reconciliation, not import:
+The carrier's ingestion is where most fronting losses would first show up, and the work is [reconciliation](/docs/money/reconciliation), not import:
 
 - **Policy-level reconciliation.** Every transaction on this month's bordereau either matches a prior row or is new; a policy that disappears without a cancellation, a cancellation with no new business before it, or a premium that changed without an endorsement is a break.
 - **Authority checks.** Each new policy re-run against the binding authority valid on its bind date ([Binding Authority and Program Administrators](#binding-authority-and-program-administrators)): classes, states, limits, volume.

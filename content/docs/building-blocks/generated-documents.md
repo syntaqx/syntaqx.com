@@ -2,7 +2,7 @@
 title = "Generated Documents"
 description = "Receipts, invoices, statements and contracts as PDFs: renderers compared, templates as code, background rendering, numbering, PDF/A, PDF/UA and delivery."
 category = "Building Blocks"
-order = 463
+order = 465
 tags = ["architecture", "pdf", "documents", "invoices", "accessibility"]
 +++
 

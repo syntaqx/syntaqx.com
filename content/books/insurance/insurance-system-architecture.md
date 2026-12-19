@@ -187,12 +187,12 @@ The event catalog an insurance core needs, at minimum, by system: policy (`quote
 
 ## Reconciliation
 
-Three systems and a ledger produce three versions of the truth unless they are reconciled every day:
+Three systems and a ledger produce three versions of the truth unless they are [reconciled](/docs/money/reconciliation) every day:
 
 | Reconciliation | Compares | A break means |
 | --- | --- | --- |
 | Policy to billing | Written premium, taxes and fees per transaction against charges billed | A transaction never reached billing, or billed twice |
-| Billing to cash | Payments applied against bank deposits and processor settlements ([Reconciliation](/docs/money/payment-states#reconciliation)) | Unapplied cash, or applied money that never arrived |
+| Billing to cash | Payments applied against bank deposits and processor settlements | Unapplied cash, or applied money that never arrived |
 | Subledgers to GL | Each subledger's balances by account and entity against the general ledger | A failed or duplicated sync batch |
 | Claims to ledger | Reserves and payments per exposure against the loss subledger and the bank's cleared checks | A payment issued outside the claim system, or a void not posted |
 | Third-party data to core | Bordereaux, enrollment files, downloads against the core's own records ([The Bordereau](/books/insurance/mgas-programs-and-fronting#the-bordereau)) | Business the insurer is liable for but hasn't recorded |

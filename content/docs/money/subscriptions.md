@@ -3,7 +3,7 @@ title = "Subscriptions & Recurring Billing"
 nav_title = "Subscriptions"
 description = "Subscription states, billing periods and anchors, idempotent renewals, proration, dunning, cancellation, and the automatic renewal laws that govern all of it."
 category = "Money"
-order = 804
+order = 805
 tags = ["payments", "subscriptions", "recurring", "billing", "consumer-protection"]
 aliases = ["payments/subscriptions"]
 +++
@@ -30,7 +30,7 @@ A subscription's `status` is a closed set with guarded transitions. My default s
 - **Cancelling is not a state.** A cancellation is a request with an effective date. Until then the subscription stays `active` with `cancel_at` set and the customer keeps what they paid for; at that date it becomes `ended`, with an `ended_reason` (`cancelled`, `non_payment`, `term_completed`, `fraud`) for churn reporting.
 - **`ended` is terminal.** A returning customer gets a new subscription linked to the old one, so it reads as a win-back.
 - **A pause is the customer's; a hold is the business's.** Both stop billing, but the customer can lift only a pause. Model a business-initiated stop (non-payment, a dispute) as a dated hold, never a pause with a different reason code.
-- **Access is derived from state, not stored beside it.** Whether a player has the season pass is a function of status, period end and grace policy, computed in one place ([Authorization](/docs/security/authorization)). A boolean `is_premium` set by a webhook handler is how people keep access after they stop paying.
+- **Access is derived from state, not stored beside it.** Whether a player has the season pass is a function of status, period end and grace policy, computed in one place ([From Billing Events to Grants](/docs/building-blocks/entitlements#from-billing-events-to-grants)). A boolean `is_premium` set by a webhook handler is how people keep access after they stop paying.
 - **Every transition is an event** (`subscription.renewed`, `subscription.past_due`, `subscription.ended`) through the [outbox](/docs/architecture/events), so entitlements, email and the ledger react without polling.
 
 Providers use other names: Stripe has `incomplete` for a first payment with 23 hours to succeed and `unpaid` after retries end; Google Play has in grace period, on hold and expired. Map theirs onto yours at the boundary.
@@ -108,7 +108,7 @@ A discount gets a price's discipline: integer minor units, versioned terms, and 
 - **Tax comes after the seller's discount.** A seller's own discount generally reduces the taxable price, so tax is quoted on discounted lines; a reimbursed discount can be taxed differently by state. California leaves a retailer's own coupons out of taxable sales and counts a manufacturer's coupon reimbursement in them ([CDTFA Publication 113](https://cdtfa.ca.gov/formspubs/pub113); [Taxability Varies by Place](/docs/money/sales-tax#taxability-varies-by-place)). Allocate a whole-invoice discount to lines first, so each line's tax and refund use the right base.
 - **Codes are a liability on the internet.** Public codes get shared: limit redemptions, restrict to first-time or named customers where intended, and count redemptions in the transaction that applies one.
 
-Stacking, line allocation, abuse and the law on "free" offers are in the Commerce volume's [Promotions, Discounts & Gift Cards](/books/commerce/promotions-and-gift-cards).
+Stacking order, caps, floors and line allocation are in [Price Lists & Quotes](/docs/money/price-lists-and-quotes#discounts). Codes, abuse and the law on "free" offers are in the Commerce volume's [Promotions, Discounts & Gift Cards](/books/commerce/promotions-and-gift-cards).
 
 ## Dunning
 

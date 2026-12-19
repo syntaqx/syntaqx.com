@@ -194,7 +194,7 @@ GROUP BY p.control_gl_account_id;
 How it runs:
 
 1. **Every journal entry resolves a mapping** for its kind on the account's product version and effective date, or it doesn't post. An unmapped kind is a configuration error caught at posting, not at month end.
-2. **The proof runs after end of day snapshots,** one row per control line and subledger. A nonzero difference means a snapshot and the journal disagree (a transaction without its lines, lines without the account), and opens a break with an owner, the same way a cash break does in [Breaks](/books/payments/ledger-and-reconciliation#breaks).
+2. **The proof runs after end of day snapshots,** one row per control line and subledger. A nonzero difference means a snapshot and the journal disagree (a transaction without its lines, lines without the account), and opens a break with an owner, as any [break](/docs/money/reconciliation#a-break-is-a-record) does.
 3. **Where the bank's GL lives in a separate accounting system,** end of day summarizes the day's lines by GL account and branch into `gl_exports`, idempotent per business date, and that system's batch ID comes back for the walk from its books to the core's ([Idempotent Sync](/docs/money/accounting#idempotent-sync)).
 4. **Manual GL entries never touch a control line** that a subledger proves against. A correction to customer balances is a transaction on the account, which reaches the GL through the mapping.
 

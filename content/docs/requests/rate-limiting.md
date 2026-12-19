@@ -22,7 +22,7 @@ An hourly budget is generous for any legitimate integration and still caps a run
 
 The limit is only as fair as the identity it counts against.
 
-- **An API key or account, when you have one.** It's stable, it's the unit customers think in, and limits can differ per plan. See [API Authentication](/docs/api-design/authentication).
+- **An API key or account, when you have one.** It's stable, it's the unit customers think in, and limits can differ [per plan](/docs/building-blocks/entitlements). See [API Authentication](/docs/api-design/authentication).
 - **The client IP, when you don't.** It's the only identity an anonymous API has, and imperfect both ways: an office behind one NAT shares a budget, and an attacker with a pool of IPv6 addresses gets one per address. Key IPv6 clients on their `/64` prefix to close the cheapest version of that trick.
 - **Never a value the client can choose freely.** A limit keyed on a header the client sets is a suggestion.
 

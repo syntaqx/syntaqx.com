@@ -79,13 +79,11 @@ Card testing is the attack most API-driven payment systems meet first. An attack
 
 It hurts even when no money is lost. Every attempt is an authorization that can carry fees, successful ones become disputes and fraud reports, and a flood of declines tells issuers your traffic is risky, so they start declining your legitimate customers too, long after the attack stops.
 
-Defenses, layered because each one alone is easy to route around:
+The defenses for any product with a card form are in [Card Testing on Your Checkout](/docs/building-blocks/abuse-and-account-takeover#card-testing-on-your-checkout). What a payment system adds:
 
 - **Rate limits per card, per IP, per account and per device**, not just per IP. Attackers rotate IPs cheaply; they can't rotate the card they're testing. See [What to Key On](/docs/requests/rate-limiting#what-to-key-on). Providers ship defaults keyed this way. Payabli's, per merchant, are 3 declines per card, 3 per IP address and 3 per payer an hour, 10 declines per merchant an hour, 10 transactions per card an hour and 250 transactions per merchant in 15 minutes, each adjustable on request. On Payabli, a velocity alert on a payout capture returns a `202` and holds the capture for review rather than refusing it.
 - **Limit the cheap paths.** Card-setup endpoints and guest checkout are preferred targets because a zero-amount verification doesn't show on the cardholder's statement. Require a session or an account before a card can be saved, and cap how many cards one account can add. Payment links and donation pages are cheap paths too ([Card Testing on Public Pages](/books/payments/checkout-and-invoicing#card-testing-on-public-pages)).
-- **CAPTCHA, applied by risk** and enforced on the server. A visible CAPTCHA on every payment costs conversions; a risk-triggered one costs almost nothing. Checking it only in the browser is no check at all.
-- **Watch the decline rate as an attack signal.** A sudden spike in declines, especially generic ones, on small amounts is the signature. Alert on it, and switch on tighter limits automatically when it fires.
-- **Refund what got through.** Successful test charges become disputes; refunding them first is cheaper.
+- **Watch the decline rate per merchant.** A spike in declines, especially generic ones, on small amounts is the signature. Alert on it, and switch on tighter limits and a risk-triggered CAPTCHA automatically when it fires.
 
 ## Bank-Rail Fraud
 

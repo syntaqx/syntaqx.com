@@ -21,9 +21,9 @@ A flag hiding a half-built feature and one that sheds load in an incident have d
 | Release | Hide unfinished or unreleased work | Days to weeks | Engineering |
 | Experiment | A/B tests | Until the result is in | Product |
 | Ops | Kill switches, load shedding, failover | Long-lived, by design | On-call |
-| Permission | Plans, betas, per-customer access | Long-lived | Product, sales |
+| Permission | Betas, previews, early access for named customers | Long-lived | Product |
 
-Release flags must die: they exist to get one change safely to 100%, and every week past that is a code path nobody exercises. Ops and permission flags stay, so they're product configuration, documented and tested like it.
+Release flags must die: they exist to get one change safely to 100%, and every week past that is a code path nobody exercises. Ops and permission flags stay, so they're product configuration, documented and tested like it. What a customer gets because of their plan isn't a flag: it has a contract, an end date and limits behind it, so it belongs in [entitlements](/docs/building-blocks/entitlements), which a flag may enforce but shouldn't record.
 
 ## OpenFeature
 

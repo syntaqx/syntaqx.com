@@ -78,7 +78,7 @@ Every movement of money is described three times, by three systems that never co
 2. **The processor's and network's files,** which say what they did: settlement and fee files per processor, network settlement reports for a provider that clears directly ([Inside a Processor](/books/payments/inside-a-processor#settlement)), ACH return and NOC files, card payout confirmations.
 3. **The bank's statements,** which say what money moved: in the US mostly BAI2, elsewhere MT940, and increasingly ISO 20022's `camt.053` (the prior day's booked entries), `camt.052` (intraday) and `camt.054` (individual debit and credit notifications). Each bank populates them in "their own flavour", in the words of one practitioner guide: the detail record (BAI2 record 16, MT940 tag 61) carries references however the bank chose to. The formats, record by record, are in the Banking & Lending volume's [Bank Connectivity: BAI2 and camt](/books/banking-and-lending/treasury-management#bank-connectivity-bai2-and-camt).
 
-The ledger can balance perfectly while a wire you think you sent never left, so the ledger's own checks aren't reconciliation. The general rules are in [Reconciliation](/docs/money/payment-states#reconciliation): breaks are records with owners, fixed by correcting entries, on a data path separate from the payment flow. A **three-way match** is two joins, at different grains, and a daily check of balances:
+The ledger can balance perfectly while a wire you think you sent never left, so the ledger's own checks aren't reconciliation. The general method is the playbook's [Reconciliation](/docs/money/reconciliation). For a provider, the **three-way match** is two joins, at different grains, and a daily check of balances:
 
 - **Ledger to processor, per transaction.** Every capture, refund, dispute and fee in the ledger matches a row in the processor's file, and every row in the file matches the ledger. This is where fee true-ups happen and where a transaction the processor dropped, or one you never recorded, shows up.
 - **Processor to bank, per batch.** Each settlement batch's net amount matches one deposit on the bank statement. Adyen's rule (net credits minus net debits equals the payout) and Stripe's itemized payout are the processor side of this join.
@@ -96,9 +96,9 @@ Every file family gets an importer that turns it into **external records** of on
 
 ## A Matching Engine
 
-Matching is a function from two sets of records (ledger-side and external) to a set of matches and a set of leftovers. Build it to be deterministic, rerunnable and explainable.
+The passes, strictest rule first, are in [Match in Passes](/docs/money/reconciliation#match-in-passes). This section is what they look like on payment rails.
 
-**Keys, strongest first.** Every rule runs in priority order, and the strongest key that both sides carry wins:
+**Keys, strongest first:**
 
 | Strength | Key | Example |
 | --- | --- | --- |
@@ -111,17 +111,17 @@ The cheapest reconciliation improvement is putting your own ID into every outbou
 
 **Cardinality.** One to one is a wire matched to the transfer you sent. One to many is a net settlement deposit matched to thousands of transactions and fees. Many to one is a payout batch that left as one debit. Many to many happens when a processor nets several days into one deposit after a holiday. The engine matches groups by summing one side and comparing to the other, and stores the group as the match, so the explanation of a $3,812.40 deposit is a list, not a calculation someone repeats.
 
-**Tolerances.** A tolerance is a documented reason a difference is expected: a bank's per-wire fee, a correspondent's deduction on an incoming international wire, an FX rounding remainder. Each tolerance names the account the difference posts to. "Within five dollars" with no reason is how a slow leak becomes a large one.
+**Tolerances.** The ones a provider needs are a bank's per-wire fee, a correspondent's deduction on an incoming international wire, and an FX rounding remainder, each posting to its own account ([Tolerances Are Named, Approved and Posted](/docs/money/reconciliation#tolerances-are-named-approved-and-posted)).
 
 **Date windows.** A card capture on Friday settles on Monday, an ACH debit on its settlement date, a wire the same day. Each match rule carries a window per rail, measured in banking days from the [banking calendar](/books/payments/treasury#the-banking-calendar), not calendar days.
 
 **Expected records.** Where you know in advance that money should arrive (a settlement deposit forecast from yesterday's captures, a sponsor bank's monthly fee, a merchant's wire to cure a negative balance), create the expectation before the money comes. Matching against expectations turns "what is this deposit?" into "which expectation does this satisfy?", and an expectation still open past its window is itself a break.
 
-**Rerunnable by construction.** A match run reads both sides as of a point in time, writes matches with the rule version that produced them, and never edits a ledger entry to make something match. Unmatching is allowed, recorded, and reversible. When a rule changes, the next run applies it to open items only; closed periods stay as they were.
+**Rule changes look forward.** When a rule changes, the next run applies it to open items only; closed periods stay as they were.
 
 ## Breaks
 
-A **break** is anything the engine couldn't match, or matched with a difference. Each is a record with a type, an amount, an owner, an age and a deadline.
+A **break** is a difference the engine can't explain, kept as a record with a type, owner, age and deadline ([A Break Is a Record](/docs/money/reconciliation#a-break-is-a-record)). At a provider:
 
 | Break | Typical cause | Usual resolution |
 | --- | --- | --- |
@@ -134,9 +134,9 @@ A **break** is anything the engine couldn't match, or matched with a difference.
 | **Unidentified cash** | A deposit with no usable reference | Into suspense, then claimed or returned |
 | **Misapplied** | Money matched to the wrong merchant | A transfer between merchant accounts, never an edit ([Payments Are Applied, Not Assigned](/docs/money/payment-states#payments-are-applied-not-assigned)) |
 
-**Aging is the control.** Report breaks in age buckets (today, 1 to 3 days, 4 to 7, 8 to 30, older), by type and amount, with the oldest and largest at the top. A timing break that's two days old is normal; one that's ten days old is a missing transaction. Set a deadline per type, and escalate past it, first to the team lead and then to whoever signs the financial statements.
+**Aging is the control.** Report breaks in age buckets (today, 1 to 3 days, 4 to 7, 8 to 30, older), by type and amount, with the oldest and largest at the top. A timing break that's two days old is normal; one that's ten days old is a missing transaction. Deadlines and escalation are in [Materiality, Aging and Escalation](/docs/money/reconciliation#materiality-aging-and-escalation).
 
-**Unexplained breaks stop money.** A break in the FBO cash reconciliation holds the next payout run until someone explains it, because paying out against an account that doesn't reconcile is how one merchant's money ends up paying another. Breaks in merchant-level matching hold that merchant's payouts, not everyone's. A reconciliation that only reports is a dashboard; one that holds payouts is a control.
+**Unexplained breaks stop money.** A break in the FBO cash reconciliation holds the next payout run until someone explains it, because paying out against an account that doesn't reconcile is how one merchant's money ends up paying another. Breaks in merchant-level matching hold that merchant's payouts, not everyone's. The general rule is [What an Open Break Stops](/docs/money/reconciliation#what-an-open-break-stops).
 
 ## Suspense Accounts and Who Works Breaks
 

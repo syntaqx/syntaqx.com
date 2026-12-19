@@ -83,7 +83,7 @@ For the insurer's system, a financed policy has three distinctive needs: **the P
 
 ## Refunds
 
-Return premium becomes money in four steps:
+The general rules for giving money back are in [Refunds, Credits and Adjustments](/docs/money/payment-states#refunds-credits-and-adjustments). Return premium becomes money in four steps:
 
 1. Compute the return (pro rata or short rate, from premium entries, with fees by their earning rule).
 2. Apply it to any outstanding balance on the billing account.

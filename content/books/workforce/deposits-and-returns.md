@@ -294,7 +294,7 @@ Design notes:
 - **The next-day rule is a running sum that resets.** Reset at each deposit period boundary and after each trigger day; then promote the employer with a new determination effective the next day through the end of the following year.
 - **One deposit, many liabilities, one EFT number.** A `remittances` row satisfies the event's liabilities; store the EFT Trace Number and reconcile the deposit amount to the sum of the liabilities, including partial deposits under the accuracy rule.
 - **Generate Schedule B from the tax lines, not from deposits.** Daily liabilities by check date, from the same rounded lines that were deposited, so Schedule B equals line 12 by construction.
-- **Project penalties before they are assessed.** When a deposit misses its date, write a projected penalty with the tier the calendar implies; when the notice arrives, match it, compute the best designation within 90 days, and decide who pays under the service agreement ([Reconciliation](/docs/money/payment-states#reconciliation)).
+- **Project penalties before they are assessed.** When a deposit misses its date, write a projected penalty with the tier the calendar implies; when the notice arrives, match it, compute the best designation within 90 days, and decide who pays under the service agreement ([Reconciliation](/docs/money/reconciliation)).
 
 ## Auditing
 

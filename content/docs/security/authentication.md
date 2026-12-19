@@ -109,7 +109,7 @@ Most password attacks replay username and password pairs leaked from other sites
 
 ## Step-Up for Sensitive Actions
 
-Changing the account's email, adding a payout bank account, creating an API key or deleting data needs a fresh, strong authentication, not an hours-old session; record which method and when. [RFC 9470](https://datatracker.ietf.org/doc/html/rfc9470) standardizes it for OAuth: the resource answers `insufficient_user_authentication` with the required `acr_values` and `max_age`, and the client sends the user back through sign-in to meet them. Payments has a regulated version in [Strong Customer Authentication](/books/payments/strong-customer-authentication), and online banking has the FFIEC's in [Authentication and the FFIEC Guidance](/books/banking-and-lending/digital-banking#authentication-and-the-ffiec-guidance).
+Changing the account's email, adding a payout bank account, creating an API key or deleting data needs a fresh, strong authentication, not an hours-old session; record which method and when. Waiting periods and recovery for the victim are in [Account Takeover, End to End](/docs/building-blocks/abuse-and-account-takeover#account-takeover-end-to-end). [RFC 9470](https://datatracker.ietf.org/doc/html/rfc9470) standardizes it for OAuth: the resource answers `insufficient_user_authentication` with the required `acr_values` and `max_age`, and the client sends the user back through sign-in to meet them. Payments has a regulated version in [Strong Customer Authentication](/books/payments/strong-customer-authentication), and online banking has the FFIEC's in [Authentication and the FFIEC Guidance](/books/banking-and-lending/digital-banking#authentication-and-the-ffiec-guidance).
 
 ## Audit Every Auth Event
 

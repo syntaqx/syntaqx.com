@@ -285,7 +285,7 @@ Design notes:
 - **One limits table,** `deduction_limits`, with each 2026 figure and its source; this chapter's rows are 402(g), both catch-ups, the Roth threshold, 415(c) and 401(a)(17) ([Effective Dates and Versions](/docs/building-blocks/rules-as-data#effective-dates-and-versions)).
 - **The match is a memo line per period and a true-up per year,** both computed from `match_formulas` and plan compensation, both with liabilities to the plan.
 - **Due dates come from the plan's size class,** recomputed each plan year from `participants_at_year_start`, and late deposits open a correction record automatically.
-- **The file equals the deposit.** A recordkeeper file and its remittance share totals by source, and a correction is a new file, never an edit ([Reconciliation](/docs/money/payment-states#reconciliation)).
+- **The file equals the deposit.** A recordkeeper file and its remittance share totals by source, and a correction is a new file, never an edit ([Reconciliation](/docs/money/reconciliation)).
 - **Map, don't duplicate, the recordkeeper.** A `recordkeeper_files` detail line is the payroll side of a contribution in Investing & Digital Assets' participant ledger; the recordkeeper's account is the truth for balances, payroll's statement lines for what was withheld.
 
 ## Auditing

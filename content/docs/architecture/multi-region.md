@@ -83,7 +83,7 @@ Better to make conflicts impossible. In rough order of preference:
 
 ### Money and Idempotency
 
-Money tolerates neither last writer wins nor lost writes, so it gets the strictest arrangement: one writer per account at a time, an append-only double-entry ledger ([Double-Entry Ledger](/docs/money/payment-states#double-entry-ledger)), and reconciliation against the processor as the source of truth ([Reconciliation](/docs/money/payment-states#reconciliation)).
+Money tolerates neither last writer wins nor lost writes, so it gets the strictest arrangement: one writer per account at a time, an append-only double-entry ledger ([Double-Entry Ledger](/docs/money/payment-states#double-entry-ledger)), and reconciliation against the processor as the source of truth ([Reconciliation](/docs/money/reconciliation)).
 
 Failover adds a hazard: a charge was accepted in the old region and captured by the processor, and the region failed before the idempotency record replicated. The client retries against a new region that has never seen the key. Two defenses, both needed:
 

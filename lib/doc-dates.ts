@@ -14,12 +14,20 @@ import { existsSync, readFileSync } from "node:fs";
 
 const SEP = "\u0001";
 
+// `--raw` puts modes and blob ids before the status: ":100644 100644 a1 b2 M\tpath".
+const RAW_PREFIX = /^:\S+ \S+ \S+ \S+ /;
+// `--numstat`: "added\tdeleted\tpath".
+const NUMSTAT = /^\d+\t\d+\t/;
+
+// Frontmatter that only places a page in the sidebar.
+const SIDEBAR_LINES = "^(order|nav_title) = ";
+
 /**
- * Parse `git log --format=<SEP>%H<SEP>%cI --name-status -M` output, newest
- * first, into each file's latest commit date. Files whose latest commit is a
+ * Parse `git log --format=<SEP>%H<SEP>%cI --raw -M` output, newest first,
+ * into each file's latest commit date. Files whose latest commit is a
  * shallow boundary are left out, because their real last change isn't in the
  * history. A pure move (R100) isn't an edit: the file keeps the date of its
- * last change under the old path. Plain `--name-only` lines also parse.
+ * last change under the old path. `--name-status` and `--name-only` lines also parse.
  */
 export function parseLastModified(
   log: string,
@@ -43,9 +51,10 @@ export function parseFirstAdded(
 }
 
 /**
- * `ignored` commits (.content-dates-ignore-revs) aren't edits, like a pure
- * move: a file keeps the date of its last real change, or the ignored
- * commit's date when it has no other.
+ * `ignored` commits (.content-dates-ignore-revs), and single files in a commit
+ * ("<sha> <path>", from sidebarOnly), aren't edits, like a pure move: a file
+ * keeps the date of its last real change, or the ignored commit's date when it
+ * has no other.
  */
 function parseHistory(
   log: string,
@@ -71,8 +80,10 @@ function parseHistory(
       [, commit, date] = entry.split(SEP);
       continue;
     }
-    const fields = entry.split("\t");
-    const line = current(fields[fields.length - 1]);
+    if (NUMSTAT.test(entry)) continue;
+    const fields = entry.replace(RAW_PREFIX, "").split("\t");
+    const path = fields[fields.length - 1];
+    const line = current(path);
     if (fields[0] === "D") {
       if (added.has(line)) recreated.add(line);
       continue;
@@ -87,7 +98,7 @@ function parseHistory(
     }
     if (dates.has(line) || unknown.has(line)) continue;
     if (shallowBoundaries.has(commit)) unknown.add(line);
-    else if (ignored.has(commit)) {
+    else if (ignored.has(commit) || ignored.has(`${commit} ${path}`)) {
       if (!fallback.has(line)) fallback.set(line, date);
     } else dates.set(line, date);
   }
@@ -98,10 +109,30 @@ function parseHistory(
   return { modified: dates, added };
 }
 
+/**
+ * Files a commit changed only in SIDEBAR_LINES, as "<sha> <path>". With
+ * `--raw --numstat -I<regex>`, git lists every changed file but leaves those
+ * out of the counts. Moves aren't included.
+ */
+export function sidebarOnly(log: string): Set<string> {
+  const found = new Set<string>();
+  let commit = "";
+  for (const raw of log.split("\n")) {
+    const entry = raw.trim();
+    if (entry.startsWith(SEP)) [, commit] = entry.split(SEP);
+    else if (NUMSTAT.test(entry)) found.delete(`${commit} ${entry.replace(NUMSTAT, "")}`);
+    else {
+      const [status, path] = entry.replace(RAW_PREFIX, "").split("\t");
+      if (status === "M") found.add(`${commit} ${path}`);
+    }
+  }
+  return found;
+}
+
 // The resume's data: /resume's structured data dates from its last change.
 const RESUME = "lib/resume.ts";
 
-// Commits that aren't edits (link rewrites, sidebar frontmatter).
+// Commits that aren't edits (link rewrites).
 const IGNORE_REVS = ".content-dates-ignore-revs";
 
 /** Full SHAs from a .git-blame-ignore-revs style file; none if it's missing. */
@@ -118,7 +149,12 @@ function readRevs(file: string): Set<string> {
 let cache: { modified: Map<string, string>; added: Map<string, string> } | undefined;
 
 function git(args: string[]): string {
-  return execFileSync("git", args, { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] });
+  return execFileSync("git", args, {
+    encoding: "utf8",
+    stdio: ["ignore", "pipe", "ignore"],
+    // The log outgrows Node's 1 MB default, and going over would drop every date.
+    maxBuffer: 64 * 1024 * 1024,
+  });
 }
 
 /** Every doc's last-modified and first-added times (ISO 8601), keyed by repo-relative path. */
@@ -137,14 +173,16 @@ export function docDates(): { modified: Map<string, string>; added: Map<string, 
     const log = git([
       "log",
       `--format=${SEP}%H${SEP}%cI`,
-      "--name-status",
+      "--raw",
+      "--numstat",
+      `-I${SIDEBAR_LINES}`,
       "-M",
       "--",
       "content/docs",
       "content/books",
       RESUME,
     ]);
-    cache = parseHistory(log, boundaries, readRevs(IGNORE_REVS));
+    cache = parseHistory(log, boundaries, new Set([...readRevs(IGNORE_REVS), ...sidebarOnly(log)]));
   } catch {
     // No git (or no repository) where this runs: show no dates.
     cache = { modified: new Map(), added: new Map() };

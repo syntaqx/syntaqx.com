@@ -304,7 +304,7 @@ The join only finds a date if the bank's `business_days` row for it already exis
 Design notes:
 
 - **The position never leaves the posting transaction.** Other modules read it through the posting engine's interface or its events, and nothing but the posting engine updates it. The nightly `position_equals_lines` check is the proof that rule held.
-- **The file's own totals come first.** An ACH file's batch and file control totals, a card clearing file's record counts and a program's owner file's sum are checked against the items before any item posts, and a mismatch rejects the file to an exception queue rather than posting part of it.
+- **The file's own totals come first.** An ACH file's batch and file control totals, a card clearing file's record counts and a program's owner file's sum are checked against the items before any item posts, and a mismatch rejects the file to an exception queue rather than posting part of it ([Envelopes and Control Totals](/docs/building-blocks/file-exchange#envelopes-and-control-totals)).
 - **Calendars are loaded, not computed.** Holiday rules have exceptions (the Saturday rule differs between the Board and the Reserve Banks), so each rail's calendar is the operator's published schedule, with its source, not a function.
 - **Tenancy columns are on every new table.** `inbound_messages` and `invariant_checks` carry `institution_id` (and `program_id` where it applies) so row-level security covers them like every other table.
 - **Events carry the position version.** `transaction.posted` includes the account's new version, which is what lets a consumer applying events out of order know it's behind.

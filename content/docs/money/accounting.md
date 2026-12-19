@@ -3,7 +3,7 @@ title = "Accounting & Revenue Recognition"
 nav_title = "Accounting"
 description = "What the product owes the books: deferred revenue as ledger facts, ASC 606 and IFRS 15 basics, breakage, accounting sync, month-end close and write-offs."
 category = "Money"
-order = 810
+order = 812
 tags = ["payments", "accounting", "revenue-recognition", "ledger", "month-end"]
 aliases = ["payments/accounting"]
 +++
@@ -171,7 +171,7 @@ Closing the books is finance's process, run on what the product provides. At mon
 
 - **A frozen cutoff.** Every event assigned to a period by its business date, and a way to say "everything up to 23:59:59 on the last day, in the reporting time zone, has arrived." Late events (a webhook delayed past midnight, a settlement file landing on the 2nd) usually cause a close that won't tie.
 - **Balances that tie out.** Receivables, deferred revenue, customer credit and prepaid balances, unapplied cash and tax liability, each summed from ledger entries and matching the period's summary journals.
-- **Reconciliations already done.** Processor settlements and bank deposits matched to the ledger daily, breaks tracked and owned ([Reconciliation](/docs/money/payment-states#reconciliation)), and every processor and network invoice reconciled against expected fees.
+- **Reconciliations already done.** Processor settlements and bank deposits matched to the ledger daily, breaks tracked and owned ([Reconciliation](/docs/money/reconciliation)), and every processor and network invoice reconciled against expected fees.
 - **The subledger reports:** a deferred revenue rollforward (opening balance, billed, recognized, reversed, closing balance), an aging of receivables, and a list of write-offs with approvers.
 - **Controls evidence.** Who changed a price, mapping, policy version or sync setting, and when. Enterprise customers and auditors ask for a SOC 1 report on controls behind financial numbers, separate from the security-focused [SOC 2](/docs/compliance/soc-2).
 

@@ -64,7 +64,7 @@ The classification has to come from facts recorded at the time: who was logged i
 
 ## Account Takeover
 
-Takeover is a sequence, and every step before the theft is a chance to stop it:
+Takeover is a sequence, and every step before the theft is a chance to stop it. The controls any product needs are in the playbook ([Account Takeover, End to End](/docs/building-blocks/abuse-and-account-takeover#account-takeover-end-to-end)); at a bank the steps are:
 
 1. **Get a credential:** phishing, credential stuffing with passwords leaked elsewhere, malware, or a call to the customer.
 2. **Get past the second factor:** persuade the customer to read out a one-time code, port or SIM-swap the phone number, or steal an unlocked phone with the banking app on it.
@@ -78,7 +78,7 @@ The supervisory baseline is the FFIEC's **Authentication and Access to Financial
 
 - **Treat SMS codes as the weakest factor,** because both the phone number and the customer's willingness to read the code out are attackable. Passkeys and device-bound credentials resist phishing in a way codes don't ([Passkeys First](/docs/security/authentication#passkeys-first)).
 - **Step up on security changes, not only on payments.** A new device, email, phone number or password reset is the takeover's step 3; each gets re-authentication and a notice to the old contact point ([Step-Up for Sensitive Actions](/docs/security/authentication#step-up-for-sensitive-actions), [Recovery Is the Real Login](/docs/security/authentication#recovery-is-the-real-login)).
-- **Cool down after changes.** For a period after a new device or contact change, lower limits and hold first payments to new payees. The cost is a day's delay for a legitimate customer who just bought a phone; the benefit is breaking the sequence between steps 3 and 5.
+- **Cool down after changes.** For a period after a new device or contact change, lower limits and hold first payments to new payees, which breaks the sequence between steps 3 and 5 ([Waiting Periods](/docs/building-blocks/abuse-and-account-takeover#waiting-periods)).
 - **Authenticate the call center as hard as the app.** The FFIEC calls out call center and help desk authentication because the reset that a phone agent performs is the bypass the attacker wants. Agents act through delegated, logged sessions ([Support Access](/docs/security/support-access#delegation-not-impersonation)).
 - **Watch logins at scale:** credential stuffing shows as many accounts tried from few sources, and it is a rate-limiting and detection problem before it's a fraud one ([Credential Stuffing and Enumeration](/docs/security/authentication#credential-stuffing-and-enumeration)).
 

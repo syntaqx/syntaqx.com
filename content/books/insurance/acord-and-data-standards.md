@@ -145,7 +145,7 @@ Every carrier that speaks more than one standard converges on the same architect
 - **Code lists are versioned mappings.** Coverage codes, cause of loss, body part and nature of injury, class codes, statistical codes, transaction types: each standard has its own list, and each list changes by release. The mapping from the internal code to each standard's code is a dated row, so a report for an old period uses the codes valid then ([Mapping Their Schema to Yours](/docs/building-blocks/integrations#mapping-their-schema-to-yours)).
 - **Keep the message.** Every inbound and outbound message is stored as sent or received, with its standard, version and identifiers, linked to the core rows it created or was built from. Disputes with trading partners and regulators are settled with the message, not with the current state of the record.
 - **Idempotency from the standard's own keys.** TXLife's `TransRefGUID`, an XML request's identifiers, an EDI transaction's claim and MTC: a replayed message is recognized and answered with the original response.
-- **Acknowledgments close the loop.** EDI acknowledgments, AL3 download confirmations and XML responses are matched to what was sent; a message without an acknowledgment past its window is an exception.
+- **Acknowledgments close the loop.** EDI acknowledgments, AL3 download confirmations and XML responses are matched to what was sent, and silence past the window is an exception ([Layers of Acknowledgment](/docs/building-blocks/file-exchange#layers-of-acknowledgment)).
 - **Validation before sending.** The receiver's edits (Texas's Edit Matrix, a stat agent's quality edits) are run locally first, so the system fixes errors before they become rejections with deadlines.
 
 ## How to Build It

@@ -56,7 +56,7 @@ Every business day, after the bank's end of day, three totals must agree: the FB
 3. **The platform updates its mirror accounts** to the FBO balances the bank posted.
 4. **The bank reconciles,** with auto-matching, and investigates any difference.
 
-The FDIC's custodial accounts proposal states the same requirement as a rule: reconciliation against the beneficial ownership records "no less frequently than at the close of business daily", allowing for unposted and timing variances under standard banking practice. My rule is stricter about what counts as explained: every in-transit amount must be an itemized list of entries that will clear on a known date. Anything else is a break, and the program funds it from its operating account the same day while it's investigated, so the FBO never holds less than the owners are owed. An exchange runs the same check daily against its wallets on chain ([Hot, Warm & Cold Wallets](/books/investing-and-digital-assets/hot-and-cold-wallets#treasury-reconciliation)).
+The FDIC's custodial accounts proposal states the same requirement as a rule: reconciliation against the beneficial ownership records "no less frequently than at the close of business daily", allowing for unposted and timing variances under standard banking practice. My rule is stricter about what counts as explained: every in-transit amount must be an itemized list of entries that will clear on a known date. Anything else is a [break](/docs/money/reconciliation#a-break-is-a-record), and the program funds it from its operating account the same day while it's investigated, so the FBO never holds less than the owners are owed. An exchange runs the same check daily against its wallets on chain ([Hot, Warm & Cold Wallets](/books/investing-and-digital-assets/hot-and-cold-wallets#treasury-reconciliation)).
 
 ## Worked Numbers: One Night's Reconciliation
 
@@ -251,7 +251,7 @@ GROUP BY f.omnibus_account_id, b.ledger_balance, f.balance_total;
 
 How it runs:
 
-1. **The file arrives before the bank's reconciliation window,** produced from the subledger as of the business date and hashed on receipt. A missing file is itself a break, escalated the same morning.
+1. **The file arrives before the bank's reconciliation window,** produced from the subledger as of the business date and hashed on receipt. A [missing file](/docs/building-blocks/file-exchange#late-missing-empty-and-out-of-order) is itself a break, escalated the same morning.
 2. **The file's total must equal the sum of its lines,** and each line's owner must resolve to a `parties` row, so the owner can be aggregated with their other deposits for insurance ([How to Build It](/books/banking-and-lending/deposit-insurance#how-to-build-it) in Deposit Insurance reads these lines).
 3. **Every in-transit amount is an itemized `reconciliation_items` row** with a clearing date; an item past its date becomes a break.
 4. **A shortfall is funded the same day** by an entry from the program's operating account into the omnibus account, recorded on the reconciliation, and the break stays open until its cause is found.

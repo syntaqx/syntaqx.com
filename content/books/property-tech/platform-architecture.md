@@ -97,7 +97,7 @@ The industry's integrations come through five models that differ in who grants a
 | **API as a plan feature** | The customer buys API access with its plan and creates its own keys; no partnership for the customer's own integrations | AppFolio's Database API (read-only on Plus, read and write on Max); Buildium's Open API on Premium; Rent Manager's API and read-only Open Access |
 | **AI connectors** | An MCP server that an AI client connects to with the user's own sign-in, so the model sees what the user may see | Yardi's Virtuoso Connector, on Anthropic's marketplace since February 2026; RealPage's Lumina Connect, "user permissioned and authenticated" |
 
-Two more paths sit beside them: **nightly files** and **data shares** (Data Out, below). A third-party integrator notes that with the large suites "many integrations end up as CSV or XML files dropped on an SFTP server overnight," and RealPage's Registered Vendor track says some integrations "require configuration of an SFTP process."
+Two more paths sit beside them: **nightly files** ([File & Batch Exchange](/docs/building-blocks/file-exchange)) and **data shares** (Data Out, below). A third-party integrator notes that with the large suites "many integrations end up as CSV or XML files dropped on an SFTP server overnight," and RealPage's Registered Vendor track says some integrations "require configuration of an SFTP process."
 
 ### Licensed interfaces
 
@@ -131,7 +131,7 @@ The design point is that the customer owns the key. Customer-created keys need e
 
 ### AI connectors and MCP
 
-The newest model lets the customer's own AI client read the system of record. The Model Context Protocol's authorization is "based on established specifications," starting with the OAuth 2.1 draft. The two public property examples both put the user's permissions at the center: Yardi's connector "authenticates through Yardi, so data access automatically follows existing user permissions," and RealPage says Lumina Connect "is user permissioned and authenticated," initially working with OpenAI's tools with "support for Claude and Microsoft Copilot planned soon."
+The newest model lets the customer's own AI client read the system of record. The Model Context Protocol's authorization is "based on established specifications," starting with the OAuth 2.1 draft. The two public property examples both put the user's permissions at the center: Yardi's connector "authenticates through Yardi, so data access automatically follows existing user permissions," and RealPage says Lumina Connect "is user permissioned and authenticated," initially working with OpenAI's tools with "support for Claude and Microsoft Copilot planned soon." Designing the tools, permissions and approvals is in [Building for Agents](/docs/api-design/building-for-agents).
 
 What property adds to [Agents, Tools and MCP](/docs/security/ai-security#agents-tools-and-mcp):
 

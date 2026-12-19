@@ -1,6 +1,6 @@
 +++
 title = "Reviews & Ratings"
-description = "Collecting, moderating and syndicating product reviews: the FTC reviews rule, incentives and gating, Amazon Vine, Google store ratings, EU and UK review law."
+description = "Product reviews in commerce: requests from order lines, Amazon Vine sampling, seller moderation, Google store and product ratings, and syndication."
 category = "Commerce Industry"
 order = 2333
 part = "Marketplaces"
@@ -9,7 +9,7 @@ tags = ["commerce", "reviews", "ratings", "ftc", "syndication", "ugc"]
 
 A product's star rating is the most persuasive number on its page, and the one the seller is most tempted to manage. A brand can ask every buyer for a review, or only the happy ones. It can give free product to reviewers, or a discount for five stars. It can show every review, or hide the one-star reviews. It can syndicate its reviews to forty retailers' sites, or buy reviews from a broker. The first of each pair is lawful practice; the second is, as of October 2026, a violation of a federal trade regulation rule with civil penalties, of EU and UK banned-practice lists, and of every marketplace's and Google's policies. What separates them is rarely the technology. It's whether sentiment decided who was asked, who was rewarded and what was shown, and whether the records can prove it didn't. Health care adds one more limit, on what a practice may say back ([Replying Without Disclosing](/books/health-tech/reviews-and-reputation#replying-without-disclosing)).
 
-This chapter covers product reviews: collecting them, moderating them, syndicating them across retailers, the FTC's Consumer Reviews and Testimonials Rule and Endorsement Guides, incentivized reviews and sampling (Amazon Vine), review gating, Google's store and product ratings and review snippets, and the EU and UK fake review rules. Reviews on peer-to-peer marketplaces, where both sides review each other, are the User-Generated Platforms volume's [Messaging, Reviews & Reputation](/books/user-generated-platforms/messaging-and-reviews#reviews), which covers simultaneous reveal, retaliation and seller feedback; its summary of the FTC rule is [The FTC Consumer Reviews and Testimonials Rule](/books/user-generated-platforms/messaging-and-reviews#the-ftc-consumer-reviews-and-testimonials-rule). Influencer endorsements and affiliate disclosures are [Affiliates and Influencers](/books/commerce/acquisition-and-attribution#affiliates-and-influencers). The chapter extends `products` and `order_lines` from [The Core Data Model](/books/commerce/commerce-business#the-core-data-model) and adds `review_requests`, `reviews`, `review_media` and `review_moderation_actions`.
+This chapter covers what is particular to product reviews: requests tied to order lines, sampling through Amazon Vine, who moderates on a store that also has sellers, Google's store and product ratings, and syndication across retailers. The general practice (who to ask, gating, incentives, scoring, moderation, fakes, replies) and the law behind it, including the FTC's Consumer Reviews and Testimonials Rule and the EU and UK rules, are the playbook's [Reviews & Ratings](/docs/building-blocks/reviews-and-ratings). Reviews on peer-to-peer marketplaces, where both sides review each other, are the User-Generated Platforms volume's [Messaging, Reviews & Reputation](/books/user-generated-platforms/messaging-and-reviews#reviews), which covers simultaneous reveal, retaliation and seller feedback. Influencer endorsements and affiliate disclosures are [Affiliates and Influencers](/books/commerce/acquisition-and-attribution#affiliates-and-influencers). The chapter extends `products` and `order_lines` from [The Core Data Model](/books/commerce/commerce-business#the-core-data-model) and adds `review_requests`, `reviews`, `review_media` and `review_moderation_actions`.
 
 ## How the Platforms Do It
 
@@ -33,62 +33,36 @@ Three patterns run through the table:
 
 ## Collecting Reviews
 
-A review program starts with the request. The lawful default is simple: ask every buyer, after delivery, once or twice, with the same wording, wherever the review will appear. The records should show that:
+The rule is the same as anywhere: [ask everyone, the same way](/docs/building-blocks/reviews-and-ratings#ask-everyone-the-same-way), with no review gating (sending only the happy buyers to the review form). For products, the request hangs off the order line:
 
-- **Requests go to every eligible buyer.** The eligibility rule (delivered, not refunded, past a waiting period, one request per order line) is applied without reference to anything that predicts sentiment: not a satisfaction survey score, not a support ticket, not a return. The FTC's Endorsement Guides give the example directly: inviting only very satisfied buyers may be unfair, while inviting all recent purchasers is fine (16 CFR 255.2(d)).
+- **Requests go to every eligible line.** Eligibility is delivered, past a waiting period set per category, one request per order line. A return, a refund or a support ticket isn't a reason to skip it; an open case only delays it.
 - **Verified purchase is a fact, not a badge.** A review tied to an order line is from a buyer; the badge is computed from that link. Reviews not tied to a purchase (on a product page open to anyone) are labeled as such.
 - **One review per buyer per product,** editable by its author, never by the seller.
-- **Reviews of the item that was sold.** Reviews attach to the product the buyer bought; merging reviews across products is limited to variants of the same product (color, size), never to a different or newer product. The FTC's rule treats a review that materially misrepresents the reviewer's experience with the product as fake, and a review shown on a product it wasn't written about misrepresents exactly that.
-
-**Review gating** is asking first ("How did we do?") and sending only the happy customers to the review site. The FTC's Q&A on its 2024 rule says the rule "does not contain a specific prohibition against such conduct," but that gating may still violate Section 5 of the FTC Act, and the Endorsement Guides call selective solicitation potentially unfair. Google's policies prohibit it outright: merchants may not "discourage or prohibit negative reviews, or selectively solicit positive reviews from customers." My rule: no step that reads sentiment ever sits before the review request.
+- **Reviews of the item that was sold.** Reviews attach to the variant the buyer bought and roll up to the product. Color and size share a score; a different or newer product never inherits one ([Merged Products and Syndicated Reviews](/docs/building-blocks/reviews-and-ratings#merged-products-and-syndicated-reviews)).
 
 ## Incentives and Sampling
 
-Incentives for reviewing are lawful; incentives for a particular rating are not:
-
-- **The FTC rule** (16 CFR 465.4) bans providing compensation or other incentives "conditioned, expressly or implicitly," on a review expressing a particular sentiment, positive or negative. The FTC's Q&A: "The rule does not prohibit giving incentives for reviews" that aren't conditioned on sentiment.
-- **The Endorsement Guides** treat paying for positive reviews as deceptive even when disclosed (16 CFR 255.2(d)), and require that a material connection (free product, payment, employment) be disclosed with the review.
-- **Bazaarvoice badges incentivized reviews,** which is the industry's general shape: incentivized reviews are allowed when every recipient is asked, the reward doesn't depend on the rating, and the review says it was incentivized.
+A reward for reviewing is lawful and a reward for a particular rating isn't ([Incentives](/docs/building-blocks/reviews-and-ratings#incentives)). The industry's general shape is Bazaarvoice's: incentivized reviews are allowed when every recipient is asked and the reward doesn't depend on the rating, and they carry a badge saying so.
 
 **Amazon Vine** is the marketplace's sanctioned sampling program. As of October 2026, from Amazon's program page, enrollment requires a Professional selling account and a Brand Registry role (or generic products), and FBA products with "fewer than 30 reviews," excluding adult, digital and bundled products. A seller enrolls up to 30 units per parent product. Reviewers, called Vine Voices, are "selected based on the insightfulness of the reviews that they've published." The fee per parent product is $0 for 1 to 2 units, $75 for 3 to 10 and $200 for 11 to 30, charged after the first review, and not at all if no review arrives within 90 days. Amazon chooses the reviewers and labels their reviews; the seller controls nothing about who reviews or what they write. That is what keeps sampling lawful: the brand provides product, the program provides independence.
 
 ## Moderation and Suppression
 
-Every review program removes some reviews: spam, [profanity](/docs/building-blocks/profanity-filtering), personal information, reviews of the wrong product. The FTC rule makes the line between moderation and suppression explicit (16 CFR 465.7):
+What may be withheld, and how to show that sentiment didn't decide it, is in [Moderate by Policy, Not by Sentiment](/docs/building-blocks/reviews-and-ratings#moderate-by-policy-not-by-sentiment). A store adds two questions:
 
-- **Suppression by threat is banned:** using unfounded legal threats, physical threats, intimidation, or false public accusations to prevent or remove a review.
-- **Suppression by display is banned:** representing that the reviews shown are all or most of the reviews when some have been withheld based on their rating or sentiment.
-- **Moderation is allowed when it ignores sentiment.** Reviews may be withheld for containing trade secrets, defamatory, harassing, abusive, obscene or discriminatory content, personal information, clearly false content, content reasonably believed to be fake, or content unrelated to the product, provided the criteria are applied to all reviews regardless of sentiment.
-- **Organizing is not suppressing.** The FTC's Q&A: "Organizing reviews is not suppressing reviews under the rule." Sorting and filters are fine; a default sort that puts a seller-chosen review on top as "most helpful" is not (the Endorsement Guides' example), and reviews under four stars may not be held back (another example in 16 CFR 255.2).
-
-**Gag clauses are void.** The Consumer Review Fairness Act (15 U.S.C. 45b) makes form-contract terms that restrict buyers' reviews, penalize reviewers, or claim intellectual property in reviews beyond a non-exclusive license "void from the inception," and offering such a contract is itself unlawful.
-
-**Seller responses** are allowed and useful: a public reply from the brand under a review, once, identified as the brand. A response that threatens the reviewer is suppression.
+- **Who decides.** On a store with third-party sellers, or a brand's reviews shown by a retailer, the party being reviewed has the most to gain from hiding a review. Give sellers a report button, as Amazon does, and one public reply, and keep the decision with the store.
+- **What the terms of sale say.** A clause restricting buyers' reviews, penalizing them or claiming the rights in them is void under the Consumer Review Fairness Act, and offering it is unlawful ([The Law](/docs/building-blocks/reviews-and-ratings#the-law)).
 
 ## Fake Reviews and the FTC Rule
 
-The FTC's Trade Regulation Rule on the Use of Consumer Reviews and Testimonials (16 CFR Part 465) was announced August 14, 2024 and took effect October 21, 2024. Beyond incentives and suppression, it prohibits:
+The rule's prohibitions, penalties and recent cases are in [The FTC Rule, Section by Section](/docs/building-blocks/reviews-and-ratings#the-ftc-rule-section-by-section). Two things are particular to commerce:
 
-- **Fake or false reviews and testimonials (465.2):** writing, creating or selling reviews that materially misrepresent that the reviewer exists, used the product, or had the experience described, and buying or disseminating them when the business "knew or should have known." Generalized requests to past buyers and merely hosting reviews are exempt.
-- **Undisclosed insider reviews (465.5):** reviews and testimonials by a company's own officers, managers, employees or agents that don't disclose the relationship.
-- **Company-controlled review sites (465.6):** a review website or entity presented as independent while the business controls it.
-- **Fake social media indicators (465.8):** buying or selling fake followers or views when the party knew or should have known they were fake and used them for a commercial purpose.
-
-The rule allows civil penalties for knowing violations, up to the FTC's adjusted maximum of $53,088 per violation. That is the 2025 level: the FTC said on September 15, 2026 it would stay unchanged during 2026 because a missing month of inflation data prevented the annual adjustment. Enforcement as of October 2026:
-
-- **Warning letters.** On December 22, 2025, FTC staff warned 10 unnamed companies about possible violations of the rule; the agency said the letters are not findings of violation.
-- **Sitejabber.** The FTC's 2024 order against Sitejabber (GGL Projects) alleged it presented ratings as reflecting buyers' experiences when many came from people who "had not yet received" what they bought, made final January 3, 2025.
-- **Rytr.** A 2024 order against an AI writing tool alleged to produce fake reviews was reopened and set aside by the FTC on December 22, 2025, citing the AI Action Plan.
-
-**Marketplaces enforce their own rules at scale.** Amazon's 2025 Trustworthy Shopping Experience Report says it "proactively blocked hundreds of millions of suspected fake reviews" and that legal action led "over 40 fake review brokers and related websites" to cease activity in 2025.
+- **A review before delivery is a review of something else.** The FTC's 2024 order against Sitejabber (GGL Projects) alleged it presented ratings as reflecting buyers' experiences when many came from people who "had not yet received" what they bought; it was made final January 3, 2025. Ask after delivery, and label anything collected at checkout as a rating of the checkout.
+- **Marketplaces enforce their own rules at scale.** Amazon's 2025 Trustworthy Shopping Experience Report says it "proactively blocked hundreds of millions of suspected fake reviews" and that legal action led "over 40 fake review brokers and related websites" to cease activity in 2025.
 
 ## EU and UK Rules
 
-**The EU** amended the Unfair Commercial Practices Directive with the Omnibus Directive (2019/2161). Where a trader "provides access to consumer reviews of products," information about "whether and how the trader ensures that the published reviews originate from consumers who have actually used or purchased the product" is material information (Article 7(6)): the store has to say what it checks. Two practices are always unfair (Annex I): "stating that reviews of a product are submitted by consumers who have actually used or purchased the product without taking reasonable and proportionate steps to check that they originate from such consumers" (point 23b), and "submitting or commissioning another legal or natural person to submit false consumer reviews or endorsements, or misrepresenting consumer reviews or social endorsements, in order to promote products" (point 23c).
-
-**The UK's** Digital Markets, Competition and Consumers Act 2024, Schedule 20 paragraph 13, in force April 6, 2025, bans submitting or commissioning "a fake consumer review" or a concealed incentivised review, publishing reviews "in a misleading way," and publishing reviews without "such reasonable and proportionate steps as are necessary" to prevent and remove fake ones. A fake review "purports to be, but is not, based on a person's genuine experience." The CMA's guidance (CMA208, April 4, 2025) expects publishers to have a policy that clearly prohibits fake reviews, regular risk assessments, detection before publication, investigation with removal and sanctions, and publicly accessible reporting.
-
-The US, EU and UK share one requirement: a store that shows reviews must be able to say how it knows they are real, and must act on fakes. Showing a "verified purchase" badge without the purchase link behind it is, in the EU, a banned practice.
+The EU and UK rules are summarized in [The Law](/docs/building-blocks/reviews-and-ratings#the-law). For a store, both come down to saying how it knows its reviews are real, and acting on fakes. In the EU, a "verified purchase" badge without the purchase link behind it is a banned practice, and the disclosure of how reviews are checked belongs on the page that shows them.
 
 ## Google Seller and Product Ratings
 
@@ -96,8 +70,7 @@ Reviews leave the store through Google:
 
 - **Store ratings** (formerly seller ratings) show a store's rating in Google Shopping and ads. As of October 2026 a store generally needs "at least 100 eligible, unique reviews," and to show with ads "at least 3.5 out of 5 stars"; sources are Google Customer Reviews, third-party review partners (Trustpilot, Yotpo and others), Google Search users and Google's shopping research, calculated per country.
 - **Product ratings** come from a product reviews data source submitted to Merchant Center or through an approved aggregator; aggregators set their own minimums (several require 50 reviews), and matching to the catalog uses product identifiers such as GTINs.
-- **Review snippets** in organic results come from `Review` and `AggregateRating` structured data on a `Product` page ([Structured Data](/books/commerce/storefronts#structured-data)); `AggregateRating` needs `ratingValue` and "at least one of ratingCount or reviewCount." Self-serving reviews are excluded for business pages: "If the entity that's being reviewed controls the reviews about itself, their pages that use LocalBusiness or any other type of Organization structured data are ineligible for star review feature." Product pages remain eligible.
-- **Google's own review policies** ban fake engagement and incentivized or biased reviews on Maps and business profiles, and gating, as above.
+- **Review snippets** in organic results come from `Review` and `AggregateRating` structured data on a `Product` page ([Structured Data](/books/commerce/storefronts#structured-data)); `AggregateRating` needs `ratingValue` and "at least one of ratingCount or reviewCount." A store's reviews of itself aren't eligible for stars; its product pages are ([Stars in Search Results](/docs/building-blocks/reviews-and-ratings#stars-in-search-results)).
 
 ## Syndication
 
@@ -187,7 +160,7 @@ GROUP BY r.rule_version, d.lines;
 Design notes:
 
 - **The reason list is the rule's list.** `review_moderation_actions.reason` is the FTC rule's sentiment-neutral grounds (and spam and legal orders); there is no reason for "negative." A withheld review without a reason can't be written ([Notices and Statements of Reasons](/docs/building-blocks/trust-and-safety#notices-and-statements-of-reasons)).
-- **Verified purchase is a join.** The badge is `order_line_id IS NOT NULL` with the line delivered and not refunded at submission; it's never set by hand, and imported reviews keep their source's status in `source_ref` rather than gaining ours.
+- **Verified purchase is a join.** The badge is `order_line_id IS NOT NULL` with the line delivered. A later refund doesn't remove it, because the buyer still had the product and dropping them would tilt the score. It's never set by hand, and imported reviews keep their source's status in `source_ref` rather than gaining a local one.
 - **Ratings are derived.** `rating_average` and `rating_count` are computed from published reviews on a schedule or on change, never edited, and the same numbers go to the page, the structured data and the feed to Google.
 - **Requests are logged even when nobody answers.** `review_requests` is what proves every buyer was asked; the gating query above should show the same coverage for every eligibility path, and a drop for one segment is a finding.
 - **Detection proposes, policy decides.** Fake-review signals (linked accounts, bursts, text similarity, reviewers who never bought) feed a score that queues a review; the action records the model version and evidence ([Risk Scoring](/docs/building-blocks/risk-scoring), [The Decision Record](/docs/building-blocks/risk-scoring#the-decision-record)).
@@ -228,29 +201,11 @@ Design notes:
 - [Google: Google Customer Reviews opt-in](https://support.google.com/merchants/answer/7188525), showing the survey opt-in to all users
 - [Google: How to submit product reviews data](https://support.google.com/merchants/answer/7045996), product reviews sources and aggregators
 - [Google Search Central: Review snippet structured data](https://developers.google.com/search/docs/appearance/structured-data/review-snippet), required properties and self-serving reviews
-- [Google Maps: Prohibited and restricted content](https://support.google.com/contributionpolicy/answer/7400114), fake engagement, incentivized reviews and selective solicitation
 
 **Regulators and rules**
 
-- [FTC: Final rule banning fake reviews and testimonials (August 2024)](https://www.ftc.gov/news-events/news/press-releases/2024/08/federal-trade-commission-announces-final-rule-banning-fake-reviews-testimonials), the prohibited practices
-- [16 CFR Part 465](https://www.law.cornell.edu/cfr/text/16/part-465), the rule's sections
-- [16 CFR 465.2](https://www.law.cornell.edu/cfr/text/16/465.2), fake or false reviews and exemptions
-- [16 CFR 465.4](https://www.law.cornell.edu/cfr/text/16/465.4), sentiment-conditioned incentives
-- [16 CFR 465.7](https://www.law.cornell.edu/cfr/text/16/465.7), review suppression and sentiment-neutral grounds
-- [16 CFR 465.8](https://www.law.cornell.edu/cfr/text/16/465.8), fake social media indicators
-- [FTC: Consumer Reviews and Testimonials Rule Q&A](https://www.ftc.gov/business-guidance/resources/consumer-reviews-testimonials-rule-questions-answers), effective date, gating, incentives and organizing reviews
-- [FTC: Civil penalty inflation adjustments (September 2026)](https://public-inspection.federalregister.gov/2026-18853.pdf), 2025 levels unchanged in 2026
-- [16 CFR 255.2](https://www.law.cornell.edu/cfr/text/16/255.2), the Endorsement Guides' review examples
-- [FTC: Updated Endorsement Guides (June 2023)](https://www.ftc.gov/news-events/news/press-releases/2023/06/federal-trade-commission-announces-updated-advertising-guides-combat-deceptive-reviews-endorsements), procuring, suppressing and organizing reviews
-- [FTC: Warning letters to 10 companies (December 2025)](https://www.ftc.gov/news-events/news/press-releases/2025/12/ftc-warns-10-companies-about-possible-violations-agencys-new-consumer-review-rule), first enforcement step under the rule
 - [FTC: Sitejabber](https://www.ftc.gov/legal-library/browse/cases-proceedings/sitejabber), ratings from people who hadn't received the product
-- [FTC: Rytr](https://www.ftc.gov/legal-library/browse/cases-proceedings/rytr), the 2024 order and its 2025 set-aside
-- [15 U.S.C. 45b](https://www.law.cornell.edu/uscode/text/15/45b), the Consumer Review Fairness Act
 
-**EU and UK**
+**EU**
 
 - [Directive (EU) 2019/2161, Article 3](https://www.legislation.gov.uk/eudr/2019/2161/article/3), UCPD Article 7(6) and Annex I points 23b and 23c
-- [UK Digital Markets, Competition and Consumers Act 2024, Schedule 20](https://www.legislation.gov.uk/ukpga/2024/13/schedule/20), paragraph 13 on fake reviews
-- [UK DMCC Act 2024, section 225](https://www.legislation.gov.uk/ukpga/2024/13/section/225), commencement of the unfair practices provisions
-- [CMA: Fake reviews guidance (CMA208)](https://www.gov.uk/government/publications/fake-reviews-cma208), the prohibition and publishers' steps
-- [CMA: Short guide for businesses publishing consumer reviews](https://www.gov.uk/government/publications/fake-reviews/short-guide-for-businesses-publishing-consumer-reviews-and-complying-with-consumer-protection-law), policy, risk assessment, detection and sanctions

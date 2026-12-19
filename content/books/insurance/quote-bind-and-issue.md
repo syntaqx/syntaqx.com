@@ -42,7 +42,7 @@ A quote's states and the events that move it:
 | `expired` | Past its validity or past the requested effective date | Requote creates a new quote |
 | `declined` | Ineligible or refused, possibly with an adverse action notice | Terminal |
 
-Rules a quote engine has to hold:
+Quotes in any industry are versioned, dated documents ([A Quote Is a Versioned Document](/docs/money/price-lists-and-quotes#a-quote-is-a-versioned-document)). An insurance quote engine also has to hold these rules:
 
 - **A quote is immutable once priced.** Changing a driver creates a new version and a new worksheet; the old version stays, because the customer may have been shown it, and adverse action is judged on what was quoted ([Consumer Reports & Third-Party Data](/books/insurance/consumer-reports-and-third-party-data)). Guidewire's model of a quoted job falling back to draft on any change is the same rule.
 - **Validity has two clocks.** A quote expires after its validity period and also when the rating basis changes under it: a new rate table effective before the requested effective date, a consumer report older than the freshness rule, or a requested effective date that has passed.

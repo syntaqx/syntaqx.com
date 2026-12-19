@@ -126,7 +126,7 @@ Fixed-price inventory looks simple and is the easiest to bill wrongly, because n
 
 ## Rate Cards
 
-Direct sales price from a rate card: the seller's list price per unit for each placement, format, audience and period, with negotiated discounts off it. Programmatic guaranteed and preferred deals carry a fixed price agreed from the same card, and private auctions a floor. The card matters to systems for three reasons: a proposal or IO quotes from it, an availability check prices against it ([Forecasting & Avails](/books/advertising/forecasting-and-avails), in Ad Serving and Creative), and an agency audit compares what was paid with what was listed. A seller with seasonal pricing (fourth quarter higher, a holiday premium) keeps those as dated versions of the card, so a September IO for December delivery is priced on the December card as of September.
+Direct sales price from a rate card: the seller's list price per unit for each placement, format, audience and period, with negotiated discounts off it. Programmatic guaranteed and preferred deals carry a fixed price agreed from the same card, and private auctions a floor. The card matters to systems for three reasons: a proposal or IO quotes from it, an availability check prices against it ([Forecasting & Avails](/books/advertising/forecasting-and-avails), in Ad Serving and Creative), and an agency audit compares what was paid with what was listed. A seller with seasonal pricing (fourth quarter higher, a holiday premium) keeps those as [dated versions of the card](/docs/money/price-lists-and-quotes#effective-dates-and-scheduled-changes), so a September IO for December delivery is priced on the December card as of September.
 
 ## How to Build It
 

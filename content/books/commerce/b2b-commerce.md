@@ -59,12 +59,11 @@ Terms move the risk from fraud to collection. The system needs an open receivabl
 
 Large or unusual orders start with a quote: a buyer asks for a price on 500 units, a rep proposes a discount, the buyer counters, the quote is accepted and becomes an order. Adobe Commerce calls these negotiable quotes; Shopify's version is a draft order sent as an invoice; BigCommerce's B2B Edition has quotes the buyer can request from the storefront.
 
-A quote is a document with its own life:
+Versions, expiry, acceptance and the states a quote moves through are in [A Quote Is a Versioned Document](/docs/money/price-lists-and-quotes#a-quote-is-a-versioned-document). What B2B commerce adds:
 
-- **Lines with proposed prices,** each possibly below the buyer's catalog price, with the rep's discount and any approval it needed (a margin floor, a manager's sign-off over a threshold).
-- **Validity.** An expiry date after which prices are re-quoted, because costs and stock move.
-- **Versions.** Each counter is a new version; the accepted version is the one that becomes the order, and earlier versions stay for the record.
-- **Conversion.** Accepting a quote creates a cart or an order at the quoted prices, and the order lines reference the quote lines, so a later dispute over price points at what was agreed.
+- **Two sides edit it.** Each counter, from the buyer or the rep, is a new version.
+- **Lines are judged against the buyer's catalog,** not the public price: each carries the catalog price, the proposed price and any approval it needed (a margin floor, a manager's sign-off over a threshold).
+- **Conversion goes through the cart or straight to an order,** at the quoted prices, with order lines that reference the quote lines.
 - **Taxes and shipping are estimates** until the order, and the quote says so.
 
 ## Contract Catalogs and Price Lists
@@ -72,7 +71,7 @@ A quote is a document with its own life:
 A company's price is usually one of: a list price less a percentage for its customer group, a contract price list negotiated item by item, volume breaks by quantity, or a quoted price. The core `price_lists` (with `kind` `wholesale` or `contract`) and `price_list_items` (with `min_quantity` breaks) hold them; `companies.price_list_id` points at a company's own list. B2B adds:
 
 - **Visibility as well as price.** A contract catalog can restrict what a company sees to the items in its contract. Salesforce's entitlement policies separate the two (`CanViewProduct`, `CanViewPrice`), and so should the model: an assignment says which catalog applies to which company or location, and the catalog says which items and prices.
-- **Resolution order.** When several lists apply (a contract list, a group discount, a promotion, a quote), the order of precedence is a rule, written down: usually quote, then contract price, then the best of group and volume pricing, then list. The price shown, the price in the cart and the price on the invoice come from the same resolver.
+- **Resolution order.** When several lists apply (a contract list, a group discount, a promotion, a quote), the order of precedence is a written rule: usually quote, then contract price, then the best of group and volume pricing, then list ([When Several Prices Match](/docs/money/price-lists-and-quotes#when-several-prices-match)).
 - **Quantity rules.** Minimums, maximums and increments (sold in cases of 12), which Shopify calls quantity rules. A cart line that breaks them is fixed in the cart, not rejected at the warehouse.
 - **Contract terms end.** A contract price list has a validity range; when it ends, prices revert or a renewal applies, and orders placed after the end are priced from the next list, not the expired one.
 

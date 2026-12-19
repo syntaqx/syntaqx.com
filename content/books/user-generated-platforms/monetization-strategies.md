@@ -52,7 +52,7 @@ Two shapes come out of the table. **Content platforms monetize attention and sel
 
 **How it shapes the product.** An ad-free tier makes ads a nuisance the platform charges to remove, so ad load and premium conversion pull against each other (the [conflict](#when-models-collide) below). Perks that change status (badges, verification, reply prioritization on X) turn payment into reach, which helps revenue and hurts trust when users can't tell paid prominence from earned prominence; [Accounts, Identity & Standing](/books/user-generated-platforms/accounts-and-identity#verification-and-badges) keeps identity badges separate from paid ones for that reason. Perks that cost money to serve (bigger uploads, higher-quality streams) make premium a cost-of-service product, priced against storage and egress ([Storage, Dedup & Delivery Economics](/books/user-generated-platforms/storage-and-delivery#cdn-egress-and-the-delivery-bill)).
 
-**What it needs.** Billing on the web and in two app stores at different net prices ([App Stores](#app-stores-fees-steering-and-the-epic-rulings)), entitlements every service checks (no ads, upload limit, badge), regional prices, and a clear rule for what happens to perks at lapse: uploads above the free limit stay or go, and the rule is published before anyone pays.
+**What it needs.** Billing on the web and in two app stores at different net prices ([App Stores](#app-stores-fees-steering-and-the-epic-rulings)), [entitlements](/docs/building-blocks/entitlements) every service checks (no ads, upload limit, badge), regional prices, and a clear rule for what happens to perks at lapse: uploads above the free limit stay or go, and the rule is published before anyone pays.
 
 ## Virtual Goods and Currencies
 

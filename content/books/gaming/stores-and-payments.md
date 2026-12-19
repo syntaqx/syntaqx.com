@@ -179,7 +179,7 @@ Whether a price includes tax is the other regional decision. EU and UK consumer 
 
 ## Refunds and Chargebacks
 
-Every store has a refund policy, and most of them put the decision with the store. Your job is to learn about the refund quickly and take back what it paid for.
+Every store has a refund policy, and most of them put the decision with the store. Your job is to learn about the refund quickly and take back what it paid for. The general rule is [Undo What the Payment Caused](/docs/money/payment-states#undo-what-the-payment-caused).
 
 | Store | Policy, as of October 2026 | How you learn about it |
 | --- | --- | --- |
@@ -203,7 +203,7 @@ Games are digital services for VAT. In the EU and UK, consumer sales are taxed w
 
 ## Receipt Validation and Entitlement Grants
 
-The client's word that a purchase succeeded is not proof. Every store gives your server a way to verify a purchase directly, and the grant should happen only after that check, on the server, exactly once, keyed by the store's transaction ID ([Idempotency](/docs/requests/idempotency)).
+The client's word that a purchase succeeded is not proof. Every store gives your server a way to verify a purchase directly, and the grant should happen only after that check, on the server, exactly once, keyed by the store's transaction ID ([Idempotency](/docs/requests/idempotency)). Subscription benefits, limits and expiry follow [Entitlements & Plan Limits](/docs/building-blocks/entitlements).
 
 - **Apple.** The App Store Server API is "a REST API that you call from your server to request and provide information about your customers' In-App Purchases", and the App Store signs the transaction information it returns. Get Transaction Info works for any transaction ID; Get Transaction History returns the whole history; App Store Server Notifications push refunds and subscription changes, and you can request notifications missed in the past 180 days. Set an `appAccountToken` (a UUID) at purchase time and "the App Store returns the same app account token value in the resulting transaction", which ties the purchase to your account.
 - **Google.** "Your app should always verify the legitimacy of purchases before granting benefits to a user", using `Purchases.products:get` or `Purchases.subscriptionsv2:get`. Grant only when the state is `PURCHASED`, never while `PENDING`. Acknowledge (or consume) "within three days so that the purchase isn't automatically refunded and entitlement revoked." Use the purchase token as the key: it "is globally unique, so you can safely use this value as a primary key", while `orderId` isn't, because "not all purchases generate an orderId". Pass `obfuscatedAccountId` at purchase to tie the purchase to your account.
@@ -276,7 +276,7 @@ The grants themselves go into the core `entitlements` and inventory tables with 
 
 A store transaction is money, and the questions about it come from finance, the stores, card networks and players:
 
-- **Did this purchase grant exactly once, and was it taken back when reversed?** One `store_transactions` row per store transaction ID, its state history from events, and the entitlement or ledger rows whose `source_ref` names it. A transaction that is `reversed` with live grants, or `acknowledged` with none, is a reconciliation break with an owner ([Reconciliation](/docs/money/payment-states#reconciliation)).
+- **Did this purchase grant exactly once, and was it taken back when reversed?** One `store_transactions` row per store transaction ID, its state history from events, and the entitlement or ledger rows whose `source_ref` names it. A transaction that is `reversed` with live grants, or `acknowledged` with none, is a reconciliation break with an owner ([Reconciliation](/docs/money/reconciliation)).
 - **What fee was expected, and what did the store take?** `store_fee_rate_id` names the published rate the estimate used; the store's report is the truth, and the difference is posted, not overwritten.
 - **Why was this purchase rejected?** Verification and fraud failures keep the store's response and the check that failed, so a player's "it charged me and gave me nothing" can be answered, and a store auto-refund can be told apart from an explicit revoke.
 - **What price and terms did the player see?** The offer and its price row in force at purchase time, and for EU link-outs the `link_token` that ties a purchase to the link that started it.

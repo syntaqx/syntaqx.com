@@ -3,7 +3,7 @@ title = "Profanity & Offensive-Text Filtering"
 nav_title = "Profanity Filtering"
 description = "Filtering profanity without blocking Scunthorpe or Dick Pound: where filters belong, matching that resists evasion, actions by severity, codes that spell words."
 category = "Building Blocks"
-order = 474
+order = 478
 tags = ["trust-and-safety", "moderation", "text", "unicode", "usernames", "content-filtering"]
 +++
 
@@ -67,7 +67,7 @@ A filter enforces a policy, so write the policy before choosing a list. The poli
 - **What happens.** An action per category and severity, below.
 - **Who owns it.** A named owner for each list, with a change process, because adding a word changes what thousands of people can say.
 
-Reviews carry an extra legal constraint in the US. The FTC's rule on reviews lets a business withhold reviews containing "defamatory, harassing, abusive, obscene, vulgar, or sexually explicit content" only under criteria "applied equally to all reviews submitted without regard to sentiment" ([16 CFR 465.7](https://www.ecfr.gov/current/title-16/chapter-I/subchapter-D/part-465/section-465.7)). A profanity filter that a seller tunes more strictly for one-star reviews is suppression. I'm not a lawyer; how a review or content-moderation rule applies to your product is a question for counsel. The Commerce volume's [Moderation and Suppression](/books/commerce/reviews-and-ratings#moderation-and-suppression) has the rest of the rule.
+Reviews carry an extra legal constraint in the US. The FTC's rule on reviews lets a business withhold reviews containing "defamatory, harassing, abusive, obscene, vulgar, or sexually explicit content" only under criteria "applied equally to all reviews submitted without regard to sentiment" ([16 CFR 465.7](https://www.ecfr.gov/current/title-16/chapter-I/subchapter-D/part-465/section-465.7)). A profanity filter that a seller tunes more strictly for one-star reviews is suppression. I'm not a lawyer; how a review or content-moderation rule applies to your product is a question for counsel. [Reviews & Ratings](/docs/building-blocks/reviews-and-ratings#moderate-by-policy-not-by-sentiment) has the rest of the rule.
 
 **My default:** policy is data. Lists, categories, severities and per-surface actions live in versioned tables with effective dates, as [Rules as Data](/docs/building-blocks/rules-as-data) describes, so every decision can say which list version made it.
 
