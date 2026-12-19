@@ -72,7 +72,7 @@ Section 13 gave the regulators one year to write rules; they missed it. Where ea
 | --- | --- | --- |
 | **OCC** | Requirements for issuers under its jurisdiction, including subsidiaries of national banks and federal qualified issuers, and custody by OCC-supervised entities | Final, issued October 21, 2026 and published October 23; effective January 18, 2027. Keeps two-business-day redemption, with notice to the OCC within 24 hours when redemption requests exceed 10% of outstanding issuance in a day |
 | **FDIC** | Applications by FDIC-supervised banks to issue through a subsidiary, and requirements for those issuers | Proposed; the applications comment period was extended to May 18, 2026, and the requirements proposal was published April 10, 2026. No final rule found |
-| **Federal Reserve** | Applications by state member banks, and requirements for issuers it supervises | Proposed September 24, 2026; comments due November 30, 2026 |
+| **Federal Reserve** | Applications by state member banks, and requirements for issuers it supervises | Proposed September 24, 2026; comments closed November 30, 2026 |
 | **Treasury** | Broad-based principles for when a state regime is substantially similar | Proposed April 3, 2026 |
 | **Treasury (for the Stablecoin Certification Review Committee)** | Procedures for certifying state regimes | Interim final rule, effective September 30, 2026; a state's initial certification is due by January 18, 2028 |
 | **FinCEN and OFAC** | AML and sanctions compliance programs for issuers | Proposed April 8, 2026; comments closed June 9, 2026 |

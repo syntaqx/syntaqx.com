@@ -25,7 +25,7 @@ It applies to customer-initiated online payments in the European Economic Area, 
 
 Two factors from different categories means one stolen thing isn't enough: a phished password without the phone fails, and so does a stolen phone without the PIN. That changes the economics of fraud: stolen card data alone stops being enough.
 
-PSD2's successor, PSD3 and the Payment Services Regulation (PSR), keeps SCA as a core duty. As of December 2026 it isn't adopted, let alone in force. It was politically agreed in November 2025 and the Council adopted its position on October 29, 2026; it now awaits Parliament's second-reading vote, scheduled for December 15, 2026. Where its adoption stands is in [Outside the US](/books/payments/payments-rulebook#outside-the-us), and what it changes for SCA is [below](#beyond-psd2).
+PSD2's successor, PSD3 and the Payment Services Regulation (PSR), keeps SCA as a core duty. Parliament adopted it on December 15, 2026, but it isn't in force: as of December 19, 2026 it awaits publication in the Official Journal. Its dates are in [Outside the US](/books/payments/payments-rulebook#outside-the-us), and what it changes for SCA is [below](#beyond-psd2).
 
 ## How 3-D Secure Works
 
@@ -123,7 +123,7 @@ One kind of soft decline ([Stored Cards & Recurring Billing](/books/payments/sto
 
 SCA started in Europe, and it's spreading in two directions: the EU's next rules, and other countries' own mandates.
 
-- **The EU's PSR.** The Commission's proposal for the Payment Services Regulation adds accessibility to SCA: every customer, including people with disabilities, older people and those without digital channels, must have a way to authenticate, and SCA can't depend on owning a smartphone. It keeps mail and telephone orders out of SCA's scope, as PSD2 already does ([Phone Payments](/books/payments/phone-payments#the-rules-for-taking-a-payment-by-phone)); the EBA's advice for the review had found merchants labeling online payments as MOTO to skip SCA. As of October 2026 the text agreed in 2025 is still awaiting final adoption; check it before building against it. For a provider, the practical change is a non-smartphone path that issuers must offer and checkout must not break.
+- **The EU's PSR.** The Commission's proposal for the Payment Services Regulation adds accessibility to SCA: every customer, including people with disabilities, older people and those without digital channels, must have a way to authenticate, and SCA can't depend on owning a smartphone. It keeps mail and telephone orders out of SCA's scope, as PSD2 already does ([Phone Payments](/books/payments/phone-payments#the-rules-for-taking-a-payment-by-phone)); the EBA's advice for the review had found merchants labeling online payments as MOTO to skip SCA. The regulation was adopted on December 15, 2026 and isn't in force yet; check the published text before building against it. For a provider, the practical change is a non-smartphone path that issuers must offer and checkout must not break.
 - **India.** The Reserve Bank of India's 2025 authentication directions, in force from April 1, 2026, require at least two factors for domestic digital payments and let issuers add risk-based checks on top. They also require card issuers to validate an additional factor of authentication on non-recurring cross-border card-not-present payments when the overseas merchant or acquirer asks for it, which is a reason for a provider outside India to support requesting 3DS for Indian cards.
 - **The UK** supervises its own SCA rules through the FCA ([above](#what-sca-requires)).
 
@@ -151,7 +151,7 @@ Elsewhere, 3-D Secure is optional ([above](#how-3-d-secure-works)), and an issue
 **Reference**
 
 - [EBA: Opinion on the deadline for the migration to SCA (EBA-Op-2019-11)](https://www.eba.europa.eu/sites/default/files/documents/10180/2622242/e8b3ec84-c1c6-4e9a-96ea-3575361dc230/Opinion%20on%20the%20deadline%20for%20the%20migration%20to%20SCA.pdf), the end of supervisory flexibility for e-commerce card payments on 31 December 2020
-- [European Parliament: Legislative Observatory, 2023/0210(COD)](https://oeil.europarl.europa.eu/oeil/en/procedure-file?reference=2023/0210(COD)), the PSR procedure: committee approval of the agreed text on 5 May 2026, the Council's position published 5 November 2026, and the second-reading plenary vote forecast for 15 December 2026
+- [European Parliament: Legislative Observatory, 2023/0210(COD)](https://oeil.europarl.europa.eu/oeil/en/procedure-file?reference=2023/0210(COD)), the PSR procedure: the second-reading decision of December 15, 2026, signature on December 16 and publication in the Official Journal pending
 - [Stripe: Strong Customer Authentication guide](https://stripe.com/guides/strong-customer-authentication), the UK exemption thresholds and how recurring and merchant-initiated payments are treated
 - [Stripe: SCA readiness](https://docs.stripe.com/strong-customer-authentication), saving cards for off-session use and the mandate agreement
 - [Stripe: Authenticate with 3D Secure](https://docs.stripe.com/payments/3d-secure/authentication-flow), the `requires_action` flow, frictionless vs challenge, and the limits of the liability shift

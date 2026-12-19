@@ -119,7 +119,7 @@ Two implementation consequences. First, **attribution** becomes a data product: 
 
 Since July 1, 2022, most group health plans and issuers must post "machine-readable files" on a public website: in-network rates for covered items and services, and allowed amounts and historical billed charges for out-of-network providers (CMS). The files are large enough that, in CMS's words, specific technology may be needed to read them, and the Departments "play no active role in publishing the files." A consumer cost estimator for members (the price comparison tool) is part of the same rule.
 
-A new Transparency in Coverage final rule was published October 6, 2026 and takes effect December 7, 2026. It:
+A new Transparency in Coverage final rule was published October 6, 2026 and took effect December 7, 2026. It:
 
 - adds data elements (product type, provider network name and identifier) and contextual files,
 - changes the aggregation level and reduces the reporting cadence for the in-network and out-of-network files,

@@ -132,7 +132,7 @@ The 2025 to 2026 steps, as published in the Federal Register:
 
 - **December 16, 2025:** withdrawal of the CFTC's June 24, 2020 interpretive guidance on "actual delivery" for retail digital asset commodity transactions.
 - **June 3, 2026:** a policy statement on listing perpetual contracts, with an order covering a bitcoin spot-referenced contract ([Perpetuals & Crypto Derivatives](/books/investing-and-digital-assets/perpetuals-and-crypto-derivatives)).
-- **October 13, 2026:** an advance notice of proposed rulemaking, "Regulation Crypto Asset Transactions and Regulation Crypto Asset Markets" (91 FR 64811, RIN 3038-AF80, docket CFTC-2026-2179, 17 CFR parts 1, 38 and 39), seeking comment on "fit-for-purpose rules" under section 2(c)(2)(D) for crypto asset transactions and markets. Comments are due December 14, 2026; it is a notice, not a proposal.
+- **October 13, 2026:** an advance notice of proposed rulemaking, "Regulation Crypto Asset Transactions and Regulation Crypto Asset Markets" (91 FR 64811, RIN 3038-AF80, docket CFTC-2026-2179, 17 CFR parts 1, 38 and 39), seeking comment on "fit-for-purpose rules" under section 2(c)(2)(D) for crypto asset transactions and markets. Comments closed December 14, 2026; it is a notice, not a proposal.
 
 Without CLARITY, the CFTC can't supervise unleveraged spot venues the way it supervises a DCM; the ANPRM is about the leveraged and financed retail business it already reaches and the markets that list it.
 
@@ -226,7 +226,7 @@ Design notes:
 - **Separate the token from the sale:** record investment contract status and its separation evidence apart from the asset's category.
 - **Keep proposals and final rules apart** in the data, and never let a proposal enable a product.
 - **Route by classification to the right entity,** so a digital security never trades in the money transmitter.
-- **Watch the open items:** Regulation Crypto Assets (proposed), the CFTC ANPRM (comments due December 14, 2026) and the stalled CLARITY Act.
+- **Watch the open items:** Regulation Crypto Assets (proposed), the CFTC ANPRM (comments closed December 14, 2026) and the stalled CLARITY Act.
 
 ## References
 
