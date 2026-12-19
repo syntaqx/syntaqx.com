@@ -70,7 +70,9 @@ const securityHeaders = [
 // pages keep serving HTML. Never applies on the API subdomain.
 //
 // Docs and books also answer at their path plus .md (/docs/x.md,
-// /books/payments/ach.md, /docs.md), whatever the Accept header.
+// /books/payments/ach.md, /docs.md), whatever the Accept header. Their
+// indexes answer at llms.txt too (/docs/llms.txt, /books/payments/llms.txt),
+// where agents look for them.
 const wantsMarkdown = {
   has: [{ type: "header" as const, key: "accept", value: ".*text/markdown.*" }],
   missing: [{ type: "host" as const, value: "api.syntaqx.com" }],
@@ -81,6 +83,11 @@ export const markdownRewrites = {
     ...["docs", "books"].map((section) => ({
       source: `/${section}/:path*.md`,
       destination: `/md/${section}/:path*`,
+      missing: wantsMarkdown.missing,
+    })),
+    ...["/docs", "/books", "/books/:book"].map((index) => ({
+      source: `${index}/llms.txt`,
+      destination: `/md${index}`,
       missing: wantsMarkdown.missing,
     })),
     ...[

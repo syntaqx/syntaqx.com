@@ -1,7 +1,8 @@
 /**
  * Markdown representations of site pages, served to clients that send
  * `Accept: text/markdown` (see the rewrites in next.config.ts and
- * app/md/[[...path]]/route.ts), plus /llms.txt.
+ * app/md/[[...path]]/route.ts), plus /llms.txt. The docs index, books index
+ * and book covers double as their section's llms.txt, so they keep its layout.
  */
 import { getAllPosts, getPostBySlug } from "@/lib/posts";
 import {
@@ -119,6 +120,9 @@ function post(slug: string): string | null {
   ].join("\n\n");
 }
 
+const MARKDOWN_HINT =
+  "Docs and books pages are also available as Markdown at their URL plus `.md`.";
+
 function docsIndex(): string {
   const sections = getDocsByCategory().map(
     (c) =>
@@ -128,7 +132,8 @@ function docsIndex(): string {
   );
   return [
     "# Docs",
-    "API design conventions used across syntaqx projects, and the reference for the public syntaqx API.",
+    "> Chase Pierce's playbook for building and running software, and the reference for the public syntaqx API.",
+    MARKDOWN_HINT,
     `## API\n\n${apiBullets()}`,
     ...sections,
   ].join("\n\n");
@@ -204,8 +209,9 @@ function doc(slug: string): string | null {
 function booksIndex(): string {
   return [
     "# Books",
-    "Long reads that apply the playbook to one subject at a time.",
-    BOOKS.map((b) => bullet(b.name, url(`/books/${b.slug}`), b.summary)).join("\n"),
+    "> Long reads that apply the playbook to one subject at a time.",
+    `${MARKDOWN_HINT} Each book lists its chapters at its URL plus \`/llms.txt\`.`,
+    `## All Books\n\n${BOOKS.map((b) => bullet(b.name, url(`/books/${b.slug}`), b.summary)).join("\n")}`,
   ].join("\n\n");
 }
 
@@ -215,7 +221,13 @@ function book(slug: string): string | null {
   const chapters = getBookChapters(slug)
     .map((c) => bullet(c.title, url(`/books/${c.slug}`), c.description))
     .join("\n");
-  return [`# ${b.name}`, `> ${b.summary}`, ...b.intro, `## Chapters\n\n${chapters}`].join("\n\n");
+  return [
+    `# ${b.name}`,
+    `> ${b.summary}`,
+    ...b.intro,
+    MARKDOWN_HINT,
+    `## Chapters\n\n${chapters}`,
+  ].join("\n\n");
 }
 
 function chapter(slug: string): string | null {
@@ -348,6 +360,7 @@ export function renderLlmsTxt(): string {
     `> ${SUMMARY}`,
     WHEN_TO_USE,
     `Every page listed here is also available as Markdown: request it with an \`Accept: text/markdown\` header. Docs and books also answer at their URL plus \`.md\`, as in ${url("/docs/api-design/versioning.md")}.`,
+    `Smaller indexes: ${url("/docs/llms.txt")} lists only the docs, ${url("/books/llms.txt")} only the books, and each book lists its chapters at its URL plus \`/llms.txt\`, as in ${url("/books/payments/llms.txt")}.`,
     `## API\n\n${apiBullets()}`,
     `## Docs\n\n${docs}`,
     `## Books\n\n${books}`,
