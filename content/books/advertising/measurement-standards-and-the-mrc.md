@@ -13,11 +13,11 @@ Advertising is bought on counts that someone else produced: impressions from an 
 
 For engineers the hard part is that accreditation is scoped, dated and conditional, and none of that fits in a boolean. A vendor is accredited for one metric, in some environments (desktop, mobile web, mobile in-app, CTV), for one product, from one audit cycle to the next. An accreditation can be suspended while the product keeps selling. A walled garden can be accredited for rendered video and SIVT but not for viewable display. And "MRC-accredited" in a sales deck may refer to a metric the line item never used. A platform that bills on counts, or that lets buyers pick a measurement vendor as the controlling count, needs to know which accreditation applied to which number on which day.
 
-This chapter covers the MRC, the standards it publishes with the IAB, how audits work, what is accredited as of November 2026, how measurement reaches an impression (tags, the Open Measurement SDK, server-to-server integrations with walled gardens), the Outcomes and Data Quality Standard, and how to model accreditations and measurement integrations. It extends `organizations` and `delivery_daily` from [The Core Data Model](/books/advertising/advertising-business#the-core-data-model). The counting rules themselves are [Counting Impressions & Clicks](/books/advertising/counting-impressions-and-clicks); viewability and attention in depth are [Viewability & Attention](/books/advertising/viewability-and-attention); invalid traffic detection is [Invalid Traffic & Ad Fraud](/books/advertising/invalid-traffic-and-ad-fraud); TV and cross-media audiences are [Audience & Cross-Media Measurement](/books/advertising/audience-measurement); and which count an invoice uses, and what happens when two disagree, are [Insertion Orders & Standard Terms](/books/advertising/insertion-orders-and-terms) and [Reconciliation & Discrepancies](/books/advertising/reconciliation-and-discrepancies).
+This chapter covers the MRC, the standards it publishes with the IAB, how audits work, what is accredited as of December 2026, how measurement reaches an impression (tags, the Open Measurement SDK, server-to-server integrations with walled gardens), the Outcomes and Data Quality Standard, and how to model accreditations and measurement integrations. It extends `organizations` and `delivery_daily` from [The Core Data Model](/books/advertising/advertising-business#the-core-data-model). The counting rules themselves are [Counting Impressions & Clicks](/books/advertising/counting-impressions-and-clicks); viewability and attention in depth are [Viewability & Attention](/books/advertising/viewability-and-attention); invalid traffic detection is [Invalid Traffic & Ad Fraud](/books/advertising/invalid-traffic-and-ad-fraud); TV and cross-media audiences are [Audience & Cross-Media Measurement](/books/advertising/audience-measurement); and which count an invoice uses, and what happens when two disagree, are [Insertion Orders & Standard Terms](/books/advertising/insertion-orders-and-terms) and [Reconciliation & Discrepancies](/books/advertising/reconciliation-and-discrepancies).
 
 ## How the Platforms Do It
 
-This is the MRC's digital accreditation list as of November 2026. The scope letters govern, because the MRC's accreditation page warns that "the most recent letter may present a slightly different accreditation scope than the one listed". Environments: D desktop, MW mobile web, MA mobile in-app, CTV connected TV.
+This is the MRC's digital accreditation list as of December 2026. The scope letters govern, because the MRC's accreditation page warns that "the most recent letter may present a slightly different accreditation scope than the one listed". Environments: D desktop, MW mobile web, MA mobile in-app, CTV connected TV.
 
 | Company and service | Accredited (selected) | Not listed or limited |
 | --- | --- | --- |
@@ -27,7 +27,7 @@ This is the MRC's digital accreditation list as of November 2026. The scope lett
 | **HUMAN** | Tracked and rendered display and video, SIVT, pre-bid IVT (D, MW, MA, CTV); viewable display and video (D, MW, MA) | |
 | **Integral Ad Science** (Core) | Rendered, tracked and viewable display and video, SIVT, SSAI video metrics, pre-bid viewability and IVT; integrated Facebook and YouTube ADH reporting; server-to-server Amazon DSP reporting | Property-level verification D and MW only |
 | **Meta** (Facebook and Instagram ads) | SIVT, rendered display and video (D, MW, MA), viewable video (MA only) | Viewable display not listed |
-| **Netflix** | Rendered video (D, MA, CTV) | |
+| **Netflix** | Rendered video (D, MA, CTV), granted July 2026 | US traffic only; live video ads and pause ads excluded |
 | **Pixalate** | Tracked and rendered display and video, viewable display, SSAI video metrics and SIVT | Video viewability and pre-bid SIVT listed as audit in process (as of September 2025) |
 | **Snap** | Mobile in-app only: rendered and viewable display and video, clicks, reach metrics, video duration | |
 | **Walmart Connect** (Sponsored Search) | Rendered display and video, search clicks and CTR (D, MW, MA) | Onsite display listed as audit in process (as of November 2025) |
@@ -35,6 +35,8 @@ This is the MRC's digital accreditation list as of November 2026. The scope lett
 A companion page lists digital services under review, which are not accredited, and it shows how long the pipeline is. IAS's YouTube brand safety classification has been "audit in process" since April 2023, Ogury's audience reporting since December 2024, and Adform's rendered and viewable impressions are listed as "Accreditation suspended, audit in process 11/26," with a footnote reading "Accreditation suspended effective November 10, 2026, due to a cybersecurity incident impacting in-scope systems." Retail networks are entering the queue: Kroger is in pre-audit (as of June 2026) for impressions, clicks, viewable impressions, attributed and incremental sales and iROAS on onsite formats.
 
 The MRC also publishes a quarterly digital platforms status chart for the large social and retail platforms its members asked about (the version opened was dated October 22, 2026). It has columns for first- and third-party viewability, SIVT, digital audience, first- and third-party content-level brand safety, outcomes, and auctions under the January 2026 Auction Transparency Standards. The chart "is not reflective of each digital platforms' full accreditation scope," so it is a map, not a source of record.
+
+Accreditation is also denied and taken away, and the quarterly update of changes is where that shows. The one for the third quarter of 2026 denied accreditation to 18 of Nielsen Audio's Portable People Meter markets and revoked it in four more: Baltimore, Jacksonville, Philadelphia and Pittsburgh ([MRC: Q3 2026 update](https://mediaratingcouncil.org/sites/default/files/News/Accreditation-Matters/MRC_Accreditation_Status_Quarterly_Update_Q3_2026.pdf)).
 
 ## What the MRC Is
 
@@ -50,7 +52,7 @@ The IAB, the IAB Tech Lab and, for mobile, the MMA write most of the digital gui
 
 ## The Standards and Guidelines
 
-The MRC's standards page lists 29 documents as of November 2026. The ones digital systems are built against, with issue and last-update dates as the page gives them:
+The MRC's standards page lists 29 documents as of December 2026. The ones digital systems are built against, with issue and last-update dates as the page gives them:
 
 | Document | Issued | Last updated | What it governs |
 | --- | --- | --- | --- |
@@ -270,5 +272,6 @@ The mechanics (typed actors, append-only history) are in [Audit Trails](/docs/bu
 - [MRC: Digital accreditation](https://mediaratingcouncil.org/accreditation/digital), accredited services, metrics, environments and footnotes
 - [MRC: Digital services under review](https://mediaratingcouncil.org/accreditation/services-under-review/digital), in-process and pre-audit services and the Adform suspension
 - [MRC: Digital platforms accreditation status chart (October 22, 2026, PDF)](https://mediaratingcouncil.org/sites/default/files/Digital%20Platforms%20Chart/Digital%20Platforms%20Accreditation%20Status_10.22.26.xlsx.pdf), the columns tracked for large social and retail platforms
+- [MRC: Accreditation status quarterly update, Q3 2026 (October 16, 2026, PDF)](https://mediaratingcouncil.org/sites/default/files/News/Accreditation-Matters/MRC_Accreditation_Status_Quarterly_Update_Q3_2026.pdf), Netflix's scope and the Nielsen Audio denials and revocations
 - [MRC: Nielsen National Big Data + Panel status update (May 27, 2026, PDF)](https://www.mediaratingcouncil.org/sites/default/files/News/GI052726%20-%20MRC%20Releases%20Nielsen%20National%20Big%20Data%20%2B%20Panel%20Status%20Update%20.pdf), impact data reviewed before methodology changes, the member types and the count of about 110 audited products
 - [MRC: Statement on Nielsen National TV reinstatement (April 17, 2023, PDF)](https://mediaratingcouncil.org/sites/default/files/News/Accreditation-Matters/041723_Nielsen_Natl_Statement_Final.pdf), the September 2021 suspension and April 2023 reinstatement with exclusions

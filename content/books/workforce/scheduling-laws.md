@@ -2,7 +2,7 @@
 title = "Fair Workweek & Scheduling Laws"
 nav_title = "Scheduling Laws"
 search_title = "Predictive Scheduling & Fair Workweek Laws"
-description = "Fair workweek rules in Oregon, Seattle and other US cities: 14 days' notice, predictability pay, rest between shifts, on-call shifts and minors' hours."
+description = "Fair workweek rules compared: Oregon, Seattle, New York, Chicago, Los Angeles and more. Notice, predictability pay, rest between shifts and minors' hours."
 category = "Workforce Industry"
 order = 2633
 part = "Time and Wage-Hour"
@@ -15,7 +15,7 @@ The rules land in two systems at once: the scheduler, which has to know them bef
 
 ## How the Platforms Do It
 
-Scheduling products differ widely in how much of the law they model publicly. As of November 2026:
+Scheduling products differ widely in how much of the law they model publicly. As of December 2026:
 
 | Platform | Publishing | Fair workweek model | To payroll |
 | --- | --- | --- | --- |
@@ -46,11 +46,11 @@ The jurisdictions differ in coverage, numbers and exceptions, but they regulate 
 
 ## Oregon and Seattle
 
-The two with official pages I could open set the pattern:
+These two set the pattern:
 
 | | Oregon (statewide) | Seattle (SMC 14.22, in effect since July 1, 2017) |
 | --- | --- | --- |
-| **Coverage** | Retail, hospitality and food service employers with "at least 500 employees worldwide"; not workers whose primary duties are outside those fields, salaried workers exempt from minimum wage, or workers supplied by leasing companies | Hourly employees at retail and food service establishments with 500 or more employees worldwide; full-service restaurants also need 40 or more full-service locations worldwide |
+| **Coverage** | Retail, hospitality and food service employers with "at least 500 employees worldwide"; not workers whose primary duties are outside those fields, salaried workers exempt from minimum wage, or workers supplied by leasing companies (from July 1, 2027 that last exclusion becomes "a covered employee, as defined in ORS 656.849") | Hourly employees at retail and food service establishments with 500 or more employees worldwide; full-service restaurants also need 40 or more full-service locations worldwide |
 | **Advance notice** | Written schedule at least 14 days before its first day, including on-call shifts, posted where workers can see it | Schedules posted at least 14 days ahead |
 | **Good-faith estimate** | At hire: median monthly hours, and an explanation of any voluntary standby list | At hire, annually and after significant changes: median hours and whether on-call shifts are expected |
 | **Added time or changed shift** | One hour of pay at the regular rate for adding more than 30 minutes, changing a shift's time without loss of hours, or adding a shift | One hour of pay for added hours or a changed date or time |
@@ -65,7 +65,31 @@ The two differ in details that change code: Oregon's added-time premium needs mo
 
 ## Other Jurisdictions
 
-New York City (fast food and retail), Chicago, Philadelphia, San Francisco (formula retail), Los Angeles city and county (retail), Emeryville, Berkeley and Evanston have their own fair workweek or secure scheduling laws, each with its own coverage thresholds, notice periods, premiums and rest-between-shifts rules. Los Angeles County's is one I could open. Its FAQ covers retail employers (NAICS 44 and 45) with 300 or more employees globally, for anyone who works at least two hours in a week in the county's unincorporated areas, operative July 1, 2025: a good-faith estimate before hire, schedules "at least fourteen (14) days" before the work period, predictability pay of one additional hour of pay for a change that doesn't reduce hours or adds more than 15 minutes, and half the regular rate for scheduled or on-call time not worked or a change that loses more than 15 minutes, no shift starting less than ten hours after the last without written consent and "a premium of time and a half," an offer of extra hours to current staff 72 hours before hiring, and three years of records. <!-- source-gap: wf-fww-other-cities | secondary | Coverage, notice periods, premium amounts and rest rules for NYC, Chicago, Philadelphia, San Francisco, Los Angeles city, Emeryville, Berkeley and Evanston fair workweek laws | closes with: each city's ordinance and agency rules (nyc.gov DCWP, chicago.gov, phila.gov, sf.gov OLSE and lacity.gov pages returned 403 or 404 on Nov 9-10, 2026, and the Wages LA FAQ PDF 403) | checked: 2026-12-14 --> The other cities' official pages weren't reachable, so I don't state their numbers here; the parameters a rule set needs are the same as Oregon's, Seattle's and Los Angeles County's, and each value comes from the ordinance and the agency's rules. Some differ in kind, not just in number: a flat dollar premium for a clopening shift instead of time and a half, a premium scale that steps by days of notice, or a just-cause rule for discharge that sits outside scheduling entirely.
+These are the other fair workweek laws I know of, from each agency's own pages as of December 2026. All of them require a written schedule 14 days ahead except New York City's retail law, which requires 72 hours.
+
+| Jurisdiction | Who's covered | Premium for a change | Rest between shifts |
+| --- | --- | --- | --- |
+| **New York City, fast food** | Limited-service food establishments that are one of 30 or more nationally | Flat dollars per change by notice given: $10 to $20 under 14 days, $15 to $45 under 7 days, $15 to $75 under 24 hours, highest when hours are cut | 11 hours; written consent and $100 to work a clopening |
+| **New York City, retail** | Retail employees | None: the employer can't cancel with less than 72 hours' notice, and on-call shifts are banned | Not covered on the agency's page |
+| **Chicago** | Building services, healthcare, hotels, manufacturing, restaurants, retail and warehouse services with 100 or more employees globally (restaurants: 250 employees and 30 locations), for workers earning up to $33.85 an hour or $64,945.55 a year | One hour of pay | Right to decline hours starting less than 10 hours after the last shift |
+| **Los Angeles, city** | Retail with 300 or more employees globally, for anyone working at least 2 hours a week in the city | One hour for an increase over 15 minutes or a new date, time or location; half rate for 15 minutes or more lost or an unused on-call shift | 10 hours; written consent and time and a half |
+| **Los Angeles County** | The same retail test, in unincorporated areas, since July 1, 2025 | The same two rates, with the loss needing to be more than 15 minutes | 10 hours; written consent and time and a half |
+| **Philadelphia** | Retail, hospitality and food service with 250 or more employees and 30 or more locations worldwide | One hour for added time or a new date or time; half rate for hours cut or canceled | 9 hours; consent and $40 |
+| **San Francisco** | Formula retail with 40 or more establishments worldwide and 20 or more employees in the city | One hour under 7 days; under 24 hours, 2 hours for a change of up to 4 hours and 4 hours for a longer one | None in the city's FAQ |
+| **Berkeley** | 10 or more employees in the city, and 56 or more globally in six industries or 100 or more for restaurants, franchises and nonprofits | One hour under 14 days; under 24 hours, a cut costs the lesser of 4 hours or the hours lost | 11 hours; time and a half |
+| **Emeryville** | Retail and fast food with 56 or more employees globally (fast food also 20 or more in the city) | The same structure as Berkeley's | 11 hours; time and a half |
+| **Evanston** | Hospitality, retail, warehouse, manufacturing and building services with 100 or more employees globally (restaurants: 200 employees and 30 locations) | Predictability pay at the regular hourly rate | 11 hours; additional pay |
+
+Coverage thresholds, exceptions and Chicago's earnings limits change, so load each value from the ordinance and the agency's current rules, dated, rather than from this table. Records run three years in New York City, Los Angeles, Los Angeles County and Berkeley, and two in Philadelphia.
+
+Some laws differ in kind, not just in number, and the rule set has to allow for it:
+
+- **Flat dollars instead of a multiple.** New York City's $100 and Philadelphia's $40 for a short gap don't depend on the rate of pay or the hours worked.
+- **Steps by notice given.** New York City, San Francisco, Berkeley and Emeryville charge more as the shift gets closer, down to a 24-hour line, so notice has to be measured in hours, not days.
+- **Pay limits on coverage.** Chicago's law stops applying to a worker whose pay goes over the threshold, so a raise can change which rules a shift falls under.
+- **Rules beyond the schedule.** New York City's fast food law also requires just cause to fire someone or cut their hours by more than 15%.
+
+New York City's agency also publishes [recommended specifications for scheduling software](https://www.nyc.gov/assets/dca/downloads/pdf/businesses/recommended-software-specifications.pdf), the closest thing to a regulator's requirements document for this feature.
 
 ## Worked Numbers: An Oregon Fortnight
 
@@ -91,7 +115,7 @@ California adds a related wage that isn't a fair workweek premium. **Reporting t
 
 ## On-Call Shifts
 
-On-call scheduling is where the laws bite hardest, because the old practice (schedule a pool on call and call in whoever's needed) produces lost hours by design. Oregon and Seattle require on-call shifts on the posted schedule and pay half the scheduled hours when an on-call worker isn't called in; California's reporting time pay reaches call-in requirements. Separately from scheduling law, on-call time that restricts a worker enough is itself hours worked under the FLSA ([Hours Worked](/books/workforce/time-and-attendance#hours-worked)). The scheduler needs on-call shifts as their own shift type with their own call-in deadline, and every on-call shift ends in one of three recorded outcomes: called in, released with notice, or released without, each with its premium.
+On-call scheduling is where the laws bite hardest, because the old practice (schedule a pool on call and call in whoever's needed) produces lost hours by design. Oregon and Seattle require on-call shifts on the posted schedule and pay half the scheduled hours when an on-call worker isn't called in; New York City bars on-call shifts in retail outright; California's reporting time pay reaches call-in requirements. Separately from scheduling law, on-call time that restricts a worker enough is itself hours worked under the FLSA ([Hours Worked](/books/workforce/time-and-attendance#hours-worked)). The scheduler needs on-call shifts as their own shift type with their own call-in deadline, and every on-call shift ends in one of three recorded outcomes: called in, released with notice, or released without, each with its premium.
 
 ## Minors' Hours
 
@@ -174,11 +198,11 @@ CREATE TABLE predictability_pay_events (   -- a premium the law owes for a chang
   schedule_change_id  UUID REFERENCES schedule_changes (id),
   premium_kind        TEXT NOT NULL CHECK (premium_kind IN ('change_one_hour',
                         'lost_hours_half', 'rest_between_shifts', 'reporting_time',
-                        'on_call_not_called')),
+                        'on_call_not_called', 'change_by_notice')),  -- steps by notice given
   jurisdiction_id     UUID NOT NULL REFERENCES tax_jurisdictions (id),
   rule_version        TEXT NOT NULL,
-  hours_basis         NUMERIC(6, 2) NOT NULL,   -- 1, the lost hours, or the hours in the window
-  rate_multiple       NUMERIC(4, 2) NOT NULL,   -- 1.0, 0.5, 0.5 (the extra half), ...
+  hours_basis         NUMERIC(6, 2),            -- 1, the lost hours, or the hours in the window
+  rate_multiple       NUMERIC(4, 2),            -- 1.0, 0.5, 0.5 (the extra half); both null for a flat dollar premium
   amount_cents        BIGINT,
   pay_statement_line_id UUID REFERENCES pay_statement_lines (id)  -- excluded from the regular rate
 );
@@ -225,13 +249,13 @@ A fair workweek investigation reconstructs the schedule's history and the premiu
 - **Good-faith estimates and access-to-hours offers** as issued, with responses.
 - **Predictability pay lines** paid, by worker and week, reconcilable to the changes.
 - **Minors' schedules and punches** against the limits in force, with any block or override.
-- **Records for the jurisdiction's period** (three years in Seattle) ([Retention Schedules by Record Type](/docs/building-blocks/data-retention#retention-schedules-by-record-type)).
+- **Records for the jurisdiction's period** (three years in Seattle and New York City, two in Philadelphia) ([Retention Schedules by Record Type](/docs/building-blocks/data-retention#retention-schedules-by-record-type)).
 
 ## What This Means for the System You Build
 
 - **Freeze every published schedule** and treat later changes as events.
 - **Record who initiated each change and when it was decided,** because the premium depends on both.
-- **Hold each jurisdiction's thresholds as parameters** (notice days, minimum added minutes, rest hours, premium multiples, coverage).
+- **Hold each jurisdiction's thresholds as parameters** (notice days and hours, minimum added minutes, rest hours, premium multiples or flat dollar amounts, coverage).
 - **Pay predictability and rest premiums as their own earning codes,** excluded from the regular rate.
 - **Model on-call shifts explicitly** with a call-in deadline and a recorded outcome.
 - **Capture the worker's consent on the worker's device** for rest-window work and unscheduled hours.
@@ -247,8 +271,21 @@ A fair workweek investigation reconstructs the schedule's history and the premiu
 **Agency guidance and forms**
 
 - [Oregon BOLI: Predictive scheduling](https://www.oregon.gov/boli/workers/pages/predictive-scheduling.aspx), coverage, 14-day notice, change premiums, rest between shifts, the good-faith estimate, the standby list and exceptions
+- [Oregon Revised Statutes chapter 653](https://www.oregonlegislature.gov/bills_laws/ors/ors653.html), ORS 653.412 and the exclusion that changes on July 1, 2027
 - [Seattle Office of Labor Standards: Secure Scheduling Ordinance](https://www.seattle.gov/laborstandards/ordinances/secure-scheduling), coverage, 14-day notice, estimates, predictability pay, rest, access to hours and three-year records
 - [Los Angeles County DCBA: Fair Workweek Ordinance FAQ (June 2025, PDF)](https://dcba.lacounty.gov/wp-content/uploads/2025/06/LA-County-Fair-Workweek-Ordinance-FAQs-6.25.25.pdf), coverage, the July 1, 2025 operative date, 14 days' notice, predictability pay, the 10-hour rest rule, hiring offers and records
+- [Los Angeles Office of Wage Standards: Fair Work Week](https://wagesla.lacity.gov/fair-work-week-information), the city's retail ordinance
+- [New York City DCWP: Fast food workers' notice (June 2023, PDF)](https://www.nyc.gov/assets/dca/downloads/pdf/workers/FastFood-FairWorkweek-Notice-English.pdf), the premium schedule and the clopening premium
+- [New York City DCWP: Fast food FAQ (September 2023, PDF)](https://nyc.gov/assets/dca/downloads/pdf/workers/FAQs-FairWorkweek-FastFood.pdf), the 30-establishment test, just cause and three-year records
+- [New York City DCWP: Retail workers](https://www.nyc.gov/site/dca/workers/workersrights/retail-workers.page), 72 hours' notice and the on-call ban
+- [New York City DCWP: Recommended software specifications (PDF)](https://www.nyc.gov/assets/dca/downloads/pdf/businesses/recommended-software-specifications.pdf), what the agency asks of scheduling software
+- [Chicago BACP: Fair Workweek](https://www.chicago.gov/city/en/depts/bacp/supp_info/fairworkweek.html), covered industries, pay thresholds, notice and predictability pay
+- [Philadelphia: Fair Workweek FAQ (December 2023, PDF)](https://www.phila.gov/media/20231218102835/FWW-FAQ-December-2023.pdf), coverage, premiums, the $40 rest premium and records
+- [San Francisco OLSE: Formula Retail Employee Rights Ordinances FAQ (August 2025, PDF)](https://media.api.sf.gov/documents/FRERO_FAQs_8.8.25.pdf), coverage, two weeks' notice and the predictability pay chart
+- [Berkeley: Fair Workweek FAQ (August 2024, PDF)](https://berkeleyca.gov/sites/default/files/documents/Fair%20Workweek%20FAQ_Rev.08.23.24.pdf), coverage, predictability pay and the 11-hour rest rule
+- [Emeryville: Fair Workweek poster (PDF)](https://www.emeryville.org/files/assets/city/v/1/development/documents/fair-workweek-ordinance/fair-work-week-poster.pdf), coverage, notice, rest and offers of hours
+- [Emeryville: Predictability pay structure (PDF)](https://www.emeryville.org/files/assets/city/v/1/development/documents/fair-workweek-ordinance/predictability-pay-structure-reference-sheet-final.pdf), the premium by notice given
+- [Evanston: Fair Workweek](https://www.cityofevanston.org/business/fair_workweek.php), coverage, notice and the clopening rule
 - [DOL WHD: Fact Sheet 43, Child labor provisions for nonagricultural occupations](https://www.dol.gov/agencies/whd/fact-sheets/43-child-labor-non-agriculture), hours and time-of-day limits for 14 and 15 year olds and the stricter-standard rule
 - [California DLSE: Reporting time pay FAQ](https://www.dir.ca.gov/dlse/faq_reportingtimepay.htm), half the scheduled day between 2 and 4 hours, exceptions, not counted toward overtime, and Ward v. Tilly's
 

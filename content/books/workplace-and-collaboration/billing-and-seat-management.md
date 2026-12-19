@@ -60,7 +60,7 @@ On annual and multi-year contracts, charging every add as it happens produces do
 - **Periodic true-up.** The customer may exceed its committed quantity during the term, and the vendor counts usage at intervals (quarterly or annually) and invoices the overage, prorated from the true-up date or for the full period depending on contract. Slack's annual invoice customers have their prorated balances settled once per calendar quarter, which is the self-serve form of the same idea. Negotiated enterprise order forms set their own true-up cadence.
 - **Tiers.** The customer buys a band of users, and moving to the next band is an upgrade. Atlassian's annual plans are sold in "distinct user tiers," and adding seats beyond the tier requires a prorated upgrade quote.
 
-The tier model has a pricing consequence covered in [Plans, Pricing & Seats](/books/workplace-and-collaboration/plans-pricing-and-seats): Atlassian's published example for Jira Cloud Standard prices 450 seats in bands, $8.60 per user for the first 100, $7.30 for 101 to 250 and $6.10 for 251 to 450, for $3,175.00 a month, an average of $7.06 per user. For billing operations, the tier and band are attributes of the subscription that every upgrade quote must reprice.
+The tier model has a pricing consequence covered in [Plans, Pricing & Seats](/books/workplace-and-collaboration/plans-pricing-and-seats): Atlassian lists Jira Cloud Standard in bands, as of December 2026 $9.70 per user for the first 100, $8.20 for 101 to 250 and $6.85 for 251 to 1,000. At those rates 450 seats cost $3,570.00 a month, an average of $7.93 per user. For billing operations, the tier and band are attributes of the subscription that every upgrade quote must reprice.
 
 My default for an enterprise contract: a committed quantity with a quarterly true-up, priced at the contract rate and prorated from the true-up date, invoiced against the existing purchase order with a stated cap above which a new PO is required. It keeps procurement out of individual hires and keeps the vendor paid for growth within a quarter.
 
@@ -270,7 +270,7 @@ Notes on the sketch:
 **Vendor documentation**
 
 - [Slack Help Center: Slack's Fair Billing Policy](https://slack.com/help/articles/218915077-Slacks-Fair-Billing-Policy), the 28-day inactivity rule, proration formula and examples, credits, and how prorated charges are billed by cadence
-- [Atlassian: Cloud licensing](https://www.atlassian.com/licensing/cloud), Maximum Quantity Billing, user tiers, who counts as a user, upgrade quotes, refunds, quotes and POs, payment methods, Net-30 over $10,000 and the Jira tier pricing example
+- [Atlassian: Cloud licensing](https://www.atlassian.com/licensing/cloud), Maximum Quantity Billing, user tiers, who counts as a user, upgrade quotes, refunds, quotes and POs, payment methods, Net-30 over $10,000 and the Jira price bands
 - [Atlassian: Service Level Agreement](https://www.atlassian.com/legal/sla), SLA credits for reseller purchases issued to the reseller
 - [Google Workspace Admin Help: Flexible Plan](https://knowledge.workspace.google.com/admin/billing/flexible-plan), monthly billing per account, daily proration and limits on new accounts
 - [Google Workspace Admin Help: Annual/Fixed-Term Plan](https://knowledge.workspace.google.com/admin/billing/annual-fixed-term-plan), the commitment, prorated added licenses with a worked example, no reductions before renewal, and renewal options
