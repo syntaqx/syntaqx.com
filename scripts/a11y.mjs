@@ -47,6 +47,34 @@ const userAgent = `${await browser.newPage().then(async (p) => {
   await p.close();
   return ua;
 })} syntaqx-a11y`;
+// Routing turns off the browser's HTTP cache, so without this every page would
+// download the same content-hashed chunks and fonts again. Fetch each once.
+const assets = new Map();
+async function serveAsset(route) {
+  const url = route.request().url();
+  if (!assets.has(url)) {
+    assets.set(
+      url,
+      route.fetch().then(async (res) => {
+        if (!res.ok()) throw new Error(`${res.status()} ${url}`);
+        // The body is already decompressed, so these no longer describe it.
+        const headers = res.headers();
+        delete headers["content-encoding"];
+        delete headers["content-length"];
+        return { status: res.status(), headers, body: await res.body() };
+      }),
+    );
+  }
+  let asset;
+  try {
+    asset = await assets.get(url);
+  } catch {
+    // Don't keep a failure: let the browser ask for itself.
+    assets.delete(url);
+    return route.continue();
+  }
+  return route.fulfill(asset);
+}
 const failures = [];
 for (const run of RUNS) {
   const context = await browser.newContext({
@@ -60,6 +88,8 @@ for (const run of RUNS) {
   await context.route("**/*", (r) =>
     r.request().headers()["next-router-prefetch"] ? r.abort() : r.continue(),
   );
+  // Registered last, so it is tried first.
+  await context.route(`${base}/_next/static/**`, serveAsset);
   let i = 0;
   const worker = async () => {
     while (i < list.length) {
