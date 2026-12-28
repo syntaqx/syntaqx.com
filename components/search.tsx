@@ -1,6 +1,13 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
+import {
+  useDeferredValue,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  useSyncExternalStore,
+} from "react";
 import { useRouter } from "next/navigation";
 import * as Dialog from "@radix-ui/react-dialog";
 import {
@@ -131,6 +138,8 @@ function saveRecent(term: string) {
   }
 }
 
+const NO_JUMPS: typeof JUMP_TO = [];
+
 const noop = () => () => {};
 
 /**
@@ -216,6 +225,9 @@ function SearchPalette({ onClose }: { onClose: () => void }) {
   const [error, setError] = useState(false);
   const [recent, setRecent] = useState<string[]>(readRecent);
   const [selected, setSelected] = useState(0);
+  // The dialog and its input paint first; this list follows in a second render,
+  // so opening search stays quick on slow machines.
+  const jumps = useDeferredValue(JUMP_TO, NO_JUMPS);
   const inputRef = useRef<HTMLInputElement>(null);
   const listRef = useRef<HTMLDivElement>(null);
   const mod = useSyncExternalStore(noop, shortcutHint, () => null)?.startsWith("⌘") ? "⌘" : "Ctrl";
@@ -289,7 +301,7 @@ function SearchPalette({ onClose }: { onClose: () => void }) {
       )
     : [
         ...recent.map((r) => ({ url: `?q=${r}`, key: `recent:${r}` })),
-        ...JUMP_TO.map((j) => ({ url: j.url, key: `jump:${j.url}` })),
+        ...jumps.map((j) => ({ url: j.url, key: `jump:${j.url}` })),
       ];
   const index = (key: string) => rows.findIndex((r) => r.key === key);
   const active = rows[Math.min(selected, rows.length - 1)]?.key;
@@ -480,7 +492,7 @@ function SearchPalette({ onClose }: { onClose: () => void }) {
             )}
             <section className="py-2">
               <h3 className="inst px-4 pb-1.5 pt-2 text-muted-foreground">Jump to</h3>
-              {JUMP_TO.map((j) => (
+              {jumps.map((j) => (
                 <a
                   key={j.url}
                   href={j.url}
