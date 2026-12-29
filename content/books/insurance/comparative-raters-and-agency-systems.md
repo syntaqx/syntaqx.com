@@ -220,7 +220,7 @@ Design notes:
 - [IBM Integration Bus: ACORD AL3 messages](https://www.ibm.com/support/knowledgecenter/en/SSMKHH_9.0.0/com.ibm.etools.mft.doc/ad09530_.htm), the AL3 group header and fixed-length structure
 - [EZLynx: Rating Engine](https://www.ezlynx.com/products/rating-engine/), one entry for real-time quotes from 330+ carriers in 48 states, bridging to bind, and prefill from LexisNexis, Fenris, MSB and Google Maps
 - [Applied Systems](https://www1.appliedsystems.com/en-us/), Applied Epic, EZLynx, Ivans and the "9 of the top 10" brokerages claim
-- [Tarmika (Applied Epic commercial quoting)](https://www.tarmika.com/), multi-carrier commercial quoting by line and the direct appointment requirement
+- [Applied Epic: Commercial quoting and submissions](https://www1.appliedsystems.com/en-us/platform/applied-epic/commercial-risk-quoting-submissions/), formerly Tarmika; multi-carrier commercial quoting by line and the direct appointment requirement
 - [Vertafore](https://www.vertafore.com/), AMS360, Sagitta, QQCatalyst, PL Rating, AgencyZoom and the scale claims
 - [Zywave](https://www.zywave.com/), TurboRater, Agency Matrix, MGA Hub, quoting APIs and carrier connections
 - [HawkSoft](https://www.hawksoft.com/), agency management since 1995 and its rater

@@ -250,7 +250,7 @@ A browser upgrade is where the counts move most: ArenaNet rolled back its first 
 - [Microsoft: React Native at Build 2020 (GitHub)](https://github.com/microsoft/react-native-windows-samples/blob/main/website/blog/2020-06-01-build2020recap.md), the Xbox (Beta) app for PC on React Native for Windows (June 2020)
 - [Thurrott: Xbox app rebuilt in React Native](https://www.thurrott.com/?p=236311), secondary report quoting Microsoft on the move from Electron and memory use (June 2020)
 - [Ubisoft News: The next evolution of Ubisoft Connect is here](https://news.ubisoft.com/en-gb/article/45npDyJWSNathaIDK3gvLp/the-next-evolution-of-ubisoft-connect-is-here), the technological overhaul and one UI tech stack (June 2023)
-- [Xbox Requirements](https://devdocs.xbox.com/publishing/certification/xbox-requirements), the published policies and technical requirements every Xbox title must meet
+- [Xbox Requirements](https://docs.xbox.com/publishing/certification/console-cert-tested-requirements), the published policies and technical requirements every Xbox title must meet
 - [Steamworks: Steam Deck compatibility review](https://partner.steamgames.com/doc/steamdeck/compat), controller navigation, glyphs, on-screen keyboard, text size and launchers
 - [PlayStation Blog: First look at PlayStation 5's user experience](https://blog.playstation.com/2020/10/15/first-look-playstation-5s-next-generation-user-experience/), the Control Center and Activities cards (October 2020)
 - [PocketGamer.biz: Autodesk kills off game middleware products](https://www.pocketgamer.biz/news/66202/autodesk-kills-off-game-middleware-products/), secondary report of Scaleform's end of sale (July 2017)

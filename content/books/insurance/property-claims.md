@@ -218,6 +218,6 @@ Design choices:
 
 **Vendor documentation**
 
-- [Duck Creek: Claims](https://www.duckcreek.com/products/claims/), catastrophe-day claim volumes
+- [Duck Creek: Claims](https://www.duckcreek.com/product/claims-management-software/), catastrophe-day claim volumes
 - [Snapsheet](https://www.snapsheetclaims.com/) and [Five Sigma](http://fivesigma.ai/), cloud claims platforms for carriers, MGAs and TPAs
 - [Hi Marley](https://www.himarley.com/), conversational FNOL

@@ -301,7 +301,7 @@ The mechanics (typed actors, append-only history) are in [Audit Trails](/docs/bu
 - [Microsoft Learn: What is PlayFab](https://learn.microsoft.com/en-us/gaming/playfab/what-is-playfab), title data for remote configuration and title communication as live-ops features
 - [Unreal Engine: UOnlineHotfixManager](https://dev.epicgames.com/documentation/unreal-engine/API/Plugins/Hotfix/UOnlineHotfixManager), hotfix data as non-executable INI, PAK and locres files fetched from the title file interface and applied to the game, prefixed by target platform
 - [Unreal Engine: FNetworkVersion](https://dev.epicgames.com/documentation/unreal-engine/API/Runtime/Core/FNetworkVersion), network versions from an engine checksum, overrides and the compatibility check
-- [Xbox: Xbox requirements](https://devdocs.xbox.com/publishing/certification/xbox-requirements.md), saves and progress surviving content updates, and graceful handling of service errors
+- [Xbox: Xbox requirements](https://docs.xbox.com/publishing/certification/console-cert-tested-requirements), saves and progress surviving content updates, and graceful handling of service errors
 - [Heroic Labs: Nakama](https://github.com/heroiclabs/nakama), seasonal leaderboards and tournaments in an open-source backend
 - [Steamworks: Retiring a product](https://partner.steamgames.com/doc/store/retire_app), the request form, owners keeping the game, stopping key sales, refunds and 90 days' notice for free-to-play games
 - [App Store Connect Help: Manage availability for your app](https://developer.apple.com/help/app-store-connect/manage-your-apps-availability/manage-availability-for-your-app-on-the-app-store), removal within 24 hours, continued updates and redownloads from purchase history

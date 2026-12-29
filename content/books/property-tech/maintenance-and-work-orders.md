@@ -359,5 +359,5 @@ Maintenance records are evidence in habitability defenses, deposit disputes, ent
 - [AppFolio: Realm-X Performers](https://www.appfolio.com/product-demos/realm-x-performers), 24/7 maintenance intake, operator-set emergency rules, after-hours dispatch, vendor routing, human supervision
 - [Rent Manager: Maintenance](https://www.rentmanager.com/maintenance/), service issues, chargebacks to tenants or owners with markup, inspections creating service issues, mobile stage updates
 - [ResMan: Maintenance](https://www.myresman.com/solutions/maintenance/), work orders, make-ready boards, inventory and resident ledger charges, inspections and preventive maintenance add-on, AI resident assistant
-- [HappyCo: Make Ready](https://happy.co/solutions/processes/make-ready), turn timelines and task sequencing, inspections that create work orders, PMS sync
+- [HappyCo: Maintenance Operations](https://happy.co/platform/maintenance-operations), turn timelines and task sequencing, inspections that create work orders, PMS sync
 - [Property Meld](https://propertymeld.com/), maintenance coordination among managers, owners, vendors, residents and technicians

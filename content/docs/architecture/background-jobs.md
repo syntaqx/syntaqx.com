@@ -93,4 +93,4 @@ Workers restart on every deploy. Asked to stop, a worker stops claiming, finishe
 
 - [Sidekiq: Best Practices](https://github.com/sidekiq/sidekiq/wiki/Best-Practices), small parameters and idempotent, at-least-once jobs
 - [Brandur Leach: Transactionally Staged Job Drains in Postgres](https://brandur.org/job-drain), enqueueing jobs in the same transaction as the data
-- [2ndQuadrant: What is SELECT SKIP LOCKED for in PostgreSQL 9.5?](https://www.2ndquadrant.com/en/blog/what-is-select-skip-locked-for-in-postgresql-9-5/), building a queue on Postgres
+- [Michael Paquier: Postgres 9.5 feature highlight, SKIP LOCKED](https://paquier.xyz/postgresql-2/postgres-9-5-feature-highlight-skip-locked-row-level/), skipping locked rows on queue tables

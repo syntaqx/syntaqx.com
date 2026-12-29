@@ -21,7 +21,7 @@ The payer identifies the bill one of two ways: a **barcode** tied to their accou
 
 **Payment references.** Each payer gets a barcode or reference tied to their account. Make it reusable for recurring bills like a phone plan or a loan installment, or one-time with a fixed amount and an expiry for a specific invoice; VanillaDirect, for one, lets the biller set the amount, expiry and whether a barcode is single-use. Show the nearest locations, from the network's store locator data, wherever you show the barcode.
 
-**Real-time validation at the counter.** The better networks call the biller before taking the cash. PayNearMe documents an order validation callback that checks the account and an authorization callback that accepts or declines the payment, with a 10-second default deadline; it doesn't retry, and a timeout declines the payment. That endpoint is now in the checkout path of a store you've never seen, so it has to be fast, highly available and decisive:
+**Real-time validation at the counter.** The better networks call the biller before taking the cash. PayNearMe documents an order validation callback that checks the account and an authorization callback that accepts or declines the payment, with a 10-second default deadline; it doesn't retry, and a timeout declines the payment. Those details, and its retry rules below, come from documentation that now sits behind a PayNearMe login, so confirm them before you build. <!-- source-gap: paynearme-callbacks | missing | PayNearMe's callback types, 10-second deadline, one-minute retries, suspension after 40 failures and confirmation payload | closes with: public PayNearMe callback documentation | checked: 2026-12-29 --> That endpoint is now in the checkout path of a store you've never seen, so it has to be fast, highly available and decisive:
 
 - Decline an account that's closed, evicted or sent to collections, and an amount over what the account allows.
 - Enforce the payer's allowed methods, the restrictions [ACH & Bank Transfers](/books/payments/ach#after-a-return-fees-and-blocks) defines. An account restricted to certified funds after a bounced check may still be allowed cash; one barred from cash shouldn't be accepted at the counter.
@@ -120,8 +120,7 @@ They share a design: the payment is **pending with an expiry**, most customers w
 
 **In practice**
 
-- [PayNearMe: Callbacks](https://apidocs.paynearme.com/devdocs/docs/callbacks-overview), validation, authorization, confirmation and reversal callbacks with their timeouts and retries
-- [PayNearMe: Confirmation callbacks](https://apidocs.paynearme.com/devdocs/docs/using-confirmation-callbacks), gross, fee and net amounts and deduplication
+- [Kalixa: PayNearMe 3.0](https://developer.kalixa.com/docs/paynearme-30), a processor's account of PayNearMe's authorization and confirmation callbacks
 - [VanillaDirect Pay](https://vanilladirect.com/vdp.html), barcode controls, real-time validation and store locator
 - [CheckFreePay](https://www.checkfreepay.com/), a walk-in bill payment network
 - [Stripe: Boleto](https://docs.stripe.com/payments/boleto), [OXXO](https://docs.stripe.com/payments/oxxo), [Konbini](https://docs.stripe.com/payments/konbini) and [Multibanco](https://docs.stripe.com/payments/multibanco), voucher expiry, confirmation, settlement and refunds

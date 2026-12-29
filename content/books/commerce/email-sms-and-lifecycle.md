@@ -392,7 +392,7 @@ Design notes:
 - [Code of Virginia 59.1-514](https://law.lis.virginia.gov/vacode/title59.1/chapter51/section59.1-514/), STOP and UNSUBSCRIBE honored for ten years
 - [Texas Legislature: SB 140 (89R) history](https://capitol.texas.gov/BillLookup/History.aspx?LegSess=89R&Bill=SB140), signed June 20, 2025, effective September 1, 2025
 - [Texas Legislature: SB 140 enrolled text](https://capitol.texas.gov/tlodocs/89R/billtext/html/SB00140F.htm), text messages as solicitations and the DTPA remedy
-- [Texas Secretary of State: Telephone solicitation FAQ](https://www.sos.state.tx.us/statdoc/faqs3400.shtml), no registration for consented texting
+- [Texas Secretary of State: Telephone solicitations FAQ](https://www.sos.texas.gov/resource-hub/faq-library?department=Business&journey=telephone_solicitations), no registration for consented texting
 - [ICO: Electronic mail marketing](https://ico.org.uk/for-organisations/direct-marketing-and-privacy-and-electronic-communications/guide-to-pecr/electronic-and-telephone-marketing/electronic-mail-marketing/), the soft opt-in and bought-in lists
 
 **In practice**

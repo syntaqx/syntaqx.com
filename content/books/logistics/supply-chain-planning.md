@@ -292,7 +292,7 @@ Shipments measure supply-limited demand; where orders or consumption are availab
 
 - [Kinaxis: Fourth quarter and fiscal 2025 results (March 4, 2026)](https://www.kinaxis.com/en/news/press-releases/2026/kinaxis-inc-reports-record-fourth-quarter-2025-results), 2025 revenue, SaaS revenue and ARR
 - [Kinaxis: Third quarter 2026 results (November 4, 2026)](https://www.kinaxis.com/en/news/press-releases/2026/kinaxis-inc-reports-third-quarter-2026-financial-results), Q3 2026 revenue and ARR, and the raised 2026 guidance
-- [Kinaxis: Concurrent planning](https://www.kinaxis.com/en/concurrent-planning), the Maestro description
+- [Kinaxis: Meet Maestro](https://www.kinaxis.com/en/maestro), the Maestro description
 - [o9 Solutions: Integrated business planning](https://o9solutions.com/solutions/integrated-business-planning/), one IBP process, a single data foundation and touchless planning
 - [Blue Yonder: Supply chain planning](https://blueyonder.com/solutions/supply-chain-planning), balancing demand, supply and inventory, constraint-aware planning and multi-echelon optimization
 - [Microsoft Learn: Demand forecasting overview](https://learn.microsoft.com/en-us/dynamics365/supply-chain/master-planning/introduction-demand-forecasting), independent and dependent demand, best fit among five methods and authorized adjustments

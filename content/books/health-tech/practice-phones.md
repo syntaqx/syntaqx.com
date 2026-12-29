@@ -220,8 +220,9 @@ Notes on the sketch:
 
 **Vendors**
 
-- [Weave: Phones](https://www.getweave.com/phones/), call pop contents, missed call text, recordings and phone analytics
-- [Weave: Phone system](https://www.getweave.com/phone-system/), AI Receptionist and Call Intelligence
+- [Weave: Phones](https://www.getweave.com/weave-phones/), call pop contents, missed call text, recordings and phone analytics
+- [Weave: AI Receptionist](https://www.getweave.com/ai-receptionist/), the product answering calls
+- [Weave: Call Intelligence](https://www.getweave.com/call-intelligence/), the call analysis product
 - [Mango Voice](https://www.mangovoice.com/), patient caller ID from dental PMSs, missed-call dashboard, recording and analytics
 - [PetDesk: Phones](https://petdesk.com/phones/), client and pet details on answer, missed-call text back, AI summaries written to the PIMS
 - [Podium: Phones](https://www.podium.com/phones/), missed-call text-back with an AI agent, recording, transcription and integrations

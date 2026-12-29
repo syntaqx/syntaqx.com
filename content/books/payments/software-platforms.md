@@ -360,8 +360,7 @@ Pricing in a tree is audited from the records the sections above require, and ea
 - [Finix: Fees API](https://docs.finix.com/api/fees), one-off fees
 - [Finix: Platform residuals](https://docs.finix.com/guides/platform-payments/monetizing-payments/platform-residuals), "Merchant Fees - Finix Costs = Residuals" and the residual-by-merchant report
 - [Finix: Reports](https://docs.finix.com/guides/managing-operations/insights-reports/reports), the merchant fee profile report showing active profiles only
-- [Global Payments for Platforms: Overview of entities](https://resource.payrix.com/docs/overview-of-entities), facilitator, partner, partition, division and merchant levels, and groups sharing fee, billing and risk configuration
-- [Global Payments for Platforms: Understanding divisions](https://resource.payrix.com/docs/understanding-divisions), division workflow settings overriding partition settings
+- [Global Payments for Platforms: Overview of entities](https://resource.payrix.com/docs/overview-of-entities), facilitator, partner, partition, division and merchant levels, groups sharing fee, billing and risk configuration, and division workflow settings overriding partition settings
 - [Global Payments for Platforms: Set up fees](https://resource.payrix.com/docs/set-up-fees), entity, group and transaction-level fees, and groups configuring fees for all members
 - [Global Payments for Platforms: Fees](https://resource.payrix.com/resources/fees), fee schedules and fee modifiers recording the entity they came from
 - [Global Payments for Platforms: Billing and revenue reports](https://resource.payrix.com/docs/billing-and-revenue-reports.md), billing and revenue summaries

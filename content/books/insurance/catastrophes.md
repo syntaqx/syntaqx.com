@@ -198,7 +198,7 @@ CREATE TABLE emergency_declarations (      -- what changes the clocks and the ru
 
 **Standards**
 
-- [Verisk: PCS Consolidated Methodology Paper (PDF)](https://www.verisk.com/siteassets/media/pcs/pcs-consolidated-methodology-paper.pdf), the US$25 million designation threshold and other countries' thresholds, included and excluded losses (NFIP and WYO flood excluded), the 70% survey target, the preliminary estimate at about 15 days, resurveys every 60 days above US$250 million, the two-matching-resurveys close and the Sandy access example
+- [Verisk: PCS Consolidated Methodology Paper (PDF)](https://www.verisk.com/49403a/siteassets/media/pcs/pcs-consolidated-methodology-paper.pdf), the US$25 million designation threshold and other countries' thresholds, included and excluded losses (NFIP and WYO flood excluded), the 70% survey target, the preliminary estimate at about 15 days, resurveys every 60 days above US$250 million, the two-matching-resurveys close and the Sandy access example
 
 **In practice**
 

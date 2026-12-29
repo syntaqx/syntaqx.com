@@ -189,7 +189,7 @@ Runeterra's automated performance tests against its mobile memory budget are thi
 
 Before a game or patch ships on a console, the platform holder tests it against its requirements. This is the slowest gate in the pipeline, and it's mostly confidential.
 
-Microsoft publishes the most. The Xbox Requirements (XRs) "consist of the policies, technical requirements, and product component-related requirements" every Xbox title must meet; "XRs that are tested in Certification are identified with an asterisk"; unless noted they apply to games on "XBOX One, XBOX Series X|S console generations, xCloud, and PC"; and "inaccurate and incomplete submissions will be rejected from Certification." Retired XRs are removed, so the numbering has gaps.
+Microsoft publishes the most. The Xbox Requirements (XRs) "consist of the policies, technical requirements, and product component-related requirements" every Xbox title must meet; since October 27, 2026 "all XRs are now tested in Certification" (Microsoft used to mark the tested ones with an asterisk); unless noted they apply across "the XBOX One and XBOX Series X|S console generations, PC, and XBOX Cloud Gaming"; and "inaccurate and incomplete submissions will be rejected from Certification." Retired XRs are removed, so the numbering has gaps.
 
 Sony's and Nintendo's requirements and submission processes are available only to licensed developers under NDA, through their developer portals. Their names are public even though their contents aren't: porting studios call Nintendo's submission procedure Lotcheck, and QA vendors refer to Sony's requirement list as the TRC. Vendors use the labels loosely, so take each platform holder's term from its own portal. Beyond the names, this book says nothing about them.
 
@@ -343,8 +343,8 @@ Three smaller decisions make the tables useful later:
 
 **Specifications**
 
-- [Xbox: Xbox Requirements](https://devdocs.xbox.com/publishing/certification/xbox-requirements), what XRs are, the asterisk for certification-tested requirements, which devices they cover and rejected submissions; XR-003 on localization support and legibility, XR-022 on the Terminology List
-- [Xbox: XR-022 Official Naming Standards](https://devdocs.xbox.com/publishing/certification/xr/xr-022), a published requirement with its numbered test case
+- [Xbox: Xbox Requirements](https://docs.xbox.com/publishing/certification/console-cert-tested-requirements), what XRs are, that every XR is now tested in Certification, which devices they cover and rejected submissions; XR-003 on localization support and legibility, XR-022 on the Terminology List
+- [Xbox: XR-022 Official Naming Standards](https://docs.xbox.com/publishing/certification/console-cert-tested-requirements#XR022), a published requirement with its numbered test case
 - [Steamworks: Review process](https://partner.steamgames.com/doc/store/review_process), store page and build review times, the seven-day planning advice and what the build review checks
 - [State Council of China: Notice publishing the Table of General Standard Chinese Characters](https://www.gov.cn/zwgk/2013-08/19/content_2469793.htm), the 2013 notice (国发〔2013〕23号) issuing the table
 - [Wikisource: 通用规范汉字表](https://zh.wikisource.org/wiki/%E9%80%9A%E7%94%A8%E8%A7%84%E8%8C%83%E6%B1%89%E5%AD%97%E8%A1%A8), the table's text: 8,105 characters, 3,500 in the first-level table of common characters

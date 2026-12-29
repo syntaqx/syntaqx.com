@@ -20,7 +20,7 @@ Two kinds of abuse share the chapter because they share the money and the defens
 | **Google** (Ads, YouTube) | Over 700,000 advertiser accounts permanently suspended for public figure impersonation in 2024; 602 million ads and 4 million accounts associated with scams in 2025 | Public figure impersonation as an "unacceptable business practice" with suspension "upon detection and without prior warning"; financial services verification by country; certification for crypto advertisers |
 | **LinkedIn** | 99.7% of fake accounts stopped before a member report (July to December 2025) | A message warning: "This sender appears to be trying to move the conversation off LinkedIn"; Report moves the conversation to spam at once |
 | **Match Group** (Tinder, Hinge) | Nearly 5 million spam and bot accounts blocked in the first quarter of 2023 at sign-up or before a user saw them | Pop-up safety tips when certain language is detected; Hinge's in-app message never to "take investment advice from someone they've never met"; a cofounder of the Tech Against Scams coalition |
-| **Telegram** | 28,770,897 groups and channels blocked in 2026 as of October, with no scam category broken out | A public SCAM or FAKE label on accounts, bots and communities that impersonate or defraud; @NoToScam for impersonation reports |
+| **Telegram** | 33,710,779 groups and channels blocked in 2026 as of December 29, with no scam category broken out | A public SCAM or FAKE label on accounts, bots and communities that impersonate or defraud; @NoToScam for impersonation reports |
 | **YouTube** | Hijacked creator channels "rebranded for cryptocurrency scam live-streaming" (Google TAG, 2021), over 99% detected and auto-recovered | Impersonation policy covering AI-generated likeness; 2-Step Verification required for monetizing creators |
 
 Each platform sees one stage of a scam that runs across several. Meta's own description is that these scams "can start on dating apps, text message, email, social media or messaging apps, then ultimately move to scammer-controlled accounts on crypto apps or scam websites." The ad platform sees the lure, the social network sees the persona, the messenger sees the grooming and the exchange sees the money; no one sees the whole, which is why cross-platform signal sharing and law enforcement referral are part of the design rather than an afterthought.
@@ -369,7 +369,7 @@ Notes on the sketch:
 - [Match Group: Trust & Safety](https://mtch.com/trust-safety/), cofounder of Tech Against Scams
 - [Hinge: World Romance Scam Prevention Day](https://hinge.co/newsroom/Scam-Prevention-Awareness-2024), October 3, 2024, Tech Against Scams launched in May 2024
 - [Telegram: EU DSA user guidance](https://telegram.org/tos/eu-dsa), the SCAM and FAKE labels and human approval of critical restrictions
-- [Telegram: Moderation](https://telegram.org/moderation), groups and channels blocked in 2026
+- [Telegram: Safety Overview](https://telegram.org/safety), groups and channels blocked in 2026
 - [Telegram: FAQ](https://telegram.org/faq), @NoToScam for impersonation
 
 **Programs, complaints and reporting**

@@ -19,7 +19,7 @@ As of November 2026, from public documentation and vendor sites (vendor figures 
 | Platform | FNOL and triage model |
 | --- | --- |
 | **Guidewire ClaimCenter** | FNOL is at least two Cloud API calls: `POST /claims` creates a draft claim with a draft number and copies the policy from the policy administration system into the claim's policy graph; optional `PATCH /claims/{claimId}` calls add data; `POST /claims/{claimId}/submit` opens the claim, assigns the claim number and runs claim setup rules that segment it, assign it and create activities. A verified policy not in force on the loss date is rejected; an unverified policy (built from the call's data) can be patched but typically can't be paid. A draft can be cancelled; an open claim can only be closed |
-| **Duck Creek Claims** | A separate agentic FNOL product for conversational intake and workflow orchestration; 2,600+ open APIs across policy, billing and claims; markets 60,000+ claims a day during a catastrophe |
+| **Duck Creek Claims** | A separate agentic FNOL product for conversational intake and workflow orchestration; 2,000+ APIs and extension points across its platform; markets 60,000+ claims a day during a catastrophe |
 | **Snapsheet** | A core claims platform with AI agents and no-code workflow, virtual vehicle appraisal, total loss settlement and integrated payments, for carriers, MGAs, TPAs and fleets |
 | **Five Sigma** | An AI-native cloud claims system with agents that move claims through stages within configured procedures and thresholds and surface exceptions to adjusters; sold to insurers, MGAs, TPAs and self-insureds |
 | **Hi Marley** | SMS-based Conversational FNOL, Workflow Assist, Total Loss Assist and Claims Inquiry Assist; 130+ customers including 13 of the top 30 P&C carriers; carrier-reported 35-50% fewer inbound calls |
@@ -238,7 +238,9 @@ Design choices:
 **Vendor documentation**
 
 - [Guidewire: The FNOL process in Cloud API](https://docs.guidewire.com/cloud/is/202603/cloudapibf/cloudAPI/ClaimCenter/fnol/executing-fnol/c_the-FNOL-process-in-Cloud-API.html), draft creation, patching and submission, claim setup rules that segment, assign and create activities, verified and unverified policies, and cancelling drafts
-- [Duck Creek: Claims](https://www.duckcreek.com/products/claims/), agentic FNOL, open APIs and catastrophe-day volumes
+- [Duck Creek: Claims management software](https://www.duckcreek.com/product/claims-management-software/), catastrophe-day volumes
+- [Duck Creek: Agentic First Notice of Loss](https://www.duckcreek.com/product/agentic-first-notice-of-loss/), the separate FNOL product
+- [Duck Creek: Policy management software](https://www.duckcreek.com/product/policy-management-software/), the count of APIs and extension points
 - [Snapsheet](https://www.snapsheetclaims.com/), claims platform, virtual appraisal, total loss and payments
 - [Five Sigma](http://fivesigma.ai/), AI-native claims management and agents
 - [Hi Marley](https://www.himarley.com/), conversational FNOL products, customer counts and carrier-reported results

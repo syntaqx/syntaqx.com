@@ -127,7 +127,7 @@ The tier list carries the ownership history: the Official namespaces now include
 
 ## Generated Providers and What a Provider API Must Expose
 
-The largest providers are increasingly generated rather than written. Cloudflare's v5 provider, released February 3, 2025, is a ground-up rewrite whose resources are "automatically generated based on OpenAPI Schemas," with breaking changes for some resource types; by v5.4.0 on May 6, 2025, Cloudflare said customers had reported "an unexpectedly high number of issues" affecting about 15% of resources. Stainless, which sells a Terraform provider generator, lists `cloudflare/terraform-provider-cloudflare` among its example repositories, and states the conditions under which generation "works best": uniform create, read, update and list shapes, a full set of CRUD endpoints per resource, and an identifiable ID (an `id_property` on create, an `id_path_param` on read, update and delete). The lesson for a provider is that generation moves the quality bar onto the API description: an inconsistent spec produces an inconsistent provider for every customer at once.
+The largest providers are increasingly generated rather than written. Cloudflare's v5 provider, released February 3, 2025, is a ground-up rewrite whose resources are "automatically generated based on OpenAPI Schemas," with breaking changes for some resource types; by v5.4.0 on May 6, 2025, Cloudflare said customers had reported "an unexpectedly high number of issues" affecting about 15% of resources. Cloudflare generates the provider from the same OpenAPI schemas as its SDKs, whose pipeline it built on Stainless. The generator is a dependency of its own: Anthropic acquired Stainless on May 18, 2026, and Scalar, a competitor, reports that Stainless is winding down its hosted products. The lesson for a provider is that generation moves the quality bar onto the API description: an inconsistent spec produces an inconsistent provider for every customer at once.
 
 Read together with Terraform's identity rules and Crossplane's external names, those conditions are the contract a vendor's API has to meet to be managed as code at all:
 
@@ -380,7 +380,10 @@ Design decisions behind it:
 - [Crossplane: What's Crossplane](https://docs.crossplane.io/latest/whats-crossplane/), managed resources, compositions, functions, v2.4
 - [Crossplane: Managed resources](https://docs.crossplane.io/latest/managed-resources/managed-resources/), `crossplane.io/external-name` and management policies
 - [AWS Controllers for Kubernetes: Overview](https://aws-controllers-k8s.github.io/community/docs/community/overview/), one controller per service, ECR Public, version tags, any cluster
-- [Stainless: Terraform provider generator](https://www.stainless.com/docs/terraform/index.md), the CRUD and ID conditions and Cloudflare's provider listed as an example
+- [Cloudflare: Automatically generating Cloudflare's Terraform provider](https://blog.cloudflare.com/automatically-generating-cloudflares-terraform-provider/), the provider generated from the same OpenAPI schemas as the SDKs
+- [Cloudflare: Lessons from building an automated SDK pipeline](https://blog.cloudflare.com/lessons-from-building-an-automated-sdk-pipeline/), Stainless as the generation engine for its SDKs
+- [Anthropic: Anthropic acquires Stainless](https://www.anthropic.com/news/anthropic-acquires-stainless), May 18, 2026
+- [Scalar: The Stainless SDK generator wind-down](https://scalar.com/resources/stainless-wind-down), a competitor's account of Stainless closing its hosted products
 - [cPanel: WHM API 1 introduction](https://api.docs.cpanel.net/whm/introduction/), the `json-api` URL, `whmapi1`, `applist` and the warning against interface URLs
 - [cPanel: cPanel API 2](https://api.docs.cpanel.net/cpanel-api-2), deprecated in favour of UAPI
 

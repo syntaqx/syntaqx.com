@@ -33,7 +33,6 @@ Three patterns run through the table. **Inbound or outbound is the first split:*
 - **March 29, 2020:** Linux 5.6 ships with WireGuard in mainline.
 - **April 3, 2020:** Tailscale, founded in 2019 by four former Google engineers, launches on WireGuard with a $3 million seed round.
 - **May 7, 2020:** Plex fixes CVE-2020-5741 in Plex Media Server 1.19.3.2764.
-- **February 1, 2021:** Xfinity's acceptable use policy, revised, bars servers that provide content to anyone outside the home.
 - **April 15, 2021:** Argo Tunnel becomes **Cloudflare Tunnel**, and "any organization can use the secure, outbound-only connection feature of the product at no cost."
 - **June 2021:** Headscale v0.1.0, a self-hosted Tailscale control server.
 - **August 10, 2021:** Palo Alto Networks' Cortex Xpanse counts "at least 250,000 Internet-exposed QNAP and Synology NAS devices."
@@ -41,6 +40,7 @@ Three patterns run through the table. **Inbound or outbound is the first split:*
 - **August to October 2022:** attackers reach a LastPass DevOps engineer's home computer through an unpatched media server; Plex tells press the fixed version was "roughly 75 versions ago."
 - **May 16, 2023:** Cloudflare moves its content restriction from the self-serve agreement into CDN service-specific terms and drops "the antiquated HTML vs. non-HTML construct."
 - **August 2026:** Charter closes its $34.5 billion purchase of Cox; Cox's acceptable use policy URL now redirects to Spectrum's.
+- **December 1, 2026:** Comcast's new residential acceptable use policy takes effect and prohibits "running public servers, proxies, or gateways" on Xfinity service.
 
 The arc runs from opening ports toward dialing out. A decade ago exposing a service meant a port forward and a dynamic DNS name. The ransomware waves of 2019 to 2022 showed what an exposed management interface costs, and free outbound tunnels and WireGuard overlays meant most services no longer need to accept a single inbound packet.
 
@@ -120,7 +120,7 @@ When the home can't receive connections and the service must be public without a
 
 Every method above runs over a residential line, and the contract applies whatever the transport ([Static IPs, Business Plans and Residential AUPs](/books/hosting-and-cloud/homelab-to-colocation#static-ips-business-plans-and-residential-aups) compares business plans). As of October 2026:
 
-- **Xfinity** is explicit: its policy (revised February 1, 2021) bars "dedicated, stand-alone equipment or servers from the Premises that provide network content" to anyone outside the home, with email, web hosting, file sharing and proxy services as examples, and allows serving only for "personal and non-commercial residential use."
+- **Xfinity** is explicit: its policy (effective December 1, 2026) prohibits "running public servers, proxies, or gateways," with web, mail and cloud storage servers and heavy file sharing as examples, and limits the service to "personal, non-commercial, residential use."
 - **AT&T**'s acceptable use policy has a server clause, but only "with respect to dial-up accounts," which bars "using such account for the purpose of operating a server of any type"; the page shows no effective date.
 - **Spectrum**'s residential policy has no explicit server clause: it bars using the service "to operate any type of business or commercial enterprise" (work from home is permitted), forbids configuring "a static IP address or use any protocol other than DHCP," and lists open mail relays, open proxies and unsecured Wi-Fi as abuse. Residential plans like this bar commercial use and static addressing rather than self-hosting as such.
 - **Cox** customers now land on Spectrum's policy: after Charter closed its $34.5 billion purchase of Cox in August 2026, Cox's acceptable use policy URL redirects to Spectrum's internet use policy.
@@ -361,6 +361,6 @@ The dates belong in the inventory next to `restore_tested`: a service whose last
 
 **ISP terms**
 
-- [Xfinity: Acceptable Use Policy](https://www.xfinity.com/corporate/customers/policies/highspeedinternetaup), revised February 1, 2021, the server clause and personal non-commercial use
+- [Comcast: Acceptable Use Policy for Residential Services](https://www.xfinity.com/policies/residential-acceptable-use-policy), effective December 1, 2026, the public servers clause and personal non-commercial use
 - [AT&T: Acceptable Use Policy](https://www.att.com/legal/terms.aup.html), the dial-up-only server clause, no effective date shown
 - [Spectrum: Internet Use Policy](https://www.spectrum.com/policies/internet-use-policy), viewed October 27, 2026, commercial use, static IP and DHCP, abuse of resources and work from home; also the destination of Cox's former policy URL

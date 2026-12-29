@@ -76,7 +76,7 @@ Fiber's reach is the swing factor. The Fiber Broadband Association (an industry 
 
 Residential contracts are where serving from home is decided, and they differ in what they forbid.
 
-- **Xfinity** names servers: its acceptable use policy bars "dedicated, stand-alone equipment or servers ... that provide network content or any other services to anyone outside of your Premises local area network", with email and web hosting as examples, and allows connected devices for "personal and non-commercial residential use".
+- **Xfinity** names servers: its acceptable use policy (effective December 1, 2026) prohibits "running public servers, proxies, or gateways", with web, mail and cloud storage servers as examples, and limits the service to "personal, non-commercial, residential use".
 - **Spectrum** has no explicit server clause. Its residential policy limits service to a single household's residential use, bars using the service "to operate any type of business or commercial enterprise" (work-from-home use is permitted), forbids configuring "a static IP address or use any protocol other than DHCP", lists open mail relays and open proxies as abuse, and prohibits traffic "beyond typical individual, non-commercial usage". Residential plans like this bar commercial use and static addressing rather than self-hosting as such.
 - **AT&T** sells static blocks on its fiber and U-verse service: 8 addresses (5 usable), 16 (13), 32 (29) or 64 (61); the price isn't on the support page.
 
@@ -381,7 +381,7 @@ When the home site's 95th percentile sits near the plan's upload, or an outage l
 - [Telecompetitor: Starlink median speeds short of federal minimums](https://www.telecompetitor.com/starlink-median-u-s-speeds-still-short-of-federal-minimums-ookla-report/), Ookla's 2025 Starlink medians
 - [Xfinity: Data usage plan](https://www.xfinity.com/support/articles/data-usage-plan), the legacy 1.2 TB plan, overage and unlimited data on new plans
 - [Fierce Network: Charter closes its Cox acquisition](https://www.fierce-network.com/broadband/charter-closes-its-cox-acquisition-elaborates-immediate-plans), August 20, 2026, the Spectrum rebrand and unchanged plans
-- [Xfinity: Acceptable Use Policy](https://www.xfinity.com/corporate/customers/policies/highspeedinternetaup), the servers clause and personal, non-commercial use
+- [Comcast: Acceptable Use Policy for Residential Services](https://www.xfinity.com/policies/residential-acceptable-use-policy), the public servers clause and personal, non-commercial use
 - [Spectrum: Residential Internet Use Policy](https://www.spectrum.com/policies/internet-use-policy), residential and non-commercial use, no static IP configuration, abuse of resources (viewed October 27, 2026)
 - [AT&T: Static IP address blocks](https://www.att.com/support/article/u-verse-high-speed-internet/KM1002300/), blocks of 8, 16, 32 and 64 and usable counts
 - [AT&T: Internet Air](https://www.att.com/internet/internet-air/), price, unlimited data and congestion management

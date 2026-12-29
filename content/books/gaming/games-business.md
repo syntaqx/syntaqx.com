@@ -425,7 +425,7 @@ The mechanics (typed actors, append-only history, snapshots) are in [Audit Trail
 - [Apple: In-App Purchase](https://developer.apple.com/in-app-purchase/), the four in-app purchase types
 - [Google AdMob: Rewarded ads](https://developers.google.com/admob/android/rewarded), rewarding players for watching ads
 - [Xbox Game Pass](https://www.xbox.com/en-US/xbox-game-pass), the four tiers and their library sizes
-- [Xbox Requirements](https://devdocs.xbox.com/publishing/certification/xbox-requirements), the published console certification requirements
+- [Xbox Requirements](https://docs.xbox.com/publishing/certification/console-cert-tested-requirements), the published console certification requirements
 - [Nintendo: Nintendo Switch 2 launches June 5](https://www.nintendo.co.jp/corporate/release/en/2025/250402.html), the launch date, announced April 2, 2025
 - [Nintendo IR: Hardware and software sales units](https://www.nintendo.co.jp/ir/en/finance/hard_soft/index.html), Switch 2 and Switch hardware units through June 30, 2026
 - [Apple: App Review Guidelines](https://developer.apple.com/app-store/review/guidelines/), in-app purchase for currencies and items, loot box odds disclosed before purchase
@@ -445,7 +445,7 @@ The mechanics (typed actors, append-only history, snapshots) are in [Audit Trail
 - [UK Games Fund](https://ukgamesfund.com/), DCMS backing, the Content Fund's £100,000 to £250,000 grants and the prototype and starter funds
 - [BFI: About UK creative industry expenditure credits](https://www.bfi.org.uk/apply-british-certification-expenditure-credits/about-uk-creative-industry-expenditure-credits), the 34% Video Games Expenditure Credit, qualifying expenditure, the cultural test and the 10% UK spend rule
 - [European Commission: Creative Europe call CREA-MEDIA-2026-DEVVGIM](https://ec.europa.eu/info/funding-tenders/opportunities/docs/2021-2027/crea/wp-call/2026/call-fiche_crea-media-2026-devvgim_en.pdf), the EUR 10 million budget, lump sums of up to EUR 200,000, development-only scope, prototype definitions and track-record rule
-- [Ontario Creates: OIDMTC](https://ontariocreates.ca/tax-incentives/oidmtc), the refundable 40% and 35% rates and the $100,000 marketing cap
+- [Ontario Creates: OIDMTC](https://www.ontariocreates.ca/tax-incentives/oidmtc), the refundable 40% and 35% rates and the $100,000 marketing cap
 
 **In practice**
 

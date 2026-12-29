@@ -44,6 +44,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Gitignored build output (the search index bundle).
+    ".generated/**",
     // Vendored static assets — not our code.
     "public/**",
     // Agent worktrees: separate checkouts with their own lint runs.

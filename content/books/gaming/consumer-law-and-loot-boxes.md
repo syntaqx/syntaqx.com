@@ -322,11 +322,11 @@ What gets asked for, and by whom:
 - [Elawcn: Ministry of Culture notice on online game operations (2016)](https://www.elawcn.com/rule/2020/0301/617.html), a reproduction of the notice; Article 6's publication of item names, contents and draw probabilities
 - [Planalto: Lei nº 15.211, de 17 de setembro de 2025](https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2025/lei/L15211.htm), the ECA Digital; Article 20's loot box prohibition and Article 41-A's entry into force on March 17, 2026
 - [Australian Classification: New classifications for gambling content in video games](https://www.classification.gov.au/about-us/media-and-news/news/new-classifications-for-gambling-content-video-games), the M minimum for in-game purchases linked to chance and R 18+ for simulated gambling from September 2024
-- [Japanese Law Translation: Act against Unjustifiable Premiums and Misleading Representations](https://www.japaneselawtranslation.go.jp/en/laws/view/2888/en), the act under which kompu gacha was held unlawful
+- [Consumer Affairs Agency: Establishing Trusted Representation](https://www.caa.go.jp/en/policy/representation/), Japan's Act against Unjustifiable Premiums and Misleading Representations, with a link to its translation
 - [Directive (EU) 2019/770, Article 8](https://www.legislation.gov.uk/eudr/2019/770/article/8/2020-01-31), conformity throughout continuous supply and updates for the period the consumer may reasonably expect
 - [Directive (EU) 2019/770, Article 16](https://www.legislation.gov.uk/eudr/2019/770/article/16/2020-01-31), reimbursement on termination, proportionate for continuous supply, and retrieval of user-created content
 - [Directive (EU) 2019/770, Article 19](https://www.legislation.gov.uk/eudr/2019/770/article/19/2020-01-31), modifications that negatively impact access, the 30-day termination right and the exception for keeping the unmodified content
-- [Japanese Law Translation: Payment Services Act](https://www.japaneselawtranslation.go.jp/en/laws/view/4477), Article 20's refund of prepaid payment instrument balances on discontinuation and the claims period of not less than 60 days
+- [e-Gov: Payment Services Act](https://laws.e-gov.go.jp/law/421AC0000000059), in Japanese, Article 20's refund of prepaid payment instrument balances on discontinuation and the claims period of not less than 60 days
 - [Steamworks: Retiring a product](https://partner.steamgames.com/doc/store/retire_app), refunds under the normal policy and beyond it, and 90 days' notice for free-to-play games with purchases disabled
 
 **Reference**

@@ -472,5 +472,5 @@ Design decisions behind it:
 - [Lyft: Express Pay](https://help.lyft.com/hc/en-us/all/articles/115012923167-Express-Pay), fee, minimum, frequency and weekly deposits
 - [Instacart: Shopper earnings](https://company.instacart.com/shoppers/shopper-earnings), upfront details, 100% of tips, tip change windows, weekly pay and Instant Cashout
 - [Instacart: Shopper Rewards Card](https://company.instacart.com/shopper-community/coming-soon-new-shopper-rewards-card-will-offer-fast-free-payouts-amp-cashback-on-gas), free payout after every batch, Lead Bank
-- [Shipt: How do shoppers get paid](https://help.shipt.com/how-do-shoppers-get-paid), contractor status, estimated pay, weekly and instant pay, tips
+- [Shipt: How do shoppers get paid](https://help.shipt.com/kb/guide/en/how-do-shoppers-get-paid-3Pk3ETw6FH/Steps/5018779), contractor status, estimated pay, weekly and instant pay, tips
 - [TaskRabbit: Tasker rates and minimum hours policy](https://support.taskrabbit.com/hc/en-gb/articles/46260502667035-Tasker-Rates-Minimum-Hours-Policy), Taskers as contractors who choose categories and set hourly rates

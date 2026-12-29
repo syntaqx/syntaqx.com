@@ -420,7 +420,7 @@ Alert on `probe_success` falling below 99% over five minutes and on the 95th per
 
 - [Cisco: 10GBASE SFP+ modules data sheet](https://www.cisco.com/c/en/us/products/collateral/interfaces-modules/transceiver-modules/data_sheet_c78-455693.html), DAC, AOC, SR, LR and 10GBASE-T reach and power
 - [Cisco: 100GBASE QSFP modules data sheet](https://www.cisco.com/c/en/us/products/collateral/interfaces-modules/transceiver-modules/datasheet-c78-736282.html), SR4, SR1.2 BiDi, CWDM4, LR4, DAC and AOC reach
-- [MikroTik: S+RJ10 general guidance](https://help.mikrotik.com/docs/spaces/ROS/pages/240156916/S+RJ10+general+guidance), power, heat, 30 m and cage spacing
+- [MikroTik: S+RJ10 general guidance](https://manual.mikrotik.com/docs/hardware/s-plus-rj10-general-guidance/), power, heat, 30 m and cage spacing
 - [Firewall.cx: Cisco switches and third-party SFPs](https://www.firewall.cx/cisco/cisco-switches/cisco-switches-3rd-party-sfp.html), module coding checks and the override (third-party explainer)
 - [Ubiquiti: USW-Aggregation tech specs](https://techspecs.ui.com/unifi/switching/usw-aggregation), 8x SFP+, 36 W maximum
 - [Ubiquiti: USW-Pro-Aggregation tech specs](https://techspecs.ui.com/unifi/switching/usw-pro-aggregation), 28x SFP+ and 4x SFP28, 100 W, 760 Gbps
