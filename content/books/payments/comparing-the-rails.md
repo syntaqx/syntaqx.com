@@ -66,8 +66,8 @@ Proving every day that the account holds exactly what the ledger says it owes is
 
 **Reference**
 
-- [Nacha: ACH Network Risk and Enforcement Topics](https://www.nacha.org/rules/ach-network-risk-and-enforcement-topics), return windows that decide when an ACH debit is final
-- [Nacha: Reversals and Enforcement](https://www.nacha.org/rules/reversals-and-enforcement), the Originator's five-banking-day window to reverse an erroneous entry
+- [Column: ACH Returns](https://docs.column.com/ach/returns), return windows that decide when an ACH debit is final
+- [West Shore Bank: 2026 ACH Quick Reference Guide for Corporate Users (PDF)](https://www.westshorebank.com/assets/files/jhXIp0wp), the Originator's five-banking-day window to reverse an erroneous entry
 - [Payments Canada: Rule H1, Pre-Authorized Debits](https://www.payments.ca/sites/default/files/h1eng.pdf), the 90-day reimbursement window for personal debits
 - [Deutsche Bundesbank: SEPA Direct Debit](https://www.bundesbank.de/en/tasks/payment-systems/services/sepa/content/sepa-direct-debit-626654), the eight-week and 13-month refund rights
 - [Visa Core Rules and Visa Product and Service Rules](https://usa.visa.com/dam/VCOM/download/about-visa/visa-rules-public.pdf), the 120-day dispute window and Fast Funds

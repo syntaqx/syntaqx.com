@@ -294,7 +294,7 @@ Design notes:
 - [BIS: Country guidance](https://www.bis.gov/licensing/country-guidance), embargoed destinations and the part 746 controls on Russia, Belarus and covered regions of Ukraine
 - [BIS: Commerce eases export controls on Syria (August 28, 2025)](https://www.bis.gov/press-release/commerce-eases-export-controls-syria), EAR99 items and consumer communications devices
 - [OFAC: FAQ updates of October 26, 2026](https://ofac.treasury.gov/faqs/updated/2026-10-26), the jurisdictions under comprehensive sanctions
-- [OFAC: Syria-related sanctions](https://ofac.treasury.gov/sanctions-programs-and-country-information/syria-related-sanctions), the 2025 revocation and the remaining list-based sanctions
+- [OFAC: Promoting Accountability for Assad and Regional Stabilization Sanctions](https://ofac.treasury.gov/sanctions-programs-and-country-information/paarss), the end of the comprehensive Syria program in 2025 and the list-based sanctions that remain
 - [International Trade Administration: Consolidated Screening List](https://www.trade.gov/consolidated-screening-list), the lists it combines
 - [Census Bureau: Schedule B](https://www.census.gov/foreign-trade/schedules/b/index.html), export commodity codes and the current edition
 

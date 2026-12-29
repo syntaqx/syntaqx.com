@@ -236,7 +236,7 @@ Design notes:
 
 **Standards and specifications**
 
-- [Nacha: Same Day ACH, moving to $1 million per payment](https://www.nacha.org/million), the Same Day per-payment limit that bounds a same-day cure by ACH
+- [Federal Reserve Financial Services: Same Day ACH FAQ](https://www.frbservices.org/resources/financial-services/fedach-services-resources/ach-faq/same-day-faq/), the Same Day per-payment limit that bounds a same-day cure by ACH
 
 **Filings**
 

@@ -46,7 +46,7 @@ Two more families of codes live in other chapters: the check conversion codes (A
 
 ## Timing
 
-Entries settle on a business-day schedule: same day if submitted in a Same Day ACH window, otherwise the next banking day or a future date you choose. Same Day ACH settles at 1:00, 5:00 and 6:00 p.m. ET, and since March 18, 2022 a single Same Day entry can be up to $1 million; international entries (the IAT SEC code) aren't eligible at all. An entry over the limit isn't rejected; it settles next day, and restructuring a payment to get under the cap isn't allowed. The submission deadline that matters is your bank's, which comes before the Operator's.
+Entries settle on a business-day schedule: same day if submitted in a Same Day ACH window, otherwise the next banking day or a future date you choose. Same Day ACH settles at 1:00, 5:00 and 6:00 p.m. ET, and since March 18, 2022 a single Same Day entry can be up to $1 million, rising to $10 million on September 17, 2027; international entries (the IAT SEC code) aren't eligible at all. An entry over the limit isn't rejected; it settles next day, and restructuring a payment to get under the cap isn't allowed. The submission deadline that matters is your bank's, which comes before the Operator's.
 
 There is no real-time leg. Nothing checks the Receiver's balance before settlement, and nothing tells you the account exists until it comes back. That's the core design fact: **settlement is when the money moves, not when it's yours.**
 
@@ -151,7 +151,7 @@ That is a different machine from card [disputes](/books/payments/disputes-and-ch
 
 | Rail | Speed | Final? | Direction | Limit |
 | ---- | ----- | ------ | --------- | ----- |
-| ACH | Same day to next day | No, returns for up to 60 days | Push or pull | $1M per Same Day entry |
+| ACH | Same day to next day | No, returns for up to 60 days | Push or pull | $1M per Same Day entry, $10M from September 17, 2027 |
 | Wire (Fedwire) | Minutes, business hours | Yes | Push | Set by your bank |
 | RTP | Seconds, 24/7 | Yes | Push | $10M since February 9, 2025 |
 | FedNow | Seconds, 24/7 | Yes | Push | $10M, raised from $1M effective November 2025 |
@@ -315,19 +315,22 @@ An ACH program is audited from two sides: your ODFI's Rules compliance audit rea
 
 **Reference**
 
-- [Nacha: Same Day ACH, $1 Million Per Payment](https://www.nacha.org/million), the limit, its effective date, settlement times and the no-splitting rule
-- [Nacha: ACH Network Risk and Enforcement Topics](https://www.nacha.org/rules/ach-network-risk-and-enforcement-topics), the 0.5%, 3.0% and 15.0% levels, the codes each counts, the 60-day measurement, and reinitiation with `RETRY PYMT`
-- [Nacha: Risk and Quality Rules fact sheet](https://www.nacha.org/system/files/2019-05/Risk-and-Quality-Rules-Fact-Sheet.pdf), the enforcement process: 30 days to reduce, 180 days of monitoring, then fines
-- [Nacha: Differentiating Unauthorized Return Reasons](https://www.nacha.org/rules/differentiating-unauthorized-return-reasons), R10 versus R11, R11 in the unauthorized return rate, and correcting and resending an R11 entry
-- [Nacha: Minor Rules Topics](https://www.nacha.org/rules/minor-rules-topics-1), reinitiation limited to two times
-- [Nacha: Supplementing Fraud Detection Standards for WEB Debits](https://nacha.org/rules/supplementing-fraud-detection-standards-web-debits), account validation for WEB debits
-- [Nacha: Supplementing Data Security Requirements](https://www.nacha.org/rules/supplementing-data-security-requirements), who's covered, the 6 million and 2 million phases, and rendering stored account numbers unreadable
+- [Nacha: Same Day ACH $1 million guidance (PDF)](https://www.nacha.org/sites/default/files/2022-03/Same_Day_ACH_Guidance_%241M.pdf), over-limit entries settling next day and the no-splitting rule
+- [Federal Reserve Financial Services: Same Day ACH FAQ](https://www.frbservices.org/resources/financial-services/fedach-services-resources/ach-faq/same-day-faq/), the $1 million limit since March 18, 2022, applied per item, and settlement times
+- [Nacha: Increasing the Same Day ACH Dollar Limit to $10 Million](https://www.nacha.org/rules/increasing-same-day-ach-dollar-limit-10-million-0), effective September 17, 2027
+- [West Shore Bank: 2026 ACH Quick Reference Guide for Corporate Users (PDF)](https://www.westshorebank.com/assets/files/jhXIp0wp), a bank's restatement of the Rules by subsection: `RETRY PYMT` and matching fields, resending a corrected R11 entry within 60 days, the five-banking-day and 24-hour reversal windows, improper reversals under R11 and R17, `ACCTVERIFY`, unreadable account numbers above 2 million entries, and the 0.5% enforcement process: 30 days to reduce, 180 days to hold
+- [Increase: ACH returns](https://increase.com/documentation/ach-returns), the 0.5%, 3.0% and 15% levels, the codes each counts and the 60-day measurement
+- [Federal Register: Federal Government Participation in the ACH (2017)](https://www.federalregister.gov/documents/2017/09/11/2017-19135/federal-government-participation-in-the-automated-clearing-house), Treasury's account of the 3.0% and 15.0% levels as triggers for an inquiry, not violations
+- [Federal Register: Federal Government Participation in the ACH (2022)](https://www.federalregister.gov/documents/2022/01/03/2021-28048/federal-government-participation-in-the-automated-clearing-house), R10 versus R11, both counted as unauthorized, and the reversal rules
+- [Federal Register: Federal Government Participation in the ACH (2020)](https://www.federalregister.gov/documents/2020/03/19/2020-04992/federal-government-participation-in-the-automated-clearing-house), reinitiation limited to two times, and account validation for WEB debits from March 19, 2021
+- [Nacha: Supplementing Data Security end-user briefing (PDF)](https://www.nacha.org/sites/default/files/2022-06/End_User_Briefing_Supplementing_Data_Security_UPDATED_FINAL.pdf), who's covered, the 6 million and 2 million phases, and rendering stored account numbers unreadable
 - [Nacha: Fraud Monitoring, Phase 1](https://www.nacha.org/rules/risk-management-topics-fraud-monitoring-phase-1), the 2026 monitoring duties, thresholds and annual review
 - [Nacha: Fraud Monitoring, Phase 2](https://www.nacha.org/rules/risk-management-topics-fraud-monitoring-phase-2), extension to all parties on June 19, 2026, in practice June 22
-- [Nacha: Third-Party Sender Registration](https://www.nacha.org/rules/third-party-sender-registration), ODFIs registering the Third-Party Senders they serve
+- [Nacha: Risk Management Portal](https://www.nacha.org/nacha-risk-management-portal), every ODFI registering its Third-Party Senders or stating it has none
 - [Federal Reserve Financial Services: FedNow limit to $10 million](https://www.frbservices.org/news/press-releases/090525-fednow-transaction-limit-increase), the network limit raised from $1 million, effective November 2025
-- [Nacha: Reversals and Enforcement](https://www.nacha.org/rules/reversals-and-enforcement), permissible reasons, the five-banking-day window, and improper reversals returned as R11 or R17
-- [Nacha: Micro-Entries](https://www.nacha.org/rules/micro-entries), amounts, offsetting debits, `ACCTVERIFY` and fraud monitoring
+- [Nacha: New rules, the year in review (2021)](https://www.nacha.org/news/new-nacha-rules-year-review-and-year-ahead), the wrong-date reversal reason and RDFIs returning improper reversals, from June 30, 2021
+- [Nacha: Micro-Entries end-user briefing (PDF)](https://www.nacha.org/sites/default/files/2022-03/End_user_Briefing_Micro_Entries_FINAL.pdf), amounts and offsetting debits
+- [Nacha: Phase 2 of the Micro-Entries rule](https://www.nacha.org/news/phase-2-micro-entries-rule-effective-march-17), monitoring forward and return volumes from March 17, 2023
 - [Nacha: ACH Operations Bulletin #4-2024](https://www.nacha.org/news/ach-operations-bulletin-4-2024-importance-maintaining-date-routing-transit-numbers), several hundred routing number additions and deletions a year, keeping them current, and why doing nothing isn't commercially reasonable
 - [Federal Reserve Financial Services: E-Payments Routing Directory FAQ](https://www.frbservices.org/resources/routing-number-directory/faqs.html), daily updates, download access and terms of use
 - [California Civil Code 1719](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=1719), returned check service charges
@@ -341,8 +344,8 @@ An ACH program is audited from two sides: your ODFI's Rules compliance audit rea
 
 - [The Clearing House: RTP Network](https://www.theclearinghouse.org/payment-systems/rtp), instant settlement that is final, any time, every day
 - [Column: ACH Returns](https://docs.column.com/ach/returns), return codes with their windows, and a bank modeling debits as completed only after 60 days
-- [Nacha: Minor Rules Topics (June 21, 2024)](https://www.nacha.org/rules/minor-rules-topics-2), Originator discretion over NOC changes for any single entry, and prenotes at any time
-- [Increase: ACH reversals](https://increase.com/documentation/ach-reversals), a bank modeling a reversal as its own transfer
+- [J.P. Morgan: Nacha rule changes](https://www.jpmorgan.com/payments/client-resource-center/industry/nacha-rule-changes), the June 21, 2024 amendments: Originator discretion over NOC changes for any single entry, and prenotes at any time
+- [Increase: ACH reversals](https://increase.com/documentation/ach-reversals), a bank modeling a reversal as its own transfer, with `REVERSAL` in the Company Entry Description
 - [Early Warning: Verify Account](https://www.earlywarning.com/sites/default/files/2024-02/Verify-account-product-brief-v3-20240202.pdf), database account status checks for the WEB rule
 - [Plaid: Auth](https://plaid.com/docs/auth/), instant account verification and its fallbacks
 - [Cape Cod 5: ACH Reference Guide (PDF)](https://www.capecodfive.com/sites/default/files/documents/2025.12.30%20CC5%20ACH%20Reference%20Guide.pdf), a bank's statement of the six-banking-day NOC rule (whichever is later), authorizations kept two years from termination or revocation, and prenotes at least three banking days before the first live entry

@@ -17,7 +17,7 @@ tags = ["payments", "pci", "moto", "ivr", "contact-center", "ach"]
 
 **Bank debits: TEL.** An ACH debit authorized by phone is a `TEL` entry ([ACH & Bank Transfers](/books/payments/ach)), and Nacha's rules are specific:
 
-- **Explicit oral authorization** from the consumer, on the call. Pressing keys doesn't count as oral authorization.
+- **Explicit oral authorization** from the consumer, on the call. Pressing keys doesn't count as oral authorization; Nacha has taken down the page that said so, so confirm it with your bank before building an IVR flow. <!-- source-gap: tel-keypad-not-oral | missing | keypad presses don't count as oral authorization for a TEL entry | closes with: a public Nacha or bank page on TEL entries that says so | checked: 2026-12-29 -->
 - **Recorded, or confirmed in writing** before settlement, with the date, amount, consumer's name, a number to call with questions, the date of the authorization and a statement that it's an ACH debit.
 - **Recurring TEL debits** have been allowed since 2011. They also need Regulation E's rules for preauthorized transfers, including sending the consumer a copy of the authorization, and the authorization states the amount or how it's determined, the timing, and how to revoke.
 - **Only with an existing relationship, or when the consumer called you.** No outbound cold calls collecting bank details.
@@ -137,7 +137,8 @@ Phone payment records are evidence in a PCI assessment, in an ACH dispute over a
 
 - [EBA: Q&A 2018_4058](https://www.eba.europa.eu/single-rule-book-qa/qna/view/publicId/2018_4058), IVR telephone orders and the scope of SCA
 - [EBA: Opinion on the review of PSD2](https://www.dirittobancario.it/wp-content/uploads/2022/06/EBAs-response-to-the-Call-for-advice-on-the-review-of-PSD2.pdf), MOTO fraud rates and misuse of the MOTO flag (EBA/Op/2022/06)
-- [Nacha: Meaningful Modernization](https://www.nacha.org/rules/meaningful-modernization), oral authorizations, TEL, recurring and standing authorizations, and retention
+- [Worldpay: Direct Debit, NACHA Requirements (PDF)](https://docs.worldpay.com/assets/pdf/NACHA_Requirements_V2.1.pdf), what a single or recurring TEL authorization must contain, and keeping it for two years
+- [Stripe: ACH SEC codes](https://docs.stripe.com/payments/ach-direct-debit/sec-codes), the existing-relationship rule for TEL, and recording the call or sending written notice before the debit
 - [Nacha: Comment letter on recurring TEL debits (2013)](https://www.ftc.gov/sites/default/files/documents/public_comments/2013/08/00028-86275.pdf), recurring telephone authorizations allowed since 2011
 - [RFC 4733: RTP Payload for DTMF Digits](https://www.rfc-editor.org/rfc/rfc4733), keypad digits carried as telephony events
 - [18 U.S.C. 2511](https://www.law.cornell.edu/uscode/text/18/2511), the federal one-party consent rule for recording

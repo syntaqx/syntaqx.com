@@ -44,6 +44,13 @@ describe("classify()", () => {
     expect(classify({ errorCode: "ENOTFOUND" })).toBe("dead");
   });
 
+  it("treats a 404 as uncertain only on hosts known to serve one to CI", () => {
+    const url = "https://www.papayaglobal.com/pricing/";
+    expect(classify({ status: 404 }, url)).toBe("uncertain");
+    expect(classify({ status: 410 }, url)).toBe("dead");
+    expect(classify({ status: 404 }, "https://example.com/gone")).toBe("dead");
+  });
+
   it("treats bot walls, rate limits, server errors and timeouts as uncertain", () => {
     for (const status of [401, 403, 429, 500, 503]) expect(classify({ status })).toBe("uncertain");
     expect(classify({ errorCode: "TIMEOUT" })).toBe("uncertain");
