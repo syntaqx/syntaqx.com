@@ -89,6 +89,7 @@ Gorgias's order management lets agents "issue refunds" choosing whether to resto
 - **Original tender first.** Refunding to a different card or to a gift card on request is a classic fraud path and, for chargebacks, a way to pay twice ([Disputes & Chargebacks](/books/payments/disputes-and-chargebacks)).
 - **Caps per actor, per customer, per day.** An agent's goodwill credit up to a value, a second person above it, and a per-customer limit across all agents, so a persistent customer can't collect the cap from each of five agents. The general limits are in [Who May Give Money Back](/docs/money/payment-states#who-may-give-money-back).
 - **A reason on every action.** The reason code on a refund or a replacement (damaged, carrier lost, wrong item, goodwill) is what links support's spend to the warehouse's, carrier's and catalog's mistakes.
+- **"Cancelled" is read back, not assumed.** The owner accepting a cancellation doesn't mean it happened: the warehouse may have released the line first, or the status check may time out. For an order, confirm once the lines show cancelled and the refund or void exists. For a subscription, confirm once it shows an end date and no next renewal, and quote that date. Until then, tell the customer when their request was recorded and that confirmation will follow, and hold the next renewal charge while it's open. The cancellation request is stamped with when the customer asked, so a slow system doesn't cost them another charge ([Cancellation Flows in Subscription Apps](/books/commerce/auto-renewal-law#cancellation-flows-in-subscription-apps)).
 
 ## Returns and Refunds Through Support
 
@@ -214,8 +215,8 @@ CREATE TABLE ticket_actions (            -- every action support took on an orde
   policy_exception TEXT,                  -- the rule waived, if any
   idempotency_key TEXT NOT NULL,          -- ticket + kind + target
   result_ref      TEXT,                   -- refund ID, replacement order ID, credit ID
-  status          TEXT NOT NULL CHECK (status IN ('pending_approval', 'applied', 'rejected',
-                    'failed')),
+  status          TEXT NOT NULL CHECK (status IN ('pending_approval', 'submitted', 'applied',
+                    'rejected', 'failed')),  -- submitted: sent to the owner, not confirmed
   created_at      TIMESTAMPTZ NOT NULL DEFAULT NOW(),
   UNIQUE (idempotency_key),
   CHECK (approved_by IS NULL OR approved_by <> requested_by)
@@ -240,7 +241,7 @@ GROUP BY 1, 2, 3;
 Design notes:
 
 - **The helpdesk holds the conversation; the store holds the consequences.** Mirroring tickets is optional, but `ticket_orders` and `ticket_actions` are not: they are how refunds and replacements reconcile to reasons, and how a fraud review sees every agent action on an account.
-- **Actions call the owner.** A `ticket_actions` row records the request; the order manager, payments and returns services perform it and return `result_ref`. Support never writes `order_payments` or `inventory_levels` itself.
+- **Actions call the owner.** A `ticket_actions` row records the request; the order manager, payments and returns services perform it and return `result_ref`. The row stays `submitted` until they confirm, and a job chases the ones that don't. Support never writes `order_payments` or `inventory_levels` itself.
 - **Ownership is recorded per link.** `ownership = 'claimed'` (an order number typed into chat) allows reading status only; refunds and address changes require a stronger value, enforced in the action service.
 - **Caps are checked per customer as well as per actor,** by summing `ticket_actions` for the customer over a window before applying a new one.
 - **Disclosure is logged per conversation,** so a Maine or California complaint can be answered with the greeting the customer saw.

@@ -128,7 +128,7 @@ Large open models cost more and sit closer to frontier mid-tier prices: on Toget
 Running your own copy of an open model on rented GPUs beats per-token pricing only when the GPUs stay busy. A worked example from public figures (my arithmetic):
 
 - MLPerf Inference v6.1 (September 2026), Closed division, gpt-oss-120b, Server scenario: an 8x B200 system (CoreWeave's submission) served 90,205 tokens a second, about 11,276 per GPU, or 40.6 million tokens per GPU-hour.
-- At Lambda's B200 on-demand price of $6.69 per GPU-hour ([GPU & AI Clouds](/books/hosting-and-cloud/gpu-and-ai-clouds#gpu-prices-dated)), that is $0.165 per million tokens at 100% utilization, $0.33 at 50% and $0.82 at 20%.
+- At Lambda's December 2026 on-demand price of $7.69 per GPU-hour for an 8x B200 instance ([GPU & AI Clouds](/books/hosting-and-cloud/gpu-and-ai-clouds#gpu-prices-dated)), that is $0.19 per million tokens at 100% utilization, $0.38 at 50% and $0.95 at 20%.
 - Hosted gpt-oss-120b lists $0.15 input and $0.60 output.
 
 At full, steady load with MLPerf-class tuning, the rented GPU roughly matches the hosted price. On a normal day's traffic curve it costs more, and real deployments land below tuned MLPerf results. So renting GPUs for inference earns its place for reasons other than price per token: a fine-tuned or private model, a model no host serves, latency or residency the hosts can't meet, or steady volume high enough to keep a [reserved block](/books/hosting-and-cloud/commitments-and-marketplaces#gpu-capacity-reservations) full. The playbook's [Compute Isolation and Cost](/docs/data/data-science-platforms#compute-isolation-and-cost) has the general rule about idle accelerators.

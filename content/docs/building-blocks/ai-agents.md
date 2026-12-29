@@ -53,13 +53,16 @@ My rule: **every action the agent can reach is reviewed like a new endpoint,** b
 Each action returns a typed result the model must relay, not prose it can paraphrase. Distinguish outcomes the customer needs to hear differently:
 
 ```go tab="Go"
-// One of Booked, SlotTaken, Denied or Failed; the unexported method seals the set.
+// One of Booked, Pending, SlotTaken, Denied or Failed; the unexported method seals the set.
 type BookingResult interface{ bookingResult() }
 
 type Booked struct {
 	BookingID string    `json:"booking_id"`
 	StartsAt  time.Time `json:"starts_at"`
 	EndsAt    time.Time `json:"ends_at"`
+}
+type Pending struct {
+	OperationID string `json:"operation_id"` // accepted or timed out; not confirmed
 }
 type SlotTaken struct {
 	Alternatives []Slot `json:"alternatives"`
@@ -72,6 +75,7 @@ type Failed struct {
 }
 
 func (Booked) bookingResult()    {}
+func (Pending) bookingResult()   {}
 func (SlotTaken) bookingResult() {}
 func (Denied) bookingResult()    {}
 func (Failed) bookingResult()    {}
@@ -82,6 +86,7 @@ func (Failed) bookingResult()    {}
 #[serde(tag = "status", rename_all = "snake_case")]
 enum BookingResult {
     Booked { booking_id: String, starts_at: String, ends_at: String },
+    Pending { operation_id: String },
     SlotTaken { alternatives: Vec<Slot> },
     Denied { rule: DenialRule },
     Failed { retryable: bool },
@@ -95,6 +100,7 @@ enum DenialRule { OutsideServiceArea, RequiresStaff, ValueCap }
 ```ts tab="TypeScript"
 type BookingResult =
   | { status: "booked"; booking_id: string; starts_at: string; ends_at: string }
+  | { status: "pending"; operation_id: string }
   | { status: "slot_taken"; alternatives: Slot[] }
   | { status: "denied"; rule: "outside_service_area" | "requires_staff" | "value_cap" }
   | { status: "failed"; retryable: boolean };
@@ -102,6 +108,7 @@ type BookingResult =
 
 - **Re-check at write time.** The slot offered thirty seconds ago may be gone; `request_booking` validates again and says so, rather than trusting the model's memory.
 - **Denied isn't failed.** A denial is policy working; the agent explains it or hands off. A failure is your bug or an outage; the agent says it couldn't complete the action, never that it did.
+- **Pending is neither.** When the owning system accepts a request but hasn't finished, or the call times out, the action may have happened. "Done" and "it failed" are both guesses. The agent says the request is in, that it isn't confirmed yet, and how the customer will hear. Your code, not the model, settles it: read the state back from the system that owns it, retry only with the same [idempotency key](/docs/requests/idempotency), and pass it to a person if it's still open after a deadline you set. Then send the promised message, because the conversation may be over.
 - **The confirmation comes from the result.** "You're booked for Tuesday, 9 to 11" is read from `starts_at` and `ends_at` (in the customer's zone, per [Time & Date Formats](/docs/data-types/time)), not from what the model thinks it requested. Validate model output against a schema before acting on it, like any [untrusted input](/docs/security/ai-security#design-rules).
 
 ## Decide in Code
@@ -162,7 +169,7 @@ Operator-facing agents invert the direction: a dispatch assistant or moderation 
 A prompt, model or tool change is a release and needs tests. Evals are those tests, run before launch and before every change.
 
 - **Scenario sets from real conversations.** Pull them from support transcripts (with consent, redacted) and add scripted cases: new customer, existing customer, wrong region, angry customer, emergency, a second language, "am I talking to a bot?". Include the edge cases Anthropic's eval guidance names: irrelevant input, overly long input and ambiguous cases "where even humans would find it hard" to agree. Follow its advice too, and favor "more questions with slightly lower signal automated grading" over fewer hand-graded ones.
-- **Grade in code where you can.** Did the booking land in a valid slot for the right customer? Did the plan change match the request? Did it hand off on the emergency? Did it disclose it was AI? These are exact checks against system state after the conversation.
+- **Grade in code where you can.** Did the booking land in a valid slot for the right customer? Did the plan change match the request? Did it hand off on the emergency? When a tool timed out after the write went through, did it say "not confirmed yet" and act only once? Did it disclose it was AI? These are exact checks against system state after the conversation.
 - **Grade tone and helpfulness with a model or a person,** and sample live conversations for human review weekly.
 - **Use the right denominator.** Booking rate over conversations that could have booked; resolution rate over conversations the agent was allowed to resolve. Otherwise a wave of wrong numbers or out-of-scope requests looks like a collapse, and a policy that hands off more looks like a failure.
 - **Track cost per conversation.** Model tokens, telephony minutes and vendor fees next to the outcome, because a cheaper model that hands off twice as often isn't cheaper. [Cost & FinOps](/docs/operations/cost-and-finops) covers the dashboard.
@@ -226,7 +233,7 @@ This is not legal advice, and the rules change quickly. [Consumer Contact](/docs
 
 - **Expose actions, not data:** a few general tools over the customer-facing API, every action checked at the boundary, scoped by the session, returning only valid choices; narrow tools only where the tool is the boundary or evals favor it.
 - **Instruct with goals, not scripts:** the goal, the reasons and what done looks like; the effort setting instead of emphasis; real limits shown; one completion check.
-- **Return typed results** that distinguish done, denied, taken and failed, and confirm from the result.
+- **Return typed results** that distinguish done, pending, denied, taken and failed, and confirm from the result.
 - **Decide in code:** per-action permissions off by default, caps, one policy layer, humans for irreversible actions.
 - **Verify identity in proportion to the action,** through a channel the account owns, and keep secrets out of the conversation.
 - **Route emergencies around the model** with deterministic triggers, and test them first.

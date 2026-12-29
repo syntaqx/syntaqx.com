@@ -141,7 +141,8 @@ CREATE TABLE support_operations (
   requested_by    TEXT NOT NULL,          -- 'agent:<id>', 'bot:<runbook>'
   value_minor     BIGINT,                 -- for caps and approvals
   approved_by     TEXT,                   -- required above the cap; never the requester
-  status          TEXT NOT NULL CHECK (status IN ('pending_approval', 'applied', 'rejected')),
+  status          TEXT NOT NULL CHECK (status IN
+                    ('pending_approval', 'submitted', 'applied', 'rejected', 'failed')),
   result_ref      TEXT,                   -- the refund, ledger or entitlement record it produced
   created_at      TIMESTAMPTZ NOT NULL DEFAULT NOW(),
   UNIQUE (tenant_id, idempotency_key),
@@ -150,6 +151,7 @@ CREATE TABLE support_operations (
 ```
 
 - **The operation calls the owning service.** A refund goes through the payment service, a credit through the ledger; support never writes those tables ([Idempotency](/docs/requests/idempotency)).
+- **Submitted isn't applied.** Save the row as `submitted` before calling the owning service, and mark it `applied` only when that service confirms the result. A timeout leaves it `submitted`, and a job checks with the owner until it settles or a person takes it. Until then the reply, whoever writes it, says the request is in and not yet confirmed ([Typed Results](/docs/building-blocks/ai-agents#typed-results)).
 - **Caps per actor and per day** live in configuration: a bot's runbook may grant one thing only, an agent may credit up to a value, a second person approves above it ([Approvals, and Nobody Approves Their Own](/docs/security/support-access#approvals-and-nobody-approves-their-own)).
 - **Some things are deliberately not operations.** No `set_password`, no `set_email`, no `lift_ban`.
 
