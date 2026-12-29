@@ -4,7 +4,6 @@ date = 2025-02-03T00:00:00Z
 description = "With AI-assisted coding, software engineers are becoming product engineers and architects, leaning into system design, collaboration, and iteration with LLMs."
 categories = ["AI", "Software Engineering", "Technology Trends"]
 tags = ["AI", "Future of Work", "Software Architecture", "Product Management"]
-images = ["/img/open-graph/evolution-of-software-engineering.png"]
 +++
 
 The role of a software engineer is shifting fast. With AI models like LLMs becoming widely available, the job isn't just about writing code anymore. It's about architecting solutions, making high-level decisions, and using AI to do the heavy lifting. Engineers are moving away from spending their time on syntax and implementation details and focusing more on product design, problem-solving, and strategy.

@@ -159,6 +159,17 @@ export const postRedirects = [
   },
 ];
 
+// Share images from the old site, still requested by crawlers. Each post now
+// generates its own card.
+export const shareImageRedirects = [
+  "evolution-of-software-engineering",
+  "github-actions-secret-inputs",
+].map((slug) => ({
+  source: `/img/open-graph/${slug}.png`,
+  destination: `/posts/${slug}/opengraph-image`,
+  permanent: true,
+}));
+
 // Project pages from the old site, still in Google's index as 404s. Each
 // project is now a card on /projects that links to its repository.
 export const projectRedirects = ["cookie", "env", "serve", "setup-kustomize"].map((name) => ({
@@ -215,6 +226,7 @@ const nextConfig: NextConfig = {
     ...docRedirects(),
     ...sectionRedirects,
     ...postRedirects,
+    ...shareImageRedirects,
     ...projectRedirects,
     ...tagRedirects,
     ...resumeHostRedirects,

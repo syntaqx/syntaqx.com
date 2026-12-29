@@ -16,7 +16,6 @@ const PARTS = [
   ["L1", "levy", 260.97],
   ["N1", "net pay", 823.08],
 ];
-const DE = GROSS - 445.95; // 1,954.05
 const CAP65 = 1270.13;
 const CAP25 = 488.51;
 
@@ -58,7 +57,7 @@ export default function draw() {
     acc += v;
     xs.push(X(acc));
   }
-  PARTS.forEach(([code, label, v], i) => {
+  PARTS.forEach(([code, label], i) => {
     const cls = code === "N1" ? "obj fill-2" : code === "T1" ? "hatch" : "obj fill-1";
     if (cls === "hatch") {
       s.rect(xs[i], top, xs[i + 1] - xs[i], h, "hatch", { fill: s.hatch });

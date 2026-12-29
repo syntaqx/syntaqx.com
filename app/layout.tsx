@@ -88,7 +88,11 @@ export const metadata: Metadata = {
     creator: "@syntaqx",
   },
   icons: {
-    icon: [{ url: "/brand.svg", type: "image/svg+xml" }],
+    icon: [
+      { url: "/favicon.ico", sizes: "32x32" },
+      { url: "/brand.svg", type: "image/svg+xml", sizes: "any" },
+    ],
+    apple: "/apple-touch-icon.png",
   },
 };
 
