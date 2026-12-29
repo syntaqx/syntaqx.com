@@ -73,7 +73,7 @@ async function main() {
         const outcome = await check(url);
         results.push({
           url,
-          status: classify(outcome),
+          status: classify(outcome, url),
           detail: outcome.detail,
           citedBy: citedBy.get(url),
         });
@@ -86,7 +86,7 @@ async function main() {
     await new Promise((resolve) => setTimeout(resolve, RECHECK_DELAY_MS));
     for (const r of dead) {
       const outcome = await check(r.url);
-      r.status = classify(outcome);
+      r.status = classify(outcome, r.url);
       r.detail = outcome.detail;
     }
   }

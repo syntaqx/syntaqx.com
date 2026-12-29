@@ -34,16 +34,23 @@ export function extractLinks(markdown: string): string[] {
  */
 const DEAD_ERROR_CODES = new Set(["ENOTFOUND", "ERR_INVALID_URL"]);
 
+/** Hosts that answer CI runners with a 404 for pages that are live everywhere else. */
+const BOT_WALL_404_HOSTS = new Set(["www.papayaglobal.com"]);
+
 /**
  * Classify one check. Only a definite "this doesn't exist" is dead. Bot walls
  * (401, 403, 429), server errors and timeouts are uncertain: many sources the
  * playbook cites (IETF datatracker, Stripe, Google) block automated clients,
  * and failing the job on those would teach everyone to ignore it.
  */
-export function classify(result: { status?: number; errorCode?: string }): LinkStatus {
+export function classify(
+  result: { status?: number; errorCode?: string },
+  url?: string,
+): LinkStatus {
   if (result.errorCode) return DEAD_ERROR_CODES.has(result.errorCode) ? "dead" : "uncertain";
   const status = result.status ?? 0;
   if (status >= 200 && status < 400) return "ok";
+  if (status === 404 && url && BOT_WALL_404_HOSTS.has(new URL(url).host)) return "uncertain";
   if (status === 404 || status === 410) return "dead";
   return "uncertain";
 }

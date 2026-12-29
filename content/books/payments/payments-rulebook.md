@@ -157,7 +157,7 @@ The useful question at each stage is not "are we compliant?" but "which contract
 **Reference**
 
 - [Nacha: How ACH Works](https://achdevguide.nacha.org/how-ach-works), the Nacha Rules binding every participant, and the parties they bind
-- [Nacha: Risk and Quality Rules fact sheet](https://www.nacha.org/system/files/2019-05/Risk-and-Quality-Rules-Fact-Sheet.pdf), enforcement through the ODFI and the 30-day reduction period
+- [West Shore Bank: 2026 ACH Quick Reference Guide for Corporate Users (PDF)](https://www.westshorebank.com/assets/files/jhXIp0wp), enforcement through the ODFI and the 30-day reduction period
 - [Mastercard: Security Rules and Procedures, Merchant Edition, August 2026 (archived PDF)](https://web.archive.org/web/20260919122811/https://www.mastercard.com/content/dam/mccom/shared/business/support/rules-pdfs/SPME-Manual.pdf), section 11.6: acquirers must check MATCH before signing a merchant
 - [Visa: Security and compliance](https://corporate.visa.com/en/resources/security-compliance.html), the brands requiring acquirers to ensure PCI DSS compliance of their merchants and agents
 - [FinCEN: FIN-2014-R009, Application of MSB Regulations to a Company Acting as an Independent Sales Organization and Payment Processor](https://www.fincen.gov/resources/statutes-regulations/administrative-rulings/application-money-services-business), August 27, 2014: the four conditions of the payment processor exemption, and disbursement outside BSA-regulated systems defeating it
