@@ -172,7 +172,7 @@ The full crosswalk for a migration, with field-level mappings and batches, is `c
 
 **Vendor documentation**
 
-- [Duck Creek: Products](https://www.duckcreek.com/products/), core products, platform and Integration Hub
+- [Duck Creek: Home](https://www.duckcreek.com/), core products, platform and Integration Hub
 - [Majesco: Newsroom](https://www.majesco.com/newsroom/), current product names and the Vitech announcement
 - [Majesco: Majesco closes acquisition of Vitech, January 8, 2026](https://www.majesco.com/press/majesco-closes-acquisition-of-vitech/), Vitech's business, implementations and CVC's minority investment
 - [EIS](https://www.eisgroup.com/), OneSuite modules and lines, now part of Amdocs

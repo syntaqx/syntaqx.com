@@ -236,7 +236,7 @@ Notes on the sketch:
 - [Privy: Wallet infrastructure architecture](https://docs.privy.io/security/wallet-infrastructure/architecture), enclave and auth shares and policy checks before signing
 - [Turnkey: Architecture](https://whitepaper.turnkey.com/architecture), enclave key generation and deny-wins policies
 - [Safe: Smart account overview](https://docs.safe.global/advanced/smart-account-overview), owners including passkeys, threshold, modules and guards
-- [Base: What is Smart Wallet](https://docs.base.org/smart-wallet/concepts/what-is-smart-wallet), the move of the wallet SDK documentation to Coinbase Developer Platform
+- [Base: Migrated and deprecated products](https://docs.base.org/sdks/migrated-products), the move of the wallet SDK documentation to Coinbase Developer Platform
 
 **In practice**
 

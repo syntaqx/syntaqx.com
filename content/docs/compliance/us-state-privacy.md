@@ -239,7 +239,7 @@ Congress has tried for years to pass a comprehensive privacy law, and as of Dece
 - [Connecticut Attorney General: The Connecticut Data Privacy Act](https://portal.ct.gov/ag/sections/privacy/the-connecticut-data-privacy-act), the July 1, 2023 date, signals from January 1, 2025, and consumer health data controllers without thresholds
 - [Oregon DOJ: Privacy](https://www.doj.state.or.us/consumer-protection/id-theft-data-breaches/privacy/), the July 1, 2024 date and signals from January 1, 2026
 - [Utah Division of Consumer Protection: UCPA](https://commerce.utah.gov/dcp/ucpa/), the December 31, 2023 effective date
-- [Indiana Attorney General: Consumer Data Protection Bill of Rights (PDF)](https://www.in.gov/attorneygeneral/files/Indiana-Consumer-Data-Protection_Consumer-Bill-of-Rights_CDPCBOR.pdf), the January 1, 2026 date, thresholds and consent for sensitive data
+- [Indiana Attorney General: Consumer Data Bill of Rights, 2026 (PDF)](https://www.in.gov/attorneygeneral/resources/bills-rights/Bill%20of%20Rights%20-%20Consumer%20Data%20v2026.pdf), the January 1, 2026 date, thresholds and consent for sensitive data
 - [Kentucky Attorney General: Rights under the KCDPA](https://ag.ky.gov/about/Office-Divisions/ODP/KCDPA/Pages/default.aspx), the January 1, 2026 date, thresholds and cure
 - [Washington Attorney General: Protecting Washingtonians' personal health data and privacy](https://www.atg.wa.gov/protecting-washingtonians-personal-health-data-and-privacy), the 2024 dates, inferences as health data, and private action
 - [New York Senate: Statement on the veto of the Health Information Privacy Act](https://www.nysenate.gov/newsroom/press-releases/2025/liz-krueger/statement-senator-liz-krueger-and-assemblymember-linda), S.929 vetoed

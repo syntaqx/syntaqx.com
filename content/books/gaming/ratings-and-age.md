@@ -67,7 +67,7 @@ For a live game, that turns a monetization decision into a rating decision. A mo
 
 ## IARC
 
-Most digital storefronts don't send each game to each rating board. The International Age Rating Coalition describes itself as "a streamlined global age rating system for digitally delivered games and apps," and says more than 119 million games and apps have been published with ratings assigned through its system. A publisher answers one questionnaire about the game's content and features, and the system issues the rating of each participating authority for its region. PEGI notes that its ratings are issued on IARC storefronts, including a "PEGI !" (parental guidance) label for some non-game apps with user-generated content, and the USK says that "within the IARC system, the USK also assigns age ratings for games and apps."
+Most digital storefronts don't send each game to each rating board. The International Age Rating Coalition describes itself as "a streamlined global age rating system for digitally delivered games and apps," and says more than 19 million game and app ratings have been published through its system. A publisher answers one questionnaire about the game's content and features, and the system issues the rating of each participating authority for its region. PEGI notes that its ratings are issued on IARC storefronts, including a "PEGI !" (parental guidance) label for some non-game apps with user-generated content, and the USK says that "within the IARC system, the USK also assigns age ratings for games and apps."
 
 The engineering point is that a questionnaire is an input you own. The answers describe your game at a moment; change the game and the answers may no longer be true. Store the answers you gave, with the build they described, next to the certificate you received.
 
@@ -276,7 +276,8 @@ Record structure is in [Audit Trails](/docs/building-blocks/audit-trails#automat
 - [PEGI: What do the labels mean](https://pegi.info/what-do-the-labels-mean), age labels, content descriptors, interactive risk descriptors and the IARC "PEGI !" label
 - [PEGI: Expanded age rating criteria](https://pegi.info/news/pegi-expands-age-rating-criteria-interactive-risk-categories), March 12, 2026; paid random items PEGI 16 by default, time-limited offers, play-by-appointment, NFTs and unrestricted communication from June 2026
 - [PEGI: Updated ratings for existing games with paid random items](https://pegi.info/news/pegi-updates-age-ratings-existing-games-paid-random-items), October 6, 2026; re-rating existing PEGI 3, 7 and 12 digital games to PEGI 16
-- [IARC: About](https://www.globalratings.com/about.aspx), the global rating system for digital games and apps and its count of rated titles
+- [IARC: Home](https://globalratings.com/), the global rating system for digital games and apps
+- [IARC: About](https://globalratings.com/about/), the count of published ratings
 - [USK: Age classification for games and apps](https://usk.de/en/home/age-classification-for-games-and-apps/), the USK's procedures and its role within IARC
 - [USK: The USK age ratings](https://usk.de/die-usk-alterskennzeichen/), the five age labels under section 14 of the Youth Protection Act, in German
 - [USK: In-game purchases, chats and loot boxes: USK expands its criteria](https://usk.de/usk-pressemitteilung-umsetzung-neues-jugendschutzgesetz/), usage risks considered for new submissions from January 1, 2023, and the additional notices, in German

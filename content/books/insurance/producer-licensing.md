@@ -300,7 +300,8 @@ Design notes:
 **Vendor documentation**
 
 - [NIPR: Licensing Center](https://nipr.com/licensing-center), the NPN definition, LicenseHub, state review times and business entity licensing for New York and Washington
-- [NIPR: Producer Database](https://nipr.com/products-and-services/producer-database), lookups, appointment and termination tracking, reports and alerts
+- [NIPR: Producer reports](https://nipr.com/industry-solutions/producer-reports), lookups, licensing and appointment data, and batch reports
+- [NIPR: Compliance monitoring (NotifyPro)](https://nipr.com/industry-solutions/compliance-monitoring-notifypro), custom alerts
 - [NIPR: Appointments and terminations](https://nipr.com/industry-solutions/appointment-and-terminations), NPN validation and NIPR data standards
 - [NIPR: Renew a license](https://nipr.com/help/help-articles/renew-a-license), the $5.60 transaction fee
 - [NIPR: Kansas company appointment renewals](https://nipr.com/industry-solutions/company-appointment-renewals/kansas), Kansas appointment fees and the end of renewal fees from July 1, 2025

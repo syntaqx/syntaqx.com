@@ -229,7 +229,7 @@ Agreements are contracts, so their history is evidence: "I never agreed to auto-
 - [FieldPulse: Maintenance agreements](https://help.fieldpulse.com/en/articles/5722045-maintenance-agreements), on-demand agreements, unused visit policy and change behavior
 - [Successware: Agreement Manager](https://www.successware.com/blog/2023/august/did-you-know-agreement-manager/), renewal documents for expiring agreements
 - [Successware: FAQs](https://www.successware.com/faqs), deferred revenue for agreement visits
-- [BuildOps: Service agreements](https://buildops.com/platform/service-agreements/), renewal notice windows and per-agreement margin
+- [BuildOps: Preventive maintenance](https://buildops.com/features/preventative-maintenance), renewal notice windows and per-agreement margin
 - [Aspire: Contract renewal settings](https://guide.youraspire.com/docs/understanding-contract-renewal-settings), renewal pricing from prior or current costs
 - [Aspire: Best practices for multi-year contracts](https://guide.youraspire.com/docs/best-practices-for-multi-year-contracts), twelve-month renewal cycles
 - [PestPac: Customer portal](https://www.pestpac.com/features/customer-portal), multi-location commercial accounts and audit-only users

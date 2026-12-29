@@ -217,10 +217,10 @@ The mechanics are in [Audit Trails](/docs/building-blocks/audit-trails), and the
 - [ACHR News: Jessica is the new AI receptionist for contractors](https://www.achrnews.com/articles/163805-jessica-is-the-new-ai-receptionist-for-contractors), Workiz Genius Answering, December 2024
 - [PestPac: Chemical tracking](https://www.pestpac.com/features/chemical-tracking-software), state-specific material reports completed in the field and expected usage from scheduled jobs (marketing)
 - [ServiceTrade: AAA Fire Protection case study](https://servicetrade.com/resources/case-studies/aaa-fire-protection/), inspection deficiencies turned into quotes
-- [BuildOps: Service agreements](https://buildops.com/platform/service-agreements/), margin per agreement
+- [BuildOps: Preventive maintenance](https://buildops.com/features/preventative-maintenance), margin per agreement
 - [Aspire: Contract renewal settings](https://guide.youraspire.com/docs/understanding-contract-renewal-settings), renewal as a re-priced quote
 - [Skimmer](https://www.getskimmer.com/), pool routes, dosing and per-location pricing
-- [LMN: How LMN calculates overhead, labor burden and profit](https://support.golmn.com/hc/en-us/articles/47875213217691), estimates built from the operating budget's overhead recovery
+- [LMN: How LMN calculates overhead, labor burden and profit](https://intercom.help/lmn/en/articles/15939065-how-lmn-calculates-overhead-labor-burden-and-profit-in-estimates), estimates built from the operating budget's overhead recovery
 - [GorillaDesk: DoorMamba on the App Store](https://apps.apple.com/us/app/doormamba/id6745770368), GorillaDesk's door-to-door app
 - [Pool Brain: Features](https://www.poolbrain.com/features/), dosing from readings and chemical cost tracking
 - [Launch27: Frequencies overview](https://intercom.help/Launch27/en/articles/4259417-frequencies-overview), weekly and custom cleaning frequencies

@@ -484,5 +484,5 @@ Design notes:
 - [Descartes MacroPoint: Carrier FAQs](https://macropoint.com/faqs/), tracking by app, ELD/GPS provider, TMS by API or CSV, or manual entry in the portal; data only for the tracking session; the right not to participate
 - [Descartes MacroPoint: ELD+](https://macropoint.com/features/eld-plus/), "ELD and mobile app tracking within a single tracking session", a second signal when one stops, and surfacing conflicting locations
 - [Trucker Tools: Load tracking](https://www.truckertools.com/brokers/load-tracking/), SMS and WhatsApp tracking from a phone number, pings every five minutes and ELD integrations
-- [FourKites: Real-time visibility](https://www.fourkites.ai/platform/real-time-visibility), one portal for telematics providers and ML-powered ETAs
+- [FourKites: Global Movement](https://www.fourkites.ai/domains/global-movement), one portal for telematics providers and ML-powered ETAs
 - [FourKites: Customer APIs (Postman)](https://documenter.getpostman.com/view/19175603/UVeAwUu1), callbacks as webhooks delivering event-based messages to subscribed URLs, and network visibility callbacks with FourKites ETAs and stop events on shared loads, callback types, authentication options, the fixed payload schema and the retry schedule

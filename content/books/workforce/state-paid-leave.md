@@ -283,7 +283,7 @@ A state program audit or a benefit appeal asks:
 - [Rhode Island DLT: 2026 UI and TDI Quick Reference (PDF)](https://dlt.ri.gov/sites/g/files/xkgbur571/files/2026-06/7.1.26%20UI%20%26%20TDI%20Quick%20Reference.pdf), effective July 1, 2026: TDI/TCI at 1.1% of the first $100,000, deducted from employee wages
 - [Paid Leave Oregon: Employers](https://paidleave.oregon.gov/employers/), 1% up to $184,500, the 40/60 split at 25 or more employees, equivalent plans, benefit weeks and 90-day job protection
 - [CT Paid Leave: Contributions](https://www.ctpaidleave.org/how-ct-paid-leave-works/contributions), 0.5% to the Social Security limit and 0.5% for 2027
-- [CT Paid Leave: Home](https://ctpaidleave.org/s/employers), program statistics as of September 30, 2026
+- [CT Paid Leave: Home](https://www.ctpaidleave.org/), program statistics as of September 30, 2026
 - [Delaware Department of Labor: Delaware Paid Leave](https://labor.delaware.gov/delaware-paid-leave/), the contribution, size tiers, benefits, leave limits and key dates
 - [IRS: Revenue Ruling 2025-4 (PDF)](https://www.irs.gov/pub/irs-drop/rr-25-04.pdf), federal treatment of state PFML contributions, pick-ups and benefits, third-party sick pay and the 2025 transition period
 - [IRS: Notice 2026-6 (PDF)](https://www.irs.gov/pub/irs-drop/n-26-06.pdf), the transition period for employer-funded medical leave benefits extended through calendar year 2026

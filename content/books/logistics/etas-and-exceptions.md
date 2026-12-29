@@ -493,6 +493,6 @@ Design notes:
 - [Samsara: RouteStopEarlyLateArrival event](https://developers.samsara.com/docs/routestopearlylatearrival), a beta webhook; early or late arrival status and deviation in minutes
 - [Samsara: RouteStopArrival event](https://developers.samsara.com/docs/routestoparrival), HOS clocks and duty status on stop arrival payloads
 - [Mapbox: Directions API](https://docs.mapbox.com/api/navigation/directions/), vehicle height, width and weight restrictions and traffic-aware durations "based on historical travel data and live traffic"
-- [FourKites: Real-time visibility](https://www.fourkites.ai/platform/real-time-visibility), ML-powered ETAs from GPS data, check-call history and network patterns, Dynamic ETA, exception detection and disruption reason tags
+- [FourKites: Global Movement](https://www.fourkites.ai/domains/global-movement), ML-powered ETAs from GPS data, check-call history and network patterns, Dynamic ETA, exception detection and disruption reason tags
 - [FourKites: Customer APIs (Postman)](https://documenter.getpostman.com/view/19175603/UVeAwUu1), the Stop ETA Update callback, its 15-minute minimum, the delta threshold up to 720 minutes, stop statuses and the `Confidence` field
 - [Trucker Tools: Load tracking](https://www.truckertools.com/brokers/load-tracking/), running-late statuses and email alerts, off-route alerts, out-of-range alerts for a likely missed pickup, and pings every five minutes

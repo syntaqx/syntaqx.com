@@ -204,7 +204,7 @@ Design notes:
 - [Uber Eats Merchants: Uber Eats Orders app](https://merchants.ubereats.com/gb/en/resources/learning-center/uber-eats-orders-app/), accepting, delaying and readying orders, and scheduled orders shown 25 to 45 minutes ahead
 - [Gopuff: Introducing Gopuff's new website (September 18, 2025)](https://markets.financialcontent.com/ms.intelvalue/article/bizwire-2025-9-18-introducing-gopuffs-new-website-the-future-of-shopping), delivery in as fast as 15 minutes from local micro-fulfillment centers
 - [Shipt: App Store listing](https://apps.apple.com/us/app/971888874), choosing a delivery window
-- [Shipt Shopper: Shipt Card FAQ](https://shoppers.shipt.com/app-functionality/shipt-card), virtual and physical cards, orders that require payment, the retailer lock, PIN, five-a-day store limits, personal-card reimbursement under $500 a pay period
+- [Shipt Shopper: Shipt Card FAQ](https://shoppers.shipt.com/kb/guide/en/shipt-card-faq-Cle1Tz7CGE/Steps/5019691), virtual and physical cards, orders that require payment, the retailer lock, PIN, five-a-day store limits, personal-card reimbursement under $500 a pay period
 - [Instacart Shoppers](https://shoppers.instacart.com/), the payment card from Instacart used at the register and its delivery after signup
 
 **Engineering and research**

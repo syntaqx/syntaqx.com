@@ -353,7 +353,7 @@ Margin and short-sale records are among the most examined at a broker-dealer. Ke
 - [Robinhood: Margin calls](https://robinhood.com/us/en/support/articles/margin-calls/), maintenance calls and their causes, crypto excluded, and closing positions with or without approval
 - [Robinhood: Short selling](https://robinhood.com/us/en/support/articles/short-selling/), margin account and $2,000 minimum, the borrow fee formula, buy-ins and closing without notice
 - [Kraken: Margin trading overview](https://support.kraken.com/hc/en-us/articles/203325763-Margin-trading-overview), the margin call level near 80%, liquidation at 40% margin health with a 2% fee, first in first out (last updated October 1, 2026)
-- [Kraken: Margin level](https://support.kraken.com/articles/203325753), the margin level formula, 100%, 80% and 40% thresholds and 20:1 maximum leverage (last updated August 11, 2026)
+- [Kraken: Margin trading terms and concepts FAQ](https://support.kraken.com/articles/203053116-how-leverage-works-in-spot-transactions-on-margin), the margin level formula, 100%, 80% and 40% thresholds and 20:1 maximum leverage (last updated December 14, 2026)
 - [Binance: Margin level](https://www.binance.com/en/support/faq/what-is-margin-level-and-how-is-it-calculated-360030493931), the Cross Margin Classic and isolated formulas and the 3x and 5x call and liquidation levels (last updated September 28, 2026)
 
 **In practice**

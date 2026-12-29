@@ -68,7 +68,7 @@ The newer open-source platforms are frameworks more than stores, and they assume
 
 | Platform | Stack | What production needs | License |
 | --- | --- | --- | --- |
-| **Medusa** | Node.js (v22 LTS or later), TypeScript | PostgreSQL and Redis, with the server and background workers deployed separately and at least 2 GB of memory | MIT core |
+| **Medusa** | Node.js (v22.22.0 or later), TypeScript | PostgreSQL and Redis, with the server and background workers deployed separately and at least 2 GB of memory | MIT core |
 | **Saleor** | Python and Django, GraphQL API only | PostgreSQL, a cache (Valkey recommended) and a Celery task broker | BSD-3-Clause |
 | **Sylius** | PHP 8.2 or later on Symfony 6.4 or 7.2 | A PHP host and a database, like any Symfony application | MIT |
 | **Spree** | Ruby 3.2 or later on Rails; version 6.0 shipped October 27, 2026 | A Rails host, a database and a job runner | BSD-3-Clause core |
@@ -217,7 +217,7 @@ Design notes:
 - [Adobe: Commerce system requirements](https://experienceleague.adobe.com/en/docs/commerce-operations/installation-guide/system-requirements), the 2.4.9 and 2.4.8 stacks
 - [Adobe: Commerce release availability](https://experienceleague.adobe.com/en/docs/commerce-operations/release/versions), release dates and support end dates
 - [Adobe: Commerce on cloud infrastructure overview](https://experienceleague.adobe.com/en/docs/commerce-on-cloud/user-guide/overview), the automated hosting platform, its pre-provisioned services, regions and Git-based deploys
-- [Medusa: Installation](https://docs.medusajs.com/learn/installation), Node.js and PostgreSQL
+- [Medusa: README](https://github.com/medusajs/medusa), Node.js and PostgreSQL
 - [Medusa: General deployment](https://docs.medusajs.com/learn/deployment/general), PostgreSQL, Redis, server and worker deployments and memory
 - [Saleor: Configuration](https://docs.saleor.io/setup/configuration), PostgreSQL, cache and Celery broker
 - [Sylius: composer.json (2.1)](https://raw.githubusercontent.com/Sylius/Sylius/2.1/composer.json), PHP and Symfony versions

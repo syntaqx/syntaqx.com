@@ -470,7 +470,7 @@ The general mechanics are in [Audit Trails](/docs/building-blocks/audit-trails);
 - [Hayward: Add another user](https://www.hayward.com/knowledge-base/how-to-add-another-user/), OmniLogic sharing by guest user
 - [American Home Shield: California sample contract (PDF)](https://4bbdwp2p.media.zestyio.com/CA-Contract.pdf), the Trade Service Call Fee, contractor selection, prior approval and the 30-day recall
 - [First American Home Warranty: Sample contract (PDF)](https://homewarranty.firstam.com/media/contracts/P0.B.pdf), the service call fee paid on arrival, dispatch to independent contractors and the 30-day workmanship warranty
-- [Frontdoor Pro: What to expect](https://www.frontdoor.com/pro/what-to-expect), contractor payment within as little as 10 business days and the contractor portal
+- [Frontdoor: How to become a Frontdoor Pro](https://www.frontdoor.com/pro/join), contractor payment within as little as 10 business days and the contractor portal
 - [Dispatch: Home warranty](https://dispatch.me/solutions/by-industry/home-warranty/), service provider network management with a branded customer portal
 - [UpHelp: Xactimate, the history and the future](https://uphelp.org/claim-guidance-publications/xactimate-the-history-the-future/), Xactimate's share of property claims and monthly price lists (policyholder advocacy summary)
 - [XactAnalysis: Service provider FAQ](https://xactanalysis-sp.helpdocs.io/l/enUS/article/1c1vb416pd-faq), carrier assignments to service providers and reassignment on rejection

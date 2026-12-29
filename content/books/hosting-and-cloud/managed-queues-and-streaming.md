@@ -131,7 +131,7 @@ The other Kafka services:
 - **Amazon MSK** (GA 30 May 2019) sells provisioned brokers (kafka.m5.large at $0.21 per broker-hour plus $0.10 per GB-month of storage, as of October 2026), Serverless (GA 28 Apr 2022: $0.75 per cluster-hour, $0.0015 per partition-hour, $0.10 per GB in and $0.05 out, up to 200 MBps ingress per cluster), and Express brokers (7 Nov 2024: "up to three times more throughput per-broker," faster scaling and storage without provisioning, billed per broker-hour plus $0.01 per GB ingested).
 - **Aiven** sells Kafka beside its databases on hourly plans with no separate HA charge, on several clouds, and in the customer's account (BYOC). It led KIP-1150, **Diskless Topics**, which keeps topic data in object storage with no broker replication; the Kafka community accepted it on 2 Mar 2026 with nine binding votes, and its implementation proposals were still in progress as of October 2026.
 - **WarpStream**, bought by Confluent in September 2024 for "total preliminary purchase consideration of $135.1 million," is Kafka-compatible and writes directly to S3 from agents in the customer's own cloud account, which Confluent said solved two problems with earlier bring-your-own-cloud designs: broad vendor access to the customer's account, and stateful brokers that couldn't scale elastically.
-- **Redpanda** is a Kafka-compatible engine under the Business Source License, whose Additional Use Grant forbids offering a "Streaming or Queueing Service" to third parties, cloud and hosting providers explicitly included; each release converts to Apache 2.0 after four years. Redpanda Cloud sells Serverless (up to 100 MB/s of writes, 99.9% SLA), BYOC in the customer's VPC (up to 2 GB/s, 99.99%), and a self-managed Enterprise Edition; unit rates are not on its pricing page.
+- **Redpanda** is a Kafka-compatible engine under the Business Source License, whose Additional Use Grant forbids offering a "Streaming or Queueing Service" to third parties, cloud and hosting providers explicitly included; each release converts to Apache 2.0 after four years. Redpanda Cloud sells Serverless (up to 100 MB/s of writes, 99.9% SLA), BYOC in the customer's VPC (up to 2 GB/s, 99.99%), and a self-managed Enterprise Edition; unit rates are not on its plans page.
 
 The object-storage turn is the industry's answer to its own bill: replicating every byte three times across zones on provisioned disks is expensive, and object storage already replicates. The tradeoff is usually latency: a write acknowledged by an object store takes longer than one acknowledged by a local disk.
 
@@ -429,7 +429,7 @@ Notes on the sketch:
 - [Aiven: KIP-1150 accepted and the road ahead](https://aiven.io/blog/kip-1150-accepted-and-the-road-ahead), the 2 Mar 2026 vote
 - [Aiven: Pricing](https://aiven.io/pricing), hourly plans and BYOC
 - [Redpanda: Business Source License](https://github.com/redpanda-data/redpanda/blob/dev/licenses/bsl.md), the Additional Use Grant and conversion
-- [Redpanda: Pricing](https://www.redpanda.com/pricing), Serverless, BYOC and Enterprise
+- [Redpanda: Get started with Redpanda Data Streaming](https://www.redpanda.com/try-data-streaming), Serverless, BYOC and Enterprise
 
 **Brokers, Pulsar, NATS and HTTP services**
 

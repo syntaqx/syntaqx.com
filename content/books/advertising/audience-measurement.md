@@ -26,7 +26,7 @@ As of November 2026, from the MRC's television accreditation page, the JIC's ann
 
 | Service | Method | MRC status (TV) | JIC currency certification |
 | --- | --- | --- | --- |
-| **Comscore** | Uses "passively collected local and national viewing data" at household level, with person-level demos in 90 age and gender segments, national and all 210 local markets | National and local (210 markets) time-based grid reports: household ratings and average audience, households with age and gender breaks | Certified (first in April 2024), recertified for 2026-2028 |
+| **Comscore** | Uses "passively-collected household-level data," with age and gender estimated by modeling, national and all 210 local markets | National and local (210 markets) time-based grid reports: household ratings and average audience, households with age and gender breaks | Certified (first in April 2024), recertified for 2026-2028 |
 | **iSpot** | Ad occurrence detection and audience measurement for personified demos and households | TV ad occurrence data | Certified August 13, 2024 for personified demos, total households and audiences, average commercial minute and exact spot; recertified for 2026-2028 |
 | **Nielsen** | National People Meter panel; Big Data + Panel combining set-top box return path data, smart TV ACR and first-party streaming data for some live events with the panel | National Panel Only and National Panel + Big Data accredited, with listed exclusions; Big Data + Panel accredited January 22, 2025; at the MRC's May 27, 2026 update its accredited status "remains unchanged," with the 2025 audit still open | Declined to take part in April 2023; not among the 2026-2028 certified currencies |
 | **VideoAmp** | "Census-level TV, streaming and digital viewership" tied to households | Not on the MRC television list | Certified (first in April 2024), recertified for 2026-2028 |
@@ -326,7 +326,8 @@ The mechanics (typed actors, append-only history) are in [Audit Trails](/docs/bu
 
 **In practice**
 
-- [Comscore: Television](https://www.comscore.com/Products/Television), household-level national and local measurement, 90 age and gender segments and passively collected viewing data
+- [Comscore: Solutions](https://www.comscore.com/solutions), households measured and 210 local markets
+- [TV Technology: Comscore awarded U.S. patent for person-level TV audience measurement](https://www.tvtechnology.com/news/comscore-awarded-u-s-patent-for-person-level-tv-audience-measurement), household-level viewing data with age and gender modeled
 - [VideoAmp](https://www.videoamp.com/), census-level TV, streaming and digital viewership tied to households
 - [Netflix: Third season of ads (November 5, 2025)](https://about.netflix.com/en/news/netflix-third-season-of-ads-and-a-look-ahead-at-whats-next), monthly active viewers defined, the earlier profile-based count and more than 190 million
 - [Netflix: Upfront 2026 (May 13, 2026)](http://about.netflix.com/en/news/netflix-upfront-2026-get-closer), more than 250 million monthly active viewers

@@ -22,7 +22,7 @@ As of October 2026, from vendor pages:
 | **Dental Intelligence** | Analytics and Morning Huddle; integrates with Open Dental, Eaglesoft, Dentrix, Dentrix Enterprise, Dentrix Ascend, Denticon and Fuse | AI Receptionist: "Answer every patient call, even when your team can't" | Data Q&A: "Ask your practice's data any question" |
 | **Overjet** | DSO analytics | Ivy, an "AI insurance coordinator" that "verifies insurance before patients arrive" and estimates the patient's share | Voice: ambient AI that documents, monitors and analyzes patient visits; imaging AI ([Dental Practice](/books/health-tech/dental-practice#dental-ai)) |
 | **Podium** | Not described on the page | AI Employee: "a 24/7 AI Employee" across "calls, text, webchat, email, social" that "books directly on your calendar," with "real-time access to your calendar, customer records, and workflows" and "escalation rules for when a human needs to step in"; sold to many local industries, health care not named | Not applicable |
-| **NexHealth** | Insights | No AI receptionist on its public feature pages as of October 2026 | Not applicable |
+| **NexHealth** | Insights | Messaging Coworker, announced October 29, 2026 as a limited pilot, handles patient messages; I found no product that answers calls as of December 2026 | Not applicable |
 | **Shepherd** (vet) | Integrated reports | Not described | SummarizeAI, TranscribeAI and DiagnoseAI, "trained on real clinical cases" |
 | **Abridge** | Not applicable | Not applicable | Ambient documentation for health systems: "trusted by 300+ health systems," "100M+ Conversations" a year, pre-visit, encounter and post-visit workflows |
 | **WebPT** (rehab) | Compliance insights | Not described | AI note generation from patient conversations in its documentation, with "real-time compliance insights" |
@@ -205,7 +205,7 @@ Design notes:
 - [Weave: AI Receptionist](https://www.getweave.com/ai-receptionist/), calls, texts and chat 24/7, booking for qualified dental PMSs, requests elsewhere, handoff with a summary
 - [Dental Intelligence](https://www.dentalintel.com/), analytics, Morning Huddle, AI receptionist, data Q&A, PMS integrations
 - [Podium: AI Employee](https://www.podium.com/product/ai-employee), channels, calendar booking, access to records and workflows, escalation rules
-- [NexHealth: Features](https://www.nexhealth.com/features), the published feature list, with no AI receptionist
+- [NexHealth: Fall Release 2026](https://www.nexhealth.com/resources/nexhealth-fall-release-2026), Insights, and the Messaging Coworker pilot
 - [Overjet](https://www.overjet.com/), Ivy benefit verification, Voice ambient documentation, DSO analytics
 - [Shepherd](https://www.shepherd.vet/), SummarizeAI, TranscribeAI and DiagnoseAI in a vet PIMS
 - [Abridge](https://www.abridge.com/), ambient documentation for health systems and its published scale

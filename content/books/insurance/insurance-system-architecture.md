@@ -283,7 +283,7 @@ The balance rule is a deferred constraint or a check in the posting function: th
 
 **Vendor documentation**
 
-- [Duck Creek: Products](https://www.duckcreek.com/products/), Policy, Rating, Billing, Claims, Underwriting and the Integration Hub
+- [Duck Creek: Home](https://www.duckcreek.com/), Policy, Rating, Billing, Claims, Underwriting and the Integration Hub
 - [Socotra: Introduction to Socotra](https://docs.socotra.com/getting-started/introduction-to-socotra), a policy administration and billing service
 - [Socotra: Transactions and billing](https://docs.socotra.com/learning/transactions-and-billing), charges sliced into installments, invoices, append-only financial transactions in issuance order
 - [Socotra: Charges](https://docs.socotra.com/features/financials/charges), charge categories, nonfinancial charges and zero-value items

@@ -130,7 +130,7 @@ Whatever you pick, the list in [Authentication & Sessions](/docs/security/authen
 - [Keycloak on GitHub](https://github.com/keycloak/keycloak), Apache 2.0 license
 - [Red Hat build of Keycloak](https://docs.redhat.com/en/documentation/red_hat_build_of_keycloak/), the supported distribution and current version
 - [Zitadel on GitHub](https://github.com/zitadel/zitadel), AGPL-3.0 licensing, organizations, protocols and Zitadel Cloud
-- [Ory: Projects](https://www.ory.com/docs/ecosystem/projects), Kratos, Hydra, Keto, Oathkeeper, licensing and Ory Network
+- [Ory: Introduction to Ory Open Source](https://www.ory.com/docs/oss/getting-started), Kratos, Hydra, Keto, Oathkeeper, licensing and Ory Network
 - [FusionAuth: Pricing](https://fusionauth.io/pricing), the free Community edition and what each paid plan unlocks
 - [FusionAuth: License FAQ](https://fusionauth.io/license-faq), the closed core, open-source components and data export
 - [SuperTokens: Pricing](https://supertokens.com/pricing), free self-hosting, managed per-user pricing and paid add-ons

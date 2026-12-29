@@ -253,7 +253,7 @@ The server frame counts per match are already on `matches` from [Game Metrics](/
 - [Unity: Record events](https://docs.unity.com/ugs/en-us/manual/analytics/manual/record-event), schema validation, timestamp rejection rules, 60-second uploads and common fields
 - [Unity: Manage data privacy with the SDK](https://docs.unity.com/en-us/analytics/privacy-and-consent/manage-data-privacy), dormant until consent, `EndUserConsent`, `RequestDataDeletion` and its scope
 - [Microsoft: What is PlayFab?](https://learn.microsoft.com/en-us/gaming/playfab/what-is-playfab), PlayStream, the rules engine and event archiving to Blob or S3
-- [Microsoft: PlayFab Telemetry overview](https://devdocs.xbox.com/services/playfab/data-analytics/ingest-data/telemetry-overview), the cheaper telemetry path, softer limits and 10 KB payloads
+- [Microsoft: PlayFab Telemetry overview](https://docs.xbox.com/services/playfab/data-analytics/ingest-data/telemetry-overview), the cheaper telemetry path, softer limits and 10 KB payloads
 - [Valve: Steamworks steamnetworkingtypes](https://partner.steamgames.com/doc/api/steamnetworkingtypes), per-connection ping and connection quality measured locally and by the remote host
 - [Pragma](https://pragma.gg/), telemetry and analytics among its backend services (vendor page)
 - [AccelByte: Gaming Services modules](https://docs.accelbyte.io/gaming-services/modules/), game analytics in the Foundations modules

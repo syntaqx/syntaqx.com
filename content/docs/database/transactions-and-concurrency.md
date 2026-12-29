@@ -123,4 +123,4 @@ You rarely need one:
 **In practice**
 
 - [Martin Kleppmann: How to do distributed locking](https://martin.kleppmann.com/2016/02/08/how-to-do-distributed-locking.html), why timing-based locks need fencing tokens
-- [2ndQuadrant: What is SELECT SKIP LOCKED for in PostgreSQL 9.5?](https://www.2ndquadrant.com/en/blog/what-is-select-skip-locked-for-in-postgresql-9-5/), queue consumers without lock contention
+- [Michael Paquier: Postgres 9.5 feature highlight, SKIP LOCKED](https://paquier.xyz/postgresql-2/postgres-9-5-feature-highlight-skip-locked-row-level/), queue consumers without lock contention

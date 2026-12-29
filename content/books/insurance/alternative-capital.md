@@ -45,7 +45,7 @@ Because the full limit sits in trust from day one, a cat bond has no reinsurer c
 | **Parametric** | A measured physical parameter (wind speed at locations, earthquake magnitude and depth in a box) | Fastest; no loss adjustment | Most basis risk |
 | **Modeled loss** | A model run of the event's parameters against a fixed notional portfolio | Between index and parametric | Depends on the model and the reference portfolio |
 
-PCS's methodology paper names cat bonds and industry loss warranties as uses of its estimates, which is why the preliminary estimate (about 15 days after designation) and the 60-day resurveys set the timing of index-trigger settlements ([Catastrophe Events](/books/insurance/catastrophes)). An **industry loss warranty** is the same idea as a reinsurance contract: the Federal Insurance Office describes ILWs as instruments that "allow an entity to gain coverage based on the total insured loss experienced by the entity's industry rather than the entity's own losses."
+PCS's methodology paper notes that its catastrophe designations come up in risk transfer, including cat bonds and industry loss warranties, which is why the preliminary estimate (about 15 days after designation) and the 60-day resurveys set the timing of index-trigger settlements ([Catastrophe Events](/books/insurance/catastrophes)). An **industry loss warranty** is the same idea as a reinsurance contract: the Federal Insurance Office describes ILWs as instruments that "allow an entity to gain coverage based on the total insured loss experienced by the entity's industry rather than the entity's own losses."
 
 ### Worked Payouts
 
@@ -254,7 +254,7 @@ TRIA's deductible is a query: covered-line direct earned premium for the prior c
 
 **Standards**
 
-- [Verisk: PCS Consolidated Methodology Paper (PDF)](https://www.verisk.com/siteassets/media/pcs/pcs-consolidated-methodology-paper.pdf), PCS estimates as the reference for industry loss warranties and cat bonds, and their timing
+- [Verisk: PCS Consolidated Methodology Paper (PDF)](https://www.verisk.com/49403a/siteassets/media/pcs/pcs-consolidated-methodology-paper.pdf), PCS estimates as the reference for industry loss warranties and cat bonds, and their timing
 
 **Filings**
 

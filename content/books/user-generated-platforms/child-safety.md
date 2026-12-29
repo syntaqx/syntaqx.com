@@ -512,7 +512,8 @@ Notes on the sketch:
 - [IWF: All-time hash data, 2025](https://www.iwf.org.uk/annual-data-insights-report-2025/hashing-insights/all-time-hash-data/), list size and 2025 additions
 - [IWF: Annual Data and Insights Report 2025, executive summary](https://www.iwf.org.uk/annual-data-insights-report-2025/executive-summary/), reports assessed and confirmed, AI-generated videos, Report Remove, UK hosting
 - [IWF: Online Safety Act duties take effect](https://iwf.org.uk/news-media/news/online-safety-act-uk-tech-companies-must-now-tackle-illegal-harms-including-child-sexual-abuse-imagery/), who the CSAM hash matching and URL measures apply to
-- [INHOPE: Our story](https://www.inhope.org/EN/our-story), member hotlines, ICCAM and the IWF's founding membership
+- [INHOPE](https://www.inhope.org/), member hotlines and ICCAM
+- [IWF: Working with INHOPE](https://www.iwf.org.uk/about-us/how-we-assess-and-remove-content/who-we-work-with/working-with-inhope/), the IWF as a founder member
 - [Tech Coalition: Lantern](https://www.technologycoalition.org/lantern), signal types, participants, safeguards and 2023 to 2025 figures
 - [Thorn: The ENFORCE Act](https://www.thorn.org/blog/the-enforce-act-addressing-ai-generated-csam-offenses/), how AI-generated CSAM is prosecuted today and what the bill would change
 

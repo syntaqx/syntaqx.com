@@ -228,7 +228,7 @@ Notes on the sketch:
 - [Apache 1.2 documentation: suEXEC (Wayback copy)](https://web.archive.org/web/19970709163348/http://www.apache.org:80/docs/suexec.html), "introduced in Apache 1.2"
 - [suPHP](http://www.suphp.org/Home.html), the module and setuid binary, the 0.7.2 release of May 20, 2013 and the end of maintenance
 - [GitHub: mod_ruid2](https://github.com/mind04/mod-ruid2), POSIX capabilities, `RMode`, the security warning and the February 5, 2025 archive
-- [mpm-itk](https://mpm-itk.sesse.net/), `AssignUserID`, the extra fork per request, running as root until the request is parsed, and the 2016 release
+- [mpm-itk](http://mpm-itk.sesse.net/), `AssignUserID`, the extra fork per request, running as root until the request is parsed, and the 2016 release
 - [PHP manual: FPM configuration](https://www.php.net/manual/en/install.fpm.configuration.php), pool `user` and `group`, `listen.owner` and `listen.mode`, `chroot`, `pm` modes, `pm.max_children`, `pm.process_idle_timeout`, `pm.max_requests`, timeouts and `slowlog`
 - [cPanel: PHP handlers](https://docs.cpanel.net/ea4/php/php-handlers/), the six handlers, who scripts run as, and DSO's end with PHP 8.0
 - [cPanel: MultiPHP Manager for WHM system settings](https://docs.cpanel.net/whm/software/multiphp-manager-for-whm-system-settings/), PHP-FPM defaults and ranges, the default for new accounts and Enable on All Domains

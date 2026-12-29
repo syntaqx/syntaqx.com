@@ -343,10 +343,10 @@ Small business files are reviewed by the lender's credit review, the SBA (for gu
 
 **Regulators and programs**
 
-- [SBA: Types of 7(a) loans](https://www.sba.gov/partners/lenders/7a-loan-program/types-7a-loans), maximums, guarantees, collateral and maturities by program, SOP 50 10 8 and 8.1 effective dates, and the annual fee notices
+- [SBA: Lender resources, types of 7(a) loans](https://www.sba.gov/sba-lenders/), maximums, guarantees, collateral and maturities by program, the SOP 50 10 8.1 effective date, and the annual fee notices
 - [SBA: 7(a) loans](https://www.sba.gov/funding-programs/loans/7a-loans), the $5 million maximum, uses and eligibility
 - [SBA: 504 loans](https://www.sba.gov/funding-programs/loans/504-loans), eligible uses, maximum amount, terms, the rate peg and costs of about 3%
-- [SBA: SOP 50 10, lender and development company loan programs](https://legacy.sba.gov/document/sop-50-10-lender-development-company-loan-programs), versions 8 (June 1, 2025) and 8.1 with technical updates (October 1, 2026)
+- [SBA: SOP 50 10, lender and development company loan programs](https://www.sba.gov/document/sop-50-10-lender-development-company-loan-programs), versions 8 (June 1, 2025) and 8.1 with technical updates (October 1, 2026)
 - [Federal Reserve Banks: 2025 Small Business Credit Survey, report on employer firms](https://www.fedsmallbusiness.org/reports/survey/2026/2026-report-on-employer-firms), the share applying, where they applied, the rise of online lenders and small banks' full-approval rate
 - [OCC: Comptroller's Handbook, Asset-Based Lending](https://www.occ.gov/publications-and-resources/publications/comptrollers-handbook/files/asset-based-lending/pub-ch-asset-based-lending.pdf), common advance rates on eligible receivables
 
