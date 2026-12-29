@@ -1,6 +1,6 @@
 +++
 title = "VAST & Video Ads"
-description = "VAST 4.3 and its InLine, Wrapper and tracking model, wrapper chains, error codes and macros, VMAP, VPAID's replacement by SIMID and OMID, and renditions."
+description = "VAST and its InLine, Wrapper and tracking model, wrapper chains, error codes and macros, VMAP, VPAID's replacement by SIMID and OMID, and renditions."
 category = "Advertising Industry"
 order = 2948
 part = "Channels"
@@ -11,7 +11,7 @@ A video ad is a document before it is a video. When a player reaches an ad break
 
 It is hard because the document is usually not the ad but a pointer to another document. An agency's ad server wraps the advertiser's, a DSP wraps the agency's, an SSP wraps the DSP's, and the player follows the chain, accumulating every party's tracking URLs, until it reaches the one document with media files. Each hop adds latency and a failure mode, and each party counts from its own pixels. The media file may not exist in a rendition the device or the stitcher can play. And the interactive and measurement code that used to ride inside the ad (VPAID) has been replaced by two standards that split the job. The player has to play the right file, fire every party's tracking exactly once at the right moment, and report errors with codes everyone understands.
 
-This chapter covers VAST's structure and versions (4.3 current, 4.4 in preparation), wrapper chains, tracking events and the impression, error codes and macros, VMAP for scheduling breaks, the move from VPAID to SIMID and OMID, renditions, and the CTV additions. It extends `creatives` and `ad_events` from [The Core Data Model](/books/advertising/advertising-business#the-core-data-model) and adds VAST responses as served, VAST errors and creative renditions. Video formats and their OpenRTB signaling (`plcmt`, the CTV Ad Portfolio) are [Ad Formats & Standards](/books/advertising/ad-formats); impression counting rules (begin to render, server-side counting) are [Counting Impressions & Clicks](/books/advertising/counting-impressions-and-clicks); pods, stitching and competitive separation are [Server-Side Ad Insertion & Ad Pods](/books/advertising/server-side-ad-insertion); video viewability is [Viewability & Attention](/books/advertising/viewability-and-attention). Encoding ladders and packaging for content (as opposed to ads) are the User-Generated Platforms volume's [Video on Demand](/books/user-generated-platforms/video-on-demand#encoding-ladders-and-per-title-encoding).
+This chapter covers VAST's structure and versions (4.4 current), wrapper chains, tracking events and the impression, error codes and macros, VMAP for scheduling breaks, the move from VPAID to SIMID and OMID, renditions, and the CTV additions. It extends `creatives` and `ad_events` from [The Core Data Model](/books/advertising/advertising-business#the-core-data-model) and adds VAST responses as served, VAST errors and creative renditions. Video formats and their OpenRTB signaling (`plcmt`, the CTV Ad Portfolio) are [Ad Formats & Standards](/books/advertising/ad-formats); impression counting rules (begin to render, server-side counting) are [Counting Impressions & Clicks](/books/advertising/counting-impressions-and-clicks); pods, stitching and competitive separation are [Server-Side Ad Insertion & Ad Pods](/books/advertising/server-side-ad-insertion); video viewability is [Viewability & Attention](/books/advertising/viewability-and-attention). Encoding ladders and packaging for content (as opposed to ads) are the User-Generated Platforms volume's [Video on Demand](/books/user-generated-platforms/video-on-demand#encoding-ladders-and-per-title-encoding).
 
 ## How the Platforms Do It
 
@@ -24,7 +24,7 @@ As of November 2026, from the specifications and each vendor's documentation. Ro
 | **Google IMA SDK (HTML5)** | Client-side player SDK that requests and plays VAST | VAST 2 and 3 fully; VAST 4 partially (SIMID, multiple `UniversalAdId`, some 4.0 features); VMAP 1.0.1 partially; VPAID 2; SIMID 1.0; OM SDK 1.3 | VMAP tracking events, error codes and `repeatAfter` unsupported |
 | **IAB Tech Lab OM SDK** | Measurement API (OMID) verification vendors use through one integration | OMID 1.6 current | Web video SDK since December 2020; CTV formats in the November 2026 release |
 | **IAB Tech Lab SIMID** | Interactive layer replacing VPAID's interactivity | 1.2 | Creative runs sandboxed; separation "allows publisher players to be in control of their streams" |
-| **IAB Tech Lab VAST** | The ad response format | 4.3 (December 2022) latest published; CTV Addendum (July 2024); 4.4 on GitHub with "Publication Date TBD" | VPAID "Deprecated, replaced with SIMID" |
+| **IAB Tech Lab VAST** | The ad response format | 4.4 (July 2026) current, with a 4.4.1 schema update (December 2026); CTV Addendum (July 2024) | VPAID "Deprecated, replaced with SIMID" |
 
 Two things stand out. Support is uneven: the most widely used client SDK still fully supports only VAST 2 and 3, so a creative that relies on a 4.x feature has to degrade. And the server-side services don't play VPAID at all, which is why CTV and stitched video run on plain media files plus OMID and SIMID where the device allows.
 
@@ -105,9 +105,9 @@ VAST has been extended rather than replaced since 2.0, and players negotiate by 
 - **VAST 4.0** added the mezzanine file "for server-side ad insertion" and `UniversalAdId`.
 - **VAST 4.1 (November 2018)** added "Ad verification with Open Measurement," the `loaded` and `closeLinear` events, and the macro set most tracking uses today (`[SERVERSIDE]`, `[DEVICEIP]`, `[IFA]`, `[TRANSACTIONID]`), and removed `acceptInvitationLinear` and `timeSpentViewing`.
 - **VAST 4.2 (June 2019)** introduced SIMID as "the replacement for VPAID for interactive use cases" and allowed several `UniversalAdId` nodes.
-- **VAST 4.3 (December 2022)** is the latest numbered release; it allows inline data URIs for interactive files.
+- **VAST 4.3 (December 2022)** allows inline data URIs for interactive files. It has no schema of its own: validate its structure against the 4.2 XSD.
 - **VAST CTV Addendum (July 2024)** "Includes ACIF Support for Ad Registration, Icons to Support DSA," to be read with 2.0 through 4.3.
-- **VAST 4.4** is in IAB Tech Lab's GitHub repository with "Publication Date TBD": it expands `NonLinearAds` for the CTV Ad Portfolio (pause, screensaver, overlay, squeezeback, in-scene), allows `<MediaFiles>` and `<InteractiveCreativeFile>` under non-linear ads, adds icons to non-linear ads, standardizes AdCOM signaling (`plcmt`, `pos`, `playbackmethod`, `attr`) in extensions, and adds a QR code creative extension. An XSD for 4.4 is already in the schema repository. Treat it as a draft until IAB Tech Lab's page lists it.
+- **VAST 4.4 (July 17, 2026)** expands `NonLinearAds` for the CTV Ad Portfolio (pause, screensaver, overlay, squeezeback, in-scene), allows `<MediaFiles>` and `<InteractiveCreativeFile>` under non-linear ads, adds icons to non-linear ads, standardizes AdCOM signaling (`plcmt`, `pos`, `playbackmethod`, `attr`) in extensions, and adds a QR code creative extension. The 4.4.1 schema (December 17, 2026) lets a response embed SIMID HTML directly; responses still declare `version="4.4"`.
 
 My rule for a system that produces VAST: emit the lowest version that carries what the ad needs, declare it honestly in `version`, and validate against that version's XSD before serving, because players reject on version and schema (errors 101 and 102) before they look at anything else.
 
@@ -418,7 +418,7 @@ Design notes:
 
 ## What This Means for the System You Build
 
-- **Emit the lowest VAST version that carries the ad,** validate it against that version's schema, and read 4.4 as a draft until IAB Tech Lab publishes it.
+- **Emit the lowest VAST version that carries the ad** and validate it against that version's schema.
 - **Require a universal ad ID with its registry** on every video and audio creative.
 - **Resolve wrapper chains within the five-wrapper limit** under a per-hop timeout, carry every party's tracking forward, and report errors to everyone in the chain.
 - **Fire all impression URLs together** at the impression, and quartiles only for continuous play.
@@ -432,11 +432,11 @@ Design notes:
 **Specifications**
 
 - [PostgreSQL 18: ALTER TABLE](https://www.postgresql.org/docs/18/sql-altertable.html), NOT VALID checks, recursion to partitions and the VALIDATE CONSTRAINT lock
-- [IAB Tech Lab: VAST](https://iabtechlab.com/standards/vast/), VAST 4.3 (December 2022) as the latest listed, the CTV Addendum (July 2024), VPAID deprecated and replaced with SIMID, the mezzanine in VAST 4, Open Measurement in 4.1, SIMID in 4.2
+- [IAB Tech Lab: VAST](https://iabtechlab.com/standards/vast/), VAST 4.4.1 (December 2026), the CTV Addendum (July 2024), VPAID deprecated and replaced with SIMID, the mezzanine in VAST 4, Open Measurement in 4.1, SIMID in 4.2
 - [IAB Tech Lab: VAST 4.3 specification (GitHub)](https://raw.githubusercontent.com/InteractiveAdvertisingBureau/VAST4.x/main/4.3.md), tracking events, idRegistry, unavailable-macro values
-- [IAB Tech Lab: VAST 4.4 draft (GitHub)](https://raw.githubusercontent.com/InteractiveAdvertisingBureau/VAST4.x/main/4.4.md), "Publication Date TBD", the non-linear and CTV additions, error codes, the five-wrapper limit, Impression timing, AdVerifications, the mezzanine and InteractiveCreativeFile
-- [IAB Tech Lab: VAST repository (GitHub)](https://github.com/InteractiveAdvertisingBureau/vast), the 4.4 XSD and the CTV addendum
-- [IAB Tech Lab: VAST 4 macros data](https://raw.githubusercontent.com/InteractiveAdvertisingBureau/VAST/master/vast4macros/data/macros-data.json), macro definitions, values and the version each was introduced
+- [IAB Tech Lab: VAST 4.4 specification (GitHub)](https://github.com/InteractiveAdvertisingBureau/VAST/blob/master/VAST_4.4_spec.md), published July 17, 2026, the non-linear and CTV additions, error codes, the five-wrapper limit, Impression timing, AdVerifications, the mezzanine and InteractiveCreativeFile
+- [IAB Tech Lab: VAST repository (GitHub)](https://github.com/InteractiveAdvertisingBureau/VAST), the 4.4 and 4.4.1 XSDs, the 4.2 XSD for 4.3, and the CTV addendum
+- [IAB Tech Lab: VAST 4.x macros (GitHub)](https://github.com/InteractiveAdvertisingBureau/VAST/blob/master/VAST_4.x_macros.md), macro definitions, values and the version each was introduced
 - [IAB Tech Lab: SIMID](https://iabtechlab.com/standards/simid/), SIMID 1.2, the secure enclosure, player control, secure session IDs and SSAI use cases
 - [IAB Tech Lab: Open Measurement SDK](https://iabtechlab.com/standards/open-measurement-sdk/), OMID 1.6 and the web video SDK
 - [IAB Tech Lab: CTV Programmatic Guide](https://iabtechlab.com/standards-old/ctv-programmatic-guide/), extracting the InLine from wrappers in SSAI, the need for a universal creative identifier, skipping an untranscoded creative with error 407

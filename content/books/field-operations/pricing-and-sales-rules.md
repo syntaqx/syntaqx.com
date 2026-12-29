@@ -283,5 +283,5 @@ Record structure, actors and retention follow [Audit Trails](/docs/building-bloc
 - [JobNimbus: Add Financing to an Estimate](https://support.jobnimbus.com/how-do-i-add-financing-to-an-estimate), Wisetack applications from an estimate and an "as low as" payment per option, shown as an estimate
 - [Housecall Pro: Klarna](https://www.housecallpro.com/resources/how-to-offer-and-market-klarna-to-customers/), residential invoice eligibility and the fee
 - [GreenSky](https://www.greensky.com/), loans made by chartered financial institutions with GreenSky as servicer
-- [ServiceTitan: Service Finance Integration](https://www.servicetitan.com/service-finance-integration), a sales finance company integrated with the FSM
+- [ServiceTitan: Get Started with your Service Finance integration](https://help.servicetitan.com/docs/get-started-with-your-service-finance-integration), a sales finance company integrated with the FSM
 - [ServiceTitan: Affirm in the Customer Portal](https://help.servicetitan.com/release-hub/docs/offer-affirm-financing-in-the-customer-portal-to-help-homeowners-pay-for-jobs), pay-over-time in the portal

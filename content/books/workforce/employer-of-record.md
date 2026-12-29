@@ -22,7 +22,7 @@ As of November 2026, from each provider's public pages (country counts and owner
 | **Globalization Partners (G-P)** | Not published | "180+ countries covered" | "200+ global partners" | G-P Gia, "AI-powered compliance intelligence" |
 | **Multiplier** | From $459 per employee per month on annual contracts, $499 monthly (Growth plan from $519 and $559) | Hire "in 160+ countries without establishing a local entity" | Operates "through owned legal entities in 160+ countries with no third-party partner dependency" | Contractor of record from $400 per contractor per month, billed annually |
 | **Oyster** | "USD 699" a month, with unpriced annual discounts | EOR in 120+ countries; contractors in 180+ | No owned-entity claim on the pages I read | Contractors from USD 29 |
-| **Papaya Global** | From $499 per employee per month | "In-country experts in 180+ countries" | Not stated on the pricing page | Contractor of record from $199; contractor payments from $5; Payroll Plus from $29 |
+| **Papaya Global** | From $499 per employee per month | "In-country experts in 180+ countries" | Not stated on the pricing page | Contractor of record from $199; contractor payments with no monthly fee; Payroll Plus from $29 |
 | **Pebl (formerly Velocity Global)** | Not published | "185+ countries" | "90% of employees supported through Pebl-owned entities" | |
 | **Remote** | From $599 per employee per month on annual contracts; no setup or onboarding fee | EOR in "90+ countries" | "100% owned entities, no third parties" | Contractor management $29 and $99; contractor of record $325; global payroll $19; US PEO $99 |
 | **Rippling** | Not published | EOR in "115 countries" | Not stated | Global payroll "via Rippling entities" or "via your entities" |
@@ -235,7 +235,7 @@ A client's finance team, a tax authority or an acquirer's diligence asks:
 
 **Vendor documentation**
 
-- [Papaya Global: Pricing](https://www.papayaglobal.com/pricing/), EOR from $499 per employee per month, contractor of record from $199, contractor payments from $5, in-country experts in 180+ countries (read November 22, 2026)
+- [Papaya Global: Pricing](https://www.papayaglobal.com/pricing/), EOR from $499 per employee per month, contractor of record from $199, contractor payments with no monthly fee, in-country experts in 180+ countries (read December 29, 2026)
 - [Remote: Pricing](https://remote.com/pricing), EOR from $599, contractor products, contractor of record $325, global payroll and US PEO
 - [Remote: Employer of Record](https://remote.com/employer-of-record), owned entities in 90+ countries, day-to-day management by the client and terminations led by Remote
 - [Remote: Contractor of Record](https://remote.com/global-hr/contractor-of-record), uncapped misclassification indemnity during the engagement and pricing

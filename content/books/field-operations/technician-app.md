@@ -33,7 +33,7 @@ Offline support ranges from "the job you opened stays loaded" to a full local da
 | -------- | ------------- | ------------------ |
 | Dynamics 365 Field Service | Offline-first after first download, with sync intervals per table in an offline profile | Maps and Dataverse search |
 | FieldRoutes Mobile | Check in and out, completion, notes, products, equipment scans, signatures, photos; sales flows including new customers and signed agreements | Unopened routes, scheduling, charging cards or ACH, texting, new contracts, login |
-| GorillaDesk | The current week, loaded online first; status, check-in times, notes, materials | Invoices and job details are read-only |
+| GorillaDesk | Switches on by itself when the signal drops; calendar, status, check-in times, notes, documents, materials, barcode scans, signatures, invoices and estimates; a customer's jobs from two weeks back to four weeks ahead | Adding payments, sending by email or text, note templates, estimate options, custom fields |
 | Housecall Pro | Jobs opened online beforehand are stored, up to a cap; editing offline "is not supported at this time" | Everything else |
 | Salesforce Field Service | Offline briefcases prime the records each worker's profile needs; critical changes sync every five minutes | Varies by flow |
 | ServiceTitan Field Mobile | Status, time, notes, signatures, photos, findings, forms, most estimate work, standard pricebook pricing | Purchase orders, inventory availability, financing, contracts and proposals, swipe and Tap to Pay, dynamic pricing |
@@ -265,7 +265,7 @@ The general sync design is in [Offline-First Sync](/docs/building-blocks/offline
 - [Successware: Field tools](https://www.successware.com/features/field-tools/), the dedicated offline mode
 - [Zuper: Using Zuper offline](https://docs.zuper.co/Zuper_Mobile_Apps/Using_Zuper_Offline.md), data priming including assets and parts, and one-day expiry
 - [Housecall Pro: Mobile FAQ](https://help.housecallpro.com/en/articles/4747652-housecall-pro-mobile-faq), offline editing not supported and stored jobs
-- [GorillaDesk: App offline mode](https://intercom.help/gorilladesk/en/articles/6993151-app-offline-mode), the current week only, with read-only invoices
+- [GorillaDesk: Mobile App Offline Mode](https://intercom.help/gorilladesk/en/articles/17433562-mobile-app-offline-mode), automatic switching, the supported actions and the unsupported ones (read December 29, 2026)
 - [Solea: Field app](https://www.solea.ai/product/field-app), offline schedule and inspections with checkout, signatures and payments online
 - [Jobber: Checklists](https://help.getjobber.com/en/articles/checklists/), field types, required items and photo markup
 - [measureQuick: The app](https://measurequick.com/app/), Bluetooth probes, and superheat and subcooling compared with targets
