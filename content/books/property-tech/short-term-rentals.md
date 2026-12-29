@@ -488,7 +488,7 @@ Short-term rentals generate disputes on a schedule of days, and most of them tur
 - [Texas Comptroller: Hotel Occupancy Tax](https://comptroller.texas.gov/taxes/hotel/), the 6 percent state rate, rooms of $15 or more a day, houses rented to guests, local hotel taxes collected separately, third-party rental companies
 - [Texas Comptroller: Hotel Occupancy Tax FAQ](https://comptroller.texas.gov/taxes/hotel/faq.php), the 30-consecutive-day permanent resident exemption and its notice rule, platform collection of state tax and Form AP-102, hosts responsible for direct and non-collecting bookings and for local tax
 - [European Parliament Legislative Observatory: Regulation (EU) 2024/1028 summary](https://oeil.europarl.europa.eu/oeil/en/document-summary?id=1784477), application from May 20, 2026, registration numbers as unique identifiers, host declarations, platform data through a single digital entry point
-- [European Commission Transition Pathways: EU regulation on short-term rental data](https://transition-pathways.europa.eu/legislation/eu-regulation-data-collection-and-sharing-short-term-accommodation-rentals), adoption on April 11, 2024 and scope
+- [EUR-Lex: Regulation (EU) 2024/1028](https://eur-lex.europa.eu/eli/reg/2024/1028/oj), adoption on April 11, 2024 and scope
 
 **Cities**
 
