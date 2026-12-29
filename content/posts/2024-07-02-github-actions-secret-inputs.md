@@ -3,7 +3,6 @@ date = "2024-07-02"
 updated = "2026-11-07"
 title = "Passing Secrets to Manual GitHub Actions Workflows"
 description = "workflow_dispatch has no secret input type, and add-mask runs too late to hide one. A one-time link gets a secret into the workflow, masked, without leaking it."
-images = ["/img/open-graph/github-actions-secret-inputs.png"]
 tags = ["GitHub Actions", "DevOps", "Developer Experience"]
 +++
 

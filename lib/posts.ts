@@ -19,7 +19,6 @@ export interface PostData {
   description?: string;
   tags?: string[];
   categories?: string[];
-  images?: string[];
   /** "feature" opts a post into the art-directed layout. */
   layout: "default" | "feature";
   /** The feature post's own hero scene. Never shared with other pages. */
@@ -173,7 +172,6 @@ function getPostByFileName(fileName: string): PostData {
     description: (data.description as string) ?? "",
     tags: (data.tags as string[]) ?? [],
     categories: (data.categories as string[]) ?? [],
-    images: (data.images as string[]) ?? [],
     layout: data.layout === "feature" ? "feature" : "default",
     hero: isPostScene(data.hero) ? data.hero : undefined,
     draft: data.draft === true || new Date(date).getTime() > BUILD_TIME,
