@@ -26,6 +26,12 @@ updates:
     schedule:
       interval: "weekly"
     open-pull-requests-limit: 10
+    # Fontsource 6 ships WOFF2 only, and Satori (the share images) can't read
+    # it, so the build fails. Stay on 5 until Satori can.
+    ignore:
+      - dependency-name: "@fontsource/*"
+        update-types:
+          - "version-update:semver-major"
     # Every minor and patch lands in one weekly PR, so one preview deploys
     # instead of a burst. Majors stay apart for a person to read the
     # changelog; next and react majors still move with their companions.
