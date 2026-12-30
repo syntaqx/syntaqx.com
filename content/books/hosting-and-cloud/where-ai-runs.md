@@ -101,26 +101,26 @@ The pattern: by October 2026 no frontier lab trains on paid API data by default,
 
 ## Hosted Open Models
 
-Open-weight models are served by many hosts at different prices, speeds and precisions. Prices per million tokens for two common reference models, 27 October 2026, with Together, Fireworks, Groq and OpenRouter's gpt-oss-120b prices rechecked on 30 December:
+Open-weight models are served by many hosts at different prices, speeds and precisions. Prices per million tokens for two common reference models, 30 December 2026:
 
 | Provider | gpt-oss-120b (input / output) | Llama 3.3 70B | Notes |
 | --- | --- | --- | --- |
 | Together | Dedicated endpoints only since 9 December 2026 (was $0.15 / $0.60) | Not in the serverless table | Dedicated endpoints H100 $5.49/h, B200 $9.29/h |
-| Fireworks | $0.15 / $0.60 (cached $0.015); Priority $0.18 / $0.72 | Size tier above 16B: $0.90 flat | Batch 50% off; region-restricted 1.5x |
+| Fireworks | $0.15 / $0.60 (cached $0.015); Priority $0.18 / $0.72 | Size tier above 16B: $0.90 flat | Batch 50% off, but paused in December; region-restricted 1.5x |
 | Groq | $0.33 / $0.71 at 500 tokens/s (was $0.15 / $0.60 in October) | "Contact Sales", 280 tokens/s | gpt-oss-20b $0.17 / $0.36 at 1,000 tokens/s |
-| Cerebras | $0.35 / $0.75 (Developer tier) at about 3,000 tokens/s | Not listed | Lists only gpt-oss-120b and Qwen 3.8 27B |
-| SambaNova | $0.14 / $0.95 (via OpenRouter) | $0.45 / $0.90 | |
+| Cerebras | $0.35 / $0.75 (Developer tier) at about 3,000 tokens/s | Not listed | Lists only gpt-oss-120b, Qwen 3.8 27B and Inkling 2 Small (preview) |
+| SambaNova | $0.22 / $0.59 | Removed 17 November 2026 (was $0.45 / $0.90) | OpenRouter lists its gpt-oss-120b at $0.14 / $0.95 |
 | DeepInfra | $0.037 / $0.17, bf16 (via OpenRouter) | $0.10 / $0.32, fp8 | |
 | AWS Bedrock | $0.15 / $0.60 (via OpenRouter) | | Priority +75%; Flex and Batch 50% off; Provisioned Throughput per model unit-hour |
-| Google Vertex AI | $0.09 / $0.36 | $0.72 / $0.72 | |
+| Google Vertex AI | $0.09 / $0.36 (via OpenRouter) | No longer listed (was $0.72 / $0.72) | Google's own pricing page no longer shows a gpt-oss-120b price |
 | Azure AI Foundry | $0.15 / $0.60 global; $0.165 / $0.66 Data Zone | | The Data Zone 10% again |
-| OpenRouter (router) | 19 endpoints from $0.03 / $0.15 to $0.35 / $0.75 | 10 endpoints from $0.10 / $0.32 to $0.72 / $0.72 | No markup on provider prices; 5.5% fee on credit purchases (8% Business) |
+| OpenRouter (router) | 19 endpoints from $0.03 / $0.15 to $0.35 / $0.75 | 7 endpoints from $0.10 / $0.32 to $0.72 / $0.72 | No markup on provider prices; 5.5% fee on credit purchases (8% Business) |
 
 Three things make "the same model" not the same:
 
 - **Precision varies by host.** OpenRouter labels each gpt-oss-120b endpoint's precision (fp4, int4, fp8, bf16, fp16 or unknown), and the cheapest endpoints are the most quantized. A price comparison that ignores precision compares different models.
 - **Speed is the product for specialist hardware.** Groq and Cerebras sell throughput per user (500 and about 3,000 tokens a second for gpt-oss-120b) rather than the lowest price.
-- **A host can reprice or drop it.** Between October and December 2026, Groq more than doubled its gpt-oss-120b input price and Together retired its serverless endpoint. The weights are still yours to use, but the endpoint isn't, so keep a second host configured.
+- **A host can reprice or drop it.** Between October and December 2026, Groq more than doubled its gpt-oss-120b input price and Together retired its serverless endpoint; SambaNova removed Llama 3.3 70B, and Google stopped listing it. The weights are still yours to use, but the endpoint isn't, so keep a second host configured.
 
 Large open models cost more and sit closer to frontier mid-tier prices: on Together and Fireworks, Kimi K3 lists at $3.00 and $15.00, Qwen3.8 Max at $2.00 and $6.00, GLM-5.3 at $1.40 and $4.40, DeepSeek V4 Pro at $1.32 and $3.96, with US-region variants on Fireworks at 1.5x.
 
@@ -358,11 +358,17 @@ Notes on the sketch:
 - [Fireworks: Pricing](https://fireworks.ai/pricing), large open model prices and on-demand GPUs
 - [Groq: Models](https://console.groq.com/docs/models), token prices and speeds
 - [Cerebras: Models overview](https://inference-docs.cerebras.ai/models/overview), models served and speeds
-- [Cerebras: Pricing](https://www.cerebras.ai/pricing), Developer tier gpt-oss-120b at $0.35 input and $0.75 output, October 2026
-- [Google Cloud: Generative AI pricing](https://cloud.google.com/vertex-ai/generative-ai/pricing), model-as-a-service gpt-oss-120b at $0.09 and $0.36 and Llama 3.3 70B at $0.72, October 2026
+- [Cerebras: Pricing](https://www.cerebras.ai/pricing), Developer tier gpt-oss-120b at $0.35 input and $0.75 output, December 2026
+- [SambaNova: Pricing](https://cloud.sambanova.ai/plans/pricing), gpt-oss-120b at $0.22 input and $0.59 output
+- [SambaNova: Deprecations](https://docs.sambanova.ai/docs/en/models/deprecations), Llama 3.3 70B removed on 17 November 2026
+- [DeepInfra: Llama 3.3 70B Instruct Turbo](https://deepinfra.com/meta-llama/Llama-3.3-70B-Instruct-Turbo), price and fp8 precision
+- [Fireworks: Batch API](https://docs.fireworks.ai/guides/batch-inference), the 50% discount and the pause
+- [Google Cloud: Generative AI pricing](https://cloud.google.com/vertex-ai/generative-ai/pricing), in October 2026 listing gpt-oss-120b at $0.09 and $0.36 and Llama 3.3 70B at $0.72, neither shown in December
+- [Google Cloud: gpt-oss 120B](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/maas/openai/gpt-oss-120b), still generally available, and the Llama models now offered
 - [AWS: Bedrock pricing](https://aws.amazon.com/bedrock/pricing/), Priority, Flex and Batch, cross-region inference, Provisioned Throughput
-- [Azure Retail Prices API: gpt-oss models](https://prices.azure.com/api/retail/prices?$filter=contains(productName,'gpt-oss')), global and Data Zone prices
+- [Azure Retail Prices API: gpt-oss models](https://prices.azure.com/api/retail/prices?$filter=contains(productName,'OSS')), global and Data Zone prices
 - [OpenRouter: gpt-oss-120b endpoints](https://openrouter.ai/api/v1/models/openai/gpt-oss-120b/endpoints), endpoint count, prices and precision by host
+- [OpenRouter: Llama 3.3 70B endpoints](https://openrouter.ai/api/v1/models/meta-llama/llama-3.3-70b-instruct/endpoints), endpoint count and prices by host
 - [OpenRouter: Pricing](https://openrouter.ai/pricing), no markup, credit purchase fees, BYOK
 - [OpenRouter: Model fallbacks](https://openrouter.ai/docs/guides/routing/model-fallbacks), the models array and billing at the serving model
 - [OpenRouter: Provider selection](https://openrouter.ai/docs/guides/routing/provider-selection), routing parameters, data filters, default load balancing
