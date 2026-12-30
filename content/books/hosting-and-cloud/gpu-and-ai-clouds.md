@@ -25,7 +25,7 @@ This chapter owns GPU hourly prices and the neocloud business, and models GPU re
 | **Nebius** | Neocloud, public | Dedicated multi-year capacity for a few large buyers (Microsoft, Meta); GPU clusters inside named fabrics | InfiniBand, 400 Gbps per GPU; one partition key per cluster |
 | **Lambda** | Neocloud, private | On-demand per GPU-hour; 1-Click Clusters of 16 to 2,000+ GPUs for two weeks to a year; reserved through sales | InfiniBand-connected clusters with SHARP |
 | **Crusoe** | Neocloud and campus developer, private | Builds and operates AI campuses; a 900 MW Abilene campus for Microsoft announced March 2026 | Not detailed here |
-| **Together AI** | Neocloud plus inference API | GPU clusters on-demand or reserved in 3 to 180-day bands; serverless inference per token | Not detailed here |
+| **Together AI** | Neocloud plus inference API | GPU clusters preemptible, on-demand or reserved from 3 days, with terms past 90 days on request; serverless inference per token | Not detailed here |
 | **DigitalOcean** | Developer cloud | GPU Droplets per second with a 5-minute minimum; reserved on 12-month contracts | Not detailed here |
 | **RunPod** | Community and datacenter tiers | Pods per hour in Community Cloud (third-party hosts) or Secure Cloud; serverless per second | Not detailed here |
 | **Vast.ai** | Marketplace | Host-set prices per offer: on-demand, reserved, or interruptible by bid | Whatever the host has |
@@ -96,7 +96,7 @@ GPU capacity is sold in six shapes, and most providers offer several:
 | **Time-boxed block** | A fixed number of instances for fixed dates, bought ahead at a price set at purchase | AWS Capacity Blocks (up to six months, up to eight weeks ahead); Google DWS Calendar mode (up to 90 days); Lambda 1-Click Clusters (two weeks to a year); Together reserved bands | Customer, for the block |
 | **Queued** | Ask for N GPUs for up to a duration; the job starts when capacity frees | Google DWS Flex Start (up to seven days), used through GKE queued provisioning and Kueue | Shared: the customer waits |
 | **Multi-year take-or-pay** | Dedicated capacity for years, prepaid in part, paid whether used or not | CoreWeave (about five-year average), Nebius (Microsoft, Meta), Lambda (Microsoft) | Customer |
-| **Interruptible or spot** | Cheaper capacity the provider can reclaim | Vast.ai interruptible by bid; DigitalOcean B300 spot | Customer, as interruption |
+| **Interruptible or spot** | Cheaper capacity the provider can reclaim | Vast.ai interruptible by bid; Together preemptible (H100 at $2.00, half its on-demand price); DigitalOcean B300 spot | Customer, as interruption |
 
 The mechanics that matter in each:
 
@@ -104,29 +104,29 @@ The mechanics that matter in each:
 - **Google DWS Calendar mode** reserves resources "for a duration of up to 90 days," shows availability up to 60 days ahead for GPUs (120 for TPUs), and needs a minimum lead time of 87 hours for GPU VMs. It is built on Compute Engine future reservations: at the end, the VMs are terminated and the reservation deleted.
 - **Azure on-demand capacity reservations** carry a capacity SLA with service credits (Microsoft's worked example: 55 minutes unavailable is 99.87% and earns a 10% credit). Reservations and Savings Plans apply on top. The training SKUs are excluded, so ND capacity is sales-led; the Retail Prices API does list one- and three-year reservation prices for ND GB200 v6.
 - **Neocloud contracts** are the opposite of on-demand. CoreWeave's 10-K says customers buy "a specified amount of capacity on a take-or-pay basis over the contract term," with weighted-average prepayments of 15% to 25% of total contract value. Nebius's Microsoft agreement lets Microsoft terminate a GPU service if delivery dates are missed after a grace period and no alternative capacity is offered, and its obligations started only once Nebius confirmed financing for the build. Delivery dates are the provider's risk; utilization is the customer's.
-- **Marketplaces** put the price in the host's hands. Vast.ai says "Pricing is set by the host and is specific to each offer," with separate charges for the rental per hour, storage per GB-hour (billed even when stopped) and bandwidth per TB. Its rental types are on-demand (the host's fixed price), reserved (prepaid, up to 50% off) and interruptible (a bid; a higher bid stops you; 50% to 80% cheaper). They aren't only for consumer cards: on 29 December 2026 Vast.ai's public offer feed listed verified 8-GPU H200 servers from about $4.01 per GPU-hour, with B200s near $7.50. RunPod splits Community Cloud (third-party hosts) from Secure Cloud (data centers) at different prices for the same GPU.
+- **Marketplaces** put the price in the host's hands. Vast.ai says "Pricing is set by the host and is specific to each offer," with separate charges for the rental per hour, storage per GB-hour (billed even when stopped) and bandwidth per TB. Its rental types are on-demand (the host's fixed price), reserved (prepaid, up to 50% off) and interruptible (a bid; a higher bid stops you; 50% to 80% cheaper). They aren't only for consumer cards: on 29 December 2026 Vast.ai's public offer feed listed verified 8-GPU H200 servers from about $4.01 per GPU-hour, with B200s near $7.50. RunPod splits Community Cloud (third-party hosts) from Secure Cloud (data centers) at different prices for the same GPU, though by December 2026 its pricing page quoted only Secure Cloud.
 
 The scheduling rule underneath is the same everywhere: a block or reservation is a promise against a specific pool (an instance type in a zone, inside one fabric), and the provider can only sell what that pool will have on those dates after earlier promises. That is why blocks are booked ahead with lead times, why they end hard, and why the price is fixed at purchase rather than at use.
 
 ## GPU Prices, Dated
 
-List prices per GPU-hour, as of October 2026, with Lambda's rechecked on 29 December 2026. Where a provider quotes per instance, the per-GPU figure is the provider's own (AWS) or my division (Azure):
+List prices per GPU-hour, checked on 29 and 30 December 2026. Where a provider quotes per instance, the per-GPU figure is the provider's own (AWS) or my division (Azure):
 
-| GPU | AWS Capacity Block, US East (N. Virginia) | Azure, East US | Lambda on-demand (December) | Together on-demand / 91 to 180 days | DigitalOcean on-demand | RunPod Community / Secure | Modal (serverless) |
+| GPU | AWS Capacity Block, US East (N. Virginia) | Azure, East US | Lambda on-demand | Together on-demand / 31 to 90 days | DigitalOcean on-demand | RunPod Secure Cloud | Modal (serverless) |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| A100 80 GB | $2.546 (`p4de`) | | $3.19 | | | $1.39 / $1.79 (SXM) | about $2.50 |
-| H100 | $5.970 (`p5.48xlarge`) | | $4.59 to $4.89 (SXM) | $3.99 / $3.19 | $4.41 | $2.69 / $3.99 (SXM) | about $3.95 |
-| H200 | $7.895 (`p5en`) | | | $5.99 / $3.99 | $4.47 | $3.59 / $5.29 | about $4.54 |
-| B200 | $14.208 (`p6-b200`) | | $7.69 to $7.99 | $8.19 / $6.79 | | $5.98 / $7.99 | about $6.25 |
-| B300 | $16.146 (`p6-b300`) | | | | $7.94 reserved, $6.17 spot | | |
+| A100 80 GB | $2.546 (`p4de`) | | $3.19 | | | $2.19 (SXM) | about $2.69 |
+| H100 | $5.970 (`p5.48xlarge`) | | $4.59 to $4.89 (SXM) | $3.99 / $3.45 | $4.41 | $4.39 (SXM) | about $4.29 |
+| H200 | $7.895 (`p5en`) | | | $5.99 / $4.15 | $4.47 | $5.29 | about $4.99 |
+| B200 | $14.208 (`p6-b200`) | | $7.69 to $7.99 | $9.29 / $7.99 | | $8.99 | about $7.49 |
+| B300 | $16.146 (`p6-b300`) | | | $11.49 / $9.89 | $7.94 reserved, $6.17 spot | $9.29 | about $8.99 |
 | GB200 | $761.904 per UltraServer-hour (Dallas Local Zone table) | $27.04 (ND GB200 v6, $108.16 per 4-GPU VM-hour) | | Reserved only | | | |
 
 Notes on reading it:
 
-- **The rows are not like for like.** An AWS Capacity Block is a reserved, clustered, EFA-connected block; a Lambda on-demand GPU is a single VM; a RunPod Community GPU is a third party's machine; a Modal price is per second with no minimum (Modal lists B200 at $0.001736 and H100 at $0.001097 per second, which I convert to hours). The cluster premium shows inside one provider: Lambda's B200 is $7.69 on demand but $9.86 to $8.87 per GPU-hour in a 1-Click Cluster.
+- **The rows are not like for like.** An AWS Capacity Block is a reserved, clustered, EFA-connected block; a Lambda on-demand GPU is a single VM; a Modal price is per second with no minimum (Modal lists B200 at $0.002081 and H100 at $0.001192 per second, which I convert to hours). The cluster premium shows inside one provider: Lambda's B200 is $7.69 on demand but $9.86 to $8.87 per GPU-hour in a 1-Click Cluster.
 - **Azure's reservation discount is steep.** ND GB200 v6 lists $108.16 an hour pay-as-you-go (Linux), a one-year reservation of $606,388 per VM (about $69.2 an hour) and a three-year reservation of $1,250,676 (about $47.6 an hour). The API lists the Spot meter at the same $108.16.
 - **AWS Capacity Block rates moved up three times in 2026.** H200 blocks rose about 15% in January (US West `p5e`/`p5en` from $43.26 to $49.75 per instance-hour, as reported by the press; AWS said prices "vary based on supply and demand patterns"); blocks rose about 20% from 1 July (press: P5 $5.191, P5en $6.865, P6-B200 $12.355 and P6-B300 $14.04 per accelerator-hour in the US); and the October US East table sits about 15% above those July figures. AWS has published no announcement for the July-to-October change. The next one is announced: from 7 January 2027, P6-B200 blocks go from $14.208 to $15.629 per accelerator-hour, 10% more, in every region that sells them except Mumbai and Hyderabad.
-- **The neoclouds rose too.** Between October and 29 December 2026, Lambda added $0.60 to its on-demand H100 SXM (it was $3.99 to $4.29) and $1.00 to its B200 (it was $6.69 to $6.99). RunPod's Secure Cloud went from $3.99 to $4.39 for an H100 SXM and from $7.99 to $8.99 for a B200.
+- **The neoclouds rose too.** Between October and the end of December 2026, Lambda added $0.60 to its on-demand H100 SXM (it was $3.99 to $4.29) and $1.00 to its B200 (it was $6.69 to $6.99). RunPod's Secure Cloud went from $3.99 to $4.39 for an H100 SXM and from $7.99 to $8.99 for a B200. Together's on-demand B200 went from $8.19 to $9.29, and Modal's from about $6.25 to $7.49. DigitalOcean's prices held.
 - **The 2025 direction was down.** AWS cut on-demand P5 prices 44% from 1 June 2025, and P4d, P4de and P5en by 33% and 25%. DigitalOcean's on-demand H100 went the other way in 2026: $3.39 per GPU-hour in an archived March 2026 copy of its pricing page, $4.41 in October; its 12-month reserved H100 went from $2.50 to $3.26.
 
 My rule for a provider's catalog: a GPU price is a dated price version with the purchase option, the region and the cluster construct as dimensions, never a single number per GPU model. The same H100 has at least five prices at one provider, and the reservation price that applies is the one in effect when the block was bought.
@@ -187,16 +187,16 @@ The counterparties repeat. CoreWeave is the tenant at Core Scientific and Galaxy
 
 Above the machine, platforms sell GPU time in seconds or sell outputs, and the differences are in what idle time costs:
 
-| Platform | Unit | Example prices, as of October 2026 | Idle and cold starts |
+| Platform | Unit | Example prices, as of October 2026 (Modal and RunPod: December) | Idle and cold starts |
 | --- | --- | --- | --- |
-| **Modal** | GPU-second, plus CPU per physical core-second and memory per GiB-second | B200 $0.001736/s, H100 $0.001097/s, L4 $0.000222/s; region pinning 1.15x to 1.75x; non-preemptible 3x | Billed while containers run; plans include monthly credits ($30 Starter, $100 Team) |
+| **Modal** | GPU-second, plus CPU per physical core-second and memory per GiB-second | B200 $0.002081/s, H100 $0.001192/s, L4 $0.000206/s; region pinning 1.15x to 1.75x; non-preemptible 3x | Billed while containers run; plans include monthly credits ($30 Starter, $100 Team) |
 | **Replicate** | Hardware-second, or per output for official models | H100 $0.001525/s; flux-1.1-pro $0.04 per image; wan-2.1-i2v-720p $0.25 per second of video | Public models bill processing time only; private models bill all online time, setup and idle included |
 | **fal** | Per output for its model API; GPU-hour for custom deployments | FLUX.1 [schnell] $0.003 per megapixel; B200 $7.99/h list, "as low as" $5.49 | Not detailed here |
-| **RunPod Serverless** | Per-second workers | H100 about $4.79/h, B200 $8.64/h equivalents | Not detailed here |
+| **RunPod Serverless** | Per-second workers | H100 $5.89/h, B200 $12.19/h equivalents | Not detailed here |
 | **Cloudflare Workers AI** | Neurons, $0.011 per 1,000 above 10,000 free a day, plus per-model token prices | llama-3.2-1b $0.027 per million input tokens, $0.201 output | Free allowance resets at 00:00 UTC |
 | **Together AI** | Per million tokens | gpt-oss-120b $0.15 input, $0.60 output | Serverless; dedicated endpoints per hour |
 
-Two lessons for anyone building one. The premium over a reserved GPU (Modal's H100 at about $3.95 an hour against Together's 91-to-180-day $3.19) pays for scale to zero; it is cheap at low utilization and expensive at high. And the meter decides who pays for the cold start: Replicate's split between public models (processing time only) and private ones (all online time) is the clearest statement of a rule every serverless GPU platform has to make. Token-priced inference across tiers, and when renting GPUs beats paying per token, is [Where AI Runs](/books/hosting-and-cloud/where-ai-runs#the-economics).
+Two lessons for anyone building one. The premium over a reserved GPU (Modal's H100 at about $4.29 an hour against Together's 31-to-90-day $3.45) pays for scale to zero; it is cheap at low utilization and expensive at high. And the meter decides who pays for the cold start: Replicate's split between public models (processing time only) and private ones (all online time) is the clearest statement of a rule every serverless GPU platform has to make. Token-priced inference across tiers, and when renting GPUs beats paying per token, is [Where AI Runs](/books/hosting-and-cloud/where-ai-runs#the-economics).
 
 ## Export Controls on Chips and Remote Access
 
@@ -416,9 +416,9 @@ Notes on the sketch:
 - [Lambda: 1-Click Clusters](https://lambda.ai/1-click-clusters), InfiniBand-connected clusters and sizes
 - [Lambda: Microsoft agreement](https://lambda.ai/blog/lambda-announces-multibillion-dollar-agreement-with-microsoft-to-deploy-ai-infrastructure-powered-by-tens-of-thousands-of-nvidia-gpus), the November 2025 announcement without value or term
 - [Together AI: Pricing](https://www.together.ai/pricing), GPU cluster prices by term and serverless token prices
-- [DigitalOcean: GPU Droplets pricing](https://www.digitalocean.com/pricing/gpu-droplets), October 2026 prices, minimum billing, reserved and spot
+- [DigitalOcean: GPU Droplets pricing](https://www.digitalocean.com/pricing/gpu-droplets), December 2026 prices, minimum billing, reserved and spot
 - [DigitalOcean: GPU Droplets pricing, archived March 2026](https://web.archive.org/web/20260306095551/https://www.digitalocean.com/pricing/gpu-droplets), the earlier H100 prices
-- [RunPod: Pricing](https://www.runpod.io/pricing), Community and Secure Cloud and serverless prices
+- [RunPod: Pricing](https://www.runpod.io/pricing), Secure Cloud, cluster and serverless prices, and no spot instances
 - [Vast.ai: Billing](https://docs.vast.ai/documentation/reference/billing), host-set prices and charges
 - [Vast.ai: public offer feed](https://console.vast.ai/api/v0/bundles/), live offers with GPU model, count, hourly price and host verification
 - [Vast.ai: Rental types](https://docs.vast.ai/documentation/reference/faq/rental-types), on-demand, reserved and interruptible

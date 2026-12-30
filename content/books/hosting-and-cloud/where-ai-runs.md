@@ -105,7 +105,7 @@ Open-weight models are served by many hosts at different prices, speeds and prec
 
 | Provider | gpt-oss-120b (input / output) | Llama 3.3 70B | Notes |
 | --- | --- | --- | --- |
-| Together | $0.15 / $0.60 | Not in the serverless table | Dedicated endpoints H100 $5.49/h, B200 $8.99/h |
+| Together | $0.15 / $0.60 | Not in the serverless table | Dedicated endpoints H100 $5.49/h, B200 $9.29/h (30 December) |
 | Fireworks | $0.15 / $0.60 (cached $0.015); Priority $0.18 / $0.72 | Size tier above 16B: $0.90 flat | Batch 50% off; region-restricted 1.5x |
 | Groq | $0.15 / $0.60 at 500 tokens/s | "Contact Sales", 280 tokens/s | gpt-oss-20b $0.075 / $0.30 at 1,000 tokens/s |
 | Cerebras | $0.35 / $0.75 (Developer tier) at about 3,000 tokens/s | Not listed | Lists only gpt-oss-120b and Qwen 3.8 27B |

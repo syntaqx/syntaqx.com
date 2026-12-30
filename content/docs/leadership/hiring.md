@@ -24,6 +24,24 @@ It works for three reasons. You can't compare candidates asked different things.
 
 The best test of the job is the closest thing to it: reviewing a pull request with real problems, debugging a failing service, extending a small codebase, designing a system the team built. Brain teasers mostly measure whether someone has seen the trick, selecting for interview practice over engineering skill. State the expectations: what you're looking for, how long it should take, and that asking questions is part of it, as on the job.
 
+### AI in the Interview
+
+I hold this one loosely. The tools change faster than anyone can validate an interview against job performance, and I know of no evidence for AI-assisted interviews like the evidence for structured ones. Good teams disagree, too:
+
+- **Canva** wrote in June 2025 that it [expects backend, machine learning and frontend candidates to use AI](https://www.canva.dev/blog/engineering/yes-you-can-use-ai-in-our-interviews/), and made its questions more ambiguous and realistic to suit. The strongest candidates questioned what the AI gave them.
+- **Anthropic**, which makes the AI, [tells candidates not to use it](https://www.anthropic.com/candidate-ai-guidance) in take-homes or live interviews unless told otherwise. One take-home that did allow it [had to be redesigned as each new model caught up](https://www.anthropic.com/engineering/AI-resistant-technical-evaluations), and its author regretted losing the realism.
+
+As of December 2026, I lean toward allowing AI wherever the job does, in a live session where I can see how it's used. What I'd look for is judgment: how they break the problem down, what they check, what they reject, and whether they can explain and change the result. That's the job when [a person owns every change](/docs/development/ai-assisted-development#a-human-owns-every-change).
+
+I'm surer of the parts that don't depend on the tools:
+
+- **Say the rule before the interview,** for each stage, and give everyone the same one. A candidate shouldn't have to guess what counts as cheating.
+- **Give everyone the same tools,** or you're partly measuring who pays for the better subscription.
+- **Don't build a loop on detection.** Assume a take-home was done with AI, and follow it with a conversation about the choices in it.
+- **Try the exercise with a current model first,** and again when a new one ships. If one prompt solves it, it has stopped telling you about the candidate.
+
+Expect to revisit this at least yearly. If your results disagree with me, trust them.
+
 ## A Loop With Distinct Signals
 
 Each interview owns specific competencies from the bar; no two measure the same thing. Four interviews probing "can they code?" give one signal four times and four chances for a bad day to sink a candidate. Coding, system design, collaboration on a real problem and the role's domain give four signals.
@@ -54,3 +72,6 @@ Close on evidence: tell the candidate specifically why you want them, what the f
 
 - [SIOP: Is Cognitive Ability the Best Predictor of Job Performance?](https://www.siop.org/tip-article/is-cognitive-ability-the-best-predictor-of-job-performance), Sackett and colleagues' revised validities, with structured interviews highest at .42
 - [Master International: New Study Providing Updated Validity Estimates](https://master-hr.com/insights/new-study-providing-updated-validity-estimates/), Schmidt and Hunter's 1998 estimates (.51 and .38) beside the revised ones (.42 and .19)
+- [Canva: Yes, You Can Use AI in Our Interviews](https://www.canva.dev/blog/engineering/yes-you-can-use-ai-in-our-interviews/), June 2025, why it expects AI use and how its questions changed
+- [Anthropic: Designing AI resistant technical evaluations](https://www.anthropic.com/engineering/AI-resistant-technical-evaluations), January 2026, a take-home redesigned as models caught up
+- [Anthropic: Guidance on candidates' AI usage](https://www.anthropic.com/candidate-ai-guidance), the default rules for take-homes and live interviews
