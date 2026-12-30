@@ -27,7 +27,7 @@ This chapter covers what each tier costs and promises, how the tiers compare on 
 Three patterns run through the table:
 
 - **The frontier labs set the price floor for quality, and the clouds resell it.** Anthropic's prices state a 1.1x multiplier for US-only inference, and Azure's "US Data Zone Standard" carries the same 1.1x; Bedrock's US cross-region profiles sit about 10% above its global ones. A customer buying a frontier model through a cloud pays roughly the lab's price for the cloud's contract, billing and region controls.
-- **Hosted open models now price near frontier small models.** gpt-oss-120b at $0.15 input and $0.60 output per million tokens on Together, Fireworks and Groq sits next to Claude Haiku 5.5 and gpt-6-luna at $0.10 and $0.50. The argument for hosted open models in October 2026 is control, portability and a path to self-hosting, not price.
+- **Hosted open models now price near frontier small models.** gpt-oss-120b at $0.15 input and $0.60 output per million tokens on Fireworks sits next to Claude Haiku 5.5 and gpt-6-luna at $0.10 and $0.50. The argument for hosted open models at the end of 2026 is control, portability and a path to self-hosting, not price.
 - **Fixed cost wins only at utilization.** Every tier below the APIs swaps a per-token price for a cost that runs whether the GPU is busy or not, so the cheaper tier depends on how steadily the workload fills the hardware.
 
 ## How It Got Here
@@ -101,25 +101,26 @@ The pattern: by October 2026 no frontier lab trains on paid API data by default,
 
 ## Hosted Open Models
 
-Open-weight models are served by many hosts at different prices, speeds and precisions. Prices per million tokens for two common reference models, 27 October 2026:
+Open-weight models are served by many hosts at different prices, speeds and precisions. Prices per million tokens for two common reference models, 27 October 2026, with Together, Fireworks, Groq and OpenRouter's gpt-oss-120b prices rechecked on 30 December:
 
 | Provider | gpt-oss-120b (input / output) | Llama 3.3 70B | Notes |
 | --- | --- | --- | --- |
-| Together | $0.15 / $0.60 | Not in the serverless table | Dedicated endpoints H100 $5.49/h, B200 $9.29/h (30 December) |
+| Together | Dedicated endpoints only since 9 December 2026 (was $0.15 / $0.60) | Not in the serverless table | Dedicated endpoints H100 $5.49/h, B200 $9.29/h |
 | Fireworks | $0.15 / $0.60 (cached $0.015); Priority $0.18 / $0.72 | Size tier above 16B: $0.90 flat | Batch 50% off; region-restricted 1.5x |
-| Groq | $0.15 / $0.60 at 500 tokens/s | "Contact Sales", 280 tokens/s | gpt-oss-20b $0.075 / $0.30 at 1,000 tokens/s |
+| Groq | $0.33 / $0.71 at 500 tokens/s (was $0.15 / $0.60 in October) | "Contact Sales", 280 tokens/s | gpt-oss-20b $0.17 / $0.36 at 1,000 tokens/s |
 | Cerebras | $0.35 / $0.75 (Developer tier) at about 3,000 tokens/s | Not listed | Lists only gpt-oss-120b and Qwen 3.8 27B |
 | SambaNova | $0.14 / $0.95 (via OpenRouter) | $0.45 / $0.90 | |
 | DeepInfra | $0.037 / $0.17, bf16 (via OpenRouter) | $0.10 / $0.32, fp8 | |
 | AWS Bedrock | $0.15 / $0.60 (via OpenRouter) | | Priority +75%; Flex and Batch 50% off; Provisioned Throughput per model unit-hour |
 | Google Vertex AI | $0.09 / $0.36 | $0.72 / $0.72 | |
 | Azure AI Foundry | $0.15 / $0.60 global; $0.165 / $0.66 Data Zone | | The Data Zone 10% again |
-| OpenRouter (router) | 24 endpoints from $0.03 / $0.15 to $0.35 / $0.75 | 10 endpoints from $0.10 / $0.32 to $0.72 / $0.72 | No markup on provider prices; 5.5% fee on credit purchases (8% Business) |
+| OpenRouter (router) | 19 endpoints from $0.03 / $0.15 to $0.35 / $0.75 | 10 endpoints from $0.10 / $0.32 to $0.72 / $0.72 | No markup on provider prices; 5.5% fee on credit purchases (8% Business) |
 
-Two things make "the same model" not the same:
+Three things make "the same model" not the same:
 
 - **Precision varies by host.** OpenRouter labels each gpt-oss-120b endpoint's precision (fp4, int4, fp8, bf16, fp16 or unknown), and the cheapest endpoints are the most quantized. A price comparison that ignores precision compares different models.
 - **Speed is the product for specialist hardware.** Groq and Cerebras sell throughput per user (500 and about 3,000 tokens a second for gpt-oss-120b) rather than the lowest price.
+- **A host can reprice or drop it.** Between October and December 2026, Groq more than doubled its gpt-oss-120b input price and Together retired its serverless endpoint. The weights are still yours to use, but the endpoint isn't, so keep a second host configured.
 
 Large open models cost more and sit closer to frontier mid-tier prices: on Together and Fireworks, Kimi K3 lists at $3.00 and $15.00, Qwen3.8 Max at $2.00 and $6.00, GLM-5.3 at $1.40 and $4.40, DeepSeek V4 Pro at $1.32 and $3.96, with US-region variants on Fireworks at 1.5x.
 
@@ -129,7 +130,7 @@ Running your own copy of an open model on rented GPUs beats per-token pricing on
 
 - MLPerf Inference v6.1 (September 2026), Closed division, gpt-oss-120b, Server scenario: an 8x B200 system (CoreWeave's submission) served 90,205 tokens a second, about 11,276 per GPU, or 40.6 million tokens per GPU-hour.
 - At Lambda's December 2026 on-demand price of $7.69 per GPU-hour for an 8x B200 instance ([GPU & AI Clouds](/books/hosting-and-cloud/gpu-and-ai-clouds#gpu-prices-dated)), that is $0.19 per million tokens at 100% utilization, $0.38 at 50% and $0.95 at 20%.
-- Hosted gpt-oss-120b lists $0.15 input and $0.60 output.
+- Hosted gpt-oss-120b lists $0.15 input and $0.60 output on Fireworks.
 
 At full, steady load with MLPerf-class tuning, the rented GPU roughly matches the hosted price. On a normal day's traffic curve it costs more, and real deployments land below tuned MLPerf results. So renting GPUs for inference earns its place for reasons other than price per token: a fine-tuned or private model, a model no host serves, latency or residency the hosts can't meet, or steady volume high enough to keep a [reserved block](/books/hosting-and-cloud/commitments-and-marketplaces#gpu-capacity-reservations) full. The playbook's [Compute Isolation and Cost](/docs/data/data-science-platforms#compute-isolation-and-cost) has the general rule about idle accelerators.
 
@@ -352,6 +353,7 @@ Notes on the sketch:
 **Hosted open models and routing**
 
 - [Together AI: Pricing](https://www.together.ai/pricing), serverless token prices and dedicated endpoints
+- [Together AI: Deprecations](https://docs.together.ai/docs/deprecations), gpt-oss-120b removed from serverless on 9 December 2026
 - [Fireworks: Serverless pricing](https://docs.fireworks.ai/serverless/pricing), token prices, size tiers, batch, region-restricted multiplier
 - [Fireworks: Pricing](https://fireworks.ai/pricing), large open model prices and on-demand GPUs
 - [Groq: Models](https://console.groq.com/docs/models), token prices and speeds
