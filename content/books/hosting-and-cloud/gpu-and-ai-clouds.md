@@ -187,14 +187,14 @@ The counterparties repeat. CoreWeave is the tenant at Core Scientific and Galaxy
 
 Above the machine, platforms sell GPU time in seconds or sell outputs, and the differences are in what idle time costs:
 
-| Platform | Unit | Example prices, as of October 2026 (Modal and RunPod: December) | Idle and cold starts |
+| Platform | Unit | Example prices, as of 30 December 2026 | Idle and cold starts |
 | --- | --- | --- | --- |
 | **Modal** | GPU-second, plus CPU per physical core-second and memory per GiB-second | B200 $0.002081/s, H100 $0.001192/s, L4 $0.000206/s; region pinning 1.15x to 1.75x; non-preemptible 3x | Billed while containers run; plans include monthly credits ($30 Starter, $100 Team) |
 | **Replicate** | Hardware-second, or per output for official models | H100 $0.001525/s; flux-1.1-pro $0.04 per image; wan-2.1-i2v-720p $0.25 per second of video | Public models bill processing time only; private models bill all online time, setup and idle included |
 | **fal** | Per output for its model API; GPU-hour for custom deployments | FLUX.1 [schnell] $0.003 per megapixel; B200 $7.99/h list, "as low as" $5.49 | Not detailed here |
 | **RunPod Serverless** | Per-second workers | H100 $5.89/h, B200 $12.19/h equivalents | Not detailed here |
 | **Cloudflare Workers AI** | Neurons, $0.011 per 1,000 above 10,000 free a day, plus per-model token prices | llama-3.2-1b $0.027 per million input tokens, $0.201 output | Free allowance resets at 00:00 UTC |
-| **Together AI** | Per million tokens | gpt-oss-120b $0.15 input, $0.60 output | Serverless; dedicated endpoints per hour |
+| **Together AI** | Per million tokens | MiniMax M3.1 Flash $0.15 input, $0.60 output | Serverless; dedicated endpoints per hour |
 
 Two lessons for anyone building one. The premium over a reserved GPU (Modal's H100 at about $4.29 an hour against Together's 31-to-90-day $3.45) pays for scale to zero; it is cheap at low utilization and expensive at high. And the meter decides who pays for the cold start: Replicate's split between public models (processing time only) and private ones (all online time) is the clearest statement of a rule every serverless GPU platform has to make. Token-priced inference across tiers, and when renting GPUs beats paying per token, is [Where AI Runs](/books/hosting-and-cloud/where-ai-runs#the-economics).
 
