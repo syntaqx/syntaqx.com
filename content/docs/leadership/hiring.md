@@ -24,6 +24,8 @@ It works for three reasons. You can't compare candidates asked different things.
 
 The best test of the job is the closest thing to it: reviewing a pull request with real problems, debugging a failing service, extending a small codebase, designing a system the team built. Brain teasers mostly measure whether someone has seen the trick, selecting for interview practice over engineering skill. State the expectations: what you're looking for, how long it should take, and that asking questions is part of it, as on the job.
 
+Before a candidate sees the exercise, have a teammate who didn't write it do it cold. They'll find the unclear instructions, the broken setup and the real time it takes. Let candidates try the environment beforehand too, or you're partly measuring how fast they learn an unfamiliar editor.
+
 ### AI in the Interview
 
 I hold this one loosely. The tools change faster than anyone can validate an interview against job performance, and I know of no evidence for AI-assisted interviews like the evidence for structured ones. Good teams disagree, too:
