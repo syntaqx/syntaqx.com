@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { PageHeader } from "@/components/page-header";
 import { pageMetadata } from "@/lib/metadata";
 import { cn } from "@/lib/cn";
@@ -101,6 +101,17 @@ const projects: Omit<Project, "tags">[] = [
   },
 ];
 
+// Things from my past that were lost, remade here under /projects.
+const archive: Omit<Project, "tags">[] = [
+  {
+    title: "infiniload",
+    kicker: "2013 · demo",
+    description:
+      "A list of a bajillion things, remade with every v4 UUID there is. Stack Overflow still links to the original.",
+    url: "/projects/infiniload",
+  },
+];
+
 function Tags({ tags }: { tags: string[] }) {
   return (
     <ul className="flex flex-wrap gap-x-4 gap-y-1">
@@ -165,12 +176,14 @@ function SlantCard({ item, lead = false }: { item: Project; lead?: boolean }) {
  * cut the description to one line so rows stay one height; phones stack it.
  */
 function IndexRow({ item, n }: { item: Omit<Project, "tags">; n: number }) {
+  // The archive's pages are on this site; everything else opens in a new tab.
+  const internal = item.url.startsWith("/");
+  const Arrow = internal ? ArrowRight : ArrowUpRight;
   return (
     <li>
-      <a
+      <Link
         href={item.url}
-        target="_blank"
-        rel="noopener noreferrer"
+        {...(!internal && { target: "_blank", rel: "noopener noreferrer" })}
         className="group relative grid grid-cols-[2.25rem_minmax(0,1fr)_auto] items-baseline gap-x-5 gap-y-1 border-b border-border px-3 py-4.5 transition-colors after:absolute after:inset-x-0 after:-bottom-px after:h-px after:origin-left after:scale-x-0 after:bg-primary after:transition-transform after:duration-300 after:ease-out hover:bg-card hover:after:scale-x-100 lg:grid-cols-[2.5rem_11rem_8.5rem_minmax(0,1fr)_1rem] lg:items-center"
       >
         <span className="inst tabular-nums text-muted-foreground">
@@ -185,11 +198,14 @@ function IndexRow({ item, n }: { item: Omit<Project, "tags">; n: number }) {
         <span className="col-start-2 min-w-0 text-[0.95rem] leading-relaxed text-subtle lg:col-auto lg:truncate">
           {item.description}
         </span>
-        <ArrowUpRight
+        <Arrow
           size={16}
-          className="col-start-3 row-start-1 self-center text-muted-foreground transition-[color,translate] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-primary lg:col-auto lg:row-auto"
+          className={cn(
+            "col-start-3 row-start-1 self-center text-muted-foreground transition-[color,translate] group-hover:translate-x-0.5 group-hover:text-primary lg:col-auto lg:row-auto",
+            !internal && "group-hover:-translate-y-0.5",
+          )}
         />
-      </a>
+      </Link>
     </li>
   );
 }
@@ -237,13 +253,15 @@ export default function ProjectsPage() {
             <IndexRow key={p.title} item={p} n={i + 1} />
           ))}
         </ol>
-        <p className="mt-6 text-[0.95rem] leading-relaxed text-subtle md:mx-8">
-          From the archive:{" "}
-          <Link href="/infiniload" className="text-link">
-            infiniload
-          </Link>
-          , my 2013 virtual list demo, remade with every UUID there is.
-        </p>
+      </section>
+
+      <section className="mb-20">
+        <SectionHead label="from the archive" count={archive.length} />
+        <ol className="border-t border-border md:mx-8">
+          {archive.map((p, i) => (
+            <IndexRow key={p.title} item={p} n={i + 1} />
+          ))}
+        </ol>
       </section>
 
       <section>

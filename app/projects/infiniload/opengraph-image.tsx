@@ -8,8 +8,8 @@ export const contentType = "image/png";
 
 export default function Image() {
   return segmentCard(metadata, {
-    kicker: "Since 2013",
+    kicker: "From the archive",
     scene: "modules",
-    path: "/infiniload",
+    path: "/projects/infiniload",
   });
 }
