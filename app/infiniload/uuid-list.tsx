@@ -14,7 +14,7 @@ import { Input } from "@/registry/syntaqx/ui/input";
 // Browsers cap how tall an element can be, far short of this list. So the
 // scroller is a real one over a 200,000-row stretch of it, and the stretch
 // re-centers on what you're reading whenever scrolling stops.
-const stretch = { rowHeight: 48, height: 528, count: 200_000, overscan: 10 };
+const stretch = { rowHeight: 40, height: 560, count: 200_000, overscan: 10 };
 const ZERO = BigInt(0);
 const HALF = BigInt(stretch.count / 2);
 const LAST_BASE = UUID_COUNT - BigInt(stretch.count);
@@ -38,6 +38,48 @@ const baseFor = (row: bigint) => {
   return base < ZERO ? ZERO : base > LAST_BASE ? LAST_BASE : base;
 };
 
+/** Splits a UUID around the text that was searched for, which may run across its dashes. */
+function splitMatch(uuid: string, text: string): [string, string, string] {
+  const at = text ? uuid.search(new RegExp([...text].join("-?"))) : -1;
+  if (at < 0) return [uuid, "", ""];
+  const length = uuid.slice(at).match(new RegExp([...text].join("-?")))![0].length;
+  return [uuid.slice(0, at), uuid.slice(at, at + length), uuid.slice(at + length)];
+}
+
+function Row({
+  number,
+  uuid,
+  found,
+  match,
+}: {
+  number: bigint;
+  uuid: string;
+  found: boolean;
+  match: string;
+}) {
+  const digits = number.toString();
+  const [before, matched, after] = splitMatch(uuid, found ? match : "");
+  return (
+    <li
+      className={cn(
+        "flex flex-col justify-center overflow-hidden pl-4 font-mono whitespace-nowrap transition-colors hover:bg-muted/60 xl:flex-row xl:items-center xl:justify-start xl:gap-8",
+        found && "bg-primary/10 hover:bg-primary/15",
+      )}
+      style={{ height: stretch.rowHeight }}
+    >
+      <span className="text-[10px]/4  text-muted-foreground xl:text-sm">
+        {"0".repeat(DIGITS - digits.length)}
+        <span className="text-primary">{digits}</span>
+      </span>
+      <span className="text-[10px]/4  text-foreground select-all min-[360px]:text-[11px] sm:text-sm">
+        {before}
+        {matched && <mark className="bg-transparent font-bold text-primary">{matched}</mark>}
+        {after}
+      </span>
+    </li>
+  );
+}
+
 export function UuidList() {
   const scroller = useRef<HTMLDivElement>(null);
   const settle = useRef<ReturnType<typeof setTimeout>>(undefined);
@@ -45,6 +87,7 @@ export function UuidList() {
   const [{ start, end }, setRange] = useState(() => visibleRange(0, stretch));
   const [query, setQuery] = useState("");
   const [found, setFound] = useState<string | null>(null);
+  const [match, setMatch] = useState("");
   const [message, setMessage] = useState("");
 
   useEffect(() => () => clearTimeout(settle.current), []);
@@ -91,6 +134,7 @@ export function UuidList() {
   function show(text: string) {
     const uuid = uuidContaining(text);
     setFound(uuid);
+    setMatch(text);
     if (!uuid) {
       setMessage(`No v4 UUID contains "${text}".`);
       return;
@@ -183,21 +227,13 @@ export function UuidList() {
             {Array.from({ length: end - start }, (_, i) => base + BigInt(start + i)).map((n) => {
               const uuid = uuidAt(n);
               return (
-                <li
+                <Row
                   key={uuid}
-                  className={cn(
-                    "flex flex-col justify-center overflow-hidden border-b border-border pl-4 font-mono whitespace-nowrap xl:flex-row xl:items-center xl:justify-between xl:gap-4 xl:pr-4",
-                    uuid === found && "bg-primary/10",
-                  )}
-                  style={{ height: stretch.rowHeight }}
-                >
-                  <span className="text-[10px] text-foreground select-all min-[360px]:text-[11px] sm:text-sm">
-                    {uuid}
-                  </span>
-                  <span className="text-[10px] text-muted-foreground sm:text-xs">
-                    {(n + BigInt(1)).toString().padStart(DIGITS, "0")}
-                  </span>
-                </li>
+                  number={n + BigInt(1)}
+                  uuid={uuid}
+                  found={uuid === found}
+                  match={match}
+                />
               );
             })}
           </ul>

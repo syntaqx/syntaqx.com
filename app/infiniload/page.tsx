@@ -1,13 +1,11 @@
-import { Heart, History, MousePointer2 } from "lucide-react";
+import { Check, Heart } from "lucide-react";
 import { PageHeader } from "@/components/page-header";
 import { ReferencesCard, ToolAside, ToolCard } from "@/components/tool-controls";
 import { pageMetadata } from "@/lib/metadata";
+import { Question } from "./question";
 import { UuidList } from "./uuid-list";
 
-// A Stack Overflow question of mine from 2013 links here, so this URL stays put.
-const QUESTION =
-  "https://stackoverflow.com/questions/15649995/how-to-get-mac-smooth-scrolling-to-work-on-an-element";
-
+// The Stack Overflow question on this page links here, so this URL stays put.
 export const metadata = pageMetadata(
   "/infiniload",
   "infiniload: Every UUID in One Scrolling List",
@@ -19,12 +17,14 @@ export default function InfiniloadPage() {
     <div>
       <PageHeader label="since 2013" title="infiniload">
         <p className="wrap-anywhere">
-          In 2013 this address had my attempt at rendering a list of a bajillion things and having
-          the loading of it all make sense. That demo is long gone, so here&apos;s an homage to it
+          In 2013 I tried to render a list of a bajillion things, got stuck, and linked my demo on
+          Stack Overflow. Then the demo disappeared and the link didn&apos;t. So here it is again,
           with an actual bajillion: all 5,316,911,983,139,663,491,615,228,241,121,378,304 version 4
           UUIDs.
         </p>
       </PageHeader>
+
+      <Question />
 
       <div className="flex flex-col gap-8 lg:flex-row">
         <div className="min-w-0 flex-1">
@@ -32,42 +32,7 @@ export default function InfiniloadPage() {
         </div>
 
         <ToolAside>
-          <ToolCard icon={<Heart />} title="The idea isn't mine">
-            <p>
-              This is a remake of{" "}
-              <a
-                href="https://everyuuid.com/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-link"
-              >
-                everyuuid.com
-              </a>{" "}
-              by nolen (eieio), who got there first and wrote up{" "}
-              <a
-                href="https://eieio.games/blog/writing-down-every-uuid/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-link"
-              >
-                how it works
-              </a>
-              . The code here is my own.
-            </p>
-          </ToolCard>
-
-          <ToolCard icon={<History />} title="The 2013 version">
-            <p>
-              It only rendered the rows on screen, and it had one problem:{" "}
-              <a href={QUESTION} target="_blank" rel="noopener noreferrer" className="text-link">
-                I asked Stack Overflow
-              </a>{" "}
-              why the Mac&apos;s rubber-banding and fade-to-stop didn&apos;t work once the list had{" "}
-              <code>overflow: auto</code>. The one answer suggested a JavaScript scrolling library.
-            </p>
-          </ToolCard>
-
-          <ToolCard icon={<MousePointer2 />} title="What I'd answer now">
+          <ToolCard icon={<Check />} title="My answer, 13 years late">
             <ul className="flex list-disc flex-col gap-3 pl-4">
               <li>
                 Let the browser scroll. Use a real <code>overflow: auto</code> box with a list
@@ -98,6 +63,30 @@ export default function InfiniloadPage() {
                 Read the code
               </a>
               .
+            </p>
+          </ToolCard>
+
+          <ToolCard icon={<Heart />} title="The idea isn't mine">
+            <p>
+              This is a remake of{" "}
+              <a
+                href="https://everyuuid.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-link"
+              >
+                everyuuid.com
+              </a>{" "}
+              by nolen (eieio), who got there first and wrote up{" "}
+              <a
+                href="https://eieio.games/blog/writing-down-every-uuid/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-link"
+              >
+                how it works
+              </a>
+              . The code here is my own.
             </p>
           </ToolCard>
 
