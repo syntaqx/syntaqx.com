@@ -10,6 +10,6 @@ export default function Image() {
   return segmentCard(metadata, {
     kicker: "From the archive",
     scene: "modules",
-    path: "/infiniload",
+    path: "/projects/infiniload",
   });
 }

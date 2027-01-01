@@ -41,7 +41,7 @@ export function Question() {
         </blockquote>
         <p className="mt-1 flex items-center gap-1.5 text-sm font-medium text-primary">
           <CornerDownLeft aria-hidden="true" className="size-4 rotate-90" />
-          You are here
+          That link still works. It brought you here.
         </p>
         <ul className="mt-5 flex flex-wrap gap-1.5">
           {tags.map((tag) => (

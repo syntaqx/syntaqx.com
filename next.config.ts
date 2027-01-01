@@ -178,6 +178,12 @@ export const projectRedirects = ["cookie", "env", "serve", "setup-kustomize"].ma
   permanent: true,
 }));
 
+// Projects from my past, remade under /projects at the address people still
+// link to. A 2013 Stack Overflow question links to /infiniload.
+export const archiveRedirects = [
+  { source: "/infiniload", destination: "/projects/infiniload", permanent: true },
+];
+
 // Post tags consolidated (November 2026): near-duplicates merged and
 // one-post tags folded into the tag that covers them.
 export const tagRedirects = Object.entries({
@@ -228,6 +234,7 @@ const nextConfig: NextConfig = {
     ...postRedirects,
     ...shareImageRedirects,
     ...projectRedirects,
+    ...archiveRedirects,
     ...tagRedirects,
     ...resumeHostRedirects,
   ],

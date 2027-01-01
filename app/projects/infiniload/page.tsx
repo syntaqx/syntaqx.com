@@ -5,11 +5,11 @@ import { pageMetadata } from "@/lib/metadata";
 import { Question } from "./question";
 import { UuidList } from "./uuid-list";
 
-// The Stack Overflow question on this page links here, so this URL stays put.
+// The Stack Overflow question on this page links to /infiniload, which redirects here (next.config.ts).
 export const metadata = pageMetadata(
-  "/infiniload",
+  "/projects/infiniload",
   "infiniload: Every UUID in One Scrolling List",
-  "Scroll through all 5.3 undecillion v4 UUIDs in your browser: a tribute to the virtual list demo I had at this address in 2013.",
+  "Scroll through all 5.3 undecillion v4 UUIDs in your browser: a tribute to a virtual list demo I lost after 2013.",
 );
 
 export default function InfiniloadPage() {
@@ -55,7 +55,7 @@ export default function InfiniloadPage() {
               Nothing is loaded or stored. Each row number is shuffled into its UUID on the spot,
               and the shuffle runs backwards to find a UUID&apos;s row.{" "}
               <a
-                href="https://github.com/syntaqx/syntaqx.com/blob/main/app/infiniload/uuid-list.tsx"
+                href="https://github.com/syntaqx/syntaqx.com/blob/main/app/projects/infiniload/uuid-list.tsx"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-link"
