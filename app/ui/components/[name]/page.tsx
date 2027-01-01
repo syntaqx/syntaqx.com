@@ -6,6 +6,7 @@ import { examples } from "@/app/ui/components/_examples";
 import { DocsHeader } from "@/components/docs-header";
 import { DocsToc } from "@/components/docs-toc";
 import { JsonLd } from "@/components/json-ld";
+import { PageDates } from "@/components/page-dates";
 import { ScrollRegionsScript } from "@/components/scroll-regions";
 import { pageDates } from "@/lib/doc-dates";
 import { pageMetadata, titleIn } from "@/lib/metadata";
@@ -32,6 +33,7 @@ export default async function ComponentPage({ params }: Props) {
   const component = components.find((c) => c.name === name)!;
   const group = componentGroups.find((g) => g.items.includes(component))!;
   const item = registry.items.find((i) => i.name === name)!;
+  const dates = pageDates([item.files[0].path]);
   const changes = (item as { meta?: { changes?: string[] } }).meta?.changes;
   const [first, ...rest] = examples[name] ?? [];
 
@@ -49,7 +51,7 @@ export default async function ComponentPage({ params }: Props) {
           description: component.description,
           path: component.href,
           isPartOf: pageRef("UI", "/ui"),
-          ...pageDates([item.files[0].path]),
+          ...dates,
           crumbs: [
             { name: "UI", path: "/ui" },
             { name: component.title, path: component.href },
@@ -59,6 +61,12 @@ export default async function ComponentPage({ params }: Props) {
       <div className="min-w-0">
         <DocsHeader eyebrow={`Components · ${group.category}`} title={component.title}>
           <p className="max-w-3xl text-muted-foreground">{component.description}</p>
+          <p
+            data-pagefind-ignore
+            className="inst mt-3 flex flex-wrap gap-x-5 gap-y-2 text-muted-foreground"
+          >
+            <PageDates published={dates.datePublished} modified={dates.dateModified} />
+          </p>
         </DocsHeader>
 
         {first && <ExamplePreview slug={first.slug} Component={first.Component} />}

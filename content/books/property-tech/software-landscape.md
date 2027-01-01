@@ -1,5 +1,6 @@
 +++
 title = "The Software Landscape"
+search_title = "Property Management Software: Market & Vendors"
 description = "The property management software market: suites and point solutions, the major platforms, AI tiers, capital and consolidation, partner programs, build vs buy."
 category = "Property Tech Industry"
 order = 1702

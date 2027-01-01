@@ -1,5 +1,6 @@
 +++
 title = "Business Models & Unit Economics"
+search_title = "SaaS Business Models & Unit Economics"
 nav_title = "Business Models"
 description = "Per-seat SaaS, freemium and product-led growth, land and expand, usage and AI credits, and the metrics vendors report, read from their filings."
 category = "Workplace & Collaboration Industry"

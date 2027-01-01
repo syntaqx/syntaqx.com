@@ -2,12 +2,12 @@ import fs from "fs";
 import path from "path";
 import type { MetadataRoute } from "next";
 import { getAllPosts } from "@/lib/posts";
-import { getAllBookChapters, getAllDocs } from "@/lib/docs";
-import { docLastModified } from "@/lib/doc-dates";
+import { getAllBookChapters, getAllDocs, getBookChapters } from "@/lib/docs";
+import { docLastModified, pageDates } from "@/lib/doc-dates";
 import { BOOKS } from "@/lib/books";
 import { glossaryParts, isGlossary } from "@/lib/glossary";
 import { SITE_URL } from "@/lib/constants";
-import { components } from "@/lib/ui";
+import registry from "@/registry.json";
 
 /** Recursively find all static page routes under app/. */
 function discoverStaticRoutes(dir: string, base = ""): string[] {
@@ -63,7 +63,16 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // Per-tag archive pages are noindex (thin content — see app/tags/[tag]),
   // so they're intentionally omitted here. The /tags index stays.
   // Each book's cover and chapters (dynamic routes, so not discovered above).
-  const covers = BOOKS.map((b) => ({ url: `${baseUrl}/books/${b.slug}` }));
+  const dated = (url: string, paths: string[]) => {
+    const { dateModified } = pageDates(paths);
+    return { url, ...(dateModified && { lastModified: new Date(dateModified) }) };
+  };
+  const covers = BOOKS.map((b) =>
+    dated(
+      `${baseUrl}/books/${b.slug}`,
+      getBookChapters(b.slug).map((c) => `content/books/${c.slug}.md`),
+    ),
+  );
   const chapters = getAllBookChapters().map((chapter) => {
     const modified = docLastModified(chapter.slug, "books");
     return {
@@ -84,7 +93,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     });
 
   // /ui component pages, one per registry item (a dynamic route too).
-  const uiComponents = components.map((c) => ({ url: `${baseUrl}${c.href}` }));
+  const uiComponents = registry.items.map((i) =>
+    dated(`${baseUrl}/ui/components/${i.name}`, [i.files[0].path]),
+  );
 
   return [
     ...staticPages,

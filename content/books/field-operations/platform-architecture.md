@@ -1,5 +1,6 @@
 +++
 title = "Platform Architecture"
+search_title = "Field Service Platform Architecture"
 description = "How field platforms are built: vendor data models, monolith or services, multi-tenancy, webhooks and APIs, geospatial, time zones, sync and extensibility."
 category = "Field Operations Industry"
 order = 1532

@@ -8,6 +8,7 @@ import { Button } from "@/components/button";
 import { DocsHeader } from "@/components/docs-header";
 import { SceneArt } from "@/components/scene-art";
 import { JsonLd } from "@/components/json-ld";
+import { PageDates } from "@/components/page-dates";
 import { collectionPage } from "@/lib/schema";
 import { pageDates } from "@/lib/doc-dates";
 import { BOOKS, bookParts, formatMinutes, getBook } from "@/lib/books";
@@ -49,6 +50,7 @@ export default async function BookCover({ params }: Props) {
 
   const minutes = chapters.reduce((sum, d) => sum + d.readingMinutes, 0);
   const cover = `/books/${book.slug}`;
+  const dates = pageDates(chapters.map((c) => `content/books/${c.slug}.md`));
 
   return (
     <article>
@@ -63,7 +65,7 @@ export default async function BookCover({ params }: Props) {
           ],
           items: chapters.map((c) => ({ name: c.title, path: `/books/${c.slug}` })),
           book: true,
-          ...pageDates(chapters.map((c) => `content/books/${c.slug}.md`)),
+          ...dates,
         })}
       />
       <DocsHeader
@@ -87,6 +89,12 @@ export default async function BookCover({ params }: Props) {
                 <p key={p.slice(0, 32)}>{p}</p>
               ))}
             </div>
+            <p
+              data-pagefind-ignore
+              className="inst mt-3 flex flex-wrap gap-x-5 gap-y-2 text-muted-foreground"
+            >
+              <PageDates published={dates.datePublished} modified={dates.dateModified} />
+            </p>
             <div className="mt-5">
               <Button href={`/books/${chapters[0].slug}`}>
                 Start reading

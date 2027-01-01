@@ -1,5 +1,6 @@
 +++
 title = "Business Models & Unit Economics"
+search_title = "E-commerce Business Models & Unit Economics"
 nav_title = "Business Models"
 description = "DTC, retail 1P, marketplace 3P, wholesale, subscription, drop-ship, print on demand, B2B and omnichannel, with margins, CAC, LTV and returns from filings."
 category = "Commerce Industry"

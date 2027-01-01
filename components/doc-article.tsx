@@ -1,6 +1,5 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
-import { format } from "date-fns";
 import { markdownToHtml, type DocData } from "@/lib/docs";
 import { CopyCodeScript } from "@/components/copy-code";
 import { DiagramViewer } from "@/components/diagram-viewer";
@@ -13,6 +12,7 @@ import { ScrollRegionsScript } from "@/components/scroll-regions";
 import { Pager, type Neighbor } from "@/components/pager";
 import { JsonLd } from "@/components/json-ld";
 import { DocsHeader } from "@/components/docs-header";
+import { PageDates } from "@/components/page-dates";
 import { DocsToc } from "@/components/docs-toc";
 import type { Heading } from "@/lib/posts";
 import { article, personRef, type Crumb } from "@/lib/schema";
@@ -45,7 +45,7 @@ export async function DocArticle({
   path: string;
   /** The Markdown file, repo-relative, for Edit on GitHub. */
   source: string;
-  /** When the Markdown file was first added, for structured data. */
+  /** When the Markdown file was first added. */
   published?: string;
   modified?: string;
   /** The book or collection it belongs to, for structured data. */
@@ -94,12 +94,7 @@ export async function DocArticle({
                 </Link>
               </span>
               <span>{doc.readingMinutes} min read</span>
-              {modified && (
-                <span>
-                  Updated{" "}
-                  <time dateTime={modified}>{format(new Date(modified), "MMM d, yyyy")}</time>
-                </span>
-              )}
+              <PageDates published={published} modified={modified} />
             </div>
             <div className="flex items-center gap-2">
               <Tip label="Edit on GitHub">

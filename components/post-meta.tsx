@@ -4,6 +4,8 @@ import { cn } from "@/lib/cn";
 
 interface PostMetaProps {
   date: string;
+  /** When it was last revised, if it has been. */
+  updated?: string;
   dateFormat?: string;
   readingTimeMinutes?: number;
   /** Unpublished: only `next dev` renders these, so say so loudly. */
@@ -13,6 +15,7 @@ interface PostMetaProps {
 
 export function PostMeta({
   date,
+  updated,
   dateFormat = "MMM d, yyyy",
   readingTimeMinutes,
   draft = false,
@@ -26,9 +29,14 @@ export function PostMeta({
       )}
     >
       {draft && <span className="shrink-0 border border-pink px-1.5 text-pink">draft</span>}
-      <time dateTime={date} className="shrink-0">
-        {format(postDay(date), dateFormat)}
-      </time>
+      <span className="shrink-0">
+        Published <time dateTime={date}>{format(postDay(date), dateFormat)}</time>
+      </span>
+      {updated && (
+        <span className="shrink-0 before:mr-3 before:text-border-hover before:content-['/']">
+          Updated <time dateTime={updated}>{format(postDay(updated), dateFormat)}</time>
+        </span>
+      )}
       {readingTimeMinutes !== undefined && (
         <span className="shrink-0 before:mr-3 before:text-border-hover before:content-['/']">
           {readingTimeMinutes} min read
