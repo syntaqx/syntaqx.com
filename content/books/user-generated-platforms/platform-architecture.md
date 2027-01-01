@@ -1,5 +1,6 @@
 +++
 title = "Platform Architecture"
+search_title = "User-Generated Content Platform Architecture"
 description = "How user-generated platforms are built at scale: the community as partition key, hot communities, service splits, media and moderation pipelines, events."
 category = "User-Generated Platforms Industry"
 order = 1853

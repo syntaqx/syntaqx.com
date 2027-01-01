@@ -1,5 +1,6 @@
 +++
 title = "The Software Landscape"
+search_title = "Field Service Software: Market & Vendors"
 description = "The field service software market: SMB, trade, vertical, enterprise and AI-native platforms, specialists, the ecosystem, recent moves, and build vs buy."
 category = "Field Operations Industry"
 order = 1502

@@ -124,8 +124,8 @@ describe("sitemap", () => {
     for (const entry of sitemap()) {
       expect(entry.url.startsWith("https://www.syntaqx.com")).toBe(true);
       if (entry.lastModified) {
-        // Only posts (publish date), docs and book chapters (last commit) have real dates.
-        expect(entry.url).toMatch(/\/(posts|docs|books)\//);
+        // Only posts (front matter), docs, books and components (last commit) have real dates.
+        expect(entry.url).toMatch(/\/(posts|docs|books|ui\/components)\//);
         expect(Number.isNaN(new Date(entry.lastModified).getTime())).toBe(false);
       }
     }

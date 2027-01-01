@@ -127,6 +127,7 @@ export default async function PostPage({ params }: Props) {
           <div className="pointer-events-none grid justify-items-start gap-5 px-6 pt-2 pb-8 sm:absolute sm:inset-x-0 sm:bottom-0 sm:pt-0">
             <PostMeta
               date={post.date}
+              updated={post.updated}
               dateFormat="MMM d, yyyy"
               readingTimeMinutes={post.readingTimeMinutes}
               draft={post.draft}
@@ -141,6 +142,7 @@ export default async function PostPage({ params }: Props) {
         <header className="border-b border-border pb-10">
           <PostMeta
             date={post.date}
+            updated={post.updated}
             dateFormat="MMM d, yyyy"
             readingTimeMinutes={post.readingTimeMinutes}
             draft={post.draft}

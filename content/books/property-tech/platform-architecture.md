@@ -1,5 +1,6 @@
 +++
 title = "Platform Architecture"
+search_title = "Property Management Software Architecture"
 description = "How a property platform fits together: tenancy, users and grants, entity ledgers, the rules engine, integration models, events, offline apps and data out."
 category = "Property Tech Industry"
 order = 1736
