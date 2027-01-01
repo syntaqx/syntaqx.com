@@ -14,7 +14,7 @@ import { Input } from "@/registry/syntaqx/ui/input";
 // Browsers cap how tall an element can be, far short of this list. So the
 // scroller is a real one over a 200,000-row stretch of it, and the stretch
 // re-centers on what you're reading whenever scrolling stops.
-const stretch = { rowHeight: 40, height: 560, count: 200_000, overscan: 10 };
+const stretch = { rowHeight: 40, height: 600, count: 200_000, overscan: 10 };
 const ZERO = BigInt(0);
 const HALF = BigInt(stretch.count / 2);
 const LAST_BASE = UUID_COUNT - BigInt(stretch.count);
@@ -63,17 +63,21 @@ function Row({
     <li
       className={cn(
         "flex flex-col justify-center overflow-hidden pl-4 font-mono whitespace-nowrap transition-colors hover:bg-muted/60 xl:flex-row xl:items-center xl:justify-start xl:gap-8",
-        found && "bg-primary/10 hover:bg-primary/15",
+        found && "bg-primary/10 shadow-[inset_3px_0_0_var(--primary)] hover:bg-primary/15",
       )}
       style={{ height: stretch.rowHeight }}
     >
       <span className="text-[10px]/4  text-muted-foreground xl:text-sm">
         {"0".repeat(DIGITS - digits.length)}
-        <span className="text-subtle">{digits}</span>
+        <span className={found ? "text-foreground" : "text-subtle"}>{digits}</span>
       </span>
       <span className="text-[10px]/4  text-foreground select-all min-[360px]:text-[11px] sm:text-sm">
         {before}
-        {matched && <mark className="bg-transparent font-bold text-primary">{matched}</mark>}
+        {matched && (
+          <mark className="rounded-xs bg-primary text-primary-foreground ring-2 ring-primary">
+            {matched}
+          </mark>
+        )}
         {after}
       </span>
     </li>
@@ -140,7 +144,7 @@ export function UuidList() {
       return;
     }
     const row = rowOf(uuid);
-    setMessage(`Row ${(row + BigInt(1)).toLocaleString("en-US")}`);
+    setMessage(`${uuid}, row ${(row + BigInt(1)).toLocaleString("en-US")}`);
     jump(row);
   }
 
@@ -150,7 +154,7 @@ export function UuidList() {
       title="Every v4 UUID"
       action={<Stat>{end - start} rows in the DOM</Stat>}
       footer={
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="flex w-full flex-wrap items-center gap-2">
           <Button variant="outline" size="sm" onClick={() => jump(ZERO)}>
             First
           </Button>
@@ -161,6 +165,7 @@ export function UuidList() {
             <Dices />
             Random
           </Button>
+          {found && <CopyButton value={found} size="sm" className="ml-auto" />}
         </div>
       }
       flush
@@ -178,7 +183,7 @@ export function UuidList() {
             aria-label="Find a UUID containing"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="c0ffee"
+            placeholder="Any part of a UUID, like c0ffee"
             spellCheck={false}
             autoCapitalize="none"
             autoComplete="off"
@@ -189,13 +194,13 @@ export function UuidList() {
             Find
           </Button>
         </div>
-        <div className="flex min-h-8 items-center justify-between gap-2 text-xs text-muted-foreground">
-          <p role="status" className="min-w-0 wrap-anywhere">
-            {found && <span className="block font-mono text-foreground">{found}</span>}
-            {message || "Any part of a UUID works."}
-          </p>
-          {found && <CopyButton value={found} variant="outline" size="sm" />}
-        </div>
+        {/* A match is shown by its row, so only a miss needs visible words. */}
+        <p
+          role="status"
+          className={cn(found ? "sr-only" : "text-sm wrap-anywhere text-destructive empty:hidden")}
+        >
+          {message}
+        </p>
       </form>
 
       {/* The native scrollbar would only measure the stretch, so it's hidden and

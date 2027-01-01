@@ -15,7 +15,7 @@ export const metadata = pageMetadata(
 export default function InfiniloadPage() {
   return (
     <div>
-      <PageHeader label="since 2013" title="infiniload">
+      <PageHeader label="from the archive" title="infiniload">
         <p className="wrap-anywhere">
           In 2013 I tried to render a list of a bajillion things, got stuck, and linked my demo on
           Stack Overflow. Then the demo disappeared and the link didn&apos;t. So here it is again,
