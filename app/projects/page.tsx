@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { PageHeader } from "@/components/page-header";
 import { pageMetadata } from "@/lib/metadata";
@@ -236,6 +237,13 @@ export default function ProjectsPage() {
             <IndexRow key={p.title} item={p} n={i + 1} />
           ))}
         </ol>
+        <p className="mt-6 text-[0.95rem] leading-relaxed text-subtle md:mx-8">
+          From the archive:{" "}
+          <Link href="/infiniload" className="text-link">
+            infiniload
+          </Link>
+          , my 2013 virtual list demo, remade with every UUID there is.
+        </p>
       </section>
 
       <section>
