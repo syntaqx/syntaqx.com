@@ -74,9 +74,7 @@ function Row({
       <span className="text-[10px]/4  text-foreground select-all min-[360px]:text-[11px] sm:text-sm">
         {before}
         {matched && (
-          <mark className="rounded-xs bg-primary text-primary-foreground ring-2 ring-primary">
-            {matched}
-          </mark>
+          <mark className="rounded-xs bg-primary py-0.5 text-primary-foreground">{matched}</mark>
         )}
         {after}
       </span>
