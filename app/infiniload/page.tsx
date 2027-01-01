@@ -1,4 +1,4 @@
-import { Check, Heart } from "lucide-react";
+import { Check } from "lucide-react";
 import { PageHeader } from "@/components/page-header";
 import { ReferencesCard, ToolAside, ToolCard } from "@/components/tool-controls";
 import { pageMetadata } from "@/lib/metadata";
@@ -66,34 +66,6 @@ export default function InfiniloadPage() {
             </p>
           </ToolCard>
 
-          <ToolCard icon={<Heart />} title="A tribute">
-            <p>
-              I was working on this problem early in my career, and that work has been lost. This
-              page is my tribute to it.
-            </p>
-            <p>
-              The UUIDs come from{" "}
-              <a
-                href="https://everyuuid.com/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-link"
-              >
-                everyuuid.com
-              </a>
-              , a more modern take on the same problem by nolen (eieio), who also wrote up{" "}
-              <a
-                href="https://eieio.games/blog/writing-down-every-uuid/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-link"
-              >
-                how it works
-              </a>
-              . The code here is my own.
-            </p>
-          </ToolCard>
-
           <ReferencesCard
             links={[
               {
@@ -105,6 +77,31 @@ export default function InfiniloadPage() {
           />
         </ToolAside>
       </div>
+
+      <footer className="mt-12 border-t border-border pt-6 text-sm/relaxed  text-muted-foreground">
+        <p className="max-w-3xl">
+          A tribute to a problem I was working on early in my career, and to the code for it, which
+          has been lost. The UUIDs come from{" "}
+          <a
+            href="https://everyuuid.com/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-link"
+          >
+            everyuuid.com
+          </a>
+          , a more modern take by nolen (eieio), who also wrote up{" "}
+          <a
+            href="https://eieio.games/blog/writing-down-every-uuid/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-link"
+          >
+            how it works
+          </a>
+          .
+        </p>
+      </footer>
     </div>
   );
 }
