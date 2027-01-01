@@ -128,8 +128,9 @@ export function sidebarOnly(log: string): Set<string> {
   return found;
 }
 
-// The resume's data: /resume's structured data dates from its last change.
-const RESUME = "lib/resume.ts";
+// Pages that aren't Markdown date from the source that holds their content:
+// the resume's data, the registry's components, /docs/api and /docs/mcp.
+const SOURCES = ["lib/resume.ts", "lib/openapi-spec.ts", "registry/syntaqx/ui", "app/docs"];
 
 let cache: { modified: Map<string, string>; added: Map<string, string> } | undefined;
 
@@ -165,7 +166,7 @@ export function docDates(): { modified: Map<string, string>; added: Map<string, 
       "--",
       "content/docs",
       "content/books",
-      RESUME,
+      ...SOURCES,
     ]);
     cache = parseHistory(log, boundaries, sidebarOnly(log));
   } catch {
@@ -188,7 +189,13 @@ export function docFirstPublished(
   return docDates().added.get(`content/${root}/${slug}.md`);
 }
 
-/** When the resume's data last changed, or undefined if that isn't known. */
-export function resumeLastModified(): string | undefined {
-  return docDates().modified.get(RESUME);
+/**
+ * Structured data dates for a page made from `paths` (repo-relative, under the
+ * docs, books or SOURCES): the earliest first commit and the latest change.
+ */
+export function pageDates(paths: string[]): { datePublished?: string; dateModified?: string } {
+  const { added, modified } = docDates();
+  const sorted = (dates: Map<string, string>) =>
+    paths.flatMap((p) => dates.get(p) ?? []).sort((a, b) => Date.parse(a) - Date.parse(b));
+  return { datePublished: sorted(added)[0], dateModified: sorted(modified).at(-1) };
 }

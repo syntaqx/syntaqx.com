@@ -5,8 +5,11 @@ import { ExamplePreview } from "@/app/ui/_components/example-preview";
 import { examples } from "@/app/ui/components/_examples";
 import { DocsHeader } from "@/components/docs-header";
 import { DocsToc } from "@/components/docs-toc";
+import { JsonLd } from "@/components/json-ld";
 import { ScrollRegionsScript } from "@/components/scroll-regions";
+import { pageDates } from "@/lib/doc-dates";
 import { pageMetadata, titleIn } from "@/lib/metadata";
+import { article, pageRef } from "@/lib/schema";
 import { componentGroups, components } from "@/lib/ui";
 import registry from "@/registry.json";
 
@@ -40,6 +43,19 @@ export default async function ComponentPage({ params }: Props) {
 
   return (
     <article className="xl:grid xl:grid-cols-[minmax(0,1fr)_11rem] xl:gap-10">
+      <JsonLd
+        data={article({
+          headline: component.title,
+          description: component.description,
+          path: component.href,
+          isPartOf: pageRef("UI", "/ui"),
+          ...pageDates([item.files[0].path]),
+          crumbs: [
+            { name: "UI", path: "/ui" },
+            { name: component.title, path: component.href },
+          ],
+        })}
+      />
       <div className="min-w-0">
         <DocsHeader eyebrow={`Components · ${group.category}`} title={component.title}>
           <p className="max-w-3xl text-muted-foreground">{component.description}</p>

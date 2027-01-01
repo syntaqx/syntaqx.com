@@ -98,12 +98,14 @@ export function profilePage({
   headline,
   description,
   crumbs,
+  datePublished,
   dateModified,
 }: {
   path: string;
   headline: string;
   description: string;
   crumbs: Crumb[];
+  datePublished?: string;
   dateModified?: string;
 }) {
   const url = abs(path);
@@ -128,6 +130,7 @@ export function profilePage({
         author: { "@id": PERSON_ID },
         about: { "@id": PERSON_ID },
         publisher: orgRef,
+        ...(datePublished && { datePublished }),
         ...(dateModified && { dateModified }),
       },
       breadcrumbList(crumbs),

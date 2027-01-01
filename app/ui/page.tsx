@@ -1,8 +1,10 @@
 import { DocsIndex } from "@/components/docs-index";
 import { JsonLd } from "@/components/json-ld";
+import { pageDates } from "@/lib/doc-dates";
 import { collectionPage } from "@/lib/schema";
 import { componentGroups, components, uiPages } from "@/lib/ui";
 import { pageMetadata } from "@/lib/metadata";
+import registry from "@/registry.json";
 
 const description =
   "shadcn components you can add to your own app, each with live examples of how to use it well, and why.";
@@ -22,6 +24,7 @@ export default function UiPage() {
             name: p.title,
             path: p.href,
           })),
+          ...pageDates(registry.items.map((i) => i.files[0].path)),
         })}
       />
       <DocsIndex

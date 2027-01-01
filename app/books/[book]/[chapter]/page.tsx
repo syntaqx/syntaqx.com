@@ -36,6 +36,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { book, chapter } = found;
 
   const image = { url: `/og/books/${chapter.slug}`, width: 1200, height: 630, alt: chapter.title };
+  const published = docFirstPublished(chapter.slug, "books");
   const modified = docLastModified(chapter.slug, "books");
   return {
     title: titleIn(chapter.searchTitle ?? chapter.title, book.name),
@@ -46,6 +47,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       description: chapter.description,
       url: `/books/${chapter.slug}`,
       type: "article",
+      ...(published && { publishedTime: published }),
       ...(modified && { modifiedTime: modified }),
       images: [image],
     },

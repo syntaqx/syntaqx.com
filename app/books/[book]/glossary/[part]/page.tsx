@@ -51,6 +51,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     height: 630,
     alt: glossary.title,
   };
+  const published = docFirstPublished(glossary.slug, "books");
+  const modified = docLastModified(glossary.slug, "books");
   return {
     title,
     description: description(book.name, part),
@@ -60,6 +62,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       description: description(book.name, part),
       url: `/books/${glossary.slug}/${part.slug}`,
       type: "article",
+      ...(published && { publishedTime: published }),
+      ...(modified && { modifiedTime: modified }),
       images: [image],
     },
     twitter: { card: "summary_large_image", creator: "@syntaqx", images: [image] },
