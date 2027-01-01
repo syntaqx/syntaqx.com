@@ -18,7 +18,7 @@ export default function InfiniloadPage() {
   return (
     <div>
       <PageHeader label="since 2013" title="infiniload">
-        <p>
+        <p className="wrap-anywhere">
           In 2013 this address had my attempt at rendering a list of a bajillion things and having
           the loading of it all make sense. That demo is long gone, so here&apos;s an homage to it
           with an actual bajillion: all 5,316,911,983,139,663,491,615,228,241,121,378,304 version 4

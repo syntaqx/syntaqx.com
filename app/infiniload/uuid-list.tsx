@@ -147,7 +147,7 @@ export function UuidList() {
         <div className="flex min-h-8 items-center justify-between gap-2 text-xs text-muted-foreground">
           <p role="status" className="min-w-0 wrap-anywhere">
             {found && <span className="block font-mono text-foreground">{found}</span>}
-            {message || "Find again for another match."}
+            {message || "Any part of a UUID works."}
           </p>
           {found && <CopyButton value={found} variant="outline" size="sm" />}
         </div>
