@@ -200,7 +200,10 @@ function IndexRow({ item, n }: { item: Omit<Project, "tags">; n: number }) {
         </span>
         <Arrow
           size={16}
-          className="col-start-3 row-start-1 self-center text-muted-foreground transition-[color,translate] group-hover:translate-x-0.5 group-hover:text-primary lg:col-auto lg:row-auto"
+          className={cn(
+            "col-start-3 row-start-1 self-center text-muted-foreground transition-[color,translate] group-hover:translate-x-0.5 group-hover:text-primary lg:col-auto lg:row-auto",
+            !internal && "group-hover:-translate-y-0.5",
+          )}
         />
       </Link>
     </li>
