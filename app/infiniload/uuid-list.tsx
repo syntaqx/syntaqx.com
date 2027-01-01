@@ -69,7 +69,7 @@ function Row({
     >
       <span className="text-[10px]/4  text-muted-foreground xl:text-sm">
         {"0".repeat(DIGITS - digits.length)}
-        <span className="text-primary">{digits}</span>
+        <span className="text-subtle">{digits}</span>
       </span>
       <span className="text-[10px]/4  text-foreground select-all min-[360px]:text-[11px] sm:text-sm">
         {before}
