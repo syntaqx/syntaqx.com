@@ -22,6 +22,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!doc) return {};
 
   const image = { url: `/og/docs/${doc.slug}`, width: 1200, height: 630, alt: doc.title };
+  const published = docFirstPublished(doc.slug);
   const modified = docLastModified(doc.slug);
   return {
     title: titleIn(doc.title, doc.category),
@@ -32,6 +33,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       description: doc.description,
       url: `/docs/${doc.slug}`,
       type: "article",
+      ...(published && { publishedTime: published }),
       ...(modified && { modifiedTime: modified }),
       images: [image],
     },

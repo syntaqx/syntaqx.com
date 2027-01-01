@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { DocsIndex } from "@/components/docs-index";
+import { pageDates } from "@/lib/doc-dates";
 import { getDocsByCategory } from "@/lib/docs";
 import { JsonLd } from "@/components/json-ld";
 import { collectionPage } from "@/lib/schema";
@@ -30,6 +31,7 @@ export default function DocsPage() {
             ),
             { name: "API Reference", path: "/docs/api" },
           ],
+          ...pageDates(categories.flatMap((c) => c.docs.map((d) => `content/docs/${d.slug}.md`))),
         })}
       />
 

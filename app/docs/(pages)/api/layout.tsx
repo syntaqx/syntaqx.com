@@ -1,4 +1,5 @@
 import { JsonLd } from "@/components/json-ld";
+import { pageDates } from "@/lib/doc-dates";
 import { article } from "@/lib/schema";
 import { pageMetadata } from "@/lib/metadata";
 
@@ -16,6 +17,7 @@ export default function ApiDocsLayout({ children }: { children: React.ReactNode 
           headline: title,
           description,
           path: "/docs/api",
+          ...pageDates(["app/docs/(pages)/api/page.tsx", "lib/openapi-spec.ts"]),
           crumbs: [
             { name: "Docs", path: "/docs" },
             { name: "API Reference", path: "/docs/api" },
