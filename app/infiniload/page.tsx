@@ -9,7 +9,7 @@ import { UuidList } from "./uuid-list";
 export const metadata = pageMetadata(
   "/infiniload",
   "infiniload: Every UUID in One Scrolling List",
-  "Scroll through all 5.3 undecillion v4 UUIDs in your browser: an homage to everyuuid.com and to the virtual list demo I had at this address in 2013.",
+  "Scroll through all 5.3 undecillion v4 UUIDs in your browser: a tribute to the virtual list demo I had at this address in 2013.",
 );
 
 export default function InfiniloadPage() {
@@ -66,9 +66,13 @@ export default function InfiniloadPage() {
             </p>
           </ToolCard>
 
-          <ToolCard icon={<Heart />} title="The idea isn't mine">
+          <ToolCard icon={<Heart />} title="A tribute">
             <p>
-              This is a remake of{" "}
+              I was working on this problem early in my career, and that work has been lost. This
+              page is my tribute to it.
+            </p>
+            <p>
+              The UUIDs come from{" "}
               <a
                 href="https://everyuuid.com/"
                 target="_blank"
@@ -76,8 +80,8 @@ export default function InfiniloadPage() {
                 className="text-link"
               >
                 everyuuid.com
-              </a>{" "}
-              by nolen (eieio), who got there first and wrote up{" "}
+              </a>
+              , a more modern take on the same problem by nolen (eieio), who also wrote up{" "}
               <a
                 href="https://eieio.games/blog/writing-down-every-uuid/"
                 target="_blank"
