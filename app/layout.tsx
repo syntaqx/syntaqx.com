@@ -182,7 +182,7 @@ export default function RootLayout({
           {children}
         </main>
         <footer data-pagefind-ignore className="mt-auto border-t border-border">
-          <div className="mx-auto grid max-w-7xl gap-10 px-6 py-10 md:grid-cols-[1fr_auto] md:gap-16">
+          <div className="mx-auto grid max-w-7xl gap-10 px-6 py-10 lg:grid-cols-[1fr_auto] lg:gap-16">
             <div className="grid content-start gap-4">
               <Link href="/" className="group flex w-fit items-center gap-2.5">
                 <Image src="/brand.svg" alt="" width={22} height={22} className="size-5.5" />
@@ -207,7 +207,7 @@ export default function RootLayout({
             </div>
             <nav
               aria-label="Footer"
-              className="grid grid-cols-2 gap-x-6 gap-y-8 sm:grid-cols-4 sm:gap-x-12"
+              className="grid grid-cols-2 gap-x-6 gap-y-8 sm:grid-cols-4 lg:gap-x-12"
             >
               {footerNav.map((group) => (
                 <div key={group.label}>
