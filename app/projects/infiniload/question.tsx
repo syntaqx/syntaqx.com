@@ -1,4 +1,4 @@
-import { CornerDownLeft } from "lucide-react";
+import { MapPin } from "lucide-react";
 import { SimpleIcon } from "@/components/simple-icon";
 import { Card } from "@/registry/syntaqx/ui/card";
 
@@ -7,7 +7,7 @@ export const QUESTION_URL =
 
 const tags = ["javascript", "css", "html", "overflow", "smooth-scrolling"];
 
-/** The Stack Overflow question this page exists for, quoted in my own 2013 words. */
+/** The Stack Overflow question this page exists for, quoted as it reads there now. */
 export function Question() {
   return (
     <Card className="mb-8 gap-0 py-0">
@@ -33,15 +33,19 @@ export function Question() {
           className="flex max-w-3xl flex-col gap-3 text-base/relaxed  text-subtle"
         >
           <p>
-            Everything seems to be working very well, with one problem: On Mac, smooth scrolling
-            (the rubber-banding and fade-to-stop) doesn&apos;t work on my element when I add{" "}
-            <code>overflow: auto</code>??
+            I&apos;ve created a virtual-rendering implementation (similar to what you would find in
+            the project SlickGrid). Everything seems to be working very well, with one problem: On
+            Mac, smooth scrolling (the rubber-banding and fade-to-stop) doesn&apos;t work on my
+            element when I add <code>overflow: auto</code>??
           </p>
-          <p className="wrap-anywhere text-foreground">http://syntaqx.com/infiniload/</p>
+          <p className="wrap-anywhere text-foreground">
+            https://www.syntaqx.com/projects/infiniload
+          </p>
+          <p>Any help would be appreciated.</p>
         </blockquote>
-        <p className="mt-1 flex items-center gap-1.5 text-sm font-medium text-primary">
-          <CornerDownLeft aria-hidden="true" className="size-4 rotate-90" />
-          That link still works. It leads right here.
+        <p className="mt-4 flex items-start gap-1.5 text-sm font-medium text-primary">
+          <MapPin aria-hidden="true" className="mt-0.5 size-4 shrink-0" />
+          You are here. The original link, syntaqx.com/infiniload, still works too.
         </p>
         <ul className="mt-5 flex flex-wrap gap-1.5">
           {tags.map((tag) => (
