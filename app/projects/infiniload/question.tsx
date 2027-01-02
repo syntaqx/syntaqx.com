@@ -1,17 +1,15 @@
-import { MapPin } from "lucide-react";
 import { SimpleIcon } from "@/components/simple-icon";
+import { cn } from "@/lib/cn";
 import { Card } from "@/registry/syntaqx/ui/card";
 
 export const QUESTION_URL =
   "https://stackoverflow.com/questions/15649995/how-to-get-mac-smooth-scrolling-to-work-on-an-element";
 
-const tags = ["javascript", "css", "html", "overflow", "smooth-scrolling"];
-
 /** The Stack Overflow question this page exists for, quoted as it reads there now. */
-export function Question() {
+export function Question({ className }: { className?: string }) {
   return (
-    <Card className="mb-8 gap-0 py-0">
-      <div className="p-6 sm:p-8">
+    <Card className={cn("gap-0 py-0", className)}>
+      <div className="p-6 pb-12 lg:pr-96 lg:pb-6">
         <p className="inst mb-3 flex items-center gap-2 text-muted-foreground">
           <span aria-hidden="true" className="text-primary">
             <SimpleIcon name="stackoverflow" size={16} />
@@ -43,20 +41,6 @@ export function Question() {
           </p>
           <p>Any help would be appreciated.</p>
         </blockquote>
-        <p className="mt-4 flex items-start gap-1.5 text-sm font-medium text-primary">
-          <MapPin aria-hidden="true" className="mt-0.5 size-4 shrink-0" />
-          You are here. The original link, syntaqx.com/infiniload, still works too.
-        </p>
-        <ul className="mt-5 flex flex-wrap gap-1.5">
-          {tags.map((tag) => (
-            <li
-              key={tag}
-              className="rounded-sm border border-border px-1.5 py-0.5 text-xs text-muted-foreground"
-            >
-              {tag}
-            </li>
-          ))}
-        </ul>
       </div>
     </Card>
   );

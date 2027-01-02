@@ -1,7 +1,6 @@
-import { Check } from "lucide-react";
 import { PageHeader } from "@/components/page-header";
-import { ReferencesCard, ToolAside, ToolCard } from "@/components/tool-controls";
 import { pageMetadata } from "@/lib/metadata";
+import { Answer } from "./answer";
 import { Question } from "./question";
 import { UuidList } from "./uuid-list";
 
@@ -16,60 +15,18 @@ export default function InfiniloadPage() {
   return (
     <div>
       <PageHeader label="from the archive" title="infiniload">
-        <p className="wrap-anywhere">
-          In 2013 I tried to render a list of a bajillion things, got stuck, and linked my demo on
-          Stack Overflow. Then the demo disappeared and the link didn&apos;t. So here it is again,
-          with an actual bajillion: all 5,316,911,983,139,663,491,615,228,241,121,378,304 version 4
-          UUIDs.
+        <p className="text-sm wrap-anywhere">
+          An actual bajillion UUIDs: 5,316,911,983,139,663,491,615,228,241,121,378,304 of them.
         </p>
       </PageHeader>
 
-      <Question />
-
-      <div className="flex flex-col gap-8 lg:flex-row">
-        <div className="min-w-0 flex-1">
-          <UuidList />
-        </div>
-
-        <ToolAside>
-          <ToolCard icon={<Check />} title="My answer, 13 years late">
-            <p>
-              I have no idea why it broke in 2013, or how I fixed it, if I ever did. The code is
-              long gone. But this one scrolls smoothly on my MacBook, rubber-banding and all.
-              Here&apos;s how:
-            </p>
-            <ul className="flex list-disc flex-col gap-3 pl-4">
-              <li>
-                Let the browser scroll. Use a real <code>overflow: auto</code> box with a list
-                inside it as tall as every row, and only swap which rows exist.
-              </li>
-              <li>
-                Browsers cap an element&apos;s height. Past that, scroll a long stretch of the list
-                and re-center it when scrolling stops. This one is 200,000 rows.
-              </li>
-              <li>
-                Render a few extra rows above and below. Scrolling can get ahead of your script, and
-                those rows cover the gap.
-              </li>
-            </ul>
-            <p>
-              Nothing is loaded or stored. Each row number is shuffled into its UUID on the spot,
-              and the shuffle runs backwards to find a UUID&apos;s row.{" "}
-              <a
-                href="https://github.com/syntaqx/syntaqx.com/blob/main/app/projects/infiniload/uuid-list.tsx"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-link"
-              >
-                Read the code
-              </a>
-              .
-            </p>
-          </ToolCard>
-
-          <ReferencesCard links={[{ href: "/tools/uuid", label: "UUID / ULID Generator" }]} />
-        </ToolAside>
+      {/* The answer sits on the question's corner like a reply in a text thread. */}
+      <div className="mb-8 lg:grid">
+        <Question className="lg:col-start-1 lg:row-start-1 lg:mr-4 lg:mb-12" />
+        <Answer className="relative -mt-4 ml-auto max-w-88 pl-4 sm:pl-0 lg:col-start-1 lg:row-start-1 lg:self-end" />
       </div>
+
+      <UuidList />
 
       <footer className="mt-12 border-t border-border pt-6 text-sm/relaxed  text-muted-foreground">
         <p className="max-w-3xl">
