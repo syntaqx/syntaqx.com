@@ -239,8 +239,8 @@ body:has([data-full-bleed]) {
 }
 
 /*
- * The diagonal. One tilt for the whole site (about 8.5 degrees): buttons,
- * cards, hover wipes, and light beams all lean the same way.
+ * The diagonal. One tilt for the whole site (about 8.5 degrees): buttons and
+ * hover wipes lean the same way.
  */
 :root {
   --tilt: 0.15;
@@ -249,26 +249,37 @@ body:has([data-full-bleed]) {
   --button-slant: var(--tilt-angle);
 }
 
-/* Lean an element into a parallelogram; `unslant` stands its content back up. */
-@utility slant {
-  transform: skewX(calc(-1 * var(--tilt-angle)));
-}
-@utility unslant {
-  transform: skewX(var(--tilt-angle));
+/* The network behind heroes and headers (components/hex-field.tsx): quiet on
+   the left, where the text is, and gone before the bottom edge. */
+@utility hex-field {
+  mask-image:
+    linear-gradient(
+      to right,
+      rgb(0 0 0 / 0.1),
+      rgb(0 0 0 / 0.18) 52%,
+      black var(--hex-peak, 75%),
+      transparent var(--hex-end, 100%)
+    ),
+    linear-gradient(to bottom, transparent, black 20%, black 60%, transparent);
+  mask-composite: intersect;
 }
 
-/* Faint slanted light beams for heroes and headers. */
-@utility beams {
-  background-image: linear-gradient(
-    calc(90deg + var(--tilt-angle)),
-    transparent 0 14%,
-    color-mix(in oklab, var(--primary) 7%, transparent) 14% 21%,
-    transparent 21% 57%,
-    color-mix(in oklab, var(--primary) 5%, transparent) 57% 60%,
-    transparent 60% 79%,
-    color-mix(in oklab, var(--primary) 6%, transparent) 79% 88%,
-    transparent 88%
-  );
+/* A short dash that travels the length of its route. */
+@utility hex-packet {
+  stroke-dasharray: 2 98;
+  animation: hex-packet 14s linear infinite;
+
+  @media (prefers-reduced-motion: reduce) {
+    display: none;
+  }
+}
+@keyframes hex-packet {
+  from {
+    stroke-dashoffset: 100;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
 }
 
 /* Instrument text: Michroma, small, tracked, caps. */
@@ -280,7 +291,7 @@ body:has([data-full-bleed]) {
   text-transform: uppercase;
 }
 
-/* Section label: instrument text after a teal tick at the site's tilt. */
+/* Section label: instrument text after a teal hexagon. */
 @utility eyebrow {
   display: inline-flex;
   align-items: center;
@@ -299,19 +310,33 @@ body:has([data-full-bleed]) {
   }
 }
 
-/* A thin teal bar leaning at the site's tilt; the marker beside labels. */
+/* Top left and bottom right cut at the 30 degrees of a hexagon standing on its point. */
+@utility hex-plate {
+  --cut: 1rem;
+  --run: calc(var(--cut) * sqrt(3));
+  clip-path: polygon(
+    var(--run) 0,
+    100% 0,
+    100% calc(100% - var(--cut)),
+    calc(100% - var(--run)) 100%,
+    0 100%,
+    0 var(--cut)
+  );
+}
+
+/* A small teal hexagon, standing like the logo; the marker beside labels. */
 @utility tick {
-  width: 2px;
-  height: 1.15em;
+  width: 0.78em;
+  height: 0.9em;
   flex-shrink: 0;
   background: var(--primary);
-  transform: skewX(calc(-1 * var(--tilt-angle)));
+  clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
 }
 
 /* A post list row and its title (components/post-list.tsx). Kept here, not
    inline, so a long list doesn't repeat these classes on every row. */
 @utility post-row {
-  @apply relative grid gap-x-8 gap-y-2 px-0 py-5 transition-colors before:absolute before:top-1/2 before:-left-4 before:h-3 before:w-0.5 before:-translate-y-1/2 before:-skew-x-(--tilt-angle) before:scale-0 before:bg-primary before:transition-transform before:duration-200 before:ease-[steps(3)] hover:bg-card hover:before:scale-100 sm:grid-cols-[8rem_minmax(0,1fr)_auto] sm:items-baseline sm:px-4;
+  @apply relative grid gap-x-8 gap-y-2 px-0 py-5 transition-colors before:absolute before:top-1/2 before:-left-4 before:h-[0.65rem] before:w-[0.56rem] before:-translate-y-1/2 before:[clip-path:polygon(50%_0,100%_25%,100%_75%,50%_100%,0_75%,0_25%)] before:scale-0 before:bg-primary before:transition-transform before:duration-200 before:ease-[steps(3)] hover:bg-card hover:before:scale-100 sm:grid-cols-[8rem_minmax(0,1fr)_auto] sm:items-baseline sm:px-4;
 }
 @utility post-row-title {
   @apply text-xl leading-none text-foreground transition-[color,translate] duration-200 ease-[steps(4)] group-hover:translate-x-1.5 group-hover:text-primary sm:text-[1.4rem];

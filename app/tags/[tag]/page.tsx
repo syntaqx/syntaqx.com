@@ -55,7 +55,6 @@ export default async function TagPage({ params }: Props) {
         title={label}
         scene="sorter"
         sceneLabel="Posts riding a conveyor belt and dropping into bins labeled by topic"
-        hideSceneOnMobile
       >
         <p>
           {tagged.length} post{tagged.length === 1 ? "" : "s"}

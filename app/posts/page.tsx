@@ -31,7 +31,6 @@ export default function PostsPage() {
         title="Writing"
         scene="writing"
         sceneLabel="A pen writing a page line by line, lifted off a stack of drafts"
-        hideSceneOnMobile
       >
         <p>Thoughts on building products, leading teams, and everything in between.</p>
         <a

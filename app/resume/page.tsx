@@ -32,7 +32,6 @@ export default function ResumePage() {
         title={resume.name}
         scene="career"
         sceneLabel="A career as a skyline of roles along a timeline, a playhead lighting each in turn"
-        hideSceneOnMobile
       >
         <p className="mb-6 text-lg text-subtle">{resume.title}</p>
         <p className="mb-8 flex flex-wrap gap-x-4 gap-y-1 text-sm text-subtle">

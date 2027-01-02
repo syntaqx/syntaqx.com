@@ -28,7 +28,6 @@ export default function TagsPage() {
         title="Topics"
         scene="sorter"
         sceneLabel="Posts riding a conveyor belt and dropping into bins labeled by topic"
-        hideSceneOnMobile
       >
         <p>
           Browse posts by topic. {tags.length} tag
