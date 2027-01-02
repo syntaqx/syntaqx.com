@@ -213,7 +213,7 @@ export function UuidList() {
   return (
     <ToolPanel
       icon={<Rows3 />}
-      title="Every v4 UUID"
+      title={shown ? "Your favorites" : "Every v4 UUID"}
       // Runs closer to the edges of a phone, where the buttons need the room.
       className="max-sm:-mx-4"
       action={<Stat>{shown ? shown.length : end - start} rows in the DOM</Stat>}
@@ -237,7 +237,7 @@ export function UuidList() {
             className="sm:ml-auto"
           >
             <Star aria-hidden className={cn(favorites.length > 0 && "fill-current text-primary")} />
-            Favorites
+            Favorites{" "}
             <span className="font-mono text-muted-foreground tabular-nums">{favorites.length}</span>
           </Toggle>
         </div>
