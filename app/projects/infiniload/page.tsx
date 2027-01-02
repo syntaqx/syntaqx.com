@@ -33,6 +33,11 @@ export default function InfiniloadPage() {
 
         <ToolAside>
           <ToolCard icon={<Check />} title="My answer, 13 years late">
+            <p>
+              I have no idea why it broke in 2013, or how I fixed it, if I ever did. The code is
+              long gone. But this one scrolls smoothly on my MacBook, rubber-banding and all.
+              Here&apos;s how:
+            </p>
             <ul className="flex list-disc flex-col gap-3 pl-4">
               <li>
                 Let the browser scroll. Use a real <code>overflow: auto</code> box with a list
@@ -45,10 +50,6 @@ export default function InfiniloadPage() {
               <li>
                 Render a few extra rows above and below. Scrolling can get ahead of your script, and
                 those rows cover the gap.
-              </li>
-              <li>
-                Skip <code>-webkit-overflow-scrolling: touch</code>. iPhones and iPads haven&apos;t
-                needed it since iOS 13.
               </li>
             </ul>
             <p>
@@ -66,15 +67,7 @@ export default function InfiniloadPage() {
             </p>
           </ToolCard>
 
-          <ReferencesCard
-            links={[
-              {
-                href: "https://webkit.org/blog/9674/new-webkit-features-in-safari-13/",
-                label: "WebKit - Accelerated scrolling in iOS 13",
-              },
-              { href: "/tools/uuid", label: "UUID / ULID Generator" },
-            ]}
-          />
+          <ReferencesCard links={[{ href: "/tools/uuid", label: "UUID / ULID Generator" }]} />
         </ToolAside>
       </div>
 
