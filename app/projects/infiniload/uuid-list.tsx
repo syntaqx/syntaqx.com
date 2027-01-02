@@ -81,8 +81,8 @@ function Row({
       )}
       style={{ height: stretch.rowHeight }}
     >
-      <div className="flex min-w-0 flex-1 flex-col justify-center xl:flex-row xl:items-center xl:justify-start xl:gap-8">
-        <span className="text-[10px]/4  text-muted-foreground xl:text-sm">
+      <div className="flex min-w-0 flex-1 flex-col justify-center lg:flex-row lg:items-center lg:justify-start lg:gap-8">
+        <span className="text-[10px]/4  text-muted-foreground lg:text-sm">
           {"0".repeat(DIGITS - digits.length)}
           <span className={found ? "text-foreground" : "text-subtle"}>{digits}</span>
         </span>
