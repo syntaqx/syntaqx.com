@@ -120,9 +120,9 @@ const sections: LegalSection[] = [
       <p>
         No cookies are set. A few preferences are kept in your browser&apos;s{" "}
         <code>localStorage</code> and never leave your device: your theme (light, dark or system),
-        the code language you last picked, and your recent searches. The one-time secrets tool keeps
-        the link you just made in <code>sessionStorage</code> until it&apos;s revealed, so a reload
-        doesn&apos;t lose it.
+        the code language you last picked, your recent searches, and the UUIDs you star on the
+        infiniload page. The one-time secrets tool keeps the link you just made in{" "}
+        <code>sessionStorage</code> until it&apos;s revealed, so a reload doesn&apos;t lose it.
       </p>
     ),
   },
