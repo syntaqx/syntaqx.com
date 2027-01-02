@@ -15,6 +15,7 @@ import { SimpleIcon } from "@/components/simple-icon";
 import { StatsStrip, StatsStripSkeleton } from "@/components/stats-strip";
 import { GitHubActivityAsync, GitHubActivitySkeleton } from "@/components/github-activity";
 import type { Metadata } from "next";
+import { HexField } from "@/components/hex-field";
 
 export const metadata: Metadata = {
   alternates: {
@@ -53,9 +54,10 @@ export default function Home() {
     <div>
       <JsonLd data={jsonLd} />
       <section className="relative isolate grid items-center gap-x-10 gap-y-12 pb-12 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)]">
-        <div
-          aria-hidden="true"
-          className="beams pointer-events-none absolute -inset-x-6 -top-12 bottom-0 -z-10 mask-[linear-gradient(to_bottom,transparent,black_20%,black_50%,transparent)]"
+        <HexField
+          seed="home"
+          height={640}
+          className="-inset-x-6 -top-12 bottom-0 max-lg:opacity-40"
         />
         <div>
           <p className="inst mb-5 tracking-[0.3em] text-muted-foreground">

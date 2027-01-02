@@ -51,7 +51,7 @@ const community: Project[] = [
 ];
 
 // Open source is an index, not more cards, so it reads apart from the
-// slanted cards above and below it.
+// cards above and below it.
 const projects: Omit<Project, "tags">[] = [
   {
     title: "yoink",
@@ -124,8 +124,8 @@ function Tags({ tags }: { tags: string[] }) {
   );
 }
 
-/** A slanted card: the face leans, the content stays upright. */
-function SlantCard({ item, lead = false }: { item: Project; lead?: boolean }) {
+/** A plate with two corners cut at a hexagon's angle. */
+function HexCard({ item, lead = false }: { item: Project; lead?: boolean }) {
   return (
     <a
       href={item.url}
@@ -133,16 +133,17 @@ function SlantCard({ item, lead = false }: { item: Project; lead?: boolean }) {
       rel="noopener noreferrer"
       className="group relative isolate flex h-full min-w-0 flex-col p-7  sm:px-10"
     >
-      {/* The face leans; its accent bar is a child, so it leans with it. */}
+      {/* A clip cuts a border off with the corners, so the border is this layer showing
+          around the face. The link itself isn't clipped, which would cut its focus ring. */}
       <span
         aria-hidden="true"
         className={cn(
-          "absolute inset-0 -z-10 border transition-colors before:absolute before:-top-px before:left-0 before:h-0.5 before:w-12 before:bg-primary before:transition-[width] before:duration-300 before:ease-out group-hover:before:w-full md:slant",
-          lead
-            ? "beams border-primary/50 bg-card group-hover:border-primary"
-            : "border-border bg-card group-hover:border-border-hover",
+          "hex-plate absolute inset-0 -z-10 transition-colors",
+          lead ? "bg-primary/50 group-hover:bg-primary" : "bg-border group-hover:bg-border-hover",
         )}
-      />
+      >
+        <span className="hex-plate absolute inset-px bg-card before:absolute before:top-0 before:left-0 before:h-0.5 before:w-20 before:bg-primary before:transition-[width] before:duration-300 before:ease-out group-hover:before:w-full" />
+      </span>
       <span className="mb-4 flex items-center justify-between gap-4">
         <span className={cn("inst", lead ? "text-primary" : "text-muted-foreground")}>
           {item.kicker}
@@ -239,16 +240,16 @@ export default function ProjectsPage() {
 
       <section className="mb-20">
         <SectionHead label="launched" count={launched.length} />
-        <div className="grid grid-cols-[minmax(0,1fr)] gap-6 md:px-8 md:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)]">
+        <div className="grid grid-cols-[minmax(0,1fr)] gap-6 md:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)]">
           {launched.map((item) => (
-            <SlantCard key={item.title} item={item} lead={item.lead} />
+            <HexCard key={item.title} item={item} lead={item.lead} />
           ))}
         </div>
       </section>
 
       <section className="mb-20">
         <SectionHead label="open source" count={projects.length} />
-        <ol className="border-t border-border md:mx-8">
+        <ol className="border-t border-border">
           {projects.map((p, i) => (
             <IndexRow key={p.title} item={p} n={i + 1} />
           ))}
@@ -257,7 +258,7 @@ export default function ProjectsPage() {
 
       <section className="mb-20">
         <SectionHead label="from the archive" count={archive.length} />
-        <ol className="border-t border-border md:mx-8">
+        <ol className="border-t border-border">
           {archive.map((p, i) => (
             <IndexRow key={p.title} item={p} n={i + 1} />
           ))}
@@ -266,9 +267,9 @@ export default function ProjectsPage() {
 
       <section>
         <SectionHead label="community" count={community.length} />
-        <div className="grid grid-cols-[minmax(0,1fr)] gap-6 md:px-8 md:grid-cols-[minmax(0,1fr)_minmax(0,1.5fr)]">
+        <div className="grid grid-cols-[minmax(0,1fr)] gap-6 md:grid-cols-[minmax(0,1fr)_minmax(0,1.5fr)]">
           {community.map((item) => (
-            <SlantCard key={item.title} item={item} />
+            <HexCard key={item.title} item={item} />
           ))}
         </div>
       </section>

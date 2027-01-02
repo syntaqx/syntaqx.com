@@ -22,7 +22,6 @@ export default function ContactPage() {
         }
         scene="plug"
         sceneLabel="A plug lowering into a socket, its light coming on as they connect"
-        hideSceneOnMobile
       >
         <p>{contactIntro}</p>
       </PageHeader>
