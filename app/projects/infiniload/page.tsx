@@ -5,7 +5,7 @@ import { pageMetadata } from "@/lib/metadata";
 import { Question } from "./question";
 import { UuidList } from "./uuid-list";
 
-// The Stack Overflow question on this page links to /infiniload, which redirects here (next.config.ts).
+// The Stack Overflow question linked to /infiniload until 2027; copies of it still do, so that redirects here (next.config.ts).
 export const metadata = pageMetadata(
   "/projects/infiniload",
   "infiniload: Every UUID in One Scrolling List",
